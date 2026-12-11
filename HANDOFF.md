@@ -27,7 +27,7 @@ tools.
 
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
-  v01.01 results are in the history up to `fc98b40` (19,213 matched).
+  v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
 - Matched: **19,823 of 51,929 functions** (4.90% of code, 571 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
@@ -154,8 +154,8 @@ python tools/deltas.py build/nearmiss_check.log [N]  # near-misses grouped by in
 ## Conventions (same as the USA project)
 
 - The maintainer's commits are authored as amritadyne (set in this
-  repository's git config; the first 16 commits, up to `40d92cc`, say WK2D,
-  after the USA project). Contributors commit as themselves. Progress commits are titled
+  repository's git config). Contributors commit as themselves. Progress
+  commits are titled
   `N functions match: <what changed>`.
 - Every progress commit: run the pipeline to convergence, compare the matched
   set with the last commit (lost/gained), redraw the map, update the README

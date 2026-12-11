@@ -33,7 +33,7 @@ redrawn from `progress/report.json` with every progress update.</sub>
 - **Executable:** BCJS30042 **v01.15**, the final official patch, built from
   `/project/PS3/shirokishi/program(jpn2)_1_15/`. See [orig/README.md](orig/README.md).
   The project began on the disc release, v01.01 (19,213 functions matched
-  there by commit `fc98b40`), and moved to v01.15 on 2026-12-11: about 87%
+  there by commit `c6ac5a5`), and moved to v01.15 on 2026-12-11: about 87%
   of v01.01's functions are unchanged in v01.15 apart from addresses.
 - **Code:** 51,929 functions in 17.0 MB of PowerPC code (not counting 3,232
   linker stubs), found by [`tools/find_functions.py`](tools/find_functions.py).
