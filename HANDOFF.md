@@ -24,24 +24,30 @@ tools.
 
 ## Current state
 
-- Matched: **19,023 of 50,094 functions** (4.82% of code, 540 of 4,567
+- Matched: **19,213 of 50,094 functions** (4.92% of code, 541 of 4,567
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,411 (`src/gen/`, 8,458 generated, 47 pruned);
-  - `tools/lift_all.sh`: 17,078 in total after it (converged in 5 rounds);
-  - `tools/port_usa.py`: 1,945 more (`src/usa/`, `config/symbols_usa.txt`),
+  - lifter: 8,667 (`src/lift/`), plus 2,083 that `permute.py` matched in
+    another statement order (`src/perm/`, from 232,187 variants of 13,058
+    near-misses); `classgen.py` matched no constructors (3,117 variants of
+    436 functions);
+  - `tools/port_usa.py`: 52 (`src/usa/`, `config/symbols_usa.txt`),
     including the USA project's hand-matched `src/game/` files.
-  `permute_all.sh` (permute.py, classgen.py) has not been run yet.
+  Before the permuter, `port_usa.py` contributed 1,945; the permuter now
+  reproduces almost all of those from the JP code itself.
 - `tools/port_usa.py` (new): clones of the USA repository go in
   `build/usa-repo`. It renames every `fn_<USA address>` to `u_<USA address>`,
   compiles all USA sources in `build/usa/` (never `build/obj`, which
   check.py owns), and compares each function with every JP function of the
   same size not already matched. Run before the lifter, it found 6,221 USA
   functions equal to exactly one JP function and 13,315 equal to several;
-  after the lifter, the lifter covers most of those, and 1,945 remain. A
+  after the lifter 1,945 remain, after the permuter 52. A
   function equal to several JP functions (identical small ones) goes to the
   free candidate nearest the position predicted from the closest unique
   match by USA address: the bytes are the same either way. Rerun it after
-  each pipeline run; it only adds what nothing else matched.
+  each pipeline run; it only adds what nothing else matched (its own earlier
+  output does not count as matched: the 2026-12-11 version did count it,
+  found nothing and emptied src/usa/; restore with git if that happens).
 - Compiler proven: the rebuilt GCC matches the JP code byte for byte.
 - `tools/common.py` binary facts are set (SHA-1, `.text`, `.opd`,
   `_Unwind_Resume`).
@@ -73,10 +79,9 @@ tools.
    from frameless tails, is `__cxa_call_unexpected` (it reads the exception
    header's handler fields).
 5. ~~**Units.**~~ Done 2026-12-11.
-6. **Bulk matching:** `gen_simple`, `lift_all` and `port_usa` done. Next:
-   `sh tools/permute_all.sh python` (about 45 minutes), then
-   `python tools/port_usa.py --write` again, `python tools/check.py -v`,
-   `python tools/progress_map.py`, update README and this file, commit.
+6. ~~**Bulk matching.**~~ Done 2026-12-11: `gen_simple`, `lift_all`,
+   `permute_all` (about 45 minutes), then `port_usa.py --write` again. Repeat
+   that cycle after any lifter improvement.
 7. ~~Port the hand-matched USA functions.~~ Done by `port_usa.py`
    (`src/usa/game/`; `CPostEffectManager.cpp` keeps its `-fno-ivopts`
    override in `config/flags.txt`).

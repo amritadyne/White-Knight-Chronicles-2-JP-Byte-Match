@@ -123,10 +123,15 @@ def main():
     # JP functions by size, without those other sources already match.
     orig = Original()
     functions = load_functions()
-    taken = set(load_symbols().values())
+    # Matches from other sources only: this tool's own earlier output
+    # (src/usa/, config/symbols_usa.txt, compiled names with u_) is rewritten.
+    own = ROOT / 'config' / 'symbols_usa.txt'
+    ours = {l.split()[1] for l in own.read_text().splitlines() if l and not l.startswith('#')} if own.exists() else set()
+    taken = {a for name, a in load_symbols().items() if name not in ours}
     log = BUILD / 'check.log'
     if log.exists():
-        taken |= {int(l[:8], 16) for l in log.read_text().splitlines() if ' MATCH ' in l}
+        taken |= {int(l[:8], 16) for l in log.read_text().splitlines()
+                  if ' MATCH ' in l and l.split()[-1] not in ours}
     by_size = defaultdict(list)
     for a, s in functions.items():
         if a not in taken:
