@@ -20,11 +20,11 @@ as its functions match) appears here once the first check has run:
 
 - **Compiler:** carried over from the USA project: Sony's PPU GCC
   `4.1.1 (SDK310, $Rev: 3320 $)`, rebuilt from its published GPL source by
-  [`tools/build_compiler.sh`](tools/build_compiler.sh). Still to be confirmed
-  against the JP executable (its build may use another SDK revision).
+  [`tools/build_compiler.sh`](tools/build_compiler.sh). The JP executable
+  carries the same version string (608 times), so the same build applies.
 - **Compiler flags:** `-O2`, as in the USA release; to be confirmed.
-- **Executable:** BCJS30042 **v01.01** (the disc release); not in place yet.
-  See [orig/README.md](orig/README.md).
+- **Executable:** BCJS30042 **v01.01** (the disc release), built from
+  `/project/PS3/shirokishi/program(jpn2)/`. See [orig/README.md](orig/README.md).
 - **Code:** 0 functions matched. The function list and units have not been
   built for this executable yet.
 

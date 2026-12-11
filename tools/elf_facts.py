@@ -8,6 +8,7 @@ Unlike the other tools it does not check the SHA-1: it is how the SHA-1 is
 found in the first place.
 """
 import hashlib
+import re
 import struct
 import sys
 from collections import Counter
@@ -49,6 +50,7 @@ def main():
         return None
 
     sections = {}
+    unnamed = []   # (address, size, file offset) of loaded sections without a name
     if shoff and shnum and shstrndx < shnum:
         raw = [struct.unpack_from('>IIQQQQIIQQ', d, shoff + i * 64) for i in range(shnum)]
         strtab = raw[shstrndx]
@@ -59,9 +61,26 @@ def main():
             if name:
                 sections[name] = (s[3], s[5], s[4])
                 print(f'  {name:24} {s[3]:#010x}  {s[5]:#010x}')
+            elif s[3] and s[5]:
+                unnamed.append((s[3], s[5], s[4]))
+                print(f'  {"(no name)":24} {s[3]:#010x}  {s[5]:#010x}')
     else:
         print('\nno section headers: find .text and .opd from the program headers and the entry descriptor')
 
+    # Decrypted SELFs keep the section headers but not the name table (it is
+    # not a loaded segment): then .text is the section holding the entry
+    # point's code, .opd the one holding its descriptor, .toc its TOC base.
+    def holding(address):
+        return next((s for s in unnamed if s[0] <= address < s[0] + s[1]), None)
+    desc = read(entry, 8)
+    if desc and unnamed and not sections:
+        code, toc = struct.unpack('>II', desc)
+        for name, address in (('.text', code), ('.opd', entry), ('.toc', toc - 0x8000)):
+            s = holding(address)
+            if s:
+                sections[name] = s
+        print('\nnames inferred from the entry descriptor: '
+              + ', '.join(f'{n} {s[0]:#x}+{s[1]:#x}' for n, s in sections.items()))
     text = sections.get('.text')
     opd = sections.get('.opd')
     if opd:
@@ -71,7 +90,6 @@ def main():
         for toc, n in tocs.most_common(8):
             print(f'  {toc:#010x}  {n:,}')
     else:
-        desc = read(entry, 8)
         if desc:
             code, toc = struct.unpack('>II', desc)
             print(f'\nentry descriptor: code {code:#x}, TOC {toc:#x}')
@@ -82,6 +100,12 @@ def main():
         print('\n.comment (compiler versions):')
         for s in sorted(strings):
             print(f'  {s}')
+    else:
+        # No .comment: Sony's libraries keep their GCC version string in data.
+        found = Counter(m.group().decode() for m in re.finditer(rb'\d\.\d\.\d \(SDK\d+, \$Rev: \d+ \$\)', d))
+        print('\ncompiler version strings in the data (count):')
+        for s, n in found.most_common():
+            print(f'  {s}  {n:,}')
 
     print('\nfor tools/common.py:')
     print(f"ORIG_SHA1 = '{sha1}'")

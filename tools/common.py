@@ -13,9 +13,9 @@ ORIG = ROOT / 'orig' / 'EBOOT.elf'
 # the exact EBOOT being matched; python tools/elf_facts.py prints the values.
 # The values from the USA project (BLUS30784 v01.00) are kept in comments for
 # reference only: the JP executable has its own addresses.
-ORIG_SHA1 = None          # SHA-1 of orig/EBOOT.elf      (USA: 92198149c562c676815acb560e7b9861b894abd6)
-TEXT = None               # (start, end) of .text        (USA: (0x10240, 0x10240 + 0xfb95fc))
-OPD = None                # (address, size) of .opd      (USA: (0x12d9b90, 0x72388)), {u32 code, u32 toc}
+ORIG_SHA1 = '4a94084c1e2a08bf9ef8b04d8fdba3297466e0a9'  # SHA-1 of orig/EBOOT.elf      (USA: 92198149c562c676815acb560e7b9861b894abd6)
+TEXT = (0x10240, 0x10240 + 0xf9fa94)  # (start, end) of .text        (USA: (0x10240, 0x10240 + 0xfb95fc))
+OPD = (0x12b97f0, 0x71b48)  # (address, size) of .opd      (USA: (0x12d9b90, 0x72388)), {u32 code, u32 toc}
 UNWIND_RESUME = None      # _Unwind_Resume's linker stub (USA: 0xb383b8)
 # ------------------------------------------------------------------------------
 BUILD = ROOT / 'build'

@@ -2,6 +2,7 @@
 /orig/*
 !/orig/README.md
 /WKC2 JP patches/
+/Game Files/
 *.pkg
 /build/
 /tools/ppu-gcc/

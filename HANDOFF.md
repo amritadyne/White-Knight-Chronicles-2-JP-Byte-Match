@@ -33,17 +33,14 @@ tools.
 
 ## First steps (once the game data is here)
 
-1. **Executable.** The target is the disc's **v01.01** (decided
-   2026-12-11; the patches in `WKC2 JP patches/` start from it). Decrypt its
-   `EBOOT.BIN` to `orig/EBOOT.elf`.
-2. **Binary facts.** `python tools/elf_facts.py` prints the SHA-1, sections,
-   `.text` and `.opd` ranges, TOC bases and the compiler's `.comment`
-   strings, with ready-to-paste lines for `tools/common.py`. Set `ORIG_SHA1`,
-   `TEXT` and `OPD` there and in `orig/README.md`; fill the Binary facts
-   table below.
-3. **Confirm the compiler.** Check the `.comment` section / version strings
-   for the GCC build (`4.1.1 (SDK310, $Rev: 3320 $)` in the USA release). If
-   the SDK differs, adjust `tools/build_compiler.sh`. Then build it and match
+1. ~~**Executable.**~~ Done 2026-12-11: the disc's **v01.01**, decrypted with
+   RPCS3 to `orig/EBOOT.elf`.
+2. ~~**Binary facts.**~~ Done 2026-12-11 with `python tools/elf_facts.py`
+   (table below). The decrypted ELF has section headers but no section
+   names and no `.comment` (not loaded, so not in the SELF); the script
+   names `.text`/`.opd`/`.toc` from the entry descriptor.
+3. **Confirm the compiler.** The data holds `4.1.1 (SDK310, $Rev: 3320 $)`
+   608 times, the USA release's compiler. Still to do: build it and match
    one small function by hand with `tools/try.py` to prove it.
 4. **Function list.** The USA list came from the static recompiler's
    analysis, with no tool here to regenerate it. Build `config/functions.txt`
@@ -99,10 +96,12 @@ python tools/try.py FILE [-d]   # compile one file and compare its fn_<addr> fun
 | --- | --- |
 | Title | BCJS30042 |
 | Version | v01.01 (disc release) |
-| `.text` | to be found |
+| `.text` | `0x10240`–`0xfafcd4` (size `0xf9fa94`, 16.4 MB; USA `0xfb95fc`) |
 | Functions | to be found |
-| OPD (function descriptors) | to be found |
-| TOC bases | to be found (USA had three: multi-TOC) |
+| OPD (function descriptors) | `0x12b97f0`, size `0x71b48`: 58,217 descriptors `{u32 code, u32 toc}` (USA 58,481) |
+| TOC bases | `0x1333338` (35,053 descriptors), `0x1343274` (21,988), `0x1353270` (1,176); `.toc` at `0x132b338`, size `0x20dd0` |
+| Entry | descriptor `0x12b9800`: code `0x10240`, TOC `0x1333338` |
+| Source paths | game: `/project/PS3/shirokishi/program(jpn2)/src/...` (USA `program_usa2_release`); Havok `hk660r1_SDK310` |
 | ABI | lv2: 64-bit registers, 32-bit pointers (`sizeof(void*) == 4`) |
 
 ## Conventions (same as the USA project)
