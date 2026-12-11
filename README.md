@@ -68,6 +68,9 @@ To re-infer units: `python tools/classes.py`, then `python tools/make_units.py`.
 
 ## Matching a function
 
+Using an AI coding agent? Point it at [AGENTS.md](AGENTS.md) (Claude Code
+reads it through `CLAUDE.md` automatically).
+
 See [CONTRIBUTING.md](CONTRIBUTING.md) for setup on Windows and Linux, the
 hand-matching loop (`tools/lift.py --one`, `tools/try.py -d`) and where
 hand-written code goes (`src/game/`). In short:

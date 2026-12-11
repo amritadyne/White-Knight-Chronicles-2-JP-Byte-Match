@@ -133,6 +133,8 @@ python tools/try.py FILE [-d]   # compile one file and compare its fn_<addr> fun
 python tools/find_functions.py [--write]  # function starts and sizes -> config/functions.txt, linker_stubs.txt
 python tools/port_usa.py [--write]  # USA source that compiles to JP functions -> src/usa/, config/symbols_usa.txt
 python tools/source_paths.py    # source paths in the data -> the functions/units that load them (build/source_paths.txt)
+python tools/lift_try.py <addr>  # lift one function to build/try/f_<addr>.cpp and diff it (start of any hand match)
+python tools/deltas.py build/nearmiss_check.log [N]  # near-misses grouped by instruction difference (see AGENTS.md)
 ```
 
 ## Binary facts

@@ -31,8 +31,9 @@ You need Git, Python 3, Docker and your own copy of the game.
    easiest. Unmatched functions without a line have no source yet; their
    addresses and sizes are in `config/functions.txt`, and their units in
    `config/units.txt`.
-2. **Start from the lifter's attempt:** `python tools/lift.py --one <address>`
-   prints a first C version, with structs guessed from the code.
+2. **Start from the lifter's attempt:** `python tools/lift_try.py <address>`
+   writes a first C version to `build/try/f_<address>.cpp`, with structs
+   guessed from the code, and shows how it differs from the original.
 3. **Write it in `src/game/<unit>.cpp`.** Name the function
    `fn_<address>` with C linkage (`extern "C"`) and it maps itself. A real
    C++ name works too: add `<address> <symbol>` to `config/symbols.txt`.
@@ -46,6 +47,14 @@ The checker masks only what the linker fills in (call targets, TOC and
 address offsets). Every register, every instruction and their order must be
 identical. Compiler quirks that cost the most time are in
 `docs/usa-handoff.md`.
+
+## Working with an AI agent
+
+AI coding agents are welcome. [AGENTS.md](AGENTS.md) tells an agent how to
+work here: the hard rules, the pattern-research loop (`tools/deltas.py`,
+`tools/lift_try.py`) and how to measure a change. Claude Code loads it
+automatically through `CLAUDE.md`; for other agents, point them at it.
+Review what an agent commits like any other contribution.
 
 ## Rules that keep merges painless
 

@@ -1,0 +1,116 @@
+# Working on this repository with an AI agent
+
+Instructions for an AI coding agent (Claude Code, Codex, Cursor and the
+like) helping with the matching decompilation of White Knight Chronicles II
+JP **v1.15**. Humans should read [CONTRIBUTING.md](CONTRIBUTING.md) first;
+everything there applies to agents too. This file adds what an agent needs to
+work for hours without supervision and without breaking things.
+
+## Before anything else
+
+1. Read [HANDOFF.md](HANDOFF.md): the current state, binary facts and what
+   is open. Skim [docs/usa-handoff.md](docs/usa-handoff.md): compiler quirks
+   already solved (don't rediscover them).
+2. Check the setup: `orig/EBOOT.elf` exists (the tools verify its SHA-1),
+   the compiler is built (`tools/ppu-gcc/`), and Docker is running. If any is
+   missing, ask the human: the agent cannot get the game files itself.
+3. Find the baseline: `tail -1 build/check.log`, or run
+   `python tools/check.py -v > build/check.log` (a few minutes). Every claim
+   of progress is measured against this number.
+
+## Hard rules
+
+- **Never commit game data.** That covers anything in `orig/` but its README,
+  `Game Files/`, patch `.pkg` files, decrypted ELFs and extracted assets.
+  Run `git status` before every commit and `git ls-files | grep -iE "elf|pkg|Game Files"`
+  before every push.
+- **One pipeline at a time.** `lift_all.sh`, `permute_all.sh`,
+  `port_usa.py --write`, `check.py` and `gen_simple.py` all rewrite `src/`,
+  `config/` or `build/obj`. Don't start a second one, and don't edit `tools/`
+  while one runs (a long job imports the tools when it starts and again
+  between stages). `tools/try.py` and `tools/lift_try.py` are safe at any
+  time.
+- **Pipelines are long; run them in the background.** Rough times: `check.py`
+  takes 3–5 minutes, `lift_all.sh` about 30, `permute_all.sh` about 45, a
+  full regeneration from scratch about 90. Don't poll in a tight loop.
+- **Windows:** pass `python` to the shell scripts (`sh tools/lift_all.sh
+  python`). `python3` there is the Microsoft Store stub.
+- **Hand-written code goes in `src/game/`.** Other `src/` directories and
+  `config/symbols_{gen,cls,usa}.txt` are regenerated; edits there are lost.
+- **Report numbers, not impressions.** "19,823 → 19,950 functions match",
+  read from `check.py`, not "should help".
+
+## Two ways to make progress
+
+### 1. Teach the tools a pattern (most matches per hour)
+
+Most matches come from the generators. One source idiom taught to the lifter
+or the permuter can match hundreds of functions. The loop:
+
+1. **Find the groups.** Lift everything unpruned and classify the near-misses
+   (this rewrites `src/lift`, so not during a pipeline):
+
+   ```sh
+   python tools/lift.py > /dev/null
+   python tools/check.py -v > build/nearmiss_check.log
+   python tools/deltas.py build/nearmiss_check.log      # groups of near-misses by instruction difference
+   python tools/nearmiss.py build/nearmiss_check.log    # by first differing instruction
+   git checkout -- src config progress && git clean -fd src/lift   # back to the committed output
+   ```
+
+   `python tools/deltas.py build/nearmiss_check.log N` lists group N's
+   functions and sizes. A group dominated by one size is usually one source
+   shape copied many times (a template or macro): solve one, match them all.
+2. **Solve one example by hand.** `python tools/lift_try.py <address>` writes
+   `build/try/f_<address>.cpp` and diffs it. Edit the file, then run
+   `python tools/try.py build/try/f_<address>.cpp -d`, until it matches. Change
+   one thing at a time, and write several variants as separate files to
+   compare. Typical causes, all met so far:
+   - the lifter passes a call an argument the callee doesn't read;
+   - the condition is inverted or an `if/else` is written as an early
+     `return` (GCC lays out the source's then-branch first);
+   - a parameter is declared as a pointer when the original took an `int`
+     (the original has `clrldi rN,rN,32` on entry);
+   - a global is declared `extern` when the original defines it in the same
+     file (it then reaches members from one TOC slot plus offsets);
+   - two `if`s with identical bodies are one `if (a || b)`;
+   - statement order (that is what `permute.py` searches).
+3. **Generalize it.** Either fix the lifter (`tools/lift.py`) when the lifted
+   code is wrong, or add a variant to `tools/permute.py` (`variants()`) when
+   the code is right but GCC wants another form. Prefer a permuter variant
+   when unsure: a wrong variant only costs compile time, but a wrong lifter
+   change can lose matches elsewhere.
+4. **Check on the examples** with `tools/lift_try.py`, or by running the
+   variant function on the lifted code and compiling the result.
+5. **Measure with the full cycle** in the background:
+
+   ```sh
+   sh tools/lift_all.sh python && sh tools/permute_all.sh python \
+     && python tools/port_usa.py --write && python tools/check.py -v > build/check.log \
+     && python tools/progress_map.py; tail -1 build/check.log
+   ```
+
+   Keep the change only if the total goes up. Also check that nothing
+   matched before was lost: compare the MATCH addresses in the old and new
+   `build/check.log`.
+
+### 2. Match functions by hand
+
+Follow the loop in [CONTRIBUTING.md](CONTRIBUTING.md#matching-a-function-by-hand),
+starting from `python tools/lift_try.py <address>`. Put the result in
+`src/game/<unit>.cpp`. Choose functions that are close already (high
+percentage in `build/check.log`), or ones a human asked for. Give up on a
+function after a fair number of attempts and note what was tried in
+HANDOFF.md, rather than looping.
+
+## Finishing a piece of work
+
+- Update the numbers and the "Current state" section of HANDOFF.md and the
+  README status, so the next agent starts from the truth. Add what you
+  learned (patterns that worked, ones that didn't) to HANDOFF.md.
+- Commit in the project's style: `N functions match: <what changed>` for
+  progress commits, with the per-stage numbers in the body. Commit the
+  regenerated `src/`, `config/` and `progress/` with the tool change that
+  produced them.
+- Don't push unless the human said pushing is fine. Pull requests from
+  outside contributors leave `progress/` out (see CONTRIBUTING.md).
