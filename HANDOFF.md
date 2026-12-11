@@ -80,7 +80,13 @@ tools.
 7. ~~Port the hand-matched USA functions.~~ Done by `port_usa.py`
    (`src/usa/game/`; `CPostEffectManager.cpp` keeps its `-fno-ivopts`
    override in `config/flags.txt`).
-8. On Windows pass `python` to the shell pipelines (`sh tools/lift_all.sh
+8. **Real file names.** `tools/source_paths.py` lists the 95 source paths in
+   the data and the functions that load them (74 are used): 5 game files
+   (`src/system/movie/*.cpp`, `src/system/havok/HavokApp.cpp`), Level-5 mx
+   engine, SGX sound and Havok files. Some files span two inferred units
+   (`MovieAudio.cpp`: `auto_000e43d8` + `auto_000e4834`). Rename and merge
+   those units in `config/units.txt` when no pipeline is running.
+9. On Windows pass `python` to the shell pipelines (`sh tools/lift_all.sh
    python`): their default `python3` is the Microsoft Store stub there.
 
 ## Environment
@@ -118,6 +124,7 @@ python tools/lift.py --one ADDR # print one lifted function (and why it failed, 
 python tools/try.py FILE [-d]   # compile one file and compare its fn_<addr> functions
 python tools/find_functions.py [--write]  # function starts and sizes -> config/functions.txt, linker_stubs.txt
 python tools/port_usa.py [--write]  # USA source that compiles to JP functions -> src/usa/, config/symbols_usa.txt
+python tools/source_paths.py    # source paths in the data -> the functions/units that load them (build/source_paths.txt)
 ```
 
 ## Binary facts
