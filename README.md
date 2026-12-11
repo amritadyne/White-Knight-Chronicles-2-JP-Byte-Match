@@ -110,5 +110,6 @@ register and every instruction, has to be identical.
 ## Legal
 
 This repository contains no game code, data or assets. You need your own copy
-of the game. GCC and binutils are GPL software; the compiler is built from
-Sony's published GPL source package.
+of the game. The project's own source and tools are under the
+[MIT license](LICENSE). GCC and binutils are GPL software; the compiler is
+built from Sony's published GPL source package, which keeps its own license.
