@@ -11,22 +11,29 @@ This continues the work of
 same compiler, tools, layout and workflow; only the executable, and so every
 address, is different.
 
-<sub>A progress map (one square per unit of the game's code, filling in green
-as its functions match) appears here once the first check has run:
-`python tools/progress_map.py` draws `progress/map.svg` from
-`progress/report.json`.</sub>
+![Progress map: one square per unit of the game's code, filling in green as its functions match](progress/map.svg)
+
+<sub>Each square is a unit of the game's code, sized by how much code it
+holds. It fills in from the bottom: **green** is code that compiles to identical
+bytes, **blue** is partly matched, **grey** is not started yet. The map is
+redrawn from `progress/report.json` with every progress update.</sub>
 
 ## Status
 
 - **Compiler:** carried over from the USA project: Sony's PPU GCC
   `4.1.1 (SDK310, $Rev: 3320 $)`, rebuilt from its published GPL source by
   [`tools/build_compiler.sh`](tools/build_compiler.sh). The JP executable
-  carries the same version string (608 times), so the same build applies.
+  carries the same version string (608 times), and the rebuilt compiler
+  matches its code byte for byte.
 - **Compiler flags:** `-O2`, as in the USA release; to be confirmed.
 - **Executable:** BCJS30042 **v01.01** (the disc release), built from
   `/project/PS3/shirokishi/program(jpn2)/`. See [orig/README.md](orig/README.md).
-- **Code:** 0 functions matched. The function list and units have not been
-  built for this executable yet.
+- **Code:** 50,094 functions in 16.4 MB of PowerPC code (not counting 2,653
+  linker stubs), found by [`tools/find_functions.py`](tools/find_functions.py).
+  **8,411 match** (0.55% of the code), all small functions written by
+  [`tools/gen_simple.py`](tools/gen_simple.py) from their instruction shape.
+- **Units:** 4,567, inferred by [`tools/make_units.py`](tools/make_units.py)
+  (3,397 named after RTTI classes).
 
 See [HANDOFF.md](HANDOFF.md) for the first steps.
 

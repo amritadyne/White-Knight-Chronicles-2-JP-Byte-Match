@@ -16,7 +16,11 @@ ORIG = ROOT / 'orig' / 'EBOOT.elf'
 ORIG_SHA1 = '4a94084c1e2a08bf9ef8b04d8fdba3297466e0a9'  # SHA-1 of orig/EBOOT.elf      (USA: 92198149c562c676815acb560e7b9861b894abd6)
 TEXT = (0x10240, 0x10240 + 0xf9fa94)  # (start, end) of .text        (USA: (0x10240, 0x10240 + 0xfb95fc))
 OPD = (0x12b97f0, 0x71b48)  # (address, size) of .opd      (USA: (0x12d9b90, 0x72388)), {u32 code, u32 toc}
-UNWIND_RESUME = None      # _Unwind_Resume's linker stub (USA: 0xb383b8)
+# _Unwind_Resume and the TOC stubs that reach it: a call to any of them ends an
+# exception cleanup. Identified by its body (an unwinder frame saving every
+# register) and its ~3,900 callers passing the saved exception in r3.
+# (0xb19bc8, called the same way from frameless tails, is __cxa_call_unexpected.)
+UNWIND_RESUME = {0xb06db4, 0xb1f290, 0xb23b40}   # (USA: the stub 0xb383b8)
 # ------------------------------------------------------------------------------
 BUILD = ROOT / 'build'
 COMPILER = ROOT / 'tools' / 'ppu-gcc'                     # built by tools/build_compiler.sh

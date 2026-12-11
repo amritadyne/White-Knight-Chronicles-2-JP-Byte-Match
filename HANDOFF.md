@@ -24,12 +24,19 @@ tools.
 
 ## Current state
 
-- Repository set up; no executable yet, so nothing is matched.
-- `config/functions.txt`, `units.txt`, `linker_stubs.txt`, `symbols.txt` are
-  empty (headers only).
-- `tools/common.py` binary facts (`ORIG_SHA1`, `TEXT`, `OPD`,
-  `UNWIND_RESUME`) are `None`; the tools stop with a message until they are
-  set. The USA values are in comments next to them, for reference only.
+- Matched: **8,411 of 50,094 functions** (0.55% of code), all from
+  `tools/gen_simple.py` (`src/gen/`, 8,458 generated, 47 pruned). The lifter,
+  permuter and classgen have not been run yet.
+- Compiler proven: the rebuilt GCC matches the JP code byte for byte.
+- `tools/common.py` binary facts are set (SHA-1, `.text`, `.opd`,
+  `_Unwind_Resume`).
+- Function list: `tools/find_functions.py` (new; the USA list came from the
+  recompiler). Starts are the 50,070 `.opd` code addresses, 24 call targets
+  without a descriptor (entry points inside hand-written assembly around
+  `0x97c000`-`0x986000`) and 2,653 linker stubs; sizes run to the next start
+  minus trailing nop padding (a nop after a call is kept). Cleanup tails
+  never become starts, so `merge_pieces.py` finds nothing to merge.
+- Units: 4,567 from `classes.py` + `make_units.py` (3,397 named after classes).
 
 ## First steps (once the game data is here)
 
@@ -39,17 +46,19 @@ tools.
    (table below). The decrypted ELF has section headers but no section
    names and no `.comment` (not loaded, so not in the SELF); the script
    names `.text`/`.opd`/`.toc` from the entry descriptor.
-3. **Confirm the compiler.** The data holds `4.1.1 (SDK310, $Rev: 3320 $)`
-   608 times, the USA release's compiler. Still to do: build it and match
-   one small function by hand with `tools/try.py` to prove it.
-4. **Function list.** The USA list came from the static recompiler's
-   analysis, with no tool here to regenerate it. Build `config/functions.txt`
-   for the JP ELF (from OPD entries plus call targets, sizes to the next
-   function), drop nop-only padding, write `config/linker_stubs.txt`
-   (`std r2,40(r1); addis r2; addi r2; b`), find `_Unwind_Resume`'s stub for
-   `UNWIND_RESUME`, then run `tools/merge_pieces.py`.
-5. **Units:** `python tools/classes.py`, `python tools/make_units.py`.
-6. **Bulk matching:** `sh tools/build_all.sh`, then `sh tools/permute_all.sh`
+3. ~~**Confirm the compiler.**~~ Done 2026-12-11. The data holds
+   `4.1.1 (SDK310, $Rev: 3320 $)` 608 times, the USA release's compiler;
+   the rebuilt one (rev 3364) matched 8,411 of 8,458 generated functions on
+   the first check.
+4. ~~**Function list.**~~ Done 2026-12-11 (`tools/find_functions.py --write`).
+   `_Unwind_Resume` is `0xb06db4` (an unwinder frame saving every register,
+   about 3,900 callers passing the exception in r3), reached directly or
+   through the stubs `0xb1f290`/`0xb23b40`; `UNWIND_RESUME` is the set of all
+   three and `classgen.py` tests membership. `0xb19bc8`, called the same way
+   from frameless tails, is `__cxa_call_unexpected` (it reads the exception
+   header's handler fields).
+5. ~~**Units.**~~ Done 2026-12-11.
+6. **Bulk matching:** `gen_simple` done. Next: `sh tools/lift_all.sh python`, then `sh tools/permute_all.sh`
    (see the workflow below), `python tools/progress_map.py`, update README
    and this file, commit.
 7. Port the six hand-matched USA functions (`src/game/` there) where the JP

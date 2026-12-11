@@ -197,7 +197,7 @@ def main():
             value = struct.unpack('>I', orig.read(toc_of[address] + d, 4))[0]
             if value in vtables:
                 vtable_globals.add(name)
-        cleanup = any(w >> 26 == 18 and w & 3 == 1 and lift.branch_target(address + 4 * i, w) == UNWIND_RESUME
+        cleanup = any(w >> 26 == 18 and w & 3 == 1 and lift.branch_target(address + 4 * i, w) in UNWIND_RESUME
                       for i, w in enumerate(words))
         made = constructor(address, decls, code, vtable_globals, calls, cleanup) if vtable_globals else None
         if made is not None and cleanup and '_base' not in made[2] and not any('_base' in d for d in made[0]):
