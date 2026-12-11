@@ -69,8 +69,12 @@ Review what an agent commits like any other contribution.
 - **Never commit game files.** That means anything in `orig/` except its
   README, `Game Files/`, patches or `.pkg` files. `.gitignore` covers the
   usual paths; check `git status` before committing.
-- **Claim a unit before a long session** (on Discord or in an issue), so two
-  people don't decompile the same functions.
+- **Claim before you start.** Pull, then read
+  [config/claims.txt](config/claims.txt) and skip anything listed there.
+  Add a line for your unit (or tool topic, like `lift.py: switch tables`)
+  with your name and the date, and commit and push it on its own before you
+  start. Remove it when you finish or stop. A claim older than 14 days with
+  no commit from its claimant since is expired, and anyone may take it over.
 - Text files are UTF-8 with LF line endings (`.gitattributes` enforces it).
 
 ## Improving the tools

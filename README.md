@@ -93,6 +93,7 @@ register and every instruction, has to be identical.
 | `include/` | Shared headers |
 | `config/functions.txt` | Every function's address and size in the original `.text` |
 | `config/units.txt` | Unit boundaries (inferred; edit freely) |
+| `config/claims.txt` | Who is working on which unit or tool topic (read before starting) |
 | `config/symbols.txt` | Which compiled function stands for which original address |
 | `progress/` | The objdiff-format progress report and the map drawn from it |
 | `tools/` | Compiler build, checker, class and unit inference, bulk generator, lifter, map scripts |

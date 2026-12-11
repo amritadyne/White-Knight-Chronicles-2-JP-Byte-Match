@@ -1,0 +1,17 @@
+# Who is working on what, so two people (or agents) don't do the same work.
+#
+# One line per claim: a unit name from config/units.txt, or a tool topic
+# (e.g. "lift.py: switch tables", "permute.py: loop forms"); who; the date
+# claimed (YYYY-MM-DD); an optional note. Columns are separated by two or
+# more spaces.
+#
+# Rules (see CONTRIBUTING.md and AGENTS.md):
+# - Pull first, then read this file. Skip anything claimed here.
+# - A claim older than 14 days whose unit or tool has had no commit from its
+#   claimant since then is expired: you may take it over (replace the line).
+# - Claim before you start: commit and push the line on its own, so others
+#   see it. Remove the line when you finish or stop.
+# - Agents put "agent:" before the name of the person running them.
+#
+# unit or topic                       who                      claimed     note
+lift.py, permute.py: near-miss groups agent:amritadyne         2026-12-11  deltas.py groups 1-3 (arity, if/else layout, int params, || merges)
