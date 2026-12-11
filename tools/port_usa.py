@@ -10,7 +10,7 @@ tools/check.py does) and keeps those that equal exactly one JP function.
     python tools/port_usa.py --write        # also write src/usa/ and config/symbols_usa.txt
 
 Clone the USA repository first:
-    git clone --depth 1 https://github.com/WK2D/White-Knight-Chronicles-2-Byte-Match.git build/usa-repo
+    git clone --depth 1 https://github.com/WK2D/White-Knight-Chronicles-2-Byte-Match.git build/usa-repo   (done automatically if missing)
 
 In the copied files every fn_<USA address> becomes u_<USA address>, so no
 name claims a JP address by itself; config/symbols_usa.txt maps the
@@ -99,6 +99,9 @@ def compile_sources(sources, flags):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     repo = Path(args[0]) if args else BUILD / 'usa-repo'
+    if not args and not repo.exists():                 # a fresh clone: fetch the USA source once
+        subprocess.run(['git', 'clone', '--depth', '1',
+                        'https://github.com/WK2D/White-Knight-Chronicles-2-Byte-Match.git', str(repo)], check=True)
     if not (repo / 'src').is_dir():
         raise SystemExit(f'{repo} is not a checkout of the USA repository (see the top of this file)')
     write = '--write' in sys.argv

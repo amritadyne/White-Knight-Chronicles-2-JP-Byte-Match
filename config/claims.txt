@@ -10,7 +10,9 @@
 # - A claim older than 14 days whose unit or tool has had no commit from its
 #   claimant since then is expired: you may take it over (replace the line).
 # - Claim before you start: commit and push the line on its own, so others
-#   see it. Remove the line when you finish or stop.
+#   see it. Remove the line when you finish or stop. Without push access to
+#   this repository, open a pull request with only your claim line (it is
+#   merged quickly), or ask in the project's Discord for a maintainer to add it.
 # - Agents put "agent:" before the name of the person running them.
 #
 # unit or topic                       who                      claimed     note
