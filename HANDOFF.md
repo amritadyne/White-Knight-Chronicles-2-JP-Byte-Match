@@ -153,8 +153,9 @@ python tools/deltas.py build/nearmiss_check.log [N]  # near-misses grouped by in
 
 ## Conventions (same as the USA project)
 
-- Commits as WK2D (`WK2D <WK2D@users.noreply.github.com>`, set in this
-  repository's git config). Progress commits are titled
+- The maintainer's commits are authored as amritadyne (set in this
+  repository's git config; the first 16 commits, up to `40d92cc`, say WK2D,
+  after the USA project). Contributors commit as themselves. Progress commits are titled
   `N functions match: <what changed>`.
 - Every progress commit: run the pipeline to convergence, compare the matched
   set with the last commit (lost/gained), redraw the map, update the README
