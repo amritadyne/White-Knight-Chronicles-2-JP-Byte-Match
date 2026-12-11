@@ -8,8 +8,9 @@ _Last updated: 2026-12-11._
 ## What this is
 
 A matching decompilation of **White Knight Chronicles II**, Japanese release
-(白騎士物語 -光と闇の覚醒-, PS3, **BCJS30042**). The goal is C/C++ source that
-compiles, with the game's own compiler, to the exact bytes of the original
+(白騎士物語 -光と闇の覚醒-, PS3, **BCJS30042**), **version 1.15** (the final
+patch; the only target). The goal is C/C++ source that compiles, with the
+game's own compiler, to the exact bytes of the patched, decrypted
 `EBOOT.elf`. Progress is measured per function and drawn as the units map in
 the README.
 
@@ -159,4 +160,4 @@ python tools/source_paths.py    # source paths in the data -> the functions/unit
 - Text files are UTF-8 with LF line endings (`.gitattributes` enforces LF;
   shell scripts and the compiler sources break on CRLF).
 - The report is large; commit it compact. CI has no EBOOT: it only compiles
-  (`--compile-only`) and uploads the committed report as `BCJS30042_report`.
+  (`--compile-only`) and uploads the committed report as `BCJS30042_v1.15_report`.

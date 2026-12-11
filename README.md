@@ -1,9 +1,13 @@
-# White Knight Chronicles II (JP): Byte Match
+# White Knight Chronicles II (JP v1.15): Byte Match
 
 A **matching decompilation** of the Japanese release of White Knight
 Chronicles II (白騎士物語 -光と闇の覚醒-, PS3, **BCJS30042**): readable C and
 C++ source that, compiled with the same compiler Sony shipped to developers,
 produces **byte-for-byte the same machine code** as the game's own executable.
+
+**Target: version 1.15**, the final official patch (`EBOOT.BIN` after
+installing every update, 1.02 through 1.15). The disc release, 1.01, is not
+a target.
 
 This continues the work of
 [White-Knight-Chronicles-2-Byte-Match](https://github.com/WK2D/White-Knight-Chronicles-2-Byte-Match)

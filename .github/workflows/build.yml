@@ -33,5 +33,5 @@ jobs:
       - name: Upload progress report
         uses: actions/upload-artifact@v4
         with:
-          name: BCJS30042_report
+          name: BCJS30042_v1.15_report
           path: progress/report.json
