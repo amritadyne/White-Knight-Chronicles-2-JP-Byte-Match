@@ -1,0 +1,3 @@
+# name start end category
+# Inferred by tools/make_units.py: class names from RTTI, auto_* where no class
+# is known. Rename a unit to its source path once that is known.

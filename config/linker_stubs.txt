@@ -1,0 +1,2 @@
+# Linker-generated TOC-switching stubs: std r2,40(r1); addis r2,r2,hi; addi r2,r2,lo; b target.
+# No source produces them, so they are left out of the totals and of lifting.

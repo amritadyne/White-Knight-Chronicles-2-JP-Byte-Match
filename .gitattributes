@@ -1,0 +1,4 @@
+# LF everywhere: the shell scripts run in Linux containers, and the compiler
+# sources' configure breaks on CRLF.
+* text=auto eol=lf
+*.svg text eol=lf

@@ -1,0 +1,4 @@
+# Source files built with other compiler flags than the project's (-O2).
+# path-pattern flags...   (fnmatch patterns, relative to the repository root)
+#
+# The USA release is plain -O2; confirm the same for the JP executable.

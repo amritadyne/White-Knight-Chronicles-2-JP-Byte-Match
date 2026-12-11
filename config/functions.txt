@@ -1,0 +1,5 @@
+# address size   (functions in .text of the JP executable; sizes run to the next function.
+#                 Empty until the boundaries are found: see HANDOFF.md, "First steps".
+#                 Same conventions as the USA project: nop-only alignment padding is left out,
+#                 a lone "ld r2,40(r1)" joins the function before it, and exception-cleanup
+#                 tails and other descriptor-less pieces are merged into their function.)

@@ -1,0 +1,3 @@
+# address  compiled function symbol
+# Which function in src/ stands for which function of the original. The
+# symbol is the code entry symbol (".name") of the compiled object.

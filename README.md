@@ -1,0 +1,84 @@
+# White Knight Chronicles II (JP): Byte Match
+
+A **matching decompilation** of the Japanese release of White Knight
+Chronicles II (白騎士物語 -光と闇の覚醒-, PS3, **BCJS30042**): readable C and
+C++ source that, compiled with the same compiler Sony shipped to developers,
+produces **byte-for-byte the same machine code** as the game's own executable.
+
+This continues the work of
+[White-Knight-Chronicles-2-Byte-Match](https://github.com/WK2D/White-Knight-Chronicles-2-Byte-Match)
+(USA, BLUS30784) on the Japanese version, for long-term support. It uses the
+same compiler, tools, layout and workflow; only the executable, and so every
+address, is different.
+
+<sub>A progress map (one square per unit of the game's code, filling in green
+as its functions match) appears here once the first check has run:
+`python tools/progress_map.py` draws `progress/map.svg` from
+`progress/report.json`.</sub>
+
+## Status
+
+- **Compiler:** carried over from the USA project: Sony's PPU GCC
+  `4.1.1 (SDK310, $Rev: 3320 $)`, rebuilt from its published GPL source by
+  [`tools/build_compiler.sh`](tools/build_compiler.sh). Still to be confirmed
+  against the JP executable (its build may use another SDK revision).
+- **Compiler flags:** `-O2`, as in the USA release; to be confirmed.
+- **Executable:** not in place yet. The target version (disc v01.00 or a
+  patched EBOOT, up to v01.15) and its SHA-1 are still to be decided; see
+  [orig/README.md](orig/README.md).
+- **Code:** 0 functions matched. The function list and units have not been
+  built for this executable yet.
+
+See [HANDOFF.md](HANDOFF.md) for the first steps.
+
+## Getting started
+
+You need Docker, Python 3 and your own copy of the game.
+
+1. Copy your decrypted executable to `orig/EBOOT.elf` (see
+   [orig/README.md](orig/README.md); the tools check its SHA-1).
+2. Build the compiler once: `sh tools/build_compiler.sh` (about ten minutes).
+3. Check everything: `python tools/check.py -v`. This compiles `src/`, compares
+   each mapped function with the original, and writes `progress/report.json`.
+4. Redraw the map: `python tools/progress_map.py`.
+
+To re-infer units: `python tools/classes.py`, then `python tools/make_units.py`.
+
+## Matching a function
+
+1. Pick a function from [config/functions.txt](config/functions.txt) and read
+   its original code (`ppu-lv2-objdump -D --start-address=… orig/EBOOT.elf`).
+2. Write it in the `src/` file of its unit.
+3. Add its address and compiled symbol (`.name`) to
+   [config/symbols.txt](config/symbols.txt).
+4. Run `python tools/check.py -v` until it says `MATCH`.
+
+The checker masks only the fields a linker fills in: call and branch targets
+to other functions and 16-bit address or TOC offsets. Everything else, every
+register and every instruction, has to be identical.
+
+## Layout
+
+| Path | What it holds |
+| --- | --- |
+| `src/` | Decompiled source, one file per unit |
+| `include/` | Shared headers |
+| `config/functions.txt` | Every function's address and size in the original `.text` |
+| `config/units.txt` | Unit boundaries (inferred; edit freely) |
+| `config/symbols.txt` | Which compiled function stands for which original address |
+| `progress/` | The objdiff-format progress report and the map drawn from it |
+| `tools/` | Compiler build, checker, class and unit inference, bulk generator, lifter, map scripts |
+| `tools/common.py` | The executable's binary facts (SHA-1, `.text`, OPD, ...): set these first |
+| `src/gen/` | Generated small functions, one file per unit |
+| `src/lift/` | Functions lifted to C from the machine code, one file per unit |
+| `src/perm/` | Lifted functions that match once their statements are reordered |
+| `src/cls/` | Constructors written as C++ classes (`tools/classgen.py`) |
+| [`HANDOFF.md`](HANDOFF.md) | State, workflow and pitfalls for whoever picks this up next |
+| [`docs/usa-handoff.md`](docs/usa-handoff.md) | The USA project's handoff: techniques and pitfalls learned there |
+| `orig/` | Your own game files (never committed) |
+
+## Legal
+
+This repository contains no game code, data or assets. You need your own copy
+of the game. GCC and binutils are GPL software; the compiler is built from
+Sony's published GPL source package.
