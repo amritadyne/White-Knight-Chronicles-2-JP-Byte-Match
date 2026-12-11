@@ -2,3 +2,6 @@
 # path-pattern flags...   (fnmatch patterns, relative to the repository root)
 #
 # The USA release is plain -O2; confirm the same for the JP executable.
+# Ported from the USA project with its override: fn_004b32e8 there matched
+# first with -fno-ivopts and has no natural -O2 form yet.
+src/usa/game/CPostEffectManager.cpp -O2 -fno-ivopts

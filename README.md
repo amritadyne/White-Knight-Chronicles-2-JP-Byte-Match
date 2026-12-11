@@ -30,8 +30,15 @@ redrawn from `progress/report.json` with every progress update.</sub>
   `/project/PS3/shirokishi/program(jpn2)/`. See [orig/README.md](orig/README.md).
 - **Code:** 50,094 functions in 16.4 MB of PowerPC code (not counting 2,653
   linker stubs), found by [`tools/find_functions.py`](tools/find_functions.py).
-  **8,411 match** (0.55% of the code), all small functions written by
-  [`tools/gen_simple.py`](tools/gen_simple.py) from their instruction shape.
+  **19,023 match** (4.82% of the code; 540 units complete):
+  - 8,411 small functions written by [`tools/gen_simple.py`](tools/gen_simple.py)
+    from their instruction shape;
+  - 8,667 lifted to C from their machine code by [`tools/lift.py`](tools/lift.py);
+  - 1,945 ported from the USA project by [`tools/port_usa.py`](tools/port_usa.py):
+    its source compiled and compared with every JP function (including
+    hand-matched USA functions).
+
+  Every one is verified byte for byte like any other.
 - **Units:** 4,567, inferred by [`tools/make_units.py`](tools/make_units.py)
   (3,397 named after RTTI classes).
 
@@ -79,6 +86,7 @@ register and every instruction, has to be identical.
 | `src/lift/` | Functions lifted to C from the machine code, one file per unit |
 | `src/perm/` | Lifted functions that match once their statements are reordered |
 | `src/cls/` | Constructors written as C++ classes (`tools/classgen.py`) |
+| `src/usa/` | USA project source whose functions compile to JP functions (`tools/port_usa.py`, mapped in `config/symbols_usa.txt`) |
 | [`HANDOFF.md`](HANDOFF.md) | State, workflow and pitfalls for whoever picks this up next |
 | [`docs/usa-handoff.md`](docs/usa-handoff.md) | The USA project's handoff: techniques and pitfalls learned there |
 | `orig/` | Your own game files (never committed) |

@@ -24,9 +24,24 @@ tools.
 
 ## Current state
 
-- Matched: **8,411 of 50,094 functions** (0.55% of code), all from
-  `tools/gen_simple.py` (`src/gen/`, 8,458 generated, 47 pruned). The lifter,
-  permuter and classgen have not been run yet.
+- Matched: **19,023 of 50,094 functions** (4.82% of code, 540 of 4,567
+  units complete), compared with 19,256 in the USA project:
+  - `tools/gen_simple.py`: 8,411 (`src/gen/`, 8,458 generated, 47 pruned);
+  - `tools/lift_all.sh`: 17,078 in total after it (converged in 5 rounds);
+  - `tools/port_usa.py`: 1,945 more (`src/usa/`, `config/symbols_usa.txt`),
+    including the USA project's hand-matched `src/game/` files.
+  `permute_all.sh` (permute.py, classgen.py) has not been run yet.
+- `tools/port_usa.py` (new): clones of the USA repository go in
+  `build/usa-repo`. It renames every `fn_<USA address>` to `u_<USA address>`,
+  compiles all USA sources in `build/usa/` (never `build/obj`, which
+  check.py owns), and compares each function with every JP function of the
+  same size not already matched. Run before the lifter, it found 6,221 USA
+  functions equal to exactly one JP function and 13,315 equal to several;
+  after the lifter, the lifter covers most of those, and 1,945 remain. A
+  function equal to several JP functions (identical small ones) goes to the
+  free candidate nearest the position predicted from the closest unique
+  match by USA address: the bytes are the same either way. Rerun it after
+  each pipeline run; it only adds what nothing else matched.
 - Compiler proven: the rebuilt GCC matches the JP code byte for byte.
 - `tools/common.py` binary facts are set (SHA-1, `.text`, `.opd`,
   `_Unwind_Resume`).
@@ -58,11 +73,15 @@ tools.
    from frameless tails, is `__cxa_call_unexpected` (it reads the exception
    header's handler fields).
 5. ~~**Units.**~~ Done 2026-12-11.
-6. **Bulk matching:** `gen_simple` done. Next: `sh tools/lift_all.sh python`, then `sh tools/permute_all.sh`
-   (see the workflow below), `python tools/progress_map.py`, update README
-   and this file, commit.
-7. Port the six hand-matched USA functions (`src/game/` there) where the JP
-   code has the same functions.
+6. **Bulk matching:** `gen_simple`, `lift_all` and `port_usa` done. Next:
+   `sh tools/permute_all.sh python` (about 45 minutes), then
+   `python tools/port_usa.py --write` again, `python tools/check.py -v`,
+   `python tools/progress_map.py`, update README and this file, commit.
+7. ~~Port the hand-matched USA functions.~~ Done by `port_usa.py`
+   (`src/usa/game/`; `CPostEffectManager.cpp` keeps its `-fno-ivopts`
+   override in `config/flags.txt`).
+8. On Windows pass `python` to the shell pipelines (`sh tools/lift_all.sh
+   python`): their default `python3` is the Microsoft Store stub there.
 
 ## Environment
 
@@ -97,6 +116,8 @@ python tools/classgen.py        # constructors as C++ classes -> src/cls/, confi
 python tools/permute.py LOG     # other statement orders and if/else inversions -> src/perm/
 python tools/lift.py --one ADDR # print one lifted function (and why it failed, if it did)
 python tools/try.py FILE [-d]   # compile one file and compare its fn_<addr> functions
+python tools/find_functions.py [--write]  # function starts and sizes -> config/functions.txt, linker_stubs.txt
+python tools/port_usa.py [--write]  # USA source that compiles to JP functions -> src/usa/, config/symbols_usa.txt
 ```
 
 ## Binary facts
