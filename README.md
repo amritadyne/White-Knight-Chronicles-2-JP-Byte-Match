@@ -68,12 +68,14 @@ To re-infer units: `python tools/classes.py`, then `python tools/make_units.py`.
 
 ## Matching a function
 
-1. Pick a function from [config/functions.txt](config/functions.txt) and read
-   its original code (`ppu-lv2-objdump -D --start-address=… orig/EBOOT.elf`).
-2. Write it in the `src/` file of its unit.
-3. Add its address and compiled symbol (`.name`) to
-   [config/symbols.txt](config/symbols.txt).
-4. Run `python tools/check.py -v` until it says `MATCH`.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for setup on Windows and Linux, the
+hand-matching loop (`tools/lift.py --one`, `tools/try.py -d`) and where
+hand-written code goes (`src/game/`). In short:
+
+1. Pick a function that does not match yet (`build/check.log` after a check).
+2. Write it as `fn_<address>` in `src/game/<unit>.cpp`, starting from
+   `python tools/lift.py --one <address>`.
+3. Run `python tools/try.py src/game/<unit>.cpp -d` until it says `MATCH`.
 
 The checker masks only the fields a linker fills in: call and branch targets
 to other functions and 16-bit address or TOC offsets. Everything else, every
@@ -84,6 +86,7 @@ register and every instruction, has to be identical.
 | Path | What it holds |
 | --- | --- |
 | `src/` | Decompiled source, one file per unit |
+| `src/game/` | Hand-matched source (never regenerated) |
 | `include/` | Shared headers |
 | `config/functions.txt` | Every function's address and size in the original `.text` |
 | `config/units.txt` | Unit boundaries (inferred; edit freely) |
