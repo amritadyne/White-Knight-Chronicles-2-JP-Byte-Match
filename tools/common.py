@@ -8,8 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ORIG = ROOT / 'orig' / 'EBOOT.elf'
 # --- Binary facts of the target executable -----------------------------------
-# White Knight Chronicles II, Japan (BCJS30042). Everything below depends on
-# the exact EBOOT being matched; fill it in once the decrypted ELF is in orig/.
+# White Knight Chronicles II, Japan (BCJS30042) v01.01, the disc release.
+# Everything below depends on
+# the exact EBOOT being matched; python tools/elf_facts.py prints the values.
 # The values from the USA project (BLUS30784 v01.00) are kept in comments for
 # reference only: the JP executable has its own addresses.
 ORIG_SHA1 = None          # SHA-1 of orig/EBOOT.elf      (USA: 92198149c562c676815acb560e7b9861b894abd6)

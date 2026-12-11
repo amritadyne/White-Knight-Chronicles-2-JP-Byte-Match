@@ -33,14 +33,14 @@ tools.
 
 ## First steps (once the game data is here)
 
-1. **Pick the target version.** The disc's v01.00 or a patched EBOOT (the
-   official patches, `JP9000-BCJS30042_00-PATCH....pkg`, run to v01.15).
-   Decrypt `EBOOT.BIN` to `orig/EBOOT.elf`, then record its SHA-1 in
-   `tools/common.py` and `orig/README.md`.
-2. **Binary facts.** From the ELF's section headers (or the program headers
-   and OPD scan): `.text` range, `.opd` address and size, the TOC base(s).
-   Set `TEXT` and `OPD` in `tools/common.py`; fill the Binary facts table
-   below.
+1. **Executable.** The target is the disc's **v01.01** (decided
+   2026-12-11; the patches in `WKC2 JP patches/` start from it). Decrypt its
+   `EBOOT.BIN` to `orig/EBOOT.elf`.
+2. **Binary facts.** `python tools/elf_facts.py` prints the SHA-1, sections,
+   `.text` and `.opd` ranges, TOC bases and the compiler's `.comment`
+   strings, with ready-to-paste lines for `tools/common.py`. Set `ORIG_SHA1`,
+   `TEXT` and `OPD` there and in `orig/README.md`; fill the Binary facts
+   table below.
 3. **Confirm the compiler.** Check the `.comment` section / version strings
    for the GCC build (`4.1.1 (SDK310, $Rev: 3320 $)` in the USA release). If
    the SDK differs, adjust `tools/build_compiler.sh`. Then build it and match
@@ -74,6 +74,7 @@ tools.
 ## Workflow
 
 ```sh
+python tools/elf_facts.py       # SHA-1, sections, .text/.opd, TOC bases, .comment of orig/EBOOT.elf
 python tools/check.py -v        # compile src/, compare with orig/EBOOT.elf, write progress/report.json
 python tools/progress_map.py    # redraw progress/map.svg (the README map)
 python tools/classes.py         # RTTI classes -> build/classes.json, build/vtables.json
@@ -97,7 +98,7 @@ python tools/try.py FILE [-d]   # compile one file and compare its fn_<addr> fun
 | Item | Value |
 | --- | --- |
 | Title | BCJS30042 |
-| Version | to be decided |
+| Version | v01.01 (disc release) |
 | `.text` | to be found |
 | Functions | to be found |
 | OPD (function descriptors) | to be found |

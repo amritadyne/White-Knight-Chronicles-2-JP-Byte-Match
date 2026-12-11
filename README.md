@@ -23,9 +23,8 @@ as its functions match) appears here once the first check has run:
   [`tools/build_compiler.sh`](tools/build_compiler.sh). Still to be confirmed
   against the JP executable (its build may use another SDK revision).
 - **Compiler flags:** `-O2`, as in the USA release; to be confirmed.
-- **Executable:** not in place yet. The target version (disc v01.00 or a
-  patched EBOOT, up to v01.15) and its SHA-1 are still to be decided; see
-  [orig/README.md](orig/README.md).
+- **Executable:** BCJS30042 **v01.01** (the disc release); not in place yet.
+  See [orig/README.md](orig/README.md).
 - **Code:** 0 functions matched. The function list and units have not been
   built for this executable yet.
 
