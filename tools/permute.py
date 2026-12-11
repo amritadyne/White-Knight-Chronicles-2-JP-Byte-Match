@@ -136,6 +136,138 @@ def flips(code):
     return out
 
 
+def early_returns(lines):
+    """[(if line, closing line, end of rest)] for every 'if (c) { ...; return; }'
+    with no else, followed by the rest of its enclosing block."""
+    out = []
+    for i, line in enumerate(lines):
+        m = re.match(r'^(\s*)if \((.*)\) \{$', line)
+        if not m or len(m.group(1)) < 4:
+            continue
+        pad = m.group(1)
+        end = next((j for j in range(i + 1, len(lines)) if lines[j].startswith(pad + '}')), None)
+        if end is None or lines[end] != pad + '}' or not re.match(r'^\s*return\b.*;$', lines[end - 1]) \
+                or len(lines[end - 1]) - len(lines[end - 1].lstrip()) != len(pad) + 4:
+            continue
+        outer = pad[:-4] + '}'
+        stop = next((j for j in range(end + 1, len(lines)) if lines[j].startswith(outer)), None)
+        if stop is None or lines[stop] != outer or stop == end + 1:
+            continue
+        if any(len(l) - len(l.lstrip()) < len(pad) for l in lines[end + 1:stop] if l.strip()):
+            continue
+        out.append((i, end, stop))
+    return out
+
+
+def unreturn(lines, block):
+    """if (c) { A; return; } B  ->  if (!(c)) { B } else { A; return; }:
+    GCC lays out the then-branch of the source first, so an early return
+    and an if/else give different code."""
+    i, end, stop = block
+    m = re.match(r'^(\s*)if \((.*)\) \{$', lines[i])
+    pad, cond = m.group(1), m.group(2)
+    rest = ['    ' + l if l.strip() else l for l in lines[end + 1:stop]]
+    return lines[:i] + [f'{pad}if (!({cond})) {{'] + rest + [f'{pad}}} else {{'] + lines[i + 1:end] \
+        + [f'{pad}}}'] + lines[stop:]
+
+
+def tail_flips(code):
+    """The code with each early-return if turned into an if/else, one at a
+    time (outermost first) and all together."""
+    lines = code.split('\n')
+    blocks = early_returns(lines)
+    out = ['\n'.join(unreturn(lines, b)) for b in blocks]
+    new = lines
+    for _ in range(8):
+        found = early_returns(new)
+        if not found:
+            break
+        new = unreturn(new, found[0])
+    if len(blocks) > 1:
+        out.append('\n'.join(new))
+    return out
+
+
+def int_params(code):
+    """The code with each pointer parameter taken as an int and cast on
+    entry, one at a time and all together: the original then zero-extends
+    it (clrldi rN,rN,32) before its first use as an address."""
+    m = re.match(r'^(.*?\w+\()(.*?)(\) \{)$', code.split('\n', 1)[0])
+    if not m or not m.group(2) or m.group(2) == 'void':
+        return []
+    params = [s.strip() for s in m.group(2).split(',')]
+    pointers = [k for k, s in enumerate(params) if re.fullmatch(r'[\w ]+\*+ ?a\d+', s)]
+    def rewrite(ks):
+        ps, casts = list(params), []
+        for k in ks:
+            ptype, name = re.fullmatch(r'([\w ]+\*+) ?(a\d+)', params[k]).groups()
+            ps[k] = f'int {name}_'
+            casts.append(f'    {ptype} {name} = ({ptype}){name}_;')
+        first, rest = code.split('\n', 1)
+        return '\n'.join([m.group(1) + ', '.join(ps) + m.group(3)] + casts + [rest])
+    out = [rewrite([k]) for k in pointers]
+    if len(pointers) > 1:
+        out.append(rewrite(pointers))
+    return out
+
+
+def guarded(lines, i):
+    """(pad, condition, body lines, index after the block) for the if at
+    line i with no else, with the call assigned to its tested temporary just
+    before folded into the condition when nothing else reads it; or None."""
+    m = re.match(r'^(\s*)if \((.*)\) \{$', lines[i])
+    if not m:
+        return None
+    pad, cond = m.groups()
+    end = next((j for j in range(i + 1, len(lines)) if lines[j].startswith(pad + '}')), None)
+    if end is None or lines[end] != pad + '}':
+        return None
+    return pad, cond, lines[i + 1:end], end + 1
+
+
+def merge_ors(code):
+    """if (a) { S } if (b) { S }  ->  if (a || b) { S }: GCC compiles a
+    short-circuit || to the same two tests but one shared body."""
+    lines = code.split('\n')
+    text = code
+    def folded(k):
+        """(condition, first line) of the if at k, folding 'tN = call;' before it."""
+        g = guarded(lines, k)
+        if g is None:
+            return None
+        pad, cond, body, nxt = g
+        start = k
+        a = re.match(r'^\s*(t\d+) = (.*);$', lines[k - 1]) if k else None
+        if a and len(re.findall(rf'\b{a.group(1)}\b', text)) == 2 + text.count(f' {a.group(1)};') \
+                and re.search(rf'\b{a.group(1)}\b', cond):
+            cond = re.sub(rf'\b{a.group(1)}\b', lambda _: f'({a.group(2)})', cond)
+            start = k - 1
+        return pad, cond, body, nxt, start
+    out, i, changed = [], 0, False
+    while i < len(lines):
+        f = folded(i) if re.match(r'^\s*if \(', lines[i]) else None
+        if f is None:
+            out.append(lines[i]); i += 1
+            continue
+        pad, cond, body, nxt, start = f
+        conds = [cond]
+        while True:
+            j = nxt
+            if j < len(lines) and re.match(r'^\s*t\d+ = ', lines[j]) and j + 1 < len(lines):
+                j += 1
+            g = folded(j) if j < len(lines) and re.match(r'^\s*if \(', lines[j]) else None
+            if g is None or g[0] != pad or g[2] != body or g[4] != nxt:
+                break
+            conds.append(g[1]); nxt = g[3]
+        if start < i:
+            out.pop()
+        if len(conds) > 1:
+            changed = True
+        out += [f'{pad}if ({" || ".join(f"({c})" for c in conds)}) {{'] + body + [f'{pad}}}']
+        i = nxt
+    return ['\n'.join(out)] if changed else []
+
+
 SWAP = {' == ': ' == ', ' != ': ' != ', ' < ': ' > ', ' > ': ' < ', ' <= ': ' >= ', ' >= ': ' <= '}
 
 
@@ -257,11 +389,17 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in pointer_tests(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:8]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
     return list(dict.fromkeys(extras + reorders(code)))
+
+
+def defined_globals(decls):
+    """The declarations with each typed extern global (extern T g_...;)
+    turned into a definition in this file."""
+    return [re.sub(r'^extern (?!char )(\S.*\bg_[0-9a-f]{8}_\d+;)$', r'\1', d) for d in decls]
 
 
 def main():
@@ -289,11 +427,18 @@ def main():
         if result is None:
             continue
         decls, code, calls = result
-        for k, variant in enumerate(cheap_variants(code) if big else variants(code)):
+        forms = [(decls, v) for v in (cheap_variants(code) if big else variants(code))]
+        # Globals defined in this file: GCC then reaches every member from the
+        # one TOC slot of the object (section anchors), as the original does
+        # for a file's own data; an extern member's address gets a slot of its own.
+        defined = defined_globals(decls)
+        if defined != decls and not big:
+            forms += [(defined, v) for v in [code] + tail_flips(code) + flips(code)]
+        for k, (form_decls, variant) in enumerate(forms):
             path = WORK / f'{address:08x}_{k}.cpp'
-            path.write_text(file_text([], calls, [(address, decls, variant)]), encoding='utf-8', newline='\n')
+            path.write_text(file_text([], calls, [(address, form_decls, variant)]), encoding='utf-8', newline='\n')
             jobs.append(path)
-            info[path] = (address, decls, variant, calls)
+            info[path] = (address, form_decls, variant, calls)
     print(f'{len(jobs)} variants of {len({i[0] for i in info.values()})} functions')
     if not jobs:
         return

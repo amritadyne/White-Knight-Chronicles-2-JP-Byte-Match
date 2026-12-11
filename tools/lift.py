@@ -293,6 +293,7 @@ class Lifter:
         self.outlined_regions = {}        # loop header -> [(start, end)] of its out-of-line blocks
         self.stmts, self.calls, self.globals = [], {}, {}
         self.fresh = set()
+        self.compared = set()             # argument registers last read by a compare (not arguments)
         self.cr = {}                      # condition field -> (lhs, rhs, 'signed'|'unsigned'|'pointer')
         self.ctr = None                   # value moved to CTR (mtctr)
         self.ffresh = set()               # float argument registers written since the last call
@@ -469,6 +470,7 @@ class Lifter:
 
     def set(self, r, v):
         self.gpr[r] = v
+        self.compared.discard(r)
         if 3 <= r <= 10:
             self.fresh.add(r)
             self.bfresh.add(r)
@@ -1412,6 +1414,7 @@ class Lifter:
             l64 = (w >> 21) & 1
             crf = (w >> 23) & 7
             v = self.reg(ra)
+            self.compared.add(ra)
             if op == 10:
                 self.cr[crf] = (v, str(w & 0xFFFF), 'pointer' if l64 else 'unsigned')
             else:
@@ -1424,6 +1427,7 @@ class Lifter:
             crf = (w >> 23) & 7
             kind = 'pointer' if l64 else ('signed' if ((w >> 1) & 0x3FF) == 0 else 'unsigned')
             self.cr[crf] = (self.reg(ra), self.reg(rb), kind)
+            self.compared |= {ra, rb}
             return
         if op == 15 and ra != 0:                                     # addis rD,rA,imm
             base = self.reg(ra)
@@ -1872,7 +1876,9 @@ class Lifter:
         # set since the last loop (an argument the callee ignores, like a
         # trailing 0, is still passed); values left over from a loop are not.
         last = max(first - 1, 2 + nint)
-        extend = gfresh & self.bfresh if complete else gfresh
+        # A register the caller last used in a compare holds a compared value
+        # (r4 = 65535; cmpw r9,r4), not an argument the callee ignores.
+        extend = (gfresh & self.bfresh if complete else gfresh) - self.compared
         while last + 1 in extend:
             last += 1
         # A filled register whose value is part of another argument is the

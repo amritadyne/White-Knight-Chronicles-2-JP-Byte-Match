@@ -4,6 +4,7 @@
 
 extern "C" {
 
+int fn_00bc97e0(void*, u32, int, void*, void*, void*, float);
 
 struct unk_008f442c_a0_28;
 struct unk_008f442c_a0_28 {
@@ -19,6 +20,30 @@ int fn_008f442c(unk_008f442c_a0* a0, int a1, int a2) {
         a0->f_28->f_10fc = (u8)(1);
     }
     return (int)(1);
+}
+
+struct unk_008f474c_a0 {
+    char pad_0[194];
+    u8 f_c2;
+    char pad_c3[1];
+    u8 f_c4;
+    char pad_c5[3];
+    u8 f_c8;
+};
+struct unk_008f474c_a2 {
+    char pad_0[404];
+    u32 f_194;
+};
+int fn_008f474c(unk_008f474c_a0* a0, int a1, unk_008f474c_a2* a2) {
+    int t0;
+    int v0;
+    if ((int)(a2) != (int)(0)) {
+        t0 = fn_00bc97e0((void*)(a2), (u32)(a2->f_194), (int)(2), (void*)((&a0->f_c8)), (void*)((&a0->f_c2)), (void*)((&a0->f_c4)), (float)(1.0f));
+        v0 = (int)(3);
+    } else {
+        v0 = (int)(1);
+    }
+    return (int)(v0);
 }
 
 }

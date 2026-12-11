@@ -90,18 +90,23 @@ def compile_all(sources):
         driver = 'gcc' if src.endswith('.c') else 'g++'
         flags = next((f for pattern, f in overrides if fnmatch.fnmatch(src, pattern)), CFLAGS)
         lines.append(f'{tools}/bin/ppu-lv2-{driver} {src} {obj} {",".join(flags)}' + '\n')
-    (BUILD / 'jobs.txt').write_text(''.join(lines), newline='\n')
+    # Per process: a manual tools/try.py run during a pipeline run must not
+    # overwrite the pipeline's job list.
+    tag = os.getpid()
+    (BUILD / f'jobs_{tag}.txt').write_text(''.join(lines), newline='\n')
     one = (f'"$0" -B{tools}/libexec/gcc/ppu-lv2/4.1.1/ -B{tools}/bin/ppu-lv2- $(echo "$3" | tr , " ") -Iinclude '
            '-c "$1" -o "$2" 2> "$2.log" || echo FAILED "$1"')
-    script = ['#!/bin/sh', f"xargs -P \"$(nproc)\" -n 4 sh -c '{one}' < build/jobs.txt"]
-    (BUILD / 'compile.sh').write_text('\n'.join(script) + '\n', newline='\n')
+    script = ['#!/bin/sh', f"xargs -P \"$(nproc)\" -n 4 sh -c '{one}' < build/jobs_{tag}.txt"]
+    (BUILD / f'compile_{tag}.sh').write_text('\n'.join(script) + '\n', newline='\n')
     if os.name == 'nt':
         cmd = ['docker', 'run', '--rm', '-v', f'{COMPILER}:/c:ro', '-v', f'{ROOT}:/w', '-w', '/w',
-               os.environ.get('WKC2_CC_IMAGE', 'ubuntu:14.04'), 'sh', 'build/compile.sh']
+               os.environ.get('WKC2_CC_IMAGE', 'ubuntu:14.04'), 'sh', f'build/compile_{tag}.sh']
     else:
-        cmd = ['sh', 'build/compile.sh']
+        cmd = ['sh', f'build/compile_{tag}.sh']
     out = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
                          env=dict(os.environ, MSYS_NO_PATHCONV='1'))
+    for f in (BUILD / f'jobs_{tag}.txt', BUILD / f'compile_{tag}.sh'):
+        f.unlink(missing_ok=True)
     failed = {line.split(' ', 1)[1] for line in out.stdout.splitlines() if line.startswith('FAILED ')}
     for src in sources:
         # Parallel jobs can interleave their FAILED lines, so a missing object counts too.

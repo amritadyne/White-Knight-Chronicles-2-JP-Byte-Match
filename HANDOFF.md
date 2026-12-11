@@ -28,14 +28,35 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **19,823 of 51,929 functions** (4.90% of code, 571 of 4,662
+- Matched: **20,493 of 51,929 functions** (5.46% of code, 601 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
-  - `tools/lift_all.sh`: 17,631 in total after it;
-  - `permute_all.sh`: `permute.py` matched 2,140 in another statement order
-    (`src/perm/`, 241,656 variants of 13,562 near-misses), `classgen.py` 89
-    constructors (`src/cls/`); 19,809 after the final lifter rounds;
-  - `tools/port_usa.py`: 14 (`src/usa/`, `config/symbols_usa.txt`).
+  - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
+    permuted and class files);
+  - `permute_all.sh`: `permute.py` 3,102 in all (`src/perm/`; the
+    2026-12-11 research run added 962 from 280,187 variants of 12,806
+    near-misses), `classgen.py` 89 constructors (`src/cls/`); 20,493 after
+    the final lifter rounds;
+  - `tools/port_usa.py`: 13 (`src/usa/`, `config/symbols_usa.txt`).
+- Lifter research, 2026-12-11 (19,823 -> 20,493, nothing lost). Found with
+  `tools/deltas.py` (near-misses grouped by instruction difference) and
+  solved one example each with `tools/lift_try.py`:
+  - `lift.py`: a register the caller last read in a compare is not an extra
+    call argument (r4 = 65535; cmpw r9,r4 before a call to a function that
+    reads no arguments). One 168-byte shape had 572 copies with this.
+  - `permute.py` variants: an early return `if (c) { A; return; } B` as
+    `if (!(c)) { B } else { A }` (`tail_flips`); globals defined in the file
+    instead of `extern` (`defined_globals`: the original reaches members
+    from one TOC slot plus offsets, section anchors); pointer parameters
+    taken as `int` and cast on entry (`int_params`: the original has
+    `clrldi rN,rN,32` first); adjacent ifs with identical bodies merged into
+    one `if (a || b)` (`merge_ors`).
+  - `check.py`: each compile run has its own job list, so `try.py` can run
+    beside a pipeline (a shared `build/jobs.txt` once broke a run).
+  Next groups to look at: `python tools/deltas.py` on a fresh unpruned
+  check; the largest remaining one was 4,971 near-misses first differing at
+  a register save (`std`), mostly address arithmetic GCC schedules
+  differently (e.g. `fn_00010848`: members of a sub-object at 0x10000+).
 - `tools/port_usa.py` (new): clones of the USA repository go in
   `build/usa-repo`. It renames every `fn_<USA address>` to `u_<USA address>`,
   compiles all USA sources in `build/usa/` (never `build/obj`, which

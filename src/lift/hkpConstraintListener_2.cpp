@@ -15,4 +15,26 @@ void fn_00f01250(unk_00f01250_a0* a0) {
     fn_00bc8190((void*)(a0));
 }
 
+struct unk_00f013f4_a0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10(void*);
+    virtual void vf11(void*);
+};
+void fn_00f013f4(unk_00f013f4_a0* a0, void* a1, int a2) {
+    if ((int)((int)(signed char)(a2)) != (int)(0)) {
+        a0->vf11((void*)(a1));
+        return;
+    }
+    a0->vf10((void*)(a1));
+}
+
 }
