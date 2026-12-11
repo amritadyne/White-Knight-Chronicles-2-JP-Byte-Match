@@ -17,12 +17,11 @@ work for hours without supervision and without breaking things.
 3. **Respect claims.** `git pull`, then read
    [config/claims.txt](config/claims.txt). Don't work on a unit or tool
    topic claimed there unless the claim is expired (older than 14 days, no
-   commit from its claimant since). Before starting, add your own claim
-   (`agent:<the human's name>`), and commit and push that line on its own if
-   the human allows pushing; otherwise tell the human what to claim. Choose
-   the claim's scope as the unit you will hand-match, or the tool pattern
-   you will research (e.g. `permute.py: || merges`). Remove your line when
-   done.
+   commit from its claimant since). You may start right away: adding your
+   own claim (`agent:<the human's name>`, scoped to the unit you will
+   hand-match or the tool pattern you will research) is optional, and it
+   does not need to be pushed first. Include it in your commits if the work
+   will take a while.
 4. Find the baseline: `tail -1 build/check.log`, or run
    `python tools/check.py -v > build/check.log` (a few minutes). Every claim
    of progress is measured against this number.
@@ -114,7 +113,7 @@ HANDOFF.md, rather than looping.
 
 ## Finishing a piece of work
 
-- Remove your line from `config/claims.txt`.
+- Remove your line from `config/claims.txt`, if you added one.
 - Update the numbers and the "Current state" section of HANDOFF.md and the
   README status, so the next agent starts from the truth. Add what you
   learned (patterns that worked, ones that didn't) to HANDOFF.md.
