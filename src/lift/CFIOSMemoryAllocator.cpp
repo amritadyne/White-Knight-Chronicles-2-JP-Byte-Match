@@ -4,16 +4,16 @@
 
 extern "C" {
 
-void* fn_00b1f4f0(void*);
-void fn_00b1f500(void*, int);
+void* fn_00bc35a0(void*);
+void fn_00bc35b0(void*, int);
 
-int fn_00036da4(int a0, void* a1, int a2) {
+int fn_00036de0(int a0, void* a1, int a2) {
     void* t0;
     if ((int)(a2) != (int)(1)) {
         return (int)((int)2147550978);
     }
-    t0 = fn_00b1f4f0((void*)(a1));
-    fn_00b1f500((void*)(t0), (int)(0));
+    t0 = fn_00bc35a0((void*)(a1));
+    fn_00bc35b0((void*)(t0), (int)(0));
     return (int)((int)2147550995);
 }
 

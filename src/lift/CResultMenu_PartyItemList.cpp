@@ -4,29 +4,110 @@
 
 extern "C" {
 
+static void __attribute__((noinline)) stub_008c5564(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_008c5824(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+void* fn_00bc9cb0(u32, u32, int);
 
-struct unk_00829c60_a0 {
+struct unk_008c5088_gm60dc;
+struct unk_008c5088_gm60dc_0;
+struct unk_008c5088_gm60dc_0_6c;
+struct unk_008c5088_gm60dc_0_6c_8;
+struct unk_008c5088_gm60dc {
+    unk_008c5088_gm60dc_0* f_0;
+};
+struct unk_008c5088_gm60dc_0 {
+    char pad_0[108];
+    unk_008c5088_gm60dc_0_6c* f_6c;
+};
+struct unk_008c5088_gm60dc_0_6c {
+    char pad_0[8];
+    unk_008c5088_gm60dc_0_6c_8* f_8;
+};
+struct unk_008c5088_gm60dc_0_6c_8 {
+    char pad_0[76];
+    u32 f_4c;
+};
+struct unk_008c5088_a0 {
+    u32 f_0;
+};
+struct unk_008c5088_a1 {
+    u32 f_0;
+};
+extern unk_008c5088_gm60dc g_008c5088_0;
+int fn_008c5088(unk_008c5088_a0* a0, unk_008c5088_a1* a1) {
+    void* t0;
+    void* t1;
+    u32 v0;
+    int v1;
+    int v2;
+    v0 = (u32)((&g_008c5088_0)->f_0->f_6c->f_8->f_4c);
+    t0 = fn_00bc9cb0((u32)(v0), (u32)(a0->f_0), (int)(1));
+    t1 = fn_00bc9cb0((u32)(v0), (u32)(a1->f_0), (int)(1));
+    if ((int)(t0) != (int)(0)) {
+        if ((int)(t1) != (int)(0)) {
+            v1 = (int)((int)(FIELD(u16, t0, 10)) - (int)(FIELD(u16, t1, 10)));
+        } else {
+            v1 = (int)(0);
+        }
+        v2 = (int)(v1);
+    } else {
+        v2 = (int)(0);
+    }
+    return (int)(v2);
+}
+
+struct unk_008c5824_gm60e0;
+struct unk_008c5824_gm60e0 {
+    char pad_0[4];
+    u32 f_4;
+};
+struct unk_008c5824_a0 {
+    u32 f_0;
+    char pad_4[4];
+    u32 f_8;
+};
+extern unk_008c5824_gm60e0 g_008c5824_0;
+void fn_008c5824(unk_008c5824_a0* a0) {
+    a0->f_0 = (u32)(0);
+    a0->f_8 = (u32)(0);
+    (&g_008c5824_0)->f_4 = (u32)(0);
+    stub_008c5564((void*)(a0));
+}
+
+void fn_008c5840(int a0) {
+    stub_008c5824((int)(a0));
+}
+
+void fn_008c5844(int a0) {
+    stub_008c5824((int)(a0));
+}
+
+void fn_008c58c0(int a0) {
+    stub_008c5824((int)(a0));
+}
+
+struct unk_008c5ca8_a0 {
     char pad_0[428];
     u32 f_1ac;
 };
-int fn_00829c60(unk_00829c60_a0* a0) {
+int fn_008c5ca8(unk_008c5ca8_a0* a0) {
     a0->f_1ac = (u32)((((u32)((((u32)(a0->f_1ac) << 3) | ((u32)(a0->f_1ac) >> 29)) & 0x7fffffff) << 29) | ((u32)((((u32)(a0->f_1ac) << 3) | ((u32)(a0->f_1ac) >> 29)) & 0x7fffffff) >> 3)) & 0xffffffff);
     return (int)(1);
 }
 
-struct unk_00829c94_a0 {
+struct unk_008c5cdc_a0 {
     char pad_0[460];
     u32 f_1cc;
 };
-void* fn_00829c94(unk_00829c94_a0* a0) {
+void* fn_008c5cdc(unk_008c5cdc_a0* a0) {
     return (void*)((char*)((char*)a0 + (int)((int)(a0->f_1cc) * 76)) + 40);
 }
 
-struct unk_00829d0c_a0 {
+struct unk_008c5d54_a0 {
     char pad_0[560];
     u32 f_230;
 };
-struct unk_00829d0c_vc0 {
+struct unk_008c5d54_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -35,11 +116,11 @@ struct unk_00829d0c_vc0 {
     virtual void vf5();
     virtual int vf6(void);
 };
-void* fn_00829d0c(unk_00829d0c_a0* a0) {
+void* fn_008c5d54(unk_008c5d54_a0* a0) {
     int t0;
     int v1;
     if ((int)(a0->f_230) != (int)(0)) {
-        t0 = ((unk_00829d0c_vc0*)(a0->f_230))->vf6();
+        t0 = ((unk_008c5d54_vc0*)(a0->f_230))->vf6();
         v1 = (int)(t0);
     } else {
         v1 = (int)(0);

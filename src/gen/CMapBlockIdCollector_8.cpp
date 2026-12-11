@@ -2,9 +2,9 @@
 // shape, from unit CMapBlockIdCollector_8. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b7561c { virtual ~gen_base_00b7561c() {} };
-struct gen_00b7561c : gen_base_00b7561c { virtual ~gen_00b7561c(); };
-gen_00b7561c::~gen_00b7561c() {}
+struct gen_base_00c1ac58 { virtual ~gen_base_00c1ac58() {} };
+struct gen_00c1ac58 : gen_base_00c1ac58 { virtual ~gen_00c1ac58(); };
+gen_00c1ac58::~gen_00c1ac58() {}
 
 extern "C" {
 

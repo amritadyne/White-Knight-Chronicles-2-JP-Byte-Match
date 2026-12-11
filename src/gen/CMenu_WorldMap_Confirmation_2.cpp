@@ -2,10 +2,20 @@
 // shape, from unit CMenu_WorldMap_Confirmation_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00791434 { virtual ~gen_base_00791434() {} };
-struct gen_00791434 : gen_base_00791434 { virtual ~gen_00791434(); };
-gen_00791434::~gen_00791434() {}
+struct gen_base_00815f88 { virtual ~gen_base_00815f88() {} };
+struct gen_00815f88 : gen_base_00815f88 { virtual ~gen_00815f88(); };
+gen_00815f88::~gen_00815f88() {}
 
 extern "C" {
+
+int fn_00815fe0(void) { return 0; }
+
+struct unk_00816108 {
+    char pad_0[4332];
+    u32 f_10ec;
+};
+void fn_00816108(unk_00816108* self) { self->f_10ec = 3; }
+
+u8 fn_00816134(void* self) { return FIELD(u8, self, 4654); }
 
 }

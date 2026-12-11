@@ -4,32 +4,32 @@
 
 extern "C" {
 
-extern char g_00183b10[];
-void fn_00183b10(u32 value) { FIELD(u32, g_00183b10, 0) = value; }
+extern char g_00189e3c[];
+void fn_00189e3c(u32 value) { FIELD(u32, g_00189e3c, 0) = value; }
 
-extern char g_00183b1c[];
-void fn_00183b1c(u32 value) { FIELD(u32, g_00183b1c, 0) = value; }
+extern char g_00189e48[];
+void fn_00189e48(u32 value) { FIELD(u32, g_00189e48, 0) = value; }
 
-extern char g_00183b28[];
-void fn_00183b28(void) { FIELD(u32, g_00183b28, 0) = 0; }
+extern char g_00189e54[];
+void fn_00189e54(void) { FIELD(u32, g_00189e54, 0) = 0; }
 
-extern char g_00183b38[];
-void fn_00183b38(void) { FIELD(u32, g_00183b38, 0) = 0; }
+extern char g_00189e64[];
+void fn_00189e64(void) { FIELD(u32, g_00189e64, 0) = 0; }
 
-void fn_00183b48(void) {}
+void fn_00189e74(void) {}
 
-struct unk_00183fac {
+struct unk_0018a2d8 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
 };
-void fn_00183fac(unk_00183fac* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
+void fn_0018a2d8(unk_0018a2d8* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
 
-void fn_00184100(void* self, u16 value) { FIELD(u16, self, 92) = value; }
+void fn_0018a42c(void* self, u16 value) { FIELD(u16, self, 92) = value; }
 
-void fn_0018420c(void* self, u32 value) { FIELD(u32, self, 20) = value; }
+void fn_0018a538(void* self, u32 value) { FIELD(u32, self, 20) = value; }
 
-void fn_0018422c(void* self, u16 value) { FIELD(u16, self, 24) = value; }
+void fn_0018a558(void* self, u16 value) { FIELD(u16, self, 24) = value; }
 
 }

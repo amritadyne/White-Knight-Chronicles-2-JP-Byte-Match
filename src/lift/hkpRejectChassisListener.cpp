@@ -5,21 +5,21 @@
 extern "C" {
 
 
-struct unk_00e9ff0c_a1_4;
-struct unk_00e9ff0c_a1_4 {
+struct unk_00f4706c_a1_4;
+struct unk_00f4706c_a1_4 {
     char pad_0[24];
     u8 f_18;
 };
-struct unk_00e9ff0c_a0 {
+struct unk_00f4706c_a0 {
     char pad_0[12];
     u32 f_c;
 };
-struct unk_00e9ff0c_a1 {
+struct unk_00f4706c_a1 {
     char pad_0[4];
-    unk_00e9ff0c_a1_4* f_4;
+    unk_00f4706c_a1_4* f_4;
     u32 f_8;
 };
-void fn_00e9ff0c(unk_00e9ff0c_a0* a0, unk_00e9ff0c_a1* a1) {
+void fn_00f4706c(unk_00f4706c_a0* a0, unk_00f4706c_a1* a1) {
     if ((int)(a0->f_c) != (int)(a1->f_4)) {
         if ((int)(a1->f_4->f_18) == (int)(1)) {
             return;

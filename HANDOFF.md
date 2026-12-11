@@ -24,17 +24,17 @@ tools.
 
 ## Current state
 
-- Matched: **19,213 of 50,094 functions** (4.92% of code, 541 of 4,567
+- Target: **v01.15** since 2026-12-11 (the user wants only the final
+  version). Everything below was regenerated against it from scratch; the
+  v01.01 results are in the history up to `fc98b40` (19,213 matched).
+- Matched: **19,823 of 51,929 functions** (4.90% of code, 571 of 4,662
   units complete), compared with 19,256 in the USA project:
-  - `tools/gen_simple.py`: 8,411 (`src/gen/`, 8,458 generated, 47 pruned);
-  - lifter: 8,667 (`src/lift/`), plus 2,083 that `permute.py` matched in
-    another statement order (`src/perm/`, from 232,187 variants of 13,058
-    near-misses); `classgen.py` matched no constructors (3,117 variants of
-    436 functions);
-  - `tools/port_usa.py`: 52 (`src/usa/`, `config/symbols_usa.txt`),
-    including the USA project's hand-matched `src/game/` files.
-  Before the permuter, `port_usa.py` contributed 1,945; the permuter now
-  reproduces almost all of those from the JP code itself.
+  - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
+  - `tools/lift_all.sh`: 17,631 in total after it;
+  - `permute_all.sh`: `permute.py` matched 2,140 in another statement order
+    (`src/perm/`, 241,656 variants of 13,562 near-misses), `classgen.py` 89
+    constructors (`src/cls/`); 19,809 after the final lifter rounds;
+  - `tools/port_usa.py`: 14 (`src/usa/`, `config/symbols_usa.txt`).
 - `tools/port_usa.py` (new): clones of the USA repository go in
   `build/usa-repo`. It renames every `fn_<USA address>` to `u_<USA address>`,
   compiles all USA sources in `build/usa/` (never `build/obj`, which
@@ -52,17 +52,18 @@ tools.
 - `tools/common.py` binary facts are set (SHA-1, `.text`, `.opd`,
   `_Unwind_Resume`).
 - Function list: `tools/find_functions.py` (new; the USA list came from the
-  recompiler). Starts are the 50,070 `.opd` code addresses, 24 call targets
-  without a descriptor (entry points inside hand-written assembly around
-  `0x97c000`-`0x986000`) and 2,653 linker stubs; sizes run to the next start
+  recompiler). Starts are the 51,905 `.opd` code addresses, 24 call targets
+  without a descriptor (entry points inside hand-written assembly) and 3,232
+  linker stubs; sizes run to the next start
   minus trailing nop padding (a nop after a call is kept). Cleanup tails
   never become starts, so `merge_pieces.py` finds nothing to merge.
-- Units: 4,567 from `classes.py` + `make_units.py` (3,397 named after classes).
+- Units: 4,662 from `classes.py` + `make_units.py` (3,483 named after classes).
 
 ## First steps (once the game data is here)
 
-1. ~~**Executable.**~~ Done 2026-12-11: the disc's **v01.01**, decrypted with
-   RPCS3 to `orig/EBOOT.elf`.
+1. ~~**Executable.**~~ Done 2026-12-11: first the disc's v01.01, then
+   **v01.15** (patches installed in order in RPCS3, then decrypted) in
+   `orig/EBOOT.elf`; see `orig/README.md`.
 2. ~~**Binary facts.**~~ Done 2026-12-11 with `python tools/elf_facts.py`
    (table below). The decrypted ELF has section headers but no section
    names and no `.comment` (not loaded, so not in the SELF); the script
@@ -72,10 +73,11 @@ tools.
    the rebuilt one (rev 3364) matched 8,411 of 8,458 generated functions on
    the first check.
 4. ~~**Function list.**~~ Done 2026-12-11 (`tools/find_functions.py --write`).
-   `_Unwind_Resume` is `0xb06db4` (an unwinder frame saving every register,
-   about 3,900 callers passing the exception in r3), reached directly or
-   through the stubs `0xb1f290`/`0xb23b40`; `UNWIND_RESUME` is the set of all
-   three and `classgen.py` tests membership. `0xb19bc8`, called the same way
+   In v01.15 `_Unwind_Resume` is `0xbaae64` (an unwinder frame saving every
+   register, 3,963 callers passing the exception in r3), reached directly or
+   through the stubs `0xbc80b0`/`0xbc3340`; `UNWIND_RESUME` is the set of all
+   three and `classgen.py` tests membership. (In v01.01 it was `0xb06db4`.)
+   In v01.01, `0xb19bc8`, called the same way
    from frameless tails, is `__cxa_call_unexpected` (it reads the exception
    header's handler fields).
 5. ~~**Units.**~~ Done 2026-12-11.
@@ -137,13 +139,13 @@ python tools/source_paths.py    # source paths in the data -> the functions/unit
 | Item | Value |
 | --- | --- |
 | Title | BCJS30042 |
-| Version | v01.01 (disc release) |
-| `.text` | `0x10240`–`0xfafcd4` (size `0xf9fa94`, 16.4 MB; USA `0xfb95fc`) |
-| Functions | to be found |
-| OPD (function descriptors) | `0x12b97f0`, size `0x71b48`: 58,217 descriptors `{u32 code, u32 toc}` (USA 58,481) |
-| TOC bases | `0x1333338` (35,053 descriptors), `0x1343274` (21,988), `0x1353270` (1,176); `.toc` at `0x132b338`, size `0x20dd0` |
-| Entry | descriptor `0x12b9800`: code `0x10240`, TOC `0x1333338` |
-| Source paths | game: `/project/PS3/shirokishi/program(jpn2)/src/...` (USA `program_usa2_release`); Havok `hk660r1_SDK310` |
+| Version | **v01.15** (final patch); SHA-1 `4c5d77516c2bfe14e9cf4936a5129f010bc2687a` |
+| `.text` | `0x10240`–`0x10579b4` (size `0x1047774`, 17.0 MB; v01.01 `0xf9fa94`, USA `0xfb95fc`) |
+| OPD (function descriptors) | `0x137ab38`, size `0x76b50`: 60,778 descriptors `{u32 code, u32 toc}` (v01.01 58,217, USA 58,481) |
+| TOC bases | `0x13f9688` (35,834 descriptors), `0x1409670` (22,205), `0x1419654` (2,739); `.toc` at `0x13f1688`, size `0x22748` |
+| Entry | descriptor `0x137ab48`: code `0x10240`, TOC `0x13f9688` |
+| `_Unwind_Resume` | `0xbaae64` (3,963 calls), through stubs `0xbc80b0` and `0xbc3340` (v01.01: `0xb06db4`) |
+| Source paths | game: `/project/PS3/shirokishi/program(jpn2)_1_15/src/...` (v01.01 `program(jpn2)`, USA `program_usa2_release`); Havok `hk660r1_SDK310` |
 | ABI | lv2: 64-bit registers, 32-bit pointers (`sizeof(void*) == 4`) |
 
 ## Conventions (same as the USA project)

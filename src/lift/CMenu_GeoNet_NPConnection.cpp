@@ -4,51 +4,51 @@
 
 extern "C" {
 
-void fn_00046230(void*);
-void fn_0004fb9c(void*, u32, int, float, float, int);
-int fn_00685da4(u32);
+void fn_00046278(void*);
+void fn_0004fbe4(void*, u32, int, float, float, int);
+int fn_006abce0(u32);
 
-struct unk_006b69a0_a0 {
+struct unk_006e8b44_a0 {
     char pad_0[120];
     u32 f_78;
 };
-void* fn_006b69a0(unk_006b69a0_a0* a0) {
+void* fn_006e8b44(unk_006e8b44_a0* a0) {
     return (void*)((char*)((char*)a0 + (int)((int)(a0->f_78) * 76)) + 44);
 }
 
-int fn_006b69c4(int a0, int a1) {
+int fn_006e8b68(int a0, int a1) {
     return (int)((int)((u32)((u32)(__builtin_abs((int)(a1)) + -1) >> 31) ^ 0x1));
 }
 
-struct unk_006b69ec_a1 {
+struct unk_006e8b90_a1 {
     char pad_0[404];
     u32 f_194;
 };
-void fn_006b69ec(int a0, unk_006b69ec_a1* a1) {
+void fn_006e8b90(int a0, unk_006e8b90_a1* a1) {
     u32 v0;
     v0 = (u32)(a1->f_194);
-    fn_0004fb9c((void*)(a1), (u32)(v0), (int)(695), (float)(1.0f), (float)(0.20000000298023224f), (int)(2));
-    fn_0004fb9c((void*)(a1), (u32)(v0), (int)(85), (float)(1.0f), (float)(0.20000000298023224f), (int)(2));
+    fn_0004fbe4((void*)(a1), (u32)(v0), (int)(695), (float)(1.0f), (float)(0.20000000298023224f), (int)(2));
+    fn_0004fbe4((void*)(a1), (u32)(v0), (int)(85), (float)(1.0f), (float)(0.20000000298023224f), (int)(2));
 }
 
-struct unk_006b6a78_a0 {
+struct unk_006e8c1c_a0 {
     char pad_0[44];
     u8 f_2c;
 };
-void fn_006b6a78(unk_006b6a78_a0* a0) {
-    fn_00046230((void*)((&a0->f_2c)));
+void fn_006e8c1c(unk_006e8c1c_a0* a0) {
+    fn_00046278((void*)((&a0->f_2c)));
 }
 
-struct unk_006b6aa4_a0 {
+struct unk_006e8c48_a0 {
     char pad_0[36];
     u32 f_24;
 };
-struct unk_006b6aa4_a1 {
+struct unk_006e8c48_a1 {
     u8 f_0;
 };
-int fn_006b6aa4(unk_006b6aa4_a0* a0, unk_006b6aa4_a1* a1) {
+int fn_006e8c48(unk_006e8c48_a0* a0, unk_006e8c48_a1* a1) {
     int t0;
-    t0 = fn_00685da4((u32)(a0->f_24));
+    t0 = fn_006abce0((u32)(a0->f_24));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         a1->f_0 = (u8)(1);
     }

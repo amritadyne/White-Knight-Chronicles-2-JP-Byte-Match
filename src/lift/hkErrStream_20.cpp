@@ -4,38 +4,20 @@
 
 extern "C" {
 
-void fn_00e2ba18(void*, int, int, int);
-void fn_00e2d788(void*, int, int, int);
-void fn_00e2e658(void*, int, int, int, int, int);
 
-struct unk_00e1de20_g540c;
-struct unk_00e1de20_g540c {
+struct unk_00ec235c_g6ca4;
+struct unk_00ec235c_g6ca4 {
     u8 f_0;
 };
-extern unk_00e1de20_g540c g_00e1de20_0;
-void fn_00e1de20(int a0, int a1) {
+extern unk_00ec235c_g6ca4 g_00ec235c_0;
+void fn_00ec235c(int a0, int a1) {
     if ((int)(a0) != (int)(1)) {
         return;
     }
     if ((int)(a1) != (int)(65535)) {
         return;
     }
-    (&g_00e1de20_0)->f_0 = (u8)(0);
-}
-
-void fn_00e21a20(int a0, int a1, int a2) {
-    char l[112] __attribute__((aligned(8)));
-    fn_00e2ba18((void*)((&l)), (int)(a0), (int)(a1), (int)(a2));
-}
-
-void fn_00e21b18(int a0, int a1, int a2, int a3, int a4) {
-    char l[80] __attribute__((aligned(8)));
-    fn_00e2e658((void*)((&l)), (int)(a0), (int)(a1), (int)(a2), (int)(a4), (int)(a4));
-}
-
-void fn_00e21b54(int a0, int a1, int a2) {
-    char l[80] __attribute__((aligned(8)));
-    fn_00e2d788((void*)((&l)), (int)(a0), (int)(a1), (int)(a2));
+    (&g_00ec235c_0)->f_0 = (u8)(0);
 }
 
 }

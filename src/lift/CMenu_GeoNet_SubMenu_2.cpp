@@ -4,9 +4,9 @@
 
 extern "C" {
 
-void fn_0004df80(void*, u32, int, int, int);
+void fn_0004dfc8(void*, u32, int, int, int);
 
-struct unk_006c8a84_a0 {
+struct unk_006fb018_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -23,23 +23,23 @@ struct unk_006c8a84_a0 {
     virtual void vf13();
     virtual void vf14();
     virtual void* vf15(void);
-    char pad_4[500];
-    u8 f_1f8;
-    char pad_1f9[3];
-    u32 f_1fc;
+    char pad_4[504];
+    u8 f_1fc;
+    char pad_1fd[3];
+    u32 f_200;
 };
-struct unk_006c8a84_a2 {
+struct unk_006fb018_a2 {
     char pad_0[404];
     u32 f_194;
 };
-int fn_006c8a84(unk_006c8a84_a0* a0, int a1, unk_006c8a84_a2* a2) {
+int fn_006fb018(unk_006fb018_a0* a0, int a1, unk_006fb018_a2* a2) {
     void* t1;
     int v2;
     if ((int)(a2) != (int)(0)) {
-        fn_0004df80((void*)(a2), (u32)(a2->f_194), (int)(89), (int)(1), (int)(0));
-        a0->f_1f8 = (u8)(0);
+        fn_0004dfc8((void*)(a2), (u32)(a2->f_194), (int)(89), (int)(1), (int)(0));
+        a0->f_1fc = (u8)(0);
         t1 = a0->vf15();
-        a0->f_1fc = (u32)((int)(short)(FIELD(u16, t1, 2)));
+        a0->f_200 = (u32)((int)(short)(FIELD(u16, t1, 2)));
         v2 = (int)(1);
     } else {
         v2 = (int)(5);

@@ -5,10 +5,10 @@
 extern "C" {
 
 
-struct unk_00ac6898_a2 {
+struct unk_00b6a948_a2 {
     u32 f_0;
 };
-int fn_00ac6898(int a0, int a1, unk_00ac6898_a2* a2) {
+int fn_00b6a948(int a0, int a1, unk_00b6a948_a2* a2) {
     a2->f_0 = (u32)(1);
     return (int)(0);
 }

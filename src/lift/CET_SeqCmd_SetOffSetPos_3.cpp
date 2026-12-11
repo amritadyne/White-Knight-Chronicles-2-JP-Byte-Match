@@ -4,26 +4,26 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_00907f20(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-static void __attribute__((noinline)) stub_0090827c(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-void* fn_00b23e50(void*, int, int, int, int, int);
+static void __attribute__((noinline)) stub_009aa4b8(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_009aa814(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+void* fn_00bc86f0(void*, int, int, int, int, int);
 
-struct unk_00908248_a0 {
+struct unk_009aa7e0_a0 {
     char pad_0[16];
     vec f_10;
     u32 f_20;
 };
-void fn_00908248(unk_00908248_a0* a0, int a1) {
+void fn_009aa7e0(unk_009aa7e0_a0* a0, int a1) {
     a0->f_20 = (u32)(0);
     a0->f_10 = (vector float){0, 0, 0, 0};
-    stub_00907f20((void*)(a0), (int)(a1));
+    stub_009aa4b8((void*)(a0), (int)(a1));
 }
 
-extern char g_00908394_0[];
-void fn_00908394(void* a0, int a1) {
+extern char g_009aa92c_0[];
+void fn_009aa92c(void* a0, int a1) {
     void* t0;
-    t0 = fn_00b23e50((void*)(g_00908394_0), (int)(a1), (int)(0), (int)(-1), (int)(0), (int)(0));
-    stub_0090827c((void*)(a0), (void*)(t0));
+    t0 = fn_00bc86f0((void*)(g_009aa92c_0), (int)(a1), (int)(0), (int)(-1), (int)(0), (int)(0));
+    stub_009aa814((void*)(a0), (void*)(t0));
 }
 
 }

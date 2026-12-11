@@ -4,31 +4,31 @@
 
 extern "C" {
 
-void* fn_00b286e0(int);
+void* fn_00bc8b30(int);
 
-struct unk_00ac6534_a0 {
+struct unk_00b6a5e4_a0 {
     void* f_0;
     void* f_4;
 };
-extern char g_00ac6534_0[];
-void fn_00ac6534(unk_00ac6534_a0* a0) {
+extern char g_00b6a5e4_0[];
+void fn_00b6a5e4(unk_00b6a5e4_a0* a0) {
     void* t0;
-    a0->f_0 = (void*)(g_00ac6534_0);
-    t0 = fn_00b286e0((int)(16));
+    a0->f_0 = (void*)(g_00b6a5e4_0);
+    t0 = fn_00bc8b30((int)(16));
     FIELD(u8, t0, 8) = (u8)(0);
     a0->f_4 = (void*)(t0);
     return;
 }
 
-struct unk_00ac6750_a0 {
+struct unk_00b6a800_a0 {
     void* f_0;
     void* f_4;
 };
-extern char g_00ac6750_0[];
-void fn_00ac6750(unk_00ac6750_a0* a0) {
+extern char g_00b6a800_0[];
+void fn_00b6a800(unk_00b6a800_a0* a0) {
     void* t0;
-    a0->f_0 = (void*)(g_00ac6750_0);
-    t0 = fn_00b286e0((int)(16));
+    a0->f_0 = (void*)(g_00b6a800_0);
+    t0 = fn_00bc8b30((int)(16));
     FIELD(u8, t0, 8) = (u8)(0);
     a0->f_4 = (void*)(t0);
     return;

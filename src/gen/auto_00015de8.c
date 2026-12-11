@@ -2,19 +2,19 @@
  * from unit auto_00015de8. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00017580, not yet decompiled. */
-static void __attribute__((noinline)) stub_00017580(int a0, u16 a1)
+/* Placeholder for the callee at 0x000175b8, not yet decompiled. */
+static void __attribute__((noinline)) stub_000175b8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00017adc, not yet decompiled. */
-static void __attribute__((noinline)) stub_00017adc(int a0, u16 a1)
+/* Placeholder for the callee at 0x00017b14, not yet decompiled. */
+static void __attribute__((noinline)) stub_00017b14(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00017628(void) { stub_00017580(0, 65535); }
+void fn_00017660(void) { stub_000175b8(0, 65535); }
 
-void fn_00017638(void) { stub_00017580(1, 65535); }
+void fn_00017670(void) { stub_000175b8(1, 65535); }
 
-void fn_00017b84(void) { stub_00017adc(0, 65535); }
+void fn_00017bbc(void) { stub_00017b14(0, 65535); }
 
-void fn_00017b94(void) { stub_00017adc(1, 65535); }
+void fn_00017bcc(void) { stub_00017b14(1, 65535); }
 

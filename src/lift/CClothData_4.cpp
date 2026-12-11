@@ -4,11 +4,11 @@
 
 extern "C" {
 
-int fn_00084d98(int, int, int);
+int fn_000852ac(int, int, int);
 
-u8 fn_001859cc(int a0, int a1, int a2) {
+u8 fn_0018bcf8(int a0, int a1, int a2) {
     int t0;
-    t0 = fn_00084d98((int)(a0), (int)(a1), (int)(a2));
+    t0 = fn_000852ac((int)(a0), (int)(a1), (int)(a2));
     return (u8)((u8)t0);
 }
 

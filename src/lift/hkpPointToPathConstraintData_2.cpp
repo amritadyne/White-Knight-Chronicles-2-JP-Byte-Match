@@ -4,23 +4,23 @@
 
 extern "C" {
 
-void fn_00be6e54(int, int, void*);
-void fn_00dadb18(void*, int, int);
+void fn_00c8dfb4(int, int, void*);
+void fn_00e54c78(void*, int, int);
 
-struct unk_00db2410_a0 {
+struct unk_00e59570_a0 {
     char pad_0[96];
     u8 f_60;
 };
-void fn_00db2410(unk_00db2410_a0* a0, int a1, int a2) {
-    fn_00be6e54((int)(a2), (int)(a1), (void*)((&a0->f_60)));
+void fn_00e59570(unk_00e59570_a0* a0, int a1, int a2) {
+    fn_00c8dfb4((int)(a2), (int)(a1), (void*)((&a0->f_60)));
 }
 
-struct unk_00db3280_a0 {
+struct unk_00e5a3e0_a0 {
     char pad_0[16];
     u8 f_10;
 };
-void fn_00db3280(unk_00db3280_a0* a0, int a1) {
-    fn_00dadb18((void*)((&a0->f_10)), (int)(148), (int)(a1));
+void fn_00e5a3e0(unk_00e5a3e0_a0* a0, int a1) {
+    fn_00e54c78((void*)((&a0->f_10)), (int)(148), (int)(a1));
 }
 
 }

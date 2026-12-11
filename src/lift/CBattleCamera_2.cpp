@@ -5,16 +5,16 @@
 extern "C" {
 
 
-struct unk_005130e8_l;
-struct unk_005130e8_ga40;
-struct unk_005130e8_l {
+struct unk_0052fc40_l;
+struct unk_0052fc40_gc38;
+struct unk_0052fc40_l {
     vec f_0;
     vec f_10;
 };
-struct unk_005130e8_ga40 {
+struct unk_0052fc40_gc38 {
     vec f_0;
 };
-struct unk_005130e8_a0 {
+struct unk_0052fc40_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -32,13 +32,13 @@ struct unk_005130e8_a0 {
     vec f_200;
     vec f_210;
 };
-extern unk_005130e8_ga40 g_005130e8_0;
-void fn_005130e8(unk_005130e8_a0* a0) {
-    unk_005130e8_l l;
+extern unk_0052fc40_gc38 g_0052fc40_0;
+void fn_0052fc40(unk_0052fc40_a0* a0) {
+    unk_0052fc40_l l;
     l.f_0 = (vector float){0, 0, 0, 0};
     a0->f_200 = (vector float){0, 0, 0, 0};
     a0->vf12((void*)((&l)));
-    l.f_10 = (&g_005130e8_0)->f_0;
+    l.f_10 = (&g_0052fc40_0)->f_0;
     a0->vf9((void*)((&l.f_10)));
     a0->f_210 = l.f_10;
 }

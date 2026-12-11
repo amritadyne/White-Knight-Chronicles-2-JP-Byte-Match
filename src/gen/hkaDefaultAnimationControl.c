@@ -2,15 +2,15 @@
  * from unit hkaDefaultAnimationControl. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00ecee6c, not yet decompiled. */
-static void __attribute__((noinline)) stub_00ecee6c(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f75fcc, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f75fcc(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00ecfb98, not yet decompiled. */
-static void __attribute__((noinline)) stub_00ecfb98(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f76cf8, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f76cf8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00ecefb0(void) { stub_00ecee6c(1, 65535); }
+void fn_00f76110(void) { stub_00f75fcc(1, 65535); }
 
-void fn_00ecfc54(void) { stub_00ecfb98(1, 65535); }
+void fn_00f76db4(void) { stub_00f76cf8(1, 65535); }
 

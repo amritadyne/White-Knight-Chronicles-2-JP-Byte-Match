@@ -4,8 +4,8 @@
 
 extern "C" {
 
-u8 fn_0057d278(void* self) { return FIELD(u8, FIELD(void*, self, 0), 0); }
+u8 fn_0059a05c(void* self) { return FIELD(u8, FIELD(void*, self, 0), 0); }
 
-u16 fn_0057d2f0(void* self) { return FIELD(u16, FIELD(void*, self, 0), 2); }
+u16 fn_0059a0d4(void* self) { return FIELD(u16, FIELD(void*, self, 0), 2); }
 
 }

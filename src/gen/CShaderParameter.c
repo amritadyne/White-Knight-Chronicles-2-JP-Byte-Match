@@ -2,27 +2,27 @@
  * from unit CShaderParameter. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x000c3dbc, not yet decompiled. */
-static void __attribute__((noinline)) stub_000c3dbc(int a0, u16 a1)
+/* Placeholder for the callee at 0x000c41f8, not yet decompiled. */
+static void __attribute__((noinline)) stub_000c41f8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x000c458c, not yet decompiled. */
-static void __attribute__((noinline)) stub_000c458c(int a0, u16 a1)
+/* Placeholder for the callee at 0x000c49c8, not yet decompiled. */
+static void __attribute__((noinline)) stub_000c49c8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x000c4798, not yet decompiled. */
-static void __attribute__((noinline)) stub_000c4798(int a0, u16 a1)
+/* Placeholder for the callee at 0x000c4bd4, not yet decompiled. */
+static void __attribute__((noinline)) stub_000c4bd4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_000c3e64(void) { stub_000c3dbc(0, 65535); }
+void fn_000c42a0(void) { stub_000c41f8(0, 65535); }
 
-void fn_000c3e74(void) { stub_000c3dbc(1, 65535); }
+void fn_000c42b0(void) { stub_000c41f8(1, 65535); }
 
-void fn_000c4634(void) { stub_000c458c(0, 65535); }
+void fn_000c4a70(void) { stub_000c49c8(0, 65535); }
 
-void fn_000c4644(void) { stub_000c458c(1, 65535); }
+void fn_000c4a80(void) { stub_000c49c8(1, 65535); }
 
-void fn_000c4840(void) { stub_000c4798(0, 65535); }
+void fn_000c4c7c(void) { stub_000c4bd4(0, 65535); }
 
-void fn_000c4850(void) { stub_000c4798(1, 65535); }
+void fn_000c4c8c(void) { stub_000c4bd4(1, 65535); }
 

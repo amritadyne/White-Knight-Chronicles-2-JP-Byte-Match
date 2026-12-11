@@ -2,9 +2,9 @@
  * from unit hkpMultiRayShape. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00cf7b84, not yet decompiled. */
-static void __attribute__((noinline)) stub_00cf7b84(int a0, u16 a1)
+/* Placeholder for the callee at 0x00d9ece4, not yet decompiled. */
+static void __attribute__((noinline)) stub_00d9ece4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00cf7ce0(void) { stub_00cf7b84(1, 65535); }
+void fn_00d9ee40(void) { stub_00d9ece4(1, 65535); }
 

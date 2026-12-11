@@ -5,16 +5,16 @@
 extern "C" {
 
 
-extern char g_0060a5d8_0[];
-u16 fn_0060a5d8(int a0, int a1) {
-    return (u16)(FIELD(u16, (char*)g_0060a5d8_0 + (int)((u32)(a1) << 1), 0));
+extern char g_00629970_0[];
+u16 fn_00629970(int a0, int a1) {
+    return (u16)(FIELD(u16, (char*)g_00629970_0 + (int)((u32)(a1) << 1), 0));
 }
 
-struct unk_0060a5f0_a0 {
+struct unk_00629988_a0 {
     char pad_0[200];
     u32 f_c8;
 };
-u32 fn_0060a5f0(unk_0060a5f0_a0* a0) {
+u32 fn_00629988(unk_00629988_a0* a0) {
     return (u32)(((u32)(a0->f_c8) >> 27) & 0x1);
 }
 

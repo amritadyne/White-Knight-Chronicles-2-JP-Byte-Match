@@ -4,11 +4,11 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_003d28c4(int p0, int p1, int p2, int p3, int p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
+static int __attribute__((noinline)) stub_003e7424(int p0, int p1, int p2, int p3, int p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
 
-int fn_003d2b1c(int a0, int a1, u32 a2, int a3) {
+int fn_003e767c(int a0, int a1, u32 a2, int a3) {
     int t0;
-    t0 = stub_003d28c4((int)(a0), (int)(a1), (int)((int)a2), (int)(a3), (int)(1));
+    t0 = stub_003e7424((int)(a0), (int)(a1), (int)((int)a2), (int)(a3), (int)(1));
     return (int)((int)((u32)(-__builtin_abs((int)(t0))) >> 31));
 }
 

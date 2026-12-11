@@ -5,19 +5,19 @@
 extern "C" {
 
 
-struct unk_00819bc4_a0 {
+struct unk_008b3494_a0 {
     char pad_0[192];
     u32 f_c0;
 };
-void* fn_00819bc4(unk_00819bc4_a0* a0) {
+void* fn_008b3494(unk_008b3494_a0* a0) {
     return (void*)((char*)((char*)a0 + (int)((int)(a0->f_c0) * 76)) + 40);
 }
 
-struct unk_00819c3c_a0 {
+struct unk_008b350c_a0 {
     char pad_0[260];
     u32 f_104;
 };
-int fn_00819c3c(unk_00819c3c_a0* a0) {
+int fn_008b350c(unk_008b350c_a0* a0) {
     int v0;
     if ((int)(a0->f_104) != (int)(3)) {
         v0 = (int)((u32)(__builtin_abs((int)((u32)(a0->f_104) ^ 0x4)) + -1) >> 31);

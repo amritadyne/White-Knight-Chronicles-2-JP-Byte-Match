@@ -4,16 +4,16 @@
 
 extern "C" {
 
-void fn_009b9e28(void) {}
+void fn_00a5ded8(void) {}
 
-u16 fn_009ba104(void* self) { return FIELD(u16, self, 8); }
+u16 fn_00a5e1b4(void* self) { return FIELD(u16, self, 8); }
 
-u16 fn_009ba10c(void* self) { return FIELD(u16, self, 10); }
+u16 fn_00a5e1bc(void* self) { return FIELD(u16, self, 10); }
 
-u32 fn_009ba170(void* self) { return FIELD(u32, FIELD(void*, self, 0), 12); }
+u32 fn_00a5e220(void* self) { return FIELD(u32, FIELD(void*, self, 0), 12); }
 
-int fn_009ba17c(void) { return -20; }
+int fn_00a5e22c(void) { return -20; }
 
-int fn_009ba184(void) { return -20; }
+int fn_00a5e234(void) { return -20; }
 
 }

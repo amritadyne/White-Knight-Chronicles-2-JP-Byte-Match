@@ -2,11 +2,11 @@
  * from unit CGamePadPS3. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00a43f70, not yet decompiled. */
-static void __attribute__((noinline)) stub_00a43f70(int a0, u16 a1)
+/* Placeholder for the callee at 0x00ae8020, not yet decompiled. */
+static void __attribute__((noinline)) stub_00ae8020(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00a44018(void) { stub_00a43f70(0, 65535); }
+void fn_00ae80c8(void) { stub_00ae8020(0, 65535); }
 
-void fn_00a44028(void) { stub_00a43f70(1, 65535); }
+void fn_00ae80d8(void) { stub_00ae8020(1, 65535); }
 

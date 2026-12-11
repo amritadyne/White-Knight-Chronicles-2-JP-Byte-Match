@@ -5,18 +5,18 @@
 extern "C" {
 
 
-struct unk_0067abcc_g3b74;
-struct unk_0067abcc_g3b74 {
+struct unk_006a0688_g3f1c;
+struct unk_006a0688_g3f1c {
     u8 f_0;
 };
-struct unk_0067abcc_a1 {
+struct unk_006a0688_a1 {
     char pad_0[188];
     u32 f_bc;
     u8 f_c0;
 };
-extern unk_0067abcc_g3b74 g_0067abcc_0;
-void fn_0067abcc(int a0, unk_0067abcc_a1* a1) {
-    if ((int)((&g_0067abcc_0)->f_0) == (int)(0)) {
+extern unk_006a0688_g3f1c g_006a0688_0;
+void fn_006a0688(int a0, unk_006a0688_a1* a1) {
+    if ((int)((&g_006a0688_0)->f_0) == (int)(0)) {
         return;
     }
     a1->f_c0 = (u8)((u32)(__builtin_abs((int)((u32)(a0) ^ 0x1)) + -1) >> 31);

@@ -4,31 +4,31 @@
 
 extern "C" {
 
-void* fn_00b352f4_2(int, int);
+void* fn_00bdac54_2(int, int);
 
-void* fn_00b34f54(int a0, int a1) {
+void* fn_00bda8b4(int a0, int a1) {
     return (void*)((u32)((int)(a0) + (int)(a1)) & ~(u32)(a1));
 }
 
-void* fn_00b352c4(int a0, int a1) {
+void* fn_00bdac24(int a0, int a1) {
     return (void*)((u32)((int)(a0) + (int)(a1)) & ~(u32)(a1));
 }
 
-void* fn_00b352d4(int a0, int a1) {
+void* fn_00bdac34(int a0, int a1) {
     return (void*)((u32)((int)(a0) + (int)(a1)) & ~(u32)(a1));
 }
 
-void* fn_00b352e4(int a0, int a1) {
+void* fn_00bdac44(int a0, int a1) {
     return (void*)((u32)((int)(a0) + (int)(a1)) & ~(u32)(a1));
 }
 
-int fn_00b352f4(int a0, int a1) {
+int fn_00bdac54(int a0, int a1) {
     return (int)((int)((u32)(a0) & ~(u32)(a1)));
 }
 
-void* fn_00b35300(int a0, int a1, int a2) {
+void* fn_00bdac60(int a0, int a1, int a2) {
     void* t0;
-    t0 = fn_00b352f4_2((int)((int)(a0) + (int)(a1)), (int)(a2));
+    t0 = fn_00bdac54_2((int)((int)(a0) + (int)(a1)), (int)(a2));
     return (void*)(t0);
 }
 

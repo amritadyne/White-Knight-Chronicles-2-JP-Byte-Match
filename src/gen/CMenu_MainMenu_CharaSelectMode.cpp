@@ -2,20 +2,20 @@
 // shape, from unit CMenu_MainMenu_CharaSelectMode. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_005c6454 { virtual ~gen_base_005c6454() {} };
-struct gen_005c6454 : gen_base_005c6454 { virtual ~gen_005c6454(); };
-gen_005c6454::~gen_005c6454() {}
+struct gen_base_005e34f8 { virtual ~gen_base_005e34f8() {} };
+struct gen_005e34f8 : gen_base_005e34f8 { virtual ~gen_005e34f8(); };
+gen_005e34f8::~gen_005e34f8() {}
 
 extern "C" {
 
-int fn_005c59b4(void) { return 1; }
+int fn_005e29ac(void) { return 1; }
 
-int fn_005c59bc(void) { return 1; }
+int fn_005e29b4(void) { return 1; }
 
-void* fn_005c59c4(void* self) { return (char*)self + 40; }
+void* fn_005e29bc(void* self) { return (char*)self + 40; }
 
-int fn_005c59d0(void) { return 1; }
+int fn_005e29c8(void) { return 1; }
 
-int fn_005c59d8(void) { return 1; }
+int fn_005e29d0(void) { return 1; }
 
 }

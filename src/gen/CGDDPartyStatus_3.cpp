@@ -2,9 +2,9 @@
 // shape, from unit CGDDPartyStatus_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b7d1c8 { virtual ~gen_base_00b7d1c8() {} };
-struct gen_00b7d1c8 : gen_base_00b7d1c8 { virtual ~gen_00b7d1c8(); };
-gen_00b7d1c8::~gen_00b7d1c8() {}
+struct gen_base_00c23028 { virtual ~gen_base_00c23028() {} };
+struct gen_00c23028 : gen_base_00c23028 { virtual ~gen_00c23028(); };
+gen_00c23028::~gen_00c23028() {}
 
 extern "C" {
 

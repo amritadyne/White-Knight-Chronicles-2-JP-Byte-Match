@@ -4,95 +4,95 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_001995e0(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_0019f90c(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 
-struct unk_00199600_a0 {
+struct unk_0019f92c_a0 {
     char pad_0[208];
     u32 f_d0;
 };
-struct unk_00199600_a2 {
+struct unk_0019f92c_a2 {
     vec f_0;
 };
-void fn_00199600(unk_00199600_a0* a0, void* a1, unk_00199600_a2* a2) {
+void fn_0019f92c(unk_0019f92c_a0* a0, void* a1, unk_0019f92c_a2* a2) {
     int t0;
-    t0 = stub_001995e0((void*)(a0), (void*)(a1));
+    t0 = stub_0019f90c((void*)(a0), (void*)(a1));
     if ((int)(t0) != (int)(0)) {
         FIELD(vec, (int)((u32)(a1) << 4) + (int)(a0->f_d0), 0) = a2->f_0;
     }
     return;
 }
 
-struct unk_00199668_a0 {
+struct unk_0019f994_a0 {
     char pad_0[208];
     u32 f_d0;
 };
-struct unk_00199668_a2 {
+struct unk_0019f994_a2 {
     vec f_0;
 };
-void fn_00199668(unk_00199668_a0* a0, void* a1, unk_00199668_a2* a2) {
+void fn_0019f994(unk_0019f994_a0* a0, void* a1, unk_0019f994_a2* a2) {
     int t0;
-    t0 = stub_001995e0((void*)(a0), (void*)(a1));
+    t0 = stub_0019f90c((void*)(a0), (void*)(a1));
     if ((int)(t0) != (int)(0)) {
         a2->f_0 = FIELD(vec, (int)((u32)(a1) << 4) + (int)(a0->f_d0), 0);
     }
     return;
 }
 
-struct unk_001996d0_a0 {
+struct unk_0019f9fc_a0 {
     char pad_0[212];
     u32 f_d4;
 };
-struct unk_001996d0_a2 {
+struct unk_0019f9fc_a2 {
     vec f_0;
 };
-void fn_001996d0(unk_001996d0_a0* a0, void* a1, unk_001996d0_a2* a2) {
+void fn_0019f9fc(unk_0019f9fc_a0* a0, void* a1, unk_0019f9fc_a2* a2) {
     int t0;
-    t0 = stub_001995e0((void*)(a0), (void*)(a1));
+    t0 = stub_0019f90c((void*)(a0), (void*)(a1));
     if ((int)(t0) != (int)(0)) {
         FIELD(vec, (int)((u32)(a1) << 4) + (int)(a0->f_d4), 0) = a2->f_0;
     }
     return;
 }
 
-struct unk_00199738_a0 {
+struct unk_0019fa64_a0 {
     char pad_0[212];
     u32 f_d4;
 };
-struct unk_00199738_a2 {
+struct unk_0019fa64_a2 {
     vec f_0;
 };
-void fn_00199738(unk_00199738_a0* a0, void* a1, unk_00199738_a2* a2) {
+void fn_0019fa64(unk_0019fa64_a0* a0, void* a1, unk_0019fa64_a2* a2) {
     int t0;
-    t0 = stub_001995e0((void*)(a0), (void*)(a1));
+    t0 = stub_0019f90c((void*)(a0), (void*)(a1));
     if ((int)(t0) != (int)(0)) {
         a2->f_0 = FIELD(vec, (int)((u32)(a1) << 4) + (int)(a0->f_d4), 0);
     }
     return;
 }
 
-struct unk_001997a0_a0 {
+struct unk_0019facc_a0 {
     char pad_0[216];
     u32 f_d8;
 };
-struct unk_001997a0_a2 {
+struct unk_0019facc_a2 {
     vec f_0;
 };
-void fn_001997a0(unk_001997a0_a0* a0, void* a1, unk_001997a0_a2* a2) {
+void fn_0019facc(unk_0019facc_a0* a0, void* a1, unk_0019facc_a2* a2) {
     int t0;
-    t0 = stub_001995e0((void*)(a0), (void*)(a1));
+    t0 = stub_0019f90c((void*)(a0), (void*)(a1));
     if ((int)(t0) != (int)(0)) {
         FIELD(vec, (int)((u32)(a1) << 4) + (int)(a0->f_d8), 0) = a2->f_0;
     }
     return;
 }
 
-struct unk_00199808_a0 {
+struct unk_0019fb34_a0 {
     char pad_0[224];
     u32 f_e0;
 };
-void fn_00199808(unk_00199808_a0* a0, void* a1, int a2) {
+void fn_0019fb34(unk_0019fb34_a0* a0, void* a1, int a2) {
     int t0;
-    t0 = stub_001995e0((void*)(a0), (void*)(a1));
+    t0 = stub_0019f90c((void*)(a0), (void*)(a1));
     if ((int)(t0) != (int)(0)) {
         FIELD(u32, (int)((u32)(a1) << 2) + (int)(a0->f_e0), 0) = (u32)(a2);
     }

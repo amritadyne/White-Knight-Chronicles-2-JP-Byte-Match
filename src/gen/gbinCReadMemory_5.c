@@ -2,11 +2,11 @@
  * from unit gbinCReadMemory_5. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00a410cc, not yet decompiled. */
-static void __attribute__((noinline)) stub_00a410cc(int a0, u16 a1)
+/* Placeholder for the callee at 0x00ae517c, not yet decompiled. */
+static void __attribute__((noinline)) stub_00ae517c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00a41174(void) { stub_00a410cc(0, 65535); }
+void fn_00ae5224(void) { stub_00ae517c(0, 65535); }
 
-void fn_00a41184(void) { stub_00a410cc(1, 65535); }
+void fn_00ae5234(void) { stub_00ae517c(1, 65535); }
 

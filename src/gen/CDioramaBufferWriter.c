@@ -2,11 +2,11 @@
  * from unit CDioramaBufferWriter. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0089aa30, not yet decompiled. */
-static void __attribute__((noinline)) stub_0089aa30(int a0, u16 a1)
+/* Placeholder for the callee at 0x0093b824, not yet decompiled. */
+static void __attribute__((noinline)) stub_0093b824(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0089aad8(void) { stub_0089aa30(0, 65535); }
+void fn_0093b8cc(void) { stub_0093b824(0, 65535); }
 
-void fn_0089aae8(void) { stub_0089aa30(1, 65535); }
+void fn_0093b8dc(void) { stub_0093b824(1, 65535); }
 

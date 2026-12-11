@@ -2,26 +2,26 @@
 // shape, from unit CMenu_Shop_PartyList. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_007e548c { virtual ~gen_base_007e548c() {} };
-struct gen_007e548c : gen_base_007e548c { virtual ~gen_007e548c(); };
-gen_007e548c::~gen_007e548c() {}
+struct gen_base_00876430 { virtual ~gen_base_00876430() {} };
+struct gen_00876430 : gen_base_00876430 { virtual ~gen_00876430(); };
+gen_00876430::~gen_00876430() {}
 
 extern "C" {
 
-int fn_007e5274(void) { return 1; }
+int fn_00876218(void) { return 1; }
 
-int fn_007e527c(void) { return 1; }
+int fn_00876220(void) { return 1; }
 
-int fn_007e5284(void) { return 1; }
+int fn_00876228(void) { return 1; }
 
-int fn_007e528c(void) { return 1; }
+int fn_00876230(void) { return 1; }
 
-int fn_007e52b0(void) { return 1; }
+int fn_00876254(void) { return 1; }
 
-int fn_007e52b8(void) { return 1; }
+int fn_0087625c(void) { return 1; }
 
-int fn_007e52e0(void) { return 1; }
+int fn_00876284(void) { return 1; }
 
-int fn_007e52e8(void) { return 1; }
+int fn_0087628c(void) { return 1; }
 
 }

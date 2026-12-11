@@ -4,19 +4,19 @@
 
 extern "C" {
 
-int fn_00642ea0(void) { return 1; }
+int fn_0066643c(void) { return 1; }
 
-int fn_00642ea8(void) { return 1; }
+int fn_00666444(void) { return 1; }
 
-void* fn_00642eb0(void* self) { return (char*)self + 40; }
+void* fn_0066644c(void* self) { return (char*)self + 40; }
 
-int fn_00642ebc(void) { return 1; }
+int fn_00666458(void) { return 1; }
 
-int fn_00642ec4(void) { return 1; }
+int fn_00666460(void) { return 1; }
 
-void fn_00642ecc(void) {}
+void fn_00666468(void) {}
 
-extern char g_00642ed0[];
-void* fn_00642ed0(void) { return g_00642ed0; }
+extern char g_0066646c[];
+void* fn_0066646c(void) { return g_0066646c; }
 
 }

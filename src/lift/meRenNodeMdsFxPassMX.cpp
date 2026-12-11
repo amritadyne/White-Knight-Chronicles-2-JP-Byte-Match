@@ -4,62 +4,62 @@
 
 extern "C" {
 
-void fn_00a45674_2(u32);
-void fn_00a45698(int);
-void fn_00fb3208(void);
-void fn_00fb34a8(void);
+void fn_00ae9724_2(u32);
+void fn_00ae9748(int);
+void fn_0105af28(void);
+void fn_0105b1c8(void);
 
-void fn_00a45674(void) {
-    fn_00fb3208();
+void fn_00ae9724(void) {
+    fn_0105af28();
 }
 
-void fn_00a456c0(void) {
-    fn_00fb34a8();
+void fn_00ae9770(void) {
+    fn_0105b1c8();
 }
 
-void fn_00a456e4(void) {
-    fn_00fb34a8();
+void fn_00ae9794(void) {
+    fn_0105b1c8();
 }
 
-struct unk_00a4586c_a0 {
+struct unk_00ae991c_a0 {
     u32 f_0;
 };
-void fn_00a4586c(unk_00a4586c_a0* a0) {
-    fn_00a45674_2((u32)(a0->f_0));
+void fn_00ae991c(unk_00ae991c_a0* a0) {
+    fn_00ae9724_2((u32)(a0->f_0));
 }
 
-struct unk_00a45894_a0 {
+struct unk_00ae9944_a0 {
     u32 f_0;
 };
-void fn_00a45894(unk_00a45894_a0* a0) {
-    fn_00a45674_2((u32)(a0->f_0));
+void fn_00ae9944(unk_00ae9944_a0* a0) {
+    fn_00ae9724_2((u32)(a0->f_0));
 }
 
-struct unk_00a458bc_a0 {
+struct unk_00ae996c_a0 {
     u32 f_0;
 };
-void fn_00a458bc(unk_00a458bc_a0* a0, int a1) {
+void fn_00ae996c(unk_00ae996c_a0* a0, int a1) {
     a0->f_0 = (u32)(a1);
-    fn_00a45698((int)(a1));
+    fn_00ae9748((int)(a1));
 }
 
-struct unk_00a458e8_a0 {
+struct unk_00ae9998_a0 {
     u32 f_0;
 };
-void fn_00a458e8(unk_00a458e8_a0* a0, int a1) {
+void fn_00ae9998(unk_00ae9998_a0* a0, int a1) {
     a0->f_0 = (u32)(a1);
-    fn_00a45698((int)(a1));
+    fn_00ae9748((int)(a1));
 }
 
-struct unk_00a45a24_a0 {
+struct unk_00ae9ad4_a0 {
     char pad_0[32];
     u32 f_20;
 };
-u32 fn_00a45a24(unk_00a45a24_a0* a0, int a1) {
+u32 fn_00ae9ad4(unk_00ae9ad4_a0* a0, int a1) {
     return (u32)(FIELD(u32, (int)((u32)(a1) << 2) + (int)(a0->f_20), 0));
 }
 
-struct unk_00a45a44_a0 {
+struct unk_00ae9af4_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -67,21 +67,21 @@ struct unk_00a45a44_a0 {
     virtual void vf4();
     virtual int vf5(void);
 };
-u32 fn_00a45a44(unk_00a45a44_a0* a0) {
+u32 fn_00ae9af4(unk_00ae9af4_a0* a0) {
     int t0;
     t0 = a0->vf5();
     return (u32)((u32)(((u32)(t0 + 15) & 0xfffffff0) + 48) & 0xfffffff0);
 }
 
-struct unk_00a45a94_a2 {
+struct unk_00ae9b44_a2 {
     u32 f_0;
 };
-int fn_00a45a94(int a0, int a1, unk_00a45a94_a2* a2) {
+int fn_00ae9b44(int a0, int a1, unk_00ae9b44_a2* a2) {
     a2->f_0 = (u32)(1);
     return (int)(0);
 }
 
-struct unk_00a45aa4_a0 {
+struct unk_00ae9b54_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -90,7 +90,7 @@ struct unk_00a45aa4_a0 {
     virtual void vf5();
     virtual void vf6(void);
 };
-void fn_00a45aa4(unk_00a45aa4_a0* a0) {
+void fn_00ae9b54(unk_00ae9b54_a0* a0) {
     a0->vf6();
 }
 

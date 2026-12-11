@@ -2,9 +2,9 @@
 // shape, from unit MscWorkSe_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b775f4 { virtual ~gen_base_00b775f4() {} };
-struct gen_00b775f4 : gen_base_00b775f4 { virtual ~gen_00b775f4(); };
-gen_00b775f4::~gen_00b775f4() {}
+struct gen_base_00c1cc30 { virtual ~gen_base_00c1cc30() {} };
+struct gen_00c1cc30 : gen_base_00c1cc30 { virtual ~gen_00c1cc30(); };
+gen_00c1cc30::~gen_00c1cc30() {}
 
 extern "C" {
 

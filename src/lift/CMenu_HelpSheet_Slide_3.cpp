@@ -4,12 +4,16 @@
 
 extern "C" {
 
+void fn_008ea238(u32, void*);
+void fn_00bc80e0(void*, u32, int);
+void* fn_00bc8a10(void*, int);
+int fn_00bc8a80(u32, void*);
 
-struct unk_008424fc_a1 {
+struct unk_008de6ac_a1 {
     virtual void vf0();
     virtual int vf1(void);
 };
-int fn_008424fc(int a0, unk_008424fc_a1* a1) {
+int fn_008de6ac(int a0, unk_008de6ac_a1* a1) {
     int t0;
     int v1;
     if ((int)(a1) != (int)(0)) {
@@ -21,19 +25,64 @@ int fn_008424fc(int a0, unk_008424fc_a1* a1) {
     return (int)(v1);
 }
 
-struct unk_00842550_a0 {
-    char pad_0[4020];
-    u32 f_fb4;
-    u32 f_fb8;
+struct unk_008de700_a0 {
+    char pad_0[4420];
+    u32 f_1144;
+    u32 f_1148;
 };
-int fn_00842550(unk_00842550_a0* a0) {
+int fn_008de700(unk_008de700_a0* a0) {
     int v1;
-    if ((int)(a0->f_fb4) == (int)(2)) {
-        v1 = (int)((u32)(__builtin_abs((int)((u32)(a0->f_fb8) ^ 0x2)) + -1) >> 31);
+    if ((int)(a0->f_1144) == (int)(2)) {
+        v1 = (int)((u32)(__builtin_abs((int)((u32)(a0->f_1148) ^ 0x2)) + -1) >> 31);
     } else {
         v1 = (int)(0);
     }
     return (int)(v1);
+}
+
+struct unk_008dedd0_gm5bd4;
+struct unk_008dedd0_gm5bd4 {
+    u32 f_0;
+};
+struct unk_008dedd0_a0 {
+    char pad_0[4280];
+    u32 f_10b8;
+    char pad_10bc[84];
+    u32 f_1110;
+};
+extern unk_008dedd0_gm5bd4 g_008dedd0_0;
+int fn_008dedd0(unk_008dedd0_a0* a0) {
+    int t0;
+    if ((int)(a0->f_10b8) == (int)(0)) {
+        t0 = fn_00bc8a80((u32)((&g_008dedd0_0)->f_0), (void*)(-1));
+        a0->f_1110 = (u32)(t0);
+        a0->f_10b8 = (u32)(1);
+    }
+    return (int)(0);
+}
+
+struct unk_008df090_a0 {
+    char pad_0[272];
+    u8 f_110;
+    char pad_111[4007];
+    u32 f_10b8;
+    char pad_10bc[60];
+    u32 f_10f8;
+    char pad_10fc[52];
+    u32 f_1130;
+};
+int fn_008df090(unk_008df090_a0* a0) {
+    void* t0;
+    if ((int)(a0->f_10b8) != (int)(2)) {
+        return (int)(0);
+    }
+    t0 = fn_00bc8a10((void*)((&a0->f_110)), (int)((int)a0->f_10f8));
+    if ((int)(t0) == (int)(0)) {
+        return (int)(0);
+    }
+    fn_00bc80e0((void*)((&a0->f_110)), (u32)(FIELD(u32, t0, 4)), (int)(1));
+    fn_008ea238((u32)(a0->f_1130), (void*)((&a0->f_110)));
+    return (int)(1);
 }
 
 }

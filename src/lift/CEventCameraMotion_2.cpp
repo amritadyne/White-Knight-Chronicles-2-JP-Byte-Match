@@ -4,19 +4,19 @@
 
 extern "C" {
 
-int fn_000356c4(u32);
+int fn_00035700(u32);
 
-struct unk_004f6be8_a0 {
+struct unk_00513740_a0 {
     char pad_0[8];
     u8 f_8;
     char pad_9[119];
     u32 f_80;
 };
-int fn_004f6be8(unk_004f6be8_a0* a0) {
+int fn_00513740(unk_00513740_a0* a0) {
     int t0;
     int v2;
     if ((int)(a0->f_8) == (int)(0)) {
-        t0 = fn_000356c4((u32)(a0->f_80));
+        t0 = fn_00035700((u32)(a0->f_80));
         v2 = (int)((u32)(__builtin_abs((int)((u32)(t0) ^ 0x6)) + -1) >> 31);
     } else {
         v2 = (int)(0);

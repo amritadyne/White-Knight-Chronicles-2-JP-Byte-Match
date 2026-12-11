@@ -4,17 +4,17 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_0084a908(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-void fn_00b23ca0(void*);
-int fn_00b23e90_2(void*, void*, int, int, int);
-int fn_00b23e90(void*, u32, int, int, int);
-int fn_00b25090(void*, void*);
+static int __attribute__((noinline)) stub_008eab40(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+void fn_00bc8090(void*);
+int fn_00bc8110_2(void*, void*, int, int, int);
+int fn_00bc8110(void*, u32, int, int, int);
+int fn_00bc8c60(void*, void*);
 
-int fn_0084aa00(void* a0, int a1, void* a2) {
+int fn_008eac38(void* a0, int a1, void* a2) {
     int t0;
     int v0;
     if ((int)(a2) != (int)(0)) {
-        t0 = stub_0084a908((void*)(a0), (void*)(a2));
+        t0 = stub_008eab40((void*)(a0), (void*)(a2));
         v0 = (int)(5);
     } else {
         v0 = (int)(1);
@@ -22,35 +22,35 @@ int fn_0084aa00(void* a0, int a1, void* a2) {
     return (int)(v0);
 }
 
-struct unk_0084ab00_a0 {
+struct unk_008ead38_a0 {
     char pad_0[44];
     u8 f_2c;
     char pad_2d[27];
     u32 f_48;
 };
-int fn_0084ab00(unk_0084ab00_a0* a0) {
-    fn_00b23ca0((void*)((&a0->f_2c)));
+int fn_008ead38(unk_008ead38_a0* a0) {
+    fn_00bc8090((void*)((&a0->f_2c)));
     a0->f_48 = (u32)(32);
     return (int)(1);
 }
 
-struct unk_0084aba8_a2 {
+struct unk_008eade0_a2 {
     char pad_0[404];
     u32 f_194;
 };
-int fn_0084aba8(int a0, int a1, unk_0084aba8_a2* a2) {
+int fn_008eade0(int a0, int a1, unk_008eade0_a2* a2) {
     int t0;
     if ((int)(a2) != (int)(0)) {
-        t0 = fn_00b23e90((void*)(a2), (u32)(a2->f_194), (int)(2), (int)(1), (int)(1));
+        t0 = fn_00bc8110((void*)(a2), (u32)(a2->f_194), (int)(2), (int)(1), (int)(1));
     }
     return (int)(1);
 }
 
-struct unk_0084abf0_a2 {
+struct unk_008eae28_a2 {
     char pad_0[404];
     u32 f_194;
 };
-int fn_0084abf0(void* a0, int a1, unk_0084abf0_a2* a2) {
+int fn_008eae28(void* a0, int a1, unk_008eae28_a2* a2) {
     int t0;
     int t1;
     u32 v0;
@@ -58,9 +58,9 @@ int fn_0084abf0(void* a0, int a1, unk_0084abf0_a2* a2) {
     int v3;
     if ((int)(a2) != (int)(0)) {
         v0 = (u32)(a2->f_194);
-        t0 = fn_00b25090((void*)(a2), (void*)(a0));
+        t0 = fn_00bc8c60((void*)(a2), (void*)(a0));
         if ((int)((u32)(t0) & 0xff) == (int)(0)) {
-            t1 = fn_00b23e90_2((void*)(a2), (void*)(v0), (int)(2), (int)(1), (int)(1));
+            t1 = fn_00bc8110_2((void*)(a2), (void*)(v0), (int)(2), (int)(1), (int)(1));
             v1 = (int)(3);
         } else {
             v1 = (int)(2);

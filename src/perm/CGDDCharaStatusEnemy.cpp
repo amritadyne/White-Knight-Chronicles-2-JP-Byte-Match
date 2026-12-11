@@ -5,7 +5,7 @@
 extern "C" {
 
 
-u32 fn_00389ae4(int a0, int a1) {
+u32 fn_0039c668(int a0, int a1) {
     int v0;
     if (!((u32)(a1) <= (u32)(8))) {
         v0 = (int)(1);
@@ -15,7 +15,7 @@ u32 fn_00389ae4(int a0, int a1) {
     return (u32)((u32)((u32)(v0) ^ 0x1) & 0x1);
 }
 
-struct unk_0038d55c_a0 {
+struct unk_003a00e0_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -303,18 +303,19 @@ struct unk_0038d55c_a0 {
     virtual void vf284();
     virtual void vf285();
     virtual void vf286();
-    virtual void* vf287(void);
+    virtual void vf287();
+    virtual void* vf288(void);
 };
-void fn_0038d55c(unk_0038d55c_a0* a0, int a1, int a2) {
+void fn_003a00e0(unk_003a00e0_a0* a0, int a1, int a2) {
     void* t0;
-    t0 = a0->vf287();
+    t0 = a0->vf288();
     if ((int)(t0) != (int)(0)) {
         FIELD(u16, t0, 0) = (u16)(a2);
     }
     return;
 }
 
-struct unk_0038d808_a0 {
+struct unk_003a038c_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -602,27 +603,28 @@ struct unk_0038d808_a0 {
     virtual void vf284();
     virtual void vf285();
     virtual void vf286();
-    virtual void* vf287(void);
+    virtual void vf287();
+    virtual void* vf288(void);
 };
-void fn_0038d808(unk_0038d808_a0* a0, int a1, int a2) {
+void fn_003a038c(unk_003a038c_a0* a0, int a1, int a2) {
     void* t0;
-    t0 = a0->vf287();
+    t0 = a0->vf288();
     if ((int)(t0) != (int)(0)) {
         FIELD(u16, t0, 4) = (u16)(a2);
     }
     return;
 }
 
-struct unk_0038dbf8_a0 {
+struct unk_003a077c_a0 {
     vec f_0;
 };
-struct unk_0038dbf8_a1 {
+struct unk_003a077c_a1 {
     char pad_0[608];
     vec f_260;
 };
-unk_0038dbf8_a0 fn_0038dbf8(unk_0038dbf8_a1* a1) {
-    unk_0038dbf8_a0 r_;
-    unk_0038dbf8_a0* a0 = &r_;
+unk_003a077c_a0 fn_003a077c(unk_003a077c_a1* a1) {
+    unk_003a077c_a0 r_;
+    unk_003a077c_a0* a0 = &r_;
     a0->f_0 = a1->f_260;
     return r_;
 }

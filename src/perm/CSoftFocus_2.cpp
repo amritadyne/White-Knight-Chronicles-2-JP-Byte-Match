@@ -5,50 +5,50 @@
 extern "C" {
 
 
-struct unk_004b7584_a0 {
+struct unk_004d4024_a0 {
     char pad_0[8];
     float f_8;
     float f_c;
     float f_10;
     float f_14;
 };
-void fn_004b7584(unk_004b7584_a0* a0, float f0, float f1, float f2, float f3) {
+void fn_004d4024(unk_004d4024_a0* a0, float f0, float f1, float f2, float f3) {
     a0->f_8 = f0;
     a0->f_c = f1;
     a0->f_10 = f2;
     a0->f_14 = f3;
 }
 
-struct unk_004b7598_a0 {
+struct unk_004d4038_a0 {
     char pad_0[24];
     float f_18;
     float f_1c;
     float f_20;
     float f_24;
 };
-void fn_004b7598(unk_004b7598_a0* a0, float f0, float f1, float f2, float f3) {
+void fn_004d4038(unk_004d4038_a0* a0, float f0, float f1, float f2, float f3) {
     a0->f_18 = f0;
     a0->f_1c = f1;
     a0->f_20 = f2;
     a0->f_24 = f3;
 }
 
-struct unk_004b75d0_a0 {
+struct unk_004d4070_a0 {
     char pad_0[28];
     float f_1c;
     float f_20;
 };
-void fn_004b75d0(unk_004b75d0_a0* a0, float f0, float f1) {
+void fn_004d4070(unk_004d4070_a0* a0, float f0, float f1) {
     a0->f_1c = f1;
     a0->f_20 = f0;
 }
 
-struct unk_004b75dc_a0 {
+struct unk_004d407c_a0 {
     char pad_0[36];
     float f_24;
     float f_28;
 };
-void fn_004b75dc(unk_004b75dc_a0* a0, float f0, float f1) {
+void fn_004d407c(unk_004d407c_a0* a0, float f0, float f1) {
     a0->f_24 = f0;
     a0->f_28 = f1;
 }

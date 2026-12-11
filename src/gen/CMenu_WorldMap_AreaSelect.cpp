@@ -2,20 +2,20 @@
 // shape, from unit CMenu_WorldMap_AreaSelect. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0078f060 { virtual ~gen_base_0078f060() {} };
-struct gen_0078f060 : gen_base_0078f060 { virtual ~gen_0078f060(); };
-gen_0078f060::~gen_0078f060() {}
+struct gen_base_008129e8 { virtual ~gen_base_008129e8() {} };
+struct gen_008129e8 : gen_base_008129e8 { virtual ~gen_008129e8(); };
+gen_008129e8::~gen_008129e8() {}
 
 extern "C" {
 
-int fn_0078eaf4(void) { return 1; }
+int fn_0081247c(void) { return 1; }
 
-int fn_0078eafc(void) { return 1; }
+int fn_00812484(void) { return 1; }
 
-void* fn_0078eb04(void* self) { return (char*)self + 48; }
+void* fn_0081248c(void* self) { return (char*)self + 48; }
 
-int fn_0078eb10(void) { return 1; }
+int fn_00812498(void) { return 1; }
 
-int fn_0078eb18(void) { return 1; }
+int fn_008124a0(void) { return 1; }
 
 }

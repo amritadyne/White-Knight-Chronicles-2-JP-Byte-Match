@@ -4,28 +4,28 @@
 
 extern "C" {
 
-void fn_002b0d68(void) {}
+void fn_002b8078(void) {}
 
-void fn_002b0d6c(void) {}
+void fn_002b807c(void) {}
 
-void fn_002b0d70(void) {}
+void fn_002b8080(void) {}
 
-void fn_002b0d74(void) {}
+void fn_002b8084(void) {}
 
-void fn_002b0d78(void) {}
+void fn_002b8088(void) {}
 
-void fn_002b0d7c(void) {}
+void fn_002b808c(void) {}
 
-void fn_002b0d80(void) {}
+void fn_002b8090(void) {}
 
-void fn_002b0d84(void) {}
+void fn_002b8094(void) {}
 
-void fn_002b0d88(void) {}
+void fn_002b8098(void) {}
 
-int fn_002b0d8c(void) { return 0; }
+int fn_002b809c(void) { return 0; }
 
-void* fn_002b0d94(void* self) { return (char*)self + 16; }
+void* fn_002b80a4(void* self) { return (char*)self + 16; }
 
-u32 fn_002b0da0(void* self) { return FIELD(u32, self, 6416); }
+u32 fn_002b80b0(void* self) { return FIELD(u32, self, 6416); }
 
 }

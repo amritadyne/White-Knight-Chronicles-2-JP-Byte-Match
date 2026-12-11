@@ -4,11 +4,11 @@
 
 extern "C" {
 
-void fn_00bba0f0(void) {}
+void fn_00c61250(void) {}
 
-void fn_00bba0f4(void) {}
+void fn_00c61254(void) {}
 
-extern char g_00bba128[];
-void fn_00bba128(void* self) { FIELD(void*, self, 0) = g_00bba128; }
+extern char g_00c61288[];
+void fn_00c61288(void* self) { FIELD(void*, self, 0) = g_00c61288; }
 
 }

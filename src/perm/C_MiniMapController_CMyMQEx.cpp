@@ -4,16 +4,16 @@
 
 extern "C" {
 
-int fn_00b1f140(void*, void*);
+int fn_00bc31f0(void*, void*);
 
-struct unk_005b20f4_a0 {
+struct unk_005cf0ec_a0 {
     u32 f_0;
 };
-void fn_005b20f4(unk_005b20f4_a0* a0, void* a1) {
+void fn_005cf0ec(unk_005cf0ec_a0* a0, void* a1) {
     int t0;
     int v0;
     if ((int)(a0->f_0) != (int)(0)) {
-        t0 = fn_00b1f140((void*)(a0->f_0), (void*)(a1));
+        t0 = fn_00bc31f0((void*)(a0->f_0), (void*)(a1));
         v0 = (int)(t0);
     } else {
         v0 = (int)(a0->f_0);

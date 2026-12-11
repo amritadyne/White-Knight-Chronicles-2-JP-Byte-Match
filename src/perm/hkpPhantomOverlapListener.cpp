@@ -5,15 +5,15 @@
 extern "C" {
 
 
-struct unk_00d79880_a0 {
+struct unk_00e209e0_a0 {
     char pad_0[208];
     u32 f_d0;
 };
-struct unk_00d79880_a1 {
+struct unk_00e209e0_a1 {
     char pad_0[208];
     u32 f_d0;
 };
-int fn_00d79880(unk_00d79880_a0* a0, unk_00d79880_a1* a1) {
+int fn_00e209e0(unk_00e209e0_a0* a0, unk_00e209e0_a1* a1) {
     int v0;
     if (!((u32)(a0->f_d0) >= (u32)(a1->f_d0))) {
         v0 = (int)(1);

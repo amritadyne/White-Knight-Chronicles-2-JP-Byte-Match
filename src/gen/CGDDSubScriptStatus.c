@@ -2,11 +2,11 @@
  * from unit CGDDSubScriptStatus. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00404a9c, not yet decompiled. */
-static void __attribute__((noinline)) stub_00404a9c(int a0, u16 a1)
+/* Placeholder for the callee at 0x0041b4ec, not yet decompiled. */
+static void __attribute__((noinline)) stub_0041b4ec(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00405034(void) { stub_00404a9c(0, 65535); }
+void fn_0041ba84(void) { stub_0041b4ec(0, 65535); }
 
-void fn_00405044(void) { stub_00404a9c(1, 65535); }
+void fn_0041ba94(void) { stub_0041b4ec(1, 65535); }
 

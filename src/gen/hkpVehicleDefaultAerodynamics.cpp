@@ -2,13 +2,13 @@
 // shape, from unit hkpVehicleDefaultAerodynamics. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00e9dae4 { virtual ~gen_base_00e9dae4() {} };
-struct gen_00e9dae4 : gen_base_00e9dae4 { virtual ~gen_00e9dae4(); };
-gen_00e9dae4::~gen_00e9dae4() {}
+struct gen_base_00f44c44 { virtual ~gen_base_00f44c44() {} };
+struct gen_00f44c44 : gen_base_00f44c44 { virtual ~gen_00f44c44(); };
+gen_00f44c44::~gen_00f44c44() {}
 
 extern "C" {
 
-extern char g_00e9db34[];
-void* fn_00e9db34(void) { return g_00e9db34; }
+extern char g_00f44c94[];
+void* fn_00f44c94(void) { return g_00f44c94; }
 
 }

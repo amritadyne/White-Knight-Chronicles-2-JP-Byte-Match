@@ -5,7 +5,7 @@
 extern "C" {
 
 
-int fn_00791004(int a0, int a1, int a2) {
+int fn_00814aa4(int a0, int a1, int a2) {
     return (int)(((u32)(-__builtin_abs((int)(a2))) >> 31) + 2);
 }
 

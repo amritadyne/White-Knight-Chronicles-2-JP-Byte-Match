@@ -5,11 +5,11 @@
 extern "C" {
 
 
-struct unk_00c32130_a0 {
+struct unk_00cd9290_a0 {
     char pad_0[80];
     u32 f_50;
 };
-u32 fn_00c32130(unk_00c32130_a0* a0, int a1) {
+u32 fn_00cd9290(unk_00cd9290_a0* a0, int a1) {
     return (u32)(FIELD(u32, (int)((u32)(a1) << 2) + (int)(a0->f_50), 0));
 }
 

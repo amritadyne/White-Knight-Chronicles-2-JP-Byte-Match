@@ -4,10 +4,10 @@
 
 extern "C" {
 
-extern char g_00e7ed28[];
-void* fn_00e7ed28(void) { return g_00e7ed28; }
+extern char g_00f25e88[];
+void* fn_00f25e88(void) { return g_00f25e88; }
 
-extern char g_00e7ef18[];
-void* fn_00e7ef18(void) { return g_00e7ef18; }
+extern char g_00f26078[];
+void* fn_00f26078(void) { return g_00f26078; }
 
 }

@@ -2,15 +2,15 @@
  * from unit hkMonitorStreamColorTable. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00be9f80, not yet decompiled. */
-static void __attribute__((noinline)) stub_00be9f80(int a0, u16 a1)
+/* Placeholder for the callee at 0x00c910e0, not yet decompiled. */
+static void __attribute__((noinline)) stub_00c910e0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00bea2f8, not yet decompiled. */
-static void __attribute__((noinline)) stub_00bea2f8(int a0, u16 a1)
+/* Placeholder for the callee at 0x00c91458, not yet decompiled. */
+static void __attribute__((noinline)) stub_00c91458(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00bea240(void) { stub_00be9f80(1, 65535); }
+void fn_00c913a0(void) { stub_00c910e0(1, 65535); }
 
-void fn_00bea380(void) { stub_00bea2f8(1, 65535); }
+void fn_00c914e0(void) { stub_00c91458(1, 65535); }
 

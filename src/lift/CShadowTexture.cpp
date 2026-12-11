@@ -4,20 +4,20 @@
 
 extern "C" {
 
-void fn_000c407c(u32, int, int, int);
+void fn_000c44b8(u32, int, int, int);
 
-struct unk_000caf94_gm6e40;
-struct unk_000caf94_gm6e40_0;
-struct unk_000caf94_gm6e40 {
-    unk_000caf94_gm6e40_0* f_0;
+struct unk_000cb3d0_gm6e44;
+struct unk_000cb3d0_gm6e44_0;
+struct unk_000cb3d0_gm6e44 {
+    unk_000cb3d0_gm6e44_0* f_0;
 };
-struct unk_000caf94_gm6e40_0 {
+struct unk_000cb3d0_gm6e44_0 {
     char pad_0[88];
     u32 f_58;
 };
-extern unk_000caf94_gm6e40 g_000caf94_0;
-void fn_000caf94(int a0, int a1) {
-    fn_000c407c((u32)((&g_000caf94_0)->f_0->f_58), (int)(59), (int)(a1), (int)(4));
+extern unk_000cb3d0_gm6e44 g_000cb3d0_0;
+void fn_000cb3d0(int a0, int a1) {
+    fn_000c44b8((u32)((&g_000cb3d0_0)->f_0->f_58), (int)(59), (int)(a1), (int)(4));
 }
 
 }

@@ -2,11 +2,11 @@
  * from unit SQNativeClosure_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x009408e4, not yet decompiled. */
-static void __attribute__((noinline)) stub_009408e4(int a0, u16 a1)
+/* Placeholder for the callee at 0x009e4994, not yet decompiled. */
+static void __attribute__((noinline)) stub_009e4994(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00940b34(void) { stub_009408e4(0, 65535); }
+void fn_009e4be4(void) { stub_009e4994(0, 65535); }
 
-void fn_00940b44(void) { stub_009408e4(1, 65535); }
+void fn_009e4bf4(void) { stub_009e4994(1, 65535); }
 

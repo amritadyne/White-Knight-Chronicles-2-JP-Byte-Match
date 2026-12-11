@@ -2,11 +2,11 @@
  * from unit CMap3SkyRenderer. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x002b64dc, not yet decompiled. */
-static void __attribute__((noinline)) stub_002b64dc(int a0, u16 a1)
+/* Placeholder for the callee at 0x002bd7ec, not yet decompiled. */
+static void __attribute__((noinline)) stub_002bd7ec(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_002b6584(void) { stub_002b64dc(0, 65535); }
+void fn_002bd894(void) { stub_002bd7ec(0, 65535); }
 
-void fn_002b6594(void) { stub_002b64dc(1, 65535); }
+void fn_002bd8a4(void) { stub_002bd7ec(1, 65535); }
 

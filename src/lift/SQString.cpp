@@ -4,29 +4,29 @@
 
 extern "C" {
 
-void fn_0093efd0(u32, void*);
-void* fn_0093f77c(u32, int, int);
+void fn_009e3080(u32, void*);
+void* fn_009e382c(u32, int, int);
 
-struct unk_0093b1b0_a0_c;
-struct unk_0093b1b0_a0_c {
+struct unk_009df260_a0_c;
+struct unk_009df260_a0_c {
     char pad_0[20];
     u32 f_14;
 };
-struct unk_0093b1b0_a0 {
+struct unk_009df260_a0 {
     char pad_0[12];
-    unk_0093b1b0_a0_c* f_c;
+    unk_009df260_a0_c* f_c;
 };
-void fn_0093b1b0(unk_0093b1b0_a0* a0) {
-    fn_0093efd0((u32)(a0->f_c->f_14), (void*)(a0));
+void fn_009df260(unk_009df260_a0* a0) {
+    fn_009e3080((u32)(a0->f_c->f_14), (void*)(a0));
 }
 
-struct unk_0093b1e0_a0 {
+struct unk_009df290_a0 {
     char pad_0[20];
     u32 f_14;
 };
-void* fn_0093b1e0(unk_0093b1e0_a0* a0, int a1, int a2) {
+void* fn_009df290(unk_009df290_a0* a0, int a1, int a2) {
     void* t0;
-    t0 = fn_0093f77c((u32)(a0->f_14), (int)(a1), (int)(a2));
+    t0 = fn_009e382c((u32)(a0->f_14), (int)(a1), (int)(a2));
     FIELD(void*, t0, 12) = (void*)(a0);
     return (void*)(t0);
 }

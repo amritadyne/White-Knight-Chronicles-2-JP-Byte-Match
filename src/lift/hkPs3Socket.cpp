@@ -4,9 +4,9 @@
 
 extern "C" {
 
-int fn_00fb0848(int, int, int);
+int fn_01058528(int, int, int);
 
-struct unk_00bfe2d0_a0 {
+struct unk_00ca5430_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -16,10 +16,10 @@ struct unk_00bfe2d0_a0 {
     char pad_4[28];
     u32 f_20;
 };
-u32 fn_00bfe2d0(unk_00bfe2d0_a0* a0) {
+u32 fn_00ca5430(unk_00ca5430_a0* a0) {
     int t1;
     a0->vf5();
-    t1 = fn_00fb0848((int)(2), (int)(1), (int)(0));
+    t1 = fn_01058528((int)(2), (int)(1), (int)(0));
     a0->f_20 = (u32)(t1);
     return (u32)(((u32)(__builtin_abs((int)(~((u32)(t1) | (u32)(t1)))) + -1) >> 31));
 }

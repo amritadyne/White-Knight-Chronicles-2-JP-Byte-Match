@@ -2,10 +2,21 @@
 // shape, from unit CMenu_GeoNet_ChangeName. Each one compiles to the original bytes.
 #include "wkc2.h"
 
+struct gen_base_006a9790 { virtual ~gen_base_006a9790() {} };
+struct gen_006a9790 : gen_base_006a9790 { virtual ~gen_006a9790(); };
+gen_006a9790::~gen_006a9790() {}
+
 extern "C" {
 
-int fn_00683538(void) { return 1; }
+struct unk_006a90cc {
+    char pad_0[116];
+    u8 f_74;
+    u8 f_75;
+};
+void fn_006a90cc(unk_006a90cc* self) { self->f_74 = 0; self->f_75 = 0; }
 
-int fn_00683540(void) { return 3; }
+int fn_006a90dc(void) { return 1; }
+
+int fn_006a90e4(void) { return 3; }
 
 }

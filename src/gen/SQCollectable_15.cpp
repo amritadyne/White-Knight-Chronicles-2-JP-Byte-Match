@@ -4,7 +4,7 @@
 
 extern "C" {
 
-extern char g_009b5c88[];
-int fn_009b5c88(void) { return FIELD(int, g_009b5c88, 8); }
+extern char g_00a59d38[];
+int fn_00a59d38(void) { return FIELD(int, g_00a59d38, 8); }
 
 }

@@ -2,19 +2,19 @@
  * from unit CEventEffect_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x004f95f8, not yet decompiled. */
-static void __attribute__((noinline)) stub_004f95f8(int a0, u16 a1)
+/* Placeholder for the callee at 0x00516150, not yet decompiled. */
+static void __attribute__((noinline)) stub_00516150(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x004f96e4, not yet decompiled. */
-static void __attribute__((noinline)) stub_004f96e4(int a0, u16 a1)
+/* Placeholder for the callee at 0x0051623c, not yet decompiled. */
+static void __attribute__((noinline)) stub_0051623c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_004f96a0(void) { stub_004f95f8(0, 65535); }
+void fn_005161f8(void) { stub_00516150(0, 65535); }
 
-void fn_004f96b0(void) { stub_004f95f8(1, 65535); }
+void fn_00516208(void) { stub_00516150(1, 65535); }
 
-void fn_004f978c(void) { stub_004f96e4(0, 65535); }
+void fn_005162e4(void) { stub_0051623c(0, 65535); }
 
-void fn_004f979c(void) { stub_004f96e4(1, 65535); }
+void fn_005162f4(void) { stub_0051623c(1, 65535); }
 

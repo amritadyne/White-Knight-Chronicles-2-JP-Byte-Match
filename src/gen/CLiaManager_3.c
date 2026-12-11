@@ -2,19 +2,19 @@
  * from unit CLiaManager_3. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0005e1e4, not yet decompiled. */
-static void __attribute__((noinline)) stub_0005e1e4(int a0, u16 a1)
+/* Placeholder for the callee at 0x0005e224, not yet decompiled. */
+static void __attribute__((noinline)) stub_0005e224(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x0005ecd4, not yet decompiled. */
-static void __attribute__((noinline)) stub_0005ecd4(int a0, u16 a1)
+/* Placeholder for the callee at 0x0005ed14, not yet decompiled. */
+static void __attribute__((noinline)) stub_0005ed14(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0005e28c(void) { stub_0005e1e4(0, 65535); }
+void fn_0005e2cc(void) { stub_0005e224(0, 65535); }
 
-void fn_0005e29c(void) { stub_0005e1e4(1, 65535); }
+void fn_0005e2dc(void) { stub_0005e224(1, 65535); }
 
-void fn_0005ed7c(void) { stub_0005ecd4(0, 65535); }
+void fn_0005edbc(void) { stub_0005ed14(0, 65535); }
 
-void fn_0005ed8c(void) { stub_0005ecd4(1, 65535); }
+void fn_0005edcc(void) { stub_0005ed14(1, 65535); }
 

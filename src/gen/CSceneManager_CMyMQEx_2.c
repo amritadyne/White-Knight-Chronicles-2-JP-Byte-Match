@@ -2,11 +2,11 @@
  * from unit CSceneManager_CMyMQEx_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00304210, not yet decompiled. */
-static void __attribute__((noinline)) stub_00304210(int a0, u16 a1)
+/* Placeholder for the callee at 0x0030f4cc, not yet decompiled. */
+static void __attribute__((noinline)) stub_0030f4cc(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_003042b8(void) { stub_00304210(0, 65535); }
+void fn_0030f574(void) { stub_0030f4cc(0, 65535); }
 
-void fn_003042c8(void) { stub_00304210(1, 65535); }
+void fn_0030f584(void) { stub_0030f4cc(1, 65535); }
 

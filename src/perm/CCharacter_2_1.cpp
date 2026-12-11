@@ -4,21 +4,21 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_00151150(void* p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
-static void __attribute__((noinline)) stub_001511ac(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-int fn_00199328(void*, int);
+static int __attribute__((noinline)) stub_0015730c(void* p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+static void __attribute__((noinline)) stub_00157368(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+int fn_0019f654(void*, int);
 
-struct unk_0015142c_a0 {
+struct unk_001575e8_a0 {
     char pad_0[748];
     u8 f_2ec;
 };
-void fn_0015142c(unk_0015142c_a0* a0, int a1) {
+void fn_001575e8(unk_001575e8_a0* a0, int a1) {
     int t0;
     int t2;
-    t0 = fn_00199328((void*)((&a0->f_2ec)), (int)(a1));
+    t0 = fn_0019f654((void*)((&a0->f_2ec)), (int)(a1));
     if ((int)(t0) > (int)(0)) {
-        stub_001511ac((void*)(a0), (int)(1));
-        t2 = stub_00151150((void*)(a0), (int)(1), (int)(15));
+        stub_00157368((void*)(a0), (int)(1));
+        t2 = stub_0015730c((void*)(a0), (int)(1), (int)(15));
         return;
     }
     return;

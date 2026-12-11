@@ -4,21 +4,21 @@
 
 extern "C" {
 
-void fn_00ce7814(int, int);
+void fn_00d8e974(int, int);
 
-struct unk_00ce6e38_a0 {
+struct unk_00d8df98_a0 {
     char pad_0[48];
     vec f_30;
 };
-struct unk_00ce6e38_a1 {
+struct unk_00d8df98_a1 {
     vec f_0;
 };
-void fn_00ce6e38(unk_00ce6e38_a0* a0, unk_00ce6e38_a1* a1) {
+void fn_00d8df98(unk_00d8df98_a0* a0, unk_00d8df98_a1* a1) {
     a1->f_0 = a0->f_30;
 }
 
-void fn_00cea2a8(int a0, int a1) {
-    fn_00ce7814((int)(a0), (int)(a1));
+void fn_00d91408(int a0, int a1) {
+    fn_00d8e974((int)(a0), (int)(a1));
 }
 
 }

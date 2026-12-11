@@ -4,34 +4,34 @@
 
 extern "C" {
 
-void* fn_00d5e3e0(void* self) { return (char*)self + 8; }
+void* fn_00e05540(void* self) { return (char*)self + 8; }
 
-struct unk_00d5e3ec {
+struct unk_00e0554c {
     u32 f_0;
 };
-void fn_00d5e3ec(unk_00d5e3ec* self) { self->f_0 = 4; }
+void fn_00e0554c(unk_00e0554c* self) { self->f_0 = 4; }
 
-struct unk_00d5e3f8 {
+struct unk_00e05558 {
     u32 f_0;
 };
-void fn_00d5e3f8(unk_00d5e3f8* self) { self->f_0 = 4; }
+void fn_00e05558(unk_00e05558* self) { self->f_0 = 4; }
 
-float fn_00d5e404(void* self) { return FIELD(float, FIELD(void*, self, 8), 20); }
+float fn_00e05564(void* self) { return FIELD(float, FIELD(void*, self, 8), 20); }
 
-float fn_00d5e410(void* self) { return FIELD(float, FIELD(void*, self, 8), 24); }
+float fn_00e05570(void* self) { return FIELD(float, FIELD(void*, self, 8), 24); }
 
-void fn_00d5e4a4(void) {}
+void fn_00e05604(void) {}
 
-void fn_00d5e4a8(void) {}
+void fn_00e05608(void) {}
 
-u32 fn_00d5e4ac(void* self) { return FIELD(u32, self, 80); }
+u32 fn_00e0560c(void* self) { return FIELD(u32, self, 80); }
 
-u32 fn_00d5e4b4(void* self) { return FIELD(u32, self, 428); }
+u32 fn_00e05614(void* self) { return FIELD(u32, self, 428); }
 
-void fn_00d5e548(void) {}
+void fn_00e056a8(void) {}
 
-void fn_00d5e54c(void) {}
+void fn_00e056ac(void) {}
 
-int fn_00d5e550(void) { return 1; }
+int fn_00e056b0(void) { return 1; }
 
 }

@@ -5,11 +5,11 @@
 extern "C" {
 
 
-extern char g_004ff7d4_0[];
-extern char g_004ff7d4_1[];
-extern char g_004ff7d4_2[];
-extern char g_004ff7d4_3[];
-void fn_004ff7d4(void* a0, int a1) {
+extern char g_0051c32c_0[];
+extern char g_0051c32c_1[];
+extern char g_0051c32c_2[];
+extern char g_0051c32c_3[];
+void fn_0051c32c(void* a0, int a1) {
     FIELD(u32, a0, 272) = (u32)(a1);
     if (!((int)(a1) != (int)(1))) {
     } else {
@@ -18,12 +18,12 @@ void fn_004ff7d4(void* a0, int a1) {
             FIELD(u32, a0, 284) = (u32)(0);
             return;
         }
-        FIELD(void*, a0, 280) = (void*)(g_004ff7d4_1);
-        FIELD(void*, a0, 284) = (void*)(g_004ff7d4_0);
+        FIELD(void*, a0, 280) = (void*)(g_0051c32c_1);
+        FIELD(void*, a0, 284) = (void*)(g_0051c32c_0);
         return;
     }
-    FIELD(void*, a0, 280) = (void*)(g_004ff7d4_3);
-    FIELD(void*, a0, 284) = (void*)(g_004ff7d4_2);
+    FIELD(void*, a0, 280) = (void*)(g_0051c32c_3);
+    FIELD(void*, a0, 284) = (void*)(g_0051c32c_2);
 }
 
 }

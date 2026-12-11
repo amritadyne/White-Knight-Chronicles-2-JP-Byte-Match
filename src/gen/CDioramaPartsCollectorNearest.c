@@ -2,11 +2,11 @@
  * from unit CDioramaPartsCollectorNearest. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x008978d0, not yet decompiled. */
-static void __attribute__((noinline)) stub_008978d0(int a0, u16 a1)
+/* Placeholder for the callee at 0x009386c4, not yet decompiled. */
+static void __attribute__((noinline)) stub_009386c4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00897978(void) { stub_008978d0(0, 65535); }
+void fn_0093876c(void) { stub_009386c4(0, 65535); }
 
-void fn_00897988(void) { stub_008978d0(1, 65535); }
+void fn_0093877c(void) { stub_009386c4(1, 65535); }
 

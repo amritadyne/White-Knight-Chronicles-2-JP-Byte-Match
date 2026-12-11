@@ -4,30 +4,30 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_00194c70(int p0, int p1, int p2, int p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
-static void* __attribute__((noinline)) stub_00198c1c(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-static void* __attribute__((noinline)) stub_00198c3c(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void __attribute__((noinline)) stub_0019af9c(int p0, int p1, int p2, int p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
+static void* __attribute__((noinline)) stub_0019ef48(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void* __attribute__((noinline)) stub_0019ef68(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 
-void fn_00195248(int a0, int a1, int a2) {
-    stub_00194c70((int)(a0), (int)(a1), (int)(a2), (int)(3));
+void fn_0019b574(int a0, int a1, int a2) {
+    stub_0019af9c((int)(a0), (int)(a1), (int)(a2), (int)(3));
 }
 
-void fn_00195250(int a0, int a1, int a2) {
-    stub_00194c70((int)(a0), (int)(a1), (int)(a2), (int)(2));
+void fn_0019b57c(int a0, int a1, int a2) {
+    stub_0019af9c((int)(a0), (int)(a1), (int)(a2), (int)(2));
 }
 
-void fn_00195258(int a0, int a1, int a2) {
-    stub_00194c70((int)(a0), (int)(a1), (int)(a2), (int)(1));
+void fn_0019b584(int a0, int a1, int a2) {
+    stub_0019af9c((int)(a0), (int)(a1), (int)(a2), (int)(1));
 }
 
-void fn_00195260(int a0, int a1, int a2) {
-    stub_00194c70((int)(a0), (int)(a1), (int)(a2), (int)(0));
+void fn_0019b58c(int a0, int a1, int a2) {
+    stub_0019af9c((int)(a0), (int)(a1), (int)(a2), (int)(0));
 }
 
-void* fn_00198e50(int a0, int a1) {
+void* fn_0019f17c(int a0, int a1) {
     void* t0;
     int v0;
-    t0 = stub_00198c1c((int)(a0), (int)(a1));
+    t0 = stub_0019ef48((int)(a0), (int)(a1));
     if ((int)(t0) != (int)(0)) {
         v0 = (int)(FIELD(u32, t0, 8));
     } else {
@@ -36,10 +36,10 @@ void* fn_00198e50(int a0, int a1) {
     return (void*)(v0);
 }
 
-void* fn_00198e84(int a0, int a1) {
+void* fn_0019f1b0(int a0, int a1) {
     void* t0;
     int v0;
-    t0 = stub_00198c3c((int)(a0), (int)(a1));
+    t0 = stub_0019ef68((int)(a0), (int)(a1));
     if ((int)(t0) != (int)(0)) {
         v0 = (int)(FIELD(u32, t0, 8));
     } else {

@@ -4,6 +4,6 @@
 
 extern "C" {
 
-void fn_0009aa0c(void* self, u32 value) { FIELD(u32, self, 64) = value; }
+void fn_0009af20(void* self, u32 value) { FIELD(u32, self, 64) = value; }
 
 }

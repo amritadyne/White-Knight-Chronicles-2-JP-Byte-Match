@@ -4,12 +4,12 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_006180c8(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_00638c8c(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 
-int fn_00618300(void* a0, int a1, void* a2) {
+int fn_00638ea8(void* a0, int a1, void* a2) {
     int t0;
     if ((int)(a2) != (int)(0)) {
-        t0 = stub_006180c8((void*)(a0), (void*)(a2));
+        t0 = stub_00638c8c((void*)(a0), (void*)(a2));
     }
     return (int)(1);
 }

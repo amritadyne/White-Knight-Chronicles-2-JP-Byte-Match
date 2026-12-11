@@ -4,10 +4,10 @@
 
 extern "C" {
 
-void* fn_00d4faa4(void* self) { return (char*)self + 240; }
+void* fn_00df6c04(void* self) { return (char*)self + 240; }
 
-void fn_00d4fb08(void* self, float value) { FIELD(float, self, 140) = value; }
+void fn_00df6c68(void* self, float value) { FIELD(float, self, 140) = value; }
 
-void fn_00d4fb10(void* self, float value) { FIELD(float, self, 144) = value; }
+void fn_00df6c70(void* self, float value) { FIELD(float, self, 144) = value; }
 
 }

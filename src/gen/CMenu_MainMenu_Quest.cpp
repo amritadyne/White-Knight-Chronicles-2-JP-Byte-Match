@@ -2,24 +2,24 @@
 // shape, from unit CMenu_MainMenu_Quest. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0063cd74 { virtual ~gen_base_0063cd74() {} };
-struct gen_0063cd74 : gen_base_0063cd74 { virtual ~gen_0063cd74(); };
-gen_0063cd74::~gen_0063cd74() {}
+struct gen_base_00660348 { virtual ~gen_base_00660348() {} };
+struct gen_00660348 : gen_base_00660348 { virtual ~gen_00660348(); };
+gen_00660348::~gen_00660348() {}
 
 extern "C" {
 
-int fn_0063c928(void) { return 1; }
+int fn_0065fe00(void) { return 1; }
 
-int fn_0063c930(void) { return 1; }
+int fn_0065fe08(void) { return 1; }
 
-int fn_0063c938(void) { return 1; }
+int fn_0065fe10(void) { return 1; }
 
-int fn_0063c940(void) { return 1; }
+int fn_0065fe18(void) { return 1; }
 
-int fn_0063c948(void) { return 3; }
+int fn_0065fe20(void) { return 3; }
 
-void* fn_0063c950(void* self) { return (char*)self + 1324; }
+void* fn_0065fe28(void* self) { return (char*)self + 1324; }
 
-int fn_0063c95c(void) { return 1; }
+int fn_0065fe34(void) { return 1; }
 
 }

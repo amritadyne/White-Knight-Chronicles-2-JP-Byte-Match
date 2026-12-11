@@ -2,13 +2,13 @@
 // shape, from unit hkpVehicleDriverInputAnalogStatus. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00e9e024 { virtual ~gen_base_00e9e024() {} };
-struct gen_00e9e024 : gen_base_00e9e024 { virtual ~gen_00e9e024(); };
-gen_00e9e024::~gen_00e9e024() {}
+struct gen_base_00f45184 { virtual ~gen_base_00f45184() {} };
+struct gen_00f45184 : gen_base_00f45184 { virtual ~gen_00f45184(); };
+gen_00f45184::~gen_00f45184() {}
 
 extern "C" {
 
-extern char g_00e9e074[];
-void* fn_00e9e074(void) { return g_00e9e074; }
+extern char g_00f451d4[];
+void* fn_00f451d4(void) { return g_00f451d4; }
 
 }

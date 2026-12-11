@@ -2,11 +2,11 @@
  * from unit CScene_CharaMake. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00309e90, not yet decompiled. */
-static void __attribute__((noinline)) stub_00309e90(int a0, u16 a1)
+/* Placeholder for the callee at 0x00315194, not yet decompiled. */
+static void __attribute__((noinline)) stub_00315194(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00309f38(void) { stub_00309e90(0, 65535); }
+void fn_0031523c(void) { stub_00315194(0, 65535); }
 
-void fn_00309f48(void) { stub_00309e90(1, 65535); }
+void fn_0031524c(void) { stub_00315194(1, 65535); }
 

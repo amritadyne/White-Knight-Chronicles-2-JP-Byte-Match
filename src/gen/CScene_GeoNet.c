@@ -2,11 +2,11 @@
  * from unit CScene_GeoNet. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0031faf8, not yet decompiled. */
-static void __attribute__((noinline)) stub_0031faf8(int a0, u16 a1)
+/* Placeholder for the callee at 0x0032b554, not yet decompiled. */
+static void __attribute__((noinline)) stub_0032b554(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0031fba0(void) { stub_0031faf8(0, 65535); }
+void fn_0032b5fc(void) { stub_0032b554(0, 65535); }
 
-void fn_0031fbb0(void) { stub_0031faf8(1, 65535); }
+void fn_0032b60c(void) { stub_0032b554(1, 65535); }
 

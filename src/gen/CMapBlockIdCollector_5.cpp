@@ -4,46 +4,46 @@
 
 extern "C" {
 
-void fn_00351f40(void) {}
+void fn_00361900(void) {}
 
-void fn_00351f44(void) {}
+void fn_00361904(void) {}
 
-void fn_00351f48(void) {}
+void fn_00361908(void) {}
 
-void fn_00351f4c(void) {}
+void fn_0036190c(void) {}
 
-struct unk_00352820 {
+struct unk_003621e0 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
 };
-void fn_00352820(unk_00352820* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
+void fn_003621e0(unk_003621e0* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
 
-struct unk_00352838 {
+struct unk_003621f8 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
 };
-void fn_00352838(unk_00352838* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
+void fn_003621f8(unk_003621f8* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
 
-void fn_00352850(void) {}
+void fn_00362210(void) {}
 
-void fn_00352854(void) {}
+void fn_00362214(void) {}
 
-struct unk_00352858 {
+struct unk_00362218 {
     char pad_0[16];
     u8 f_10;
     u8 f_11;
     u8 f_12;
 };
-void fn_00352858(unk_00352858* self) { self->f_10 = 0; self->f_11 = 0; self->f_12 = 0; }
+void fn_00362218(unk_00362218* self) { self->f_10 = 0; self->f_11 = 0; self->f_12 = 0; }
 
-void fn_0035286c(void) {}
+void fn_0036222c(void) {}
 
-u32 fn_00352870(void* self) { return FIELD(u32, FIELD(void*, self, 4), 4); }
+u32 fn_00362230(void* self) { return FIELD(u32, FIELD(void*, self, 4), 4); }
 
-void fn_0035287c(void* self, u32 value) { FIELD(u32, FIELD(void*, self, 4), 4) = value; }
+void fn_0036223c(void* self, u32 value) { FIELD(u32, FIELD(void*, self, 4), 4) = value; }
 
 }

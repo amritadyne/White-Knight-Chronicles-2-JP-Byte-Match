@@ -2,9 +2,9 @@
 // shape, from unit CScene_Diorama. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0030d180 { virtual ~gen_base_0030d180() {} };
-struct gen_0030d180 : gen_base_0030d180 { virtual ~gen_0030d180(); };
-gen_0030d180::~gen_0030d180() {}
+struct gen_base_00318484 { virtual ~gen_base_00318484() {} };
+struct gen_00318484 : gen_base_00318484 { virtual ~gen_00318484(); };
+gen_00318484::~gen_00318484() {}
 
 extern "C" {
 

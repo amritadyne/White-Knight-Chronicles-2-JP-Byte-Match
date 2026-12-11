@@ -5,7 +5,7 @@
 extern "C" {
 
 
-struct unk_00dae034_a0 {
+struct unk_00e55194_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -21,61 +21,61 @@ struct unk_00dae034_a0 {
     virtual void vf12();
     virtual void vf13(void);
 };
-void fn_00dae034(unk_00dae034_a0* a0) {
+void fn_00e55194(unk_00e55194_a0* a0) {
     a0->vf13();
 }
 
-struct unk_00dae074_a0 {
+struct unk_00e551d4_a0 {
     char pad_0[4];
     void* f_4;
     u32 f_8;
 };
-extern char g_00dae074_0[];
-void fn_00dae074(unk_00dae074_a0* a0, int a1) {
+extern char g_00e551d4_0[];
+void fn_00e551d4(unk_00e551d4_a0* a0, int a1) {
     a0->f_8 = (u32)(a1);
-    a0->f_4 = (void*)(g_00dae074_0);
+    a0->f_4 = (void*)(g_00e551d4_0);
 }
 
-struct unk_00dae084_a0 {
+struct unk_00e551e4_a0 {
     char pad_0[8];
     u8 f_8;
     u8 f_9;
     u8 f_a;
 };
-void fn_00dae084(unk_00dae084_a0* a0, int a1) {
+void fn_00e551e4(unk_00e551e4_a0* a0, int a1) {
     if ((int)(a1) == (int)(0)) {
         return;
     }
     a0->f_a = (u8)(((u32)((int)(a0->f_8) + (int)(a0->f_9)) << 2) + 20);
 }
 
-struct unk_00dae0ac_g4644;
-struct unk_00dae0ac_g4644 {
+struct unk_00e5520c_g5f10;
+struct unk_00e5520c_g5f10 {
     u8 f_0;
 };
-extern unk_00dae0ac_g4644 g_00dae0ac_0;
-void fn_00dae0ac(int a0, int a1) {
+extern unk_00e5520c_g5f10 g_00e5520c_0;
+void fn_00e5520c(int a0, int a1) {
     if ((int)(a0) != (int)(1)) {
         return;
     }
     if ((int)(a1) != (int)(65535)) {
         return;
     }
-    (&g_00dae0ac_0)->f_0 = (u8)(0);
+    (&g_00e5520c_0)->f_0 = (u8)(0);
 }
 
-struct unk_00dae198_a0 {
+struct unk_00e552f8_a0 {
     char pad_0[32];
     vec f_20;
 };
-struct unk_00dae198_a1 {
+struct unk_00e552f8_a1 {
     char pad_0[16];
     vec f_10;
 };
-struct unk_00dae198_a5 {
+struct unk_00e552f8_a5 {
     vec f_0;
 };
-void fn_00dae198(unk_00dae198_a0* a0, unk_00dae198_a1* a1, int a2, int a3, int a4, unk_00dae198_a5* a5) {
+void fn_00e552f8(unk_00e552f8_a0* a0, unk_00e552f8_a1* a1, int a2, int a3, int a4, unk_00e552f8_a5* a5) {
     a5->f_0 = vec_add(a5->f_0, vec_sub(a0->f_20, vec_madd(a0->f_20, vec_splat(vec_add(vec_add(vec_madd(a0->f_20, a1->f_10, (vector float){0, 0, 0, 0}), vec_sld(vec_madd(a0->f_20, a1->f_10, (vector float){0, 0, 0, 0}), vec_madd(a0->f_20, a1->f_10, (vector float){0, 0, 0, 0}), 8)), vec_sld(vec_madd(a0->f_20, a1->f_10, (vector float){0, 0, 0, 0}), vec_madd(a0->f_20, a1->f_10, (vector float){0, 0, 0, 0}), 4)), 0), (vector float){0, 0, 0, 0})));
 }
 

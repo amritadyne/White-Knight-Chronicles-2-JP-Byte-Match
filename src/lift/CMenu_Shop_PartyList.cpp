@@ -4,31 +4,31 @@
 
 extern "C" {
 
-void* fn_007b797c(void*);
+void* fn_0083d8ac(void*);
 
-struct unk_007e5294_a0 {
+struct unk_00876238_a0 {
     char pad_0[116];
     u32 f_74;
 };
-void* fn_007e5294(unk_007e5294_a0* a0) {
+void* fn_00876238(unk_00876238_a0* a0) {
     return (void*)((char*)((char*)a0 + (int)((int)(a0->f_74) * 76)) + 40);
 }
 
-struct unk_007e53ac_a0_24;
-struct unk_007e53ac_a0_24 {
-    char pad_0[3976];
-    u32 f_f88;
+struct unk_00876350_a0_24;
+struct unk_00876350_a0_24 {
+    char pad_0[4380];
+    u32 f_111c;
 };
-struct unk_007e53ac_a0 {
+struct unk_00876350_a0 {
     char pad_0[36];
-    unk_007e53ac_a0_24* f_24;
+    unk_00876350_a0_24* f_24;
     char pad_28[93];
     u8 f_85;
 };
-void* fn_007e53ac(unk_007e53ac_a0* a0) {
+void* fn_00876350(unk_00876350_a0* a0) {
     void* t0;
-    t0 = fn_007b797c((void*)(a0->f_24));
-    if ((int)(a0->f_24->f_f88) != (int)(1)) {
+    t0 = fn_0083d8ac((void*)(a0->f_24));
+    if ((int)(a0->f_24->f_111c) != (int)(1)) {
         if ((int)(a0->f_85) != (int)(0)) {
             return (void*)(FIELD(u32, t0, 8));
         }

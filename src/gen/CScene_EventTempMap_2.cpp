@@ -2,9 +2,9 @@
 // shape, from unit CScene_EventTempMap_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_003147ac { virtual ~gen_base_003147ac() {} };
-struct gen_003147ac : gen_base_003147ac { virtual ~gen_003147ac(); };
-gen_003147ac::~gen_003147ac() {}
+struct gen_base_0031fab0 { virtual ~gen_base_0031fab0() {} };
+struct gen_0031fab0 : gen_base_0031fab0 { virtual ~gen_0031fab0(); };
+gen_0031fab0::~gen_0031fab0() {}
 
 extern "C" {
 

@@ -4,26 +4,26 @@
 
 extern "C" {
 
-int fn_00bdfebc(void*, void*);
-void* fn_00c513e8(void);
-void fn_00f2b520(int, int, int);
+int fn_00c8701c(void*, void*);
+void* fn_00cf8548(void);
+void fn_01056a44(int, int, int);
 
-struct unk_00c33154_a0 {
+struct unk_00cda2b4_a0 {
     char pad_0[20];
     u32 f_14;
 };
-int fn_00c33154(unk_00c33154_a0* a0) {
+int fn_00cda2b4(unk_00cda2b4_a0* a0) {
     void* t0;
     int t1;
     u32 v0;
     v0 = (u32)(a0->f_14);
-    t0 = fn_00c513e8();
-    t1 = fn_00bdfebc((void*)(v0), (void*)(t0));
+    t0 = fn_00cf8548();
+    t1 = fn_00c8701c((void*)(v0), (void*)(t0));
     return (int)((int)((u32)(__builtin_abs((int)(t1)) + -1) >> 31));
 }
 
-void fn_00c331ac(int a0, int a1, int a2, int a3) {
-    fn_00f2b520((int)(a0), (int)(a3), (int)(a1));
+void fn_00cda30c(int a0, int a1, int a2, int a3) {
+    fn_01056a44((int)(a0), (int)(a3), (int)(a1));
 }
 
 }

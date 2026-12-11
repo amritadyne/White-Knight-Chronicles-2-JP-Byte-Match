@@ -2,9 +2,9 @@
 // shape, from unit CResultMenu_Top_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_008340c4 { virtual ~gen_base_008340c4() {} };
-struct gen_008340c4 : gen_base_008340c4 { virtual ~gen_008340c4(); };
-gen_008340c4::~gen_008340c4() {}
+struct gen_base_008d02bc { virtual ~gen_base_008d02bc() {} };
+struct gen_008d02bc : gen_base_008d02bc { virtual ~gen_008d02bc(); };
+gen_008d02bc::~gen_008d02bc() {}
 
 extern "C" {
 

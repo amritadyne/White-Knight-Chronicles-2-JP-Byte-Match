@@ -2,11 +2,11 @@
  * from unit EffectTextObjectET. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x009021f8, not yet decompiled. */
-static void __attribute__((noinline)) stub_009021f8(int a0, u16 a1)
+/* Placeholder for the callee at 0x009a4790, not yet decompiled. */
+static void __attribute__((noinline)) stub_009a4790(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_009022a0(void) { stub_009021f8(0, 65535); }
+void fn_009a4838(void) { stub_009a4790(0, 65535); }
 
-void fn_009022b0(void) { stub_009021f8(1, 65535); }
+void fn_009a4848(void) { stub_009a4790(1, 65535); }
 

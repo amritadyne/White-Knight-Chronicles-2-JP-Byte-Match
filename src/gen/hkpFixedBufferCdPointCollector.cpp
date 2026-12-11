@@ -2,9 +2,9 @@
 // shape, from unit hkpFixedBufferCdPointCollector. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00f38ea8 { virtual ~gen_base_00f38ea8() {} };
-struct gen_00f38ea8 : gen_base_00f38ea8 { virtual ~gen_00f38ea8(); };
-gen_00f38ea8::~gen_00f38ea8() {}
+struct gen_base_00fe0008 { virtual ~gen_base_00fe0008() {} };
+struct gen_00fe0008 : gen_base_00fe0008 { virtual ~gen_00fe0008(); };
+gen_00fe0008::~gen_00fe0008() {}
 
 extern "C" {
 

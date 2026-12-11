@@ -4,19 +4,19 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_00846954(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-void fn_00b23e90(void*, u32, int, int, int);
+static int __attribute__((noinline)) stub_008e5070(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+void fn_00bc8110(void*, u32, int, int, int);
 
-struct unk_00846d7c_a2 {
+struct unk_008e5498_a2 {
     char pad_0[404];
     u32 f_194;
 };
-int fn_00846d7c(void* a0, int a1, unk_00846d7c_a2* a2) {
+int fn_008e5498(void* a0, int a1, unk_008e5498_a2* a2) {
     int t1;
     int v0;
     if ((int)(a2) != (int)(0)) {
-        fn_00b23e90((void*)(a2), (u32)(a2->f_194), (int)(43), (int)(1), (int)(0));
-        t1 = stub_00846954((void*)(a0), (void*)(a2));
+        fn_00bc8110((void*)(a2), (u32)(a2->f_194), (int)(43), (int)(1), (int)(0));
+        t1 = stub_008e5070((void*)(a0), (void*)(a2));
         v0 = (int)(5);
     } else {
         v0 = (int)(1);

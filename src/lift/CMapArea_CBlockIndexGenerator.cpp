@@ -4,44 +4,44 @@
 
 extern "C" {
 
-void* fn_002c7bb0(void*);
-void* fn_002c7bb8(void*);
-void fn_00b204c0(u32);
-void fn_00b204d0(u32, void*, void*);
-void fn_00b204e0(u32);
+void* fn_002ceec4(void*);
+void* fn_002ceecc(void*);
+void fn_00bc4590(u32);
+void fn_00bc45a0(u32, void*, void*);
+void fn_00bc45b0(u32);
 
-struct unk_002baa4c_gm2a08;
-struct unk_002baa4c_gm2a08 {
+struct unk_002c1d5c_gm2968;
+struct unk_002c1d5c_gm2968 {
     u32 f_0;
 };
-extern unk_002baa4c_gm2a08 g_002baa4c_0;
-void fn_002baa4c(int a0) {
+extern unk_002c1d5c_gm2968 g_002c1d5c_0;
+void fn_002c1d5c(int a0) {
     void* t1;
     void* t2;
     u32 v0;
-    v0 = (u32)((&g_002baa4c_0)->f_0);
-    fn_00b204c0((u32)(v0));
-    t1 = fn_002c7bb8((void*)(((int)(a0) + 131072) + -18400));
-    t2 = fn_002c7bb0((void*)(((int)(a0) + 131072) + -18400));
-    fn_00b204d0((u32)(v0), (void*)(t1), (void*)(t2));
-    fn_00b204e0((u32)(v0));
+    v0 = (u32)((&g_002c1d5c_0)->f_0);
+    fn_00bc4590((u32)(v0));
+    t1 = fn_002ceecc((void*)(((int)(a0) + 131072) + -18400));
+    t2 = fn_002ceec4((void*)(((int)(a0) + 131072) + -18400));
+    fn_00bc45a0((u32)(v0), (void*)(t1), (void*)(t2));
+    fn_00bc45b0((u32)(v0));
 }
 
-struct unk_002baae0_gm2a08;
-struct unk_002baae0_gm2a08 {
+struct unk_002c1df0_gm2968;
+struct unk_002c1df0_gm2968 {
     u32 f_0;
 };
-extern unk_002baae0_gm2a08 g_002baae0_0;
-void fn_002baae0(int a0) {
+extern unk_002c1df0_gm2968 g_002c1df0_0;
+void fn_002c1df0(int a0) {
     void* t1;
     void* t2;
     u32 v0;
-    v0 = (u32)((&g_002baae0_0)->f_0);
-    fn_00b204c0((u32)(v0));
-    t1 = fn_002c7bb8((void*)(((int)(a0) + 131072) + -1984));
-    t2 = fn_002c7bb0((void*)(((int)(a0) + 131072) + -1984));
-    fn_00b204d0((u32)(v0), (void*)(t1), (void*)(t2));
-    fn_00b204e0((u32)(v0));
+    v0 = (u32)((&g_002c1df0_0)->f_0);
+    fn_00bc4590((u32)(v0));
+    t1 = fn_002ceecc((void*)(((int)(a0) + 131072) + -1984));
+    t2 = fn_002ceec4((void*)(((int)(a0) + 131072) + -1984));
+    fn_00bc45a0((u32)(v0), (void*)(t1), (void*)(t2));
+    fn_00bc45b0((u32)(v0));
 }
 
 }

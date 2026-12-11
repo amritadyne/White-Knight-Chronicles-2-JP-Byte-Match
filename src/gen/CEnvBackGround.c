@@ -2,19 +2,19 @@
  * from unit CEnvBackGround. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x004bc560, not yet decompiled. */
-static void __attribute__((noinline)) stub_004bc560(int a0, u16 a1)
+/* Placeholder for the callee at 0x004d9000, not yet decompiled. */
+static void __attribute__((noinline)) stub_004d9000(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x004bd16c, not yet decompiled. */
-static void __attribute__((noinline)) stub_004bd16c(int a0, u16 a1)
+/* Placeholder for the callee at 0x004d9c0c, not yet decompiled. */
+static void __attribute__((noinline)) stub_004d9c0c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_004bc608(void) { stub_004bc560(0, 65535); }
+void fn_004d90a8(void) { stub_004d9000(0, 65535); }
 
-void fn_004bc618(void) { stub_004bc560(1, 65535); }
+void fn_004d90b8(void) { stub_004d9000(1, 65535); }
 
-void fn_004bd214(void) { stub_004bd16c(0, 65535); }
+void fn_004d9cb4(void) { stub_004d9c0c(0, 65535); }
 
-void fn_004bd224(void) { stub_004bd16c(1, 65535); }
+void fn_004d9cc4(void) { stub_004d9c0c(1, 65535); }
 

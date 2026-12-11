@@ -2,9 +2,9 @@
  * from unit hkRenamedClassNameRegistry. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00c4bee0, not yet decompiled. */
-static void __attribute__((noinline)) stub_00c4bee0(int a0, u16 a1)
+/* Placeholder for the callee at 0x00cf3040, not yet decompiled. */
+static void __attribute__((noinline)) stub_00cf3040(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00c4bf24(void) { stub_00c4bee0(1, 65535); }
+void fn_00cf3084(void) { stub_00cf3040(1, 65535); }
 

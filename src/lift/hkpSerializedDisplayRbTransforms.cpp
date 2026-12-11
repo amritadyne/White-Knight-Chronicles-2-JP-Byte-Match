@@ -4,25 +4,25 @@
 
 extern "C" {
 
-void fn_00e93b28(int, int);
-void fn_00e94e44(int, int);
-void fn_00e9599c(int, int);
-void fn_00e9788c(int, int);
+void fn_00f3ac88(int, int);
+void fn_00f3bfa4(int, int);
+void fn_00f3cafc(int, int);
+void fn_00f3e9ec(int, int);
 
-void fn_00e7e384(int a0, int a1) {
-    fn_00e93b28((int)(a0), (int)(a1));
+void fn_00f254e4(int a0, int a1) {
+    fn_00f3ac88((int)(a0), (int)(a1));
 }
 
-void fn_00e7e654(int a0, int a1) {
-    fn_00e94e44((int)(a0), (int)(a1));
+void fn_00f257b4(int a0, int a1) {
+    fn_00f3bfa4((int)(a0), (int)(a1));
 }
 
-void fn_00e7e830(int a0, int a1) {
-    fn_00e9599c((int)(a0), (int)(a1));
+void fn_00f25990(int a0, int a1) {
+    fn_00f3cafc((int)(a0), (int)(a1));
 }
 
-void fn_00e7eb54(int a0, int a1) {
-    fn_00e9788c((int)(a0), (int)(a1));
+void fn_00f25cb4(int a0, int a1) {
+    fn_00f3e9ec((int)(a0), (int)(a1));
 }
 
 }

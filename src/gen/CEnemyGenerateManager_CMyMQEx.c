@@ -2,11 +2,11 @@
  * from unit CEnemyGenerateManager_CMyMQEx. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x008bb4e4, not yet decompiled. */
-static void __attribute__((noinline)) stub_008bb4e4(int a0, u16 a1)
+/* Placeholder for the callee at 0x0095c3c8, not yet decompiled. */
+static void __attribute__((noinline)) stub_0095c3c8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_008bb58c(void) { stub_008bb4e4(0, 65535); }
+void fn_0095c470(void) { stub_0095c3c8(0, 65535); }
 
-void fn_008bb59c(void) { stub_008bb4e4(1, 65535); }
+void fn_0095c480(void) { stub_0095c3c8(1, 65535); }
 

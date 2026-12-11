@@ -5,7 +5,7 @@
 extern "C" {
 
 
-u32 fn_00384d9c(int a0, int a1) {
+u32 fn_00397934(int a0, int a1) {
     int v0;
     if (!((u32)(a1) <= (u32)(10))) {
         v0 = (int)(1);

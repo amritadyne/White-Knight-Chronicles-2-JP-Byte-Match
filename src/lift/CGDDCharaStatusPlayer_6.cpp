@@ -4,12 +4,130 @@
 
 extern "C" {
 
-static void* __attribute__((noinline)) stub_00383504(int p0, int p1, int p2, int p3) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
-static int __attribute__((noinline)) stub_00399d28(int p0, void* p1, void* p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
-static int __attribute__((noinline)) stub_0039b274(int p0, void* p1, void* p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
-int fn_003d9b64(void*, u8);
+static void* __attribute__((noinline)) stub_00396070(int p0, int p1, int p2, int p3) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+static int __attribute__((noinline)) stub_003ace4c(int p0, void* p1, void* p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+static int __attribute__((noinline)) stub_003ae3d4(int p0, void* p1, void* p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+int fn_003ea758(void*);
+int fn_003ee788(void*, u8);
 
-struct unk_003994a0_a0 {
+struct unk_003ac3a4_a0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void vf41();
+    virtual void* vf42(void);
+};
+void* fn_003ac3a4(unk_003ac3a4_a0* a0) {
+    void* t0;
+    int t1;
+    int v0;
+    t0 = a0->vf42();
+    if ((int)(t0) != (int)(0)) {
+        t1 = fn_003ea758((void*)(t0));
+        v0 = (int)(t1);
+    } else {
+        v0 = (int)(0);
+    }
+    return (void*)(v0);
+}
+
+struct unk_003ac404_a0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual void vf27();
+    virtual void vf28();
+    virtual void vf29();
+    virtual void vf30();
+    virtual void vf31();
+    virtual void vf32();
+    virtual void vf33();
+    virtual void vf34();
+    virtual void vf35();
+    virtual void vf36();
+    virtual void vf37();
+    virtual void vf38();
+    virtual void vf39();
+    virtual void vf40();
+    virtual void* vf41(void);
+};
+void* fn_003ac404(unk_003ac404_a0* a0) {
+    void* t0;
+    int t1;
+    int v0;
+    t0 = a0->vf41();
+    if ((int)(t0) != (int)(0)) {
+        t1 = fn_003ea758((void*)(t0));
+        v0 = (int)(t1);
+    } else {
+        v0 = (int)(0);
+    }
+    return (void*)(v0);
+}
+
+struct unk_003ac5c4_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -45,13 +163,13 @@ struct unk_003994a0_a0 {
     virtual void vf32();
     virtual void* vf33(int);
 };
-void* fn_003994a0(unk_003994a0_a0* a0, int a1) {
+void* fn_003ac5c4(unk_003ac5c4_a0* a0, int a1) {
     void* t0;
     int t1;
     int v0;
     t0 = a0->vf33((int)(0));
     if ((int)(t0) != (int)(0)) {
-        t1 = fn_003d9b64((void*)(t0), (u8)((u8)a1));
+        t1 = fn_003ee788((void*)(t0), (u8)((u8)a1));
         v0 = (int)(t1);
     } else {
         v0 = (int)(0);
@@ -59,13 +177,13 @@ void* fn_003994a0(unk_003994a0_a0* a0, int a1) {
     return (void*)(v0);
 }
 
-int fn_0039ab84(int a0, int a1, int a2, void* a3, int a4) {
+int fn_003adcd8(int a0, int a1, int a2, void* a3, int a4) {
     void* t0;
     int t1;
     int v0;
-    t0 = stub_00383504((int)(a0), (int)(a1), (int)(a2), (int)(a4));
+    t0 = stub_00396070((int)(a0), (int)(a1), (int)(a2), (int)(a4));
     if ((int)(t0) != (int)(0)) {
-        t1 = stub_00399d28((int)(a0), (void*)(t0), (void*)(a3), (int)(a4));
+        t1 = stub_003ace4c((int)(a0), (void*)(t0), (void*)(a3), (int)(a4));
         v0 = (int)((int)(short)(t1));
     } else {
         v0 = (int)(-10);
@@ -73,13 +191,13 @@ int fn_0039ab84(int a0, int a1, int a2, void* a3, int a4) {
     return (int)(v0);
 }
 
-int fn_0039baf8(int a0, int a1, int a2, void* a3, int a4) {
+int fn_003aec58(int a0, int a1, int a2, void* a3, int a4) {
     void* t0;
     int t1;
     int v0;
-    t0 = stub_00383504((int)(a0), (int)(a1), (int)(a2), (int)(a4));
+    t0 = stub_00396070((int)(a0), (int)(a1), (int)(a2), (int)(a4));
     if ((int)(t0) != (int)(0)) {
-        t1 = stub_0039b274((int)(a0), (void*)(t0), (void*)(a3), (int)(a4));
+        t1 = stub_003ae3d4((int)(a0), (void*)(t0), (void*)(a3), (int)(a4));
         v0 = (int)((int)(short)(t1));
     } else {
         v0 = (int)(0);

@@ -2,16 +2,16 @@
 // shape, from unit hkpFastMeshShape. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00cee75c { virtual void f(); char pad[12]; };
-struct gen_b1_00cee75c { virtual void f(); };
-struct gen_00cee75c : gen_b0_00cee75c, gen_b1_00cee75c { virtual void f(); };
-__attribute__((section(".text.gen_00cee75c"))) void gen_00cee75c::f() {}
+struct gen_b0_00d958bc { virtual void f(); char pad[12]; };
+struct gen_b1_00d958bc { virtual void f(); };
+struct gen_00d958bc : gen_b0_00d958bc, gen_b1_00d958bc { virtual void f(); };
+__attribute__((section(".text.gen_00d958bc"))) void gen_00d958bc::f() {}
 
 extern "C" {
 
-extern char g_00cee604[];
-void* fn_00cee604(void) { return g_00cee604; }
+extern char g_00d95764[];
+void* fn_00d95764(void) { return g_00d95764; }
 
-void fn_00cee820(void) {}
+void fn_00d95980(void) {}
 
 }

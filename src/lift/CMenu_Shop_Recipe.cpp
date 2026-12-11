@@ -4,39 +4,39 @@
 
 extern "C" {
 
-void fn_00046230(void*);
-void fn_0004e73c(int, int, int, int);
-void fn_007a3e68(int, int, int, int);
+void fn_0082c7ec(int, int, int, int);
+void fn_00bc8090(void*);
+void fn_00bc98f0(int, int, int, int);
 
-struct unk_007e7f34_a0 {
+struct unk_00879018_a0 {
     char pad_0[332];
     u32 f_14c;
 };
-int fn_007e7f34(unk_007e7f34_a0* a0) {
+int fn_00879018(unk_00879018_a0* a0) {
     a0->f_14c = (u32)(0);
     return (int)(1);
 }
 
-struct unk_007e8798_a0 {
+struct unk_00879884_a0 {
     char pad_0[40];
     u8 f_28;
     char pad_29[71];
     u8 f_70;
 };
-void fn_007e8798(unk_007e8798_a0* a0) {
-    fn_00046230((void*)((&a0->f_28)));
+void fn_00879884(unk_00879884_a0* a0) {
+    fn_00bc8090((void*)((&a0->f_28)));
     a0->f_70 = (u8)(1);
 }
 
-struct unk_007e87d8_a0 {
+struct unk_008798c4_a0 {
     char pad_0[296];
     u16 f_128;
     char pad_12a[2];
     u32 f_12c;
 };
-void fn_007e87d8(unk_007e87d8_a0* a0, int a1, int a2) {
-    fn_0004e73c((int)(a1), (int)(a2), (int)(16), (int)((int)(short)((int)((u32)(a0->f_128) << 1) + (int)((u32)(a0->f_128) << 5))));
-    fn_007a3e68((int)(a1), (int)(a2), (int)(18), (int)((int)(short)(FIELD(u16, (int)((u32)(a0->f_128) << 1) + (int)(a0->f_12c), 0))));
+void fn_008798c4(unk_008798c4_a0* a0, int a1, int a2) {
+    fn_00bc98f0((int)(a1), (int)(a2), (int)(16), (int)((int)(short)((int)((u32)(a0->f_128) << 1) + (int)((u32)(a0->f_128) << 5))));
+    fn_0082c7ec((int)(a1), (int)(a2), (int)(18), (int)((int)(short)(FIELD(u16, (int)((u32)(a0->f_128) << 1) + (int)(a0->f_12c), 0))));
 }
 
 }

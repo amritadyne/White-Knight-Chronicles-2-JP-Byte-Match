@@ -4,32 +4,32 @@
 
 extern "C" {
 
-int fn_00685da4(void*);
+int fn_006abce0(void*);
 
-struct unk_006fe1c4_a0_49c;
-struct unk_006fe1c4_a0_49c {
-    char pad_0[13481];
-    u8 f_34a9;
+struct unk_00733160_a0_49c;
+struct unk_00733160_a0_49c {
+    char pad_0[15187];
+    u8 f_3b53;
 };
-struct unk_006fe1c4_a0 {
+struct unk_00733160_a0 {
     char pad_0[1180];
-    unk_006fe1c4_a0_49c* f_49c;
+    unk_00733160_a0_49c* f_49c;
     char pad_4a0[1521];
     u8 f_a91;
     char pad_a92[38];
     u32 f_ab8;
 };
-struct unk_006fe1c4_a1 {
+struct unk_00733160_a1 {
     u8 f_0;
 };
-int fn_006fe1c4(unk_006fe1c4_a0* a0, unk_006fe1c4_a1* a1) {
+int fn_00733160(unk_00733160_a0* a0, unk_00733160_a1* a1) {
     int t0;
     if ((int)(a0->f_ab8) == (int)(0)) {
-        if ((int)(a0->f_49c->f_34a9) != (int)(0)) {
+        if ((int)(a0->f_49c->f_3b53) != (int)(0)) {
             a1->f_0 = (u8)(1);
             return (int)(1);
         }
-        t0 = fn_00685da4((void*)(a0->f_49c));
+        t0 = fn_006abce0((void*)(a0->f_49c));
         if ((int)((u32)(t0) & 0xff) != (int)(0)) {
             a1->f_0 = (u8)(1);
             return (int)(1);

@@ -4,44 +4,44 @@
 
 extern "C" {
 
-void fn_0004de44(void*, void*, int, void*);
-static int __attribute__((noinline)) stub_007b5b94_2(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
-static void* __attribute__((noinline)) stub_007b5b94(void* p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_0083b20c_2(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static void* __attribute__((noinline)) stub_0083b20c(void* p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+void fn_00bc83f0(void*, void*, int, void*);
 
-struct unk_007b5bbc_a0_84;
-struct unk_007b5bbc_a0_88;
-struct unk_007b5bbc_a0_84 {
+struct unk_0083b234_a0_84;
+struct unk_0083b234_a0_88;
+struct unk_0083b234_a0_84 {
     u32 f_0;
 };
-struct unk_007b5bbc_a0_88 {
+struct unk_0083b234_a0_88 {
     u8 f_0;
 };
-struct unk_007b5bbc_a0 {
+struct unk_0083b234_a0 {
     char pad_0[132];
-    unk_007b5bbc_a0_84* f_84;
-    unk_007b5bbc_a0_88* f_88;
+    unk_0083b234_a0_84* f_84;
+    unk_0083b234_a0_88* f_88;
 };
-struct unk_007b5bbc_a1 {
+struct unk_0083b234_a1 {
     char pad_0[404];
     u32 f_194;
 };
-void fn_007b5bbc(unk_007b5bbc_a0* a0, unk_007b5bbc_a1* a1) {
+void fn_0083b234(unk_0083b234_a0* a0, unk_0083b234_a1* a1) {
     void* t0;
     int t2;
     u32 v0;
-    unk_007b5bbc_a0_84* v2;
+    unk_0083b234_a0_84* v2;
     int v3;
     int v6;
     if ((int)(a1) != (int)(0)) {
         v0 = (u32)(a1->f_194);
-        t0 = stub_007b5b94((void*)(a0));
-        fn_0004de44((void*)(a1), (void*)(v0), (int)(771), (void*)(t0));
+        t0 = stub_0083b20c((void*)(a0));
+        fn_00bc83f0((void*)(a1), (void*)(v0), (int)(771), (void*)(t0));
         if ((int)(a0->f_88) != (int)(0)) {
             a0->f_88->f_0 = (u8)(1);
         }
         if ((int)(a0->f_84) != (int)(0)) {
-            v2 = (unk_007b5bbc_a0_84*)(a0->f_84);
-            t2 = stub_007b5b94_2((void*)(a0));
+            v2 = (unk_0083b234_a0_84*)(a0->f_84);
+            t2 = stub_0083b20c_2((void*)(a0));
             v2->f_0 = (u32)(t2);
             v3 = (int)(t2);
         } else {

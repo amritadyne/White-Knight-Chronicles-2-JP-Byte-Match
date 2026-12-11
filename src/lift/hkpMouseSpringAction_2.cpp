@@ -4,14 +4,14 @@
 
 extern "C" {
 
-void fn_00fafa94(void*);
+void fn_01057174(void*);
 
-struct unk_00e7feb4_a0 {
+struct unk_00f27014_a0 {
     char pad_0[24];
     u32 f_18;
 };
-void fn_00e7feb4(unk_00e7feb4_a0* a0) {
-    fn_00fafa94((void*)(a0));
+void fn_00f27014(unk_00f27014_a0* a0) {
+    fn_01057174((void*)(a0));
     a0->f_18 = (u32)(0);
 }
 

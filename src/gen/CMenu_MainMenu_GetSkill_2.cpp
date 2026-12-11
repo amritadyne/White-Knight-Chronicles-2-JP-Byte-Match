@@ -2,9 +2,9 @@
 // shape, from unit CMenu_MainMenu_GetSkill_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0060ef24 { virtual ~gen_base_0060ef24() {} };
-struct gen_0060ef24 : gen_base_0060ef24 { virtual ~gen_0060ef24(); };
-gen_0060ef24::~gen_0060ef24() {}
+struct gen_base_0062e2c0 { virtual ~gen_base_0062e2c0() {} };
+struct gen_0062e2c0 : gen_base_0062e2c0 { virtual ~gen_0062e2c0(); };
+gen_0062e2c0::~gen_0062e2c0() {}
 
 extern "C" {
 

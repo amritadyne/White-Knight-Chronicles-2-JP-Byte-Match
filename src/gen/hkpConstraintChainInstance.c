@@ -2,15 +2,15 @@
  * from unit hkpConstraintChainInstance. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00d47608, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d47608(int a0, u16 a1)
+/* Placeholder for the callee at 0x00dee768, not yet decompiled. */
+static void __attribute__((noinline)) stub_00dee768(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d47788, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d47788(int a0, u16 a1)
+/* Placeholder for the callee at 0x00dee8e8, not yet decompiled. */
+static void __attribute__((noinline)) stub_00dee8e8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00d476fc(void) { stub_00d47608(1, 65535); }
+void fn_00dee85c(void) { stub_00dee768(1, 65535); }
 
-void fn_00d478d8(void) { stub_00d47788(1, 65535); }
+void fn_00deea38(void) { stub_00dee8e8(1, 65535); }
 

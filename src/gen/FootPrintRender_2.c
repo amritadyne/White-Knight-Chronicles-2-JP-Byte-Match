@@ -2,19 +2,19 @@
  * from unit FootPrintRender_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0090c580, not yet decompiled. */
-static void __attribute__((noinline)) stub_0090c580(int a0, u16 a1)
+/* Placeholder for the callee at 0x009aeb18, not yet decompiled. */
+static void __attribute__((noinline)) stub_009aeb18(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x0090d26c, not yet decompiled. */
-static void __attribute__((noinline)) stub_0090d26c(int a0, u16 a1)
+/* Placeholder for the callee at 0x009af804, not yet decompiled. */
+static void __attribute__((noinline)) stub_009af804(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0090c628(void) { stub_0090c580(0, 65535); }
+void fn_009aebc0(void) { stub_009aeb18(0, 65535); }
 
-void fn_0090c638(void) { stub_0090c580(1, 65535); }
+void fn_009aebd0(void) { stub_009aeb18(1, 65535); }
 
-void fn_0090d314(void) { stub_0090d26c(0, 65535); }
+void fn_009af8ac(void) { stub_009af804(0, 65535); }
 
-void fn_0090d324(void) { stub_0090d26c(1, 65535); }
+void fn_009af8bc(void) { stub_009af804(1, 65535); }
 

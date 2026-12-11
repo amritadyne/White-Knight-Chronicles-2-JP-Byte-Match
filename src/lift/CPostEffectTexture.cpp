@@ -4,61 +4,61 @@
 
 extern "C" {
 
-void fn_000d8770(int, int);
-void fn_000d8918(int);
-void fn_000d898c(void*, void*, u8);
-void fn_000d91a8(void*);
-void fn_00faf414(void*);
+void fn_000d8be4(int, int);
+void fn_000d8d8c(int);
+void fn_000d8e00(void*, void*, u8);
+void fn_000d961c(void*);
+void fn_01056574(void*);
 
-void fn_004ac618(int a0, int a1) {
-    fn_000d8770((int)(a0), (int)(a1));
+void fn_004c90b8(int a0, int a1) {
+    fn_000d8be4((int)(a0), (int)(a1));
 }
 
-void fn_004ac704(int a0) {
-    fn_000d8918((int)(a0));
+void fn_004c91a4(int a0) {
+    fn_000d8d8c((int)(a0));
 }
 
-struct unk_004ac728_a0 {
+struct unk_004c91c8_a0 {
     void* f_0;
 };
-extern char g_004ac728_0[];
-void fn_004ac728(unk_004ac728_a0* a0) {
-    a0->f_0 = (void*)(g_004ac728_0);
-    fn_000d91a8((void*)(a0));
-    fn_00faf414((void*)(a0));
+extern char g_004c91c8_0[];
+void fn_004c91c8(unk_004c91c8_a0* a0) {
+    a0->f_0 = (void*)(g_004c91c8_0);
+    fn_000d961c((void*)(a0));
+    fn_01056574((void*)(a0));
 }
 
-struct unk_004ac76c_a0 {
+struct unk_004c920c_a0 {
     void* f_0;
 };
-extern char g_004ac76c_0[];
-void fn_004ac76c(unk_004ac76c_a0* a0) {
-    a0->f_0 = (void*)(g_004ac76c_0);
-    fn_000d91a8((void*)(a0));
+extern char g_004c920c_0[];
+void fn_004c920c(unk_004c920c_a0* a0) {
+    a0->f_0 = (void*)(g_004c920c_0);
+    fn_000d961c((void*)(a0));
 }
 
-struct unk_004ac79c_a0 {
+struct unk_004c923c_a0 {
     void* f_0;
 };
-extern char g_004ac79c_0[];
-void fn_004ac79c(unk_004ac79c_a0* a0) {
-    a0->f_0 = (void*)(g_004ac79c_0);
-    fn_000d91a8((void*)(a0));
+extern char g_004c923c_0[];
+void fn_004c923c(unk_004c923c_a0* a0) {
+    a0->f_0 = (void*)(g_004c923c_0);
+    fn_000d961c((void*)(a0));
 }
 
-struct unk_004ac86c_a0 {
+struct unk_004c930c_a0 {
     char pad_0[29];
     u8 f_1d;
     char pad_1e[2];
     u32 f_20;
 };
-int fn_004ac86c(unk_004ac86c_a0* a0, void* a1, int a2, int a3) {
+int fn_004c930c(unk_004c930c_a0* a0, void* a1, int a2, int a3) {
     if ((int)(a0->f_1d) != (int)(0)) {
         if ((int)(a0->f_20) != (int)(a2)) {
             return (int)(0);
         }
     }
-    fn_000d898c((void*)(a0), (void*)(a1), (u8)((u8)a3));
+    fn_000d8e00((void*)(a0), (void*)(a1), (u8)((u8)a3));
     return (int)(1);
 }
 

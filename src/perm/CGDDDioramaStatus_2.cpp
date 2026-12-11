@@ -4,108 +4,108 @@
 
 extern "C" {
 
-void fn_003b3b54(void*);
-static void __attribute__((noinline)) stub_003b6ac8(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
-static void __attribute__((noinline)) stub_003b82ec(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-static int __attribute__((noinline)) stub_003b8ec8(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-static void __attribute__((noinline)) stub_003bb3d4(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
-void* fn_0042a0b4(void*, u16, int);
+void fn_003c737c(void*);
+static void __attribute__((noinline)) stub_003ca2f0(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_003cbd10(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static int __attribute__((noinline)) stub_003cc8ec(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void __attribute__((noinline)) stub_003cf81c(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+void* fn_00441650(void*, u16, int);
 
-struct unk_003ba17c_gm1470;
-struct unk_003ba17c_gm1480;
-struct unk_003ba17c_gm1470_0;
-struct unk_003ba17c_gm1480_0;
-struct unk_003ba17c_gm1470_0_0;
-struct unk_003ba17c_gm1480_0_6c;
-struct unk_003ba17c_gm1480_0_6c_8;
-struct unk_003ba17c_gm1470 {
-    unk_003ba17c_gm1470_0* f_0;
+struct unk_003ce278_gm1304;
+struct unk_003ce278_gm1310;
+struct unk_003ce278_gm1304_0;
+struct unk_003ce278_gm1310_0;
+struct unk_003ce278_gm1304_0_0;
+struct unk_003ce278_gm1310_0_6c;
+struct unk_003ce278_gm1310_0_6c_8;
+struct unk_003ce278_gm1304 {
+    unk_003ce278_gm1304_0* f_0;
 };
-struct unk_003ba17c_gm1480 {
-    unk_003ba17c_gm1480_0* f_0;
+struct unk_003ce278_gm1310 {
+    unk_003ce278_gm1310_0* f_0;
 };
-struct unk_003ba17c_gm1470_0 {
-    unk_003ba17c_gm1470_0_0* f_0;
+struct unk_003ce278_gm1304_0 {
+    unk_003ce278_gm1304_0_0* f_0;
 };
-struct unk_003ba17c_gm1480_0 {
+struct unk_003ce278_gm1310_0 {
     char pad_0[108];
-    unk_003ba17c_gm1480_0_6c* f_6c;
+    unk_003ce278_gm1310_0_6c* f_6c;
 };
-struct unk_003ba17c_gm1470_0_0 {
+struct unk_003ce278_gm1304_0_0 {
     char pad_0[700];
     u16 f_2bc;
 };
-struct unk_003ba17c_gm1480_0_6c {
+struct unk_003ce278_gm1310_0_6c {
     char pad_0[8];
-    unk_003ba17c_gm1480_0_6c_8* f_8;
+    unk_003ce278_gm1310_0_6c_8* f_8;
 };
-struct unk_003ba17c_gm1480_0_6c_8 {
+struct unk_003ce278_gm1310_0_6c_8 {
     char pad_0[188];
     u32 f_bc;
 };
-struct unk_003ba17c_a0 {
+struct unk_003ce278_a0 {
     char pad_0[4];
     u32 f_4;
 };
-extern unk_003ba17c_gm1480 g_003ba17c_0;
-extern unk_003ba17c_gm1470 g_003ba17c_1;
-void* fn_003ba17c(unk_003ba17c_a0* a0) {
+extern unk_003ce278_gm1310 g_003ce278_0;
+extern unk_003ce278_gm1304 g_003ce278_1;
+void* fn_003ce278(unk_003ce278_a0* a0) {
     void* t0;
     if (*(void**)&(a0->f_4) == 0) {
         return (void*)(0);
     }
-    if ((int)((&g_003ba17c_0)->f_0->f_6c->f_8->f_bc) == (int)(0)) {
+    if ((int)((&g_003ce278_0)->f_0->f_6c->f_8->f_bc) == (int)(0)) {
         return (void*)(0);
     }
-    t0 = fn_0042a0b4((void*)((&g_003ba17c_0)->f_0->f_6c->f_8->f_bc), (u16)((&g_003ba17c_1)->f_0->f_0->f_2bc), (int)(0));
+    t0 = fn_00441650((void*)((&g_003ce278_0)->f_0->f_6c->f_8->f_bc), (u16)((&g_003ce278_1)->f_0->f_0->f_2bc), (int)(0));
     return (void*)(t0);
 }
 
-struct unk_003bb62c_gm1480;
-struct unk_003bb62c_a0_8;
-struct unk_003bb62c_gm1480_0;
-struct unk_003bb62c_gm1480_0_6c;
-struct unk_003bb62c_gm1480_0_6c_8;
-struct unk_003bb62c_gm1480 {
-    unk_003bb62c_gm1480_0* f_0;
+struct unk_003cfa74_gm1310;
+struct unk_003cfa74_a0_8;
+struct unk_003cfa74_gm1310_0;
+struct unk_003cfa74_gm1310_0_6c;
+struct unk_003cfa74_gm1310_0_6c_8;
+struct unk_003cfa74_gm1310 {
+    unk_003cfa74_gm1310_0* f_0;
 };
-struct unk_003bb62c_a0_8 {
+struct unk_003cfa74_a0_8 {
     char pad_0[64];
     u32 f_40;
 };
-struct unk_003bb62c_gm1480_0 {
+struct unk_003cfa74_gm1310_0 {
     char pad_0[108];
-    unk_003bb62c_gm1480_0_6c* f_6c;
+    unk_003cfa74_gm1310_0_6c* f_6c;
 };
-struct unk_003bb62c_gm1480_0_6c {
+struct unk_003cfa74_gm1310_0_6c {
     char pad_0[8];
-    unk_003bb62c_gm1480_0_6c_8* f_8;
+    unk_003cfa74_gm1310_0_6c_8* f_8;
 };
-struct unk_003bb62c_gm1480_0_6c_8 {
-    char pad_0[268];
-    u32 f_10c;
+struct unk_003cfa74_gm1310_0_6c_8 {
+    char pad_0[288];
+    u32 f_120;
 };
-struct unk_003bb62c_a0 {
+struct unk_003cfa74_a0 {
     char pad_0[8];
-    unk_003bb62c_a0_8* f_8;
+    unk_003cfa74_a0_8* f_8;
 };
-extern unk_003bb62c_gm1480 g_003bb62c_0;
-int fn_003bb62c(unk_003bb62c_a0* a0) {
+extern unk_003cfa74_gm1310 g_003cfa74_0;
+int fn_003cfa74(unk_003cfa74_a0* a0) {
     int t4;
     u32 v0;
     int v4;
     int v9;
     int v13;
-    if (*(void**)&((&g_003bb62c_0)->f_0->f_6c) != 0) {
-        if (*(void**)&((&g_003bb62c_0)->f_0->f_6c->f_8) != 0) {
-            if (*(void**)&((&g_003bb62c_0)->f_0->f_6c->f_8->f_10c) != 0) {
-                v0 = (u32)((&g_003bb62c_0)->f_0->f_6c->f_8->f_10c);
-                stub_003b82ec((void*)(a0), (int)(101));
-                stub_003b6ac8((void*)(a0));
-                stub_003bb3d4((void*)(a0));
-                fn_003b3b54((void*)(v0));
+    if (*(void**)&((&g_003cfa74_0)->f_0->f_6c) != 0) {
+        if (*(void**)&((&g_003cfa74_0)->f_0->f_6c->f_8) != 0) {
+            if (*(void**)&((&g_003cfa74_0)->f_0->f_6c->f_8->f_120) != 0) {
+                v0 = (u32)((&g_003cfa74_0)->f_0->f_6c->f_8->f_120);
+                stub_003cbd10((void*)(a0), (int)(101));
+                stub_003ca2f0((void*)(a0));
+                stub_003cf81c((void*)(a0));
+                fn_003c737c((void*)(v0));
                 a0->f_8->f_40 = (u32)((u32)(a0->f_8->f_40) | 0x10000000);
-                t4 = stub_003b8ec8((void*)(a0), (int)(0));
+                t4 = stub_003cc8ec((void*)(a0), (int)(0));
                 a0->f_8->f_40 = (u32)((((u32)((((u32)(a0->f_8->f_40) << 3) | ((u32)(a0->f_8->f_40) >> 29)) & 0x7fffffff) << 29) | ((u32)((((u32)(a0->f_8->f_40) << 3) | ((u32)(a0->f_8->f_40) >> 29)) & 0x7fffffff) >> 3)) & 0xffffffff);
                 v4 = (int)(1);
             } else {

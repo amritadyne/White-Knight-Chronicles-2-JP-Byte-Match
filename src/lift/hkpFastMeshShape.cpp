@@ -5,14 +5,14 @@
 extern "C" {
 
 
-struct unk_00cee810_a0 {
+struct unk_00d95970_a0 {
     char pad_0[32];
     vec f_20;
 };
-struct unk_00cee810_a1 {
+struct unk_00d95970_a1 {
     vec f_0;
 };
-void fn_00cee810(unk_00cee810_a0* a0, unk_00cee810_a1* a1) {
+void fn_00d95970(unk_00d95970_a0* a0, unk_00d95970_a1* a1) {
     a0->f_20 = a1->f_0;
 }
 

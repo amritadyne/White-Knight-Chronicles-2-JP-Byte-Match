@@ -5,7 +5,7 @@
 extern "C" {
 
 
-float fn_00eafda8(float f0, float f1, float f2, float f3) {
+float fn_00f56f08(float f0, float f1, float f2, float f3) {
     return (float)((f2 / (((((f0 * 1.6050000190734863f) / 3.5999999046325684f) / f1) * 60.0f) / 6.2831854820251465f)) / f3);
 }
 

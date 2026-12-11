@@ -2,9 +2,9 @@
 // shape, from unit C_mmp_AreaChangePos_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b956f4 { virtual ~gen_base_00b956f4() {} };
-struct gen_00b956f4 : gen_base_00b956f4 { virtual ~gen_00b956f4(); };
-gen_00b956f4::~gen_00b956f4() {}
+struct gen_base_00c3b2ac { virtual ~gen_base_00c3b2ac() {} };
+struct gen_00c3b2ac : gen_base_00c3b2ac { virtual ~gen_00c3b2ac(); };
+gen_00c3b2ac::~gen_00c3b2ac() {}
 
 extern "C" {
 

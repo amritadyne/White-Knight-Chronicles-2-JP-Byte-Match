@@ -2,11 +2,11 @@
  * from unit CShadowTexture. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x000caecc, not yet decompiled. */
-static void __attribute__((noinline)) stub_000caecc(int a0, u16 a1)
+/* Placeholder for the callee at 0x000cb308, not yet decompiled. */
+static void __attribute__((noinline)) stub_000cb308(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_000caf74(void) { stub_000caecc(0, 65535); }
+void fn_000cb3b0(void) { stub_000cb308(0, 65535); }
 
-void fn_000caf84(void) { stub_000caecc(1, 65535); }
+void fn_000cb3c0(void) { stub_000cb308(1, 65535); }
 

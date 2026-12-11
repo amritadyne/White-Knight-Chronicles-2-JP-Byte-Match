@@ -4,32 +4,32 @@
 
 extern "C" {
 
-u8 fn_003cf46c(void* self) { return FIELD(u8, self, 17); }
+u8 fn_003e3fa8(void* self) { return FIELD(u8, self, 17); }
 
-u8 fn_003cf474(void* self) { return FIELD(u8, self, 18); }
+u8 fn_003e3fb0(void* self) { return FIELD(u8, self, 18); }
 
-u8 fn_003cf47c(void* self) { return FIELD(u8, self, 19); }
+u8 fn_003e3fb8(void* self) { return FIELD(u8, self, 19); }
 
-void fn_003cf8ec(void) {}
+void fn_003e4428(void) {}
 
-int fn_003cf8f0(void) { return 1; }
+int fn_003e442c(void) { return 1; }
 
-int fn_003cf8f8(void) { return 1; }
+int fn_003e4434(void) { return 1; }
 
-void fn_003cf900(void) {}
+void fn_003e443c(void) {}
 
-void fn_003cf904(void) {}
+void fn_003e4440(void) {}
 
-int fn_003cf908(void) { return 1; }
+int fn_003e4444(void) { return 1; }
 
-int fn_003cf910(void) { return 1; }
+int fn_003e444c(void) { return 1; }
 
-void fn_003cfdcc(void) {}
+void fn_003e4908(void) {}
 
-int fn_003cfdd0(void) { return 1; }
+int fn_003e490c(void) { return 1; }
 
-int fn_003cfdd8(void) { return 1; }
+int fn_003e4914(void) { return 1; }
 
-int fn_003cfde0(void) { return 255; }
+int fn_003e4940(void) { return 255; }
 
 }

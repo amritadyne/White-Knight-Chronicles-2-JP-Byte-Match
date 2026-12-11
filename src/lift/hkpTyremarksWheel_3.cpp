@@ -5,11 +5,11 @@
 extern "C" {
 
 
-struct unk_00eb048c_a0 {
+struct unk_00f575ec_a0 {
     vec f_0;
     vec f_10;
 };
-void fn_00eb048c(unk_00eb048c_a0* a0) {
+void fn_00f575ec(unk_00f575ec_a0* a0) {
     a0->f_0 = (vector float){0, 0, 0, 0};
     a0->f_10 = (vector float){0, 0, 0, 0};
 }

@@ -2,11 +2,11 @@
  * from unit CEventDispose. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x004f951c, not yet decompiled. */
-static void __attribute__((noinline)) stub_004f951c(int a0, u16 a1)
+/* Placeholder for the callee at 0x00516074, not yet decompiled. */
+static void __attribute__((noinline)) stub_00516074(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_004f95c4(void) { stub_004f951c(0, 65535); }
+void fn_0051611c(void) { stub_00516074(0, 65535); }
 
-void fn_004f95d4(void) { stub_004f951c(1, 65535); }
+void fn_0051612c(void) { stub_00516074(1, 65535); }
 

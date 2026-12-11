@@ -4,9 +4,9 @@
 
 extern "C" {
 
-void fn_00b1f140(void*, int);
+void fn_00bc31f0(void*, int);
 
-struct unk_004f60b0_a0 {
+struct unk_00512c08_a0 {
     char pad_0[320];
     vec f_140;
     u8 f_150;
@@ -14,8 +14,8 @@ struct unk_004f60b0_a0 {
     u32 f_1e4;
     u8 f_1e8;
 };
-void fn_004f60b0(unk_004f60b0_a0* a0, int a1, int a2) {
-    fn_00b1f140((void*)((&a0->f_150)), (int)(a1));
+void fn_00512c08(unk_00512c08_a0* a0, int a1, int a2) {
+    fn_00bc31f0((void*)((&a0->f_150)), (int)(a1));
     a0->f_1e8 = (u8)(1);
     a0->f_1e4 = (u32)(a2);
     a0->f_140 = (vector float){0, 0, 0, 0};

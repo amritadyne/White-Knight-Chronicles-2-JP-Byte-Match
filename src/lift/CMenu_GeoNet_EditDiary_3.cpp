@@ -4,22 +4,22 @@
 
 extern "C" {
 
-void fn_0004dbb4(void*, u32, int, int, u16);
-void fn_0004df80(void*, u32, int, int, int);
-void fn_0004e3fc(void*, u32, int, int);
-static void __attribute__((noinline)) stub_0071fb54(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+void fn_0004dbfc(void*, u32, int, int, u16);
+void fn_0004dfc8(void*, u32, int, int, int);
+void fn_0004e444(void*, u32, int, int);
+static void __attribute__((noinline)) stub_00756188(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 
-struct unk_00721260_a2 {
+struct unk_007587b8_a2 {
     char pad_0[404];
     u32 f_194;
 };
-int fn_00721260(void* a0, int a1, unk_00721260_a2* a2) {
+int fn_007587b8(void* a0, int a1, unk_007587b8_a2* a2) {
     u32 v0;
     v0 = (u32)(a2->f_194);
-    fn_0004df80((void*)(a2), (u32)(v0), (int)(1459), (int)(1), (int)(0));
-    fn_0004e3fc((void*)(a2), (u32)(v0), (int)(1459), (int)((int)(short)(FIELD(u16, (int)(a0) + 65536, -26256))));
-    fn_0004dbb4((void*)(a2), (u32)(v0), (int)(1486), (int)(3), (u16)(FIELD(u16, (int)(a0) + 65536, -26244)));
-    stub_0071fb54((void*)(a0));
+    fn_0004dfc8((void*)(a2), (u32)(v0), (int)(1459), (int)(1), (int)(0));
+    fn_0004e444((void*)(a2), (u32)(v0), (int)(1459), (int)((int)(short)(FIELD(u16, (int)(a0) + 65536, -26256))));
+    fn_0004dbfc((void*)(a2), (u32)(v0), (int)(1486), (int)(3), (u16)(FIELD(u16, (int)(a0) + 65536, -26244)));
+    stub_00756188((void*)(a0));
     return (int)(1);
 }
 

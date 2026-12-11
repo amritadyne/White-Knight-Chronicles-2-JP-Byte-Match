@@ -2,22 +2,22 @@
 // shape, from unit CLanguageMenu_Top. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00854458 { virtual ~gen_base_00854458() {} };
-struct gen_00854458 : gen_base_00854458 { virtual ~gen_00854458(); };
-gen_00854458::~gen_00854458() {}
+struct gen_base_008f4740 { virtual ~gen_base_008f4740() {} };
+struct gen_008f4740 : gen_base_008f4740 { virtual ~gen_008f4740(); };
+gen_008f4740::~gen_008f4740() {}
 
 extern "C" {
 
-int fn_00854134(void) { return 1; }
+int fn_008f441c(void) { return 1; }
 
-int fn_0085413c(void) { return 1; }
+int fn_008f4424(void) { return 1; }
 
-void* fn_00854160(void* self) { return (char*)self + 44; }
+void* fn_008f4448(void* self) { return (char*)self + 44; }
 
-int fn_0085416c(void) { return 1; }
+int fn_008f4454(void) { return 1; }
 
-int fn_00854174(void) { return 1; }
+int fn_008f445c(void) { return 1; }
 
-int fn_0085417c(void) { return 1; }
+int fn_008f4464(void) { return 1; }
 
 }

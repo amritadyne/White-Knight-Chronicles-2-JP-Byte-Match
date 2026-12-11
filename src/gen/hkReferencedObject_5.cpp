@@ -2,10 +2,35 @@
 // shape, from unit hkReferencedObject_5. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00bea54c { virtual ~gen_base_00bea54c() {} };
-struct gen_00bea54c : gen_base_00bea54c { virtual ~gen_00bea54c(); };
-gen_00bea54c::~gen_00bea54c() {}
-
 extern "C" {
+
+extern char g_00c9289c[];
+void* fn_00c9289c(void) { return g_00c9289c; }
+
+u32 fn_00c92978(void* self) { return FIELD(u32, self, 0); }
+
+u32 fn_00c92980(void* self) { return FIELD(u32, self, 4); }
+
+u32 fn_00c92988(void* self) { return FIELD(u32, self, 4); }
+
+int fn_00c929e8(void) { return 0; }
+
+int fn_00c929f0(void) { return 0; }
+
+int fn_00c929f8(void* self) { return FIELD(int, self, 12); }
+
+int fn_00c92ad4(void* self) { return FIELD(int, self, 20); }
+
+int fn_00c92b90(void* self) { return FIELD(int, self, 28); }
+
+int fn_00c92bb8(void* self) { return FIELD(int, self, 8); }
+
+void fn_00c92bc4(void* self, u32 value) { FIELD(u32, self, 8) = value; }
+
+int fn_00c92bcc(void* self) { return FIELD(int, self, 44); }
+
+void* fn_00c92cb8(void* self) { return (char*)self + 40; }
+
+void* fn_00c92cc4(void* self) { return (char*)self + 40; }
 
 }

@@ -4,9 +4,9 @@
 
 extern "C" {
 
-extern char g_00cf7a10[];
-void* fn_00cf7a10(void) { return g_00cf7a10; }
+extern char g_00d9eb70[];
+void* fn_00d9eb70(void) { return g_00d9eb70; }
 
-void fn_00cf7afc(void) {}
+void fn_00d9ec5c(void) {}
 
 }

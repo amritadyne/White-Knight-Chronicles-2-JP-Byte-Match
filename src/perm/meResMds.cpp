@@ -5,20 +5,20 @@
 extern "C" {
 
 
-struct unk_00a7cdc0_a0 {
+struct unk_00b20e70_a0 {
     u32 f_0;
     u32 f_4;
 };
-void fn_00a7cdc0(unk_00a7cdc0_a0* a0, int a1, int a2) {
+void fn_00b20e70(unk_00b20e70_a0* a0, int a1, int a2) {
     a0->f_0 = (u32)(a1);
     a0->f_4 = (u32)(a2);
 }
 
-struct unk_00a7cdcc_a0 {
+struct unk_00b20e7c_a0 {
     u32 f_0;
     u32 f_4;
 };
-void fn_00a7cdcc(unk_00a7cdcc_a0* a0, int a1, int a2) {
+void fn_00b20e7c(unk_00b20e7c_a0* a0, int a1, int a2) {
     a0->f_0 = (u32)(a1);
     a0->f_4 = (u32)(a2);
 }

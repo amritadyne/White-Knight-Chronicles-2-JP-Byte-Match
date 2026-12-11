@@ -2,19 +2,19 @@
  * from unit CResEffectText. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0021af38, not yet decompiled. */
-static void __attribute__((noinline)) stub_0021af38(int a0, u16 a1)
+/* Placeholder for the callee at 0x00221418, not yet decompiled. */
+static void __attribute__((noinline)) stub_00221418(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x0021b434, not yet decompiled. */
-static void __attribute__((noinline)) stub_0021b434(int a0, u16 a1)
+/* Placeholder for the callee at 0x00221914, not yet decompiled. */
+static void __attribute__((noinline)) stub_00221914(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0021afe0(void) { stub_0021af38(0, 65535); }
+void fn_002214c0(void) { stub_00221418(0, 65535); }
 
-void fn_0021aff0(void) { stub_0021af38(1, 65535); }
+void fn_002214d0(void) { stub_00221418(1, 65535); }
 
-void fn_0021b4dc(void) { stub_0021b434(0, 65535); }
+void fn_002219bc(void) { stub_00221914(0, 65535); }
 
-void fn_0021b4ec(void) { stub_0021b434(1, 65535); }
+void fn_002219cc(void) { stub_00221914(1, 65535); }
 

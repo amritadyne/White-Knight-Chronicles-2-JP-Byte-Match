@@ -5,11 +5,11 @@
 extern "C" {
 
 
-float fn_00dadaf8(void) {
+float fn_00e54c58(void) {
     return (float)(3.402820018375656e+38f);
 }
 
-int fn_00dadb0c(int a0, int a1) {
+int fn_00e54c6c(int a0, int a1) {
     return (int)(a1);
 }
 

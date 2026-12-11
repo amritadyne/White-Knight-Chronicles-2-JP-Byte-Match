@@ -5,11 +5,11 @@
 extern "C" {
 
 
-struct unk_00d40800_a0 {
+struct unk_00de7960_a0 {
     virtual void vf0();
     virtual int vf1(void);
 };
-void fn_00d40800(unk_00d40800_a0* a0) {
+void fn_00de7960(unk_00de7960_a0* a0) {
     int t0;
     int v0;
     if ((int)(a0) != (int)(0)) {

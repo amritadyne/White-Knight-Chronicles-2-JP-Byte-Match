@@ -4,8 +4,8 @@
 
 extern "C" {
 
-void fn_00b37270(void) {}
+void fn_00bdcbd0(void) {}
 
-void fn_00b37274(void) {}
+void fn_00bdcbd4(void) {}
 
 }

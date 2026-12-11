@@ -4,23 +4,23 @@
 
 extern "C" {
 
-void fn_00ad4ab8(void) {}
+void fn_00b78b68(void) {}
 
-void fn_00ad4abc(void) {}
+void fn_00b78b6c(void) {}
 
-u32 fn_00ad4b94(void* self) { return FIELD(u32, self, 32); }
+u32 fn_00b78c44(void* self) { return FIELD(u32, self, 32); }
 
-void fn_00ad4d94(void* self, u32 value) { FIELD(u32, self, 840) = value; }
+void fn_00b78e44(void* self, u32 value) { FIELD(u32, self, 840) = value; }
 
-extern char g_00ad4dc0[];
-float fn_00ad4dc0(void) { return FIELD(float, g_00ad4dc0, 68); }
+extern char g_00b78e70[];
+float fn_00b78e70(void) { return FIELD(float, g_00b78e70, 68); }
 
-extern char g_00ad4dcc[];
-u32 fn_00ad4dcc(void) { return FIELD(u32, g_00ad4dcc, 72); }
+extern char g_00b78e7c[];
+u32 fn_00b78e7c(void) { return FIELD(u32, g_00b78e7c, 72); }
 
-extern char g_00ad4dd8[];
-float fn_00ad4dd8(void) { return FIELD(float, g_00ad4dd8, 76); }
+extern char g_00b78e88[];
+float fn_00b78e88(void) { return FIELD(float, g_00b78e88, 76); }
 
-void fn_00ad616c(void) {}
+void fn_00b7a21c(void) {}
 
 }

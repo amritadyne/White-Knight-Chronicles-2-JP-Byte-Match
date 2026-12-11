@@ -4,18 +4,22 @@
 
 extern "C" {
 
-static void* __attribute__((noinline)) stub_003d5a14(int p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static void __attribute__((noinline)) stub_003e6da8(int p0, int p1, int p2, int p3, int p4, int p5) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); }
+static void __attribute__((noinline)) stub_003e711c(int p0, int p1, int p2, int p3, int p4, int p5) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); }
+static int __attribute__((noinline)) stub_003e73d8(int p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 
-int fn_003d7208(int a0) {
-    void* t0;
-    int v0;
-    t0 = stub_003d5a14((int)(a0));
-    if ((int)(t0) != (int)(0)) {
-        v0 = (int)((int)FIELD(BF8, t0, 9).b5);
-    } else {
-        v0 = (int)(0);
-    }
-    return (int)(v0);
+void fn_003e7108(int a0, int a1, int a2) {
+    stub_003e6da8((int)(a0), (int)(a1), (int)(0), (int)(0), (int)(0), (int)(a2));
+}
+
+void fn_003e73d8(int a0, int a1, int a2) {
+    stub_003e711c((int)(a0), (int)(a1), (int)(0), (int)(0), (int)(0), (int)(a2));
+}
+
+int fn_003e73ec(int a0, int a1) {
+    int t0;
+    t0 = stub_003e73d8((int)(a0), (int)(a1), (int)(1));
+    return (int)((int)((u32)(-__builtin_abs((int)(t0))) >> 31));
 }
 
 }

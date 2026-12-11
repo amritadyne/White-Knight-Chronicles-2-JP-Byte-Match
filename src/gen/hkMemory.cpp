@@ -4,22 +4,22 @@
 
 extern "C" {
 
-void fn_00b3587c(void) {}
+void fn_00bdb1dc(void) {}
 
-void fn_00b35880(void) {}
+void fn_00bdb1e0(void) {}
 
-void fn_00b35884(void) {}
+void fn_00bdb1e4(void) {}
 
-void fn_00b35888(void) {}
+void fn_00bdb1e8(void) {}
 
-void fn_00b3588c(void) {}
+void fn_00bdb1ec(void) {}
 
-int fn_00b35890(void) { return 0; }
+int fn_00bdb1f0(void) { return 0; }
 
-void fn_00b35898(void) {}
+void fn_00bdb1f8(void) {}
 
-int fn_00b3589c(void) { return 0; }
+int fn_00bdb1fc(void) { return 0; }
 
-void fn_00b358a4(void) {}
+void fn_00bdb204(void) {}
 
 }

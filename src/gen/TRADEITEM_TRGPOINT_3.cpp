@@ -4,22 +4,22 @@
 
 extern "C" {
 
-u32 fn_00ba0a10(void* self) { return FIELD(u32, self, 40); }
+u32 fn_00c47b70(void* self) { return FIELD(u32, self, 40); }
 
-struct unk_00ba0a30 {
+struct unk_00c47b90 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
 };
-void fn_00ba0a30(unk_00ba0a30* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
+void fn_00c47b90(unk_00c47b90* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
 
-struct unk_00ba0a48 {
+struct unk_00c47ba8 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
 };
-void fn_00ba0a48(unk_00ba0a48* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
+void fn_00c47ba8(unk_00c47ba8* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
 
 }

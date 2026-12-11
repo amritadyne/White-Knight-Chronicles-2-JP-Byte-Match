@@ -4,19 +4,19 @@
 
 extern "C" {
 
-void fn_00b23e90(void*, u32, int, int, u8);
+void fn_00bc8110(void*, u32, int, int, u8);
 
-struct unk_00873a54_a1 {
+struct unk_0091464c_a1 {
     char pad_0[404];
     u32 f_194;
 };
-void fn_00873a54(int a0, unk_00873a54_a1* a1, int a2) {
+void fn_0091464c(int a0, unk_0091464c_a1* a1, int a2) {
     u32 v0;
     v0 = (u32)(a1->f_194);
-    fn_00b23e90((void*)(a1), (u32)(v0), (int)(192), (int)(1), (u8)((u8)a2));
-    fn_00b23e90((void*)(a1), (u32)(v0), (int)(358), (int)(1), (u8)((u8)a2));
-    fn_00b23e90((void*)(a1), (u32)(v0), (int)(233), (int)(1), (u8)((u8)((u32)(a2) ^ 0x1)));
-    fn_00b23e90((void*)(a1), (u32)(v0), (int)(359), (int)(1), (u8)((u8)((u32)(a2) ^ 0x1)));
+    fn_00bc8110((void*)(a1), (u32)(v0), (int)(192), (int)(1), (u8)((u8)a2));
+    fn_00bc8110((void*)(a1), (u32)(v0), (int)(358), (int)(1), (u8)((u8)a2));
+    fn_00bc8110((void*)(a1), (u32)(v0), (int)(233), (int)(1), (u8)((u8)((u32)(a2) ^ 0x1)));
+    fn_00bc8110((void*)(a1), (u32)(v0), (int)(359), (int)(1), (u8)((u8)((u32)(a2) ^ 0x1)));
 }
 
 }

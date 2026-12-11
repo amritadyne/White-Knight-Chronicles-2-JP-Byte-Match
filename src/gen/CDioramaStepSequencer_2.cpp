@@ -2,9 +2,9 @@
 // shape, from unit CDioramaStepSequencer_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00ba08bc { virtual ~gen_base_00ba08bc() {} };
-struct gen_00ba08bc : gen_base_00ba08bc { virtual ~gen_00ba08bc(); };
-gen_00ba08bc::~gen_00ba08bc() {}
+struct gen_base_00c47a1c { virtual ~gen_base_00c47a1c() {} };
+struct gen_00c47a1c : gen_base_00c47a1c { virtual ~gen_00c47a1c(); };
+gen_00c47a1c::~gen_00c47a1c() {}
 
 extern "C" {
 

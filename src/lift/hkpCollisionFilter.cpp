@@ -5,7 +5,7 @@
 extern "C" {
 
 
-int fn_00d2c424(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7) {
+int fn_00dd3584(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7) {
     return (int)(a7);
 }
 

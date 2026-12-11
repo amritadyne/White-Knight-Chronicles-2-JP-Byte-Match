@@ -2,29 +2,29 @@
 // shape, from unit hkpGunProjectile. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00e98008 { virtual void f(); char pad[4]; };
-struct gen_b1_00e98008 { virtual void f(); };
-struct gen_00e98008 : gen_b0_00e98008, gen_b1_00e98008 { virtual void f(); };
-__attribute__((section(".text.gen_00e98008"))) void gen_00e98008::f() {}
+struct gen_b0_00f3f168 { virtual void f(); char pad[4]; };
+struct gen_b1_00f3f168 { virtual void f(); };
+struct gen_00f3f168 : gen_b0_00f3f168, gen_b1_00f3f168 { virtual void f(); };
+__attribute__((section(".text.gen_00f3f168"))) void gen_00f3f168::f() {}
 
-struct gen_b0_00e98014 { virtual void f(); char pad[4]; };
-struct gen_b1_00e98014 { virtual void f(); };
-struct gen_00e98014 : gen_b0_00e98014, gen_b1_00e98014 { virtual void f(); };
-__attribute__((section(".text.gen_00e98014"))) void gen_00e98014::f() {}
+struct gen_b0_00f3f174 { virtual void f(); char pad[4]; };
+struct gen_b1_00f3f174 { virtual void f(); };
+struct gen_00f3f174 : gen_b0_00f3f174, gen_b1_00f3f174 { virtual void f(); };
+__attribute__((section(".text.gen_00f3f174"))) void gen_00f3f174::f() {}
 
-struct gen_b0_00e9805c { virtual void f(); char pad[4]; };
-struct gen_b1_00e9805c { virtual void f(); };
-struct gen_00e9805c : gen_b0_00e9805c, gen_b1_00e9805c { virtual void f(); };
-__attribute__((section(".text.gen_00e9805c"))) void gen_00e9805c::f() {}
+struct gen_b0_00f3f1bc { virtual void f(); char pad[4]; };
+struct gen_b1_00f3f1bc { virtual void f(); };
+struct gen_00f3f1bc : gen_b0_00f3f1bc, gen_b1_00f3f1bc { virtual void f(); };
+__attribute__((section(".text.gen_00f3f1bc"))) void gen_00f3f1bc::f() {}
 
 extern "C" {
 
-void fn_00e98000(void) {}
+void fn_00f3f160(void) {}
 
-void fn_00e98004(void) {}
+void fn_00f3f164(void) {}
 
-void fn_00e98010(void) {}
+void fn_00f3f170(void) {}
 
-void fn_00e98064(void) {}
+void fn_00f3f1c4(void) {}
 
 }

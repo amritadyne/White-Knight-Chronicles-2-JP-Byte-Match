@@ -2,11 +2,11 @@
  * from unit meIRenNodeMdsMesh. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00ac67c4, not yet decompiled. */
-static void __attribute__((noinline)) stub_00ac67c4(int a0, u16 a1)
+/* Placeholder for the callee at 0x00b6a874, not yet decompiled. */
+static void __attribute__((noinline)) stub_00b6a874(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00ac686c(void) { stub_00ac67c4(0, 65535); }
+void fn_00b6a91c(void) { stub_00b6a874(0, 65535); }
 
-void fn_00ac687c(void) { stub_00ac67c4(1, 65535); }
+void fn_00b6a92c(void) { stub_00b6a874(1, 65535); }
 

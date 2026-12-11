@@ -4,16 +4,16 @@
 
 extern "C" {
 
-struct unk_0027949c {
+struct unk_002804b0 {
     char pad_0[4048];
     u8 f_fd0;
 };
-void fn_0027949c(unk_0027949c* self) { self->f_fd0 = 0; }
+void fn_002804b0(unk_002804b0* self) { self->f_fd0 = 0; }
 
-void fn_002794a8(void* self, u8 value) { FIELD(u8, self, 4048) = value; }
+void fn_002804bc(void* self, u8 value) { FIELD(u8, self, 4048) = value; }
 
-void fn_00279530(void* self, float value) { FIELD(float, FIELD(void*, self, 4204), 12) = value; }
+void fn_00280544(void* self, float value) { FIELD(float, FIELD(void*, self, 4204), 12) = value; }
 
-void fn_00279654(void) {}
+void fn_00280668(void) {}
 
 }

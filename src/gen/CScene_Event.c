@@ -2,11 +2,11 @@
  * from unit CScene_Event. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0030dd08, not yet decompiled. */
-static void __attribute__((noinline)) stub_0030dd08(int a0, u16 a1)
+/* Placeholder for the callee at 0x0031900c, not yet decompiled. */
+static void __attribute__((noinline)) stub_0031900c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0030ddb0(void) { stub_0030dd08(0, 65535); }
+void fn_003190b4(void) { stub_0031900c(0, 65535); }
 
-void fn_0030ddc0(void) { stub_0030dd08(1, 65535); }
+void fn_003190c4(void) { stub_0031900c(1, 65535); }
 

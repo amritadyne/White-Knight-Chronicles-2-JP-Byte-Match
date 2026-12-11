@@ -4,12 +4,12 @@
 
 extern "C" {
 
-void fn_000bddf4(void) {}
+void fn_000be208(void) {}
 
-void fn_000bddf8(void) {}
+void fn_000be20c(void) {}
 
-void fn_000bddfc(void) {}
+void fn_000be210(void) {}
 
-void fn_000bde00(void) {}
+void fn_000be214(void) {}
 
 }

@@ -4,18 +4,18 @@
 
 extern "C" {
 
-void fn_0005e1d4(void) {}
+void fn_0005e214(void) {}
 
-void fn_0005e1d8(void) {}
+void fn_0005e218(void) {}
 
-void fn_0005e1dc(void) {}
+void fn_0005e21c(void) {}
 
-void fn_0005e1e0(void) {}
+void fn_0005e220(void) {}
 
-extern char g_0005ecb0[];
-void fn_0005ecb0(u32 value) { FIELD(u32, g_0005ecb0, 0) = value; }
+extern char g_0005ecf0[];
+void fn_0005ecf0(u32 value) { FIELD(u32, g_0005ecf0, 0) = value; }
 
-extern char g_0005ecbc[];
-void fn_0005ecbc(u32 value) { FIELD(u32, g_0005ecbc, 4) = value; }
+extern char g_0005ecfc[];
+void fn_0005ecfc(u32 value) { FIELD(u32, g_0005ecfc, 4) = value; }
 
 }

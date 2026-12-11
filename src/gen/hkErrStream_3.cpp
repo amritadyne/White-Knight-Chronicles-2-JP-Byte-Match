@@ -4,9 +4,9 @@
 
 extern "C" {
 
-extern char g_00befc24[];
-void* fn_00befc24(void) { return g_00befc24; }
+extern char g_00c96d84[];
+void* fn_00c96d84(void) { return g_00c96d84; }
 
-u32 fn_00bf015c(void* self) { return FIELD(u32, self, 40); }
+u32 fn_00c972bc(void* self) { return FIELD(u32, self, 40); }
 
 }

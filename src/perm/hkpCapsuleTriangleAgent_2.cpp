@@ -5,7 +5,7 @@
 extern "C" {
 
 
-struct unk_00d0ec38_a0 {
+struct unk_00db5d98_a0 {
     void* f_0;
     void* f_4;
     void* f_8;
@@ -13,15 +13,15 @@ struct unk_00d0ec38_a0 {
     u8 f_10;
     u8 f_11;
 };
-extern char g_00d0ec38_0[];
-extern char g_00d0ec38_1[];
-extern char g_00d0ec38_2[];
-extern char g_00d0ec38_3[];
-void fn_00d0ec38(unk_00d0ec38_a0* a0) {
-    a0->f_0 = (void*)(g_00d0ec38_1);
-    a0->f_4 = (void*)(g_00d0ec38_2);
-    a0->f_8 = (void*)(g_00d0ec38_3);
-    a0->f_c = (void*)(g_00d0ec38_0);
+extern char g_00db5d98_0[];
+extern char g_00db5d98_1[];
+extern char g_00db5d98_2[];
+extern char g_00db5d98_3[];
+void fn_00db5d98(unk_00db5d98_a0* a0) {
+    a0->f_0 = (void*)(g_00db5d98_1);
+    a0->f_4 = (void*)(g_00db5d98_2);
+    a0->f_8 = (void*)(g_00db5d98_3);
+    a0->f_c = (void*)(g_00db5d98_0);
     a0->f_10 = (u8)(1);
     a0->f_11 = (u8)(0);
 }

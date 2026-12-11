@@ -2,13 +2,13 @@
 // shape, from unit hkpPulleyConstraintData. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00d48fa0 { virtual ~gen_base_00d48fa0() {} };
-struct gen_00d48fa0 : gen_base_00d48fa0 { virtual ~gen_00d48fa0(); };
-gen_00d48fa0::~gen_00d48fa0() {}
+struct gen_base_00df0100 { virtual ~gen_base_00df0100() {} };
+struct gen_00df0100 : gen_base_00df0100 { virtual ~gen_00df0100(); };
+gen_00df0100::~gen_00df0100() {}
 
 extern "C" {
 
-extern char g_00d48e2c[];
-void* fn_00d48e2c(void) { return g_00d48e2c; }
+extern char g_00deff8c[];
+void* fn_00deff8c(void) { return g_00deff8c; }
 
 }

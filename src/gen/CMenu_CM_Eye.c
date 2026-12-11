@@ -2,11 +2,11 @@
  * from unit CMenu_CM_Eye. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00770548, not yet decompiled. */
-static void __attribute__((noinline)) stub_00770548(int a0, u16 a1)
+/* Placeholder for the callee at 0x007f36f4, not yet decompiled. */
+static void __attribute__((noinline)) stub_007f36f4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_007705f0(void) { stub_00770548(0, 65535); }
+void fn_007f379c(void) { stub_007f36f4(0, 65535); }
 
-void fn_00770600(void) { stub_00770548(1, 65535); }
+void fn_007f37ac(void) { stub_007f36f4(1, 65535); }
 

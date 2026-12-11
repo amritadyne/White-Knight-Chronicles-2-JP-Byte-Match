@@ -2,20 +2,20 @@
 // shape, from unit CMenu_CM_Type. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0077d004 { virtual ~gen_base_0077d004() {} };
-struct gen_0077d004 : gen_base_0077d004 { virtual ~gen_0077d004(); };
-gen_0077d004::~gen_0077d004() {}
+struct gen_base_008002d0 { virtual ~gen_base_008002d0() {} };
+struct gen_008002d0 : gen_base_008002d0 { virtual ~gen_008002d0(); };
+gen_008002d0::~gen_008002d0() {}
 
 extern "C" {
 
-int fn_0077b93c(void) { return 1; }
+int fn_007febf4(void) { return 1; }
 
-int fn_0077b944(void* self, void* other) { FIELD(u8, other, 0) = 0; return 1; }
+int fn_007febfc(void* self, void* other) { FIELD(u8, other, 0) = 0; return 1; }
 
-void* fn_0077b954(void* self) { return (char*)self + 40; }
+void* fn_007fec0c(void* self) { return (char*)self + 40; }
 
-int fn_0077b960(void) { return 1; }
+int fn_007fec18(void) { return 1; }
 
-int fn_0077b968(void) { return 1; }
+int fn_007fec20(void) { return 1; }
 
 }

@@ -4,18 +4,18 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_004ff7d4(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-static void __attribute__((noinline)) stub_004ff820(int p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-static int __attribute__((noinline)) stub_004ff934(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static void __attribute__((noinline)) stub_0051c32c(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_0051c378(int p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static int __attribute__((noinline)) stub_0051c48c(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
-void fn_004ff9e0(int a0, int a1, void* a2, int a3) {
+void fn_0051c538(int a0, int a1, void* a2, int a3) {
     int t2;
-    stub_004ff7d4((int)(a0), (int)(a1));
-    stub_004ff820((int)(a0), (void*)(a2));
+    stub_0051c32c((int)(a0), (int)(a1));
+    stub_0051c378((int)(a0), (void*)(a2));
     if ((int)(a3) == (int)(0)) {
         return;
     }
-    t2 = stub_004ff934((int)(a0));
+    t2 = stub_0051c48c((int)(a0));
     return;
 }
 

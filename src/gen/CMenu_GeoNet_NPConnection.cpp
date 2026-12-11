@@ -2,14 +2,18 @@
 // shape, from unit CMenu_GeoNet_NPConnection. Each one compiles to the original bytes.
 #include "wkc2.h"
 
+struct gen_base_006e8c94 { virtual ~gen_base_006e8c94() {} };
+struct gen_006e8c94 : gen_base_006e8c94 { virtual ~gen_006e8c94(); };
+gen_006e8c94::~gen_006e8c94() {}
+
 extern "C" {
 
-int fn_006b6990(void) { return 1; }
+int fn_006e8b34(void) { return 1; }
 
-int fn_006b6998(void) { return 3; }
+int fn_006e8b3c(void) { return 3; }
 
-int fn_006b69bc(void) { return 1; }
+int fn_006e8b60(void) { return 1; }
 
-int fn_006b69e4(void) { return 1; }
+int fn_006e8b88(void) { return 1; }
 
 }

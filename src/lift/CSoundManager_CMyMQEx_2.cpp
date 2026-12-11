@@ -4,41 +4,41 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_0001a3fc(void* p0, void* p1, void* p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
-static void* __attribute__((noinline)) stub_000294d0(void* p0, int p1, u16 p2, void* p3, int p4, int p5) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); return r; }
-static int __attribute__((noinline)) stub_0002a390(void* p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
-int fn_0048b110(int);
+static int __attribute__((noinline)) stub_0001a434(void* p0, void* p1, void* p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+static void* __attribute__((noinline)) stub_00029508(void* p0, int p1, u16 p2, void* p3, int p4, int p5) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); return r; }
+static int __attribute__((noinline)) stub_0002a3c8(void* p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+int fn_004a5bb4(int);
 
-void* fn_0002966c(void* a0, int a1, int a2, void* a3) {
+void* fn_000296a4(void* a0, int a1, int a2, void* a3) {
     int t0;
     int t1;
     void* t2;
     char l[8] __attribute__((aligned(8)));
-    t0 = fn_0048b110((int)(a1));
+    t0 = fn_004a5bb4((int)(a1));
     if ((int)((u32)(t0) & 0xff) > (int)(0)) {
-        t1 = stub_0001a3fc((void*)(a0), (void*)(a3), (void*)((&l)));
+        t1 = stub_0001a434((void*)(a0), (void*)(a3), (void*)((&l)));
         if ((int)((u32)(t1) & 0xff) == (int)(0)) {
             return (void*)(-1);
         }
-        t2 = stub_000294d0((void*)(a0), (int)(a1), (u16)((u16)a2), (void*)((&l)), (int)((int)((u32)(t0) & 0xff)), (int)(254));
+        t2 = stub_00029508((void*)(a0), (int)(a1), (u16)((u16)a2), (void*)((&l)), (int)((int)((u32)(t0) & 0xff)), (int)(254));
         return (void*)(t2);
     }
     return (void*)(-1);
 }
 
-struct unk_0002a438_a0_18;
-struct unk_0002a438_a0_18 {
+struct unk_0002a470_a0_18;
+struct unk_0002a470_a0_18 {
     char pad_0[417];
     u8 f_1a1;
 };
-struct unk_0002a438_a0 {
+struct unk_0002a470_a0 {
     char pad_0[24];
-    unk_0002a438_a0_18* f_18;
+    unk_0002a470_a0_18* f_18;
 };
-void* fn_0002a438(unk_0002a438_a0* a0, int a1, int a2) {
+void* fn_0002a470(unk_0002a470_a0* a0, int a1, int a2) {
     int t0;
     int v0;
-    t0 = stub_0002a390((void*)(a0->f_18), (int)(a1), (int)(a2));
+    t0 = stub_0002a3c8((void*)(a0->f_18), (int)(a1), (int)(a2));
     if ((int)(a0->f_18->f_1a1) != (int)((u32)(t0) & 0xff)) {
         v0 = (int)((u32)(t0) & 0xff);
     } else {

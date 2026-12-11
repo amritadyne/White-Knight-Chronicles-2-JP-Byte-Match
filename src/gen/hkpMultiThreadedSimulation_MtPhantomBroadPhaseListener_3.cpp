@@ -2,9 +2,9 @@
 // shape, from unit hkpMultiThreadedSimulation_MtPhantomBroadPhaseListener_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00d84758 { virtual ~gen_base_00d84758() {} };
-struct gen_00d84758 : gen_base_00d84758 { virtual ~gen_00d84758(); };
-gen_00d84758::~gen_00d84758() {}
+struct gen_base_00e2b8b8 { virtual ~gen_base_00e2b8b8() {} };
+struct gen_00e2b8b8 : gen_base_00e2b8b8 { virtual ~gen_00e2b8b8(); };
+gen_00e2b8b8::~gen_00e2b8b8() {}
 
 extern "C" {
 

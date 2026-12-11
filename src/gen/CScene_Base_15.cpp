@@ -4,9 +4,12 @@
 
 extern "C" {
 
-int fn_00b7832c(void) { return 0; }
+void fn_00c1d940(void) {}
 
-extern char g_00b78364[];
-void fn_00b78364(void* self) { FIELD(void*, self, 0) = g_00b78364; }
+int fn_00c1d944(void) { return 1; }
+
+void fn_00c1d94c(void) {}
+
+int fn_00c1d950(void) { return 0; }
 
 }

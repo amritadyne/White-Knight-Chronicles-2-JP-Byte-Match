@@ -5,34 +5,34 @@
 extern "C" {
 
 
-struct unk_00a460e8_a0 {
+struct unk_00aea198_a0 {
     char pad_0[8];
     u32 f_8;
     char pad_c[20];
     u32 f_20;
 };
-struct unk_00a460e8_vc0 {
+struct unk_00aea198_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual int vf4(void*);
 };
-u32 fn_00a460e8(unk_00a460e8_a0* a0, int a1) {
+u32 fn_00aea198(unk_00aea198_a0* a0, int a1) {
     int t0;
     if ((int)(a0->f_8) != (int)(0)) {
-        t0 = ((unk_00a460e8_vc0*)(a0->f_8))->vf4((void*)(a0));
+        t0 = ((unk_00aea198_vc0*)(a0->f_8))->vf4((void*)(a0));
     }
     return (u32)(FIELD(u32, (int)((u32)(a1) << 2) + (int)(a0->f_20), 0));
 }
 
-struct unk_00a485ec_a0 {
+struct unk_00aec69c_a0 {
     char pad_0[4];
     float f_4;
     float f_8;
     float f_c;
 };
-u32 fn_00a485ec(unk_00a485ec_a0* a0) {
+u32 fn_00aec69c(unk_00aec69c_a0* a0) {
     return (u32)((u32)(((a0->f_8 - a0->f_4) / a0->f_c) + 1.0f));
 }
 

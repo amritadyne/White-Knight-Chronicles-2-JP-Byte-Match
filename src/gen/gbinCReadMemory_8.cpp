@@ -2,9 +2,9 @@
 // shape, from unit gbinCReadMemory_8. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00bb835c { virtual ~gen_base_00bb835c() {} };
-struct gen_00bb835c : gen_base_00bb835c { virtual ~gen_00bb835c(); };
-gen_00bb835c::~gen_00bb835c() {}
+struct gen_base_00c5f4bc { virtual ~gen_base_00c5f4bc() {} };
+struct gen_00c5f4bc : gen_base_00c5f4bc { virtual ~gen_00c5f4bc(); };
+gen_00c5f4bc::~gen_00c5f4bc() {}
 
 extern "C" {
 

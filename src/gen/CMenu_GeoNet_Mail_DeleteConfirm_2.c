@@ -2,11 +2,11 @@
  * from unit CMenu_GeoNet_Mail_DeleteConfirm_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x006dff94, not yet decompiled. */
-static void __attribute__((noinline)) stub_006dff94(int a0, u16 a1)
+/* Placeholder for the callee at 0x007134b4, not yet decompiled. */
+static void __attribute__((noinline)) stub_007134b4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_006e013c(void) { stub_006dff94(0, 65535); }
+void fn_00713668(void) { stub_007134b4(0, 65535); }
 
-void fn_006e014c(void) { stub_006dff94(1, 65535); }
+void fn_00713678(void) { stub_007134b4(1, 65535); }
 

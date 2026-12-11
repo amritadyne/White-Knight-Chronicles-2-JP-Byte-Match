@@ -2,9 +2,9 @@
 // shape, from unit meFactoryMdsRenderResMX_4. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00bd6220 { virtual ~gen_base_00bd6220() {} };
-struct gen_00bd6220 : gen_base_00bd6220 { virtual ~gen_00bd6220(); };
-gen_00bd6220::~gen_00bd6220() {}
+struct gen_base_00c7d380 { virtual ~gen_base_00c7d380() {} };
+struct gen_00c7d380 : gen_base_00c7d380 { virtual ~gen_00c7d380(); };
+gen_00c7d380::~gen_00c7d380() {}
 
 extern "C" {
 

@@ -2,11 +2,11 @@
  * from unit CCsPointCollectListener. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0049b6c8, not yet decompiled. */
-static void __attribute__((noinline)) stub_0049b6c8(int a0, u16 a1)
+/* Placeholder for the callee at 0x004b7db0, not yet decompiled. */
+static void __attribute__((noinline)) stub_004b7db0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0049b7d0(void) { stub_0049b6c8(0, 65535); }
+void fn_004b7ec4(void) { stub_004b7db0(0, 65535); }
 
-void fn_0049b7e0(void) { stub_0049b6c8(1, 65535); }
+void fn_004b7ed4(void) { stub_004b7db0(1, 65535); }
 

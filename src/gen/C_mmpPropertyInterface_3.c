@@ -2,11 +2,11 @@
  * from unit C_mmpPropertyInterface_3. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x005c285c, not yet decompiled. */
-static void __attribute__((noinline)) stub_005c285c(int a0, u16 a1)
+/* Placeholder for the callee at 0x005df854, not yet decompiled. */
+static void __attribute__((noinline)) stub_005df854(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_005c2904(void) { stub_005c285c(0, 65535); }
+void fn_005df8fc(void) { stub_005df854(0, 65535); }
 
-void fn_005c2914(void) { stub_005c285c(1, 65535); }
+void fn_005df90c(void) { stub_005df854(1, 65535); }
 

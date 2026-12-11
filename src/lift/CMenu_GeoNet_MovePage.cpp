@@ -4,22 +4,22 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_006fa458(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_0072f3fc(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 
-struct unk_006fa354_a0 {
-    char pad_0[128];
-    u32 f_80;
+struct unk_0072f2f4_a0 {
+    char pad_0[136];
+    u32 f_88;
 };
-void* fn_006fa354(unk_006fa354_a0* a0) {
-    return (void*)((char*)((char*)a0 + (int)((int)(a0->f_80) * 76)) + 52);
+void* fn_0072f2f4(unk_0072f2f4_a0* a0) {
+    return (void*)((char*)((char*)a0 + (int)((int)(a0->f_88) * 76)) + 60);
 }
 
-int fn_006fa380(int a0, int a1) {
+int fn_0072f320(int a0, int a1) {
     return (int)((int)((u32)((u32)(__builtin_abs((int)(a1)) + -1) >> 31) ^ 0x1));
 }
 
-void fn_006fa914(int a0, int a1, int a2) {
-    stub_006fa458((int)(a0), (int)(a2));
+void fn_0072f934(int a0, int a1, int a2) {
+    stub_0072f3fc((int)(a0), (int)(a2));
 }
 
 }

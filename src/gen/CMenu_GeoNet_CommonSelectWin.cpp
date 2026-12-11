@@ -2,14 +2,14 @@
 // shape, from unit CMenu_GeoNet_CommonSelectWin. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_006f73b4 { virtual ~gen_base_006f73b4() {} };
-struct gen_006f73b4 : gen_base_006f73b4 { virtual ~gen_006f73b4(); };
-gen_006f73b4::~gen_006f73b4() {}
+struct gen_base_0072c33c { virtual ~gen_base_0072c33c() {} };
+struct gen_0072c33c : gen_base_0072c33c { virtual ~gen_0072c33c(); };
+gen_0072c33c::~gen_0072c33c() {}
 
 extern "C" {
 
-int fn_006f704c(void) { return 1; }
+int fn_0072bfd4(void) { return 1; }
 
-int fn_006f7054(void) { return 3; }
+int fn_0072bfdc(void) { return 3; }
 
 }

@@ -2,9 +2,9 @@
 // shape, from unit CGDDKnightColorStatus_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b7d0e4 { virtual ~gen_base_00b7d0e4() {} };
-struct gen_00b7d0e4 : gen_base_00b7d0e4 { virtual ~gen_00b7d0e4(); };
-gen_00b7d0e4::~gen_00b7d0e4() {}
+struct gen_base_00c22f74 { virtual ~gen_base_00c22f74() {} };
+struct gen_00c22f74 : gen_base_00c22f74 { virtual ~gen_00c22f74(); };
+gen_00c22f74::~gen_00c22f74() {}
 
 extern "C" {
 

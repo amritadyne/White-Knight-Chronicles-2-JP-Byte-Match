@@ -4,13 +4,13 @@
 
 extern "C" {
 
-void fn_00045f34(void*, int);
+void fn_00045f7c(void*, int);
 
-struct unk_006782d8_a1 {
+struct unk_0069dbd8_a1 {
     virtual void vf0();
     virtual int vf1(void);
 };
-int fn_006782d8(int a0, unk_006782d8_a1* a1) {
+int fn_0069dbd8(int a0, unk_0069dbd8_a1* a1) {
     int t0;
     int v1;
     if ((int)(a1) != (int)(0)) {
@@ -22,40 +22,53 @@ int fn_006782d8(int a0, unk_006782d8_a1* a1) {
     return (int)(v1);
 }
 
-struct unk_0067832c_a0_f70;
-struct unk_0067832c_a0_f70 {
+struct unk_0069dc2c_a0_10f0;
+struct unk_0069dc2c_a0_10f0 {
     char pad_0[208];
     u8 f_d0;
 };
-struct unk_0067832c_a0 {
-    char pad_0[3952];
-    unk_0067832c_a0_f70* f_f70;
+struct unk_0069dc2c_a0 {
+    char pad_0[4336];
+    unk_0069dc2c_a0_10f0* f_10f0;
 };
-int fn_0067832c(unk_0067832c_a0* a0) {
+int fn_0069dc2c(unk_0069dc2c_a0* a0) {
     int v0;
-    if ((int)(a0->f_f70) != (int)(0)) {
-        v0 = (int)(a0->f_f70->f_d0);
+    if ((int)(a0->f_10f0) != (int)(0)) {
+        v0 = (int)(a0->f_10f0->f_d0);
     } else {
         v0 = (int)(0);
     }
     return (int)(v0);
 }
 
-struct unk_00678714_a0 {
+struct unk_0069dc58_a0_10fc;
+struct unk_0069dc58_a0_10fc {
+    char pad_0[192];
+    u32 f_c0;
+};
+struct unk_0069dc58_a0 {
+    char pad_0[4348];
+    unk_0069dc58_a0_10fc* f_10fc;
+};
+void fn_0069dc58(unk_0069dc58_a0* a0, int a1) {
+    a0->f_10fc->f_c0 = (u32)((u32)((((u32)((((u32)(a0->f_10fc->f_c0) << 2) | ((u32)(a0->f_10fc->f_c0) >> 30)) & 0x7fffffff) << 30) | ((u32)((((u32)(a0->f_10fc->f_c0) << 2) | ((u32)(a0->f_10fc->f_c0) >> 30)) & 0x7fffffff) >> 2)) & 0xffffffff) | (u32)(((u32)(a1) << 29) & 0x20000000));
+}
+
+struct unk_0069e028_a0 {
     char pad_0[272];
     u8 f_110;
-    char pad_111[3663];
-    u32 f_f60;
-    u32 f_f64;
+    char pad_111[4047];
+    u32 f_10e0;
+    u32 f_10e4;
 };
-int fn_00678714(unk_00678714_a0* a0) {
-    if ((int)(a0->f_f60) != (int)(2)) {
+int fn_0069e028(unk_0069e028_a0* a0) {
+    if ((int)(a0->f_10e0) != (int)(2)) {
         return (int)(0);
     }
-    if ((u32)(a0->f_f64 + -2) > (u32)(2)) {
+    if ((u32)(a0->f_10e4 + -2) > (u32)(2)) {
         return (int)(0);
     }
-    fn_00045f34((void*)((&a0->f_110)), (int)(-1));
+    fn_00045f7c((void*)((&a0->f_110)), (int)(-1));
     return (int)(0);
 }
 

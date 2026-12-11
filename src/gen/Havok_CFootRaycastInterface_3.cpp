@@ -2,15 +2,15 @@
 // shape, from unit Havok_CFootRaycastInterface_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00b37848 { virtual void f(); char pad[4]; };
-struct gen_b1_00b37848 { virtual void f(); };
-struct gen_00b37848 : gen_b0_00b37848, gen_b1_00b37848 { virtual void f(); };
-__attribute__((section(".text.gen_00b37848"))) void gen_00b37848::f() {}
+struct gen_b0_00bdd1a8 { virtual void f(); char pad[4]; };
+struct gen_b1_00bdd1a8 { virtual void f(); };
+struct gen_00bdd1a8 : gen_b0_00bdd1a8, gen_b1_00bdd1a8 { virtual void f(); };
+__attribute__((section(".text.gen_00bdd1a8"))) void gen_00bdd1a8::f() {}
 
-struct gen_b0_00b378a8 { virtual void f(); char pad[4]; };
-struct gen_b1_00b378a8 { virtual void f(); };
-struct gen_00b378a8 : gen_b0_00b378a8, gen_b1_00b378a8 { virtual void f(); };
-__attribute__((section(".text.gen_00b378a8"))) void gen_00b378a8::f() {}
+struct gen_b0_00bdd208 { virtual void f(); char pad[4]; };
+struct gen_b1_00bdd208 { virtual void f(); };
+struct gen_00bdd208 : gen_b0_00bdd208, gen_b1_00bdd208 { virtual void f(); };
+__attribute__((section(".text.gen_00bdd208"))) void gen_00bdd208::f() {}
 
 extern "C" {
 

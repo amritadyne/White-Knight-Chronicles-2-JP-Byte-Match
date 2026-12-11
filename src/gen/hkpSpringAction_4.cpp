@@ -2,16 +2,16 @@
 // shape, from unit hkpSpringAction_4. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00e82048 { virtual void f(); char pad[44]; };
-struct gen_b1_00e82048 { virtual void f(); };
-struct gen_00e82048 : gen_b0_00e82048, gen_b1_00e82048 { virtual void f(); };
-__attribute__((section(".text.gen_00e82048"))) void gen_00e82048::f() {}
+struct gen_b0_00f291a8 { virtual void f(); char pad[44]; };
+struct gen_b1_00f291a8 { virtual void f(); };
+struct gen_00f291a8 : gen_b0_00f291a8, gen_b1_00f291a8 { virtual void f(); };
+__attribute__((section(".text.gen_00f291a8"))) void gen_00f291a8::f() {}
 
 extern "C" {
 
-extern char g_00e82040[];
-void* fn_00e82040(void) { return g_00e82040; }
+extern char g_00f291a0[];
+void* fn_00f291a0(void) { return g_00f291a0; }
 
-void fn_00e82050(void) {}
+void fn_00f291b0(void) {}
 
 }

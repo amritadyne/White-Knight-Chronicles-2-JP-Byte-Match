@@ -4,24 +4,24 @@
 
 extern "C" {
 
-struct unk_008fa7d4 {
+struct unk_0099cd6c {
     char pad_0[4];
     u32 f_4;
     u32 f_8;
     u32 f_c;
 };
-void fn_008fa7d4(unk_008fa7d4* self) { self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
+void fn_0099cd6c(unk_0099cd6c* self) { self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
 
-struct unk_008fa8fc {
+struct unk_0099ce94 {
     u32 f_0;
     u32 f_4;
 };
-void fn_008fa8fc(unk_008fa8fc* self) { self->f_0 = 0; self->f_4 = 0; }
+void fn_0099ce94(unk_0099ce94* self) { self->f_0 = 0; self->f_4 = 0; }
 
-struct unk_008fa914 {
+struct unk_0099ceac {
     u32 f_0;
     u32 f_4;
 };
-void fn_008fa914(unk_008fa914* self) { self->f_0 = 0; self->f_4 = 0; }
+void fn_0099ceac(unk_0099ceac* self) { self->f_0 = 0; self->f_4 = 0; }
 
 }

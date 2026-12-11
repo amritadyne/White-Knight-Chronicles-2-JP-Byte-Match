@@ -5,15 +5,15 @@
 extern "C" {
 
 
-float fn_00db0dc8(void) {
+float fn_00e57f28(void) {
     return (float)(0.0f);
 }
 
-struct unk_00db0f7c_a0 {
+struct unk_00e580dc_a0 {
     char pad_0[36];
     u32 f_24;
 };
-float fn_00db0f7c(unk_00db0f7c_a0* a0) {
+float fn_00e580dc(unk_00e580dc_a0* a0) {
     return (float)((float)(int)(a0->f_24 + -1));
 }
 

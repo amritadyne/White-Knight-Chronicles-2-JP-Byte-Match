@@ -4,16 +4,16 @@
 
 extern "C" {
 
-void* fn_00f26d20(void*, int, int);
+void* fn_00fcde80(void*, int, int);
 
-struct unk_00f2c620_a0 {
+struct unk_00fd3780_a0 {
     char pad_0[8];
     u8 f_8;
 };
-void* fn_00f2c620(unk_00f2c620_a0* a0, void* a1, int a2) {
+void* fn_00fd3780(unk_00fd3780_a0* a0, void* a1, int a2) {
     void* t0;
     int t1;
-    t0 = fn_00f26d20((void*)((&a0->f_8)), (int)(a2), (int)(0));
+    t0 = fn_00fcde80((void*)((&a0->f_8)), (int)(a2), (int)(0));
     if ((int)(t0) != (int)(0)) {
         if (*(void**)&(FIELD(u32, t0, 8)) != 0) {
             t1 = ((int (*)(void*))(FIELD(u32, t0, 8)))((void*)(a1));

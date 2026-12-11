@@ -2,11 +2,11 @@
  * from unit MscWorkBase. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x002d9128, not yet decompiled. */
-static void __attribute__((noinline)) stub_002d9128(int a0, u16 a1)
+/* Placeholder for the callee at 0x002e04b0, not yet decompiled. */
+static void __attribute__((noinline)) stub_002e04b0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_002d91d0(void) { stub_002d9128(0, 65535); }
+void fn_002e0558(void) { stub_002e04b0(0, 65535); }
 
-void fn_002d91e0(void) { stub_002d9128(1, 65535); }
+void fn_002e0568(void) { stub_002e04b0(1, 65535); }
 

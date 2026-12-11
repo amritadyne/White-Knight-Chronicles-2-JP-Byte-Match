@@ -4,26 +4,26 @@
 
 extern "C" {
 
-int fn_00309f58(void) { return 1; }
+int fn_0031525c(void) { return 1; }
 
-int fn_00309ff4(void) { return 1; }
+int fn_003152f8(void) { return 1; }
 
-void* fn_00309ffc(void* self) { return (char*)self + 16; }
+void* fn_00315300(void* self) { return (char*)self + 16; }
 
-u32 fn_0030a008(void* self) { return FIELD(u32, self, 48); }
+u32 fn_0031530c(void* self) { return FIELD(u32, self, 48); }
 
-u32 fn_0030a03c(void* self) { return FIELD(u32, self, 48); }
+u32 fn_00315340(void* self) { return FIELD(u32, self, 48); }
 
-u32 fn_0030a044(void* self) { return FIELD(u32, self, 48); }
+u32 fn_00315348(void* self) { return FIELD(u32, self, 48); }
 
-u32 fn_0030a0a4(void* self) { return FIELD(u32, self, 48); }
+u32 fn_003153a8(void* self) { return FIELD(u32, self, 48); }
 
-u32 fn_0030a0ac(void* self) { return FIELD(u32, self, 48); }
+u32 fn_003153b0(void* self) { return FIELD(u32, self, 48); }
 
-int fn_0030a138(void) { return 0; }
+int fn_0031543c(void) { return 0; }
 
-void* fn_0030a140(void* self) { return (char*)self + 64; }
+void* fn_00315444(void* self) { return (char*)self + 64; }
 
-void* fn_0030a14c(void* self) { return (char*)self + 72; }
+void* fn_00315450(void* self) { return (char*)self + 72; }
 
 }

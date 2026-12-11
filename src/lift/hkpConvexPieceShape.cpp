@@ -5,11 +5,11 @@
 extern "C" {
 
 
-struct unk_00d34cec_a0 {
+struct unk_00ddbe4c_a0 {
     char pad_0[40];
     u32 f_28;
 };
-void* fn_00d34cec(unk_00d34cec_a0* a0, int a1) {
+void* fn_00ddbe4c(unk_00ddbe4c_a0* a0, int a1) {
     int v0;
     if ((int)(a0->f_28) > (int)(a1 + 1)) {
         v0 = (int)(a1 + 1);
@@ -19,18 +19,18 @@ void* fn_00d34cec(unk_00d34cec_a0* a0, int a1) {
     return (void*)(v0);
 }
 
-struct unk_00d34d7c_a0_18;
-struct unk_00d34d7c_a0_18 {
+struct unk_00ddbedc_a0_18;
+struct unk_00ddbedc_a0_18 {
     vec f_0;
 };
-struct unk_00d34d7c_a0 {
+struct unk_00ddbedc_a0 {
     char pad_0[24];
-    unk_00d34d7c_a0_18* f_18;
+    unk_00ddbedc_a0_18* f_18;
 };
-struct unk_00d34d7c_a1 {
+struct unk_00ddbedc_a1 {
     vec f_0;
 };
-void fn_00d34d7c(unk_00d34d7c_a0* a0, unk_00d34d7c_a1* a1) {
+void fn_00ddbedc(unk_00ddbedc_a0* a0, unk_00ddbedc_a1* a1) {
     a1->f_0 = a0->f_18->f_0;
 }
 

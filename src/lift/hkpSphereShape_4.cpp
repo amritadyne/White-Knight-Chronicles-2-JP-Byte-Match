@@ -5,21 +5,21 @@
 extern "C" {
 
 
-struct unk_00e5f234_a0 {
+struct unk_00f06394_a0 {
     char pad_0[4];
     float f_4;
     char pad_8[8];
     vec f_10;
     u8 f_20;
 };
-struct unk_00e5f234_a1 {
+struct unk_00f06394_a1 {
     char pad_0[80];
     u8 f_50;
     char pad_51[47];
     vec f_80;
     float f_90;
 };
-void fn_00e5f234(unk_00e5f234_a0* a0, unk_00e5f234_a1* a1) {
+void fn_00f06394(unk_00f06394_a0* a0, unk_00f06394_a1* a1) {
     a1->f_90 = a0->f_4;
     a1->f_80 = a0->f_10;
     FIELD(vec, (&a1->f_50), 0) = FIELD(vec, (&a0->f_20), 0);

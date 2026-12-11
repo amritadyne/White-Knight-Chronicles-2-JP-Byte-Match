@@ -5,15 +5,15 @@
 extern "C" {
 
 
-u8 fn_00eb5754(int a0, int a1, int a2) {
+u8 fn_00f5c8b4(int a0, int a1, int a2) {
     return (u8)((u8)((u32)((u32)((u32)(a1) << 2) | (u32)(a0)) | (u32)((u32)(a2) << 6)));
 }
 
-u8 fn_00eb57c4(float f0, float f1, float f2) {
+u8 fn_00f5c924(float f0, float f1, float f2) {
     return (u8)((u8)(((f2 - f0) / (f1 - f0)) * 255.0f));
 }
 
-u16 fn_00eb57ec(float f0, float f1, float f2) {
+u16 fn_00f5c94c(float f0, float f1, float f2) {
     return (u16)((u16)(((f2 - f0) / (f1 - f0)) * 65535.0f));
 }
 

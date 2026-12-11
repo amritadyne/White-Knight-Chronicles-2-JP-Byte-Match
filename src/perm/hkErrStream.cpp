@@ -4,25 +4,25 @@
 
 extern "C" {
 
-void fn_000a5ae0(void);
-int fn_00b1f940(void*);
+void fn_000a5ff4(void);
+int fn_00bc3a10(void*);
 
-struct unk_000966a0_gm7510;
-struct unk_000966a0_gm7510 {
+struct unk_00096bb4_gm7510;
+struct unk_00096bb4_gm7510 {
     char pad_0[4];
     u32 f_4;
 };
-extern unk_000966a0_gm7510 g_000966a0_0;
-void fn_000966a0(void) {
+extern unk_00096bb4_gm7510 g_00096bb4_0;
+void fn_00096bb4(void) {
     int t1;
     int v1;
-    fn_000a5ae0();
-    if ((int)((&g_000966a0_0)->f_4) != (int)(0)) {
-        t1 = fn_00b1f940((void*)((&g_000966a0_0)->f_4));
-        (&g_000966a0_0)->f_4 = (u32)(0);
+    fn_000a5ff4();
+    if ((int)((&g_00096bb4_0)->f_4) != (int)(0)) {
+        t1 = fn_00bc3a10((void*)((&g_00096bb4_0)->f_4));
+        (&g_00096bb4_0)->f_4 = (u32)(0);
         v1 = (int)(t1);
     } else {
-        v1 = (int)((&g_000966a0_0)->f_4);
+        v1 = (int)((&g_00096bb4_0)->f_4);
     }
     return;
 }

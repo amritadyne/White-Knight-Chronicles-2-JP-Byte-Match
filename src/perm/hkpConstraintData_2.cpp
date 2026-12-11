@@ -4,13 +4,13 @@
 
 extern "C" {
 
-int fn_00bdf9d0(void*, int, int);
+int fn_00c86b30(void*, int, int);
 
-void fn_00dadfac(int a0, int a1, void* a2, u32 a3) {
+void fn_00e5510c(int a0, int a1, void* a2, u32 a3) {
     int t0;
     int v0;
     if ((int)(a2) != (int)(0)) {
-        t0 = fn_00bdf9d0((void*)(a2), (int)(0), (int)((int)a3));
+        t0 = fn_00c86b30((void*)(a2), (int)(0), (int)((int)a3));
         v0 = (int)(t0);
     } else {
         v0 = (int)(a2);

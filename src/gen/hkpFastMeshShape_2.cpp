@@ -2,20 +2,20 @@
 // shape, from unit hkpFastMeshShape_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00d3570c { virtual void f(); char pad[12]; };
-struct gen_b1_00d3570c { virtual void f(); };
-struct gen_00d3570c : gen_b0_00d3570c, gen_b1_00d3570c { virtual void f(); };
-__attribute__((section(".text.gen_00d3570c"))) void gen_00d3570c::f() {}
+struct gen_b0_00ddc86c { virtual void f(); char pad[12]; };
+struct gen_b1_00ddc86c { virtual void f(); };
+struct gen_00ddc86c : gen_b0_00ddc86c, gen_b1_00ddc86c { virtual void f(); };
+__attribute__((section(".text.gen_00ddc86c"))) void gen_00ddc86c::f() {}
 
-struct gen_b0_00d358c8 { virtual void f(); char pad[12]; };
-struct gen_b1_00d358c8 { virtual void f(); };
-struct gen_00d358c8 : gen_b0_00d358c8, gen_b1_00d358c8 { virtual void f(); };
-__attribute__((section(".text.gen_00d358c8"))) void gen_00d358c8::f() {}
+struct gen_b0_00ddca28 { virtual void f(); char pad[12]; };
+struct gen_b1_00ddca28 { virtual void f(); };
+struct gen_00ddca28 : gen_b0_00ddca28, gen_b1_00ddca28 { virtual void f(); };
+__attribute__((section(".text.gen_00ddca28"))) void gen_00ddca28::f() {}
 
-struct gen_b0_00d359a4 { virtual void f(); char pad[12]; };
-struct gen_b1_00d359a4 { virtual void f(); };
-struct gen_00d359a4 : gen_b0_00d359a4, gen_b1_00d359a4 { virtual void f(); };
-__attribute__((section(".text.gen_00d359a4"))) void gen_00d359a4::f() {}
+struct gen_b0_00ddcb04 { virtual void f(); char pad[12]; };
+struct gen_b1_00ddcb04 { virtual void f(); };
+struct gen_00ddcb04 : gen_b0_00ddcb04, gen_b1_00ddcb04 { virtual void f(); };
+__attribute__((section(".text.gen_00ddcb04"))) void gen_00ddcb04::f() {}
 
 extern "C" {
 

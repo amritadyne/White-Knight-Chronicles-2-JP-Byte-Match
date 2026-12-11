@@ -4,26 +4,26 @@
 
 extern "C" {
 
-void fn_00b23e20(void*);
+void fn_00bc8190(void*);
 
-struct unk_00b9f888_a0 {
+struct unk_00c469e8_a0 {
     void* f_0;
 };
-extern char g_00b9f888_0[];
-void fn_00b9f888(unk_00b9f888_a0* a0) {
-    a0->f_0 = (void*)(g_00b9f888_0);
-    fn_00b23e20((void*)(a0));
+extern char g_00c469e8_0[];
+void fn_00c469e8(unk_00c469e8_a0* a0) {
+    a0->f_0 = (void*)(g_00c469e8_0);
+    fn_00bc8190((void*)(a0));
 }
 
-struct unk_00b9f8c4_a0_0;
-struct unk_00b9f8c4_a0_0 {
+struct unk_00c46a24_a0_0;
+struct unk_00c46a24_a0_0 {
     u32 f_0;
 };
-struct unk_00b9f8c4_a0 {
-    unk_00b9f8c4_a0_0* f_0;
+struct unk_00c46a24_a0 {
+    unk_00c46a24_a0_0* f_0;
     u32 f_4;
 };
-void* fn_00b9f8c4(unk_00b9f8c4_a0* a0) {
+void* fn_00c46a24(unk_00c46a24_a0* a0) {
     int v2;
     if ((int)(a0->f_0) != (int)(0)) {
         v2 = (int)((int)(a0->f_0->f_0) + (int)(a0->f_4));
@@ -33,15 +33,15 @@ void* fn_00b9f8c4(unk_00b9f8c4_a0* a0) {
     return (void*)(v2);
 }
 
-struct unk_00b9f8ec_a0_0;
-struct unk_00b9f8ec_a0_0 {
+struct unk_00c46a4c_a0_0;
+struct unk_00c46a4c_a0_0 {
     u32 f_0;
 };
-struct unk_00b9f8ec_a0 {
-    unk_00b9f8ec_a0_0* f_0;
+struct unk_00c46a4c_a0 {
+    unk_00c46a4c_a0_0* f_0;
     u32 f_4;
 };
-void* fn_00b9f8ec(unk_00b9f8ec_a0* a0) {
+void* fn_00c46a4c(unk_00c46a4c_a0* a0) {
     int v2;
     if ((int)(a0->f_0) != (int)(0)) {
         v2 = (int)((int)(a0->f_0->f_0) + (int)(a0->f_4));
@@ -51,22 +51,22 @@ void* fn_00b9f8ec(unk_00b9f8ec_a0* a0) {
     return (void*)(v2);
 }
 
-struct unk_00b9f914_a0 {
+struct unk_00c46a74_a0 {
     u32 f_0;
 };
-int fn_00b9f914(unk_00b9f914_a0* a0) {
+int fn_00c46a74(unk_00c46a74_a0* a0) {
     return (int)((int)((u32)(-__builtin_abs((int)(a0->f_0))) >> 31));
 }
 
-struct unk_00b9f930_a0_0;
-struct unk_00b9f930_a0_0 {
+struct unk_00c46a90_a0_0;
+struct unk_00c46a90_a0_0 {
     u32 f_0;
 };
-struct unk_00b9f930_a0 {
-    unk_00b9f930_a0_0* f_0;
+struct unk_00c46a90_a0 {
+    unk_00c46a90_a0_0* f_0;
     u32 f_4;
 };
-void* fn_00b9f930(unk_00b9f930_a0* a0) {
+void* fn_00c46a90(unk_00c46a90_a0* a0) {
     int v2;
     if ((int)(a0->f_0) != (int)(0)) {
         v2 = (int)((int)(a0->f_0->f_0) + (int)(a0->f_4));

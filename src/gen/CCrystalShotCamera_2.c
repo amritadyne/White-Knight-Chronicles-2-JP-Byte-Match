@@ -2,11 +2,11 @@
  * from unit CCrystalShotCamera_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0051dbd4, not yet decompiled. */
-static void __attribute__((noinline)) stub_0051dbd4(int a0, u16 a1)
+/* Placeholder for the callee at 0x0053a72c, not yet decompiled. */
+static void __attribute__((noinline)) stub_0053a72c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0051dc7c(void) { stub_0051dbd4(0, 65535); }
+void fn_0053a7d4(void) { stub_0053a72c(0, 65535); }
 
-void fn_0051dc8c(void) { stub_0051dbd4(1, 65535); }
+void fn_0053a7e4(void) { stub_0053a72c(1, 65535); }
 

@@ -4,22 +4,22 @@
 
 extern "C" {
 
-extern char g_004085d0[];
-void fn_004085d0(void* self) { FIELD(void*, self, 0) = g_004085d0; }
+extern char g_0041ee18[];
+void fn_0041ee18(void* self) { FIELD(void*, self, 0) = g_0041ee18; }
 
-void fn_004085dc(void) {}
+void fn_0041ee24(void) {}
 
-void fn_004085e0(void) {}
+void fn_0041ee28(void) {}
 
-int fn_004085e4(void) { return 1; }
+int fn_0041ee2c(void) { return 1; }
 
-int fn_004085ec(void) { return 1; }
+int fn_0041ee34(void) { return 1; }
 
-struct unk_004085f4 {
+struct unk_0041ee3c {
     char pad_0[12];
     u32 f_c;
     u32 f_10;
 };
-void fn_004085f4(unk_004085f4* self) { self->f_c = 0; self->f_10 = 0; }
+void fn_0041ee3c(unk_0041ee3c* self) { self->f_c = 0; self->f_10 = 0; }
 
 }

@@ -4,18 +4,18 @@
 
 extern "C" {
 
-int fn_00beba58(void*);
+int fn_00c92bb8(void*);
 
-struct unk_00c328c8_a0 {
+struct unk_00cd9a28_a0 {
     char pad_0[12];
     u32 f_c;
 };
-struct unk_00c328c8_a1 {
+struct unk_00cd9a28_a1 {
     virtual void vf0();
     virtual void vf1();
     virtual void* vf2(void);
 };
-struct unk_00c328c8_vc1 {
+struct unk_00cd9a28_vc1 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -23,7 +23,7 @@ struct unk_00c328c8_vc1 {
     virtual void vf4();
     virtual void* vf5(void*);
 };
-void* fn_00c328c8(unk_00c328c8_a0* a0, unk_00c328c8_a1* a1) {
+void* fn_00cd9a28(unk_00cd9a28_a0* a0, unk_00cd9a28_a1* a1) {
     void* t0;
     void* t1;
     if ((int)(a1) != (int)(0)) {
@@ -34,22 +34,22 @@ void* fn_00c328c8(unk_00c328c8_a0* a0, unk_00c328c8_a1* a1) {
         if ((int)(a0->f_c) == (int)(0)) {
             return (void*)(t0);
         }
-        t1 = ((unk_00c328c8_vc1*)(a0->f_c))->vf5((void*)(a1));
+        t1 = ((unk_00cd9a28_vc1*)(a0->f_c))->vf5((void*)(a1));
         return (void*)(t1);
     }
     return (void*)(0);
 }
 
-struct unk_00c32b14_a0 {
+struct unk_00cd9c74_a0 {
     char pad_0[12];
     u32 f_c;
     u8 f_10;
 };
-struct unk_00c32b14_a1 {
+struct unk_00cd9c74_a1 {
     char pad_0[4];
     u16 f_4;
 };
-struct unk_00c32b14_vc0 {
+struct unk_00cd9c74_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -57,7 +57,7 @@ struct unk_00c32b14_vc0 {
     virtual void vf4();
     virtual void* vf5(void);
 };
-int fn_00c32b14(unk_00c32b14_a0* a0, unk_00c32b14_a1* a1) {
+int fn_00cd9c74(unk_00cd9c74_a0* a0, unk_00cd9c74_a1* a1) {
     void* t0;
     int t1;
     u32 v0;
@@ -66,11 +66,11 @@ int fn_00c32b14(unk_00c32b14_a0* a0, unk_00c32b14_a1* a1) {
             return (int)((int)((u32)(a1->f_4) & 0x7fff));
         }
         v0 = (u32)((u32)(a1->f_4) & 0x7fff);
-        t0 = ((unk_00c32b14_vc0*)(a0->f_c))->vf5();
+        t0 = ((unk_00cd9c74_vc0*)(a0->f_c))->vf5();
         if ((int)(t0) == (int)(0)) {
             return (int)((int)v0);
         }
-        t1 = fn_00beba58((void*)(t0));
+        t1 = fn_00c92bb8((void*)(t0));
         return (int)(t1);
     }
     return (int)((int)((u32)(a1->f_4) & 0x7fff));

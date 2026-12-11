@@ -4,28 +4,28 @@
 
 extern "C" {
 
-extern char g_00be9c1c[];
-void fn_00be9c1c(void* self) { FIELD(void*, self, 0) = g_00be9c1c; }
+extern char g_00c90d7c[];
+void fn_00c90d7c(void* self) { FIELD(void*, self, 0) = g_00c90d7c; }
 
-extern char g_00be9dd4[];
-void fn_00be9dd4(void* self) { FIELD(void*, self, 0) = g_00be9dd4; }
+extern char g_00c90f34[];
+void fn_00c90f34(void* self) { FIELD(void*, self, 0) = g_00c90f34; }
 
-void fn_00be9e28(void) {}
+void fn_00c90f88(void) {}
 
-extern char g_00be9e2c[];
-void* fn_00be9e2c(void) { return g_00be9e2c; }
+extern char g_00c90f8c[];
+void* fn_00c90f8c(void) { return g_00c90f8c; }
 
-extern char g_00be9e34[];
-void* fn_00be9e34(void) { return g_00be9e34; }
+extern char g_00c90f94[];
+void* fn_00c90f94(void) { return g_00c90f94; }
 
-void fn_00be9e3c(void) {}
+void fn_00c90f9c(void) {}
 
-extern char g_00be9e40[];
-void* fn_00be9e40(void) { return g_00be9e40; }
+extern char g_00c90fa0[];
+void* fn_00c90fa0(void) { return g_00c90fa0; }
 
-void fn_00be9e48(void) {}
+void fn_00c90fa8(void) {}
 
-extern char g_00be9e4c[];
-void* fn_00be9e4c(void) { return g_00be9e4c; }
+extern char g_00c90fac[];
+void* fn_00c90fac(void) { return g_00c90fac; }
 
 }

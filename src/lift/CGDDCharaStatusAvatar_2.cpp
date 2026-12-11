@@ -4,18 +4,18 @@
 
 extern "C" {
 
-static void* __attribute__((noinline)) stub_0038dcd4(int p0, int p1, int p2) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
-int fn_00b1fd90(void*, void*, void*, int);
+static void* __attribute__((noinline)) stub_003a0858(int p0, int p1, int p2) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+int fn_00bc3e60(void*, void*, void*, int);
 
-extern char g_0038f574_0[];
-extern char g_0038f574_1[];
-void* fn_0038f574(int a0, int a1) {
+extern char g_003a2154_0[];
+extern char g_003a2154_1[];
+void* fn_003a2154(int a0, int a1) {
     void* t0;
     int t1;
     int v0;
-    t0 = stub_0038dcd4((int)(a0), (int)(a1), (int)(16));
+    t0 = stub_003a0858((int)(a0), (int)(a1), (int)(16));
     if ((int)(t0) != (int)(0)) {
-        t1 = fn_00b1fd90((void*)(t0), (void*)(g_0038f574_1), (void*)(g_0038f574_0), (int)(0));
+        t1 = fn_00bc3e60((void*)(t0), (void*)(g_003a2154_1), (void*)(g_003a2154_0), (int)(0));
         v0 = (int)(t1);
     } else {
         v0 = (int)(0);
@@ -23,15 +23,15 @@ void* fn_0038f574(int a0, int a1) {
     return (void*)(v0);
 }
 
-extern char g_0038f5c4_0[];
-extern char g_0038f5c4_1[];
-void* fn_0038f5c4(int a0, int a1) {
+extern char g_003a21a4_0[];
+extern char g_003a21a4_1[];
+void* fn_003a21a4(int a0, int a1) {
     void* t0;
     int t1;
     int v0;
-    t0 = stub_0038dcd4((int)(a0), (int)(a1), (int)(8));
+    t0 = stub_003a0858((int)(a0), (int)(a1), (int)(8));
     if ((int)(t0) != (int)(0)) {
-        t1 = fn_00b1fd90((void*)(t0), (void*)(g_0038f5c4_1), (void*)(g_0038f5c4_0), (int)(0));
+        t1 = fn_00bc3e60((void*)(t0), (void*)(g_003a21a4_1), (void*)(g_003a21a4_0), (int)(0));
         v0 = (int)(t1);
     } else {
         v0 = (int)(0);
@@ -39,15 +39,15 @@ void* fn_0038f5c4(int a0, int a1) {
     return (void*)(v0);
 }
 
-extern char g_0038f718_0[];
-extern char g_0038f718_1[];
-void* fn_0038f718(int a0, int a1) {
+extern char g_003a22f8_0[];
+extern char g_003a22f8_1[];
+void* fn_003a22f8(int a0, int a1) {
     void* t0;
     int t1;
     int v0;
-    t0 = stub_0038dcd4((int)(a0), (int)(a1), (int)(62));
+    t0 = stub_003a0858((int)(a0), (int)(a1), (int)(62));
     if ((int)(t0) != (int)(0)) {
-        t1 = fn_00b1fd90((void*)(t0), (void*)(g_0038f718_1), (void*)(g_0038f718_0), (int)(0));
+        t1 = fn_00bc3e60((void*)(t0), (void*)(g_003a22f8_1), (void*)(g_003a22f8_0), (int)(0));
         v0 = (int)(t1);
     } else {
         v0 = (int)(0);

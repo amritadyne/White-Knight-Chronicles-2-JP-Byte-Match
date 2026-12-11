@@ -4,43 +4,43 @@
 
 extern "C" {
 
-void fn_00cfe770(int, int, int, int, int);
-void fn_00cfeba8(int, int, int, int);
-void fn_00cfef58(int, int, int, int);
-void fn_00d0d940(int, int, int, int, int);
-void fn_00dd3d88(void*, int);
-void fn_00dd3f50(void*, int, int, int);
+void fn_00da58d0(int, int, int, int, int);
+void fn_00da5d08(int, int, int, int);
+void fn_00da60b8(int, int, int, int);
+void fn_00db4aa0(int, int, int, int, int);
+void fn_00e7aee8(void*, int);
+void fn_00e7b0b0(void*, int, int, int);
 
-struct unk_00d0815c_a0 {
+struct unk_00daf2bc_a0 {
     char pad_0[48];
     u8 f_30;
 };
-void fn_00d0815c(unk_00d0815c_a0* a0, int a1, int a2, int a3) {
-    fn_00dd3f50((void*)((&a0->f_30)), (int)(a1), (int)(a2), (int)(a3));
+void fn_00daf2bc(unk_00daf2bc_a0* a0, int a1, int a2, int a3) {
+    fn_00e7b0b0((void*)((&a0->f_30)), (int)(a1), (int)(a2), (int)(a3));
 }
 
-struct unk_00d08188_a0 {
+struct unk_00daf2e8_a0 {
     char pad_0[48];
     u8 f_30;
 };
-void fn_00d08188(unk_00d08188_a0* a0, int a1) {
-    fn_00dd3d88((void*)((&a0->f_30)), (int)(a1));
+void fn_00daf2e8(unk_00daf2e8_a0* a0, int a1) {
+    fn_00e7aee8((void*)((&a0->f_30)), (int)(a1));
 }
 
-void fn_00d082f8(int a0, int a1, int a2, int a3, int a4, int a5) {
-    fn_00cfe770((int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5));
+void fn_00daf458(int a0, int a1, int a2, int a3, int a4, int a5) {
+    fn_00da58d0((int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5));
 }
 
-void fn_00d08330(int a0, int a1, int a2, int a3, int a4) {
-    fn_00cfef58((int)(a1), (int)(a2), (int)(a3), (int)(a4));
+void fn_00daf490(int a0, int a1, int a2, int a3, int a4) {
+    fn_00da60b8((int)(a1), (int)(a2), (int)(a3), (int)(a4));
 }
 
-void fn_00d08364(int a0, int a1, int a2, int a3, int a4) {
-    fn_00cfeba8((int)(a1), (int)(a2), (int)(a3), (int)(a4));
+void fn_00daf4c4(int a0, int a1, int a2, int a3, int a4) {
+    fn_00da5d08((int)(a1), (int)(a2), (int)(a3), (int)(a4));
 }
 
-void fn_00d08398(int a0, int a1, int a2, int a3, int a4) {
-    fn_00d0d940((int)(a0), (int)(a2), (int)(a1), (int)(a3), (int)(a4));
+void fn_00daf4f8(int a0, int a1, int a2, int a3, int a4) {
+    fn_00db4aa0((int)(a0), (int)(a2), (int)(a1), (int)(a3), (int)(a4));
 }
 
 }

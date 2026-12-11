@@ -5,12 +5,12 @@
 extern "C" {
 
 
-struct unk_00bfeed8_a0 {
+struct unk_00ca6038_a0 {
     u8 f_0;
 };
-unk_00bfeed8_a0 fn_00bfeed8(void) {
-    unk_00bfeed8_a0 r_;
-    unk_00bfeed8_a0* a0 = &r_;
+unk_00ca6038_a0 fn_00ca6038(void) {
+    unk_00ca6038_a0 r_;
+    unk_00ca6038_a0* a0 = &r_;
     a0->f_0 = (u8)(0);
     return r_;
 }

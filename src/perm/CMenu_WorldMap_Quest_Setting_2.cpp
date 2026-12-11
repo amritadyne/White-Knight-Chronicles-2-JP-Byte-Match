@@ -4,18 +4,18 @@
 
 extern "C" {
 
-void fn_0004df80(void*, u32, int, int, int);
-static int __attribute__((noinline)) stub_0079eae4(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+void fn_0004dfc8(void*, u32, int, int, int);
+static int __attribute__((noinline)) stub_008233f8(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 
-struct unk_0079ee24_a1 {
+struct unk_00823874_a1 {
     char pad_0[404];
     u32 f_194;
 };
-void fn_0079ee24(void* a0, unk_0079ee24_a1* a1) {
+void fn_00823874(void* a0, unk_00823874_a1* a1) {
     int t1;
     if ((int)(a1) != (int)(0)) {
-        fn_0004df80((void*)(a1), (u32)(a1->f_194), (int)(126), (int)(1), (int)(0));
-        t1 = stub_0079eae4((void*)(a0), (void*)(a1));
+        fn_0004dfc8((void*)(a1), (u32)(a1->f_194), (int)(126), (int)(1), (int)(0));
+        t1 = stub_008233f8((void*)(a0), (void*)(a1));
         return;
     }
     return;

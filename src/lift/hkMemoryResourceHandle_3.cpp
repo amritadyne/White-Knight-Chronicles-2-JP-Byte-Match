@@ -4,30 +4,30 @@
 
 extern "C" {
 
-int fn_00beab44(u32);
-int fn_00bec0d0(void*, void*, int);
+int fn_00c91ca4(u32);
+int fn_00c93230(void*, void*, int);
 
-struct unk_00c6bad0_l;
-struct unk_00c6bad0_l {
+struct unk_00d12c30_l;
+struct unk_00d12c30_l {
     u8 f_0;
 };
-struct unk_00c6bad0_a0 {
+struct unk_00d12c30_a0 {
     char pad_0[8];
     u32 f_8;
     u32 f_c;
     u8 f_10;
 };
-extern char g_00c6bad0_0[];
-void fn_00c6bad0(unk_00c6bad0_a0* a0, int a1, int a2) {
+extern char g_00d12c30_0[];
+void fn_00d12c30(unk_00d12c30_a0* a0, int a1, int a2) {
     int t0;
     int t1;
-    unk_00c6bad0_l l;
+    unk_00d12c30_l l;
     a0->f_8 = (u32)(a1);
     a0->f_c = (u32)(a2);
-    t0 = fn_00bec0d0((void*)((&l)), (void*)(g_00c6bad0_0), (int)(a2));
+    t0 = fn_00c93230((void*)((&l)), (void*)(g_00d12c30_0), (int)(a2));
     if ((int)(l.f_0) != (int)(0)) {
         a0->f_10 = (u8)(1);
-        t1 = fn_00beab44((u32)(a0->f_8));
+        t1 = fn_00c91ca4((u32)(a0->f_8));
     }
 }
 

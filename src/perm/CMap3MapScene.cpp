@@ -4,17 +4,17 @@
 
 extern "C" {
 
-int fn_002b65d4(void*, float);
+int fn_002bd8e4(void*, float);
 
-struct unk_002b0ecc_a0 {
+struct unk_002b81dc_a0 {
     char pad_0[6428];
     u32 f_191c;
 };
-void fn_002b0ecc(unk_002b0ecc_a0* a0, float f0) {
+void fn_002b81dc(unk_002b81dc_a0* a0, float f0) {
     int t0;
     int v0;
     if ((int)(a0->f_191c) != (int)(0)) {
-        t0 = fn_002b65d4((void*)(a0->f_191c), (float)(f0 * 30.0f));
+        t0 = fn_002bd8e4((void*)(a0->f_191c), (float)(f0 * 30.0f));
         v0 = (int)(t0);
     } else {
         v0 = (int)(a0->f_191c);

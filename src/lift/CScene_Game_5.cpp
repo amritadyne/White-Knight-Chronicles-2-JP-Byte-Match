@@ -5,20 +5,20 @@
 extern "C" {
 
 
-struct unk_00b7867c_a0 {
+struct unk_00c1dcb8_a0 {
     char pad_0[184];
     u32 f_b8;
 };
-int fn_00b7867c(unk_00b7867c_a0* a0, int a1) {
+int fn_00c1dcb8(unk_00c1dcb8_a0* a0, int a1) {
     a0->f_b8 = (u32)(a1);
     return (int)(a1);
 }
 
-struct unk_00b78688_a0 {
+struct unk_00c1dcc4_a0 {
     char pad_0[188];
     u8 f_bc;
 };
-int fn_00b78688(unk_00b78688_a0* a0) {
+int fn_00c1dcc4(unk_00c1dcc4_a0* a0) {
     return (int)((int)(signed char)(a0->f_bc));
 }
 

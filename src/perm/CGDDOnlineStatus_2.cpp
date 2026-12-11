@@ -4,15 +4,15 @@
 
 extern "C" {
 
-static void* __attribute__((noinline)) stub_003df630(void* p0, void* p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-static void* __attribute__((noinline)) stub_003df838(void* p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-void fn_00b1ee80(void*, int, int);
+static void* __attribute__((noinline)) stub_003f46bc(void* p0, void* p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void* __attribute__((noinline)) stub_003f4904(void* p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+void fn_00bc2f30(void*, int, int);
 
-struct unk_003e1b5c_a0 {
+struct unk_003f6eb8_a0 {
     char pad_0[8];
     u32 f_8;
 };
-void* fn_003e1b5c(unk_003e1b5c_a0* a0, u32 a1) {
+void* fn_003f6eb8(unk_003f6eb8_a0* a0, u32 a1) {
     void* t0;
     if (*(void**)&(a0->f_8) == 0) {
         return (void*)(0);
@@ -20,23 +20,23 @@ void* fn_003e1b5c(unk_003e1b5c_a0* a0, u32 a1) {
     if ((int)(a1) < (int)(0)) {
         return (void*)(0);
     }
-    t0 = stub_003df838((void*)(a0), (int)((int)a1));
+    t0 = stub_003f4904((void*)(a0), (int)((int)a1));
     if ((int)(FIELD(u32, t0, 0)) < (int)(0)) {
         return (void*)(t0);
     }
-    fn_00b1ee80((void*)(t0), (int)(0), (int)(68));
+    fn_00bc2f30((void*)(t0), (int)(0), (int)(120));
     FIELD(u32, t0, 0) = (u32)((u32)(FIELD(u32, t0, 0)) | 0x80000000);
     return (void*)(t0);
 }
 
-struct unk_003e1ee0_a0 {
+struct unk_003f7240_a0 {
     char pad_0[8];
     u32 f_8;
 };
-int fn_003e1ee0(unk_003e1ee0_a0* a0, void* a1) {
+int fn_003f7240(unk_003f7240_a0* a0, void* a1) {
     void* t0;
     if (*(void**)&(a0->f_8) != 0) {
-        t0 = stub_003df630((void*)(a0), (void*)(a1));
+        t0 = stub_003f46bc((void*)(a0), (void*)(a1));
         if ((int)(t0) != (int)(0)) {
             return (int)(FIELD(u8, t0, 68));
         }

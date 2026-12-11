@@ -2,9 +2,9 @@
 // shape, from unit CCsMapPointCollecter_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b8849c { virtual ~gen_base_00b8849c() {} };
-struct gen_00b8849c : gen_base_00b8849c { virtual ~gen_00b8849c(); };
-gen_00b8849c::~gen_00b8849c() {}
+struct gen_base_00c2e054 { virtual ~gen_base_00c2e054() {} };
+struct gen_00c2e054 : gen_base_00c2e054 { virtual ~gen_00c2e054(); };
+gen_00c2e054::~gen_00c2e054() {}
 
 extern "C" {
 

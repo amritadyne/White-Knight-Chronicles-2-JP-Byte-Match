@@ -4,26 +4,26 @@
 
 extern "C" {
 
-void fn_000c3574(int);
-static void __attribute__((noinline)) stub_000db73c(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+void fn_000c39b0(int);
+static void __attribute__((noinline)) stub_000dbbb0(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 
-void fn_000da46c(int a0) {
-    fn_000c3574((int)(a0));
+void fn_000da8e0(int a0) {
+    fn_000c39b0((int)(a0));
 }
 
-void fn_000db7bc(int a0) {
-    stub_000db73c((int)(a0), (int)(0));
+void fn_000dbc30(int a0) {
+    stub_000dbbb0((int)(a0), (int)(0));
 }
 
-void fn_000db7c4(int a0) {
-    stub_000db73c((int)(a0), (int)(0));
+void fn_000dbc38(int a0) {
+    stub_000dbbb0((int)(a0), (int)(0));
 }
 
-struct unk_000db91c_a0 {
+struct unk_000dbd90_a0 {
     char pad_0[8];
     u32 f_8;
 };
-int fn_000db91c(unk_000db91c_a0* a0) {
+int fn_000dbd90(unk_000dbd90_a0* a0) {
     int v1;
     if ((int)(a0->f_8) == (int)(1)) {
         a0->f_8 = (u32)(2);

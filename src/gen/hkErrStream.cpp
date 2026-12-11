@@ -4,19 +4,19 @@
 
 extern "C" {
 
-extern char g_00096630[];
-u8 fn_00096630(void) { return FIELD(u8, g_00096630, 0); }
+extern char g_00096b44[];
+u8 fn_00096b44(void) { return FIELD(u8, g_00096b44, 0); }
 
-extern char g_0009665c[];
-u32 fn_0009665c(void) { return FIELD(u32, g_0009665c, 4); }
+extern char g_00096b70[];
+u32 fn_00096b70(void) { return FIELD(u32, g_00096b70, 4); }
 
-extern char g_00096668[];
-u32 fn_00096668(void) { return FIELD(u32, g_00096668, 8); }
+extern char g_00096b7c[];
+u32 fn_00096b7c(void) { return FIELD(u32, g_00096b7c, 8); }
 
-extern char g_00096674[];
-u32 fn_00096674(void) { return FIELD(u32, g_00096674, 12); }
+extern char g_00096b88[];
+u32 fn_00096b88(void) { return FIELD(u32, g_00096b88, 12); }
 
-extern char g_00096680[];
-u32 fn_00096680(void) { return FIELD(u32, g_00096680, 16); }
+extern char g_00096b94[];
+u32 fn_00096b94(void) { return FIELD(u32, g_00096b94, 16); }
 
 }

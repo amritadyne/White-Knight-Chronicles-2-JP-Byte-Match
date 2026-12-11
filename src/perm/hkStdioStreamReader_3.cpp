@@ -5,22 +5,22 @@
 extern "C" {
 
 
-struct unk_00bfd764_a0 {
+struct unk_00ca48c4_a0 {
     u8 f_0;
 };
-unk_00bfd764_a0 fn_00bfd764(void) {
-    unk_00bfd764_a0 r_;
-    unk_00bfd764_a0* a0 = &r_;
+unk_00ca48c4_a0 fn_00ca48c4(void) {
+    unk_00ca48c4_a0 r_;
+    unk_00ca48c4_a0* a0 = &r_;
     a0->f_0 = (u8)(1);
     return r_;
 }
 
-struct unk_00bfd778_a0 {
+struct unk_00ca48d8_a0 {
     u8 f_0;
 };
-unk_00bfd778_a0 fn_00bfd778(void) {
-    unk_00bfd778_a0 r_;
-    unk_00bfd778_a0* a0 = &r_;
+unk_00ca48d8_a0 fn_00ca48d8(void) {
+    unk_00ca48d8_a0 r_;
+    unk_00ca48d8_a0* a0 = &r_;
     a0->f_0 = (u8)(0);
     return r_;
 }

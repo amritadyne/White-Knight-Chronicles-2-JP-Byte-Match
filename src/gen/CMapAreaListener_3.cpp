@@ -4,30 +4,30 @@
 
 extern "C" {
 
-void fn_00b70358(void) {}
+void fn_00c15994(void) {}
 
-void fn_00b7035c(void) {}
+void fn_00c15998(void) {}
 
-void fn_00b70360(void) {}
+void fn_00c1599c(void) {}
 
-void fn_00b70364(void) {}
+void fn_00c159a0(void) {}
 
-void fn_00b70368(void) {}
+void fn_00c159a4(void) {}
 
-struct unk_00b7061c {
+struct unk_00c15c58 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
 };
-void fn_00b7061c(unk_00b7061c* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
+void fn_00c15c58(unk_00c15c58* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
 
-struct unk_00b707e4 {
+struct unk_00c15e20 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
 };
-void fn_00b707e4(unk_00b707e4* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
+void fn_00c15e20(unk_00c15e20* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
 
 }

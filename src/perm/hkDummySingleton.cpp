@@ -5,18 +5,18 @@
 extern "C" {
 
 
-struct unk_00bf22b0_gmc4;
-struct unk_00bf22b0_gmc4 {
+struct unk_00c99410_g1808;
+struct unk_00c99410_g1808 {
     u8 f_0;
 };
-struct unk_00bf22b0_a0 {
+struct unk_00c99410_a0 {
     u8 f_0;
 };
-extern unk_00bf22b0_gmc4 g_00bf22b0_0;
-unk_00bf22b0_a0 fn_00bf22b0(void) {
-    unk_00bf22b0_a0 r_;
-    unk_00bf22b0_a0* a0 = &r_;
-    a0->f_0 = (u8)((&g_00bf22b0_0)->f_0);
+extern unk_00c99410_g1808 g_00c99410_0;
+unk_00c99410_a0 fn_00c99410(void) {
+    unk_00c99410_a0 r_;
+    unk_00c99410_a0* a0 = &r_;
+    a0->f_0 = (u8)((&g_00c99410_0)->f_0);
     return r_;
 }
 

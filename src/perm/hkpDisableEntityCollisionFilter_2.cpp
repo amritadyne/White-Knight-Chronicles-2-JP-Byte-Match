@@ -5,42 +5,42 @@
 extern "C" {
 
 
-struct unk_00e83f00_a0 {
+struct unk_00f2b060_a0 {
     u8 f_0;
 };
-unk_00e83f00_a0 fn_00e83f00(void) {
-    unk_00e83f00_a0 r_;
-    unk_00e83f00_a0* a0 = &r_;
+unk_00f2b060_a0 fn_00f2b060(void) {
+    unk_00f2b060_a0 r_;
+    unk_00f2b060_a0* a0 = &r_;
     a0->f_0 = (u8)(1);
     return r_;
 }
 
-struct unk_00e83f1c_a0 {
+struct unk_00f2b07c_a0 {
     u8 f_0;
 };
-unk_00e83f1c_a0 fn_00e83f1c(void) {
-    unk_00e83f1c_a0 r_;
-    unk_00e83f1c_a0* a0 = &r_;
+unk_00f2b07c_a0 fn_00f2b07c(void) {
+    unk_00f2b07c_a0 r_;
+    unk_00f2b07c_a0* a0 = &r_;
     a0->f_0 = (u8)(1);
     return r_;
 }
 
-struct unk_00e83f38_a0 {
+struct unk_00f2b098_a0 {
     u8 f_0;
 };
-unk_00e83f38_a0 fn_00e83f38(void) {
-    unk_00e83f38_a0 r_;
-    unk_00e83f38_a0* a0 = &r_;
+unk_00f2b098_a0 fn_00f2b098(void) {
+    unk_00f2b098_a0 r_;
+    unk_00f2b098_a0* a0 = &r_;
     a0->f_0 = (u8)(1);
     return r_;
 }
 
-struct unk_00e83f54_a0 {
+struct unk_00f2b0b4_a0 {
     u8 f_0;
 };
-unk_00e83f54_a0 fn_00e83f54(void) {
-    unk_00e83f54_a0 r_;
-    unk_00e83f54_a0* a0 = &r_;
+unk_00f2b0b4_a0 fn_00f2b0b4(void) {
+    unk_00f2b0b4_a0 r_;
+    unk_00f2b0b4_a0* a0 = &r_;
     a0->f_0 = (u8)(1);
     return r_;
 }

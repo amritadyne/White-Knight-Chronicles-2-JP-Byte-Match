@@ -4,40 +4,40 @@
 
 extern "C" {
 
-int fn_00034a50(void);
-static int __attribute__((noinline)) stub_00064c74(void* p0, void* p1, void* p2, void* p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
-static void __attribute__((noinline)) stub_00066ab4(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-static int __attribute__((noinline)) stub_000690fc(int p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-void* fn_00b1f6e0(int);
+int fn_00034a8c(void);
+static int __attribute__((noinline)) stub_00064cb4(void* p0, void* p1, void* p2, void* p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+static void __attribute__((noinline)) stub_00066af4(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static int __attribute__((noinline)) stub_0006913c(int p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+void* fn_00bc37b0(int);
 
-u8 fn_00064f3c(void* a0, int a1, void* a2, void* a3) {
+u8 fn_00064f7c(void* a0, int a1, void* a2, void* a3) {
     void* t0;
     int t1;
-    t0 = fn_00b1f6e0((int)(a1));
-    t1 = stub_00064c74((void*)(a0), (void*)(t0), (void*)(a2), (void*)(a3));
+    t0 = fn_00bc37b0((int)(a1));
+    t1 = stub_00064cb4((void*)(a0), (void*)(t0), (void*)(a2), (void*)(a3));
     return (u8)((u8)t1);
 }
 
-void* fn_00064fa0(void) {
+void* fn_00064fe0(void) {
     int t0;
-    t0 = fn_00034a50();
+    t0 = fn_00034a8c();
     return (void*)((int)(t0) + 16777216);
 }
 
-int fn_00066c10(int a0) {
-    stub_00066ab4((int)(a0), (int)(0));
-    stub_00066ab4((int)(a0), (int)(1));
-    stub_00066ab4((int)(a0), (int)(2));
-    stub_00066ab4((int)(a0), (int)(5));
-    stub_00066ab4((int)(a0), (int)(3));
-    stub_00066ab4((int)(a0), (int)(4));
-    stub_00066ab4((int)(a0), (int)(7));
+int fn_00066c50(int a0) {
+    stub_00066af4((int)(a0), (int)(0));
+    stub_00066af4((int)(a0), (int)(1));
+    stub_00066af4((int)(a0), (int)(2));
+    stub_00066af4((int)(a0), (int)(5));
+    stub_00066af4((int)(a0), (int)(3));
+    stub_00066af4((int)(a0), (int)(4));
+    stub_00066af4((int)(a0), (int)(7));
     return (int)(0);
 }
 
-int fn_0006922c(int a0, int a1) {
+int fn_0006926c(int a0, int a1) {
     int t0;
-    t0 = stub_000690fc((int)(a0), (int)(a1));
+    t0 = stub_0006913c((int)(a0), (int)(a1));
     return (int)((int)((u32)(-__builtin_abs((int)(t0))) >> 31));
 }
 

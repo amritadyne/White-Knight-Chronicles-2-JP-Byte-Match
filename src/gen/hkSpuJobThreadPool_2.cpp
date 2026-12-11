@@ -4,10 +4,10 @@
 
 extern "C" {
 
-int fn_00c034b8(void) { return 0; }
+int fn_00caa618(void) { return 0; }
 
-int fn_00c034c0(void) { return 1; }
+int fn_00caa620(void) { return 1; }
 
-u32 fn_00c035a0(void* self) { return FIELD(u32, FIELD(void*, self, 56), 40); }
+u32 fn_00caa700(void* self) { return FIELD(u32, FIELD(void*, self, 56), 40); }
 
 }

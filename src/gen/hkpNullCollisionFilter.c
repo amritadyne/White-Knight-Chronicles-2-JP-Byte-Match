@@ -2,9 +2,9 @@
  * from unit hkpNullCollisionFilter. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00cd77d0, not yet decompiled. */
-static void __attribute__((noinline)) stub_00cd77d0(int a0, u16 a1)
+/* Placeholder for the callee at 0x00d7e930, not yet decompiled. */
+static void __attribute__((noinline)) stub_00d7e930(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00cd7900(void) { stub_00cd77d0(1, 65535); }
+void fn_00d7ea60(void) { stub_00d7e930(1, 65535); }
 

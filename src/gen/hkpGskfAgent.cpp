@@ -4,23 +4,23 @@
 
 extern "C" {
 
-void fn_00d42674(void) {}
+void fn_00de97d4(void) {}
 
-void fn_00d42678(void) {}
+void fn_00de97d8(void) {}
 
-extern char g_00d4267c[];
-void* fn_00d4267c(void) { return g_00d4267c; }
+extern char g_00de97dc[];
+void* fn_00de97dc(void) { return g_00de97dc; }
 
-void fn_00d42778(void) {}
+void fn_00de98d8(void) {}
 
-extern char g_00d4277c[];
-void* fn_00d4277c(void) { return g_00d4277c; }
+extern char g_00de98dc[];
+void* fn_00de98dc(void) { return g_00de98dc; }
 
-void fn_00d42784(void) {}
+void fn_00de98e4(void) {}
 
-void fn_00d42788(void) {}
+void fn_00de98e8(void) {}
 
-extern char g_00d4278c[];
-void* fn_00d4278c(void) { return g_00d4278c; }
+extern char g_00de98ec[];
+void* fn_00de98ec(void) { return g_00de98ec; }
 
 }

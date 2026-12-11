@@ -2,16 +2,16 @@
 // shape, from unit hkpFlagCdBodyPairCollector_4. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00d2d9b0 { virtual ~gen_base_00d2d9b0() {} };
-struct gen_00d2d9b0 : gen_base_00d2d9b0 { virtual ~gen_00d2d9b0(); };
-gen_00d2d9b0::~gen_00d2d9b0() {}
+struct gen_base_00dd4b10 { virtual ~gen_base_00dd4b10() {} };
+struct gen_00dd4b10 : gen_base_00dd4b10 { virtual ~gen_00dd4b10(); };
+gen_00dd4b10::~gen_00dd4b10() {}
 
 extern "C" {
 
-struct unk_00d2d914 {
+struct unk_00dd4a74 {
     char pad_0[4];
     u8 f_4;
 };
-void fn_00d2d914(unk_00d2d914* self) { self->f_4 = 1; }
+void fn_00dd4a74(unk_00dd4a74* self) { self->f_4 = 1; }
 
 }

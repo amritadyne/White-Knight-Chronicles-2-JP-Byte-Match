@@ -2,11 +2,11 @@
  * from unit CGeoramaMenuDecide. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x008450e4, not yet decompiled. */
-static void __attribute__((noinline)) stub_008450e4(int a0, u16 a1)
+/* Placeholder for the callee at 0x008e2128, not yet decompiled. */
+static void __attribute__((noinline)) stub_008e2128(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0084518c(void) { stub_008450e4(0, 65535); }
+void fn_008e21d0(void) { stub_008e2128(0, 65535); }
 
-void fn_0084519c(void) { stub_008450e4(1, 65535); }
+void fn_008e21e0(void) { stub_008e2128(1, 65535); }
 

@@ -5,11 +5,11 @@
 extern "C" {
 
 
-struct unk_00c4be8c_a0 {
+struct unk_00cf2fec_a0 {
     char pad_0[24];
     u32 f_18;
 };
-struct unk_00c4be8c_vc0 {
+struct unk_00cf2fec_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -18,11 +18,11 @@ struct unk_00c4be8c_vc0 {
     virtual void vf5();
     virtual int vf6(void*);
 };
-void fn_00c4be8c(unk_00c4be8c_a0* a0, void* a1) {
+void fn_00cf2fec(unk_00cf2fec_a0* a0, void* a1) {
     int t0;
     int v0;
     if ((int)(a0->f_18) != (int)(0)) {
-        t0 = ((unk_00c4be8c_vc0*)(a0->f_18))->vf6((void*)(a1));
+        t0 = ((unk_00cf2fec_vc0*)(a0->f_18))->vf6((void*)(a1));
         v0 = (int)(t0);
     } else {
         v0 = (int)(a0->f_18);

@@ -4,13 +4,13 @@
 
 extern "C" {
 
-void fn_000bfc48(int, void*, int);
-static void __attribute__((noinline)) stub_004ffaa0(int p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+void fn_000c005c(int, void*, int);
+static void __attribute__((noinline)) stub_0051c5f8(int p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 
-extern char g_005000d0_0[];
-void fn_005000d0(int a0) {
-    fn_000bfc48((int)(a0), (void*)(g_005000d0_0), (int)(3));
-    stub_004ffaa0((int)(a0), (int)(1), (int)(0));
+extern char g_0051cc28_0[];
+void fn_0051cc28(int a0) {
+    fn_000c005c((int)(a0), (void*)(g_0051cc28_0), (int)(3));
+    stub_0051c5f8((int)(a0), (int)(1), (int)(0));
 }
 
 }

@@ -2,11 +2,11 @@
  * from unit CMenu_MainMenu_GameSetting. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0060a5fc, not yet decompiled. */
-static void __attribute__((noinline)) stub_0060a5fc(int a0, u16 a1)
+/* Placeholder for the callee at 0x00629994, not yet decompiled. */
+static void __attribute__((noinline)) stub_00629994(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0060a6a4(void) { stub_0060a5fc(0, 65535); }
+void fn_00629a3c(void) { stub_00629994(0, 65535); }
 
-void fn_0060a6b4(void) { stub_0060a5fc(1, 65535); }
+void fn_00629a4c(void) { stub_00629994(1, 65535); }
 

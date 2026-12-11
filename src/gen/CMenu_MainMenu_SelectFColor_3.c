@@ -2,11 +2,11 @@
  * from unit CMenu_MainMenu_SelectFColor_3. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00646168, not yet decompiled. */
-static void __attribute__((noinline)) stub_00646168(int a0, u16 a1)
+/* Placeholder for the callee at 0x00669938, not yet decompiled. */
+static void __attribute__((noinline)) stub_00669938(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0064653c(void) { stub_00646168(0, 65535); }
+void fn_00669d0c(void) { stub_00669938(0, 65535); }
 
-void fn_0064654c(void) { stub_00646168(1, 65535); }
+void fn_00669d1c(void) { stub_00669938(1, 65535); }
 

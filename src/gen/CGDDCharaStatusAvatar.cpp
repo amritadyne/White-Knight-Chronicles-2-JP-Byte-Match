@@ -4,66 +4,64 @@
 
 extern "C" {
 
-void fn_00384400(void* self, u8 value) { FIELD(u8, self, 3882) = value; }
+void fn_00396df0(void* self, u8 value) { FIELD(u8, self, 3882) = value; }
 
-void fn_00384408(void* self, u8 value) { FIELD(u8, self, 3883) = value; }
+void fn_00396df8(void* self, u8 value) { FIELD(u8, self, 3883) = value; }
 
-u8 fn_00384410(void* self) { return FIELD(u8, self, 3883); }
+u8 fn_00396e00(void* self) { return FIELD(u8, self, 3883); }
 
-struct unk_0038457c {
+struct unk_00396f6c {
     char pad_0[4084];
     u32 f_ff4;
 };
-void fn_0038457c(unk_0038457c* self) { self->f_ff4 = 0; }
+void fn_00396f6c(unk_00396f6c* self) { self->f_ff4 = 0; }
 
-u32 fn_00384588(void* self) { return FIELD(u32, self, 4084); }
+u32 fn_00396f78(void* self) { return FIELD(u32, self, 4084); }
 
-void fn_00384590(void* self, u32 value) { FIELD(u32, self, 4084) = value; }
+void fn_00396f80(void* self, u32 value) { FIELD(u32, self, 4084) = value; }
 
-void fn_003845bc(void* self, u32 value) { FIELD(u32, self, 5036) = value; }
+void fn_00397030(void* self, u32 value) { FIELD(u32, self, 5068) = value; }
 
-u16 fn_00384638(void* self) { return FIELD(u16, self, 4860); }
+u16 fn_003970ac(void* self) { return FIELD(u16, self, 4860); }
 
-void* fn_00384640(void* self) { return (char*)self + 4128; }
+void fn_00397170(void* self, u8 value) { FIELD(u8, self, 4960) = value; }
 
-void fn_00384664(void* self, u8 value) { FIELD(u8, self, 4960) = value; }
+u8 fn_00397178(void* self) { return FIELD(u8, self, 4960); }
 
-u8 fn_0038466c(void* self) { return FIELD(u8, self, 4960); }
+void fn_003971b0(void* self, u8 value) { FIELD(u8, self, 4865) = value; }
 
-void fn_00384674(void* self, u8 value) { FIELD(u8, self, 4865) = value; }
+void fn_003971b8(void* self, u8 value) { FIELD(u8, self, 4866) = value; }
 
-void fn_0038467c(void* self, u8 value) { FIELD(u8, self, 4866) = value; }
+void fn_003971c0(void* self, u8 value) { FIELD(u8, self, 4864) = value; }
 
-void fn_00384684(void* self, u8 value) { FIELD(u8, self, 4864) = value; }
+u8 fn_003971c8(void* self) { return FIELD(u8, self, 4864); }
 
-u8 fn_0038468c(void* self) { return FIELD(u8, self, 4864); }
+void fn_003971d0(void* self, u8 value) { FIELD(u8, self, 4867) = value; }
 
-void fn_00384694(void* self, u8 value) { FIELD(u8, self, 4867) = value; }
+u8 fn_003971d8(void* self) { return FIELD(u8, self, 4867); }
 
-u8 fn_0038469c(void* self) { return FIELD(u8, self, 4867); }
+void* fn_003971e0(void* self) { return (char*)self + 4870; }
 
-void* fn_003846a4(void* self) { return (char*)self + 4870; }
+void* fn_003971ec(void* self) { return (char*)self + 4890; }
 
-void* fn_003846b0(void* self) { return (char*)self + 4890; }
+void* fn_003971f8(void* self) { return (char*)self + 4940; }
 
-void* fn_003846bc(void* self) { return (char*)self + 4940; }
+void fn_00397204(void* self, u8 value) { FIELD(u8, self, 4869) = value; }
 
-void fn_003846c8(void* self, u8 value) { FIELD(u8, self, 4869) = value; }
+u8 fn_0039720c(void* self) { return FIELD(u8, self, 4869); }
 
-u8 fn_003846d0(void* self) { return FIELD(u8, self, 4869); }
+void fn_00397214(void* self, u16 value) { FIELD(u16, self, 4860) = value; }
 
-void fn_003846d8(void* self, u16 value) { FIELD(u16, self, 4860) = value; }
+u16 fn_0039721c(void* self) { return FIELD(u16, self, 4860); }
 
-u16 fn_003846e0(void* self) { return FIELD(u16, self, 4860); }
+u8 fn_003973b0(void* self) { return FIELD(u8, self, 4868); }
 
-u8 fn_00384818(void* self) { return FIELD(u8, self, 4868); }
+u16 fn_003973c8(void* self) { return FIELD(u16, self, 4862); }
 
-u16 fn_00384830(void* self) { return FIELD(u16, self, 4862); }
+void fn_003973e4(void* self, u16 value) { FIELD(u16, self, 4862) = value; }
 
-void fn_0038484c(void* self, u16 value) { FIELD(u16, self, 4862) = value; }
+u32 fn_00397578(void* self) { return FIELD(u32, self, 4984); }
 
-u32 fn_003849e0(void* self) { return FIELD(u32, self, 4984); }
-
-void fn_003849e8(void* self, u32 value) { FIELD(u32, self, 4984) = value; }
+void fn_00397580(void* self, u32 value) { FIELD(u32, self, 4984) = value; }
 
 }

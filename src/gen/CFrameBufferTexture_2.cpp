@@ -4,11 +4,11 @@
 
 extern "C" {
 
-struct unk_00b39fc4 {
+struct unk_00bdf924 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
 };
-void fn_00b39fc4(unk_00b39fc4* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; }
+void fn_00bdf924(unk_00bdf924* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; }
 
 }

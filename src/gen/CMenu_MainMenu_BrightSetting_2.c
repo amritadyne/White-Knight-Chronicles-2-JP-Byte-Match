@@ -2,11 +2,11 @@
  * from unit CMenu_MainMenu_BrightSetting_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x005c50b8, not yet decompiled. */
-static void __attribute__((noinline)) stub_005c50b8(int a0, u16 a1)
+/* Placeholder for the callee at 0x005e20b0, not yet decompiled. */
+static void __attribute__((noinline)) stub_005e20b0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_005c5160(void) { stub_005c50b8(0, 65535); }
+void fn_005e2158(void) { stub_005e20b0(0, 65535); }
 
-void fn_005c5170(void) { stub_005c50b8(1, 65535); }
+void fn_005e2168(void) { stub_005e20b0(1, 65535); }
 

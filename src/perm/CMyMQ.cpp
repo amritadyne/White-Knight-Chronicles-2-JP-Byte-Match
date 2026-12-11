@@ -5,7 +5,7 @@
 extern "C" {
 
 
-struct unk_000bddb8_a0 {
+struct unk_000be1cc_a0 {
     u8 f_0;
     char pad_1[1];
     u16 f_2;
@@ -13,7 +13,7 @@ struct unk_000bddb8_a0 {
     u32 f_8;
     u32 f_c;
 };
-void fn_000bddb8(unk_000bddb8_a0* a0) {
+void fn_000be1cc(unk_000be1cc_a0* a0) {
     a0->f_0 = (u8)(0);
     a0->f_2 = (u16)(0);
     a0->f_4 = (u32)(0);
@@ -21,22 +21,22 @@ void fn_000bddb8(unk_000bddb8_a0* a0) {
     a0->f_c = (u32)(0);
 }
 
-struct unk_000bea3c_a1 {
+struct unk_000bee50_a1 {
     char pad_0[60];
     u32 f_3c;
 };
-struct unk_000bea3c_vc0 {
+struct unk_000bee50_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual int vf2(void*);
 };
-int fn_000bea3c(int a0, unk_000bea3c_a1* a1, void* a2) {
+int fn_000bee50(int a0, unk_000bee50_a1* a1, void* a2) {
     int t0;
     int v1;
     int v3;
     if (a1 != 0) {
         if (*(void**)&(a1->f_3c) != 0) {
-            t0 = ((unk_000bea3c_vc0*)(a1->f_3c))->vf2((void*)(a2));
+            t0 = ((unk_000bee50_vc0*)(a1->f_3c))->vf2((void*)(a2));
             v1 = (int)(1);
         } else {
             v1 = (int)(0);

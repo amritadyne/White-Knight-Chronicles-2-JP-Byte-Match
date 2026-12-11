@@ -4,37 +4,45 @@
 
 extern "C" {
 
-void fn_00309e20(void*, int, void*);
+void fn_00315124(void*, int, void*);
 
-struct unk_0031faa4_a0 {
+struct unk_0032b480_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4(void);
 };
-void fn_0031faa4(unk_0031faa4_a0* a0) {
+void fn_0032b480(unk_0032b480_a0* a0) {
     a0->vf4();
 }
 
-struct unk_0031fd44_a0 {
-    void* f_0;
+struct unk_0032b4d4_a0 {
+    char pad_0[32];
+    u32 f_20;
 };
-extern char g_0031fd44_0[];
-extern char g_0031fd44_1[];
-void fn_0031fd44(unk_0031fd44_a0* a0, int a1) {
-    fn_00309e20((void*)(a0), (int)(a1), (void*)(g_0031fd44_0));
-    a0->f_0 = (void*)(g_0031fd44_1);
+int fn_0032b4d4(unk_0032b4d4_a0* a0) {
+    return (int)((int)((u32)(-__builtin_abs((int)(a0->f_20))) >> 31));
 }
 
-struct unk_0031fd80_a0 {
+struct unk_0032b7a8_a0 {
     void* f_0;
 };
-extern char g_0031fd80_0[];
-extern char g_0031fd80_1[];
-void fn_0031fd80(unk_0031fd80_a0* a0, int a1) {
-    fn_00309e20((void*)(a0), (int)(a1), (void*)(g_0031fd80_0));
-    a0->f_0 = (void*)(g_0031fd80_1);
+extern char g_0032b7a8_0[];
+extern char g_0032b7a8_1[];
+void fn_0032b7a8(unk_0032b7a8_a0* a0, int a1) {
+    fn_00315124((void*)(a0), (int)(a1), (void*)(g_0032b7a8_0));
+    a0->f_0 = (void*)(g_0032b7a8_1);
+}
+
+struct unk_0032b7e4_a0 {
+    void* f_0;
+};
+extern char g_0032b7e4_0[];
+extern char g_0032b7e4_1[];
+void fn_0032b7e4(unk_0032b7e4_a0* a0, int a1) {
+    fn_00315124((void*)(a0), (int)(a1), (void*)(g_0032b7e4_0));
+    a0->f_0 = (void*)(g_0032b7e4_1);
 }
 
 }

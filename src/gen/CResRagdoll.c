@@ -2,19 +2,19 @@
  * from unit CResRagdoll. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x002201fc, not yet decompiled. */
-static void __attribute__((noinline)) stub_002201fc(int a0, u16 a1)
+/* Placeholder for the callee at 0x002266dc, not yet decompiled. */
+static void __attribute__((noinline)) stub_002266dc(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x002204a4, not yet decompiled. */
-static void __attribute__((noinline)) stub_002204a4(int a0, u16 a1)
+/* Placeholder for the callee at 0x00226b18, not yet decompiled. */
+static void __attribute__((noinline)) stub_00226b18(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_002202a4(void) { stub_002201fc(0, 65535); }
+void fn_00226784(void) { stub_002266dc(0, 65535); }
 
-void fn_002202b4(void) { stub_002201fc(1, 65535); }
+void fn_00226794(void) { stub_002266dc(1, 65535); }
 
-void fn_00220564(void) { stub_002204a4(0, 65535); }
+void fn_00226bd8(void) { stub_00226b18(0, 65535); }
 
-void fn_00220574(void) { stub_002204a4(1, 65535); }
+void fn_00226be8(void) { stub_00226b18(1, 65535); }
 

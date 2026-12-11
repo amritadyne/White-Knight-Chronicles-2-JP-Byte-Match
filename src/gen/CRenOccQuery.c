@@ -2,11 +2,11 @@
  * from unit CRenOccQuery. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x000c2750, not yet decompiled. */
-static void __attribute__((noinline)) stub_000c2750(int a0, u16 a1)
+/* Placeholder for the callee at 0x000c2b8c, not yet decompiled. */
+static void __attribute__((noinline)) stub_000c2b8c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_000c27f8(void) { stub_000c2750(0, 65535); }
+void fn_000c2c34(void) { stub_000c2b8c(0, 65535); }
 
-void fn_000c2808(void) { stub_000c2750(1, 65535); }
+void fn_000c2c44(void) { stub_000c2b8c(1, 65535); }
 

@@ -2,19 +2,19 @@
  * from unit CTargetMenu_Controller_CMyMQEx. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0080b524, not yet decompiled. */
-static void __attribute__((noinline)) stub_0080b524(int a0, u16 a1)
+/* Placeholder for the callee at 0x008a49c8, not yet decompiled. */
+static void __attribute__((noinline)) stub_008a49c8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00813758, not yet decompiled. */
-static void __attribute__((noinline)) stub_00813758(int a0, u16 a1)
+/* Placeholder for the callee at 0x008acf34, not yet decompiled. */
+static void __attribute__((noinline)) stub_008acf34(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0080b85c(void) { stub_0080b524(0, 65535); }
+void fn_008a4e5c(void) { stub_008a49c8(0, 65535); }
 
-void fn_0080b86c(void) { stub_0080b524(1, 65535); }
+void fn_008a4e6c(void) { stub_008a49c8(1, 65535); }
 
-void fn_00813800(void) { stub_00813758(0, 65535); }
+void fn_008acfdc(void) { stub_008acf34(0, 65535); }
 
-void fn_00813810(void) { stub_00813758(1, 65535); }
+void fn_008acfec(void) { stub_008acf34(1, 65535); }
 

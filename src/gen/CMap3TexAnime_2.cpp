@@ -4,52 +4,52 @@
 
 extern "C" {
 
-struct unk_00b71d14 {
+struct unk_00c17350 {
     u32 f_0;
     u32 f_4;
 };
-void fn_00b71d14(unk_00b71d14* self) { self->f_0 = 0; self->f_4 = 0; }
+void fn_00c17350(unk_00c17350* self) { self->f_0 = 0; self->f_4 = 0; }
 
-struct unk_00b71d24 {
+struct unk_00c17360 {
     u32 f_0;
 };
-void fn_00b71d24(unk_00b71d24* self) { self->f_0 = 0; }
+void fn_00c17360(unk_00c17360* self) { self->f_0 = 0; }
 
-struct unk_00b71d30 {
+struct unk_00c1736c {
     u32 f_0;
 };
-void fn_00b71d30(unk_00b71d30* self) { self->f_0 = 0; }
+void fn_00c1736c(unk_00c1736c* self) { self->f_0 = 0; }
 
-struct unk_00b71fec {
-    u32 f_0;
-    u32 f_4;
-    u32 f_8;
-    u32 f_c;
-};
-void fn_00b71fec(unk_00b71fec* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
-
-struct unk_00b72048 {
+struct unk_00c17628 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
 };
-void fn_00b72048(unk_00b72048* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
+void fn_00c17628(unk_00c17628* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
 
-struct unk_00b720a4 {
+struct unk_00c17684 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
 };
-void fn_00b720a4(unk_00b720a4* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
+void fn_00c17684(unk_00c17684* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
 
-struct unk_00b7225c {
+struct unk_00c176e0 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
 };
-void fn_00b7225c(unk_00b7225c* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
+void fn_00c176e0(unk_00c176e0* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
+
+struct unk_00c17898 {
+    u32 f_0;
+    u32 f_4;
+    u32 f_8;
+    u32 f_c;
+};
+void fn_00c17898(unk_00c17898* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
 
 }

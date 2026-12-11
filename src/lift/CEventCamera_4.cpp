@@ -5,36 +5,36 @@
 extern "C" {
 
 
-struct unk_00b86ed0_a0 {
+struct unk_00c2ca88_a0 {
     char pad_0[224];
     vec f_e0;
 };
-struct unk_00b86ed0_a1 {
+struct unk_00c2ca88_a1 {
     vec f_0;
 };
-void fn_00b86ed0(unk_00b86ed0_a0* a0, unk_00b86ed0_a1* a1) {
+void fn_00c2ca88(unk_00c2ca88_a0* a0, unk_00c2ca88_a1* a1) {
     a1->f_0 = a0->f_e0;
 }
 
-struct unk_00b86ee0_a0 {
+struct unk_00c2ca98_a0 {
     char pad_0[256];
     vec f_100;
 };
-struct unk_00b86ee0_a1 {
+struct unk_00c2ca98_a1 {
     vec f_0;
 };
-void fn_00b86ee0(unk_00b86ee0_a0* a0, unk_00b86ee0_a1* a1) {
+void fn_00c2ca98(unk_00c2ca98_a0* a0, unk_00c2ca98_a1* a1) {
     a0->f_100 = a1->f_0;
 }
 
-struct unk_00b86ef0_a0 {
+struct unk_00c2caa8_a0 {
     char pad_0[256];
     vec f_100;
 };
-struct unk_00b86ef0_a1 {
+struct unk_00c2caa8_a1 {
     vec f_0;
 };
-void fn_00b86ef0(unk_00b86ef0_a0* a0, unk_00b86ef0_a1* a1) {
+void fn_00c2caa8(unk_00c2caa8_a0* a0, unk_00c2caa8_a1* a1) {
     a1->f_0 = a0->f_100;
 }
 

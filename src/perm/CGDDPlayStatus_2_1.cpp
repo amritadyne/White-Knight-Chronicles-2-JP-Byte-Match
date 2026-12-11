@@ -4,48 +4,48 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_0040123c(void* p0, void* p1, u8 p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+static int __attribute__((noinline)) stub_00417b14(void* p0, void* p1, u8 p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 
-struct unk_00401df0_gmf64;
-struct unk_00401df0_gmf68;
-struct unk_00401df0_gmf64_0;
-struct unk_00401df0_gmf64_0_6c;
-struct unk_00401df0_gmf64_0_6c_8;
-struct unk_00401df0_gmf64 {
-    unk_00401df0_gmf64_0* f_0;
+struct unk_00418720_gmdc8;
+struct unk_00418720_gmdcc;
+struct unk_00418720_gmdc8_0;
+struct unk_00418720_gmdc8_0_6c;
+struct unk_00418720_gmdc8_0_6c_8;
+struct unk_00418720_gmdc8 {
+    unk_00418720_gmdc8_0* f_0;
 };
-struct unk_00401df0_gmf68 {
+struct unk_00418720_gmdcc {
     u8 f_0;
 };
-struct unk_00401df0_gmf64_0 {
+struct unk_00418720_gmdc8_0 {
     char pad_0[108];
-    unk_00401df0_gmf64_0_6c* f_6c;
+    unk_00418720_gmdc8_0_6c* f_6c;
 };
-struct unk_00401df0_gmf64_0_6c {
+struct unk_00418720_gmdc8_0_6c {
     char pad_0[8];
-    unk_00401df0_gmf64_0_6c_8* f_8;
+    unk_00418720_gmdc8_0_6c_8* f_8;
 };
-struct unk_00401df0_gmf64_0_6c_8 {
-    char pad_0[276];
-    u32 f_114;
+struct unk_00418720_gmdc8_0_6c_8 {
+    char pad_0[296];
+    u32 f_128;
 };
-extern unk_00401df0_gmf68 g_00401df0_0;
-extern unk_00401df0_gmf64 g_00401df0_1;
-void fn_00401df0(void* a0, int a1) {
+extern unk_00418720_gmdcc g_00418720_0;
+extern unk_00418720_gmdc8 g_00418720_1;
+void fn_00418720(void* a0, int a1) {
     int t0;
-    if ((int)((&g_00401df0_0)->f_0) == (int)(0)) {
+    if ((int)((&g_00418720_0)->f_0) == (int)(0)) {
         return;
     }
-    if ((int)((&g_00401df0_1)->f_0->f_6c) == (int)(0)) {
+    if ((int)((&g_00418720_1)->f_0->f_6c) == (int)(0)) {
         return;
     }
-    if ((int)((&g_00401df0_1)->f_0->f_6c->f_8) == (int)(0)) {
+    if ((int)((&g_00418720_1)->f_0->f_6c->f_8) == (int)(0)) {
         return;
     }
-    if ((int)((&g_00401df0_1)->f_0->f_6c->f_8->f_114) == (int)(0)) {
+    if ((int)((&g_00418720_1)->f_0->f_6c->f_8->f_128) == (int)(0)) {
         return;
     }
-    t0 = stub_0040123c((void*)((&g_00401df0_1)->f_0->f_6c->f_8->f_114), (void*)(a0), (u8)((u8)a1));
+    t0 = stub_00417b14((void*)((&g_00418720_1)->f_0->f_6c->f_8->f_128), (void*)(a0), (u8)((u8)a1));
     return;
 }
 

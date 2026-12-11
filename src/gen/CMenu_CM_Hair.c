@@ -2,11 +2,11 @@
  * from unit CMenu_CM_Hair. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0077263c, not yet decompiled. */
-static void __attribute__((noinline)) stub_0077263c(int a0, u16 a1)
+/* Placeholder for the callee at 0x007f57e8, not yet decompiled. */
+static void __attribute__((noinline)) stub_007f57e8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_007726e4(void) { stub_0077263c(0, 65535); }
+void fn_007f5890(void) { stub_007f57e8(0, 65535); }
 
-void fn_007726f4(void) { stub_0077263c(1, 65535); }
+void fn_007f58a0(void) { stub_007f57e8(1, 65535); }
 

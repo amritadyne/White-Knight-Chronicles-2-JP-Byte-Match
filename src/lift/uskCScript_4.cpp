@@ -4,15 +4,15 @@
 
 extern "C" {
 
-void* fn_00b35794_2(int, int);
+void* fn_00bdb0f4_2(int, int);
 
-int fn_00b35794(int a0, int a1) {
+int fn_00bdb0f4(int a0, int a1) {
     return (int)((int)((u32)((int)(a1) + (int)(a0)) & ~(u32)(a1)));
 }
 
-void* fn_00b357a4(int a0, int a1, int a2) {
+void* fn_00bdb104(int a0, int a1, int a2) {
     void* t0;
-    t0 = fn_00b35794_2((int)((int)(a0) + (int)(a1)), (int)(a2));
+    t0 = fn_00bdb0f4_2((int)((int)(a0) + (int)(a1)), (int)(a2));
     return (void*)(t0);
 }
 

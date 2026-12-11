@@ -5,13 +5,13 @@
 extern "C" {
 
 
-struct unk_005290b4_a1 {
+struct unk_00545c0c_a1 {
     u32 f_0;
 };
-struct unk_005290b4_a2 {
+struct unk_00545c0c_a2 {
     u32 f_0;
 };
-void fn_005290b4(int a0, unk_005290b4_a1* a1, unk_005290b4_a2* a2) {
+void fn_00545c0c(int a0, unk_00545c0c_a1* a1, unk_00545c0c_a2* a2) {
     if (a1 != 0) {
         a1->f_0 = (u32)(0);
     }

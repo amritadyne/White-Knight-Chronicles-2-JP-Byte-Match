@@ -2,15 +2,15 @@
  * from unit hkpHingeLimitsData. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00d47944, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d47944(int a0, u16 a1)
+/* Placeholder for the callee at 0x00deeaa4, not yet decompiled. */
+static void __attribute__((noinline)) stub_00deeaa4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d47b38, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d47b38(int a0, u16 a1)
+/* Placeholder for the callee at 0x00deec98, not yet decompiled. */
+static void __attribute__((noinline)) stub_00deec98(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00d47aa0(void) { stub_00d47944(1, 65535); }
+void fn_00deec00(void) { stub_00deeaa4(1, 65535); }
 
-void fn_00d47c98(void) { stub_00d47b38(1, 65535); }
+void fn_00deedf8(void) { stub_00deec98(1, 65535); }
 

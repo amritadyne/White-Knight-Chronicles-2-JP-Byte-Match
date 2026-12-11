@@ -2,9 +2,9 @@
 // shape, from unit CCsPointCollectListenerDummyImpl_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b884d8 { virtual ~gen_base_00b884d8() {} };
-struct gen_00b884d8 : gen_base_00b884d8 { virtual ~gen_00b884d8(); };
-gen_00b884d8::~gen_00b884d8() {}
+struct gen_base_00c2e090 { virtual ~gen_base_00c2e090() {} };
+struct gen_00c2e090 : gen_base_00c2e090 { virtual ~gen_00c2e090(); };
+gen_00c2e090::~gen_00c2e090() {}
 
 extern "C" {
 

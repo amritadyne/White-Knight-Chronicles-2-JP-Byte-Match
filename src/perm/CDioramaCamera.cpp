@@ -5,14 +5,14 @@
 extern "C" {
 
 
-struct unk_0051f3a4_a0 {
+struct unk_0053befc_a0 {
     char pad_0[320];
     u8 f_140;
 };
-struct unk_0051f3a4_a1 {
+struct unk_0053befc_a1 {
     vec f_0;
 };
-void fn_0051f3a4(unk_0051f3a4_a0* a0, unk_0051f3a4_a1* a1) {
+void fn_0053befc(unk_0053befc_a0* a0, unk_0053befc_a1* a1) {
     FIELD(vec, (&a0->f_140), 0) = vec_add(FIELD(vec, (&a0->f_140), 0), a1->f_0);
     return;
 }

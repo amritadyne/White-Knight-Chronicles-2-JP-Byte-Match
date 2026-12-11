@@ -2,9 +2,9 @@
 // shape, from unit CMenu_WKB_Slot_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00672314 { virtual ~gen_base_00672314() {} };
-struct gen_00672314 : gen_base_00672314 { virtual ~gen_00672314(); };
-gen_00672314::~gen_00672314() {}
+struct gen_base_006991dc { virtual ~gen_base_006991dc() {} };
+struct gen_006991dc : gen_base_006991dc { virtual ~gen_006991dc(); };
+gen_006991dc::~gen_006991dc() {}
 
 extern "C" {
 

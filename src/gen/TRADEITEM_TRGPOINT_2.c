@@ -2,11 +2,11 @@
  * from unit TRADEITEM_TRGPOINT_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x008bdc90, not yet decompiled. */
-static void __attribute__((noinline)) stub_008bdc90(int a0, u16 a1)
+/* Placeholder for the callee at 0x0095e7d4, not yet decompiled. */
+static void __attribute__((noinline)) stub_0095e7d4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_008bdd38(void) { stub_008bdc90(0, 65535); }
+void fn_0095e87c(void) { stub_0095e7d4(0, 65535); }
 
-void fn_008bdd48(void) { stub_008bdc90(1, 65535); }
+void fn_0095e88c(void) { stub_0095e7d4(1, 65535); }
 

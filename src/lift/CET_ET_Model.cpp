@@ -4,24 +4,24 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_008fa400(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_0099c998(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 
-struct unk_008fa52c_a0 {
+struct unk_0099cac4_a0 {
     void* f_0;
 };
-extern char g_008fa52c_0[];
-void fn_008fa52c(unk_008fa52c_a0* a0) {
-    stub_008fa400((void*)(a0));
-    a0->f_0 = (void*)(g_008fa52c_0);
+extern char g_0099cac4_0[];
+void fn_0099cac4(unk_0099cac4_a0* a0) {
+    stub_0099c998((void*)(a0));
+    a0->f_0 = (void*)(g_0099cac4_0);
 }
 
-struct unk_008fa560_a0 {
+struct unk_0099caf8_a0 {
     void* f_0;
 };
-extern char g_008fa560_0[];
-void fn_008fa560(unk_008fa560_a0* a0) {
-    stub_008fa400((void*)(a0));
-    a0->f_0 = (void*)(g_008fa560_0);
+extern char g_0099caf8_0[];
+void fn_0099caf8(unk_0099caf8_a0* a0) {
+    stub_0099c998((void*)(a0));
+    a0->f_0 = (void*)(g_0099caf8_0);
 }
 
 }

@@ -5,11 +5,11 @@
 extern "C" {
 
 
-struct unk_00b85e04_a0 {
+struct unk_00c2b9bc_a0 {
     char pad_0[1280];
     u8 f_500;
 };
-int fn_00b85e04(unk_00b85e04_a0* a0) {
+int fn_00c2b9bc(unk_00c2b9bc_a0* a0) {
     if ((int)((u32)(FIELD(u8, (&a0->f_500), 4)) & 0x1) != (int)(0)) {
         if (!(FIELD(float, (&a0->f_500), 80) >= 0.5f)) {
         } else {

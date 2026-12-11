@@ -2,11 +2,11 @@
  * from unit CGDDKnightColorStatus. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x003de41c, not yet decompiled. */
-static void __attribute__((noinline)) stub_003de41c(int a0, u16 a1)
+/* Placeholder for the callee at 0x003f3380, not yet decompiled. */
+static void __attribute__((noinline)) stub_003f3380(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_003de4c4(void) { stub_003de41c(0, 65535); }
+void fn_003f3428(void) { stub_003f3380(0, 65535); }
 
-void fn_003de4d4(void) { stub_003de41c(1, 65535); }
+void fn_003f3438(void) { stub_003f3380(1, 65535); }
 

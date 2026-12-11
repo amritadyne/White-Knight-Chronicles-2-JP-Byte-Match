@@ -2,30 +2,30 @@
 // shape, from unit CScene_WorldMap. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00322b5c { virtual ~gen_base_00322b5c() {} };
-struct gen_00322b5c : gen_base_00322b5c { virtual ~gen_00322b5c(); };
-gen_00322b5c::~gen_00322b5c() {}
+struct gen_base_00330ca0 { virtual ~gen_base_00330ca0() {} };
+struct gen_00330ca0 : gen_base_00330ca0 { virtual ~gen_00330ca0(); };
+gen_00330ca0::~gen_00330ca0() {}
 
 extern "C" {
 
-int fn_003221e8(void) { return 1; }
+int fn_0033032c(void) { return 1; }
 
-void* fn_00322284(void* self) { return (char*)self + 16; }
+void* fn_003303c8(void* self) { return (char*)self + 16; }
 
-u32 fn_00322290(void* self) { return FIELD(u32, self, 48); }
+u32 fn_003303d4(void* self) { return FIELD(u32, self, 48); }
 
-u32 fn_003222c4(void* self) { return FIELD(u32, self, 48); }
+u32 fn_00330408(void* self) { return FIELD(u32, self, 48); }
 
-u32 fn_003222cc(void* self) { return FIELD(u32, self, 48); }
+u32 fn_00330410(void* self) { return FIELD(u32, self, 48); }
 
-u32 fn_0032232c(void* self) { return FIELD(u32, self, 48); }
+u32 fn_00330470(void* self) { return FIELD(u32, self, 48); }
 
-u32 fn_00322334(void* self) { return FIELD(u32, self, 48); }
+u32 fn_00330478(void* self) { return FIELD(u32, self, 48); }
 
-int fn_003223c0(void) { return 0; }
+int fn_00330504(void) { return 0; }
 
-void* fn_003223c8(void* self) { return (char*)self + 76; }
+void* fn_0033050c(void* self) { return (char*)self + 76; }
 
-void* fn_003223d4(void* self) { return (char*)self + 68; }
+void* fn_00330518(void* self) { return (char*)self + 68; }
 
 }

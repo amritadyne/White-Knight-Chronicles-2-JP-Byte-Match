@@ -5,24 +5,24 @@
 extern "C" {
 
 
-struct unk_00d4084c_a0 {
+struct unk_00de79ac_a0 {
     char pad_0[24];
     float f_18;
     char pad_1c[4];
     vec f_20;
 };
-void fn_00d4084c(unk_00d4084c_a0* a0) {
+void fn_00de79ac(unk_00de79ac_a0* a0) {
     a0->f_18 = -1.0f;
     a0->f_20 = (vector float){0, 0, 0, 0};
 }
 
-struct unk_00d40864_a0 {
+struct unk_00de79c4_a0 {
     char pad_0[24];
     float f_18;
     char pad_1c[4];
     vec f_20;
 };
-void fn_00d40864(unk_00d40864_a0* a0, float f0, float f1) {
+void fn_00de79c4(unk_00de79c4_a0* a0, float f0, float f1) {
     if (a0->f_18 == f0) {
         a0->f_18 = f1;
         return;

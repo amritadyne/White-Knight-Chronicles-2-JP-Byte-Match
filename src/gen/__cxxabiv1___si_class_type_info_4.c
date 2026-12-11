@@ -2,11 +2,11 @@
  * from unit __cxxabiv1___si_class_type_info_4. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00b1925c, not yet decompiled. */
-static void __attribute__((noinline)) stub_00b1925c(int a0, u16 a1)
+/* Placeholder for the callee at 0x00bbd30c, not yet decompiled. */
+static void __attribute__((noinline)) stub_00bbd30c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00b19320(void) { stub_00b1925c(0, 65535); }
+void fn_00bbd3d0(void) { stub_00bbd30c(0, 65535); }
 
-void fn_00b19330(void) { stub_00b1925c(1, 65535); }
+void fn_00bbd3e0(void) { stub_00bbd30c(1, 65535); }
 

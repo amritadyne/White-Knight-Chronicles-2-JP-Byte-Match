@@ -4,18 +4,18 @@
 
 extern "C" {
 
-void fn_0004df80(void*, u32, u32, int, int);
+void fn_0004dfc8(void*, u32, u32, int, int);
 
-struct unk_006f9690_a0 {
+struct unk_0072e630_a0 {
     char pad_0[240];
     u32 f_f0;
 };
-struct unk_006f9690_a2 {
+struct unk_0072e630_a2 {
     char pad_0[404];
     u32 f_194;
 };
-int fn_006f9690(unk_006f9690_a0* a0, int a1, unk_006f9690_a2* a2) {
-    fn_0004df80((void*)(a2), (u32)(a2->f_194), (u32)(a0->f_f0), (int)(1), (int)(1));
+int fn_0072e630(unk_0072e630_a0* a0, int a1, unk_0072e630_a2* a2) {
+    fn_0004dfc8((void*)(a2), (u32)(a2->f_194), (u32)(a0->f_f0), (int)(1), (int)(1));
     return (int)(3);
 }
 

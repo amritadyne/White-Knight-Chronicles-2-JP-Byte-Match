@@ -4,14 +4,14 @@
 
 extern "C" {
 
-int fn_00d5c35c(void) { return 1; }
+int fn_00e034bc(void) { return 1; }
 
-void fn_00d5df60(void) {}
+void fn_00e050c0(void) {}
 
-extern char g_00d5df64[];
-void* fn_00d5df64(void) { return g_00d5df64; }
+extern char g_00e050c4[];
+void* fn_00e050c4(void) { return g_00e050c4; }
 
-extern char g_00d5dfb0[];
-void* fn_00d5dfb0(void) { return g_00d5dfb0; }
+extern char g_00e05110[];
+void* fn_00e05110(void) { return g_00e05110; }
 
 }

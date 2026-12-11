@@ -4,9 +4,9 @@
 
 extern "C" {
 
-void fn_00046230(void*);
+void fn_00046278(void*);
 
-struct unk_0063ca2c_a0 {
+struct unk_0065ff04_a0 {
     char pad_0[1324];
     u8 f_52c;
     char pad_52d[55];
@@ -14,8 +14,8 @@ struct unk_0063ca2c_a0 {
     char pad_566[2];
     u16 f_568;
 };
-int fn_0063ca2c(unk_0063ca2c_a0* a0) {
-    fn_00046230((void*)((&a0->f_52c)));
+int fn_0065ff04(unk_0065ff04_a0* a0) {
+    fn_00046278((void*)((&a0->f_52c)));
     a0->f_564 = (u16)(2);
     a0->f_568 = (u16)(2);
     return (int)(0);

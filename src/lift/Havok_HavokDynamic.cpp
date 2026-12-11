@@ -5,18 +5,18 @@
 extern "C" {
 
 
-struct unk_000a7af0_a0_c;
-struct unk_000a7af0_a0_c {
+struct unk_000a8004_a0_c;
+struct unk_000a8004_a0_c {
     char pad_0[12];
     u32 f_c;
 };
-struct unk_000a7af0_a0 {
+struct unk_000a8004_a0 {
     char pad_0[12];
-    unk_000a7af0_a0_c* f_c;
+    unk_000a8004_a0_c* f_c;
     char pad_10[4];
     u32 f_14;
 };
-void* fn_000a7af0(unk_000a7af0_a0* a0, int a1, int a2) {
+void* fn_000a8004(unk_000a8004_a0* a0, int a1, int a2) {
     if ((int)(a0->f_14) < (int)(a1)) {
         return (void*)(0);
     }
@@ -26,11 +26,11 @@ void* fn_000a7af0(unk_000a7af0_a0* a0, int a1, int a2) {
     return (void*)(FIELD(u32, (int)((u32)(a1) << 2) + (int)(FIELD(u32, FIELD(u32, (int)((u32)(a2) << 2) + (int)(a0->f_c->f_c), 0), 8)), 0));
 }
 
-struct unk_000ab488_a0 {
+struct unk_000ab99c_a0 {
     char pad_0[28];
     float f_1c;
 };
-void fn_000ab488(unk_000ab488_a0* a0) {
+void fn_000ab99c(unk_000ab99c_a0* a0) {
     a0->f_1c = 1.0f;
 }
 

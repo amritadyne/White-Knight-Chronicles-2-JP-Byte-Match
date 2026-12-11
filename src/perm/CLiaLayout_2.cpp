@@ -4,15 +4,15 @@
 
 extern "C" {
 
-static void* __attribute__((noinline)) stub_0004c13c(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-static int __attribute__((noinline)) stub_0005df40(int p0, void* p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+static void* __attribute__((noinline)) stub_0004c184(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_0005df80(int p0, void* p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 
-void fn_0005e054(int a0, int a1) {
+void fn_0005e094(int a0, int a1) {
     void* t0;
     int t1;
-    t0 = stub_0004c13c((int)(a0), (int)(a1));
+    t0 = stub_0004c184((int)(a0), (int)(a1));
     if ((int)(t0) != (int)(0)) {
-        t1 = stub_0005df40((int)(a0), (void*)(t0), (int)(0));
+        t1 = stub_0005df80((int)(a0), (void*)(t0), (int)(0));
         return;
     }
     return;

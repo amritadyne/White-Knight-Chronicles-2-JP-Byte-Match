@@ -4,27 +4,27 @@
 
 extern "C" {
 
-void* fn_0003fa70(void*);
-void* fn_00076974(void*, void*, int, int, int, int);
-void* fn_002a7d2c(u32);
-void* fn_002b6b8c(void*);
-void* fn_002b6b94(void*);
-int fn_002b6ba0(void*, void*);
-void fn_002b6c64(void*, u16);
-int fn_002b7a0c(u16, void*, void*);
+void* fn_0003faac(void*);
+void* fn_000769b4(void*, void*, int, int, int, int);
+void* fn_002aeebc(u32);
+void* fn_002bde9c(void*);
+void* fn_002bdea4(void*);
+int fn_002bdeb0(void*, void*);
+void fn_002bdf74(void*, u16);
+int fn_002bed1c(u16, void*, void*);
 
-struct unk_004cf490_g20c;
-struct unk_004cf490_g20c_0;
-struct unk_004cf490_g20c {
-    unk_004cf490_g20c_0* f_0;
+struct unk_004ec010_g404;
+struct unk_004ec010_g404_0;
+struct unk_004ec010_g404 {
+    unk_004ec010_g404_0* f_0;
 };
-struct unk_004cf490_g20c_0 {
+struct unk_004ec010_g404_0 {
     char pad_0[8];
     u32 f_8;
 };
-extern unk_004cf490_g20c g_004cf490_0;
-extern char g_004cf490_1[];
-int fn_004cf490(void* a0, int a1) {
+extern unk_004ec010_g404 g_004ec010_0;
+extern char g_004ec010_1[];
+int fn_004ec010(void* a0, int a1) {
     void* t0;
     void* t1;
     void* t2;
@@ -33,16 +33,16 @@ int fn_004cf490(void* a0, int a1) {
     int t5;
     int t6;
     if ((int)(a1) > (int)(0)) {
-        t0 = fn_0003fa70((void*)(a0));
-        t1 = fn_002a7d2c((u32)((&g_004cf490_0)->f_0->f_8));
-        t2 = fn_002b6b8c((void*)(t1));
-        t3 = fn_002b6b94((void*)(t1));
-        t4 = fn_00076974((void*)(g_004cf490_1), (void*)(t0), (int)(0), (int)(-1), (int)(0), (int)(0));
-        t5 = fn_002b6ba0((void*)(t4), (void*)(t3));
+        t0 = fn_0003faac((void*)(a0));
+        t1 = fn_002aeebc((u32)((&g_004ec010_0)->f_0->f_8));
+        t2 = fn_002bde9c((void*)(t1));
+        t3 = fn_002bdea4((void*)(t1));
+        t4 = fn_000769b4((void*)(g_004ec010_1), (void*)(t0), (int)(0), (int)(-1), (int)(0), (int)(0));
+        t5 = fn_002bdeb0((void*)(t4), (void*)(t3));
         if ((int)((u32)(t5) & 0xffff) != (int)(65535)) {
-            t6 = fn_002b7a0c((u16)((u16)t5), (void*)(t2), (void*)(t3));
+            t6 = fn_002bed1c((u16)((u16)t5), (void*)(t2), (void*)(t3));
             if ((int)((u32)(t6) & 0xffff) != (int)(65535)) {
-                fn_002b6c64((void*)(t1), (u16)((u16)t6));
+                fn_002bdf74((void*)(t1), (u16)((u16)t6));
                 return (int)(1);
             }
         }

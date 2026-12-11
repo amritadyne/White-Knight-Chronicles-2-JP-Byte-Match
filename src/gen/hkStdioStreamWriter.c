@@ -2,11 +2,11 @@
  * from unit hkStdioStreamWriter. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00c025dc, not yet decompiled. */
-static void __attribute__((noinline)) stub_00c025dc(int a0, u16 a1)
+/* Placeholder for the callee at 0x00ca973c, not yet decompiled. */
+static void __attribute__((noinline)) stub_00ca973c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00c02784(void) { stub_00c025dc(0, 65535); }
+void fn_00ca98e4(void) { stub_00ca973c(0, 65535); }
 
-void fn_00c02794(void) { stub_00c025dc(1, 65535); }
+void fn_00ca98f4(void) { stub_00ca973c(1, 65535); }
 

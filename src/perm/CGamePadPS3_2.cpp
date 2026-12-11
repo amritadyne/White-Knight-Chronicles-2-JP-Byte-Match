@@ -4,23 +4,23 @@
 
 extern "C" {
 
-void fn_00a4586c(void*);
-void fn_00a458bc(void*, void*);
+void fn_00ae991c(void*);
+void fn_00ae996c(void*, void*);
 
-struct unk_00a44740_a0 {
+struct unk_00ae87f0_a0 {
     char pad_0[8];
     u32 f_8;
     char pad_c[4];
     u8 f_10;
 };
-int fn_00a44740(unk_00a44740_a0* a0, int a1) {
+int fn_00ae87f0(unk_00ae87f0_a0* a0, int a1) {
     char l[8] __attribute__((aligned(8)));
     int v0;
     int v2;
     if ((int)(a0->f_8) != (int)(1)) {
         return (int)(0);
     }
-    fn_00a458bc((void*)((&l)), (void*)((&a0->f_10)));
+    fn_00ae996c((void*)((&l)), (void*)((&a0->f_10)));
     if ((u32)(a1 + -7) > (u32)(15)) {
         if (!((u32)(a1 + -1) > (u32)(5))) {
             v0 = (int)(1);
@@ -31,7 +31,7 @@ int fn_00a44740(unk_00a44740_a0* a0, int a1) {
     } else {
         v2 = (int)(1);
     }
-    fn_00a4586c((void*)((&l)));
+    fn_00ae991c((void*)((&l)));
     return (int)(v2);
 }
 

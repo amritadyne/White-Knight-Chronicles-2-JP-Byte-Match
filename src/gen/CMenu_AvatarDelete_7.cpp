@@ -2,9 +2,9 @@
 // shape, from unit CMenu_AvatarDelete_7. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0075116c { virtual ~gen_base_0075116c() {} };
-struct gen_0075116c : gen_base_0075116c { virtual ~gen_0075116c(); };
-gen_0075116c::~gen_0075116c() {}
+struct gen_base_007d2fc0 { virtual ~gen_base_007d2fc0() {} };
+struct gen_007d2fc0 : gen_base_007d2fc0 { virtual ~gen_007d2fc0(); };
+gen_007d2fc0::~gen_007d2fc0() {}
 
 extern "C" {
 

@@ -2,10 +2,9 @@
 // shape, from unit CCameraHitCollector_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b87d48 { virtual ~gen_base_00b87d48() {} };
-struct gen_00b87d48 : gen_base_00b87d48 { virtual ~gen_00b87d48(); };
-gen_00b87d48::~gen_00b87d48() {}
-
 extern "C" {
+
+extern char g_00537300[];
+void* fn_00537300(void) { return g_00537300; }
 
 }

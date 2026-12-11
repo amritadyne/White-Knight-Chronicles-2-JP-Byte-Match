@@ -2,16 +2,16 @@
 // shape, from unit CDispImageMenu_Main. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0083ed84 { virtual ~gen_base_0083ed84() {} };
-struct gen_0083ed84 : gen_base_0083ed84 { virtual ~gen_0083ed84(); };
-gen_0083ed84::~gen_0083ed84() {}
+struct gen_base_008daf34 { virtual ~gen_base_008daf34() {} };
+struct gen_008daf34 : gen_base_008daf34 { virtual ~gen_008daf34(); };
+gen_008daf34::~gen_008daf34() {}
 
 extern "C" {
 
-int fn_0083e788(void) { return 1; }
+int fn_008da938(void) { return 1; }
 
-int fn_0083e7e0(void) { return 1; }
+int fn_008da990(void) { return 1; }
 
-int fn_0083e7e8(void) { return 1; }
+int fn_008da998(void) { return 1; }
 
 }

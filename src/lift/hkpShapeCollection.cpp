@@ -4,31 +4,31 @@
 
 extern "C" {
 
-void fn_00bea430(int, int, void*);
-void fn_00cd1ac0(int, int, int);
+void fn_00c91590(int, int, void*);
+void fn_00d78c20(int, int, int);
 
-void fn_00cd9ba0(int a0) {
-    fn_00cd1ac0((int)(a0), (int)(1), (int)(17));
-    fn_00cd1ac0((int)(a0), (int)(3), (int)(17));
-    fn_00cd1ac0((int)(a0), (int)(4), (int)(17));
-    fn_00cd1ac0((int)(a0), (int)(5), (int)(17));
-    fn_00cd1ac0((int)(a0), (int)(2), (int)(17));
-    fn_00cd1ac0((int)(a0), (int)(6), (int)(17));
-    fn_00cd1ac0((int)(a0), (int)(11), (int)(17));
-    fn_00cd1ac0((int)(a0), (int)(12), (int)(17));
-    fn_00cd1ac0((int)(a0), (int)(20), (int)(17));
-    fn_00cd1ac0((int)(a0), (int)(23), (int)(7));
-    fn_00cd1ac0((int)(a0), (int)(9), (int)(7));
-    fn_00cd1ac0((int)(a0), (int)(14), (int)(7));
-    fn_00cd1ac0((int)(a0), (int)(10), (int)(8));
-    fn_00cd1ac0((int)(a0), (int)(17), (int)(26));
-    fn_00cd1ac0((int)(a0), (int)(28), (int)(25));
-    fn_00cd1ac0((int)(a0), (int)(13), (int)(25));
+void fn_00d80d00(int a0) {
+    fn_00d78c20((int)(a0), (int)(1), (int)(17));
+    fn_00d78c20((int)(a0), (int)(3), (int)(17));
+    fn_00d78c20((int)(a0), (int)(4), (int)(17));
+    fn_00d78c20((int)(a0), (int)(5), (int)(17));
+    fn_00d78c20((int)(a0), (int)(2), (int)(17));
+    fn_00d78c20((int)(a0), (int)(6), (int)(17));
+    fn_00d78c20((int)(a0), (int)(11), (int)(17));
+    fn_00d78c20((int)(a0), (int)(12), (int)(17));
+    fn_00d78c20((int)(a0), (int)(20), (int)(17));
+    fn_00d78c20((int)(a0), (int)(23), (int)(7));
+    fn_00d78c20((int)(a0), (int)(9), (int)(7));
+    fn_00d78c20((int)(a0), (int)(14), (int)(7));
+    fn_00d78c20((int)(a0), (int)(10), (int)(8));
+    fn_00d78c20((int)(a0), (int)(17), (int)(26));
+    fn_00d78c20((int)(a0), (int)(28), (int)(25));
+    fn_00d78c20((int)(a0), (int)(13), (int)(25));
 }
 
-extern char g_00cd9d64_0[];
-void fn_00cd9d64(int a0, int a1) {
-    fn_00bea430((int)(a0), (int)(a1), (void*)(g_00cd9d64_0));
+extern char g_00d80ec4_0[];
+void fn_00d80ec4(int a0, int a1) {
+    fn_00c91590((int)(a0), (int)(a1), (void*)(g_00d80ec4_0));
 }
 
 }

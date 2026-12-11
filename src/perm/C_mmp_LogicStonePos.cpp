@@ -4,26 +4,26 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_005b0e5c(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_005cde54(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 
-struct unk_005b0f84_g1afc;
-struct unk_005b0f84_g1afc {
+struct unk_005cdf7c_g1cf8;
+struct unk_005cdf7c_g1cf8 {
     vec f_0;
 };
-struct unk_005b0f84_a0 {
+struct unk_005cdf7c_a0 {
     char pad_0[280];
     u32 f_118;
     char pad_11c[364];
     u32 f_288;
 };
-extern unk_005b0f84_g1afc g_005b0f84_0;
-void fn_005b0f84(unk_005b0f84_a0* a0, vector float q0) {
+extern unk_005cdf7c_g1cf8 g_005cdf7c_0;
+void fn_005cdf7c(unk_005cdf7c_a0* a0, vector float q0) {
     if (*(void**)&(a0->f_118) != 0) {
-        FIELD(vec, a0->f_118 + 2304, 0) = vec_sel(q0, FIELD(vec, a0->f_118 + 2304, 0), (vector unsigned int)((&g_005b0f84_0)->f_0));
+        FIELD(vec, a0->f_118 + 2304, 0) = vec_sel(q0, FIELD(vec, a0->f_118 + 2304, 0), (vector unsigned int)((&g_005cdf7c_0)->f_0));
         if ((int)((u32)(a0->f_288) & 0x10) != (int)(0)) {
             return;
         }
-        stub_005b0e5c((void*)(a0));
+        stub_005cde54((void*)(a0));
         return;
     }
 }

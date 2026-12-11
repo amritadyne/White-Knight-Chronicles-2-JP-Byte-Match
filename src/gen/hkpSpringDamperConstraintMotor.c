@@ -2,9 +2,9 @@
  * from unit hkpSpringDamperConstraintMotor. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00d48bcc, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d48bcc(int a0, u16 a1)
+/* Placeholder for the callee at 0x00defd2c, not yet decompiled. */
+static void __attribute__((noinline)) stub_00defd2c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00d48c90(void) { stub_00d48bcc(1, 65535); }
+void fn_00defdf0(void) { stub_00defd2c(1, 65535); }
 

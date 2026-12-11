@@ -5,12 +5,12 @@
 extern "C" {
 
 
-int fn_006e1374(int a0, int a1) {
+int fn_007148a0(int a0, int a1) {
     int v0;
-    if ((int)(a1) != (int)(23)) {
-        if ((int)(a1) != (int)(24)) {
-            if ((int)(a1) != (int)(25)) {
-                if ((int)(a1) == (int)(26)) {
+    if ((int)(a1) != (int)(22)) {
+        if ((int)(a1) != (int)(23)) {
+            if ((int)(a1) != (int)(24)) {
+                if ((int)(a1) == (int)(25)) {
                     return (int)(3);
                 }
                 return (int)(0);

@@ -4,48 +4,9 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_00906368(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-static void __attribute__((noinline)) stub_00906394(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-static int __attribute__((noinline)) stub_009066b0(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-static int __attribute__((noinline)) stub_00907148(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-void* fn_00b23e50(void*, int, int, int, int, int);
 
-extern char g_00906d98_0[];
-u8 fn_00906d98(void* a0, int a1) {
-    void* t0;
-    int t1;
-    t0 = fn_00b23e50((void*)(g_00906d98_0), (int)(a1), (int)(0), (int)(-1), (int)(0), (int)(0));
-    t1 = stub_00906368((void*)(a0), (void*)(t0));
-    return (u8)((u8)t1);
-}
-
-extern char g_00906dec_0[];
-void fn_00906dec(void* a0, int a1) {
-    void* t0;
-    t0 = fn_00b23e50((void*)(g_00906dec_0), (int)(a1), (int)(0), (int)(-1), (int)(0), (int)(0));
-    stub_00906394((void*)(a0), (void*)(t0));
-}
-
-extern char g_00906e38_0[];
-u8 fn_00906e38(void* a0, int a1) {
-    void* t0;
-    int t1;
-    t0 = fn_00b23e50((void*)(g_00906e38_0), (int)(a1), (int)(0), (int)(-1), (int)(0), (int)(0));
-    t1 = stub_009066b0((void*)(a0), (void*)(t0));
-    return (u8)((u8)t1);
-}
-
-extern char g_00907c20_0[];
-u8 fn_00907c20(void* a0, int a1) {
-    void* t0;
-    int t1;
-    t0 = fn_00b23e50((void*)(g_00907c20_0), (int)(a1), (int)(0), (int)(-1), (int)(0), (int)(0));
-    t1 = stub_00907148((void*)(a0), (void*)(t0));
-    return (u8)((u8)t1);
-}
-
-int fn_00907f18(int a0, int a1) {
-    return (int)(a1);
+int fn_009a4544(int a0, int a1) {
+    return (int)((int)((u32)(__builtin_abs((int)((u32)(a1) ^ 0x1)) + -1) >> 31));
 }
 
 }

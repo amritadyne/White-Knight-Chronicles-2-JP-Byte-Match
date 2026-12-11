@@ -2,11 +2,11 @@
  * from unit CEventCamera_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x004f5c94, not yet decompiled. */
-static void __attribute__((noinline)) stub_004f5c94(int a0, u16 a1)
+/* Placeholder for the callee at 0x005127ec, not yet decompiled. */
+static void __attribute__((noinline)) stub_005127ec(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_004f5d3c(void) { stub_004f5c94(0, 65535); }
+void fn_00512894(void) { stub_005127ec(0, 65535); }
 
-void fn_004f5d4c(void) { stub_004f5c94(1, 65535); }
+void fn_005128a4(void) { stub_005127ec(1, 65535); }
 

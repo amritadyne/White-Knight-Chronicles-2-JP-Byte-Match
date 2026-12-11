@@ -4,32 +4,32 @@
 
 extern "C" {
 
-int fn_00bb83a0(void) { return 0; }
+int fn_00c5f500(void) { return 0; }
 
-int fn_00bb83a8(void) { return -1; }
+int fn_00c5f508(void) { return -1; }
 
-extern char g_00bb83b0[];
-void* fn_00bb83b0(void) { return g_00bb83b0; }
+extern char g_00c5f510[];
+void* fn_00c5f510(void) { return g_00c5f510; }
 
-extern char g_00bb83b8[];
-void* fn_00bb83b8(void) { return g_00bb83b8; }
+extern char g_00c5f518[];
+void* fn_00c5f518(void) { return g_00c5f518; }
 
-int fn_00bb83c0(void) { return 0; }
+int fn_00c5f520(void) { return 0; }
 
-int fn_00bb83c8(void) { return 0; }
+int fn_00c5f528(void) { return 0; }
 
-int fn_00bb83d8(void) { return 0; }
+int fn_00c5f538(void) { return 0; }
 
-int fn_00bb83e0(void) { return 255; }
+int fn_00c5f540(void) { return 255; }
 
-void fn_00bb83e8(void) {}
+void fn_00c5f548(void) {}
 
-int fn_00bb83ec(void* self, void* other) { FIELD(u32, other, 0) = 0; return 0; }
+int fn_00c5f54c(void* self, void* other) { FIELD(u32, other, 0) = 0; return 0; }
 
-void fn_00bb83fc(void) {}
+void fn_00c5f55c(void) {}
 
-void fn_00bb8400(void) {}
+void fn_00c5f560(void) {}
 
-void fn_00bb8404(void) {}
+void fn_00c5f564(void) {}
 
 }

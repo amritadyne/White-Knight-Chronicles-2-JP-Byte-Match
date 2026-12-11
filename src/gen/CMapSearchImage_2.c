@@ -2,11 +2,11 @@
  * from unit CMapSearchImage_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x002cf910, not yet decompiled. */
-static void __attribute__((noinline)) stub_002cf910(int a0, u16 a1)
+/* Placeholder for the callee at 0x002d65e8, not yet decompiled. */
+static void __attribute__((noinline)) stub_002d65e8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_002cf9b8(void) { stub_002cf910(0, 65535); }
+void fn_002d6690(void) { stub_002d65e8(0, 65535); }
 
-void fn_002cf9c8(void) { stub_002cf910(1, 65535); }
+void fn_002d66a0(void) { stub_002d65e8(1, 65535); }
 

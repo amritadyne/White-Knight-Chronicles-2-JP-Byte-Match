@@ -2,19 +2,19 @@
  * from unit CEventMotion_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x004fad44, not yet decompiled. */
-static void __attribute__((noinline)) stub_004fad44(int a0, u16 a1)
+/* Placeholder for the callee at 0x0051789c, not yet decompiled. */
+static void __attribute__((noinline)) stub_0051789c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x004fc5d8, not yet decompiled. */
-static void __attribute__((noinline)) stub_004fc5d8(int a0, u16 a1)
+/* Placeholder for the callee at 0x00519130, not yet decompiled. */
+static void __attribute__((noinline)) stub_00519130(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_004fadec(void) { stub_004fad44(0, 65535); }
+void fn_00517944(void) { stub_0051789c(0, 65535); }
 
-void fn_004fadfc(void) { stub_004fad44(1, 65535); }
+void fn_00517954(void) { stub_0051789c(1, 65535); }
 
-void fn_004fc680(void) { stub_004fc5d8(0, 65535); }
+void fn_005191d8(void) { stub_00519130(0, 65535); }
 
-void fn_004fc690(void) { stub_004fc5d8(1, 65535); }
+void fn_005191e8(void) { stub_00519130(1, 65535); }
 

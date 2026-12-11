@@ -2,9 +2,9 @@
 // shape, from unit CGraphicMenuObject_129. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_007e9880 { virtual ~gen_base_007e9880() {} };
-struct gen_007e9880 : gen_base_007e9880 { virtual ~gen_007e9880(); };
-gen_007e9880::~gen_007e9880() {}
+struct gen_base_00837aa4 { virtual ~gen_base_00837aa4() {} };
+struct gen_00837aa4 : gen_base_00837aa4 { virtual ~gen_00837aa4(); };
+gen_00837aa4::~gen_00837aa4() {}
 
 extern "C" {
 

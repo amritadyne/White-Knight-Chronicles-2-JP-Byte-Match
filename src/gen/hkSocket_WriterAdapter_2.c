@@ -2,9 +2,9 @@
  * from unit hkSocket_WriterAdapter_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00bfdd28, not yet decompiled. */
-static void __attribute__((noinline)) stub_00bfdd28(int a0, u16 a1)
+/* Placeholder for the callee at 0x00ca4e88, not yet decompiled. */
+static void __attribute__((noinline)) stub_00ca4e88(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00bfdd50(void) { stub_00bfdd28(1, 65535); }
+void fn_00ca4eb0(void) { stub_00ca4e88(1, 65535); }
 

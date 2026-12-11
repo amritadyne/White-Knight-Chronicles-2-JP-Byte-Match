@@ -2,9 +2,9 @@
  * from unit hkpMoppBvTreeShape. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00ce1b8c, not yet decompiled. */
-static void __attribute__((noinline)) stub_00ce1b8c(int a0, u16 a1)
+/* Placeholder for the callee at 0x00d88cec, not yet decompiled. */
+static void __attribute__((noinline)) stub_00d88cec(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00ce1c54(void) { stub_00ce1b8c(1, 65535); }
+void fn_00d88db4(void) { stub_00d88cec(1, 65535); }
 

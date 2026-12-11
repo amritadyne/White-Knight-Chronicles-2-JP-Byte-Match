@@ -4,9 +4,9 @@
 
 extern "C" {
 
-void fn_00b9f608(void) {}
+void fn_00c46768(void) {}
 
-extern char g_00b9f658[];
-void fn_00b9f658(void* self) { FIELD(void*, self, 0) = g_00b9f658; }
+extern char g_00c467b8[];
+void fn_00c467b8(void* self) { FIELD(void*, self, 0) = g_00c467b8; }
 
 }

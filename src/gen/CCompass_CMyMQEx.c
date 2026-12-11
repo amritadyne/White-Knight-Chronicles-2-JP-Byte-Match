@@ -2,11 +2,11 @@
  * from unit CCompass_CMyMQEx. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00680114, not yet decompiled. */
-static void __attribute__((noinline)) stub_00680114(int a0, u16 a1)
+/* Placeholder for the callee at 0x006a5cac, not yet decompiled. */
+static void __attribute__((noinline)) stub_006a5cac(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_006801c8(void) { stub_00680114(0, 65535); }
+void fn_006a5d60(void) { stub_006a5cac(0, 65535); }
 
-void fn_006801d8(void) { stub_00680114(1, 65535); }
+void fn_006a5d70(void) { stub_006a5cac(1, 65535); }
 

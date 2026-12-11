@@ -2,12 +2,8 @@
 // shape, from unit CMenu_GeoramaEdit_PartsMove_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_008698b4 { virtual ~gen_base_008698b4() {} };
-struct gen_008698b4 : gen_base_008698b4 { virtual ~gen_008698b4(); };
-gen_008698b4::~gen_008698b4() {}
-
 extern "C" {
 
-void fn_008698c0(void) {}
+void fn_00909d40(void) {}
 
 }

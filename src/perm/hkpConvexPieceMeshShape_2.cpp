@@ -4,15 +4,15 @@
 
 extern "C" {
 
-void fn_00beab44(void*);
-void fn_00cd9d10(void*, int, int);
+void fn_00c91ca4(void*);
+void fn_00d80e70(void*, int, int);
 
-struct unk_00d33f44_g2c54;
-struct unk_00d33f44_g2c54 {
+struct unk_00ddb0a4_g4520;
+struct unk_00ddb0a4_g4520 {
     char pad_0[76];
     u8 f_4c;
 };
-struct unk_00d33f44_a0 {
+struct unk_00ddb0a4_a0 {
     void* f_0;
     char pad_4[12];
     void* f_10;
@@ -21,24 +21,24 @@ struct unk_00d33f44_a0 {
     void* f_1c;
     float f_20;
 };
-extern unk_00d33f44_g2c54 g_00d33f44_0;
-void fn_00d33f44(unk_00d33f44_a0* a0, void* a1, int a2, float f0) {
-    fn_00cd9d10((void*)(a0), (int)(7), (int)(3));
+extern unk_00ddb0a4_g4520 g_00ddb0a4_0;
+void fn_00ddb0a4(unk_00ddb0a4_a0* a0, void* a1, int a2, float f0) {
+    fn_00d80e70((void*)(a0), (int)(7), (int)(3));
     a0->f_20 = f0;
     a0->f_18 = (u32)(a2);
     a0->f_1c = (void*)(a1);
-    a0->f_0 = (void*)((&g_00d33f44_0));
-    a0->f_10 = (void*)((&(&g_00d33f44_0)->f_4c));
-    fn_00beab44((void*)(a1));
-    fn_00beab44((void*)(a0->f_18));
+    a0->f_0 = (void*)((&g_00ddb0a4_0));
+    a0->f_10 = (void*)((&(&g_00ddb0a4_0)->f_4c));
+    fn_00c91ca4((void*)(a1));
+    fn_00c91ca4((void*)(a0->f_18));
 }
 
-struct unk_00d33fdc_g2c54;
-struct unk_00d33fdc_g2c54 {
+struct unk_00ddb13c_g4520;
+struct unk_00ddb13c_g4520 {
     char pad_0[76];
     u8 f_4c;
 };
-struct unk_00d33fdc_a0 {
+struct unk_00ddb13c_a0 {
     void* f_0;
     char pad_4[12];
     void* f_10;
@@ -47,16 +47,16 @@ struct unk_00d33fdc_a0 {
     void* f_1c;
     float f_20;
 };
-extern unk_00d33fdc_g2c54 g_00d33fdc_0;
-void fn_00d33fdc(unk_00d33fdc_a0* a0, void* a1, int a2, float f0) {
-    fn_00cd9d10((void*)(a0), (int)(7), (int)(3));
+extern unk_00ddb13c_g4520 g_00ddb13c_0;
+void fn_00ddb13c(unk_00ddb13c_a0* a0, void* a1, int a2, float f0) {
+    fn_00d80e70((void*)(a0), (int)(7), (int)(3));
     a0->f_20 = f0;
     a0->f_18 = (u32)(a2);
     a0->f_1c = (void*)(a1);
-    a0->f_0 = (void*)((&g_00d33fdc_0));
-    a0->f_10 = (void*)((&(&g_00d33fdc_0)->f_4c));
-    fn_00beab44((void*)(a1));
-    fn_00beab44((void*)(a0->f_18));
+    a0->f_0 = (void*)((&g_00ddb13c_0));
+    a0->f_10 = (void*)((&(&g_00ddb13c_0)->f_4c));
+    fn_00c91ca4((void*)(a1));
+    fn_00c91ca4((void*)(a0->f_18));
 }
 
 }

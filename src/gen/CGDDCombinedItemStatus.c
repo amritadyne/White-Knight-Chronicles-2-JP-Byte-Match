@@ -2,11 +2,11 @@
  * from unit CGDDCombinedItemStatus. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x003b38c8, not yet decompiled. */
-static void __attribute__((noinline)) stub_003b38c8(int a0, u16 a1)
+/* Placeholder for the callee at 0x003c70f0, not yet decompiled. */
+static void __attribute__((noinline)) stub_003c70f0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_003b3970(void) { stub_003b38c8(0, 65535); }
+void fn_003c7198(void) { stub_003c70f0(0, 65535); }
 
-void fn_003b3980(void) { stub_003b38c8(1, 65535); }
+void fn_003c71a8(void) { stub_003c70f0(1, 65535); }
 

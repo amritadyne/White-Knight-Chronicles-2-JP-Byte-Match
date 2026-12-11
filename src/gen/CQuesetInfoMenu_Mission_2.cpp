@@ -2,9 +2,9 @@
 // shape, from unit CQuesetInfoMenu_Mission_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0083e0c4 { virtual ~gen_base_0083e0c4() {} };
-struct gen_0083e0c4 : gen_base_0083e0c4 { virtual ~gen_0083e0c4(); };
-gen_0083e0c4::~gen_0083e0c4() {}
+struct gen_base_008da274 { virtual ~gen_base_008da274() {} };
+struct gen_008da274 : gen_base_008da274 { virtual ~gen_008da274(); };
+gen_008da274::~gen_008da274() {}
 
 extern "C" {
 

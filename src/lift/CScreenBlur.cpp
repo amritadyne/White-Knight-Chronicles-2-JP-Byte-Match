@@ -5,7 +5,7 @@
 extern "C" {
 
 
-void* fn_004b3b50(float f0, float f1, float f2, float f3) {
+void* fn_004d05f0(float f0, float f1, float f2, float f3) {
     return (void*)((u32)((u32)((u32)((u32)((u32)(f0 * 128.0f)) << 24) | (u32)(((u32)((u32)(f1 * 128.0f)) << 16) & 0xff0000)) | (u32)(((u32)((u32)(f2 * 128.0f)) << 8) & 0xff00)) | (u32)((u32)((u32)(f3 * 128.0f)) & 0xff));
 }
 

@@ -5,7 +5,7 @@
 extern "C" {
 
 
-u32 fn_001c1d1c(int a0, int a1) {
+u32 fn_001c7fc8(int a0, int a1) {
     return (u32)((u32)((int)((u32)(a0 + 15) & 0xfffffff0) + (int)((u32)(a1 + 15) & 0xfffffff0)) & 0xfffffff0);
 }
 

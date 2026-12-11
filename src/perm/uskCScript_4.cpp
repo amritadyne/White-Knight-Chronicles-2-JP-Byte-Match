@@ -4,16 +4,16 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_000861b4(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_000866c8(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 
-struct unk_00b35624_a0 {
+struct unk_00bdaf84_a0 {
     void* f_0;
     u8 f_4;
 };
-extern char g_00b35624_0[];
-void fn_00b35624(unk_00b35624_a0* a0) {
-    a0->f_0 = (void*)(g_00b35624_0);
-    stub_000861b4((void*)(a0));
+extern char g_00bdaf84_0[];
+void fn_00bdaf84(unk_00bdaf84_a0* a0) {
+    a0->f_0 = (void*)(g_00bdaf84_0);
+    stub_000866c8((void*)(a0));
     FIELD(u32, (&a0->f_4), 4) = (u32)(0);
     FIELD(u32, (&a0->f_4), 8) = (u32)(0);
     FIELD(u32, (&a0->f_4), 12) = (u32)(0);

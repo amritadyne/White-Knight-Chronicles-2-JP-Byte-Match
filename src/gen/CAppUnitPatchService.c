@@ -2,11 +2,11 @@
  * from unit CAppUnitPatchService. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0091b620, not yet decompiled. */
-static void __attribute__((noinline)) stub_0091b620(int a0, u16 a1)
+/* Placeholder for the callee at 0x009bf6c8, not yet decompiled. */
+static void __attribute__((noinline)) stub_009bf6c8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0091b6c8(void) { stub_0091b620(0, 65535); }
+void fn_009bf770(void) { stub_009bf6c8(0, 65535); }
 
-void fn_0091b6d8(void) { stub_0091b620(1, 65535); }
+void fn_009bf780(void) { stub_009bf6c8(1, 65535); }
 

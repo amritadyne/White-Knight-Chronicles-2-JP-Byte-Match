@@ -4,21 +4,21 @@
 
 extern "C" {
 
-int fn_000356c4(void*);
+int fn_00035700(void*);
 
-struct unk_004fa6b8_a0 {
+struct unk_00517210_a0 {
     char pad_0[8];
     u8 f_8;
     char pad_9[55];
     u32 f_40;
 };
-int fn_004fa6b8(unk_004fa6b8_a0* a0) {
+int fn_00517210(unk_00517210_a0* a0) {
     int t0;
     int v2;
     int v5;
     if ((int)(a0->f_8) == (int)(0)) {
         if ((int)(a0->f_40) != (int)(-1)) {
-            t0 = fn_000356c4((void*)(a0->f_40));
+            t0 = fn_00035700((void*)(a0->f_40));
             v2 = (int)((u32)(__builtin_abs((int)((u32)(t0) ^ 0x6)) + -1) >> 31);
         } else {
             v2 = (int)(0);

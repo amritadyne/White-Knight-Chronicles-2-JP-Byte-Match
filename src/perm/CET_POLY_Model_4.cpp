@@ -5,12 +5,12 @@
 extern "C" {
 
 
-struct unk_00ba6f64_a0 {
+struct unk_00c4e0c4_a0 {
     char pad_0[40];
     float f_28;
     float f_2c;
 };
-void fn_00ba6f64(unk_00ba6f64_a0* a0, float f0, float f1) {
+void fn_00c4e0c4(unk_00c4e0c4_a0* a0, float f0, float f1) {
     a0->f_28 = f0;
     a0->f_2c = f1;
 }

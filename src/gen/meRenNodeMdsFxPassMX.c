@@ -2,11 +2,11 @@
  * from unit meRenNodeMdsFxPassMX. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00a455ac, not yet decompiled. */
-static void __attribute__((noinline)) stub_00a455ac(int a0, u16 a1)
+/* Placeholder for the callee at 0x00ae965c, not yet decompiled. */
+static void __attribute__((noinline)) stub_00ae965c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00a45654(void) { stub_00a455ac(0, 65535); }
+void fn_00ae9704(void) { stub_00ae965c(0, 65535); }
 
-void fn_00a45664(void) { stub_00a455ac(1, 65535); }
+void fn_00ae9714(void) { stub_00ae965c(1, 65535); }
 

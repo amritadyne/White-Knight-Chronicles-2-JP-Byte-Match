@@ -2,15 +2,15 @@
 // shape, from unit hkpCharacterProxy_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00e500a8 { virtual void f(); char pad[8]; };
-struct gen_b1_00e500a8 { virtual void f(); };
-struct gen_00e500a8 : gen_b0_00e500a8, gen_b1_00e500a8 { virtual void f(); };
-__attribute__((section(".text.gen_00e500a8"))) void gen_00e500a8::f() {}
+struct gen_b0_00ef7208 { virtual void f(); char pad[8]; };
+struct gen_b1_00ef7208 { virtual void f(); };
+struct gen_00ef7208 : gen_b0_00ef7208, gen_b1_00ef7208 { virtual void f(); };
+__attribute__((section(".text.gen_00ef7208"))) void gen_00ef7208::f() {}
 
-struct gen_b0_00e500b0 { virtual void f(); char pad[4]; };
-struct gen_b1_00e500b0 { virtual void f(); };
-struct gen_00e500b0 : gen_b0_00e500b0, gen_b1_00e500b0 { virtual void f(); };
-__attribute__((section(".text.gen_00e500b0"))) void gen_00e500b0::f() {}
+struct gen_b0_00ef7210 { virtual void f(); char pad[4]; };
+struct gen_b1_00ef7210 { virtual void f(); };
+struct gen_00ef7210 : gen_b0_00ef7210, gen_b1_00ef7210 { virtual void f(); };
+__attribute__((section(".text.gen_00ef7210"))) void gen_00ef7210::f() {}
 
 extern "C" {
 

@@ -2,37 +2,37 @@
 // shape, from unit hkpRagdollConstraintData_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00d46e58 { virtual ~gen_base_00d46e58() {} };
-struct gen_00d46e58 : gen_base_00d46e58 { virtual ~gen_00d46e58(); };
-gen_00d46e58::~gen_00d46e58() {}
+struct gen_base_00dedfb8 { virtual ~gen_base_00dedfb8() {} };
+struct gen_00dedfb8 : gen_base_00dedfb8 { virtual ~gen_00dedfb8(); };
+gen_00dedfb8::~gen_00dedfb8() {}
 
 extern "C" {
 
-void fn_00d46a6c(void) {}
+void fn_00dedbcc(void) {}
 
-void fn_00d46a70(void) {}
+void fn_00dedbd0(void) {}
 
-extern char g_00d46a74[];
-void* fn_00d46a74(void) { return g_00d46a74; }
+extern char g_00dedbd4[];
+void* fn_00dedbd4(void) { return g_00dedbd4; }
 
-extern char g_00d46ac0[];
-void* fn_00d46ac0(void) { return g_00d46ac0; }
+extern char g_00dedc20[];
+void* fn_00dedc20(void) { return g_00dedc20; }
 
-void fn_00d46c90(void) {}
+void fn_00deddf0(void) {}
 
-void fn_00d46c94(void) {}
+void fn_00deddf4(void) {}
 
-extern char g_00d46c98[];
-void* fn_00d46c98(void) { return g_00d46c98; }
+extern char g_00deddf8[];
+void* fn_00deddf8(void) { return g_00deddf8; }
 
-extern char g_00d46ce4[];
-void* fn_00d46ce4(void) { return g_00d46ce4; }
+extern char g_00dede44[];
+void* fn_00dede44(void) { return g_00dede44; }
 
-void fn_00d46e64(void) {}
+void fn_00dedfc4(void) {}
 
-void fn_00d46e68(void) {}
+void fn_00dedfc8(void) {}
 
-extern char g_00d46e6c[];
-void* fn_00d46e6c(void) { return g_00d46e6c; }
+extern char g_00dedfcc[];
+void* fn_00dedfcc(void) { return g_00dedfcc; }
 
 }

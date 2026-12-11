@@ -2,11 +2,11 @@
  * from unit meRenMdsTextureMX_3. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00aa55f4, not yet decompiled. */
-static void __attribute__((noinline)) stub_00aa55f4(int a0, u16 a1)
+/* Placeholder for the callee at 0x00b496a4, not yet decompiled. */
+static void __attribute__((noinline)) stub_00b496a4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00aa56e8(void) { stub_00aa55f4(0, 65535); }
+void fn_00b49798(void) { stub_00b496a4(0, 65535); }
 
-void fn_00aa56f8(void) { stub_00aa55f4(1, 65535); }
+void fn_00b497a8(void) { stub_00b496a4(1, 65535); }
 

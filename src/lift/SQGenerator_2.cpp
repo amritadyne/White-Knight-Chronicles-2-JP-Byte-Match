@@ -4,14 +4,14 @@
 
 extern "C" {
 
-void fn_00939de8(void*, int);
+void fn_009dde98(void*, int);
 
-struct unk_00bb4968_a0 {
+struct unk_00c5bac8_a0 {
     virtual void vf0(void);
 };
-void fn_00bb4968(unk_00bb4968_a0* a0) {
+void fn_00c5bac8(unk_00c5bac8_a0* a0) {
     a0->vf0();
-    fn_00939de8((void*)(a0), (int)(120));
+    fn_009dde98((void*)(a0), (int)(120));
 }
 
 }

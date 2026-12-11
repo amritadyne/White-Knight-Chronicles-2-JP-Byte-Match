@@ -2,13 +2,13 @@
 // shape, from unit hkaDefaultAnimatedReferenceFrame. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00ecec60 { virtual ~gen_base_00ecec60() {} };
-struct gen_00ecec60 : gen_base_00ecec60 { virtual ~gen_00ecec60(); };
-gen_00ecec60::~gen_00ecec60() {}
+struct gen_base_00f75dc0 { virtual ~gen_base_00f75dc0() {} };
+struct gen_00f75dc0 : gen_base_00f75dc0 { virtual ~gen_00f75dc0(); };
+gen_00f75dc0::~gen_00f75dc0() {}
 
 extern "C" {
 
-extern char g_00ececb0[];
-void* fn_00ececb0(void) { return g_00ececb0; }
+extern char g_00f75e10[];
+void* fn_00f75e10(void) { return g_00f75e10; }
 
 }

@@ -4,69 +4,21 @@
 
 extern "C" {
 
-int fn_0004fb00(void*, u32, u32, float, float, float, int);
-void fn_0004fe00(void*, u32, u32);
-int fn_0004fe4c(void*, u32, u32, float);
+int fn_0004cf10(void*, u32, void*, void*, int);
 
-struct unk_0079864c_a0 {
-    char pad_0[116];
-    u32 f_74;
+struct unk_0081ca88_a0 {
+    char pad_0[144];
+    u32 f_90;
 };
-struct unk_0079864c_a1 {
+struct unk_0081ca88_a1 {
     char pad_0[404];
     u32 f_194;
 };
-void fn_0079864c(unk_0079864c_a0* a0, unk_0079864c_a1* a1) {
-    int t1;
-    u32 v0;
-    int v1;
-    if ((int)(a1) != (int)(0)) {
-        v0 = (u32)(a1->f_194);
-        fn_0004fe00((void*)(a1), (u32)(v0), (u32)(a0->f_74));
-        t1 = fn_0004fe4c((void*)(a1), (u32)(v0), (u32)(a0->f_74), (float)(1.0f));
-        v1 = (int)(t1);
-    } else {
-        v1 = (int)(a1);
-    }
-    return;
-}
-
-struct unk_007986c0_a0 {
-    char pad_0[116];
-    u32 f_74;
-};
-struct unk_007986c0_a1 {
-    char pad_0[404];
-    u32 f_194;
-};
-void fn_007986c0(unk_007986c0_a0* a0, unk_007986c0_a1* a1) {
-    int t1;
-    u32 v0;
-    int v1;
-    if ((int)(a1) != (int)(0)) {
-        v0 = (u32)(a1->f_194);
-        fn_0004fe00((void*)(a1), (u32)(v0), (u32)(a0->f_74));
-        t1 = fn_0004fe4c((void*)(a1), (u32)(v0), (u32)(a0->f_74), (float)(0.0f));
-        v1 = (int)(t1);
-    } else {
-        v1 = (int)(a1);
-    }
-    return;
-}
-
-struct unk_00798734_a0 {
-    char pad_0[116];
-    u32 f_74;
-};
-struct unk_00798734_a1 {
-    char pad_0[404];
-    u32 f_194;
-};
-void fn_00798734(unk_00798734_a0* a0, unk_00798734_a1* a1) {
+void fn_0081ca88(unk_0081ca88_a0* a0, unk_0081ca88_a1* a1, int a2, void* a3) {
     int t0;
     int v0;
     if ((int)(a1) != (int)(0)) {
-        t0 = fn_0004fb00((void*)(a1), (u32)(a1->f_194), (u32)(a0->f_74), (float)(0.30000001192092896f), (float)(1.0f), (float)(0.03999999910593033f), (int)(4));
+        t0 = fn_0004cf10((void*)(a1), (u32)(a1->f_194), (void*)((int)((int)(short)(a2)) + (int)(a0->f_90)), (void*)(a3), (int)(1));
         v0 = (int)(t0);
     } else {
         v0 = (int)(a1);

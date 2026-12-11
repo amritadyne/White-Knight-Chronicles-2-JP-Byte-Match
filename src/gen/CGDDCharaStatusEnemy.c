@@ -2,11 +2,11 @@
  * from unit CGDDCharaStatusEnemy. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0038f4ac, not yet decompiled. */
-static void __attribute__((noinline)) stub_0038f4ac(int a0, u16 a1)
+/* Placeholder for the callee at 0x003a208c, not yet decompiled. */
+static void __attribute__((noinline)) stub_003a208c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0038f554(void) { stub_0038f4ac(0, 65535); }
+void fn_003a2134(void) { stub_003a208c(0, 65535); }
 
-void fn_0038f564(void) { stub_0038f4ac(1, 65535); }
+void fn_003a2144(void) { stub_003a208c(1, 65535); }
 

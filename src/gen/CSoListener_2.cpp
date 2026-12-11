@@ -2,19 +2,19 @@
 // shape, from unit CSoListener_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b71104 { virtual ~gen_base_00b71104() {} };
-struct gen_00b71104 : gen_base_00b71104 { virtual ~gen_00b71104(); };
-gen_00b71104::~gen_00b71104() {}
+struct gen_base_00c16740 { virtual ~gen_base_00c16740() {} };
+struct gen_00c16740 : gen_base_00c16740 { virtual ~gen_00c16740(); };
+gen_00c16740::~gen_00c16740() {}
 
 extern "C" {
 
-void fn_00b710bc(void) {}
+void fn_00c166f8(void) {}
 
-void fn_00b710c0(void) {}
+void fn_00c166fc(void) {}
 
-void fn_00b710c4(void) {}
+void fn_00c16700(void) {}
 
-extern char g_00b710f8[];
-void fn_00b710f8(void* self) { FIELD(void*, self, 0) = g_00b710f8; }
+extern char g_00c16734[];
+void fn_00c16734(void* self) { FIELD(void*, self, 0) = g_00c16734; }
 
 }

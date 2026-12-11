@@ -4,16 +4,16 @@
 
 extern "C" {
 
-int fn_00da9cd0(void) { return 0; }
+int fn_00e50e30(void) { return 0; }
 
-int fn_00da9cd8(void) { return 0; }
+int fn_00e50e38(void) { return 0; }
 
-void fn_00da9ce0(void) {}
+void fn_00e50e40(void) {}
 
-void fn_00da9ce4(void) {}
+void fn_00e50e44(void) {}
 
-void fn_00da9ce8(void) {}
+void fn_00e50e48(void) {}
 
-int fn_00da9cec(void) { return 0; }
+int fn_00e50e4c(void) { return 0; }
 
 }

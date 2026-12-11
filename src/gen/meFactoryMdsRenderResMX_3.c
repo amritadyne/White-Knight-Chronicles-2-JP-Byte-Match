@@ -2,11 +2,11 @@
  * from unit meFactoryMdsRenderResMX_3. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00ab6588, not yet decompiled. */
-static void __attribute__((noinline)) stub_00ab6588(int a0, u16 a1)
+/* Placeholder for the callee at 0x00b5a638, not yet decompiled. */
+static void __attribute__((noinline)) stub_00b5a638(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00ab667c(void) { stub_00ab6588(0, 65535); }
+void fn_00b5a72c(void) { stub_00b5a638(0, 65535); }
 
-void fn_00ab668c(void) { stub_00ab6588(1, 65535); }
+void fn_00b5a73c(void) { stub_00b5a638(1, 65535); }
 

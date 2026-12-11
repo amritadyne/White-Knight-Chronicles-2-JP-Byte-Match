@@ -4,24 +4,24 @@
 
 extern "C" {
 
-void fn_000e8ed0(void*);
-static void __attribute__((noinline)) stub_000ea1e0(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
-static int __attribute__((noinline)) stub_000ea7c4(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+void fn_000e9344(void*);
+static void __attribute__((noinline)) stub_000ea654(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_000eac38(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
-struct unk_000eaaf8_a0 {
+struct unk_000eaf6c_a0 {
     char pad_0[8];
     u32 f_8;
 };
-void fn_000eaaf8(unk_000eaaf8_a0* a0) {
+void fn_000eaf6c(unk_000eaf6c_a0* a0) {
     int t0;
     if ((int)(a0->f_8) == (int)(0)) {
         return;
     }
-    t0 = stub_000ea7c4((void*)(a0->f_8));
+    t0 = stub_000eac38((void*)(a0->f_8));
     return;
 }
 
-struct unk_000eab5c_a0 {
+struct unk_000eafd0_a0 {
     char pad_0[44];
     u32 f_2c;
     char pad_30[4];
@@ -30,37 +30,37 @@ struct unk_000eab5c_a0 {
     char pad_3c[24];
     u8 f_54;
 };
-void fn_000eab5c(unk_000eab5c_a0* a0) {
-    fn_000e8ed0((void*)(a0));
+void fn_000eafd0(unk_000eafd0_a0* a0) {
+    fn_000e9344((void*)(a0));
     FIELD(u32, (&a0->f_54), 88) = (u32)(0);
     FIELD(u32, (&a0->f_54), 164) = (u32)(0);
     FIELD(u32, (&a0->f_54), 240) = (u32)(0);
-    stub_000ea1e0((void*)((&a0->f_54)));
+    stub_000ea654((void*)((&a0->f_54)));
     a0->f_34 = (u32)(0);
     a0->f_2c = (u32)(0);
     a0->f_38 = (u32)(0);
 }
 
-struct unk_000eabc8_a0 {
+struct unk_000eb03c_a0 {
     char pad_0[44];
     u32 f_2c;
     char pad_30[4];
     u32 f_34;
 };
-void fn_000eabc8(unk_000eabc8_a0* a0) {
-    fn_000e8ed0((void*)(a0));
+void fn_000eb03c(unk_000eb03c_a0* a0) {
+    fn_000e9344((void*)(a0));
     a0->f_2c = (u32)(0);
     a0->f_34 = (u32)(0);
 }
 
-struct unk_000eac04_a0 {
+struct unk_000eb078_a0 {
     char pad_0[44];
     u32 f_2c;
     char pad_30[4];
     u32 f_34;
 };
-void fn_000eac04(unk_000eac04_a0* a0) {
-    fn_000e8ed0((void*)(a0));
+void fn_000eb078(unk_000eb078_a0* a0) {
+    fn_000e9344((void*)(a0));
     a0->f_2c = (u32)(0);
     a0->f_34 = (u32)(0);
 }

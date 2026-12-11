@@ -2,11 +2,11 @@
  * from unit smeResMotion. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x001e8570, not yet decompiled. */
-static void __attribute__((noinline)) stub_001e8570(int a0, u16 a1)
+/* Placeholder for the callee at 0x001ee9b8, not yet decompiled. */
+static void __attribute__((noinline)) stub_001ee9b8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_001e8764(void) { stub_001e8570(0, 65535); }
+void fn_001eebac(void) { stub_001ee9b8(0, 65535); }
 
-void fn_001e8774(void) { stub_001e8570(1, 65535); }
+void fn_001eebbc(void) { stub_001ee9b8(1, 65535); }
 

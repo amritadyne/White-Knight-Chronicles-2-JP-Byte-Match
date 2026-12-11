@@ -4,15 +4,15 @@
 
 extern "C" {
 
-extern char g_00e4ea30[];
-void* fn_00e4ea30(void) { return g_00e4ea30; }
+extern char g_00ef5b90[];
+void* fn_00ef5b90(void) { return g_00ef5b90; }
 
-void* fn_00e4ec90(void* self) { return (char*)self + 116; }
+void* fn_00ef5df0(void* self) { return (char*)self + 116; }
 
-void* fn_00e4ecb0(void* self) { return (char*)self + 16; }
+void* fn_00ef5e10(void* self) { return (char*)self + 16; }
 
-u32 fn_00e4eccc(void* self) { return FIELD(u32, self, 48); }
+u32 fn_00ef5e2c(void* self) { return FIELD(u32, self, 48); }
 
-u32 fn_00e4ecd4(void* self) { return FIELD(u32, self, 48); }
+u32 fn_00ef5e34(void* self) { return FIELD(u32, self, 48); }
 
 }

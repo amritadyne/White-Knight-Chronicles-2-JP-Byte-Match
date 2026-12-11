@@ -4,21 +4,21 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_000de8d0(u32 p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_000ded44(u32 p0) { __asm__ volatile ("" : : "r"(p0)); }
 
-struct unk_000de9bc_a0 {
+struct unk_000dee30_a0 {
     char pad_0[268];
     u32 f_10c;
 };
-struct unk_000de9bc_a1 {
+struct unk_000dee30_a1 {
     char pad_0[4];
     u32 f_4;
 };
-int fn_000de9bc(unk_000de9bc_a0* a0, unk_000de9bc_a1* a1) {
+int fn_000dee30(unk_000dee30_a0* a0, unk_000dee30_a1* a1) {
     if ((int)(a1->f_4) != (int)(3)) {
         return (int)(0);
     }
-    stub_000de8d0((u32)(a0->f_10c));
+    stub_000ded44((u32)(a0->f_10c));
     return (int)(0);
 }
 

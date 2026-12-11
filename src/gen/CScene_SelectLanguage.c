@@ -2,11 +2,11 @@
  * from unit CScene_SelectLanguage. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0032109c, not yet decompiled. */
-static void __attribute__((noinline)) stub_0032109c(int a0, u16 a1)
+/* Placeholder for the callee at 0x0032f1e0, not yet decompiled. */
+static void __attribute__((noinline)) stub_0032f1e0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00321144(void) { stub_0032109c(0, 65535); }
+void fn_0032f288(void) { stub_0032f1e0(0, 65535); }
 
-void fn_00321154(void) { stub_0032109c(1, 65535); }
+void fn_0032f298(void) { stub_0032f1e0(1, 65535); }
 

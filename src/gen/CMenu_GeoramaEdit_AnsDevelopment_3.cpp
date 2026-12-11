@@ -2,9 +2,9 @@
 // shape, from unit CMenu_GeoramaEdit_AnsDevelopment_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00879cb4 { virtual ~gen_base_00879cb4() {} };
-struct gen_00879cb4 : gen_base_00879cb4 { virtual ~gen_00879cb4(); };
-gen_00879cb4::~gen_00879cb4() {}
+struct gen_base_0091a8ac { virtual ~gen_base_0091a8ac() {} };
+struct gen_0091a8ac : gen_base_0091a8ac { virtual ~gen_0091a8ac(); };
+gen_0091a8ac::~gen_0091a8ac() {}
 
 extern "C" {
 

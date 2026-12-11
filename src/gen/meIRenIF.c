@@ -2,11 +2,11 @@
  * from unit meIRenIF. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x000c3280, not yet decompiled. */
-static void __attribute__((noinline)) stub_000c3280(int a0, u16 a1)
+/* Placeholder for the callee at 0x000cd0e8, not yet decompiled. */
+static void __attribute__((noinline)) stub_000cd0e8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_000c3328(void) { stub_000c3280(0, 65535); }
+void fn_000cd190(void) { stub_000cd0e8(0, 65535); }
 
-void fn_000c3338(void) { stub_000c3280(1, 65535); }
+void fn_000cd1a0(void) { stub_000cd0e8(1, 65535); }
 

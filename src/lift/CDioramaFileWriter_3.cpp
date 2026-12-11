@@ -5,17 +5,17 @@
 extern "C" {
 
 
-struct unk_0089b2b4_a0 {
+struct unk_0093c0a8_a0 {
     float f_0;
     float f_4;
     float f_8;
 };
-struct unk_0089b2b4_a1 {
+struct unk_0093c0a8_a1 {
     float f_0;
     float f_4;
     float f_8;
 };
-int fn_0089b2b4(unk_0089b2b4_a0* a0, unk_0089b2b4_a1* a1) {
+int fn_0093c0a8(unk_0093c0a8_a0* a0, unk_0093c0a8_a1* a1) {
     int v0;
     int v1;
     int v3;

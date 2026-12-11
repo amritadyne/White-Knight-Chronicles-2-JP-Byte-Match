@@ -4,22 +4,22 @@
 
 extern "C" {
 
-int fn_00312b2c(void) { return 1; }
+int fn_0031de30(void) { return 1; }
 
-int fn_00312bc8(void) { return 1; }
+int fn_0031decc(void) { return 1; }
 
-void* fn_00312bd0(void* self) { return (char*)self + 16; }
+void* fn_0031ded4(void* self) { return (char*)self + 16; }
 
-u32 fn_00312bdc(void* self) { return FIELD(u32, self, 48); }
+u32 fn_0031dee0(void* self) { return FIELD(u32, self, 48); }
 
-u32 fn_00312c10(void* self) { return FIELD(u32, self, 48); }
+u32 fn_0031df14(void* self) { return FIELD(u32, self, 48); }
 
-u32 fn_00312c18(void* self) { return FIELD(u32, self, 48); }
+u32 fn_0031df1c(void* self) { return FIELD(u32, self, 48); }
 
-u32 fn_00312c78(void* self) { return FIELD(u32, self, 48); }
+u32 fn_0031df7c(void* self) { return FIELD(u32, self, 48); }
 
-u32 fn_00312c80(void* self) { return FIELD(u32, self, 48); }
+u32 fn_0031df84(void* self) { return FIELD(u32, self, 48); }
 
-u32 fn_00312d0c(void* self) { return FIELD(u32, self, 52); }
+u32 fn_0031e010(void* self) { return FIELD(u32, self, 52); }
 
 }

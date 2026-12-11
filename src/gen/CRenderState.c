@@ -2,19 +2,19 @@
  * from unit CRenderState. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x000c3948, not yet decompiled. */
-static void __attribute__((noinline)) stub_000c3948(int a0, u16 a1)
+/* Placeholder for the callee at 0x000c3d84, not yet decompiled. */
+static void __attribute__((noinline)) stub_000c3d84(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x000c3a68, not yet decompiled. */
-static void __attribute__((noinline)) stub_000c3a68(int a0, u16 a1)
+/* Placeholder for the callee at 0x000c3ea4, not yet decompiled. */
+static void __attribute__((noinline)) stub_000c3ea4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_000c39f0(void) { stub_000c3948(0, 65535); }
+void fn_000c3e2c(void) { stub_000c3d84(0, 65535); }
 
-void fn_000c3a00(void) { stub_000c3948(1, 65535); }
+void fn_000c3e3c(void) { stub_000c3d84(1, 65535); }
 
-void fn_000c3b10(void) { stub_000c3a68(0, 65535); }
+void fn_000c3f4c(void) { stub_000c3ea4(0, 65535); }
 
-void fn_000c3b20(void) { stub_000c3a68(1, 65535); }
+void fn_000c3f5c(void) { stub_000c3ea4(1, 65535); }
 

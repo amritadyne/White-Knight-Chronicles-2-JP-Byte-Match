@@ -2,12 +2,16 @@
 // shape, from unit CMenu_GeoNet_WarningTitleWin. Each one compiles to the original bytes.
 #include "wkc2.h"
 
+struct gen_base_00730228 { virtual ~gen_base_00730228() {} };
+struct gen_00730228 : gen_base_00730228 { virtual ~gen_00730228(); };
+gen_00730228::~gen_00730228() {}
+
 extern "C" {
 
-int fn_006faf78(void) { return 1; }
+int fn_0072ffe0(void) { return 1; }
 
-int fn_006faf80(void) { return 3; }
+int fn_0072ffe8(void) { return 3; }
 
-int fn_006faf88(void) { return 5; }
+int fn_0072fff0(void) { return 5; }
 
 }

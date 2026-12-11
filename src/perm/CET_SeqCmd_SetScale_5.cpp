@@ -5,17 +5,13 @@
 extern "C" {
 
 
-struct unk_00ba75c0_a0 {
+struct unk_00c4e7f8_a0 {
     vec f_0;
 };
-struct unk_00ba75c0_a1 {
-    char pad_0[16];
-    vec f_10;
-};
-unk_00ba75c0_a0 fn_00ba75c0(unk_00ba75c0_a1* a1) {
-    unk_00ba75c0_a0 r_;
-    unk_00ba75c0_a0* a0 = &r_;
-    a0->f_0 = a1->f_10;
+unk_00c4e7f8_a0 fn_00c4e7f8(void) {
+    unk_00c4e7f8_a0 r_;
+    unk_00c4e7f8_a0* a0 = &r_;
+    a0->f_0 = (vector float){0, 0, 0, 0};
     return r_;
 }
 

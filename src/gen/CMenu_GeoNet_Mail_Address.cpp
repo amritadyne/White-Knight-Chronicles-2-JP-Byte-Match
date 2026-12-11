@@ -2,14 +2,8 @@
 // shape, from unit CMenu_GeoNet_Mail_Address. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_006da9b4 { virtual ~gen_base_006da9b4() {} };
-struct gen_006da9b4 : gen_base_006da9b4 { virtual ~gen_006da9b4(); };
-gen_006da9b4::~gen_006da9b4() {}
-
 extern "C" {
 
-void fn_006da168(void) {}
-
-void fn_006da16c(void* self, u32 value) { FIELD(u32, self, 272) = value; }
+void fn_0070cd50(void) {}
 
 }

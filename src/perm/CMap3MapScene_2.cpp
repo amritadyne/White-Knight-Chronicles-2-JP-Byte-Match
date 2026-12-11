@@ -5,44 +5,44 @@
 extern "C" {
 
 
-struct unk_002b31e4_a0 {
+struct unk_002ba4f4_a0 {
     vec f_0;
 };
-struct unk_002b31e4_a1 {
+struct unk_002ba4f4_a1 {
     char pad_0[32];
     vec f_20;
 };
-unk_002b31e4_a0 fn_002b31e4(unk_002b31e4_a1* a1) {
-    unk_002b31e4_a0 r_;
-    unk_002b31e4_a0* a0 = &r_;
+unk_002ba4f4_a0 fn_002ba4f4(unk_002ba4f4_a1* a1) {
+    unk_002ba4f4_a0 r_;
+    unk_002ba4f4_a0* a0 = &r_;
     a0->f_0 = a1->f_20;
     return r_;
 }
 
-struct unk_002b31fc_a0 {
+struct unk_002ba50c_a0 {
     vec f_0;
 };
-struct unk_002b31fc_a1 {
+struct unk_002ba50c_a1 {
     char pad_0[48];
     vec f_30;
 };
-unk_002b31fc_a0 fn_002b31fc(unk_002b31fc_a1* a1) {
-    unk_002b31fc_a0 r_;
-    unk_002b31fc_a0* a0 = &r_;
+unk_002ba50c_a0 fn_002ba50c(unk_002ba50c_a1* a1) {
+    unk_002ba50c_a0 r_;
+    unk_002ba50c_a0* a0 = &r_;
     a0->f_0 = a1->f_30;
     return r_;
 }
 
-struct unk_002b3214_a0 {
+struct unk_002ba524_a0 {
     vec f_0;
 };
-struct unk_002b3214_a1 {
+struct unk_002ba524_a1 {
     char pad_0[16];
     vec f_10;
 };
-unk_002b3214_a0 fn_002b3214(unk_002b3214_a1* a1) {
-    unk_002b3214_a0 r_;
-    unk_002b3214_a0* a0 = &r_;
+unk_002ba524_a0 fn_002ba524(unk_002ba524_a1* a1) {
+    unk_002ba524_a0 r_;
+    unk_002ba524_a0* a0 = &r_;
     a0->f_0 = a1->f_10;
     return r_;
 }

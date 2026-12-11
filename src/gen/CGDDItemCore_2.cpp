@@ -2,12 +2,10 @@
 // shape, from unit CGDDItemCore_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
+struct gen_base_00c22d40 { virtual ~gen_base_00c22d40() {} };
+struct gen_00c22d40 : gen_base_00c22d40 { virtual ~gen_00c22d40(); };
+gen_00c22d40::~gen_00c22d40() {}
+
 extern "C" {
-
-int fn_00b7cba0(void) { return 0; }
-
-void fn_00b7cba8(void) {}
-
-int fn_00b7cbac(void) { return 0; }
 
 }

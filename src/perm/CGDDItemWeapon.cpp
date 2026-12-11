@@ -5,7 +5,7 @@
 extern "C" {
 
 
-struct unk_003cea94_a0 {
+struct unk_003e35d0_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -35,7 +35,7 @@ struct unk_003cea94_a0 {
     virtual void vf26();
     virtual float vf27(void);
 };
-u32 fn_003cea94(unk_003cea94_a0* a0) {
+u32 fn_003e35d0(unk_003e35d0_a0* a0) {
     float t0;
     int v0;
     t0 = a0->vf27();

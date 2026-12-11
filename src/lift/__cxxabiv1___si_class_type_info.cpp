@@ -4,35 +4,35 @@
 
 extern "C" {
 
-void fn_00b099b8(void*);
-static void __attribute__((noinline)) stub_00b17af4(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+void fn_00bada68(void*);
+static void __attribute__((noinline)) stub_00bbbba4(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 
-struct unk_00b17b64_a0 {
+struct unk_00bbbc14_a0 {
     void* f_0;
 };
-extern char g_00b17b64_0[];
-void fn_00b17b64(unk_00b17b64_a0* a0) {
-    a0->f_0 = (void*)(g_00b17b64_0);
-    stub_00b17af4((void*)(a0));
-    fn_00b099b8((void*)(a0));
+extern char g_00bbbc14_0[];
+void fn_00bbbc14(unk_00bbbc14_a0* a0) {
+    a0->f_0 = (void*)(g_00bbbc14_0);
+    stub_00bbbba4((void*)(a0));
+    fn_00bada68((void*)(a0));
 }
 
-struct unk_00b17ba4_a0 {
+struct unk_00bbbc54_a0 {
     void* f_0;
 };
-extern char g_00b17ba4_0[];
-void fn_00b17ba4(unk_00b17ba4_a0* a0) {
-    a0->f_0 = (void*)(g_00b17ba4_0);
-    stub_00b17af4((void*)(a0));
+extern char g_00bbbc54_0[];
+void fn_00bbbc54(unk_00bbbc54_a0* a0) {
+    a0->f_0 = (void*)(g_00bbbc54_0);
+    stub_00bbbba4((void*)(a0));
 }
 
-struct unk_00b17bb4_a0 {
+struct unk_00bbbc64_a0 {
     void* f_0;
 };
-extern char g_00b17bb4_0[];
-void fn_00b17bb4(unk_00b17bb4_a0* a0) {
-    a0->f_0 = (void*)(g_00b17bb4_0);
-    stub_00b17af4((void*)(a0));
+extern char g_00bbbc64_0[];
+void fn_00bbbc64(unk_00bbbc64_a0* a0) {
+    a0->f_0 = (void*)(g_00bbbc64_0);
+    stub_00bbbba4((void*)(a0));
 }
 
 }

@@ -4,42 +4,42 @@
 
 extern "C" {
 
-int fn_0040722c(void*);
-static int __attribute__((noinline)) stub_0049b5d8(void) { int r; __asm__ volatile ("" : "=r"(r)); return r; }
+int fn_0041dc80(void*);
+static int __attribute__((noinline)) stub_004b7cc0(void) { int r; __asm__ volatile ("" : "=r"(r)); return r; }
 
-struct unk_0049b640_gm66c;
-struct unk_0049b640_gm66c_0;
-struct unk_0049b640_gm66c_0_6c;
-struct unk_0049b640_gm66c_0_6c_8;
-struct unk_0049b640_gm66c {
-    unk_0049b640_gm66c_0* f_0;
+struct unk_004b7d28_gm474;
+struct unk_004b7d28_gm474_0;
+struct unk_004b7d28_gm474_0_6c;
+struct unk_004b7d28_gm474_0_6c_8;
+struct unk_004b7d28_gm474 {
+    unk_004b7d28_gm474_0* f_0;
 };
-struct unk_0049b640_gm66c_0 {
+struct unk_004b7d28_gm474_0 {
     char pad_0[108];
-    unk_0049b640_gm66c_0_6c* f_6c;
+    unk_004b7d28_gm474_0_6c* f_6c;
 };
-struct unk_0049b640_gm66c_0_6c {
+struct unk_004b7d28_gm474_0_6c {
     char pad_0[8];
-    unk_0049b640_gm66c_0_6c_8* f_8;
+    unk_004b7d28_gm474_0_6c_8* f_8;
 };
-struct unk_0049b640_gm66c_0_6c_8 {
-    char pad_0[236];
-    u32 f_ec;
+struct unk_004b7d28_gm474_0_6c_8 {
+    char pad_0[256];
+    u32 f_100;
 };
-extern unk_0049b640_gm66c g_0049b640_0;
-int fn_0049b640(void) {
+extern unk_004b7d28_gm474 g_004b7d28_0;
+int fn_004b7d28(void) {
     int t0;
     int t1;
     int v1;
     int v3;
     int v5;
     int v7;
-    t0 = stub_0049b5d8();
+    t0 = stub_004b7cc0();
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
-        if ((int)((&g_0049b640_0)->f_0->f_6c) != (int)(0)) {
-            if ((int)((&g_0049b640_0)->f_0->f_6c->f_8) != (int)(0)) {
-                if (*(void**)&((&g_0049b640_0)->f_0->f_6c->f_8->f_ec) != 0) {
-                    t1 = fn_0040722c((void*)((&g_0049b640_0)->f_0->f_6c->f_8->f_ec));
+        if ((int)((&g_004b7d28_0)->f_0->f_6c) != (int)(0)) {
+            if ((int)((&g_004b7d28_0)->f_0->f_6c->f_8) != (int)(0)) {
+                if (*(void**)&((&g_004b7d28_0)->f_0->f_6c->f_8->f_100) != 0) {
+                    t1 = fn_0041dc80((void*)((&g_004b7d28_0)->f_0->f_6c->f_8->f_100));
                     v1 = (int)((u32)(t1) & 0xff);
                 } else {
                     v1 = (int)(0);

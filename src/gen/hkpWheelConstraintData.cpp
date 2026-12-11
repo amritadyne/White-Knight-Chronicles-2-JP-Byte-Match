@@ -2,16 +2,16 @@
 // shape, from unit hkpWheelConstraintData. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00d47094 { virtual ~gen_base_00d47094() {} };
-struct gen_00d47094 : gen_base_00d47094 { virtual ~gen_00d47094(); };
-gen_00d47094::~gen_00d47094() {}
+struct gen_base_00dee1f4 { virtual ~gen_base_00dee1f4() {} };
+struct gen_00dee1f4 : gen_base_00dee1f4 { virtual ~gen_00dee1f4(); };
+gen_00dee1f4::~gen_00dee1f4() {}
 
 extern "C" {
 
-extern char g_00d4708c[];
-void* fn_00d4708c(void) { return g_00d4708c; }
+extern char g_00dee1ec[];
+void* fn_00dee1ec(void) { return g_00dee1ec; }
 
-extern char g_00d47250[];
-void* fn_00d47250(void) { return g_00d47250; }
+extern char g_00dee3b0[];
+void* fn_00dee3b0(void) { return g_00dee3b0; }
 
 }

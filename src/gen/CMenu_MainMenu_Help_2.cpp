@@ -2,9 +2,9 @@
 // shape, from unit CMenu_MainMenu_Help_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00617908 { virtual ~gen_base_00617908() {} };
-struct gen_00617908 : gen_base_00617908 { virtual ~gen_00617908(); };
-gen_00617908::~gen_00617908() {}
+struct gen_base_0063850c { virtual ~gen_base_0063850c() {} };
+struct gen_0063850c : gen_base_0063850c { virtual ~gen_0063850c(); };
+gen_0063850c::~gen_0063850c() {}
 
 extern "C" {
 

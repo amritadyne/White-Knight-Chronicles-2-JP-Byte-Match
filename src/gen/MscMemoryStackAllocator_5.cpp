@@ -2,9 +2,9 @@
 // shape, from unit MscMemoryStackAllocator_5. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b77440 { virtual ~gen_base_00b77440() {} };
-struct gen_00b77440 : gen_base_00b77440 { virtual ~gen_00b77440(); };
-gen_00b77440::~gen_00b77440() {}
+struct gen_base_00c1ca7c { virtual ~gen_base_00c1ca7c() {} };
+struct gen_00c1ca7c : gen_base_00c1ca7c { virtual ~gen_00c1ca7c(); };
+gen_00c1ca7c::~gen_00c1ca7c() {}
 
 extern "C" {
 

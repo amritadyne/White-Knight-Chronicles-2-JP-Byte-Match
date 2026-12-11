@@ -4,20 +4,20 @@
 
 extern "C" {
 
-extern char g_00032fa8[];
-void fn_00032fa8(void* self) { FIELD(void*, self, 0) = g_00032fa8; }
+extern char g_00032fe4[];
+void fn_00032fe4(void* self) { FIELD(void*, self, 0) = g_00032fe4; }
 
-extern char g_00032fb4[];
-void fn_00032fb4(void* self) { FIELD(void*, self, 0) = g_00032fb4; }
+extern char g_00032ff0[];
+void fn_00032ff0(void* self) { FIELD(void*, self, 0) = g_00032ff0; }
 
-void fn_00033080(void) {}
+void fn_000330bc(void) {}
 
-void fn_00033084(void) {}
+void fn_000330c0(void) {}
 
-void fn_00033088(void) {}
+void fn_000330c4(void) {}
 
-void fn_0003308c(void) {}
+void fn_000330c8(void) {}
 
-void fn_00033090(void) {}
+void fn_000330cc(void) {}
 
 }

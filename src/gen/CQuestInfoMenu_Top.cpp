@@ -4,20 +4,20 @@
 
 extern "C" {
 
-int fn_0083e150(void) { return 1; }
+int fn_008da300(void) { return 1; }
 
-int fn_0083e1bc(void) { return 1; }
+int fn_008da36c(void) { return 1; }
 
-void* fn_0083e214(void* self) { return (char*)self + 44; }
+void* fn_008da3c4(void* self) { return (char*)self + 44; }
 
-int fn_0083e220(void) { return 1; }
+int fn_008da3d0(void) { return 1; }
 
-int fn_0083e228(void) { return 1; }
+int fn_008da3d8(void) { return 1; }
 
-int fn_0083e230(void) { return 1; }
+int fn_008da3e0(void) { return 1; }
 
-int fn_0083e238(void) { return 1; }
+int fn_008da3e8(void) { return 1; }
 
-void fn_0083e240(void) {}
+void fn_008da3f0(void) {}
 
 }

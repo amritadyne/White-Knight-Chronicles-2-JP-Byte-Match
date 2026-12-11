@@ -4,54 +4,54 @@
 
 extern "C" {
 
-u32 fn_0028a718(void* self) { return FIELD(u32, self, 116); }
+u32 fn_00291740(void* self) { return FIELD(u32, self, 116); }
 
-u32 fn_0028a720(void* self) { return FIELD(u32, self, 116); }
+u32 fn_00291748(void* self) { return FIELD(u32, self, 116); }
 
-u8 fn_0028a728(void* self) { return FIELD(u8, self, 4176); }
+u8 fn_00291750(void* self) { return FIELD(u8, self, 4176); }
 
-void fn_0028a730(void* self, u8 value) { FIELD(u8, self, 4177) = value; }
+void fn_00291758(void* self, u8 value) { FIELD(u8, self, 4177) = value; }
 
-u8 fn_0028a738(void* self) { return FIELD(u8, self, 4177); }
+u8 fn_00291760(void* self) { return FIELD(u8, self, 4177); }
 
-void fn_0028a740(void) {}
+void fn_00291768(void) {}
 
-int fn_0028a744(void) { return 0; }
+int fn_0029176c(void) { return 0; }
 
-struct unk_0028a74c {
+struct unk_00291774 {
     char pad_0[4];
     u32 f_4;
     u32 f_8;
 };
-void fn_0028a74c(unk_0028a74c* self) { self->f_4 = 0; self->f_8 = 0; }
+void fn_00291774(unk_00291774* self) { self->f_4 = 0; self->f_8 = 0; }
 
-struct unk_0028a75c {
+struct unk_00291784 {
     char pad_0[4];
     u32 f_4;
     u32 f_8;
 };
-void fn_0028a75c(unk_0028a75c* self) { self->f_4 = 0; self->f_8 = 0; }
+void fn_00291784(unk_00291784* self) { self->f_4 = 0; self->f_8 = 0; }
 
-void fn_0028a7b4(void) {}
+void fn_002917dc(void) {}
 
-struct unk_0028a7b8 {
+struct unk_002917e0 {
     u32 f_0;
 };
-void fn_0028a7b8(unk_0028a7b8* self) { self->f_0 = 0; }
+void fn_002917e0(unk_002917e0* self) { self->f_0 = 0; }
 
-struct unk_0028a7c4 {
+struct unk_002917ec {
     u32 f_0;
 };
-void fn_0028a7c4(unk_0028a7c4* self) { self->f_0 = 0; }
+void fn_002917ec(unk_002917ec* self) { self->f_0 = 0; }
 
-void fn_0028a814(void) {}
+void fn_0029183c(void) {}
 
-struct unk_0028a818 {
+struct unk_00291840 {
     char pad_0[4568];
     u8 f_11d8;
     char pad_11d9[23];
     u8 f_11f0;
 };
-void fn_0028a818(unk_0028a818* self) { self->f_11d8 = 0; self->f_11f0 = 0; }
+void fn_00291840(unk_00291840* self) { self->f_11d8 = 0; self->f_11f0 = 0; }
 
 }

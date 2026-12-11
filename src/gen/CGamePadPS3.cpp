@@ -4,15 +4,15 @@
 
 extern "C" {
 
-struct unk_00a43ec4 {
+struct unk_00ae7f74 {
     char pad_0[40];
     u32 f_28;
 };
-void fn_00a43ec4(unk_00a43ec4* self) { self->f_28 = 0; }
+void fn_00ae7f74(unk_00ae7f74* self) { self->f_28 = 0; }
 
-extern char g_00a43ed0[];
-void* fn_00a43ed0(void) { return g_00a43ed0; }
+extern char g_00ae7f80[];
+void* fn_00ae7f80(void) { return g_00ae7f80; }
 
-int fn_00a43ed8(void) { return 255; }
+int fn_00ae7f88(void) { return 255; }
 
 }

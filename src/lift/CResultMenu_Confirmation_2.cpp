@@ -4,37 +4,37 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_00839a9c(int p0, int p1, int p2, int p3, int p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
+static void __attribute__((noinline)) stub_008d5cb0(int p0, int p1, int p2, int p3, int p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
 
-void fn_00839ae4(int a0, int a1, int a2, int a3) {
-    stub_00839a9c((int)(a0), (int)(a1), (int)(a2), (int)(a3), (int)(0));
+void fn_008d5cf8(int a0, int a1, int a2, int a3) {
+    stub_008d5cb0((int)(a0), (int)(a1), (int)(a2), (int)(a3), (int)(0));
 }
 
-void fn_00839aec(int a0, int a1, int a2, int a3) {
-    stub_00839a9c((int)(a0), (int)(a1), (int)(a2), (int)(a3), (int)(1));
+void fn_008d5d00(int a0, int a1, int a2, int a3) {
+    stub_008d5cb0((int)(a0), (int)(a1), (int)(a2), (int)(a3), (int)(1));
 }
 
-void fn_00839af4(int a0, int a1, int a2) {
-    stub_00839a9c((int)(a0), (int)(0), (int)(a1), (int)(a2), (int)(2));
+void fn_008d5d08(int a0, int a1, int a2) {
+    stub_008d5cb0((int)(a0), (int)(0), (int)(a1), (int)(a2), (int)(2));
 }
 
-void fn_00839b08(int a0, int a1, int a2) {
-    stub_00839a9c((int)(a0), (int)(0), (int)(a1), (int)(a2), (int)(3));
+void fn_008d5d1c(int a0, int a1, int a2) {
+    stub_008d5cb0((int)(a0), (int)(0), (int)(a1), (int)(a2), (int)(3));
 }
 
-void fn_00839b1c(int a0, int a1, int a2) {
-    stub_00839a9c((int)(a0), (int)(0), (int)(a1), (int)(a2), (int)(4));
+void fn_008d5d30(int a0, int a1, int a2) {
+    stub_008d5cb0((int)(a0), (int)(0), (int)(a1), (int)(a2), (int)(4));
 }
 
-void fn_00839b30(int a0, int a1, int a2) {
-    stub_00839a9c((int)(a0), (int)(0), (int)(a1), (int)(a2), (int)(5));
+void fn_008d5d44(int a0, int a1, int a2) {
+    stub_008d5cb0((int)(a0), (int)(0), (int)(a1), (int)(a2), (int)(5));
 }
 
-struct unk_00839c4c_a0 {
+struct unk_008d5e60_a0 {
     char pad_0[2448];
     u32 f_990;
 };
-int fn_00839c4c(unk_00839c4c_a0* a0) {
+int fn_008d5e60(unk_008d5e60_a0* a0) {
     return (int)((int)((u32)(-(int)((u32)(a0->f_990) & 0x300)) >> 31));
 }
 

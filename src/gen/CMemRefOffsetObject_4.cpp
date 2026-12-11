@@ -4,22 +4,7 @@
 
 extern "C" {
 
-int fn_008a1c48(void) { return 1; }
-
-void fn_008a1c50(void) {}
-
-int fn_008a1c54(void) { return 0; }
-
-int fn_008a1c5c(void) { return 0; }
-
-int fn_008a1c64(void) { return 1; }
-
-int fn_008a1c6c(void) { return 0; }
-
-int fn_008a1c74(void) { return 0; }
-
-int fn_008a1c7c(void) { return 0; }
-
-void fn_008a1c84(void) {}
+extern char g_00c4640c[];
+void fn_00c4640c(void* self) { FIELD(void*, self, 0) = g_00c4640c; }
 
 }

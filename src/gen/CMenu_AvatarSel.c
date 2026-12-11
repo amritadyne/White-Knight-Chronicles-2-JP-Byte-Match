@@ -2,11 +2,11 @@
  * from unit CMenu_AvatarSel. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0074fd2c, not yet decompiled. */
-static void __attribute__((noinline)) stub_0074fd2c(int a0, u16 a1)
+/* Placeholder for the callee at 0x007d1b80, not yet decompiled. */
+static void __attribute__((noinline)) stub_007d1b80(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0074fdd4(void) { stub_0074fd2c(0, 65535); }
+void fn_007d1c28(void) { stub_007d1b80(0, 65535); }
 
-void fn_0074fde4(void) { stub_0074fd2c(1, 65535); }
+void fn_007d1c38(void) { stub_007d1b80(1, 65535); }
 

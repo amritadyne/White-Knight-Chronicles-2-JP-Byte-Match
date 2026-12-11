@@ -2,9 +2,9 @@
  * from unit hkMemoryMeshShape. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00ccd98c, not yet decompiled. */
-static void __attribute__((noinline)) stub_00ccd98c(int a0, u16 a1)
+/* Placeholder for the callee at 0x00d74aec, not yet decompiled. */
+static void __attribute__((noinline)) stub_00d74aec(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00ccda50(void) { stub_00ccd98c(1, 65535); }
+void fn_00d74bb0(void) { stub_00d74aec(1, 65535); }
 

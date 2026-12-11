@@ -4,86 +4,51 @@
 
 extern "C" {
 
-void fn_00046230(void*);
-void fn_0004df80(void*, u32, u32, int, int);
-int fn_00053018(void*, u32, u32);
-int fn_00685da4(u32);
-void fn_00b1ee80(void*, int, int);
-void fn_00b1f140(void*, void*);
+void fn_00046278(void*);
+int fn_006abce0(u32);
+void fn_00bc2f30(void*, int, int);
+void fn_00bc31f0(void*, void*);
 
-struct unk_006fb98c_a0 {
+struct unk_00730a00_a0 {
     char pad_0[116];
     u32 f_74;
 };
-void* fn_006fb98c(unk_006fb98c_a0* a0) {
+void* fn_00730a00(unk_00730a00_a0* a0) {
     return (void*)((char*)((char*)a0 + (int)((int)(a0->f_74) * 76)) + 40);
 }
 
-struct unk_006fba8c_a0 {
+struct unk_00730b00_a0 {
     char pad_0[692];
     u8 f_2b4;
 };
-void fn_006fba8c(unk_006fba8c_a0* a0, void* a1) {
-    fn_00b1ee80((void*)((&a0->f_2b4)), (int)(0), (int)(256));
-    fn_00b1f140((void*)((&a0->f_2b4)), (void*)(a1));
+void fn_00730b00(unk_00730b00_a0* a0, void* a1) {
+    fn_00bc2f30((void*)((&a0->f_2b4)), (int)(0), (int)(256));
+    fn_00bc31f0((void*)((&a0->f_2b4)), (void*)(a1));
 }
 
-struct unk_006fbae8_a0 {
+struct unk_00730b5c_a0 {
     char pad_0[40];
     u8 f_28;
 };
-void fn_006fbae8(unk_006fbae8_a0* a0) {
-    fn_00046230((void*)((&a0->f_28)));
+void fn_00730b5c(unk_00730b5c_a0* a0) {
+    fn_00046278((void*)((&a0->f_28)));
     FIELD(u8, (&a0->f_28), 72) = (u8)(0);
 }
 
-struct unk_006fbc30_a0 {
+struct unk_00730ca4_a0 {
     char pad_0[36];
     u32 f_24;
 };
-struct unk_006fbc30_a1 {
+struct unk_00730ca4_a1 {
     u8 f_0;
 };
-int fn_006fbc30(unk_006fbc30_a0* a0, unk_006fbc30_a1* a1) {
+int fn_00730ca4(unk_00730ca4_a0* a0, unk_00730ca4_a1* a1) {
     int t0;
-    t0 = fn_00685da4((u32)(a0->f_24));
+    t0 = fn_006abce0((u32)(a0->f_24));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         a1->f_0 = (u8)(1);
     }
     return (int)(1);
-}
-
-struct unk_006fbc88_a0 {
-    char pad_0[664];
-    u32 f_298;
-};
-struct unk_006fbc88_a2 {
-    char pad_0[404];
-    u32 f_194;
-};
-int fn_006fbc88(unk_006fbc88_a0* a0, int a1, unk_006fbc88_a2* a2) {
-    fn_0004df80((void*)(a2), (u32)(a2->f_194), (u32)(a0->f_298), (int)(1), (int)(1));
-    return (int)(3);
-}
-
-struct unk_006fbcc8_a0 {
-    char pad_0[124];
-    u32 f_7c;
-};
-struct unk_006fbcc8_a1 {
-    char pad_0[404];
-    u32 f_194;
-};
-int fn_006fbcc8(unk_006fbcc8_a0* a0, unk_006fbcc8_a1* a1) {
-    int t0;
-    int v0;
-    if ((int)(a1) != (int)(0)) {
-        t0 = fn_00053018((void*)(a1), (u32)(a1->f_194), (u32)(a0->f_7c));
-        v0 = (int)(1);
-    } else {
-        v0 = (int)(0);
-    }
-    return (int)(v0);
 }
 
 }

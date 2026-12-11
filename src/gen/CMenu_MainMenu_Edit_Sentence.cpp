@@ -2,20 +2,24 @@
 // shape, from unit CMenu_MainMenu_Edit_Sentence. Each one compiles to the original bytes.
 #include "wkc2.h"
 
+struct gen_base_006079fc { virtual ~gen_base_006079fc() {} };
+struct gen_006079fc : gen_base_006079fc { virtual ~gen_006079fc(); };
+gen_006079fc::~gen_006079fc() {}
+
 extern "C" {
 
-int fn_005e88e8(void) { return 1; }
+int fn_00607114(void) { return 1; }
 
-int fn_005e88f0(void) { return 1; }
+int fn_0060711c(void) { return 1; }
 
-int fn_005e88f8(void) { return 1; }
+int fn_00607124(void) { return 1; }
 
-void* fn_005e8900(void* self) { return (char*)self + 40; }
+void* fn_0060712c(void* self) { return (char*)self + 40; }
 
-int fn_005e890c(void) { return 1; }
+int fn_00607138(void) { return 1; }
 
-int fn_005e8914(void) { return 1; }
+int fn_00607140(void) { return 1; }
 
-void fn_005e8938(void) {}
+void fn_00607164(void) {}
 
 }

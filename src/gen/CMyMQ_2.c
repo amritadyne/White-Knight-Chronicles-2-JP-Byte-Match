@@ -2,11 +2,11 @@
  * from unit CMyMQ_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x000bf1ec, not yet decompiled. */
-static void __attribute__((noinline)) stub_000bf1ec(int a0, u16 a1)
+/* Placeholder for the callee at 0x000bf600, not yet decompiled. */
+static void __attribute__((noinline)) stub_000bf600(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_000bf294(void) { stub_000bf1ec(0, 65535); }
+void fn_000bf6a8(void) { stub_000bf600(0, 65535); }
 
-void fn_000bf2a4(void) { stub_000bf1ec(1, 65535); }
+void fn_000bf6b8(void) { stub_000bf600(1, 65535); }
 

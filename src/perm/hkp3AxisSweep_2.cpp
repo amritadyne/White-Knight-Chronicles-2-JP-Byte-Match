@@ -5,8 +5,8 @@
 extern "C" {
 
 
-struct unk_00de1fa8_g4f78;
-struct unk_00de1fa8_g4f78 {
+struct unk_00e89108_g6844;
+struct unk_00e89108_g6844 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
@@ -14,8 +14,8 @@ struct unk_00de1fa8_g4f78 {
     u32 f_10;
     u32 f_14;
 };
-extern unk_00de1fa8_g4f78 g_00de1fa8_0;
-void fn_00de1fa8(int a0, int a1) {
+extern unk_00e89108_g6844 g_00e89108_0;
+void fn_00e89108(int a0, int a1) {
     if (!((int)(a0) != (int)(1))) {
     } else {
         return;
@@ -23,12 +23,12 @@ void fn_00de1fa8(int a0, int a1) {
     if ((int)(a1) != (int)(65535)) {
         return;
     }
-    (&g_00de1fa8_0)->f_0 = (u32)(8);
-    (&g_00de1fa8_0)->f_4 = (u32)(10);
-    (&g_00de1fa8_0)->f_8 = (u32)(0);
-    (&g_00de1fa8_0)->f_c = (u32)(4);
-    (&g_00de1fa8_0)->f_10 = (u32)(2);
-    (&g_00de1fa8_0)->f_14 = (u32)(6);
+    (&g_00e89108_0)->f_0 = (u32)(8);
+    (&g_00e89108_0)->f_4 = (u32)(10);
+    (&g_00e89108_0)->f_8 = (u32)(0);
+    (&g_00e89108_0)->f_c = (u32)(4);
+    (&g_00e89108_0)->f_10 = (u32)(2);
+    (&g_00e89108_0)->f_14 = (u32)(6);
 }
 
 }

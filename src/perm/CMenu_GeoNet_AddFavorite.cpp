@@ -5,19 +5,19 @@
 extern "C" {
 
 
-struct unk_00733e30_a0 {
-    char pad_0[44];
-    u8 f_2c;
+struct unk_0076a7c0_a0 {
+    char pad_0[48];
+    u8 f_30;
 };
-void fn_00733e30(unk_00733e30_a0* a0, int a1) {
+void fn_0076a7c0(unk_0076a7c0_a0* a0, int a1) {
     int v0;
     if ((int)(a1) <= (int)(11)) {
         v0 = (int)(a1 + 1);
     } else {
         v0 = (int)(a1);
     }
-    FIELD(u16, (&a0->f_2c), 58) = (u16)(v0);
-    FIELD(u16, (&a0->f_2c), 62) = (u16)(v0);
+    FIELD(u16, (&a0->f_30), 58) = (u16)(v0);
+    FIELD(u16, (&a0->f_30), 62) = (u16)(v0);
     return;
 }
 

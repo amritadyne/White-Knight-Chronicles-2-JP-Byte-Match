@@ -4,15 +4,15 @@
 
 extern "C" {
 
-void fn_00a4fe6c(u32, int, int);
+void fn_00af3f1c(u32, int, int);
 
-struct unk_00a487e8_gm1e00;
-struct unk_00a487e8_gm1e00 {
+struct unk_00aec898_gm534;
+struct unk_00aec898_gm534 {
     u32 f_0;
 };
-extern unk_00a487e8_gm1e00 g_00a487e8_0;
-void fn_00a487e8(int a0, int a1, int a2) {
-    fn_00a4fe6c((u32)((&g_00a487e8_0)->f_0), (int)(a1), (int)(a2));
+extern unk_00aec898_gm534 g_00aec898_0;
+void fn_00aec898(int a0, int a1, int a2) {
+    fn_00af3f1c((u32)((&g_00aec898_0)->f_0), (int)(a1), (int)(a2));
 }
 
 }

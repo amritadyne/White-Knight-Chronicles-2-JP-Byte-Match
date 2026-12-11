@@ -4,36 +4,36 @@
 
 extern "C" {
 
-void* fn_0009665c(void);
-static void __attribute__((noinline)) stub_00352498(void* p0, void* p1, void* p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
-void* fn_004563f8(void*);
-void* fn_00456400(void*);
-void* fn_00456428(void*);
-void* fn_00456430(void*);
-void fn_00b1f950(void*);
-int fn_00b1f970(void*);
+void* fn_00096b70(void);
+static void __attribute__((noinline)) stub_00361e58(void* p0, void* p1, void* p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+void* fn_00470d38(void*);
+void* fn_00470d40(void*);
+void* fn_00470d68(void*);
+void* fn_00470d70(void*);
+void fn_00bc3a20(void*);
+int fn_00bc3a40(void*);
 
-struct unk_003526ac_gm1980;
-struct unk_003526ac_gm1980_0;
-struct unk_003526ac_gm1980_0_6c;
-struct unk_003526ac_gm1980_0_6c_8;
-struct unk_003526ac_gm1980 {
-    unk_003526ac_gm1980_0* f_0;
+struct unk_0036206c_gm1820;
+struct unk_0036206c_gm1820_0;
+struct unk_0036206c_gm1820_0_6c;
+struct unk_0036206c_gm1820_0_6c_8;
+struct unk_0036206c_gm1820 {
+    unk_0036206c_gm1820_0* f_0;
 };
-struct unk_003526ac_gm1980_0 {
+struct unk_0036206c_gm1820_0 {
     char pad_0[108];
-    unk_003526ac_gm1980_0_6c* f_6c;
+    unk_0036206c_gm1820_0_6c* f_6c;
 };
-struct unk_003526ac_gm1980_0_6c {
+struct unk_0036206c_gm1820_0_6c {
     char pad_0[8];
-    unk_003526ac_gm1980_0_6c_8* f_8;
+    unk_0036206c_gm1820_0_6c_8* f_8;
 };
-struct unk_003526ac_gm1980_0_6c_8 {
+struct unk_0036206c_gm1820_0_6c_8 {
     char pad_0[36];
     u32 f_24;
 };
-extern unk_003526ac_gm1980 g_003526ac_0;
-void fn_003526ac(void* a0) {
+extern unk_0036206c_gm1820 g_0036206c_0;
+void fn_0036206c(void* a0) {
     void* t0;
     void* t2;
     void* t3;
@@ -42,17 +42,17 @@ void fn_003526ac(void* a0) {
     int t8;
     u32 v0;
     int v1;
-    v0 = (u32)((&g_003526ac_0)->f_0->f_6c->f_8->f_24);
-    t0 = fn_0009665c();
+    v0 = (u32)((&g_0036206c_0)->f_0->f_6c->f_8->f_24);
+    t0 = fn_00096b70();
     if ((int)(t0) != (int)(0)) {
-        fn_00b1f950((void*)(t0));
-        t2 = fn_00456400((void*)(v0));
-        t3 = fn_004563f8((void*)(v0));
-        stub_00352498((void*)(a0), (void*)(t2), (void*)(t3));
-        t5 = fn_00456430((void*)(v0));
-        t6 = fn_00456428((void*)(v0));
-        stub_00352498((void*)(a0), (void*)(t5), (void*)(t6));
-        t8 = fn_00b1f970((void*)(t0));
+        fn_00bc3a20((void*)(t0));
+        t2 = fn_00470d40((void*)(v0));
+        t3 = fn_00470d38((void*)(v0));
+        stub_00361e58((void*)(a0), (void*)(t2), (void*)(t3));
+        t5 = fn_00470d70((void*)(v0));
+        t6 = fn_00470d68((void*)(v0));
+        stub_00361e58((void*)(a0), (void*)(t5), (void*)(t6));
+        t8 = fn_00bc3a40((void*)(t0));
         v1 = (int)(t8);
     } else {
         v1 = (int)(t0);

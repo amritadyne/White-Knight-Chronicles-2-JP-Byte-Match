@@ -5,19 +5,19 @@
 extern "C" {
 
 
-struct unk_00e2c9e8_g54cc;
-struct unk_00e2c9e8_g54cc {
+struct unk_00ed1d70_g6d7c;
+struct unk_00ed1d70_g6d7c {
     u8 f_0;
 };
-extern unk_00e2c9e8_g54cc g_00e2c9e8_0;
-void fn_00e2c9e8(int a0, int a1) {
+extern unk_00ed1d70_g6d7c g_00ed1d70_0;
+void fn_00ed1d70(int a0, int a1) {
     if ((int)(a0) != (int)(1)) {
         return;
     }
     if ((int)(a1) != (int)(65535)) {
         return;
     }
-    (&g_00e2c9e8_0)->f_0 = (u8)(0);
+    (&g_00ed1d70_0)->f_0 = (u8)(0);
 }
 
 }

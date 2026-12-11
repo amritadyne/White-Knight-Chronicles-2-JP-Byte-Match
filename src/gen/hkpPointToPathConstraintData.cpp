@@ -2,33 +2,33 @@
 // shape, from unit hkpPointToPathConstraintData. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00d455ec { virtual ~gen_base_00d455ec() {} };
-struct gen_00d455ec : gen_base_00d455ec { virtual ~gen_00d455ec(); };
-gen_00d455ec::~gen_00d455ec() {}
+struct gen_base_00dec74c { virtual ~gen_base_00dec74c() {} };
+struct gen_00dec74c : gen_base_00dec74c { virtual ~gen_00dec74c(); };
+gen_00dec74c::~gen_00dec74c() {}
 
 extern "C" {
 
-extern char g_00d452cc[];
-void* fn_00d452cc(void) { return g_00d452cc; }
+extern char g_00dec42c[];
+void* fn_00dec42c(void) { return g_00dec42c; }
 
-void fn_00d45424(void) {}
+void fn_00dec584(void) {}
 
-void fn_00d45428(void) {}
+void fn_00dec588(void) {}
 
-extern char g_00d4542c[];
-void* fn_00d4542c(void) { return g_00d4542c; }
+extern char g_00dec58c[];
+void* fn_00dec58c(void) { return g_00dec58c; }
 
-extern char g_00d45478[];
-void* fn_00d45478(void) { return g_00d45478; }
+extern char g_00dec5d8[];
+void* fn_00dec5d8(void) { return g_00dec5d8; }
 
-void fn_00d455f8(void) {}
+void fn_00dec758(void) {}
 
-void fn_00d455fc(void) {}
+void fn_00dec75c(void) {}
 
-extern char g_00d45600[];
-void* fn_00d45600(void) { return g_00d45600; }
+extern char g_00dec760[];
+void* fn_00dec760(void) { return g_00dec760; }
 
-extern char g_00d4564c[];
-void* fn_00d4564c(void) { return g_00d4564c; }
+extern char g_00dec7ac[];
+void* fn_00dec7ac(void) { return g_00dec7ac; }
 
 }

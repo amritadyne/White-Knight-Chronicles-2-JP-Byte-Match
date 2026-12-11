@@ -5,13 +5,13 @@
 extern "C" {
 
 
-struct unk_001a4a3c_a0 {
+struct unk_001aad68_a0 {
     char pad_0[244];
     u32 f_f4;
     char pad_f8[4];
     u32 f_fc;
 };
-void* fn_001a4a3c(unk_001a4a3c_a0* a0) {
+void* fn_001aad68(unk_001aad68_a0* a0) {
     if (*(void**)&(a0->f_f4) != 0) {
         return (void*)(a0->f_f4 + 140);
     }

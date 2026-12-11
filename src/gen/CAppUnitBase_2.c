@@ -2,75 +2,75 @@
  * from unit CAppUnitBase_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00919ad4, not yet decompiled. */
-static void __attribute__((noinline)) stub_00919ad4(int a0, u16 a1)
+/* Placeholder for the callee at 0x009bdb58, not yet decompiled. */
+static void __attribute__((noinline)) stub_009bdb58(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00919b9c, not yet decompiled. */
-static void __attribute__((noinline)) stub_00919b9c(int a0, u16 a1)
+/* Placeholder for the callee at 0x009bdc20, not yet decompiled. */
+static void __attribute__((noinline)) stub_009bdc20(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00919c64, not yet decompiled. */
-static void __attribute__((noinline)) stub_00919c64(int a0, u16 a1)
+/* Placeholder for the callee at 0x009bdce8, not yet decompiled. */
+static void __attribute__((noinline)) stub_009bdce8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00919d2c, not yet decompiled. */
-static void __attribute__((noinline)) stub_00919d2c(int a0, u16 a1)
+/* Placeholder for the callee at 0x009bddb0, not yet decompiled. */
+static void __attribute__((noinline)) stub_009bddb0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00919df4, not yet decompiled. */
-static void __attribute__((noinline)) stub_00919df4(int a0, u16 a1)
+/* Placeholder for the callee at 0x009bde78, not yet decompiled. */
+static void __attribute__((noinline)) stub_009bde78(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00919ebc, not yet decompiled. */
-static void __attribute__((noinline)) stub_00919ebc(int a0, u16 a1)
+/* Placeholder for the callee at 0x009bdf40, not yet decompiled. */
+static void __attribute__((noinline)) stub_009bdf40(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00919f84, not yet decompiled. */
-static void __attribute__((noinline)) stub_00919f84(int a0, u16 a1)
+/* Placeholder for the callee at 0x009be008, not yet decompiled. */
+static void __attribute__((noinline)) stub_009be008(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x0091a04c, not yet decompiled. */
-static void __attribute__((noinline)) stub_0091a04c(int a0, u16 a1)
+/* Placeholder for the callee at 0x009be0d0, not yet decompiled. */
+static void __attribute__((noinline)) stub_009be0d0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x0091a120, not yet decompiled. */
-static void __attribute__((noinline)) stub_0091a120(int a0, u16 a1)
+/* Placeholder for the callee at 0x009be1a4, not yet decompiled. */
+static void __attribute__((noinline)) stub_009be1a4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00919b7c(void) { stub_00919ad4(0, 65535); }
+void fn_009bdc00(void) { stub_009bdb58(0, 65535); }
 
-void fn_00919b8c(void) { stub_00919ad4(1, 65535); }
+void fn_009bdc10(void) { stub_009bdb58(1, 65535); }
 
-void fn_00919c44(void) { stub_00919b9c(0, 65535); }
+void fn_009bdcc8(void) { stub_009bdc20(0, 65535); }
 
-void fn_00919c54(void) { stub_00919b9c(1, 65535); }
+void fn_009bdcd8(void) { stub_009bdc20(1, 65535); }
 
-void fn_00919d0c(void) { stub_00919c64(0, 65535); }
+void fn_009bdd90(void) { stub_009bdce8(0, 65535); }
 
-void fn_00919d1c(void) { stub_00919c64(1, 65535); }
+void fn_009bdda0(void) { stub_009bdce8(1, 65535); }
 
-void fn_00919dd4(void) { stub_00919d2c(0, 65535); }
+void fn_009bde58(void) { stub_009bddb0(0, 65535); }
 
-void fn_00919de4(void) { stub_00919d2c(1, 65535); }
+void fn_009bde68(void) { stub_009bddb0(1, 65535); }
 
-void fn_00919e9c(void) { stub_00919df4(0, 65535); }
+void fn_009bdf20(void) { stub_009bde78(0, 65535); }
 
-void fn_00919eac(void) { stub_00919df4(1, 65535); }
+void fn_009bdf30(void) { stub_009bde78(1, 65535); }
 
-void fn_00919f64(void) { stub_00919ebc(0, 65535); }
+void fn_009bdfe8(void) { stub_009bdf40(0, 65535); }
 
-void fn_00919f74(void) { stub_00919ebc(1, 65535); }
+void fn_009bdff8(void) { stub_009bdf40(1, 65535); }
 
-void fn_0091a02c(void) { stub_00919f84(0, 65535); }
+void fn_009be0b0(void) { stub_009be008(0, 65535); }
 
-void fn_0091a03c(void) { stub_00919f84(1, 65535); }
+void fn_009be0c0(void) { stub_009be008(1, 65535); }
 
-void fn_0091a0f4(void) { stub_0091a04c(0, 65535); }
+void fn_009be178(void) { stub_009be0d0(0, 65535); }
 
-void fn_0091a104(void) { stub_0091a04c(1, 65535); }
+void fn_009be188(void) { stub_009be0d0(1, 65535); }
 
-void fn_0091a1c8(void) { stub_0091a120(0, 65535); }
+void fn_009be24c(void) { stub_009be1a4(0, 65535); }
 
-void fn_0091a1d8(void) { stub_0091a120(1, 65535); }
+void fn_009be25c(void) { stub_009be1a4(1, 65535); }
 

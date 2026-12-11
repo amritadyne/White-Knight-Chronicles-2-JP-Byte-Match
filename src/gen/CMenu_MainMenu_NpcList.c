@@ -2,11 +2,11 @@
  * from unit CMenu_MainMenu_NpcList. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00631668, not yet decompiled. */
-static void __attribute__((noinline)) stub_00631668(int a0, u16 a1)
+/* Placeholder for the callee at 0x00654a54, not yet decompiled. */
+static void __attribute__((noinline)) stub_00654a54(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00631710(void) { stub_00631668(0, 65535); }
+void fn_00654afc(void) { stub_00654a54(0, 65535); }
 
-void fn_00631720(void) { stub_00631668(1, 65535); }
+void fn_00654b0c(void) { stub_00654a54(1, 65535); }
 

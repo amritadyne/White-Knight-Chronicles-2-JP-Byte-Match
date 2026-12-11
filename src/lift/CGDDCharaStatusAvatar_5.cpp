@@ -4,13 +4,13 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_003938a0(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_003a63c4(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 
-int fn_00393a30(void* a0, void* a1) {
+int fn_003a6554(void* a0, void* a1) {
     int t0;
     int v0;
     if ((int)(a1) != (int)(0)) {
-        t0 = stub_003938a0((void*)(a0), (void*)(a1));
+        t0 = stub_003a63c4((void*)(a0), (void*)(a1));
         v0 = (int)((u32)(t0) & 0xff);
     } else {
         v0 = (int)(0);

@@ -4,8 +4,8 @@
 
 extern "C" {
 
-int fn_007580cc(void) { return 0; }
+int fn_007da264(void) { return 0; }
 
-int fn_007580d4(void) { return 0; }
+int fn_007da26c(void) { return 0; }
 
 }

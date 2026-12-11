@@ -5,12 +5,12 @@
 extern "C" {
 
 
-struct unk_0091c15c_a0 {
+struct unk_009c020c_a0 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
 };
-int fn_0091c15c(unk_0091c15c_a0* a0) {
+int fn_009c020c(unk_009c020c_a0* a0) {
     int v1;
     if (!((int)(a0->f_8) >= (int)(a0->f_4 + 1))) {
         v1 = (int)(0);

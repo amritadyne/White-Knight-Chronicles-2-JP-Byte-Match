@@ -2,9 +2,9 @@
 // shape, from unit IFileInput. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00bb8528 { virtual ~gen_base_00bb8528() {} };
-struct gen_00bb8528 : gen_base_00bb8528 { virtual ~gen_00bb8528(); };
-gen_00bb8528::~gen_00bb8528() {}
+struct gen_base_00c5f688 { virtual ~gen_base_00c5f688() {} };
+struct gen_00c5f688 : gen_base_00c5f688 { virtual ~gen_00c5f688(); };
+gen_00c5f688::~gen_00c5f688() {}
 
 extern "C" {
 

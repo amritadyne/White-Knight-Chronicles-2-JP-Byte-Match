@@ -5,15 +5,15 @@
 extern "C" {
 
 
-int fn_007c39c0(int a0, int a1, int a2) {
+int fn_00850fe8(int a0, int a1, int a2) {
     return (int)(((u32)((int)(-__builtin_abs((int)(a2))) >> 31) & 0xfffffffc) + 5);
 }
 
-struct unk_007c39e0_a0 {
+struct unk_00851008_a0 {
     char pad_0[192];
     u32 f_c0;
 };
-void* fn_007c39e0(unk_007c39e0_a0* a0) {
+void* fn_00851008(unk_00851008_a0* a0) {
     return (void*)((char*)((char*)a0 + (int)((int)(a0->f_c0) * 76)) + 40);
 }
 

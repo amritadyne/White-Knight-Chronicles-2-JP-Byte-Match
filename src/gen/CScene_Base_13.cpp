@@ -2,30 +2,10 @@
 // shape, from unit CScene_Base_13. Each one compiles to the original bytes.
 #include "wkc2.h"
 
+struct gen_base_00330cac { virtual ~gen_base_00330cac() {} };
+struct gen_00330cac : gen_base_00330cac { virtual ~gen_00330cac(); };
+gen_00330cac::~gen_00330cac() {}
+
 extern "C" {
-
-void fn_00b77f34(void) {}
-
-void fn_00b77f38(void) {}
-
-void fn_00b77f3c(void) {}
-
-void fn_00b77f40(void) {}
-
-int fn_00b77f44(void) { return 0; }
-
-void fn_00b77f74(void) {}
-
-int fn_00b77f78(void) { return 0; }
-
-int fn_00b77f80(void) { return 0; }
-
-int fn_00b77f88(void) { return 0; }
-
-int fn_00b77f90(void) { return 0; }
-
-int fn_00b77f98(void) { return 0; }
-
-int fn_00b77fa0(void) { return 0; }
 
 }

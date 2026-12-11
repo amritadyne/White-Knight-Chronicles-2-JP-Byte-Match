@@ -4,37 +4,37 @@
 
 extern "C" {
 
-void fn_00be3aa4(void*, void*);
+void fn_00c8ac04(void*, void*);
 
-struct unk_00d52e98_a0 {
+struct unk_00df9ff8_a0 {
     char pad_0[16];
     vec f_10;
     u8 f_20;
 };
-struct unk_00d52e98_a1 {
+struct unk_00df9ff8_a1 {
     char pad_0[48];
     vec f_30;
 };
-void fn_00d52e98(unk_00d52e98_a0* a0, unk_00d52e98_a1* a1) {
+void fn_00df9ff8(unk_00df9ff8_a0* a0, unk_00df9ff8_a1* a1) {
     a0->f_10 = a1->f_30;
-    fn_00be3aa4((void*)((&a0->f_20)), (void*)(a1));
+    fn_00c8ac04((void*)((&a0->f_20)), (void*)(a1));
 }
 
-struct unk_00d52ed8_a0 {
+struct unk_00dfa038_a0 {
     char pad_0[80];
     u8 f_50;
     char pad_51[47];
     vec f_80;
     float f_90;
 };
-struct unk_00d52ed8_a1 {
+struct unk_00dfa038_a1 {
     char pad_0[4];
     float f_4;
     char pad_8[8];
     vec f_10;
     u8 f_20;
 };
-void fn_00d52ed8(unk_00d52ed8_a0* a0, unk_00d52ed8_a1* a1) {
+void fn_00dfa038(unk_00dfa038_a0* a0, unk_00dfa038_a1* a1) {
     a0->f_90 = a1->f_4;
     FIELD(vec, (&a0->f_50), 0) = FIELD(vec, (&a1->f_20), 0);
     FIELD(vec, (&a0->f_50), 16) = FIELD(vec, (&a1->f_20), 16);

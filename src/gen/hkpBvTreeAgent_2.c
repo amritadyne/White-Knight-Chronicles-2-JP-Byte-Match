@@ -2,9 +2,9 @@
  * from unit hkpBvTreeAgent_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00cfe048, not yet decompiled. */
-static void __attribute__((noinline)) stub_00cfe048(int a0, u16 a1)
+/* Placeholder for the callee at 0x00da51a8, not yet decompiled. */
+static void __attribute__((noinline)) stub_00da51a8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00cfe078(void) { stub_00cfe048(1, 65535); }
+void fn_00da51d8(void) { stub_00da51a8(1, 65535); }
 

@@ -5,7 +5,7 @@
 extern "C" {
 
 
-u8 fn_00aa4660(int a0) {
+u8 fn_00b48710(int a0) {
     return (u8)((u8)(a0 + -1));
 }
 

@@ -4,14 +4,14 @@
 
 extern "C" {
 
-int fn_00afcf1c(void*);
-void fn_00b03e50(void*);
-int fn_00b097c4(int);
+int fn_00ba0fcc(void*);
+void fn_00ba7f00(void*);
+int fn_00bad874(int);
 
-struct unk_00b191ec_a0 {
+struct unk_00bbd29c_a0 {
     u32 f_0;
 };
-void fn_00b191ec(unk_00b191ec_a0* a0) {
+void fn_00bbd29c(unk_00bbd29c_a0* a0) {
     int t1;
     u32 v11;
     u32 v12;
@@ -20,28 +20,28 @@ void fn_00b191ec(unk_00b191ec_a0* a0) {
             v11 = (u32)(a0->f_0);
             do {
                 v12 = (u32)(FIELD(u32, v11, 16));
-                fn_00b03e50((void*)((char*)v11 + 48));
+                fn_00ba7f00((void*)((char*)v11 + 48));
                 v11 = (u32)(v12);
             } while ((int)(v11) != (int)(0));
         }
-        t1 = fn_00afcf1c((void*)(a0));
+        t1 = fn_00ba0fcc((void*)(a0));
     }
 }
 
-struct unk_00b19340_gm7250;
-struct unk_00b19340_gm7250 {
+struct unk_00bbd3f0_gm596c;
+struct unk_00bbd3f0_gm596c {
     u32 f_0;
     u8 f_4;
 };
-extern unk_00b19340_gm7250 g_00b19340_0;
-void fn_00b19340(void) {
+extern unk_00bbd3f0_gm596c g_00bbd3f0_0;
+void fn_00bbd3f0(void) {
     int t0;
     int v0;
-    if ((int)((&g_00b19340_0)->f_4) != (int)(0)) {
-        t0 = fn_00b097c4((int)((int)(&g_00b19340_0)->f_0));
+    if ((int)((&g_00bbd3f0_0)->f_4) != (int)(0)) {
+        t0 = fn_00bad874((int)((int)(&g_00bbd3f0_0)->f_0));
         v0 = (int)(t0);
     } else {
-        v0 = (int)((&g_00b19340_0));
+        v0 = (int)((&g_00bbd3f0_0));
     }
     return;
 }

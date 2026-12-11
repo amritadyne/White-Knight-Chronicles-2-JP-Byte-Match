@@ -5,17 +5,17 @@
 extern "C" {
 
 
-struct unk_0067a7c0_a0_24;
-struct unk_0067a7c0_a0_24 {
-    char pad_0[3940];
-    u32 f_f64;
+struct unk_006a0240_a0_24;
+struct unk_006a0240_a0_24 {
+    char pad_0[4324];
+    u32 f_10e4;
 };
-struct unk_0067a7c0_a0 {
+struct unk_006a0240_a0 {
     char pad_0[36];
-    unk_0067a7c0_a0_24* f_24;
+    unk_006a0240_a0_24* f_24;
 };
-int fn_0067a7c0(unk_0067a7c0_a0* a0) {
-    a0->f_24->f_f64 = (u32)(4);
+int fn_006a0240(unk_006a0240_a0* a0) {
+    a0->f_24->f_10e4 = (u32)(4);
     return (int)(5);
 }
 

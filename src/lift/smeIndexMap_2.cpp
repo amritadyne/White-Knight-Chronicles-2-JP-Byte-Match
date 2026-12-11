@@ -4,31 +4,31 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_00201878(float p0, float p1, float p2, float p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
-static void __attribute__((noinline)) stub_00201a04(int p0) { __asm__ volatile ("" : : "r"(p0)); }
-static int __attribute__((noinline)) stub_00201ad0(int p0, u32 p1, u32 p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+static int __attribute__((noinline)) stub_00207cc0(float p0, float p1, float p2, float p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+static void __attribute__((noinline)) stub_00207e4c(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_00207f18(int p0, u32 p1, u32 p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 
-u8 fn_00201904(float f0, float f1, float f2) {
+u8 fn_00207d4c(float f0, float f1, float f2) {
     int t0;
-    t0 = stub_00201878((float)(f0), (float)(f1), (float)(f2), (float)(f2));
+    t0 = stub_00207cc0((float)(f0), (float)(f1), (float)(f2), (float)(f2));
     return (u8)((u8)t0);
 }
 
-void fn_00201a8c(int a0) {
-    stub_00201a04((int)(a0));
+void fn_00207ed4(int a0) {
+    stub_00207e4c((int)(a0));
 }
 
-void fn_00201a90(int a0) {
-    stub_00201a04((int)(a0));
+void fn_00207ed8(int a0) {
+    stub_00207e4c((int)(a0));
 }
 
-struct unk_00201bb0_a1 {
+struct unk_00207ff8_a1 {
     u32 f_0;
     u32 f_4;
 };
-u8 fn_00201bb0(int a0, unk_00201bb0_a1* a1) {
+u8 fn_00207ff8(int a0, unk_00207ff8_a1* a1) {
     int t0;
-    t0 = stub_00201ad0((int)(a0), (u32)(a1->f_0), (u32)(a1->f_4));
+    t0 = stub_00207f18((int)(a0), (u32)(a1->f_0), (u32)(a1->f_4));
     return (u8)((u8)t0);
 }
 

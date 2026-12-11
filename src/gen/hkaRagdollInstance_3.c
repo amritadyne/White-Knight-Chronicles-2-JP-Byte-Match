@@ -2,9 +2,9 @@
  * from unit hkaRagdollInstance_3. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00f23d5c, not yet decompiled. */
-static void __attribute__((noinline)) stub_00f23d5c(int a0, u16 a1)
+/* Placeholder for the callee at 0x00fcaebc, not yet decompiled. */
+static void __attribute__((noinline)) stub_00fcaebc(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00f23e20(void) { stub_00f23d5c(1, 65535); }
+void fn_00fcaf80(void) { stub_00fcaebc(1, 65535); }
 

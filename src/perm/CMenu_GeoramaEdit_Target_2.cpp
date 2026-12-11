@@ -4,20 +4,20 @@
 
 extern "C" {
 
-int fn_0085bec4(u32);
+int fn_008fc370(u32);
 
-struct unk_00880afc_a0 {
+struct unk_009216f4_a0 {
     char pad_0[36];
     u32 f_24;
     char pad_28[116];
     u32 f_9c;
 };
-int fn_00880afc(unk_00880afc_a0* a0) {
+int fn_009216f4(unk_009216f4_a0* a0) {
     int t0;
     if (*(void**)&(a0->f_9c) != 0) {
         return (int)(1);
     }
-    t0 = fn_0085bec4((u32)(a0->f_24));
+    t0 = fn_008fc370((u32)(a0->f_24));
     return (int)((int)((u32)(t0) & 0xff));
 }
 

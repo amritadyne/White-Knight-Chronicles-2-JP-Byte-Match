@@ -2,45 +2,45 @@
  * from unit hkpRagdollLimitsData. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00d47d60, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d47d60(int a0, u16 a1)
+/* Placeholder for the callee at 0x00deeec0, not yet decompiled. */
+static void __attribute__((noinline)) stub_00deeec0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d47f48, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d47f48(int a0, u16 a1)
+/* Placeholder for the callee at 0x00def0a8, not yet decompiled. */
+static void __attribute__((noinline)) stub_00def0a8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d480f4, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d480f4(int a0, u16 a1)
+/* Placeholder for the callee at 0x00def254, not yet decompiled. */
+static void __attribute__((noinline)) stub_00def254(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d48320, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d48320(int a0, u16 a1)
+/* Placeholder for the callee at 0x00def480, not yet decompiled. */
+static void __attribute__((noinline)) stub_00def480(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d48478, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d48478(int a0, u16 a1)
+/* Placeholder for the callee at 0x00def5d8, not yet decompiled. */
+static void __attribute__((noinline)) stub_00def5d8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d48590, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d48590(int a0, u16 a1)
+/* Placeholder for the callee at 0x00def6f0, not yet decompiled. */
+static void __attribute__((noinline)) stub_00def6f0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d4868c, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d4868c(int a0, u16 a1)
+/* Placeholder for the callee at 0x00def7ec, not yet decompiled. */
+static void __attribute__((noinline)) stub_00def7ec(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00d47ebc(void) { stub_00d47d60(1, 65535); }
+void fn_00def01c(void) { stub_00deeec0(1, 65535); }
 
-void fn_00d48098(void) { stub_00d47f48(1, 65535); }
+void fn_00def1f8(void) { stub_00def0a8(1, 65535); }
 
-void fn_00d481bc(void) { stub_00d480f4(1, 65535); }
+void fn_00def31c(void) { stub_00def254(1, 65535); }
 
-void fn_00d48458(void) { stub_00d48320(1, 65535); }
+void fn_00def5b8(void) { stub_00def480(1, 65535); }
 
-void fn_00d48534(void) { stub_00d48478(1, 65535); }
+void fn_00def694(void) { stub_00def5d8(1, 65535); }
 
-void fn_00d48658(void) { stub_00d48590(1, 65535); }
+void fn_00def7b8(void) { stub_00def6f0(1, 65535); }
 
-void fn_00d48744(void) { stub_00d4868c(1, 65535); }
+void fn_00def8a4(void) { stub_00def7ec(1, 65535); }
 

@@ -5,15 +5,15 @@
 extern "C" {
 
 
-struct unk_005119ac_g988;
-struct unk_005119ac_g988 {
+struct unk_0052e504_gb80;
+struct unk_0052e504_gb80 {
     u32 f_0;
     u32 f_4;
 };
-extern unk_005119ac_g988 g_005119ac_0;
-int fn_005119ac(void) {
-    (&g_005119ac_0)->f_0 = (u32)(0);
-    (&g_005119ac_0)->f_4 = (u32)(0);
+extern unk_0052e504_gb80 g_0052e504_0;
+int fn_0052e504(void) {
+    (&g_0052e504_0)->f_0 = (u32)(0);
+    (&g_0052e504_0)->f_4 = (u32)(0);
     return (int)(0);
 }
 

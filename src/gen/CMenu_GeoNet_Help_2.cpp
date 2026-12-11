@@ -2,9 +2,9 @@
 // shape, from unit CMenu_GeoNet_Help_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_006af404 { virtual ~gen_base_006af404() {} };
-struct gen_006af404 : gen_base_006af404 { virtual ~gen_006af404(); };
-gen_006af404::~gen_006af404() {}
+struct gen_base_006e0c1c { virtual ~gen_base_006e0c1c() {} };
+struct gen_006e0c1c : gen_base_006e0c1c { virtual ~gen_006e0c1c(); };
+gen_006e0c1c::~gen_006e0c1c() {}
 
 extern "C" {
 

@@ -4,6 +4,6 @@
 
 extern "C" {
 
-int fn_00eebca0(void* self) { return FIELD(int, self, 36); }
+int fn_00f92e00(void* self) { return FIELD(int, self, 36); }
 
 }

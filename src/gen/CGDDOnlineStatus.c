@@ -2,11 +2,11 @@
  * from unit CGDDOnlineStatus. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x003dfb90, not yet decompiled. */
-static void __attribute__((noinline)) stub_003dfb90(int a0, u16 a1)
+/* Placeholder for the callee at 0x003f4c94, not yet decompiled. */
+static void __attribute__((noinline)) stub_003f4c94(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_003dfc38(void) { stub_003dfb90(0, 65535); }
+void fn_003f4d3c(void) { stub_003f4c94(0, 65535); }
 
-void fn_003dfc48(void) { stub_003dfb90(1, 65535); }
+void fn_003f4d4c(void) { stub_003f4c94(1, 65535); }
 

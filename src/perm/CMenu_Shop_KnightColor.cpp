@@ -5,17 +5,17 @@
 extern "C" {
 
 
-struct unk_007dccb4_a0 {
+struct unk_0086afc8_a0 {
     char pad_0[48];
     u8 f_30;
     char pad_31[75];
     u8 f_7c;
-    char pad_7d[759];
-    u32 f_374;
+    char pad_7d[1347];
+    u32 f_5c0;
 };
-void* fn_007dccb4(unk_007dccb4_a0* a0) {
+void* fn_0086afc8(unk_0086afc8_a0* a0) {
     void* v0;
-    if (!((int)(((u32)(a0->f_374) >> 29) & 0x1) == (int)(0))) {
+    if (!((int)(((u32)(a0->f_5c0) >> 29) & 0x1) == (int)(0))) {
         v0 = (void*)((&a0->f_7c));
     } else {
         v0 = (void*)((&a0->f_30));

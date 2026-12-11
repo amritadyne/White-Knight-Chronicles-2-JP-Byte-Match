@@ -4,19 +4,19 @@
 
 extern "C" {
 
-struct unk_003df5b8 {
+struct unk_003f4644 {
     char pad_0[4];
     u32 f_4;
     u32 f_8;
 };
-void fn_003df5b8(unk_003df5b8* self) { self->f_4 = 0; self->f_8 = 0; }
+void fn_003f4644(unk_003f4644* self) { self->f_4 = 0; self->f_8 = 0; }
 
-void fn_003df5c8(void) {}
+void fn_003f4654(void) {}
 
-u32 fn_003df5cc(void* self) { return FIELD(u32, self, 4); }
+u32 fn_003f4658(void* self) { return FIELD(u32, self, 4); }
 
-int fn_003dfb80(void) { return 1; }
+int fn_003f4c84(void) { return 1; }
 
-int fn_003dfb88(void) { return 1; }
+int fn_003f4c8c(void) { return 1; }
 
 }

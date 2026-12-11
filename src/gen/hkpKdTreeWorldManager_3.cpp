@@ -2,13 +2,13 @@
 // shape, from unit hkpKdTreeWorldManager_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00da70bc { virtual void f(); char pad[4]; };
-struct gen_b1_00da70bc { virtual void f(); };
-struct gen_00da70bc : gen_b0_00da70bc, gen_b1_00da70bc { virtual void f(); };
-__attribute__((section(".text.gen_00da70bc"))) void gen_00da70bc::f() {}
+struct gen_b0_00e4e21c { virtual void f(); char pad[4]; };
+struct gen_b1_00e4e21c { virtual void f(); };
+struct gen_00e4e21c : gen_b0_00e4e21c, gen_b1_00e4e21c { virtual void f(); };
+__attribute__((section(".text.gen_00e4e21c"))) void gen_00e4e21c::f() {}
 
 extern "C" {
 
-void fn_00da70c4(void) {}
+void fn_00e4e224(void) {}
 
 }

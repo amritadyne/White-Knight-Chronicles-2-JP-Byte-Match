@@ -2,11 +2,11 @@
  * from unit MX_mxResource. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00ab29bc, not yet decompiled. */
-static void __attribute__((noinline)) stub_00ab29bc(int a0, u16 a1)
+/* Placeholder for the callee at 0x00b56a6c, not yet decompiled. */
+static void __attribute__((noinline)) stub_00b56a6c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00ab2ab0(void) { stub_00ab29bc(0, 65535); }
+void fn_00b56b60(void) { stub_00b56a6c(0, 65535); }
 
-void fn_00ab2ac0(void) { stub_00ab29bc(1, 65535); }
+void fn_00b56b70(void) { stub_00b56a6c(1, 65535); }
 

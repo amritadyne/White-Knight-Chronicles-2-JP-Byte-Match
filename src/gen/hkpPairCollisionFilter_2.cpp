@@ -2,45 +2,45 @@
 // shape, from unit hkpPairCollisionFilter_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00e5b380 { virtual void f(); char pad[16]; };
-struct gen_b1_00e5b380 { virtual void f(); };
-struct gen_00e5b380 : gen_b0_00e5b380, gen_b1_00e5b380 { virtual void f(); };
-__attribute__((section(".text.gen_00e5b380"))) void gen_00e5b380::f() {}
+struct gen_b0_00f024e0 { virtual void f(); char pad[16]; };
+struct gen_b1_00f024e0 { virtual void f(); };
+struct gen_00f024e0 : gen_b0_00f024e0, gen_b1_00f024e0 { virtual void f(); };
+__attribute__((section(".text.gen_00f024e0"))) void gen_00f024e0::f() {}
 
-struct gen_b0_00e5b388 { virtual void f(); char pad[12]; };
-struct gen_b1_00e5b388 { virtual void f(); };
-struct gen_00e5b388 : gen_b0_00e5b388, gen_b1_00e5b388 { virtual void f(); };
-__attribute__((section(".text.gen_00e5b388"))) void gen_00e5b388::f() {}
+struct gen_b0_00f024e8 { virtual void f(); char pad[12]; };
+struct gen_b1_00f024e8 { virtual void f(); };
+struct gen_00f024e8 : gen_b0_00f024e8, gen_b1_00f024e8 { virtual void f(); };
+__attribute__((section(".text.gen_00f024e8"))) void gen_00f024e8::f() {}
 
-struct gen_b0_00e5b390 { virtual void f(); char pad[8]; };
-struct gen_b1_00e5b390 { virtual void f(); };
-struct gen_00e5b390 : gen_b0_00e5b390, gen_b1_00e5b390 { virtual void f(); };
-__attribute__((section(".text.gen_00e5b390"))) void gen_00e5b390::f() {}
+struct gen_b0_00f024f0 { virtual void f(); char pad[8]; };
+struct gen_b1_00f024f0 { virtual void f(); };
+struct gen_00f024f0 : gen_b0_00f024f0, gen_b1_00f024f0 { virtual void f(); };
+__attribute__((section(".text.gen_00f024f0"))) void gen_00f024f0::f() {}
 
-struct gen_b0_00e5b398 { virtual void f(); char pad[4]; };
-struct gen_b1_00e5b398 { virtual void f(); };
-struct gen_00e5b398 : gen_b0_00e5b398, gen_b1_00e5b398 { virtual void f(); };
-__attribute__((section(".text.gen_00e5b398"))) void gen_00e5b398::f() {}
+struct gen_b0_00f024f8 { virtual void f(); char pad[4]; };
+struct gen_b1_00f024f8 { virtual void f(); };
+struct gen_00f024f8 : gen_b0_00f024f8, gen_b1_00f024f8 { virtual void f(); };
+__attribute__((section(".text.gen_00f024f8"))) void gen_00f024f8::f() {}
 
-struct gen_b0_00e5b488 { virtual void f(); char pad[16]; };
-struct gen_b1_00e5b488 { virtual void f(); };
-struct gen_00e5b488 : gen_b0_00e5b488, gen_b1_00e5b488 { virtual void f(); };
-__attribute__((section(".text.gen_00e5b488"))) void gen_00e5b488::f() {}
+struct gen_b0_00f025e8 { virtual void f(); char pad[16]; };
+struct gen_b1_00f025e8 { virtual void f(); };
+struct gen_00f025e8 : gen_b0_00f025e8, gen_b1_00f025e8 { virtual void f(); };
+__attribute__((section(".text.gen_00f025e8"))) void gen_00f025e8::f() {}
 
-struct gen_b0_00e5b490 { virtual void f(); char pad[12]; };
-struct gen_b1_00e5b490 { virtual void f(); };
-struct gen_00e5b490 : gen_b0_00e5b490, gen_b1_00e5b490 { virtual void f(); };
-__attribute__((section(".text.gen_00e5b490"))) void gen_00e5b490::f() {}
+struct gen_b0_00f025f0 { virtual void f(); char pad[12]; };
+struct gen_b1_00f025f0 { virtual void f(); };
+struct gen_00f025f0 : gen_b0_00f025f0, gen_b1_00f025f0 { virtual void f(); };
+__attribute__((section(".text.gen_00f025f0"))) void gen_00f025f0::f() {}
 
-struct gen_b0_00e5b498 { virtual void f(); char pad[8]; };
-struct gen_b1_00e5b498 { virtual void f(); };
-struct gen_00e5b498 : gen_b0_00e5b498, gen_b1_00e5b498 { virtual void f(); };
-__attribute__((section(".text.gen_00e5b498"))) void gen_00e5b498::f() {}
+struct gen_b0_00f025f8 { virtual void f(); char pad[8]; };
+struct gen_b1_00f025f8 { virtual void f(); };
+struct gen_00f025f8 : gen_b0_00f025f8, gen_b1_00f025f8 { virtual void f(); };
+__attribute__((section(".text.gen_00f025f8"))) void gen_00f025f8::f() {}
 
-struct gen_b0_00e5b4a0 { virtual void f(); char pad[4]; };
-struct gen_b1_00e5b4a0 { virtual void f(); };
-struct gen_00e5b4a0 : gen_b0_00e5b4a0, gen_b1_00e5b4a0 { virtual void f(); };
-__attribute__((section(".text.gen_00e5b4a0"))) void gen_00e5b4a0::f() {}
+struct gen_b0_00f02600 { virtual void f(); char pad[4]; };
+struct gen_b1_00f02600 { virtual void f(); };
+struct gen_00f02600 : gen_b0_00f02600, gen_b1_00f02600 { virtual void f(); };
+__attribute__((section(".text.gen_00f02600"))) void gen_00f02600::f() {}
 
 extern "C" {
 

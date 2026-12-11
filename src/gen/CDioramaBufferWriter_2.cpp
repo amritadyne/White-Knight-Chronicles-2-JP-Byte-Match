@@ -2,9 +2,9 @@
 // shape, from unit CDioramaBufferWriter_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0089b134 { virtual ~gen_base_0089b134() {} };
-struct gen_0089b134 : gen_base_0089b134 { virtual ~gen_0089b134(); };
-gen_0089b134::~gen_0089b134() {}
+struct gen_base_0093bf28 { virtual ~gen_base_0093bf28() {} };
+struct gen_0093bf28 : gen_base_0093bf28 { virtual ~gen_0093bf28(); };
+gen_0093bf28::~gen_0093bf28() {}
 
 extern "C" {
 

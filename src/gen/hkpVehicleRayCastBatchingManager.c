@@ -2,9 +2,9 @@
  * from unit hkpVehicleRayCastBatchingManager. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00e9eaf4, not yet decompiled. */
-static void __attribute__((noinline)) stub_00e9eaf4(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f45c54, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f45c54(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00e9ebb0(void) { stub_00e9eaf4(1, 65535); }
+void fn_00f45d10(void) { stub_00f45c54(1, 65535); }
 

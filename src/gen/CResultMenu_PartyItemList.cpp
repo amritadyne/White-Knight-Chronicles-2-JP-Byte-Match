@@ -2,16 +2,12 @@
 // shape, from unit CResultMenu_PartyItemList. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0082a990 { virtual ~gen_base_0082a990() {} };
-struct gen_0082a990 : gen_base_0082a990 { virtual ~gen_0082a990(); };
-gen_0082a990::~gen_0082a990() {}
-
 extern "C" {
 
-int fn_00829c7c(void) { return 1; }
+int fn_008c5cc4(void) { return 1; }
 
-int fn_00829c84(void) { return 1; }
+int fn_008c5ccc(void) { return 1; }
 
-int fn_00829c8c(void) { return 1; }
+int fn_008c5cd4(void) { return 1; }
 
 }

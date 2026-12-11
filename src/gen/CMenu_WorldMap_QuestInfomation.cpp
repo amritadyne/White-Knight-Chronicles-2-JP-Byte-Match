@@ -2,22 +2,22 @@
 // shape, from unit CMenu_WorldMap_QuestInfomation. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_007a1b9c { virtual ~gen_base_007a1b9c() {} };
-struct gen_007a1b9c : gen_base_007a1b9c { virtual ~gen_007a1b9c(); };
-gen_007a1b9c::~gen_007a1b9c() {}
+struct gen_base_00826a34 { virtual ~gen_base_00826a34() {} };
+struct gen_00826a34 : gen_base_00826a34 { virtual ~gen_00826a34(); };
+gen_00826a34::~gen_00826a34() {}
 
 extern "C" {
 
-int fn_007a0d68(void) { return 1; }
+int fn_00825c00(void) { return 1; }
 
-int fn_007a0d70(void) { return 1; }
+int fn_00825c08(void) { return 1; }
 
-int fn_007a0d78(void) { return 5; }
+int fn_00825c10(void) { return 5; }
 
-void* fn_007a0d80(void* self) { return (char*)self + 48; }
+void* fn_00825c18(void* self) { return (char*)self + 48; }
 
-int fn_007a0d8c(void) { return 1; }
+int fn_00825c24(void) { return 1; }
 
-int fn_007a0d94(void) { return 1; }
+int fn_00825c2c(void) { return 1; }
 
 }

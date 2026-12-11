@@ -2,9 +2,9 @@
 // shape, from unit CGDDDioramaStatus_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b7c780 { virtual ~gen_base_00b7c780() {} };
-struct gen_00b7c780 : gen_base_00b7c780 { virtual ~gen_00b7c780(); };
-gen_00b7c780::~gen_00b7c780() {}
+struct gen_base_00c22308 { virtual ~gen_base_00c22308() {} };
+struct gen_00c22308 : gen_base_00c22308 { virtual ~gen_00c22308(); };
+gen_00c22308::~gen_00c22308() {}
 
 extern "C" {
 

@@ -4,12 +4,12 @@
 
 extern "C" {
 
-struct unk_0028623c {
+struct unk_0028d264 {
     char pad_0[4];
     u32 f_4;
     char pad_8[8];
     u32 f_10;
 };
-void fn_0028623c(unk_0028623c* self) { self->f_4 = 0; self->f_10 = 0; }
+void fn_0028d264(unk_0028d264* self) { self->f_4 = 0; self->f_10 = 0; }
 
 }

@@ -2,14 +2,14 @@
 // shape, from unit CMenu_GeoNet_SettingRoom. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0070d8b4 { virtual ~gen_base_0070d8b4() {} };
-struct gen_0070d8b4 : gen_base_0070d8b4 { virtual ~gen_0070d8b4(); };
-gen_0070d8b4::~gen_0070d8b4() {}
+struct gen_base_00742ea8 { virtual ~gen_base_00742ea8() {} };
+struct gen_00742ea8 : gen_base_00742ea8 { virtual ~gen_00742ea8(); };
+gen_00742ea8::~gen_00742ea8() {}
 
 extern "C" {
 
-int fn_0070d4d4(void) { return 1; }
+int fn_00742ac8(void) { return 1; }
 
-void fn_0070d4f8(void* self, u16 value) { FIELD(u16, self, 444) = value; }
+void fn_00742aec(void* self, u16 value) { FIELD(u16, self, 444) = value; }
 
 }

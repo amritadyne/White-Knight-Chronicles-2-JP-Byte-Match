@@ -4,69 +4,69 @@
 
 extern "C" {
 
-void fn_00b206c0(u32, u32);
-void fn_00b22460(u32);
+void fn_00bc4790(u32, u32);
+void fn_00bc65a0(u32);
 
-struct unk_002b65a4_gm2a58;
-struct unk_002b65a4_gm2a58 {
+struct unk_002bd8b4_gm29b8;
+struct unk_002bd8b4_gm29b8 {
     u32 f_0;
 };
-struct unk_002b65a4_a0 {
+struct unk_002bd8b4_a0 {
     char pad_0[16];
     u32 f_10;
 };
-extern unk_002b65a4_gm2a58 g_002b65a4_0;
-void fn_002b65a4(unk_002b65a4_a0* a0) {
-    fn_00b206c0((u32)((&g_002b65a4_0)->f_0), (u32)(a0->f_10));
+extern unk_002bd8b4_gm29b8 g_002bd8b4_0;
+void fn_002bd8b4(unk_002bd8b4_a0* a0) {
+    fn_00bc4790((u32)((&g_002bd8b4_0)->f_0), (u32)(a0->f_10));
 }
 
-struct unk_002b65d4_a0 {
+struct unk_002bd8e4_a0 {
     char pad_0[12];
     u32 f_c;
 };
-void fn_002b65d4(unk_002b65d4_a0* a0) {
-    fn_00b22460((u32)(a0->f_c));
+void fn_002bd8e4(unk_002bd8e4_a0* a0) {
+    fn_00bc65a0((u32)(a0->f_c));
 }
 
-struct unk_002b6894_a0_10;
-struct unk_002b6894_a0_10_0;
-struct unk_002b6894_a0_10 {
-    unk_002b6894_a0_10_0* f_0;
+struct unk_002bdba4_a0_10;
+struct unk_002bdba4_a0_10_0;
+struct unk_002bdba4_a0_10 {
+    unk_002bdba4_a0_10_0* f_0;
 };
-struct unk_002b6894_a0_10_0 {
+struct unk_002bdba4_a0_10_0 {
     u32 f_0;
 };
-struct unk_002b6894_a0 {
+struct unk_002bdba4_a0 {
     char pad_0[4];
     u32 f_4;
     char pad_8[8];
-    unk_002b6894_a0_10* f_10;
+    unk_002bdba4_a0_10* f_10;
 };
-void fn_002b6894(unk_002b6894_a0* a0) {
+void fn_002bdba4(unk_002bdba4_a0* a0) {
     a0->f_4 = (u32)(a0->f_10->f_0->f_0);
 }
 
-struct unk_002b69f4_a1 {
+struct unk_002bdd04_a1 {
     char pad_0[312];
     u32 f_138;
 };
-u32 fn_002b69f4(int a0, unk_002b69f4_a1* a1) {
+u32 fn_002bdd04(int a0, unk_002bdd04_a1* a1) {
     return (u32)(a1->f_138);
 }
 
-struct unk_002b69fc_a0_2fbc;
-struct unk_002b69fc_a0_2fbc_0;
-struct unk_002b69fc_a0_2fbc {
-    unk_002b69fc_a0_2fbc_0* f_0;
+struct unk_002bdd0c_a0_2fbc;
+struct unk_002bdd0c_a0_2fbc_0;
+struct unk_002bdd0c_a0_2fbc {
+    unk_002bdd0c_a0_2fbc_0* f_0;
 };
-struct unk_002b69fc_a0_2fbc_0 {
+struct unk_002bdd0c_a0_2fbc_0 {
     u32 f_0;
 };
-struct unk_002b69fc_a0 {
+struct unk_002bdd0c_a0 {
     char pad_0[12220];
-    unk_002b69fc_a0_2fbc* f_2fbc;
+    unk_002bdd0c_a0_2fbc* f_2fbc;
 };
-void* fn_002b69fc(unk_002b69fc_a0* a0, int a1) {
+void* fn_002bdd0c(unk_002bdd0c_a0* a0, int a1) {
     int v0;
     if ((int)(a0->f_2fbc) != (int)(0)) {
         v0 = (int)(a0->f_2fbc->f_0->f_0);

@@ -4,27 +4,27 @@
 
 extern "C" {
 
-void fn_00b204f0(void*, int, void*, int);
+void fn_00bc45c0(void*, int, void*, int);
 
-struct unk_000cafd0_l;
-struct unk_000cafd0_l {
+struct unk_000cb40c_l;
+struct unk_000cb40c_l {
     float f_0;
     float f_4;
     u32 f_8;
     u32 f_c;
 };
-struct unk_000cafd0_a0 {
+struct unk_000cb40c_a0 {
     char pad_0[8];
     u32 f_8;
     u32 f_c;
 };
-void fn_000cafd0(unk_000cafd0_a0* a0, int a1, void* a2) {
-    unk_000cafd0_l l;
+void fn_000cb40c(unk_000cb40c_a0* a0, int a1, void* a2) {
+    unk_000cb40c_l l;
     l.f_8 = (u32)(0);
     l.f_c = (u32)(0);
     l.f_0 = 1.0f / (float)(u32)(a0->f_8);
     l.f_4 = 1.0f / (float)(u32)(a0->f_c);
-    fn_00b204f0((void*)(a2), (int)(56), (void*)((&l)), (int)(4));
+    fn_00bc45c0((void*)(a2), (int)(56), (void*)((&l)), (int)(4));
 }
 
 }

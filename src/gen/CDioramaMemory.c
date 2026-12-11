@@ -2,27 +2,27 @@
  * from unit CDioramaMemory. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00890964, not yet decompiled. */
-static void __attribute__((noinline)) stub_00890964(int a0, u16 a1)
+/* Placeholder for the callee at 0x00931758, not yet decompiled. */
+static void __attribute__((noinline)) stub_00931758(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00890a44, not yet decompiled. */
-static void __attribute__((noinline)) stub_00890a44(int a0, u16 a1)
+/* Placeholder for the callee at 0x00931838, not yet decompiled. */
+static void __attribute__((noinline)) stub_00931838(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00890cc8, not yet decompiled. */
-static void __attribute__((noinline)) stub_00890cc8(int a0, u16 a1)
+/* Placeholder for the callee at 0x00931abc, not yet decompiled. */
+static void __attribute__((noinline)) stub_00931abc(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00890a0c(void) { stub_00890964(0, 65535); }
+void fn_00931800(void) { stub_00931758(0, 65535); }
 
-void fn_00890a1c(void) { stub_00890964(1, 65535); }
+void fn_00931810(void) { stub_00931758(1, 65535); }
 
-void fn_00890aec(void) { stub_00890a44(0, 65535); }
+void fn_009318e0(void) { stub_00931838(0, 65535); }
 
-void fn_00890afc(void) { stub_00890a44(1, 65535); }
+void fn_009318f0(void) { stub_00931838(1, 65535); }
 
-void fn_00890d70(void) { stub_00890cc8(0, 65535); }
+void fn_00931b64(void) { stub_00931abc(0, 65535); }
 
-void fn_00890d80(void) { stub_00890cc8(1, 65535); }
+void fn_00931b74(void) { stub_00931abc(1, 65535); }
 

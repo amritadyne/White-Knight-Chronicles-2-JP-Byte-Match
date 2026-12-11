@@ -2,14 +2,14 @@
 // shape, from unit CScene_EventReserved. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00312a2c { virtual ~gen_base_00312a2c() {} };
-struct gen_00312a2c : gen_base_00312a2c { virtual ~gen_00312a2c(); };
-gen_00312a2c::~gen_00312a2c() {}
+struct gen_base_0031dd30 { virtual ~gen_base_0031dd30() {} };
+struct gen_0031dd30 : gen_base_0031dd30 { virtual ~gen_0031dd30(); };
+gen_0031dd30::~gen_0031dd30() {}
 
 extern "C" {
 
-void fn_0031291c(void) {}
+void fn_0031dc20(void) {}
 
-void fn_00312920(void) {}
+void fn_0031dc24(void) {}
 
 }

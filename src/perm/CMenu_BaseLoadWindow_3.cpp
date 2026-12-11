@@ -5,7 +5,7 @@
 extern "C" {
 
 
-struct unk_00757fc0_a0 {
+struct unk_007da158_a0 {
     char pad_0[1488];
     u32 f_5d0;
     char pad_5d4[10];
@@ -16,13 +16,13 @@ struct unk_00757fc0_a0 {
     u16 f_5e6;
     u16 f_5e8;
 };
-struct unk_00757fc0_a2 {
+struct unk_007da158_a2 {
     u32 f_0;
 };
-struct unk_00757fc0_a3 {
+struct unk_007da158_a3 {
     u32 f_0;
 };
-int fn_00757fc0(unk_00757fc0_a0* a0, int a1, unk_00757fc0_a2* a2, unk_00757fc0_a3* a3) {
+int fn_007da158(unk_007da158_a0* a0, int a1, unk_007da158_a2* a2, unk_007da158_a3* a3) {
     if (a2 == 0) {
         return (int)(-1);
     }

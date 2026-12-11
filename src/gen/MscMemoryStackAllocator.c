@@ -2,11 +2,11 @@
  * from unit MscMemoryStackAllocator. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x002aa170, not yet decompiled. */
-static void __attribute__((noinline)) stub_002aa170(int a0, u16 a1)
+/* Placeholder for the callee at 0x002b1930, not yet decompiled. */
+static void __attribute__((noinline)) stub_002b1930(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_002aa940(void) { stub_002aa170(0, 65535); }
+void fn_002b2100(void) { stub_002b1930(0, 65535); }
 
-void fn_002aa950(void) { stub_002aa170(1, 65535); }
+void fn_002b2110(void) { stub_002b1930(1, 65535); }
 

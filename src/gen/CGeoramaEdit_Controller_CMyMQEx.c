@@ -2,11 +2,11 @@
  * from unit CGeoramaEdit_Controller_CMyMQEx. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0085f454, not yet decompiled. */
-static void __attribute__((noinline)) stub_0085f454(int a0, u16 a1)
+/* Placeholder for the callee at 0x008ffdf4, not yet decompiled. */
+static void __attribute__((noinline)) stub_008ffdf4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0085f764(void) { stub_0085f454(0, 65535); }
+void fn_00900128(void) { stub_008ffdf4(0, 65535); }
 
-void fn_0085f774(void) { stub_0085f454(1, 65535); }
+void fn_00900138(void) { stub_008ffdf4(1, 65535); }
 

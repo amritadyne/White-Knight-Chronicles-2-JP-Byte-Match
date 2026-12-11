@@ -2,9 +2,9 @@
 // shape, from unit hkCpuWorldRayCastCollector. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00f3d718 { virtual ~gen_base_00f3d718() {} };
-struct gen_00f3d718 : gen_base_00f3d718 { virtual ~gen_00f3d718(); };
-gen_00f3d718::~gen_00f3d718() {}
+struct gen_base_00fe4878 { virtual ~gen_base_00fe4878() {} };
+struct gen_00fe4878 : gen_base_00fe4878 { virtual ~gen_00fe4878(); };
+gen_00fe4878::~gen_00fe4878() {}
 
 extern "C" {
 

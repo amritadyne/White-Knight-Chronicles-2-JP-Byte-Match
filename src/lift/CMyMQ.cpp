@@ -4,23 +4,23 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_000bddb8(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
-static int __attribute__((noinline)) stub_000be114(u32 p0, u16 p1, int p2, int p3, int p4, int p5, int p6) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5), "r"(p6)); return r; }
+static void __attribute__((noinline)) stub_000be1cc(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_000be528(u32 p0, u16 p1, int p2, int p3, int p4, int p5, int p6) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5), "r"(p6)); return r; }
 
-struct unk_000bdddc_a0 {
+struct unk_000be1f0_a0 {
     u32 f_0;
     u8 f_4;
 };
-void fn_000bdddc(unk_000bdddc_a0* a0) {
+void fn_000be1f0(unk_000be1f0_a0* a0) {
     a0->f_0 = (u32)(0);
-    stub_000bddb8((void*)((&a0->f_4)));
+    stub_000be1cc((void*)((&a0->f_4)));
 }
 
-struct unk_000bef94_a0 {
+struct unk_000bf3a8_a0 {
     char pad_0[8];
     u32 f_8;
 };
-void* fn_000bef94(unk_000bef94_a0* a0, void* a1) {
+void* fn_000bf3a8(unk_000bf3a8_a0* a0, void* a1) {
     int t0;
     int v0;
     if ((int)(a0->f_8) != (int)(0)) {
@@ -32,28 +32,28 @@ void* fn_000bef94(unk_000bef94_a0* a0, void* a1) {
     return (void*)(v0);
 }
 
-struct unk_000befe8_gm703c;
-struct unk_000befe8_a0_4;
-struct unk_000befe8_gm703c_0;
-struct unk_000befe8_gm703c {
-    unk_000befe8_gm703c_0* f_0;
+struct unk_000bf3fc_gm7040;
+struct unk_000bf3fc_a0_4;
+struct unk_000bf3fc_gm7040_0;
+struct unk_000bf3fc_gm7040 {
+    unk_000bf3fc_gm7040_0* f_0;
 };
-struct unk_000befe8_a0_4 {
+struct unk_000bf3fc_a0_4 {
     char pad_0[32];
     u16 f_20;
 };
-struct unk_000befe8_gm703c_0 {
+struct unk_000bf3fc_gm7040_0 {
     char pad_0[72];
     u32 f_48;
 };
-struct unk_000befe8_a0 {
+struct unk_000bf3fc_a0 {
     char pad_0[4];
-    unk_000befe8_a0_4* f_4;
+    unk_000bf3fc_a0_4* f_4;
 };
-extern unk_000befe8_gm703c g_000befe8_0;
-u8 fn_000befe8(unk_000befe8_a0* a0, int a1, int a2, int a3, int a4, int a5) {
+extern unk_000bf3fc_gm7040 g_000bf3fc_0;
+u8 fn_000bf3fc(unk_000bf3fc_a0* a0, int a1, int a2, int a3, int a4, int a5) {
     int t0;
-    t0 = stub_000be114((u32)((&g_000befe8_0)->f_0->f_48), (u16)(a0->f_4->f_20), (int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5));
+    t0 = stub_000be528((u32)((&g_000bf3fc_0)->f_0->f_48), (u16)(a0->f_4->f_20), (int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5));
     return (u8)((u8)t0);
 }
 

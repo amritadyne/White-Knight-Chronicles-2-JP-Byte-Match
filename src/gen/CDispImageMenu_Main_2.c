@@ -2,11 +2,11 @@
  * from unit CDispImageMenu_Main_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0083ee38, not yet decompiled. */
-static void __attribute__((noinline)) stub_0083ee38(int a0, u16 a1)
+/* Placeholder for the callee at 0x008dafe8, not yet decompiled. */
+static void __attribute__((noinline)) stub_008dafe8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0083eee0(void) { stub_0083ee38(0, 65535); }
+void fn_008db090(void) { stub_008dafe8(0, 65535); }
 
-void fn_0083eef0(void) { stub_0083ee38(1, 65535); }
+void fn_008db0a0(void) { stub_008dafe8(1, 65535); }
 

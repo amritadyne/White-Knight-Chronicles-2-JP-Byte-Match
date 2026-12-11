@@ -2,9 +2,9 @@
 // shape, from unit hkpFixedBufferRayHitCollector. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00f3cc5c { virtual ~gen_base_00f3cc5c() {} };
-struct gen_00f3cc5c : gen_base_00f3cc5c { virtual ~gen_00f3cc5c(); };
-gen_00f3cc5c::~gen_00f3cc5c() {}
+struct gen_base_00fe3dbc { virtual ~gen_base_00fe3dbc() {} };
+struct gen_00fe3dbc : gen_base_00fe3dbc { virtual ~gen_00fe3dbc(); };
+gen_00fe3dbc::~gen_00fe3dbc() {}
 
 extern "C" {
 

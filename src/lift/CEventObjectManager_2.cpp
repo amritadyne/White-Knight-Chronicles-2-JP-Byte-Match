@@ -4,15 +4,15 @@
 
 extern "C" {
 
-void* fn_000343a4(void*, int, int, int, int);
+void* fn_000343e0(void*, int, int, int, int);
 
-struct unk_004edf40_a0 {
+struct unk_0050aac0_a0 {
     char pad_0[944];
     u8 f_3b0;
 };
-void* fn_004edf40(unk_004edf40_a0* a0, int a1) {
+void* fn_0050aac0(unk_0050aac0_a0* a0, int a1) {
     void* t0;
-    t0 = fn_000343a4((void*)((&a0->f_3b0)), (int)(a1), (int)(0), (int)(0), (int)(0));
+    t0 = fn_000343e0((void*)((&a0->f_3b0)), (int)(a1), (int)(0), (int)(0), (int)(0));
     return (void*)(t0);
 }
 

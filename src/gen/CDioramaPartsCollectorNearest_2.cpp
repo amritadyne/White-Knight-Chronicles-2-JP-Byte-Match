@@ -4,25 +4,25 @@
 
 extern "C" {
 
-int fn_008ae7cc(void) { return 1449; }
+int fn_0094f5ec(void) { return 1449; }
 
-extern char g_008ae7d4[];
-void* fn_008ae7d4(void) { return g_008ae7d4; }
+extern char g_0094f5f4[];
+void* fn_0094f5f4(void) { return g_0094f5f4; }
 
-int fn_008ae7e8(void) { return 1449; }
+int fn_0094f608(void) { return 1449; }
 
-int fn_008ae7fc(void) { return 1449; }
+int fn_0094f61c(void) { return 1449; }
 
-struct unk_008aeb00 {
+struct unk_0094f920 {
     char pad_0[208];
     u32 f_d0;
 };
-void fn_008aeb00(unk_008aeb00* self) { self->f_d0 = -1; }
+void fn_0094f920(unk_0094f920* self) { self->f_d0 = -1; }
 
-float fn_008aeb30(void* self) { return FIELD(float, self, 240); }
+float fn_0094f950(void* self) { return FIELD(float, self, 240); }
 
-void fn_008aeb38(void* self, float value) { FIELD(float, self, 240) = value; }
+void fn_0094f958(void* self, float value) { FIELD(float, self, 240) = value; }
 
-int fn_008aeb64(void) { return 0; }
+int fn_0094f984(void) { return 0; }
 
 }

@@ -4,19 +4,19 @@
 
 extern "C" {
 
-float fn_000450c0(void*, float, int, float);
-void fn_0004e680(void*, u32, u32, int, int);
-int fn_0004ffac(void*, u32, u32);
+float fn_000450fc(void*, float, int, float);
+void fn_0004e6c8(void*, u32, u32, int, int);
+int fn_0004fff4(void*, u32, u32);
 
-struct unk_005cc3ac_g20b8;
-struct unk_005cc3ac_g20bc;
-struct unk_005cc3ac_g20b8 {
+struct unk_005e93e8_g22bc;
+struct unk_005e93e8_g22c0;
+struct unk_005e93e8_g22bc {
     float f_0;
 };
-struct unk_005cc3ac_g20bc {
+struct unk_005e93e8_g22c0 {
     u16 f_0;
 };
-struct unk_005cc3ac_a0 {
+struct unk_005e93e8_a0 {
     char pad_0[116];
     u16 f_74;
     u16 f_76;
@@ -27,31 +27,31 @@ struct unk_005cc3ac_a0 {
     char pad_94[45];
     u8 f_c1;
 };
-struct unk_005cc3ac_a2 {
+struct unk_005e93e8_a2 {
     char pad_0[404];
     u32 f_194;
     char pad_198[80];
     float f_1e8;
 };
-extern unk_005cc3ac_g20bc g_005cc3ac_0;
-extern unk_005cc3ac_g20b8 g_005cc3ac_1;
-int fn_005cc3ac(unk_005cc3ac_a0* a0, int a1, unk_005cc3ac_a2* a2) {
+extern unk_005e93e8_g22c0 g_005e93e8_0;
+extern unk_005e93e8_g22bc g_005e93e8_1;
+int fn_005e93e8(unk_005e93e8_a0* a0, int a1, unk_005e93e8_a2* a2) {
     int t0;
     float t1;
     u32 v0;
     if ((int)(a2) != (int)(0)) {
         v0 = (u32)(a2->f_194);
-        t0 = fn_0004ffac((void*)(a2), (u32)(v0), (u32)(a0->f_90));
+        t0 = fn_0004fff4((void*)(a2), (u32)(v0), (u32)(a0->f_90));
         if ((int)((u32)(t0) & 0xff) != (int)(0)) {
             a0->f_7c = (u32)(0);
             return (int)(3);
         }
-        t1 = fn_000450c0((void*)((&a0->f_7c)), (float)((&g_005cc3ac_1)->f_0), (int)((int)(short)((&g_005cc3ac_0)->f_0)), (float)(a2->f_1e8));
+        t1 = fn_000450fc((void*)((&a0->f_7c)), (float)((&g_005e93e8_1)->f_0), (int)((int)(short)((&g_005e93e8_0)->f_0)), (float)(a2->f_1e8));
         if ((int)(a0->f_c1) != (int)(0)) {
-            fn_0004e680((void*)(a2), (u32)(v0), (u32)(a0->f_90), (int)((int)(short)(((int)(a0->f_74) - (int)((int)(t1))) + -38)), (int)((int)(short)(((int)(a0->f_76) - (int)((int)(t1))) + 28)));
+            fn_0004e6c8((void*)(a2), (u32)(v0), (u32)(a0->f_90), (int)((int)(short)(((int)(a0->f_74) - (int)((int)(t1))) + -38)), (int)((int)(short)(((int)(a0->f_76) - (int)((int)(t1))) + 28)));
             return (int)(3);
         }
-        fn_0004e680((void*)(a2), (u32)(v0), (u32)(a0->f_90), (int)((int)(short)(((int)(a0->f_74) - (int)((int)(t1))) + -28)), (int)((int)(short)(((int)(a0->f_76) - (int)((int)(t1))) + 28)));
+        fn_0004e6c8((void*)(a2), (u32)(v0), (u32)(a0->f_90), (int)((int)(short)(((int)(a0->f_74) - (int)((int)(t1))) + -28)), (int)((int)(short)(((int)(a0->f_76) - (int)((int)(t1))) + 28)));
         return (int)(3);
     }
     return (int)(1);

@@ -4,25 +4,25 @@
 
 extern "C" {
 
-int fn_00b2c818(int, int);
-int fn_00b2daf0(int, int);
-int fn_00b2e0a4(int, int);
+int fn_00bd2178(int, int);
+int fn_00bd3450(int, int);
+int fn_00bd3a04(int, int);
 
-u8 fn_00b2cd60(int a0, int a1) {
+u8 fn_00bd26c0(int a0, int a1) {
     int t0;
-    t0 = fn_00b2c818((int)(a0), (int)(a1));
+    t0 = fn_00bd2178((int)(a0), (int)(a1));
     return (u8)((u8)t0);
 }
 
-u8 fn_00b2e07c(int a0, int a1) {
+u8 fn_00bd39dc(int a0, int a1) {
     int t0;
-    t0 = fn_00b2daf0((int)(a0), (int)(a1));
+    t0 = fn_00bd3450((int)(a0), (int)(a1));
     return (u8)((u8)t0);
 }
 
-u8 fn_00b2e61c(int a0, int a1) {
+u8 fn_00bd3f7c(int a0, int a1) {
     int t0;
-    t0 = fn_00b2e0a4((int)(a0), (int)(a1));
+    t0 = fn_00bd3a04((int)(a0), (int)(a1));
     return (u8)((u8)t0);
 }
 

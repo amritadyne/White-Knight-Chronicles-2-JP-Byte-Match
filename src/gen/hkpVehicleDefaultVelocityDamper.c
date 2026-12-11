@@ -2,15 +2,15 @@
  * from unit hkpVehicleDefaultVelocityDamper. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00e9f7e8, not yet decompiled. */
-static void __attribute__((noinline)) stub_00e9f7e8(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f46948, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f46948(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00e9f8d8, not yet decompiled. */
-static void __attribute__((noinline)) stub_00e9f8d8(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f46a38, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f46a38(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00e9f870(void) { stub_00e9f7e8(1, 65535); }
+void fn_00f469d0(void) { stub_00f46948(1, 65535); }
 
-void fn_00e9f99c(void) { stub_00e9f8d8(1, 65535); }
+void fn_00f46afc(void) { stub_00f46a38(1, 65535); }
 

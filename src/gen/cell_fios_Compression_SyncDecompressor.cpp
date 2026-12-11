@@ -2,9 +2,9 @@
 // shape, from unit cell_fios_Compression_SyncDecompressor. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b2ed94 { virtual ~gen_base_00b2ed94() {} };
-struct gen_00b2ed94 : gen_base_00b2ed94 { virtual ~gen_00b2ed94(); };
-gen_00b2ed94::~gen_00b2ed94() {}
+struct gen_base_00bd46f4 { virtual ~gen_base_00bd46f4() {} };
+struct gen_00bd46f4 : gen_base_00bd46f4 { virtual ~gen_00bd46f4(); };
+gen_00bd46f4::~gen_00bd46f4() {}
 
 extern "C" {
 

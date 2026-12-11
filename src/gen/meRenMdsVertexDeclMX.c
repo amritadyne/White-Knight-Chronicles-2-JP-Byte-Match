@@ -2,11 +2,11 @@
  * from unit meRenMdsVertexDeclMX. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00aa3e70, not yet decompiled. */
-static void __attribute__((noinline)) stub_00aa3e70(int a0, u16 a1)
+/* Placeholder for the callee at 0x00b47f20, not yet decompiled. */
+static void __attribute__((noinline)) stub_00b47f20(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00aa3f64(void) { stub_00aa3e70(0, 65535); }
+void fn_00b48014(void) { stub_00b47f20(0, 65535); }
 
-void fn_00aa3f74(void) { stub_00aa3e70(1, 65535); }
+void fn_00b48024(void) { stub_00b47f20(1, 65535); }
 

@@ -2,19 +2,19 @@
  * from unit CGameCharacter_4. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00183c68, not yet decompiled. */
-static void __attribute__((noinline)) stub_00183c68(int a0, u16 a1)
+/* Placeholder for the callee at 0x00189f94, not yet decompiled. */
+static void __attribute__((noinline)) stub_00189f94(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00183ea8, not yet decompiled. */
-static void __attribute__((noinline)) stub_00183ea8(int a0, u16 a1)
+/* Placeholder for the callee at 0x0018a1d4, not yet decompiled. */
+static void __attribute__((noinline)) stub_0018a1d4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00183d10(void) { stub_00183c68(0, 65535); }
+void fn_0018a03c(void) { stub_00189f94(0, 65535); }
 
-void fn_00183d20(void) { stub_00183c68(1, 65535); }
+void fn_0018a04c(void) { stub_00189f94(1, 65535); }
 
-void fn_00183f50(void) { stub_00183ea8(0, 65535); }
+void fn_0018a27c(void) { stub_0018a1d4(0, 65535); }
 
-void fn_00183f60(void) { stub_00183ea8(1, 65535); }
+void fn_0018a28c(void) { stub_0018a1d4(1, 65535); }
 

@@ -5,11 +5,11 @@
 extern "C" {
 
 
-struct unk_004ebd48_a0 {
+struct unk_005088c8_a0 {
     char pad_0[1280];
     u64 f_500;
 };
-int fn_004ebd48(unk_004ebd48_a0* a0) {
+int fn_005088c8(unk_005088c8_a0* a0) {
     int v1;
     int v3;
     if ((int)(((u32)(a0->f_500) >> 26) & 0x1) != (int)(0)) {

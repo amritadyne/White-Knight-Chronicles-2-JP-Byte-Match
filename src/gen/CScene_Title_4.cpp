@@ -4,6 +4,28 @@
 
 extern "C" {
 
-int fn_00b78778(void) { return 10; }
+int fn_00c1d5e4(void) { return 0; }
+
+int fn_00c1d5ec(void) { return 0; }
+
+int fn_00c1d5f4(void) { return 0; }
+
+int fn_00c1d5fc(void) { return 0; }
+
+int fn_00c1d604(void) { return 0; }
+
+int fn_00c1d60c(void) { return 0; }
+
+int fn_00c1d614(void) { return 0; }
+
+int fn_00c1d61c(void) { return 0; }
+
+int fn_00c1d624(void) { return 0; }
+
+int fn_00c1d62c(void) { return 0; }
+
+int fn_00c1d634(void) { return 0; }
+
+int fn_00c1d63c(void) { return 0; }
 
 }

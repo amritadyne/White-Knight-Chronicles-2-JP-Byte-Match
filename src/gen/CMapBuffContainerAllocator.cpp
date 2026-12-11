@@ -2,9 +2,13 @@
 // shape, from unit CMapBuffContainerAllocator. Each one compiles to the original bytes.
 #include "wkc2.h"
 
+struct gen_base_00c1605c { virtual ~gen_base_00c1605c() {} };
+struct gen_00c1605c : gen_base_00c1605c { virtual ~gen_00c1605c(); };
+gen_00c1605c::~gen_00c1605c() {}
+
 extern "C" {
 
-extern char g_00b70a14[];
-void fn_00b70a14(void* self) { FIELD(void*, self, 0) = g_00b70a14; }
+extern char g_00c16050[];
+void fn_00c16050(void* self) { FIELD(void*, self, 0) = g_00c16050; }
 
 }

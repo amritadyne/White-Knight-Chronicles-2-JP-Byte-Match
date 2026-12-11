@@ -2,19 +2,19 @@
  * from unit CMapCmdBuffInternal. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x002c7a74, not yet decompiled. */
-static void __attribute__((noinline)) stub_002c7a74(int a0, u16 a1)
+/* Placeholder for the callee at 0x002ced88, not yet decompiled. */
+static void __attribute__((noinline)) stub_002ced88(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x002c7bf4, not yet decompiled. */
-static void __attribute__((noinline)) stub_002c7bf4(int a0, u16 a1)
+/* Placeholder for the callee at 0x002cef08, not yet decompiled. */
+static void __attribute__((noinline)) stub_002cef08(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_002c7b1c(void) { stub_002c7a74(0, 65535); }
+void fn_002cee30(void) { stub_002ced88(0, 65535); }
 
-void fn_002c7b2c(void) { stub_002c7a74(1, 65535); }
+void fn_002cee40(void) { stub_002ced88(1, 65535); }
 
-void fn_002c7c9c(void) { stub_002c7bf4(0, 65535); }
+void fn_002cefb0(void) { stub_002cef08(0, 65535); }
 
-void fn_002c7cac(void) { stub_002c7bf4(1, 65535); }
+void fn_002cefc0(void) { stub_002cef08(1, 65535); }
 

@@ -2,19 +2,19 @@
  * from unit hkMyMeshShape. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x002c7d38, not yet decompiled. */
-static void __attribute__((noinline)) stub_002c7d38(int a0, u16 a1)
+/* Placeholder for the callee at 0x002cf04c, not yet decompiled. */
+static void __attribute__((noinline)) stub_002cf04c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x002ca40c, not yet decompiled. */
-static void __attribute__((noinline)) stub_002ca40c(int a0, u16 a1)
+/* Placeholder for the callee at 0x002d1720, not yet decompiled. */
+static void __attribute__((noinline)) stub_002d1720(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_002c7de0(void) { stub_002c7d38(0, 65535); }
+void fn_002cf0f4(void) { stub_002cf04c(0, 65535); }
 
-void fn_002c7df0(void) { stub_002c7d38(1, 65535); }
+void fn_002cf104(void) { stub_002cf04c(1, 65535); }
 
-void fn_002ca4b4(void) { stub_002ca40c(0, 65535); }
+void fn_002d17c8(void) { stub_002d1720(0, 65535); }
 
-void fn_002ca4c4(void) { stub_002ca40c(1, 65535); }
+void fn_002d17d8(void) { stub_002d1720(1, 65535); }
 

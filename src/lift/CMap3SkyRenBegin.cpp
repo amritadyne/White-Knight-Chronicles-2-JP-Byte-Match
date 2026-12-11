@@ -4,35 +4,35 @@
 
 extern "C" {
 
-void fn_00b20590(int, int, int);
-void fn_00b20600(int);
-void fn_00b206f0(int);
+void fn_00bc4660(int, int, int);
+void fn_00bc46d0(int);
+void fn_00bc47c0(int);
 
-void fn_002b331c(int a0, int a1) {
-    fn_00b206f0((int)(a1));
-    fn_00b20590((int)(a1), (int)(25), (int)(770));
-    fn_00b20590((int)(a1), (int)(26), (int)(771));
-    fn_00b20590((int)(a1), (int)(27), (int)(0));
-    fn_00b20590((int)(a1), (int)(28), (int)(0));
-    fn_00b20590((int)(a1), (int)(29), (int)(32774));
-    fn_00b20590((int)(a1), (int)(30), (int)(32774));
-    fn_00b20590((int)(a1), (int)(2), (int)(1));
-    fn_00b20590((int)(a1), (int)(3), (int)(519));
-    fn_00b20590((int)(a1), (int)(9), (int)(1));
-    fn_00b20590((int)(a1), (int)(1), (int)(1));
-    fn_00b20590((int)(a1), (int)(12), (int)(16843009));
-    fn_00b20590((int)(a1), (int)(13), (int)(0));
-    fn_00b20600((int)(a1));
+void fn_002ba62c(int a0, int a1) {
+    fn_00bc47c0((int)(a1));
+    fn_00bc4660((int)(a1), (int)(25), (int)(770));
+    fn_00bc4660((int)(a1), (int)(26), (int)(771));
+    fn_00bc4660((int)(a1), (int)(27), (int)(0));
+    fn_00bc4660((int)(a1), (int)(28), (int)(0));
+    fn_00bc4660((int)(a1), (int)(29), (int)(32774));
+    fn_00bc4660((int)(a1), (int)(30), (int)(32774));
+    fn_00bc4660((int)(a1), (int)(2), (int)(1));
+    fn_00bc4660((int)(a1), (int)(3), (int)(519));
+    fn_00bc4660((int)(a1), (int)(9), (int)(1));
+    fn_00bc4660((int)(a1), (int)(1), (int)(1));
+    fn_00bc4660((int)(a1), (int)(12), (int)(16843009));
+    fn_00bc4660((int)(a1), (int)(13), (int)(0));
+    fn_00bc46d0((int)(a1));
 }
 
-struct unk_002b3458_a0 {
+struct unk_002ba768_a0 {
     char pad_0[16];
     vec f_10;
 };
-struct unk_002b3458_a1 {
+struct unk_002ba768_a1 {
     vec f_0;
 };
-void fn_002b3458(unk_002b3458_a0* a0, unk_002b3458_a1* a1) {
+void fn_002ba768(unk_002ba768_a0* a0, unk_002ba768_a1* a1) {
     a0->f_10 = a1->f_0;
 }
 

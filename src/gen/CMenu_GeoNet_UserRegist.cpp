@@ -4,10 +4,10 @@
 
 extern "C" {
 
-int fn_006cfd64(void) { return 1; }
+int fn_0070278c(void) { return 1; }
 
-int fn_006cfe00(void) { return 1; }
+int fn_00702828(void) { return 1; }
 
-void* fn_006cfe08(void* self) { return (char*)self + 1565; }
+void* fn_00702830(void* self) { return (char*)self + 1567; }
 
 }

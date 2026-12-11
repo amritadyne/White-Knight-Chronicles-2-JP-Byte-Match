@@ -5,19 +5,19 @@
 extern "C" {
 
 
-struct unk_00ba6f80_a0 {
+struct unk_00c4e0e0_a0 {
     char pad_0[48];
     vec f_30;
 };
-void fn_00ba6f80(unk_00ba6f80_a0* a0, vector float q0) {
+void fn_00c4e0e0(unk_00c4e0e0_a0* a0, vector float q0) {
     a0->f_30 = q0;
 }
 
-struct unk_00ba6fe8_a0 {
+struct unk_00c4e148_a0 {
     char pad_0[64];
     vec f_40;
 };
-void fn_00ba6fe8(unk_00ba6fe8_a0* a0, vector float q0) {
+void fn_00c4e148(unk_00c4e148_a0* a0, vector float q0) {
     a0->f_40 = q0;
 }
 

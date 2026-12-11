@@ -4,60 +4,60 @@
 
 extern "C" {
 
-void fn_0004da5c(void*, u32, int, void*, void*);
-void fn_0004e48c(void*, u32, u32, int, int);
-void fn_00050658(void*, u32, u32, int, int, float, int);
+void fn_0004daa4(void*, u32, int, void*, void*);
+void fn_0004e4d4(void*, u32, u32, int, int);
+void fn_000506a0(void*, u32, u32, int, int, float, int);
 
-struct unk_00709c3c_l;
-struct unk_00709c3c_l {
+struct unk_0073f18c_l;
+struct unk_0073f18c_l {
     u16 f_0;
     u16 f_2;
 };
-struct unk_00709c3c_a0 {
+struct unk_0073f18c_a0 {
     char pad_0[280];
     u32 f_118;
     char pad_11c[4];
     u16 f_120;
     u16 f_122;
 };
-struct unk_00709c3c_a1 {
+struct unk_0073f18c_a1 {
     char pad_0[404];
     u32 f_194;
 };
-void fn_00709c3c(unk_00709c3c_a0* a0, unk_00709c3c_a1* a1, int a2) {
-    unk_00709c3c_l l;
+void fn_0073f18c(unk_0073f18c_a0* a0, unk_0073f18c_a1* a1, int a2) {
+    unk_0073f18c_l l;
     u32 v0;
     v0 = (u32)(a1->f_194);
-    fn_0004da5c((void*)(a1), (u32)(v0), (int)(a2), (void*)((&l)), (void*)((&l.f_2)));
+    fn_0004daa4((void*)(a1), (u32)(v0), (int)(a2), (void*)((&l)), (void*)((&l.f_2)));
     a0->f_120 = (u16)(l.f_0 + -40);
     a0->f_122 = (u16)(l.f_2 + -40);
-    fn_00050658((void*)(a1), (u32)(v0), (u32)(a0->f_118), (int)((int)(short)(l.f_0 + -40)), (int)((int)(short)(l.f_2 + -40)), (float)(0.15000000596046448f), (int)(8));
+    fn_000506a0((void*)(a1), (u32)(v0), (u32)(a0->f_118), (int)((int)(short)(l.f_0 + -40)), (int)((int)(short)(l.f_2 + -40)), (float)(0.15000000596046448f), (int)(8));
 }
 
-struct unk_00709cd0_l;
-struct unk_00709cd0_l {
+struct unk_0073f220_l;
+struct unk_0073f220_l {
     u16 f_0;
     u16 f_2;
 };
-struct unk_00709cd0_a0 {
+struct unk_0073f220_a0 {
     char pad_0[280];
     u32 f_118;
     char pad_11c[4];
     u16 f_120;
     u16 f_122;
 };
-struct unk_00709cd0_a1 {
+struct unk_0073f220_a1 {
     char pad_0[404];
     u32 f_194;
 };
-void fn_00709cd0(unk_00709cd0_a0* a0, unk_00709cd0_a1* a1, int a2) {
-    unk_00709cd0_l l;
+void fn_0073f220(unk_0073f220_a0* a0, unk_0073f220_a1* a1, int a2) {
+    unk_0073f220_l l;
     u32 v0;
     v0 = (u32)(a1->f_194);
-    fn_0004da5c((void*)(a1), (u32)(v0), (int)(a2), (void*)((&l)), (void*)((&l.f_2)));
+    fn_0004daa4((void*)(a1), (u32)(v0), (int)(a2), (void*)((&l)), (void*)((&l.f_2)));
     a0->f_120 = (u16)(l.f_0 + -40);
     a0->f_122 = (u16)(l.f_2 + -40);
-    fn_0004e48c((void*)(a1), (u32)(v0), (u32)(a0->f_118), (int)((int)(short)(l.f_0 + -40)), (int)((int)(short)(l.f_2 + -40)));
+    fn_0004e4d4((void*)(a1), (u32)(v0), (u32)(a0->f_118), (int)((int)(short)(l.f_0 + -40)), (int)((int)(short)(l.f_2 + -40)));
 }
 
 }

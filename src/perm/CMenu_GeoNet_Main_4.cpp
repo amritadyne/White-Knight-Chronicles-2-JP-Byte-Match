@@ -4,40 +4,40 @@
 
 extern "C" {
 
-void fn_0004df80(void*, u32, int, int, int);
-void fn_0004fe4c(void*, u32, int, float);
-int fn_006867b4(void*, int, void*);
-int fn_00692370(u32, int);
-static void __attribute__((noinline)) stub_006b4560(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+void fn_0004dfc8(void*, u32, int, int, int);
+void fn_0004fe94(void*, u32, int, float);
+int fn_006ac7dc(void*, int, void*);
+int fn_006ba4b4(u32, int);
+static void __attribute__((noinline)) stub_006e60a0(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 
-struct unk_006b4c0c_a0 {
-    char pad_0[70];
-    u16 f_46;
-    char pad_48[478];
-    u16 f_226;
-    char pad_228[4];
-    u32 f_22c;
+struct unk_006e71d8_a0 {
+    char pad_0[86];
+    u16 f_56;
+    char pad_58[494];
+    u16 f_246;
+    char pad_248[4];
+    u32 f_24c;
 };
-struct unk_006b4c0c_a1 {
+struct unk_006e71d8_a1 {
     char pad_0[404];
     u32 f_194;
 };
-void fn_006b4c0c(unk_006b4c0c_a0* a0, unk_006b4c0c_a1* a1) {
+void fn_006e71d8(unk_006e71d8_a0* a0, unk_006e71d8_a1* a1) {
     int t3;
     int t6;
     u32 v0;
     void* v1;
     v0 = (u32)(a1->f_194);
-    v1 = (void*)(a0->f_22c + 936);
-    fn_0004df80((void*)(v1), (u32)(v0), (int)(177), (int)(1), (int)(0));
-    fn_0004fe4c((void*)(v1), (u32)(v0), (int)(177), (float)(0.0f));
-    stub_006b4560((void*)(a0));
-    t3 = fn_006867b4((void*)(a0->f_22c), (int)(31091), (void*)(a0->f_22c + 13344));
-    a0->f_46 = (u16)(t3);
-    fn_0004df80((void*)(v1), (u32)(v0), (int)(1466), (int)(1), (int)(0));
-    fn_0004df80((void*)(v1), (u32)(v0), (int)(191), (int)(1), (int)(1));
-    t6 = fn_00692370((u32)(a0->f_22c), (int)(31040));
-    a0->f_226 = (u16)(t6);
+    v1 = (void*)(a0->f_24c + 1000);
+    fn_0004dfc8((void*)(v1), (u32)(v0), (int)(177), (int)(1), (int)(0));
+    fn_0004fe94((void*)(v1), (u32)(v0), (int)(177), (float)(0.0f));
+    stub_006e60a0((void*)(a0));
+    t3 = fn_006ac7dc((void*)(a0->f_24c), (int)(31091), (void*)(a0->f_24c + 15050));
+    a0->f_56 = (u16)(t3);
+    fn_0004dfc8((void*)(v1), (u32)(v0), (int)(1466), (int)(1), (int)(0));
+    fn_0004dfc8((void*)(v1), (u32)(v0), (int)(191), (int)(1), (int)(1));
+    t6 = fn_006ba4b4((u32)(a0->f_24c), (int)(31040));
+    a0->f_246 = (u16)(t6);
     return;
 }
 

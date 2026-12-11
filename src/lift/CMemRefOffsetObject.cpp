@@ -4,44 +4,44 @@
 
 extern "C" {
 
-void fn_00b26a10(u32, float);
-void fn_00b26a20(u32, int);
-void fn_00b26a30(u32);
-void fn_00b26a50(u32, int);
+void fn_00bcbe60(u32, float);
+void fn_00bcbe70(u32, int);
+void fn_00bcbe80(u32);
+void fn_00bcbea0(u32, int);
 
-struct unk_00895f20_a0 {
+struct unk_00936d14_a0 {
     char pad_0[16];
     u32 f_10;
     char pad_14[32];
     float f_34;
 };
-void fn_00895f20(unk_00895f20_a0* a0) {
+void fn_00936d14(unk_00936d14_a0* a0) {
     a0->f_34 = 0.0f;
-    fn_00b26a10((u32)(a0->f_10), (float)(0.0f));
+    fn_00bcbe60((u32)(a0->f_10), (float)(0.0f));
 }
 
-struct unk_00895fb4_a0 {
+struct unk_00936da8_a0 {
     char pad_0[16];
     u32 f_10;
 };
-void fn_00895fb4(unk_00895fb4_a0* a0, int a1) {
-    fn_00b26a20((u32)(a0->f_10), (int)(a1));
+void fn_00936da8(unk_00936da8_a0* a0, int a1) {
+    fn_00bcbe70((u32)(a0->f_10), (int)(a1));
 }
 
-struct unk_00895fdc_a0 {
+struct unk_00936dd0_a0 {
     char pad_0[16];
     u32 f_10;
 };
-void fn_00895fdc(unk_00895fdc_a0* a0) {
-    fn_00b26a30((u32)(a0->f_10));
+void fn_00936dd0(unk_00936dd0_a0* a0) {
+    fn_00bcbe80((u32)(a0->f_10));
 }
 
-struct unk_00896128_a0 {
+struct unk_00936f1c_a0 {
     char pad_0[16];
     u32 f_10;
 };
-void fn_00896128(unk_00896128_a0* a0, int a1) {
-    fn_00b26a50((u32)(a0->f_10), (int)(a1));
+void fn_00936f1c(unk_00936f1c_a0* a0, int a1) {
+    fn_00bcbea0((u32)(a0->f_10), (int)(a1));
 }
 
 }

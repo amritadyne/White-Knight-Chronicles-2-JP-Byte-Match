@@ -2,9 +2,9 @@
 // shape, from unit _GLOBAL__N__ZN24hkpSaveContactPointsUtil17saveContactPointsERKNS_15SavePointsInputEPK8hkpWorldP28hkpPhysicsSystemWithContacts_hkEntitySelectorAll_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00e86ba0 { virtual ~gen_base_00e86ba0() {} };
-struct gen_00e86ba0 : gen_base_00e86ba0 { virtual ~gen_00e86ba0(); };
-gen_00e86ba0::~gen_00e86ba0() {}
+struct gen_base_00f2dd00 { virtual ~gen_base_00f2dd00() {} };
+struct gen_00f2dd00 : gen_base_00f2dd00 { virtual ~gen_00f2dd00(); };
+gen_00f2dd00::~gen_00f2dd00() {}
 
 extern "C" {
 

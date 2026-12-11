@@ -2,18 +2,18 @@
 // shape, from unit hkpShapeCollection. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00cda970 { virtual void f(); char pad[12]; };
-struct gen_b1_00cda970 { virtual void f(); };
-struct gen_00cda970 : gen_b0_00cda970, gen_b1_00cda970 { virtual void f(); };
-__attribute__((section(".text.gen_00cda970"))) void gen_00cda970::f() {}
+struct gen_b0_00d81ad0 { virtual void f(); char pad[12]; };
+struct gen_b1_00d81ad0 { virtual void f(); };
+struct gen_00d81ad0 : gen_b0_00d81ad0, gen_b1_00d81ad0 { virtual void f(); };
+__attribute__((section(".text.gen_00d81ad0"))) void gen_00d81ad0::f() {}
 
-struct gen_b0_00cda9d8 { virtual void f(); char pad[12]; };
-struct gen_b1_00cda9d8 { virtual void f(); };
-struct gen_00cda9d8 : gen_b0_00cda9d8, gen_b1_00cda9d8 { virtual void f(); };
-__attribute__((section(".text.gen_00cda9d8"))) void gen_00cda9d8::f() {}
+struct gen_b0_00d81b38 { virtual void f(); char pad[12]; };
+struct gen_b1_00d81b38 { virtual void f(); };
+struct gen_00d81b38 : gen_b0_00d81b38, gen_b1_00d81b38 { virtual void f(); };
+__attribute__((section(".text.gen_00d81b38"))) void gen_00d81b38::f() {}
 
 extern "C" {
 
-void* fn_00cd9d04(void* self) { return (char*)self + 16; }
+void* fn_00d80e64(void* self) { return (char*)self + 16; }
 
 }

@@ -2,15 +2,15 @@
  * from unit hkpPointToPathConstraintData. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00d45328, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d45328(int a0, u16 a1)
+/* Placeholder for the callee at 0x00dec488, not yet decompiled. */
+static void __attribute__((noinline)) stub_00dec488(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d45480, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d45480(int a0, u16 a1)
+/* Placeholder for the callee at 0x00dec5e0, not yet decompiled. */
+static void __attribute__((noinline)) stub_00dec5e0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00d45414(void) { stub_00d45328(1, 65535); }
+void fn_00dec574(void) { stub_00dec488(1, 65535); }
 
-void fn_00d455dc(void) { stub_00d45480(1, 65535); }
+void fn_00dec73c(void) { stub_00dec5e0(1, 65535); }
 

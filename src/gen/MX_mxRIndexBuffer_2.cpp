@@ -4,6 +4,6 @@
 
 extern "C" {
 
-void fn_00bdf770(void) {}
+void fn_00c868d0(void) {}
 
 }

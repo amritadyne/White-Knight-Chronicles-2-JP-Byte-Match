@@ -2,11 +2,11 @@
  * from unit meRefObject. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00a89d64, not yet decompiled. */
-static void __attribute__((noinline)) stub_00a89d64(int a0, u16 a1)
+/* Placeholder for the callee at 0x00b2de14, not yet decompiled. */
+static void __attribute__((noinline)) stub_00b2de14(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00a89dfc(void) { stub_00a89d64(0, 65535); }
+void fn_00b2deac(void) { stub_00b2de14(0, 65535); }
 
-void fn_00a89e0c(void) { stub_00a89d64(1, 65535); }
+void fn_00b2debc(void) { stub_00b2de14(1, 65535); }
 

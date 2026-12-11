@@ -2,18 +2,10 @@
 // shape, from unit CGraphicMenuObject_186. Each one compiles to the original bytes.
 #include "wkc2.h"
 
+struct gen_base_0092678c { virtual ~gen_base_0092678c() {} };
+struct gen_0092678c : gen_base_0092678c { virtual ~gen_0092678c(); };
+gen_0092678c::~gen_0092678c() {}
+
 extern "C" {
-
-int fn_00b958ec(void) { return 2; }
-
-int fn_00b958f4(void* self, void* other) { FIELD(u8, other, 0) = 0; return 1; }
-
-int fn_00b95904(void) { return 3; }
-
-int fn_00b9590c(void) { return 4; }
-
-int fn_00b95914(void) { return 5; }
-
-int fn_00b9591c(void) { return 6; }
 
 }

@@ -2,9 +2,9 @@
 // shape, from unit Havok_MyCdPointCollector_4. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b36f8c { virtual ~gen_base_00b36f8c() {} };
-struct gen_00b36f8c : gen_base_00b36f8c { virtual ~gen_00b36f8c(); };
-gen_00b36f8c::~gen_00b36f8c() {}
+struct gen_base_00bdc8ec { virtual ~gen_base_00bdc8ec() {} };
+struct gen_00bdc8ec : gen_base_00bdc8ec { virtual ~gen_00bdc8ec(); };
+gen_00bdc8ec::~gen_00bdc8ec() {}
 
 extern "C" {
 

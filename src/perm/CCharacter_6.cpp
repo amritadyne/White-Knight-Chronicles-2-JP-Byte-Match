@@ -4,31 +4,31 @@
 
 extern "C" {
 
-int fn_00032e60(u32);
-int fn_00032ec4(u32);
+int fn_00032e9c(u32);
+int fn_00032f00(u32);
 
-struct unk_001591d4_a1_0;
-struct unk_001591d4_a1_0 {
+struct unk_0015e86c_a1_0;
+struct unk_0015e86c_a1_0 {
     u32 f_0;
 };
-struct unk_001591d4_a0 {
+struct unk_0015e86c_a0 {
     char pad_0[68];
     u8 f_44;
 };
-struct unk_001591d4_a1 {
-    unk_001591d4_a1_0* f_0;
+struct unk_0015e86c_a1 {
+    unk_0015e86c_a1_0* f_0;
 };
-void fn_001591d4(unk_001591d4_a0* a0, unk_001591d4_a1* a1) {
+void fn_0015e86c(unk_0015e86c_a0* a0, unk_0015e86c_a1* a1) {
     int t0;
     int t1;
     if ((int)((&a0->f_44)) != (int)(a1)) {
         if (*(void**)&(FIELD(u32, (&a0->f_44), 0)) != 0) {
-            t0 = fn_00032ec4((u32)(FIELD(u32, FIELD(u32, (&a0->f_44), 0), 0)));
+            t0 = fn_00032f00((u32)(FIELD(u32, FIELD(u32, (&a0->f_44), 0), 0)));
             FIELD(u32, (&a0->f_44), 0) = (u32)(0);
         }
         FIELD(void*, (&a0->f_44), 0) = (void*)(a1->f_0);
         if ((int)(a1->f_0) != (int)(0)) {
-            t1 = fn_00032e60((u32)(a1->f_0->f_0));
+            t1 = fn_00032e9c((u32)(a1->f_0->f_0));
         }
     }
 }

@@ -2,15 +2,15 @@
  * from unit hkpSphereShape. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00cebde4, not yet decompiled. */
-static void __attribute__((noinline)) stub_00cebde4(int a0, u16 a1)
+/* Placeholder for the callee at 0x00d92f44, not yet decompiled. */
+static void __attribute__((noinline)) stub_00d92f44(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00cec850, not yet decompiled. */
-static void __attribute__((noinline)) stub_00cec850(int a0, u16 a1)
+/* Placeholder for the callee at 0x00d939b0, not yet decompiled. */
+static void __attribute__((noinline)) stub_00d939b0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00cebebc(void) { stub_00cebde4(1, 65535); }
+void fn_00d9301c(void) { stub_00d92f44(1, 65535); }
 
-void fn_00cec924(void) { stub_00cec850(1, 65535); }
+void fn_00d93a84(void) { stub_00d939b0(1, 65535); }
 

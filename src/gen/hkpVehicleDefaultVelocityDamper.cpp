@@ -2,13 +2,13 @@
 // shape, from unit hkpVehicleDefaultVelocityDamper. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00e9f880 { virtual ~gen_base_00e9f880() {} };
-struct gen_00e9f880 : gen_base_00e9f880 { virtual ~gen_00e9f880(); };
-gen_00e9f880::~gen_00e9f880() {}
+struct gen_base_00f469e0 { virtual ~gen_base_00f469e0() {} };
+struct gen_00f469e0 : gen_base_00f469e0 { virtual ~gen_00f469e0(); };
+gen_00f469e0::~gen_00f469e0() {}
 
 extern "C" {
 
-extern char g_00e9f8d0[];
-void* fn_00e9f8d0(void) { return g_00e9f8d0; }
+extern char g_00f46a30[];
+void* fn_00f46a30(void) { return g_00f46a30; }
 
 }

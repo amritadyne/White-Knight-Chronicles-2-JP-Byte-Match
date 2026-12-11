@@ -2,9 +2,9 @@
 // shape, from unit CNpcScoutMenu_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_007f5858 { virtual ~gen_base_007f5858() {} };
-struct gen_007f5858 : gen_base_007f5858 { virtual ~gen_007f5858(); };
-gen_007f5858::~gen_007f5858() {}
+struct gen_base_0088dc00 { virtual ~gen_base_0088dc00() {} };
+struct gen_0088dc00 : gen_base_0088dc00 { virtual ~gen_0088dc00(); };
+gen_0088dc00::~gen_0088dc00() {}
 
 extern "C" {
 

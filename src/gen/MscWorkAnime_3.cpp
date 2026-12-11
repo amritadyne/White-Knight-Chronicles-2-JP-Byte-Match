@@ -2,9 +2,9 @@
 // shape, from unit MscWorkAnime_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_002d90ac { virtual ~gen_base_002d90ac() {} };
-struct gen_002d90ac : gen_base_002d90ac { virtual ~gen_002d90ac(); };
-gen_002d90ac::~gen_002d90ac() {}
+struct gen_base_002e0434 { virtual ~gen_base_002e0434() {} };
+struct gen_002e0434 : gen_base_002e0434 { virtual ~gen_002e0434(); };
+gen_002e0434::~gen_002e0434() {}
 
 extern "C" {
 

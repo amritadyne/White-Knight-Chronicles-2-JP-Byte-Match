@@ -4,70 +4,70 @@
 
 extern "C" {
 
-static void* __attribute__((noinline)) stub_0004cca8(int p0, int p1, int p2) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
-static void __attribute__((noinline)) stub_0004e104(int p0, int p1, int p2, int p3, void* p4, void* p5) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); }
-static void __attribute__((noinline)) stub_0004f920(int p0, int p1, int p2, int p3, void* p4, void* p5) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); }
-static int __attribute__((noinline)) stub_0004fe00(int p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+static void* __attribute__((noinline)) stub_0004ccf0(int p0, int p1, int p2) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+static void __attribute__((noinline)) stub_0004e14c(int p0, int p1, int p2, int p3, void* p4, void* p5) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); }
+static void __attribute__((noinline)) stub_0004f968(int p0, int p1, int p2, int p3, void* p4, void* p5) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); }
+static int __attribute__((noinline)) stub_0004fe48(int p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 
-struct unk_0004e1c4_l;
-struct unk_0004e1c4_l {
+struct unk_0004e20c_l;
+struct unk_0004e20c_l {
     u16 f_0;
     u16 f_2;
 };
-int fn_0004e1c4(int a0, int a1, int a2, int a3) {
-    unk_0004e1c4_l l;
+int fn_0004e20c(int a0, int a1, int a2, int a3) {
+    unk_0004e20c_l l;
     l.f_0 = (u16)(0);
     l.f_2 = (u16)(0);
-    stub_0004e104((int)(a0), (int)(a1), (int)(a2), (int)(a3), (void*)((&l)), (void*)((&l.f_2)));
+    stub_0004e14c((int)(a0), (int)(a1), (int)(a2), (int)(a3), (void*)((&l)), (void*)((&l.f_2)));
     return (int)((int)(short)(l.f_2));
 }
 
-struct unk_0004e200_l;
-struct unk_0004e200_l {
+struct unk_0004e248_l;
+struct unk_0004e248_l {
     u16 f_0;
     u16 f_2;
 };
-int fn_0004e200(int a0, int a1, int a2, int a3) {
-    unk_0004e200_l l;
+int fn_0004e248(int a0, int a1, int a2, int a3) {
+    unk_0004e248_l l;
     l.f_0 = (u16)(0);
     l.f_2 = (u16)(0);
-    stub_0004e104((int)(a0), (int)(a1), (int)(a2), (int)(a3), (void*)((&l)), (void*)((&l.f_2)));
+    stub_0004e14c((int)(a0), (int)(a1), (int)(a2), (int)(a3), (void*)((&l)), (void*)((&l.f_2)));
     return (int)((int)(short)(l.f_0));
 }
 
-struct unk_0004f970_l;
-struct unk_0004f970_l {
+struct unk_0004f9b8_l;
+struct unk_0004f9b8_l {
     u16 f_0;
     u16 f_2;
 };
-int fn_0004f970(int a0, int a1, int a2, int a3) {
-    unk_0004f970_l l;
+int fn_0004f9b8(int a0, int a1, int a2, int a3) {
+    unk_0004f9b8_l l;
     l.f_0 = (u16)(0);
     l.f_2 = (u16)(0);
-    stub_0004f920((int)(a0), (int)(a1), (int)(a2), (int)(a3), (void*)((&l)), (void*)((&l.f_2)));
+    stub_0004f968((int)(a0), (int)(a1), (int)(a2), (int)(a3), (void*)((&l)), (void*)((&l.f_2)));
     return (int)((int)(short)(l.f_2));
 }
 
-struct unk_0004f9ac_l;
-struct unk_0004f9ac_l {
+struct unk_0004f9f4_l;
+struct unk_0004f9f4_l {
     u16 f_0;
     u16 f_2;
 };
-int fn_0004f9ac(int a0, int a1, int a2, int a3) {
-    unk_0004f9ac_l l;
+int fn_0004f9f4(int a0, int a1, int a2, int a3) {
+    unk_0004f9f4_l l;
     l.f_0 = (u16)(0);
     l.f_2 = (u16)(0);
-    stub_0004f920((int)(a0), (int)(a1), (int)(a2), (int)(a3), (void*)((&l)), (void*)((&l.f_2)));
+    stub_0004f968((int)(a0), (int)(a1), (int)(a2), (int)(a3), (void*)((&l)), (void*)((&l.f_2)));
     return (int)((int)(short)(l.f_0));
 }
 
-void fn_0004fe4c(int a0, int a1, int a2, float f0) {
+void fn_0004fe94(int a0, int a1, int a2, float f0) {
     void* t0;
     int t1;
     int v0;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
-        t1 = stub_0004fe00((int)(a0), (int)(a1), (int)(a2));
+        t1 = stub_0004fe48((int)(a0), (int)(a1), (int)(a2));
         FIELD(float, t0, 116) = f0;
         v0 = (int)(t1);
     } else {

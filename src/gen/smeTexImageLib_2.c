@@ -2,11 +2,11 @@
  * from unit smeTexImageLib_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x000f1b24, not yet decompiled. */
-static void __attribute__((noinline)) stub_000f1b24(int a0, u16 a1)
+/* Placeholder for the callee at 0x000f1f98, not yet decompiled. */
+static void __attribute__((noinline)) stub_000f1f98(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_000f1bcc(void) { stub_000f1b24(0, 65535); }
+void fn_000f2040(void) { stub_000f1f98(0, 65535); }
 
-void fn_000f1bdc(void) { stub_000f1b24(1, 65535); }
+void fn_000f2050(void) { stub_000f1f98(1, 65535); }
 

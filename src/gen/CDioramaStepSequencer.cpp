@@ -4,31 +4,31 @@
 
 extern "C" {
 
-void fn_008b1f5c(void* self, u32 value) { FIELD(u32, self, 24) = value; }
+void fn_00952d7c(void* self, u32 value) { FIELD(u32, self, 24) = value; }
 
-struct unk_008b2120 {
+struct unk_00952f40 {
     u32 f_0;
 };
-void fn_008b2120(unk_008b2120* self) { self->f_0 = 0; }
+void fn_00952f40(unk_00952f40* self) { self->f_0 = 0; }
 
-struct unk_008b212c {
+struct unk_00952f4c {
     u32 f_0;
 };
-void fn_008b212c(unk_008b212c* self) { self->f_0 = 0; }
+void fn_00952f4c(unk_00952f4c* self) { self->f_0 = 0; }
 
-void fn_008b2138(void) {}
+void fn_00952f58(void) {}
 
-void fn_008b213c(void) {}
+void fn_00952f5c(void) {}
 
-int fn_008b2140(void) { return 1; }
+int fn_00952f60(void) { return 1; }
 
-struct unk_008b2164 {
+struct unk_00952f84 {
     char pad_0[1596];
     u32 f_63c;
     u32 f_640;
 };
-void fn_008b2164(unk_008b2164* self) { self->f_63c = 0; self->f_640 = 0; }
+void fn_00952f84(unk_00952f84* self) { self->f_63c = 0; self->f_640 = 0; }
 
-u32 fn_008b2174(void* self) { return FIELD(u32, self, 1604); }
+u32 fn_00952f94(void* self) { return FIELD(u32, self, 1604); }
 
 }

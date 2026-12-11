@@ -4,11 +4,11 @@
 
 extern "C" {
 
-void fn_00bea430(int, int, void*);
+void fn_00c91590(int, int, void*);
 
-extern char g_00d3a0e8_0[];
-void fn_00d3a0e8(int a0, int a1) {
-    fn_00bea430((int)(a0), (int)(a1), (void*)(g_00d3a0e8_0));
+extern char g_00de1248_0[];
+void fn_00de1248(int a0, int a1) {
+    fn_00c91590((int)(a0), (int)(a1), (void*)(g_00de1248_0));
 }
 
 }

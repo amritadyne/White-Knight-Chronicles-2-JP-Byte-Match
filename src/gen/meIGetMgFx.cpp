@@ -4,10 +4,10 @@
 
 extern "C" {
 
-void fn_00a542a8(void* self, u32 value) { FIELD(u32, FIELD(void*, self, 224), 32) = value; }
+void fn_00af8358(void* self, u32 value) { FIELD(u32, FIELD(void*, self, 224), 32) = value; }
 
-void fn_00a542b4(void* self, u32 value) { FIELD(u32, FIELD(void*, self, 224), 576) = value; }
+void fn_00af8364(void* self, u32 value) { FIELD(u32, FIELD(void*, self, 224), 576) = value; }
 
-void fn_00a542c0(void) {}
+void fn_00af8370(void) {}
 
 }

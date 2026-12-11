@@ -2,28 +2,28 @@
 // shape, from unit hkpRagdollConstraintData. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00d45654 { virtual ~gen_base_00d45654() {} };
-struct gen_00d45654 : gen_base_00d45654 { virtual ~gen_00d45654(); };
-gen_00d45654::~gen_00d45654() {}
+struct gen_base_00dec7b4 { virtual ~gen_base_00dec7b4() {} };
+struct gen_00dec7b4 : gen_base_00dec7b4 { virtual ~gen_00dec7b4(); };
+gen_00dec7b4::~gen_00dec7b4() {}
 
 extern "C" {
 
-void fn_00d457cc(void) {}
+void fn_00dec92c(void) {}
 
-void fn_00d457d0(void) {}
+void fn_00dec930(void) {}
 
-void fn_00d457d4(void* self, float value) { FIELD(float, self, 316) = value; }
+void fn_00dec934(void* self, float value) { FIELD(float, self, 316) = value; }
 
-float fn_00d457dc(void* self) { return FIELD(float, self, 316); }
+float fn_00dec93c(void* self) { return FIELD(float, self, 316); }
 
-void fn_00d45814(void* self, float value) { FIELD(float, self, 248) = value; }
+void fn_00dec974(void* self, float value) { FIELD(float, self, 248) = value; }
 
-u32 fn_00d4583c(void* self) { return FIELD(u32, self, 224); }
+u32 fn_00dec99c(void* self) { return FIELD(u32, self, 224); }
 
-u32 fn_00d45844(void* self) { return FIELD(u32, self, 232); }
+u32 fn_00dec9a4(void* self) { return FIELD(u32, self, 232); }
 
-u32 fn_00d4584c(void* self) { return FIELD(u32, self, 228); }
+u32 fn_00dec9ac(void* self) { return FIELD(u32, self, 228); }
 
-int fn_00d45868(void) { return 7; }
+int fn_00dec9c8(void) { return 7; }
 
 }

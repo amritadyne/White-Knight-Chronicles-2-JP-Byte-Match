@@ -4,11 +4,11 @@
 
 extern "C" {
 
-void* fn_00c513d0(void* self) { return (char*)self + 8; }
+void* fn_00cf8530(void* self) { return (char*)self + 8; }
 
-void* fn_00c513dc(void* self) { return (char*)self + 20; }
+void* fn_00cf853c(void* self) { return (char*)self + 20; }
 
-extern char g_00c513e8[];
-void* fn_00c513e8(void) { return g_00c513e8; }
+extern char g_00cf8548[];
+void* fn_00cf8548(void) { return g_00cf8548; }
 
 }

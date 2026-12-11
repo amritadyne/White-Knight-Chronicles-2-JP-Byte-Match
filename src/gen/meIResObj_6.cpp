@@ -2,8 +2,14 @@
 // shape, from unit meIResObj_6. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-extern "C" {
+struct gen_base_00c63e30 { virtual ~gen_base_00c63e30() {} };
+struct gen_00c63e30 : gen_base_00c63e30 { virtual ~gen_00c63e30(); };
+gen_00c63e30::~gen_00c63e30() {}
 
-u32 fn_00a802e8(void* self) { return FIELD(u32, self, 8); }
+struct gen_base_00c63e6c { virtual ~gen_base_00c63e6c() {} };
+struct gen_00c63e6c : gen_base_00c63e6c { virtual ~gen_00c63e6c(); };
+gen_00c63e6c::~gen_00c63e6c() {}
+
+extern "C" {
 
 }

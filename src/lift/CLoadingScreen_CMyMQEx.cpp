@@ -4,27 +4,27 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_004ff934(u32 p0) { __asm__ volatile ("" : : "r"(p0)); }
-static void __attribute__((noinline)) stub_004ffaa0(int p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+static void __attribute__((noinline)) stub_0051c48c(u32 p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_0051c5f8(int p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 
-struct unk_004ffa58_a0 {
+struct unk_0051c5b0_a0 {
     char pad_0[268];
     u32 f_10c;
 };
-struct unk_004ffa58_a1 {
+struct unk_0051c5b0_a1 {
     char pad_0[4];
     u32 f_4;
 };
-int fn_004ffa58(unk_004ffa58_a0* a0, unk_004ffa58_a1* a1) {
+int fn_0051c5b0(unk_0051c5b0_a0* a0, unk_0051c5b0_a1* a1) {
     if ((int)(a1->f_4) != (int)(1)) {
         return (int)(0);
     }
-    stub_004ff934((u32)(a0->f_10c));
+    stub_0051c48c((u32)(a0->f_10c));
     return (int)(0);
 }
 
-void fn_005000c4(int a0) {
-    stub_004ffaa0((int)(a0), (int)(1), (int)(0));
+void fn_0051cc1c(int a0) {
+    stub_0051c5f8((int)(a0), (int)(1), (int)(0));
 }
 
 }

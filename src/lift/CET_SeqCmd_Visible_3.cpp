@@ -5,11 +5,11 @@
 extern "C" {
 
 
-struct unk_00ba7580_a0 {
+struct unk_00c4e6e0_a0 {
     char pad_0[16];
     u8 f_10;
 };
-float fn_00ba7580(unk_00ba7580_a0* a0) {
+float fn_00c4e6e0(unk_00c4e6e0_a0* a0) {
     return (float)((float)(int)(a0->f_10));
 }
 

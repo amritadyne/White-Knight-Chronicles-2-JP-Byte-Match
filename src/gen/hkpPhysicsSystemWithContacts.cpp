@@ -2,22 +2,22 @@
 // shape, from unit hkpPhysicsSystemWithContacts. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00e7bff4 { virtual ~gen_base_00e7bff4() {} };
-struct gen_00e7bff4 : gen_base_00e7bff4 { virtual ~gen_00e7bff4(); };
-gen_00e7bff4::~gen_00e7bff4() {}
+struct gen_base_00f23154 { virtual ~gen_base_00f23154() {} };
+struct gen_00f23154 : gen_base_00f23154 { virtual ~gen_00f23154(); };
+gen_00f23154::~gen_00f23154() {}
 
 extern "C" {
 
-extern char g_00e7bf20[];
-void* fn_00e7bf20(void) { return g_00e7bf20; }
+extern char g_00f23080[];
+void* fn_00f23080(void) { return g_00f23080; }
 
-extern char g_00e7c044[];
-void* fn_00e7c044(void) { return g_00e7c044; }
+extern char g_00f231a4[];
+void* fn_00f231a4(void) { return g_00f231a4; }
 
-extern char g_00e7c120[];
-void* fn_00e7c120(void) { return g_00e7c120; }
+extern char g_00f23280[];
+void* fn_00f23280(void) { return g_00f23280; }
 
-extern char g_00e7c128[];
-void* fn_00e7c128(void) { return g_00e7c128; }
+extern char g_00f23288[];
+void* fn_00f23288(void) { return g_00f23288; }
 
 }

@@ -2,25 +2,32 @@
 // shape, from unit CMenu_WorldMap_Appear_NewMap. Each one compiles to the original bytes.
 #include "wkc2.h"
 
+struct gen_base_008118ec { virtual ~gen_base_008118ec() {} };
+struct gen_008118ec : gen_base_008118ec { virtual ~gen_008118ec(); };
+gen_008118ec::~gen_008118ec() {}
+
 extern "C" {
 
-extern char g_0078e11c[];
-void fn_0078e11c(void* self) { FIELD(void*, self, 0) = g_0078e11c; }
+extern char g_00811898[];
+void fn_00811898(void* self) { FIELD(void*, self, 0) = g_00811898; }
 
-int fn_0078e128(void) { return 1; }
+int fn_008118a4(void) { return 1; }
 
-int fn_0078e130(void) { return 1; }
+int fn_008118ac(void) { return 1; }
 
-int fn_0078e138(void) { return 1; }
+int fn_008118b4(void) { return 1; }
 
-void* fn_0078e140(void* self) { return (char*)self + 40; }
+void* fn_008118bc(void* self) { return (char*)self + 40; }
 
-int fn_0078e14c(void) { return 1; }
+int fn_008118c8(void) { return 1; }
 
-int fn_0078e154(void) { return 1; }
+int fn_008118d0(void) { return 1; }
 
-int fn_0078e15c(void* self, void* other) { FIELD(u8, other, 0) = 1; return 1; }
+int fn_008118d8(void* self, void* other) { FIELD(u8, other, 0) = 1; return 1; }
 
-void fn_0078e16c(void) {}
+void fn_008118e8(void) {}
+
+extern char g_00811c40[];
+void fn_00811c40(void* self) { FIELD(void*, self, 0) = g_00811c40; }
 
 }

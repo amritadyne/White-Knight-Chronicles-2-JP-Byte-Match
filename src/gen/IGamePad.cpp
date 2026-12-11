@@ -2,21 +2,21 @@
 // shape, from unit IGamePad. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00bb8598 { virtual ~gen_base_00bb8598() {} };
-struct gen_00bb8598 : gen_base_00bb8598 { virtual ~gen_00bb8598(); };
-gen_00bb8598::~gen_00bb8598() {}
+struct gen_base_00c5f6f8 { virtual ~gen_base_00c5f6f8() {} };
+struct gen_00c5f6f8 : gen_base_00c5f6f8 { virtual ~gen_00c5f6f8(); };
+gen_00c5f6f8::~gen_00c5f6f8() {}
 
 extern "C" {
 
-int fn_00bb8570(void) { return 1; }
+int fn_00c5f6d0(void) { return 1; }
 
-extern char g_00bb8578[];
-void* fn_00bb8578(void) { return g_00bb8578; }
+extern char g_00c5f6d8[];
+void* fn_00c5f6d8(void) { return g_00c5f6d8; }
 
-void fn_00bb8580(void) {}
+void fn_00c5f6e0(void) {}
 
-void fn_00bb8584(void* self, u32 value) { FIELD(u32, self, 4) = value; }
+void fn_00c5f6e4(void* self, u32 value) { FIELD(u32, self, 4) = value; }
 
-int fn_00bb858c(void* self) { return FIELD(int, self, 4); }
+int fn_00c5f6ec(void* self) { return FIELD(int, self, 4); }
 
 }

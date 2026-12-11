@@ -5,7 +5,7 @@
 extern "C" {
 
 
-int fn_00ad2bd0(int a0) {
+int fn_00b76c80(int a0) {
     int v0;
     if (!((u32)((u32)(a0 + 122) & 0xff) > (u32)(2))) {
         v0 = (int)(1);
@@ -15,7 +15,7 @@ int fn_00ad2bd0(int a0) {
     return (int)(v0);
 }
 
-void* fn_00ad2e3c(int a0, int a1, int a2) {
+void* fn_00b76eec(int a0, int a1, int a2) {
     int v0;
     if (!((int)(a2) != (int)(0))) {
         v0 = (int)((int)(a0) * (int)(a1));

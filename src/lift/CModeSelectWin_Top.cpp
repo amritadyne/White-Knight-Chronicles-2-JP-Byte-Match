@@ -4,27 +4,27 @@
 
 extern "C" {
 
-void* fn_0088b3fc(u32);
-static void __attribute__((noinline)) stub_0088ddc8(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-static void __attribute__((noinline)) stub_0088e000(int p0) { __asm__ volatile ("" : : "r"(p0)); }
-void fn_00b23ca0(void*);
+void* fn_0092c18c(u32);
+static void __attribute__((noinline)) stub_0092eb58(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_0092ed90(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+void fn_00bc8090(void*);
 
-struct unk_0088dde8_a0_24;
-struct unk_0088dde8_a0_24 {
-    char pad_0[4976];
-    u64 f_1370;
+struct unk_0092eb78_a0_24;
+struct unk_0092eb78_a0_24 {
+    char pad_0[5360];
+    u64 f_14f0;
 };
-struct unk_0088dde8_a0 {
+struct unk_0092eb78_a0 {
     char pad_0[36];
-    unk_0088dde8_a0_24* f_24;
+    unk_0092eb78_a0_24* f_24;
     char pad_28[156];
     u8 f_c4;
 };
-struct unk_0088dde8_a1 {
+struct unk_0092eb78_a1 {
     u8 f_0;
 };
-int fn_0088dde8(unk_0088dde8_a0* a0, unk_0088dde8_a1* a1) {
-    if ((int)(((u32)(a0->f_24->f_1370) >> 29) & 0x1) != (int)(0)) {
+int fn_0092eb78(unk_0092eb78_a0* a0, unk_0092eb78_a1* a1) {
+    if ((int)(((u32)(a0->f_24->f_14f0) >> 29) & 0x1) != (int)(0)) {
         if ((int)(a0->f_c4) == (int)(0)) {
             return (int)(1);
         }
@@ -33,24 +33,24 @@ int fn_0088dde8(unk_0088dde8_a0* a0, unk_0088dde8_a1* a1) {
     return (int)(1);
 }
 
-struct unk_0088e000_a0 {
+struct unk_0092ed90_a0 {
     char pad_0[36];
     u32 f_24;
     u8 f_28;
     char pad_29[71];
     u8 f_70;
 };
-int fn_0088e000(unk_0088e000_a0* a0) {
+int fn_0092ed90(unk_0092ed90_a0* a0) {
     void* t1;
-    fn_00b23ca0((void*)((&a0->f_28)));
+    fn_00bc8090((void*)((&a0->f_28)));
     a0->f_70 = (u8)(1);
-    t1 = fn_0088b3fc((u32)(a0->f_24));
-    stub_0088ddc8((void*)(a0), (void*)(t1));
+    t1 = fn_0092c18c((u32)(a0->f_24));
+    stub_0092eb58((void*)(a0), (void*)(t1));
     return (int)(0);
 }
 
-int fn_0088e068(int a0) {
-    stub_0088e000((int)(a0));
+int fn_0092edf8(int a0) {
+    stub_0092ed90((int)(a0));
     return (int)(1);
 }
 

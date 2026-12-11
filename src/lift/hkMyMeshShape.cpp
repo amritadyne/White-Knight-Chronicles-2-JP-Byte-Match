@@ -4,18 +4,18 @@
 
 extern "C" {
 
-void fn_00b20590(int, int, int);
-void fn_00b206f0(int);
-void fn_00b20700(int);
+void fn_00bc4660(int, int, int);
+void fn_00bc47c0(int);
+void fn_00bc47d0(int);
 
-void fn_002ca4d4(int a0, int a1, int a2) {
-    fn_00b20700((int)(a2));
+void fn_002d17e8(int a0, int a1, int a2) {
+    fn_00bc47d0((int)(a2));
 }
 
-void fn_002ca4fc(int a0, int a1, int a2) {
-    fn_00b206f0((int)(a2));
-    fn_00b20590((int)(a2), (int)(18), (int)(6913));
-    fn_00b20590((int)(a2), (int)(19), (int)(6913));
+void fn_002d1810(int a0, int a1, int a2) {
+    fn_00bc47c0((int)(a2));
+    fn_00bc4660((int)(a2), (int)(18), (int)(6913));
+    fn_00bc4660((int)(a2), (int)(19), (int)(6913));
 }
 
 }

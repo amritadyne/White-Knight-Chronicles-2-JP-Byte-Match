@@ -2,20 +2,20 @@
 // shape, from unit CGeoramaMenuQuestList. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0084764c { virtual ~gen_base_0084764c() {} };
-struct gen_0084764c : gen_base_0084764c { virtual ~gen_0084764c(); };
-gen_0084764c::~gen_0084764c() {}
+struct gen_base_008e5d68 { virtual ~gen_base_008e5d68() {} };
+struct gen_008e5d68 : gen_base_008e5d68 { virtual ~gen_008e5d68(); };
+gen_008e5d68::~gen_008e5d68() {}
 
 extern "C" {
 
-int fn_008473b4(void) { return 1; }
+int fn_008e5ad0(void) { return 1; }
 
-int fn_008473bc(void) { return 1; }
+int fn_008e5ad8(void) { return 1; }
 
-void* fn_008473c4(void* self) { return (char*)self + 44; }
+void* fn_008e5ae0(void* self) { return (char*)self + 44; }
 
-int fn_008473d0(void) { return 1; }
+int fn_008e5aec(void) { return 1; }
 
-int fn_008473d8(void) { return 1; }
+int fn_008e5af4(void) { return 1; }
 
 }

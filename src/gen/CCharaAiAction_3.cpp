@@ -2,9 +2,9 @@
 // shape, from unit CCharaAiAction_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b6b4d4 { virtual ~gen_base_00b6b4d4() {} };
-struct gen_00b6b4d4 : gen_base_00b6b4d4 { virtual ~gen_00b6b4d4(); };
-gen_00b6b4d4::~gen_00b6b4d4() {}
+struct gen_base_00c10b10 { virtual ~gen_base_00c10b10() {} };
+struct gen_00c10b10 : gen_base_00c10b10 { virtual ~gen_00c10b10(); };
+gen_00c10b10::~gen_00c10b10() {}
 
 extern "C" {
 

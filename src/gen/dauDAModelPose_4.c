@@ -2,11 +2,11 @@
  * from unit dauDAModelPose_4. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00198f50, not yet decompiled. */
-static void __attribute__((noinline)) stub_00198f50(int a0, u16 a1)
+/* Placeholder for the callee at 0x0019f27c, not yet decompiled. */
+static void __attribute__((noinline)) stub_0019f27c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00198ff8(void) { stub_00198f50(0, 65535); }
+void fn_0019f324(void) { stub_0019f27c(0, 65535); }
 
-void fn_00199008(void) { stub_00198f50(1, 65535); }
+void fn_0019f334(void) { stub_0019f27c(1, 65535); }
 

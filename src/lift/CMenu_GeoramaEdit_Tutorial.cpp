@@ -4,44 +4,42 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_008847ac(int p0) { __asm__ volatile ("" : : "r"(p0)); }
-void fn_00b23ca0(void*);
 
-struct unk_008846a8_gm65c8;
-struct unk_008846a8_gm65c8 {
+struct unk_009252a4_gm4d8c;
+struct unk_009252a4_gm4d8c {
     u32 f_0;
 };
-struct unk_008846a8_a0 {
+struct unk_009252a4_a0 {
     char pad_0[36];
     u32 f_24;
     char pad_28[80];
     u8 f_78;
 };
-extern unk_008846a8_gm65c8 g_008846a8_0;
-void fn_008846a8(unk_008846a8_a0* a0) {
+extern unk_009252a4_gm4d8c g_009252a4_0;
+void fn_009252a4(unk_009252a4_a0* a0) {
     if ((int)(a0->f_78) == (int)(0)) {
         a0->f_78 = (u8)(1);
     }
-    (&g_008846a8_0)->f_0 = (u32)(a0->f_24);
+    (&g_009252a4_0)->f_0 = (u32)(a0->f_24);
 }
 
-int fn_008846d4(int a0, int a1, int a2) {
+int fn_009252d0(int a0, int a1, int a2) {
     return (int)(((u32)(-__builtin_abs((int)(a2))) >> 31) + 2);
 }
 
-struct unk_00884700_a0 {
+struct unk_009252fc_a0 {
     char pad_0[116];
     u32 f_74;
 };
-void* fn_00884700(unk_00884700_a0* a0) {
+void* fn_009252fc(unk_009252fc_a0* a0) {
     return (void*)((char*)((char*)a0 + (int)((int)(a0->f_74) * 76)) + 40);
 }
 
-struct unk_00884734_a0 {
+struct unk_00925330_a0 {
     char pad_0[120];
     u8 f_78;
 };
-int fn_00884734(unk_00884734_a0* a0, int a1) {
+int fn_00925330(unk_00925330_a0* a0, int a1) {
     int v1;
     if ((int)(a1) != (int)(0)) {
         if ((int)(a0->f_78) != (int)(0)) {
@@ -52,28 +50,6 @@ int fn_00884734(unk_00884734_a0* a0, int a1) {
         v1 = (int)(0);
     }
     return (int)(v1);
-}
-
-struct unk_008847f8_gm65c8;
-struct unk_008847f8_gm65c8_0;
-struct unk_008847f8_gm65c8 {
-    unk_008847f8_gm65c8_0* f_0;
-};
-struct unk_008847f8_gm65c8_0 {
-    char pad_0[9528];
-    u32 f_2538;
-};
-extern unk_008847f8_gm65c8 g_008847f8_0;
-void fn_008847f8(void) {
-    stub_008847ac((int)((int)(&g_008847f8_0)->f_0->f_2538));
-}
-
-struct unk_0088480c_a0 {
-    char pad_0[40];
-    u8 f_28;
-};
-void fn_0088480c(unk_0088480c_a0* a0) {
-    fn_00b23ca0((void*)((&a0->f_28)));
 }
 
 }

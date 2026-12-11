@@ -2,11 +2,11 @@
  * from unit CCircleShadowRenderer. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x004b8b24, not yet decompiled. */
-static void __attribute__((noinline)) stub_004b8b24(int a0, u16 a1)
+/* Placeholder for the callee at 0x004d55c4, not yet decompiled. */
+static void __attribute__((noinline)) stub_004d55c4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_004b8bcc(void) { stub_004b8b24(0, 65535); }
+void fn_004d566c(void) { stub_004d55c4(0, 65535); }
 
-void fn_004b8bdc(void) { stub_004b8b24(1, 65535); }
+void fn_004d567c(void) { stub_004d55c4(1, 65535); }
 

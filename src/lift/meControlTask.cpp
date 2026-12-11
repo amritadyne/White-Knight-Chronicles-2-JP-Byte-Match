@@ -5,13 +5,13 @@
 extern "C" {
 
 
-struct unk_00ac8ed8_a0 {
+struct unk_00b6cf88_a0 {
     char pad_0[12];
     float f_c;
     float f_10;
     float f_14;
 };
-void fn_00ac8ed8(unk_00ac8ed8_a0* a0, float f0) {
+void fn_00b6cf88(unk_00b6cf88_a0* a0, float f0) {
     a0->f_c = f0;
     if (f0 < a0->f_10) {
         a0->f_c = a0->f_10;
@@ -22,16 +22,16 @@ void fn_00ac8ed8(unk_00ac8ed8_a0* a0, float f0) {
     a0->f_c = a0->f_14;
 }
 
-struct unk_00ac8f04_a0_8;
-struct unk_00ac8f04_a0_8 {
+struct unk_00b6cfb4_a0_8;
+struct unk_00b6cfb4_a0_8 {
     char pad_0[32];
     u32 f_20;
 };
-struct unk_00ac8f04_a0 {
+struct unk_00b6cfb4_a0 {
     char pad_0[8];
-    unk_00ac8f04_a0_8* f_8;
+    unk_00b6cfb4_a0_8* f_8;
 };
-void* fn_00ac8f04(unk_00ac8f04_a0* a0, int a1) {
+void* fn_00b6cfb4(unk_00b6cfb4_a0* a0, int a1) {
     return (void*)(FIELD(u32, (int)((u32)(a1) << 2) + (int)(a0->f_8->f_20), 0) + 8);
 }
 

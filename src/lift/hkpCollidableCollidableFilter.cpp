@@ -4,15 +4,15 @@
 
 extern "C" {
 
-void fn_00b23e20(void*);
+void fn_00bc8190(void*);
 
-struct unk_00cd67cc_a0 {
+struct unk_00d7d92c_a0 {
     void* f_0;
 };
-extern char g_00cd67cc_0[];
-void fn_00cd67cc(unk_00cd67cc_a0* a0) {
-    a0->f_0 = (void*)(g_00cd67cc_0);
-    fn_00b23e20((void*)(a0));
+extern char g_00d7d92c_0[];
+void fn_00d7d92c(unk_00d7d92c_a0* a0) {
+    a0->f_0 = (void*)(g_00d7d92c_0);
+    fn_00bc8190((void*)(a0));
 }
 
 }

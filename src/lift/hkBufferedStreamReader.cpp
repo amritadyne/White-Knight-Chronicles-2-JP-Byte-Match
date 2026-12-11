@@ -5,13 +5,13 @@
 extern "C" {
 
 
-struct unk_00bfc3e4_a0 {
+struct unk_00ca3544_a0 {
     char pad_0[16];
     u32 f_10;
     char pad_14[8];
     u32 f_1c;
 };
-u32 fn_00bfc3e4(unk_00bfc3e4_a0* a0) {
+u32 fn_00ca3544(unk_00ca3544_a0* a0) {
     int v0;
     if ((int)(a0->f_1c) >= (int)(0)) {
         a0->f_10 = (u32)(a0->f_1c);
@@ -22,14 +22,14 @@ u32 fn_00bfc3e4(unk_00bfc3e4_a0* a0) {
     return (u32)((u32)(v0) & 0x1);
 }
 
-struct unk_00bfc4c4_a0 {
+struct unk_00ca3624_a0 {
     char pad_0[8];
     u32 f_8;
     char pad_c[4];
     u32 f_10;
     u32 f_14;
 };
-struct unk_00bfc4c4_vc0 {
+struct unk_00ca3624_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -44,10 +44,10 @@ struct unk_00bfc4c4_vc0 {
     virtual void vf11();
     virtual int vf12(void);
 };
-int fn_00bfc4c4(unk_00bfc4c4_a0* a0) {
+int fn_00ca3624(unk_00ca3624_a0* a0) {
     int t0;
     int v0;
-    t0 = ((unk_00bfc4c4_vc0*)(a0->f_8))->vf12();
+    t0 = ((unk_00ca3624_vc0*)(a0->f_8))->vf12();
     if ((int)(t0) >= (int)(0)) {
         v0 = (int)((int)(t0) - (int)((int)(a0->f_14) - (int)(a0->f_10)));
     } else {

@@ -2,15 +2,15 @@
  * from unit hkpListShape_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00ce1304, not yet decompiled. */
-static void __attribute__((noinline)) stub_00ce1304(int a0, u16 a1)
+/* Placeholder for the callee at 0x00d88464, not yet decompiled. */
+static void __attribute__((noinline)) stub_00d88464(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00ce1470, not yet decompiled. */
-static void __attribute__((noinline)) stub_00ce1470(int a0, u16 a1)
+/* Placeholder for the callee at 0x00d885d0, not yet decompiled. */
+static void __attribute__((noinline)) stub_00d885d0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00ce1454(void) { stub_00ce1304(1, 65535); }
+void fn_00d885b4(void) { stub_00d88464(1, 65535); }
 
-void fn_00ce1528(void) { stub_00ce1470(1, 65535); }
+void fn_00d88688(void) { stub_00d885d0(1, 65535); }
 

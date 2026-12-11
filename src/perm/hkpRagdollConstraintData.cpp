@@ -5,35 +5,35 @@
 extern "C" {
 
 
-struct unk_00d45800_a2 {
+struct unk_00dec960_a2 {
     u32 f_0;
     u32 f_4;
 };
-void fn_00d45800(int a0, int a1, unk_00d45800_a2* a2) {
+void fn_00dec960(int a0, int a1, unk_00dec960_a2* a2) {
     a2->f_4 = (u32)(12);
     a2->f_0 = (u32)(128);
 }
 
-struct unk_00d45854_a0 {
+struct unk_00dec9b4_a0 {
     u8 f_0;
 };
-struct unk_00d45854_a1 {
+struct unk_00dec9b4_a1 {
     char pad_0[162];
     u8 f_a2;
 };
-unk_00d45854_a0 fn_00d45854(unk_00d45854_a1* a1) {
-    unk_00d45854_a0 r_;
-    unk_00d45854_a0* a0 = &r_;
+unk_00dec9b4_a0 fn_00dec9b4(unk_00dec9b4_a1* a1) {
+    unk_00dec9b4_a0 r_;
+    unk_00dec9b4_a0* a0 = &r_;
     a0->f_0 = (u8)(a1->f_a2);
     return r_;
 }
 
-struct unk_00d45ac4_a0 {
+struct unk_00decc24_a0 {
     u8 f_0;
 };
-unk_00d45ac4_a0 fn_00d45ac4(void) {
-    unk_00d45ac4_a0 r_;
-    unk_00d45ac4_a0* a0 = &r_;
+unk_00decc24_a0 fn_00decc24(void) {
+    unk_00decc24_a0 r_;
+    unk_00decc24_a0* a0 = &r_;
     a0->f_0 = (u8)(0);
     return r_;
 }

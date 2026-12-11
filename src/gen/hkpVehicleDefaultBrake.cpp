@@ -2,13 +2,10 @@
 // shape, from unit hkpVehicleDefaultBrake. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00e9dd18 { virtual ~gen_base_00e9dd18() {} };
-struct gen_00e9dd18 : gen_base_00e9dd18 { virtual ~gen_00e9dd18(); };
-gen_00e9dd18::~gen_00e9dd18() {}
+struct gen_base_00f44e78 { virtual ~gen_base_00f44e78() {} };
+struct gen_00f44e78 : gen_base_00f44e78 { virtual ~gen_00f44e78(); };
+gen_00f44e78::~gen_00f44e78() {}
 
 extern "C" {
-
-extern char g_00e9dd10[];
-void* fn_00e9dd10(void) { return g_00e9dd10; }
 
 }

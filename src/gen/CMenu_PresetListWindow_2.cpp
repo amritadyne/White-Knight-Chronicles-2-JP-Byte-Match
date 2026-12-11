@@ -2,9 +2,9 @@
 // shape, from unit CMenu_PresetListWindow_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_007747bc { virtual ~gen_base_007747bc() {} };
-struct gen_007747bc : gen_base_007747bc { virtual ~gen_007747bc(); };
-gen_007747bc::~gen_007747bc() {}
+struct gen_base_007f79a4 { virtual ~gen_base_007f79a4() {} };
+struct gen_007f79a4 : gen_base_007f79a4 { virtual ~gen_007f79a4(); };
+gen_007f79a4::~gen_007f79a4() {}
 
 extern "C" {
 

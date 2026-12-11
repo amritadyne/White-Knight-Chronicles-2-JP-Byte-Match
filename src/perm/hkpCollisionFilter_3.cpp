@@ -4,17 +4,17 @@
 
 extern "C" {
 
-int fn_00d90488(void*);
-void* fn_00dd9e54(void*, void*);
+int fn_00e375e8(void*);
+void* fn_00e80fb4(void*, void*);
 
-struct unk_00e8233c_a1 {
+struct unk_00f2949c_a1 {
     char pad_0[12];
     u32 f_c;
     char pad_10[4];
     u32 f_14;
     u32 f_18;
 };
-struct unk_00e8233c_vc0 {
+struct unk_00f2949c_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -26,17 +26,17 @@ struct unk_00e8233c_vc0 {
     virtual void vf8();
     virtual int vf9(void);
 };
-void fn_00e8233c(int a0, unk_00e8233c_a1* a1) {
+void fn_00f2949c(int a0, unk_00f2949c_a1* a1) {
     int t0;
     void* t1;
     int t2;
     int v0;
     int v1;
-    t0 = ((unk_00e8233c_vc0*)(a1->f_c))->vf9();
+    t0 = ((unk_00f2949c_vc0*)(a1->f_c))->vf9();
     if ((int)(t0) != (int)(11)) {
-        t1 = fn_00dd9e54((void*)(a1->f_14 + 16), (void*)(a1->f_18 + 16));
+        t1 = fn_00e80fb4((void*)(a1->f_14 + 16), (void*)(a1->f_18 + 16));
         if ((int)(t1) != (int)(0)) {
-            t2 = fn_00d90488((void*)(t1));
+            t2 = fn_00e375e8((void*)(t1));
             v0 = (int)(t2);
         } else {
             v0 = (int)(t1);

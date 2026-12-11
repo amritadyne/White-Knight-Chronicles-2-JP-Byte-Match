@@ -5,20 +5,20 @@
 extern "C" {
 
 
-int fn_00d3a990(int a0, int a1, int a2) {
+int fn_00de1af0(int a0, int a1, int a2) {
     if ((int)(a2) <= (int)(111)) {
         return (int)(-1);
     }
     return (int)(112);
 }
 
-struct unk_00d3a9b0_a0 {
+struct unk_00de1b10_a0 {
     char pad_0[16];
     u32 f_10;
     char pad_14[76];
     u32 f_60;
 };
-float fn_00d3a9b0(unk_00d3a9b0_a0* a0, int a1, int a2) {
+float fn_00de1b10(unk_00de1b10_a0* a0, int a1, int a2) {
     return (float)(FIELD(float, (int)((u32)((int)((int)(a2) * (int)(a0->f_10)) + (int)(a1)) << 2) + (int)(a0->f_60), 0));
 }
 

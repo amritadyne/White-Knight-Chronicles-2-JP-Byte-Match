@@ -4,28 +4,28 @@
 
 extern "C" {
 
-int fn_007cab80(void) { return 1; }
+int fn_0085880c(void) { return 1; }
 
-int fn_007cab88(void) { return 1; }
+int fn_00858814(void) { return 1; }
 
-int fn_007cab90(void) { return 1; }
+int fn_0085881c(void) { return 1; }
 
-int fn_007cab98(void) { return 1; }
+int fn_00858824(void) { return 1; }
 
-void* fn_007caba0(void* self) { return (char*)self + 40; }
+void* fn_0085882c(void* self) { return (char*)self + 40; }
 
-int fn_007cabac(void) { return 1; }
+int fn_00858838(void) { return 1; }
 
-int fn_007cabb4(void) { return 1; }
+int fn_00858840(void) { return 1; }
 
-int fn_007cabbc(void) { return 1; }
+int fn_00858848(void) { return 1; }
 
-int fn_007cabc4(void) { return 1; }
+int fn_00858850(void) { return 1; }
 
-int fn_007cabcc(void) { return 1; }
+int fn_00858858(void) { return 1; }
 
-void fn_007cac98(void) {}
+void fn_00858924(void) {}
 
-int fn_007cac9c(void) { return 0; }
+int fn_00858928(void) { return 0; }
 
 }

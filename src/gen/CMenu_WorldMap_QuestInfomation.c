@@ -2,11 +2,11 @@
  * from unit CMenu_WorldMap_QuestInfomation. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x007a0de8, not yet decompiled. */
-static void __attribute__((noinline)) stub_007a0de8(int a0, u16 a1)
+/* Placeholder for the callee at 0x00825c80, not yet decompiled. */
+static void __attribute__((noinline)) stub_00825c80(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_007a0e90(void) { stub_007a0de8(0, 65535); }
+void fn_00825d28(void) { stub_00825c80(0, 65535); }
 
-void fn_007a0ea0(void) { stub_007a0de8(1, 65535); }
+void fn_00825d38(void) { stub_00825c80(1, 65535); }
 

@@ -4,10 +4,10 @@
 
 extern "C" {
 
-int fn_00d4c090(u32, void*);
-void fn_00d632a0(void*, u32, int);
+int fn_00df31f0(u32, void*);
+void fn_00e0a400(void*, u32, int);
 
-struct unk_00e98190_a0 {
+struct unk_00f3f2f0_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -23,7 +23,7 @@ struct unk_00e98190_a0 {
     float f_24;
     float f_28;
 };
-void fn_00e98190(unk_00e98190_a0* a0, void* a1, void* a2) {
+void fn_00f3f2f0(unk_00f3f2f0_a0* a0, void* a1, void* a2) {
     if (a0->f_28 > 0.0f) {
         return;
     }
@@ -31,7 +31,7 @@ void fn_00e98190(unk_00e98190_a0* a0, void* a1, void* a2) {
     a0->vf10((void*)(a1), (void*)(a2));
 }
 
-struct unk_00e98524_a0 {
+struct unk_00f3f684_a0 {
     char pad_0[8];
     u8 f_8;
     char pad_9[3];
@@ -39,12 +39,12 @@ struct unk_00e98524_a0 {
     char pad_d[3];
     u32 f_10;
 };
-void fn_00e98524(unk_00e98524_a0* a0, void* a1) {
+void fn_00f3f684(unk_00f3f684_a0* a0, void* a1) {
     int t0;
     if ((int)((u32)(a0->f_c) & 0x4) != (int)(0)) {
-        t0 = fn_00d4c090((u32)(a0->f_10), (void*)((&a0->f_8)));
+        t0 = fn_00df31f0((u32)(a0->f_10), (void*)((&a0->f_8)));
     }
-    fn_00d632a0((void*)(a1), (u32)(a0->f_10), (int)(1));
+    fn_00e0a400((void*)(a1), (u32)(a0->f_10), (int)(1));
 }
 
 }

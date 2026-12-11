@@ -4,28 +4,28 @@
 
 extern "C" {
 
-void fn_00c10778(void) {}
+void fn_00cb78d8(void) {}
 
-extern char g_00c1077c[];
-void* fn_00c1077c(void) { return g_00c1077c; }
+extern char g_00cb78dc[];
+void* fn_00cb78dc(void) { return g_00cb78dc; }
 
-void fn_00c1084c(void) {}
+void fn_00cb79ac(void) {}
 
-extern char g_00c10850[];
-void* fn_00c10850(void) { return g_00c10850; }
+extern char g_00cb79b0[];
+void* fn_00cb79b0(void) { return g_00cb79b0; }
 
-void fn_00c10920(void) {}
+void fn_00cb7a80(void) {}
 
-extern char g_00c10924[];
-void* fn_00c10924(void) { return g_00c10924; }
+extern char g_00cb7a84[];
+void* fn_00cb7a84(void) { return g_00cb7a84; }
 
-void fn_00c109f4(void) {}
+void fn_00cb7b54(void) {}
 
-extern char g_00c109f8[];
-void* fn_00c109f8(void) { return g_00c109f8; }
+extern char g_00cb7b58[];
+void* fn_00cb7b58(void) { return g_00cb7b58; }
 
-void fn_00c10ad8(void) {}
+void fn_00cb7c38(void) {}
 
-void fn_00c10adc(void) {}
+void fn_00cb7c3c(void) {}
 
 }

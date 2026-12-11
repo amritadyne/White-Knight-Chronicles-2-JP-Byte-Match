@@ -2,20 +2,16 @@
 // shape, from unit CMenu_GeoramaEdit_Tutorial. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00884838 { virtual ~gen_base_00884838() {} };
-struct gen_00884838 : gen_base_00884838 { virtual ~gen_00884838(); };
-gen_00884838::~gen_00884838() {}
-
 extern "C" {
 
-int fn_008846cc(void) { return 1; }
+int fn_009252c8(void) { return 1; }
 
-int fn_008846f0(void) { return 3; }
+int fn_009252ec(void) { return 3; }
 
-int fn_008846f8(void) { return 5; }
+int fn_009252f4(void) { return 5; }
 
-int fn_0088471c(void* self, void* other) { FIELD(u8, other, 0) = 1; return 1; }
+int fn_00925318(void* self, void* other) { FIELD(u8, other, 0) = 1; return 1; }
 
-int fn_0088472c(void) { return 1; }
+int fn_00925328(void) { return 1; }
 
 }

@@ -4,18 +4,18 @@
 
 extern "C" {
 
-int fn_00e59124(void) { return 2; }
+int fn_00f00284(void) { return 2; }
 
-float fn_00e5912c(void* self) { return FIELD(float, self, 8); }
+float fn_00f0028c(void* self) { return FIELD(float, self, 8); }
 
-void fn_00e59134(void* self, float value) { FIELD(float, self, 8) = value; }
+void fn_00f00294(void* self, float value) { FIELD(float, self, 8) = value; }
 
-float fn_00e5913c(void* self) { return FIELD(float, self, 12); }
+float fn_00f0029c(void* self) { return FIELD(float, self, 12); }
 
-void fn_00e59144(void* self, float value) { FIELD(float, self, 12) = value; }
+void fn_00f002a4(void* self, float value) { FIELD(float, self, 12) = value; }
 
-float fn_00e5914c(void* self) { return FIELD(float, self, 16); }
+float fn_00f002ac(void* self) { return FIELD(float, self, 16); }
 
-void fn_00e59154(void* self, float value) { FIELD(float, self, 16) = value; }
+void fn_00f002b4(void* self, float value) { FIELD(float, self, 16) = value; }
 
 }

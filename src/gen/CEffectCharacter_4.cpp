@@ -4,15 +4,15 @@
 
 extern "C" {
 
-extern char g_0017553c[];
-void fn_0017553c(void) { FIELD(u32, g_0017553c, 0) = 0; }
+extern char g_0017b80c[];
+void fn_0017b80c(void) { FIELD(u32, g_0017b80c, 0) = 0; }
 
-struct unk_00175a3c {
+struct unk_0017bd0c {
     char pad_0[1250];
     u8 f_4e2;
 };
-void fn_00175a3c(unk_00175a3c* self) { self->f_4e2 = 1; }
+void fn_0017bd0c(unk_0017bd0c* self) { self->f_4e2 = 1; }
 
-float fn_00175a48(void* self) { return FIELD(float, self, 1356); }
+float fn_0017bd18(void* self) { return FIELD(float, self, 1356); }
 
 }

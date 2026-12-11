@@ -5,16 +5,16 @@
 extern "C" {
 
 static void __attribute__((noinline)) stub_000102a8(void) { __asm__ volatile (""); }
-void fn_00fb3408(int);
-void fn_00fb34e8(int);
+void fn_0105b128(int);
+void fn_0105b208(int);
 
 void fn_00010280(void) {
-    fn_00fb3408((int)(0));
+    fn_0105b128((int)(0));
 }
 
 void fn_0001032c(u32 a0) {
     stub_000102a8();
-    fn_00fb34e8((int)((int)a0));
+    fn_0105b208((int)((int)a0));
 }
 
 }

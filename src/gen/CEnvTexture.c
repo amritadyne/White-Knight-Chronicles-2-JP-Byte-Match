@@ -2,11 +2,11 @@
  * from unit CEnvTexture. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x004bd784, not yet decompiled. */
-static void __attribute__((noinline)) stub_004bd784(int a0, u16 a1)
+/* Placeholder for the callee at 0x004da224, not yet decompiled. */
+static void __attribute__((noinline)) stub_004da224(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_004bd82c(void) { stub_004bd784(0, 65535); }
+void fn_004da2cc(void) { stub_004da224(0, 65535); }
 
-void fn_004bd83c(void) { stub_004bd784(1, 65535); }
+void fn_004da2dc(void) { stub_004da224(1, 65535); }
 

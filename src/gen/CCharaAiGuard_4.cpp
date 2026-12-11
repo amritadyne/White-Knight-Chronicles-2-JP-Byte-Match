@@ -2,9 +2,9 @@
 // shape, from unit CCharaAiGuard_4. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b6b3e4 { virtual ~gen_base_00b6b3e4() {} };
-struct gen_00b6b3e4 : gen_base_00b6b3e4 { virtual ~gen_00b6b3e4(); };
-gen_00b6b3e4::~gen_00b6b3e4() {}
+struct gen_base_00c10a20 { virtual ~gen_base_00c10a20() {} };
+struct gen_00c10a20 : gen_base_00c10a20 { virtual ~gen_00c10a20(); };
+gen_00c10a20::~gen_00c10a20() {}
 
 extern "C" {
 

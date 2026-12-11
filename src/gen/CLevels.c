@@ -2,11 +2,11 @@
  * from unit CLevels. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x004b225c, not yet decompiled. */
-static void __attribute__((noinline)) stub_004b225c(int a0, u16 a1)
+/* Placeholder for the callee at 0x004cecfc, not yet decompiled. */
+static void __attribute__((noinline)) stub_004cecfc(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_004b2304(void) { stub_004b225c(0, 65535); }
+void fn_004ceda4(void) { stub_004cecfc(0, 65535); }
 
-void fn_004b2314(void) { stub_004b225c(1, 65535); }
+void fn_004cedb4(void) { stub_004cecfc(1, 65535); }
 

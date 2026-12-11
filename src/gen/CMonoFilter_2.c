@@ -2,11 +2,11 @@
  * from unit CMonoFilter_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x004b3328, not yet decompiled. */
-static void __attribute__((noinline)) stub_004b3328(int a0, u16 a1)
+/* Placeholder for the callee at 0x004cfdc8, not yet decompiled. */
+static void __attribute__((noinline)) stub_004cfdc8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_004b33ec(void) { stub_004b3328(0, 65535); }
+void fn_004cfe8c(void) { stub_004cfdc8(0, 65535); }
 
-void fn_004b33fc(void) { stub_004b3328(1, 65535); }
+void fn_004cfe9c(void) { stub_004cfdc8(1, 65535); }
 

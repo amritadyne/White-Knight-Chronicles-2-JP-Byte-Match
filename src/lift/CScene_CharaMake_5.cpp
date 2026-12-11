@@ -5,11 +5,11 @@
 extern "C" {
 
 
-struct unk_00b783a0_a0 {
+struct unk_00c1d9dc_a0 {
     char pad_0[48];
     u32 f_30;
 };
-void* fn_00b783a0(unk_00b783a0_a0* a0, int a1) {
+void* fn_00c1d9dc(unk_00c1d9dc_a0* a0, int a1) {
     int v0;
     if ((int)(a1) == (int)(0)) {
         v0 = (int)(a0->f_30);
@@ -19,24 +19,24 @@ void* fn_00b783a0(unk_00b783a0_a0* a0, int a1) {
     return (void*)(v0);
 }
 
-int fn_00b783c8(int a0, int a1) {
+int fn_00c1da04(int a0, int a1) {
     return (int)((int)((u32)(__builtin_abs((int)((u32)(a1) ^ 0x1)) + -1) >> 31));
 }
 
-struct unk_00b783f8_a0 {
+struct unk_00c1da34_a0 {
     char pad_0[52];
     u32 f_34;
 };
-int fn_00b783f8(unk_00b783f8_a0* a0, int a1) {
+int fn_00c1da34(unk_00c1da34_a0* a0, int a1) {
     a0->f_34 = (u32)(a1);
     return (int)(a1);
 }
 
-struct unk_00b78404_a0 {
+struct unk_00c1da40_a0 {
     char pad_0[56];
     u8 f_38;
 };
-int fn_00b78404(unk_00b78404_a0* a0) {
+int fn_00c1da40(unk_00c1da40_a0* a0) {
     return (int)((int)(signed char)(a0->f_38));
 }
 

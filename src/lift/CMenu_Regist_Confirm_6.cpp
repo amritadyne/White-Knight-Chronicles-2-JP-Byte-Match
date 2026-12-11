@@ -4,12 +4,12 @@
 
 extern "C" {
 
-void fn_0004df80(void*, u32, u32, int, int);
-void fn_0004fb9c(void*, u32, int, float, float, int);
-int fn_0004fec4(void*, u32, int);
-static void __attribute__((noinline)) stub_006d2388(u32 p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+void fn_0004dfc8(void*, u32, u32, int, int);
+void fn_0004fbe4(void*, u32, int, float, float, int);
+int fn_0004ff0c(void*, u32, int);
+static void __attribute__((noinline)) stub_00704dbc(u32 p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 
-struct unk_006d4484_a0 {
+struct unk_00706eb8_a0 {
     char pad_0[40];
     u32 f_28;
     char pad_2c[80];
@@ -19,16 +19,16 @@ struct unk_006d4484_a0 {
     char pad_88[265];
     u8 f_191;
 };
-struct unk_006d4484_a2 {
+struct unk_00706eb8_a2 {
     char pad_0[404];
     u32 f_194;
 };
-int fn_006d4484(unk_006d4484_a0* a0, int a1, unk_006d4484_a2* a2) {
+int fn_00706eb8(unk_00706eb8_a0* a0, int a1, unk_00706eb8_a2* a2) {
     int t1;
     u32 v0;
     if ((int)(a2) != (int)(0)) {
         v0 = (u32)(a2->f_194);
-        fn_0004df80((void*)(a2), (u32)(v0), (u32)(a0->f_7c), (int)(1), (int)(0));
+        fn_0004dfc8((void*)(a2), (u32)(v0), (u32)(a0->f_7c), (int)(1), (int)(0));
         if ((int)(a0->f_191) != (int)(0)) {
             if ((int)(a0->f_84) != (int)(1)) {
                 if ((int)(a0->f_84) != (int)(2)) {
@@ -37,15 +37,15 @@ int fn_006d4484(unk_006d4484_a0* a0, int a1, unk_006d4484_a2* a2) {
                     }
                     return (int)(5);
                 }
-                t1 = fn_0004fec4((void*)(a2), (u32)(v0), (int)(775));
+                t1 = fn_0004ff0c((void*)(a2), (u32)(v0), (int)(775));
                 if ((int)((u32)(t1) & 0xff) != (int)(0)) {
                     return (int)(4);
                 }
                 a0->f_84 = (u32)(3);
                 return (int)(4);
             }
-            fn_0004fb9c((void*)(a2), (u32)(v0), (int)(775), (float)(0.0f), (float)(0.20000000298023224f), (int)(4));
-            stub_006d2388((u32)(a0->f_28), (void*)(a2));
+            fn_0004fbe4((void*)(a2), (u32)(v0), (int)(775), (float)(0.0f), (float)(0.20000000298023224f), (int)(4));
+            stub_00704dbc((u32)(a0->f_28), (void*)(a2));
             a0->f_84 = (u32)(2);
             return (int)(4);
         } else {

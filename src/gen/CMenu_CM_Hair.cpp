@@ -4,18 +4,18 @@
 
 extern "C" {
 
-int fn_007724f4(void) { return 1; }
+int fn_007f56a0(void) { return 1; }
 
-int fn_007724fc(void) { return 1; }
+int fn_007f56a8(void) { return 1; }
 
-int fn_00772504(void) { return 1; }
+int fn_007f56b0(void) { return 1; }
 
-int fn_0077250c(void) { return 1; }
+int fn_007f56b8(void) { return 1; }
 
-int fn_00772624(void) { return 1; }
+int fn_007f57d0(void) { return 1; }
 
-int fn_0077262c(void) { return 1; }
+int fn_007f57d8(void) { return 1; }
 
-int fn_00772634(void) { return 1; }
+int fn_007f57e0(void) { return 1; }
 
 }

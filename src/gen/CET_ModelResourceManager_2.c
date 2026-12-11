@@ -2,11 +2,11 @@
  * from unit CET_ModelResourceManager_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x008fb27c, not yet decompiled. */
-static void __attribute__((noinline)) stub_008fb27c(int a0, u16 a1)
+/* Placeholder for the callee at 0x0099d814, not yet decompiled. */
+static void __attribute__((noinline)) stub_0099d814(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_008fb324(void) { stub_008fb27c(0, 65535); }
+void fn_0099d8bc(void) { stub_0099d814(0, 65535); }
 
-void fn_008fb334(void) { stub_008fb27c(1, 65535); }
+void fn_0099d8cc(void) { stub_0099d814(1, 65535); }
 

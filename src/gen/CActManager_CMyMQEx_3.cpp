@@ -4,7 +4,7 @@
 
 extern "C" {
 
-struct unk_00b6550c {
+struct unk_00c0ab48 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
@@ -20,6 +20,6 @@ struct unk_00b6550c {
     u32 f_30;
     u32 f_34;
 };
-void fn_00b6550c(unk_00b6550c* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; self->f_10 = 0; self->f_14 = 0; self->f_18 = 0; self->f_1c = 0; self->f_20 = 0; self->f_24 = 0; self->f_28 = 0; self->f_2c = 0; self->f_30 = 0; self->f_34 = 0; }
+void fn_00c0ab48(unk_00c0ab48* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; self->f_10 = 0; self->f_14 = 0; self->f_18 = 0; self->f_1c = 0; self->f_20 = 0; self->f_24 = 0; self->f_28 = 0; self->f_2c = 0; self->f_30 = 0; self->f_34 = 0; }
 
 }

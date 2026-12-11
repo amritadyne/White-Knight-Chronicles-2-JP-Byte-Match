@@ -2,9 +2,9 @@
 // shape, from unit CMenu_MainMenu_ChatFilter_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_005ca020 { virtual ~gen_base_005ca020() {} };
-struct gen_005ca020 : gen_base_005ca020 { virtual ~gen_005ca020(); };
-gen_005ca020::~gen_005ca020() {}
+struct gen_base_005e705c { virtual ~gen_base_005e705c() {} };
+struct gen_005e705c : gen_base_005e705c { virtual ~gen_005e705c(); };
+gen_005e705c::~gen_005e705c() {}
 
 extern "C" {
 

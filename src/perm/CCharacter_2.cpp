@@ -4,13 +4,13 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_00150a74(void* p0, float p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-static void __attribute__((noinline)) stub_00150ba0(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-static void __attribute__((noinline)) stub_00151150(void* p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
-static void __attribute__((noinline)) stub_001511ac(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-int fn_00205190(void*, void*, u8, int);
+static void __attribute__((noinline)) stub_00156c74(void* p0, float p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_00156da0(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_0015730c(void* p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+static void __attribute__((noinline)) stub_00157368(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+int fn_0020b5d8(void*, void*, u8, int);
 
-struct unk_001511fc_a0 {
+struct unk_001573b8_a0 {
     char pad_0[224];
     vec f_e0;
     char pad_f0[64];
@@ -20,28 +20,28 @@ struct unk_001511fc_a0 {
     char pad_13c[36];
     u8 f_160;
 };
-struct unk_001511fc_a1 {
+struct unk_001573b8_a1 {
     vec f_0;
 };
-void fn_001511fc(unk_001511fc_a0* a0, unk_001511fc_a1* a1, float f0) {
-    stub_00150ba0((void*)(a0), (void*)(a1));
+void fn_001573b8(unk_001573b8_a0* a0, unk_001573b8_a1* a1, float f0) {
+    stub_00156da0((void*)(a0), (void*)(a1));
     a0->f_138 = f0;
     a0->f_e0 = a1->f_0;
     a0->f_130 = f0;
-    stub_00150a74((void*)((&a0->f_160)), (float)(1.0f));
-    stub_001511ac((void*)(a0), (int)(1));
-    stub_00151150((void*)(a0), (int)(1), (int)(30));
+    stub_00156c74((void*)((&a0->f_160)), (float)(1.0f));
+    stub_00157368((void*)(a0), (int)(1));
+    stub_0015730c((void*)(a0), (int)(1), (int)(30));
 }
 
-struct unk_00151754_a0 {
+struct unk_001578bc_a0 {
     char pad_0[56];
     u32 f_38;
 };
-void fn_00151754(unk_00151754_a0* a0, void* a1, int a2) {
+void fn_001578bc(unk_001578bc_a0* a0, void* a1, int a2) {
     int t0;
     int v0;
     if ((int)(a0->f_38) != (int)(0)) {
-        t0 = fn_00205190((void*)(a0->f_38), (void*)(a1), (u8)((u8)a2), (int)(0));
+        t0 = fn_0020b5d8((void*)(a0->f_38), (void*)(a1), (u8)((u8)a2), (int)(0));
         v0 = (int)(t0);
     } else {
         v0 = (int)(a0->f_38);

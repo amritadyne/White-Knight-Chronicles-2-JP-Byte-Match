@@ -4,29 +4,29 @@
 
 extern "C" {
 
-int fn_00032e60(u32);
-void* fn_0016272c(u32, u32);
+int fn_00032e9c(u32);
+void* fn_0016820c(u32, u32);
 
-struct unk_00176954_gm5b14;
-struct unk_00176954_gm5b14_0;
-struct unk_00176954_gm5b14 {
-    unk_00176954_gm5b14_0* f_0;
+struct unk_0017cc24_gm5aac;
+struct unk_0017cc24_gm5aac_0;
+struct unk_0017cc24_gm5aac {
+    unk_0017cc24_gm5aac_0* f_0;
 };
-struct unk_00176954_gm5b14_0 {
+struct unk_0017cc24_gm5aac_0 {
     char pad_0[4];
     u32 f_4;
 };
-struct unk_00176954_a0 {
+struct unk_0017cc24_a0 {
     char pad_0[4];
     u32 f_4;
     char pad_8[1241];
     u8 f_4e1;
 };
-struct unk_00176954_a1 {
+struct unk_0017cc24_a1 {
     void* f_0;
 };
-extern unk_00176954_gm5b14 g_00176954_0;
-int fn_00176954(unk_00176954_a0* a0, unk_00176954_a1* a1) {
+extern unk_0017cc24_gm5aac g_0017cc24_0;
+int fn_0017cc24(unk_0017cc24_a0* a0, unk_0017cc24_a1* a1) {
     void* t0;
     if ((int)(a0->f_4e1) != (int)(1)) {
         if ((int)(a0->f_4e1) != (int)(2)) {
@@ -39,7 +39,7 @@ int fn_00176954(unk_00176954_a0* a0, unk_00176954_a1* a1) {
             }
         }
     }
-    t0 = fn_0016272c((u32)((&g_00176954_0)->f_0->f_4), (u32)(a0->f_4));
+    t0 = fn_0016820c((u32)((&g_0017cc24_0)->f_0->f_4), (u32)(a0->f_4));
     if ((int)(t0) == (int)(0)) {
         return (int)(0);
     }
@@ -53,22 +53,22 @@ int fn_00176954(unk_00176954_a0* a0, unk_00176954_a1* a1) {
     return (int)(1);
 }
 
-struct unk_00176cb4_a1_500;
-struct unk_00176cb4_a1_500 {
+struct unk_0017cf84_a1_500;
+struct unk_0017cf84_a1_500 {
     u32 f_0;
 };
-struct unk_00176cb4_a0 {
+struct unk_0017cf84_a0 {
     void* f_0;
 };
-struct unk_00176cb4_a1 {
+struct unk_0017cf84_a1 {
     char pad_0[1280];
-    unk_00176cb4_a1_500* f_500;
+    unk_0017cf84_a1_500* f_500;
 };
-void* fn_00176cb4(unk_00176cb4_a0* a0, unk_00176cb4_a1* a1) {
+void* fn_0017cf84(unk_0017cf84_a0* a0, unk_0017cf84_a1* a1) {
     int t0;
     a0->f_0 = (void*)(a1->f_500);
     if ((int)(a1->f_500) != (int)(0)) {
-        t0 = fn_00032e60((u32)(a1->f_500->f_0));
+        t0 = fn_00032e9c((u32)(a1->f_500->f_0));
     }
     return (void*)(a0);
 }

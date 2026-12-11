@@ -2,12 +2,12 @@
 // shape, from unit CMenu_MainMenu_Party. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00636e10 { virtual ~gen_base_00636e10() {} };
-struct gen_00636e10 : gen_base_00636e10 { virtual ~gen_00636e10(); };
-gen_00636e10::~gen_00636e10() {}
+struct gen_base_0065a388 { virtual ~gen_base_0065a388() {} };
+struct gen_0065a388 : gen_base_0065a388 { virtual ~gen_0065a388(); };
+gen_0065a388::~gen_0065a388() {}
 
 extern "C" {
 
-int fn_006366c8(void* self, void* other) { FIELD(u8, other, 0) = 0; return 1; }
+int fn_00659ab4(void* self, void* other) { FIELD(u8, other, 0) = 0; return 1; }
 
 }

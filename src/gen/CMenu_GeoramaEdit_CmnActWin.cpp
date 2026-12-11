@@ -2,16 +2,16 @@
 // shape, from unit CMenu_GeoramaEdit_CmnActWin. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0086c4ac { virtual ~gen_base_0086c4ac() {} };
-struct gen_0086c4ac : gen_base_0086c4ac { virtual ~gen_0086c4ac(); };
-gen_0086c4ac::~gen_0086c4ac() {}
+struct gen_base_0090c92c { virtual ~gen_base_0090c92c() {} };
+struct gen_0090c92c : gen_base_0090c92c { virtual ~gen_0090c92c(); };
+gen_0090c92c::~gen_0090c92c() {}
 
 extern "C" {
 
-int fn_0086c088(void) { return 1; }
+int fn_0090c508(void) { return 1; }
 
-int fn_0086c090(void) { return 3; }
+int fn_0090c510(void) { return 3; }
 
-int fn_0086c098(void) { return 5; }
+int fn_0090c518(void) { return 5; }
 
 }

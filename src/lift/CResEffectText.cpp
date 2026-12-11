@@ -4,35 +4,35 @@
 
 extern "C" {
 
-void fn_00032fb4(void*);
-void fn_00faf414(void*);
+void fn_00032ff0(void*);
+void fn_01056574(void*);
 
-struct unk_0021b050_a0 {
+struct unk_00221530_a0 {
     void* f_0;
 };
-extern char g_0021b050_0[];
-void fn_0021b050(unk_0021b050_a0* a0) {
-    a0->f_0 = (void*)(g_0021b050_0);
-    fn_00032fb4((void*)(a0));
-    fn_00faf414((void*)(a0));
+extern char g_00221530_0[];
+void fn_00221530(unk_00221530_a0* a0) {
+    a0->f_0 = (void*)(g_00221530_0);
+    fn_00032ff0((void*)(a0));
+    fn_01056574((void*)(a0));
 }
 
-struct unk_0021b094_a0 {
+struct unk_00221574_a0 {
     void* f_0;
 };
-extern char g_0021b094_0[];
-void fn_0021b094(unk_0021b094_a0* a0) {
-    a0->f_0 = (void*)(g_0021b094_0);
-    fn_00032fb4((void*)(a0));
+extern char g_00221574_0[];
+void fn_00221574(unk_00221574_a0* a0) {
+    a0->f_0 = (void*)(g_00221574_0);
+    fn_00032ff0((void*)(a0));
 }
 
-struct unk_0021b0c4_a0 {
+struct unk_002215a4_a0 {
     void* f_0;
 };
-extern char g_0021b0c4_0[];
-void fn_0021b0c4(unk_0021b0c4_a0* a0) {
-    a0->f_0 = (void*)(g_0021b0c4_0);
-    fn_00032fb4((void*)(a0));
+extern char g_002215a4_0[];
+void fn_002215a4(unk_002215a4_a0* a0) {
+    a0->f_0 = (void*)(g_002215a4_0);
+    fn_00032ff0((void*)(a0));
 }
 
 }

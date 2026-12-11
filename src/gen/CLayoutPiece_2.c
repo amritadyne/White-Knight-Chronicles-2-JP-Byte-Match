@@ -2,11 +2,11 @@
  * from unit CLayoutPiece_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0004b11c, not yet decompiled. */
-static void __attribute__((noinline)) stub_0004b11c(int a0, u16 a1)
+/* Placeholder for the callee at 0x0004b164, not yet decompiled. */
+static void __attribute__((noinline)) stub_0004b164(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0004b23c(void) { stub_0004b11c(0, 65535); }
+void fn_0004b284(void) { stub_0004b164(0, 65535); }
 
-void fn_0004b24c(void) { stub_0004b11c(1, 65535); }
+void fn_0004b294(void) { stub_0004b164(1, 65535); }
 

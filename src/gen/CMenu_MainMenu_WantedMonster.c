@@ -2,11 +2,11 @@
  * from unit CMenu_MainMenu_WantedMonster. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00660e30, not yet decompiled. */
-static void __attribute__((noinline)) stub_00660e30(int a0, u16 a1)
+/* Placeholder for the callee at 0x0068658c, not yet decompiled. */
+static void __attribute__((noinline)) stub_0068658c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00660ed8(void) { stub_00660e30(0, 65535); }
+void fn_00686634(void) { stub_0068658c(0, 65535); }
 
-void fn_00660ee8(void) { stub_00660e30(1, 65535); }
+void fn_00686644(void) { stub_0068658c(1, 65535); }
 

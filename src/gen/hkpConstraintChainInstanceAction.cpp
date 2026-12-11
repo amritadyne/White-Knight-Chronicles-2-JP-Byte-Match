@@ -2,13 +2,13 @@
 // shape, from unit hkpConstraintChainInstanceAction. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00d473f0 { virtual ~gen_base_00d473f0() {} };
-struct gen_00d473f0 : gen_base_00d473f0 { virtual ~gen_00d473f0(); };
-gen_00d473f0::~gen_00d473f0() {}
+struct gen_base_00dee550 { virtual ~gen_base_00dee550() {} };
+struct gen_00dee550 : gen_base_00dee550 { virtual ~gen_00dee550(); };
+gen_00dee550::~gen_00dee550() {}
 
 extern "C" {
 
-extern char g_00d47440[];
-void* fn_00d47440(void) { return g_00d47440; }
+extern char g_00dee5a0[];
+void* fn_00dee5a0(void) { return g_00dee5a0; }
 
 }

@@ -2,9 +2,9 @@
 // shape, from unit CGeoramaMenuRoomMember_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_008498f4 { virtual ~gen_base_008498f4() {} };
-struct gen_008498f4 : gen_base_008498f4 { virtual ~gen_008498f4(); };
-gen_008498f4::~gen_008498f4() {}
+struct gen_base_008e99f8 { virtual ~gen_base_008e99f8() {} };
+struct gen_008e99f8 : gen_base_008e99f8 { virtual ~gen_008e99f8(); };
+gen_008e99f8::~gen_008e99f8() {}
 
 extern "C" {
 

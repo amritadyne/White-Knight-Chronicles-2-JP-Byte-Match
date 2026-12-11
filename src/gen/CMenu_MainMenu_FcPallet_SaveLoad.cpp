@@ -4,14 +4,14 @@
 
 extern "C" {
 
-int fn_005f1524(void) { return 1; }
+int fn_0060fc44(void) { return 1; }
 
-int fn_005f152c(void* self, void* other) { FIELD(u8, other, 0) = 0; return 1; }
+int fn_0060fc4c(void* self, void* other) { FIELD(u8, other, 0) = 0; return 1; }
 
-void* fn_005f153c(void* self) { return (char*)self + 840; }
+void* fn_0060fc5c(void* self) { return (char*)self + 840; }
 
-int fn_005f1548(void) { return 1; }
+int fn_0060fc68(void) { return 1; }
 
-int fn_005f1550(void) { return 1; }
+int fn_0060fc70(void) { return 1; }
 
 }

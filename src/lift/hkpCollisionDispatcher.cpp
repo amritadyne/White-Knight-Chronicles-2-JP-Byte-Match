@@ -4,89 +4,89 @@
 
 extern "C" {
 
-void fn_00cd0914(int, int);
-void fn_00cd9ba0(int);
-void fn_00cfdf30(int);
-void fn_00d07194(int);
-void fn_00d08660(int);
-void fn_00d0ab94(int);
-void fn_00d0b234(int);
-void fn_00d0d878(int);
-void fn_00d0ee80(int);
-void fn_00d12180(int);
-void fn_00d12f40(int);
-void fn_00d15aa0(int);
-void fn_00d19e68(int);
-void fn_00d1dd90(int);
-void fn_00d257b0(int);
-void fn_00d28e60(int);
-void fn_00d29c34(int);
-void fn_00dcd044(int);
-void fn_00dce17c(int);
-void fn_00dce408(int);
-void fn_00dd235c(int);
-void fn_00de03ac(int, int, int);
+void fn_00d77a74(int, int);
+void fn_00d80d00(int);
+void fn_00da5090(int);
+void fn_00dae2f4(int);
+void fn_00daf7c0(int);
+void fn_00db1cf4(int);
+void fn_00db2394(int);
+void fn_00db49d8(int);
+void fn_00db5fe0(int);
+void fn_00db92e0(int);
+void fn_00dba0a0(int);
+void fn_00dbcc00(int);
+void fn_00dc0fc8(int);
+void fn_00dc4ef0(int);
+void fn_00dcc910(int);
+void fn_00dcffc0(int);
+void fn_00dd0d94(int);
+void fn_00e741a4(int);
+void fn_00e752dc(int);
+void fn_00e75568(int);
+void fn_00e794bc(int);
+void fn_00e8750c(int, int, int);
 
-void fn_00cd0664(int a0) {
-    fn_00d0b234((int)(a0));
-    fn_00cd0914((int)(a0), (int)(0));
-    fn_00dce17c((int)(a0));
-    fn_00dce408((int)(a0));
-    fn_00cd0914((int)(a0), (int)(1));
-    fn_00d15aa0((int)(a0));
-    fn_00dd235c((int)(a0));
-    fn_00d1dd90((int)(a0));
+void fn_00d777c4(int a0) {
+    fn_00db2394((int)(a0));
+    fn_00d77a74((int)(a0), (int)(0));
+    fn_00e752dc((int)(a0));
+    fn_00e75568((int)(a0));
+    fn_00d77a74((int)(a0), (int)(1));
+    fn_00dbcc00((int)(a0));
+    fn_00e794bc((int)(a0));
+    fn_00dc4ef0((int)(a0));
 }
 
-void fn_00cd06f0(int a0) {
-    fn_00cd0914((int)(a0), (int)(0));
-    fn_00cfdf30((int)(a0));
-    fn_00d07194((int)(a0));
-    fn_00d08660((int)(a0));
-    fn_00d0ab94((int)(a0));
-    fn_00dcd044((int)(a0));
-    fn_00cd0914((int)(a0), (int)(1));
+void fn_00d77850(int a0) {
+    fn_00d77a74((int)(a0), (int)(0));
+    fn_00da5090((int)(a0));
+    fn_00dae2f4((int)(a0));
+    fn_00daf7c0((int)(a0));
+    fn_00db1cf4((int)(a0));
+    fn_00e741a4((int)(a0));
+    fn_00d77a74((int)(a0), (int)(1));
 }
 
-void fn_00cd0770(int a0) {
-    fn_00cd9ba0((int)(a0));
-    fn_00d257b0((int)(a0));
-    fn_00d19e68((int)(a0));
-    fn_00cd0914((int)(a0), (int)(0));
-    fn_00cfdf30((int)(a0));
-    fn_00d07194((int)(a0));
-    fn_00d08660((int)(a0));
-    fn_00d0ab94((int)(a0));
-    fn_00dcd044((int)(a0));
-    fn_00cd0914((int)(a0), (int)(1));
-    fn_00cd0914((int)(a0), (int)(0));
-    fn_00d0d878((int)(a0));
-    fn_00cd0914((int)(a0), (int)(1));
-    fn_00d0b234((int)(a0));
-    fn_00cd0914((int)(a0), (int)(0));
-    fn_00dce17c((int)(a0));
-    fn_00dce408((int)(a0));
-    fn_00cd0914((int)(a0), (int)(1));
-    fn_00d15aa0((int)(a0));
-    fn_00dd235c((int)(a0));
-    fn_00d1dd90((int)(a0));
-    fn_00d29c34((int)(a0));
-    fn_00d28e60((int)(a0));
-    fn_00d12180((int)(a0));
-    fn_00de03ac((int)(a0), (int)(17), (int)(17));
-    fn_00d12f40((int)(a0));
-    fn_00d0ee80((int)(a0));
+void fn_00d778d0(int a0) {
+    fn_00d80d00((int)(a0));
+    fn_00dcc910((int)(a0));
+    fn_00dc0fc8((int)(a0));
+    fn_00d77a74((int)(a0), (int)(0));
+    fn_00da5090((int)(a0));
+    fn_00dae2f4((int)(a0));
+    fn_00daf7c0((int)(a0));
+    fn_00db1cf4((int)(a0));
+    fn_00e741a4((int)(a0));
+    fn_00d77a74((int)(a0), (int)(1));
+    fn_00d77a74((int)(a0), (int)(0));
+    fn_00db49d8((int)(a0));
+    fn_00d77a74((int)(a0), (int)(1));
+    fn_00db2394((int)(a0));
+    fn_00d77a74((int)(a0), (int)(0));
+    fn_00e752dc((int)(a0));
+    fn_00e75568((int)(a0));
+    fn_00d77a74((int)(a0), (int)(1));
+    fn_00dbcc00((int)(a0));
+    fn_00e794bc((int)(a0));
+    fn_00dc4ef0((int)(a0));
+    fn_00dd0d94((int)(a0));
+    fn_00dcffc0((int)(a0));
+    fn_00db92e0((int)(a0));
+    fn_00e8750c((int)(a0), (int)(17), (int)(17));
+    fn_00dba0a0((int)(a0));
+    fn_00db5fe0((int)(a0));
 }
 
-struct unk_00cd08f8_a1 {
+struct unk_00d77a58_a1 {
     u8 f_0;
 };
-int fn_00cd08f8(int a0, unk_00cd08f8_a1* a1, int a2) {
+int fn_00d77a58(int a0, unk_00d77a58_a1* a1, int a2) {
     a1->f_0 = (u8)(0);
     return (int)(a2);
 }
 
-int fn_00cd090c(int a0, int a1, int a2) {
+int fn_00d77a6c(int a0, int a1, int a2) {
     return (int)(a2);
 }
 

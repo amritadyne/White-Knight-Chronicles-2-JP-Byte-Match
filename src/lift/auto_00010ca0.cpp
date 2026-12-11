@@ -4,11 +4,11 @@
 
 extern "C" {
 
-void* fn_00b28e48(void*, int, int, int);
+void* fn_00bce7a8(void*, int, int, int);
 
 void* fn_00011208(int a0, int a1, int a2) {
     void* t0;
-    t0 = fn_00b28e48((void*)(((int)(a0) + 65536) + -10796), (int)(a1), (int)(0), (int)(a2));
+    t0 = fn_00bce7a8((void*)(((int)(a0) + 65536) + -10796), (int)(a1), (int)(0), (int)(a2));
     return (void*)(t0);
 }
 

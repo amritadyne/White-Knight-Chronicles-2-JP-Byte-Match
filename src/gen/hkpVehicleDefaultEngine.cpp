@@ -2,13 +2,13 @@
 // shape, from unit hkpVehicleDefaultEngine. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00e9e3c4 { virtual ~gen_base_00e9e3c4() {} };
-struct gen_00e9e3c4 : gen_base_00e9e3c4 { virtual ~gen_00e9e3c4(); };
-gen_00e9e3c4::~gen_00e9e3c4() {}
+struct gen_base_00f45524 { virtual ~gen_base_00f45524() {} };
+struct gen_00f45524 : gen_base_00f45524 { virtual ~gen_00f45524(); };
+gen_00f45524::~gen_00f45524() {}
 
 extern "C" {
 
-extern char g_00e9e414[];
-void* fn_00e9e414(void) { return g_00e9e414; }
+extern char g_00f45574[];
+void* fn_00f45574(void) { return g_00f45574; }
 
 }

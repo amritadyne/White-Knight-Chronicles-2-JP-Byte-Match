@@ -2,9 +2,9 @@
 // shape, from unit CGDDSubScriptStatus_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b7d2b8 { virtual ~gen_base_00b7d2b8() {} };
-struct gen_00b7d2b8 : gen_base_00b7d2b8 { virtual ~gen_00b7d2b8(); };
-gen_00b7d2b8::~gen_00b7d2b8() {}
+struct gen_base_00c23148 { virtual ~gen_base_00c23148() {} };
+struct gen_00c23148 : gen_base_00c23148 { virtual ~gen_00c23148(); };
+gen_00c23148::~gen_00c23148() {}
 
 extern "C" {
 

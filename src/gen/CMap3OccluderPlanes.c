@@ -2,19 +2,19 @@
  * from unit CMap3OccluderPlanes. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x002b0b04, not yet decompiled. */
-static void __attribute__((noinline)) stub_002b0b04(int a0, u16 a1)
+/* Placeholder for the callee at 0x002b7e14, not yet decompiled. */
+static void __attribute__((noinline)) stub_002b7e14(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x002b0da8, not yet decompiled. */
-static void __attribute__((noinline)) stub_002b0da8(int a0, u16 a1)
+/* Placeholder for the callee at 0x002b80b8, not yet decompiled. */
+static void __attribute__((noinline)) stub_002b80b8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_002b0bac(void) { stub_002b0b04(0, 65535); }
+void fn_002b7ebc(void) { stub_002b7e14(0, 65535); }
 
-void fn_002b0bbc(void) { stub_002b0b04(1, 65535); }
+void fn_002b7ecc(void) { stub_002b7e14(1, 65535); }
 
-void fn_002b0e50(void) { stub_002b0da8(0, 65535); }
+void fn_002b8160(void) { stub_002b80b8(0, 65535); }
 
-void fn_002b0e60(void) { stub_002b0da8(1, 65535); }
+void fn_002b8170(void) { stub_002b80b8(1, 65535); }
 

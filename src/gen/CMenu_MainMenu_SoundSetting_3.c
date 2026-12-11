@@ -2,11 +2,11 @@
  * from unit CMenu_MainMenu_SoundSetting_3. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0064f2c0, not yet decompiled. */
-static void __attribute__((noinline)) stub_0064f2c0(int a0, u16 a1)
+/* Placeholder for the callee at 0x00672ad0, not yet decompiled. */
+static void __attribute__((noinline)) stub_00672ad0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0064f3c0(void) { stub_0064f2c0(0, 65535); }
+void fn_00672bd0(void) { stub_00672ad0(0, 65535); }
 
-void fn_0064f3d0(void) { stub_0064f2c0(1, 65535); }
+void fn_00672be0(void) { stub_00672ad0(1, 65535); }
 

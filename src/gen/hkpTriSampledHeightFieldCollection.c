@@ -2,9 +2,9 @@
  * from unit hkpTriSampledHeightFieldCollection. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00cf7740, not yet decompiled. */
-static void __attribute__((noinline)) stub_00cf7740(int a0, u16 a1)
+/* Placeholder for the callee at 0x00d9e8a0, not yet decompiled. */
+static void __attribute__((noinline)) stub_00d9e8a0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00cf780c(void) { stub_00cf7740(1, 65535); }
+void fn_00d9e96c(void) { stub_00d9e8a0(1, 65535); }
 

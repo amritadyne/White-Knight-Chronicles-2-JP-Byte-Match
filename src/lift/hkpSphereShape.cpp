@@ -4,36 +4,36 @@
 
 extern "C" {
 
-void fn_00bea430(int, int, void*);
-void fn_00ceab88(int, int);
+void fn_00c91590(int, int, void*);
+void fn_00d91ce8(int, int);
 
-void fn_00cebecc(int a0, int a1) {
-    fn_00ceab88((int)(a0), (int)(a1));
+void fn_00d9302c(int a0, int a1) {
+    fn_00d91ce8((int)(a0), (int)(a1));
 }
 
-extern char g_00cebf3c_0[];
-void fn_00cebf3c(int a0, int a1) {
-    fn_00bea430((int)(a0), (int)(a1), (void*)(g_00cebf3c_0));
+extern char g_00d9309c_0[];
+void fn_00d9309c(int a0, int a1) {
+    fn_00c91590((int)(a0), (int)(a1), (void*)(g_00d9309c_0));
 }
 
-struct unk_00cebf64_a2 {
+struct unk_00d930c4_a2 {
     vec f_0;
 };
-void fn_00cebf64(int a0, int a1, unk_00cebf64_a2* a2) {
+void fn_00d930c4(int a0, int a1, unk_00d930c4_a2* a2) {
     a2->f_0 = (vector float){0, 0, 0, 0};
 }
 
-struct unk_00cebf98_a1 {
+struct unk_00d930f8_a1 {
     vec f_0;
 };
-void fn_00cebf98(int a0, unk_00cebf98_a1* a1) {
+void fn_00d930f8(int a0, unk_00d930f8_a1* a1) {
     a1->f_0 = (vector float){0, 0, 0, 0};
 }
 
-struct unk_00cebfa4_a1 {
+struct unk_00d93104_a1 {
     vec f_0;
 };
-void fn_00cebfa4(int a0, unk_00cebfa4_a1* a1) {
+void fn_00d93104(int a0, unk_00d93104_a1* a1) {
     a1->f_0 = (vector float){0, 0, 0, 0};
 }
 

@@ -2,9 +2,9 @@
 // shape, from unit hkHeightFieldRayForwardingCollector. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00d1db64 { virtual ~gen_base_00d1db64() {} };
-struct gen_00d1db64 : gen_base_00d1db64 { virtual ~gen_00d1db64(); };
-gen_00d1db64::~gen_00d1db64() {}
+struct gen_base_00dc4cc4 { virtual ~gen_base_00dc4cc4() {} };
+struct gen_00dc4cc4 : gen_base_00dc4cc4 { virtual ~gen_00dc4cc4(); };
+gen_00dc4cc4::~gen_00dc4cc4() {}
 
 extern "C" {
 

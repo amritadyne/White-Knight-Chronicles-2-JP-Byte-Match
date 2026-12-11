@@ -4,15 +4,15 @@
 
 extern "C" {
 
-void fn_004fbe50(void*);
+void fn_005189a8(void*);
 
-struct unk_004eed9c_a0 {
+struct unk_0050b91c_a0 {
     char pad_0[112];
     u8 f_70;
     char pad_71[763];
     u8 f_36c;
 };
-struct unk_004eed9c_vc0 {
+struct unk_0050b91c_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -26,7 +26,7 @@ struct unk_004eed9c_vc0 {
     virtual void vf10();
     virtual void vf11(int, int);
 };
-struct unk_004eed9c_vc1 {
+struct unk_0050b91c_vc1 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -44,13 +44,13 @@ struct unk_004eed9c_vc1 {
     virtual void vf14();
     virtual int vf15(int, int);
 };
-void fn_004eed9c(unk_004eed9c_a0* a0) {
+void fn_0050b91c(unk_0050b91c_a0* a0) {
     int t2;
     int v0;
-    fn_004fbe50((void*)((&a0->f_70)));
+    fn_005189a8((void*)((&a0->f_70)));
     if ((int)(FIELD(u8, (&a0->f_36c), 29)) != (int)(0)) {
-        ((unk_004eed9c_vc0*)((&a0->f_36c)))->vf11((int)(0), (int)(1));
-        t2 = ((unk_004eed9c_vc1*)((&a0->f_36c)))->vf15((int)(0), (int)(1));
+        ((unk_0050b91c_vc0*)((&a0->f_36c)))->vf11((int)(0), (int)(1));
+        t2 = ((unk_0050b91c_vc1*)((&a0->f_36c)))->vf15((int)(0), (int)(1));
         v0 = (int)(t2);
     } else {
         v0 = (int)((&a0->f_36c));

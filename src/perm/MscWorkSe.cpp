@@ -5,29 +5,29 @@
 extern "C" {
 
 
-struct unk_002d8fc8_a0 {
+struct unk_002e0350_a0 {
     void* f_0;
     u16 f_4;
     u16 f_6;
     u32 f_8;
 };
-extern char g_002d8fc8_0[];
-void fn_002d8fc8(unk_002d8fc8_a0* a0) {
-    a0->f_0 = (void*)(g_002d8fc8_0);
+extern char g_002e0350_0[];
+void fn_002e0350(unk_002e0350_a0* a0) {
+    a0->f_0 = (void*)(g_002e0350_0);
     a0->f_4 = (u16)(-1);
     a0->f_6 = (u16)(-1);
     a0->f_8 = (u32)(0);
 }
 
-struct unk_002d8fe8_a0 {
+struct unk_002e0370_a0 {
     void* f_0;
     u16 f_4;
     u16 f_6;
     u32 f_8;
 };
-extern char g_002d8fe8_0[];
-void fn_002d8fe8(unk_002d8fe8_a0* a0) {
-    a0->f_0 = (void*)(g_002d8fe8_0);
+extern char g_002e0370_0[];
+void fn_002e0370(unk_002e0370_a0* a0) {
+    a0->f_0 = (void*)(g_002e0370_0);
     a0->f_4 = (u16)(-1);
     a0->f_6 = (u16)(-1);
     a0->f_8 = (u32)(0);

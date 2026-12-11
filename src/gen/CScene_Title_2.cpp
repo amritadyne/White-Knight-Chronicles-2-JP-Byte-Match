@@ -2,9 +2,9 @@
 // shape, from unit CScene_Title_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0032188c { virtual ~gen_base_0032188c() {} };
-struct gen_0032188c : gen_base_0032188c { virtual ~gen_0032188c(); };
-gen_0032188c::~gen_0032188c() {}
+struct gen_base_0032f9d0 { virtual ~gen_base_0032f9d0() {} };
+struct gen_0032f9d0 : gen_base_0032f9d0 { virtual ~gen_0032f9d0(); };
+gen_0032f9d0::~gen_0032f9d0() {}
 
 extern "C" {
 

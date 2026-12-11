@@ -2,9 +2,9 @@
 // shape, from unit hkpClosestCdPointCollector_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00cd8f40 { virtual ~gen_base_00cd8f40() {} };
-struct gen_00cd8f40 : gen_base_00cd8f40 { virtual ~gen_00cd8f40(); };
-gen_00cd8f40::~gen_00cd8f40() {}
+struct gen_base_00d800a0 { virtual ~gen_base_00d800a0() {} };
+struct gen_00d800a0 : gen_base_00d800a0 { virtual ~gen_00d800a0(); };
+gen_00d800a0::~gen_00d800a0() {}
 
 extern "C" {
 

@@ -2,27 +2,27 @@
  * from unit hkaAnimation_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00eb4864, not yet decompiled. */
-static void __attribute__((noinline)) stub_00eb4864(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f5b9c4, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f5b9c4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00eb4b10, not yet decompiled. */
-static void __attribute__((noinline)) stub_00eb4b10(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f5bc70, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f5bc70(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00eb4c04, not yet decompiled. */
-static void __attribute__((noinline)) stub_00eb4c04(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f5bd64, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f5bd64(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00eb4ce4, not yet decompiled. */
-static void __attribute__((noinline)) stub_00eb4ce4(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f5be44, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f5be44(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00eb491c(void) { stub_00eb4864(1, 65535); }
+void fn_00f5ba7c(void) { stub_00f5b9c4(1, 65535); }
 
-void fn_00eb4bf4(void) { stub_00eb4b10(1, 65535); }
+void fn_00f5bd54(void) { stub_00f5bc70(1, 65535); }
 
-void fn_00eb4cbc(void) { stub_00eb4c04(1, 65535); }
+void fn_00f5be1c(void) { stub_00f5bd64(1, 65535); }
 
-void fn_00eb4e20(void) { stub_00eb4ce4(1, 65535); }
+void fn_00f5bf80(void) { stub_00f5be44(1, 65535); }
 

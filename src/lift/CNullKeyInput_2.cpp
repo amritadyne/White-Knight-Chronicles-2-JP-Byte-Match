@@ -5,7 +5,7 @@
 extern "C" {
 
 
-float fn_00bb83d0(void) {
+float fn_00c5f530(void) {
     return (float)(0.0f);
 }
 

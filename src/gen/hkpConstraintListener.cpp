@@ -4,14 +4,14 @@
 
 extern "C" {
 
-void fn_00e59fe8(void) {}
+void fn_00f01148(void) {}
 
-void fn_00e59fec(void) {}
+void fn_00f0114c(void) {}
 
-void fn_00e59ff0(void) {}
+void fn_00f01150(void) {}
 
-void fn_00e59ff4(void) {}
+void fn_00f01154(void) {}
 
-void fn_00e59ff8(void) {}
+void fn_00f01158(void) {}
 
 }

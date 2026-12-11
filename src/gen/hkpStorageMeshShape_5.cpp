@@ -2,15 +2,15 @@
 // shape, from unit hkpStorageMeshShape_5. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00d377f0 { virtual void f(); char pad[12]; };
-struct gen_b1_00d377f0 { virtual void f(); };
-struct gen_00d377f0 : gen_b0_00d377f0, gen_b1_00d377f0 { virtual void f(); };
-__attribute__((section(".text.gen_00d377f0"))) void gen_00d377f0::f() {}
+struct gen_b0_00dde950 { virtual void f(); char pad[12]; };
+struct gen_b1_00dde950 { virtual void f(); };
+struct gen_00dde950 : gen_b0_00dde950, gen_b1_00dde950 { virtual void f(); };
+__attribute__((section(".text.gen_00dde950"))) void gen_00dde950::f() {}
 
-struct gen_b0_00d37968 { virtual void f(); char pad[12]; };
-struct gen_b1_00d37968 { virtual void f(); };
-struct gen_00d37968 : gen_b0_00d37968, gen_b1_00d37968 { virtual void f(); };
-__attribute__((section(".text.gen_00d37968"))) void gen_00d37968::f() {}
+struct gen_b0_00ddeac8 { virtual void f(); char pad[12]; };
+struct gen_b1_00ddeac8 { virtual void f(); };
+struct gen_00ddeac8 : gen_b0_00ddeac8, gen_b1_00ddeac8 { virtual void f(); };
+__attribute__((section(".text.gen_00ddeac8"))) void gen_00ddeac8::f() {}
 
 extern "C" {
 

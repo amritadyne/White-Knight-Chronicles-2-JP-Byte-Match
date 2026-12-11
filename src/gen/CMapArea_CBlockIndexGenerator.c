@@ -2,11 +2,11 @@
  * from unit CMapArea_CBlockIndexGenerator. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x002ba884, not yet decompiled. */
-static void __attribute__((noinline)) stub_002ba884(int a0, u16 a1)
+/* Placeholder for the callee at 0x002c1b94, not yet decompiled. */
+static void __attribute__((noinline)) stub_002c1b94(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_002ba934(void) { stub_002ba884(0, 65535); }
+void fn_002c1c44(void) { stub_002c1b94(0, 65535); }
 
-void fn_002ba944(void) { stub_002ba884(1, 65535); }
+void fn_002c1c54(void) { stub_002c1b94(1, 65535); }
 

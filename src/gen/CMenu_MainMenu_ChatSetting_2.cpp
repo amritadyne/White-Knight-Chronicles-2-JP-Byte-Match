@@ -2,9 +2,9 @@
 // shape, from unit CMenu_MainMenu_ChatSetting_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_005cc87c { virtual ~gen_base_005cc87c() {} };
-struct gen_005cc87c : gen_base_005cc87c { virtual ~gen_005cc87c(); };
-gen_005cc87c::~gen_005cc87c() {}
+struct gen_base_005e98b8 { virtual ~gen_base_005e98b8() {} };
+struct gen_005e98b8 : gen_base_005e98b8 { virtual ~gen_005e98b8(); };
+gen_005e98b8::~gen_005e98b8() {}
 
 extern "C" {
 

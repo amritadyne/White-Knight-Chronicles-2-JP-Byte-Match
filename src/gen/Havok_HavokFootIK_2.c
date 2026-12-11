@@ -2,11 +2,11 @@
  * from unit Havok_HavokFootIK_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x000ac60c, not yet decompiled. */
-static void __attribute__((noinline)) stub_000ac60c(int a0, u16 a1)
+/* Placeholder for the callee at 0x000acb20, not yet decompiled. */
+static void __attribute__((noinline)) stub_000acb20(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_000ac6b4(void) { stub_000ac60c(0, 65535); }
+void fn_000acbc8(void) { stub_000acb20(0, 65535); }
 
-void fn_000ac6c4(void) { stub_000ac60c(1, 65535); }
+void fn_000acbd8(void) { stub_000acb20(1, 65535); }
 

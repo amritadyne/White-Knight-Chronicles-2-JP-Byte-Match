@@ -4,13 +4,13 @@
 
 extern "C" {
 
-extern char g_004b9504[];
-void* fn_004b9504(void) { return g_004b9504; }
+extern char g_004d5fa4[];
+void* fn_004d5fa4(void) { return g_004d5fa4; }
 
-struct unk_004b950c {
+struct unk_004d5fac {
     char pad_0[40];
     u32 f_28;
 };
-void fn_004b950c(unk_004b950c* self) { self->f_28 = 0; }
+void fn_004d5fac(unk_004d5fac* self) { self->f_28 = 0; }
 
 }

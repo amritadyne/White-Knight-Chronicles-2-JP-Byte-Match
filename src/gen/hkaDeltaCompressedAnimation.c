@@ -2,9 +2,9 @@
  * from unit hkaDeltaCompressedAnimation. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00eb4e88, not yet decompiled. */
-static void __attribute__((noinline)) stub_00eb4e88(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f5bfe8, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f5bfe8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00eb4fe4(void) { stub_00eb4e88(1, 65535); }
+void fn_00f5c144(void) { stub_00f5bfe8(1, 65535); }
 

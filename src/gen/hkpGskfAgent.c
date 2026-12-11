@@ -2,39 +2,39 @@
  * from unit hkpGskfAgent. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00d42304, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d42304(int a0, u16 a1)
+/* Placeholder for the callee at 0x00de9464, not yet decompiled. */
+static void __attribute__((noinline)) stub_00de9464(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d423d8, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d423d8(int a0, u16 a1)
+/* Placeholder for the callee at 0x00de9538, not yet decompiled. */
+static void __attribute__((noinline)) stub_00de9538(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d42478, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d42478(int a0, u16 a1)
+/* Placeholder for the callee at 0x00de95d8, not yet decompiled. */
+static void __attribute__((noinline)) stub_00de95d8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d425bc, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d425bc(int a0, u16 a1)
+/* Placeholder for the callee at 0x00de971c, not yet decompiled. */
+static void __attribute__((noinline)) stub_00de971c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d42684, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d42684(int a0, u16 a1)
+/* Placeholder for the callee at 0x00de97e4, not yet decompiled. */
+static void __attribute__((noinline)) stub_00de97e4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d42794, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d42794(int a0, u16 a1)
+/* Placeholder for the callee at 0x00de98f4, not yet decompiled. */
+static void __attribute__((noinline)) stub_00de98f4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00d423c8(void) { stub_00d42304(1, 65535); }
+void fn_00de9528(void) { stub_00de9464(1, 65535); }
 
-void fn_00d42468(void) { stub_00d423d8(1, 65535); }
+void fn_00de95c8(void) { stub_00de9538(1, 65535); }
 
-void fn_00d425ac(void) { stub_00d42478(1, 65535); }
+void fn_00de970c(void) { stub_00de95d8(1, 65535); }
 
-void fn_00d42664(void) { stub_00d425bc(1, 65535); }
+void fn_00de97c4(void) { stub_00de971c(1, 65535); }
 
-void fn_00d42768(void) { stub_00d42684(1, 65535); }
+void fn_00de98c8(void) { stub_00de97e4(1, 65535); }
 
-void fn_00d428cc(void) { stub_00d42794(1, 65535); }
+void fn_00de9a2c(void) { stub_00de98f4(1, 65535); }
 

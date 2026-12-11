@@ -2,13 +2,13 @@
 // shape, from unit hkSimpleLocalFrame. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00c10708 { virtual ~gen_base_00c10708() {} };
-struct gen_00c10708 : gen_base_00c10708 { virtual ~gen_00c10708(); };
-gen_00c10708::~gen_00c10708() {}
+struct gen_base_00cb7868 { virtual ~gen_base_00cb7868() {} };
+struct gen_00cb7868 : gen_base_00cb7868 { virtual ~gen_00cb7868(); };
+gen_00cb7868::~gen_00cb7868() {}
 
 extern "C" {
 
-extern char g_00c10524[];
-void* fn_00c10524(void) { return g_00c10524; }
+extern char g_00cb7684[];
+void* fn_00cb7684(void) { return g_00cb7684; }
 
 }

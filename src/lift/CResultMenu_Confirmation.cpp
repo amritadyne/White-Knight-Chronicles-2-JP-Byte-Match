@@ -4,27 +4,27 @@
 
 extern "C" {
 
-void fn_00827610(u32, u32, int);
-static int __attribute__((noinline)) stub_00838d04(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-void fn_00b23e90(void*, void*, int, int, int);
+void fn_008c13a4(u32, u32, int);
+static int __attribute__((noinline)) stub_008d4f18(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+void fn_00bc8110(void*, void*, int, int, int);
 
-struct unk_00838be0_a0 {
+struct unk_008d4df4_a0 {
     char pad_0[320];
     u8 f_140;
 };
-int fn_00838be0(unk_00838be0_a0* a0) {
+int fn_008d4df4(unk_008d4df4_a0* a0) {
     a0->f_140 = (u8)(0);
     return (int)(5);
 }
 
-struct unk_00838c0c_a0 {
+struct unk_008d4e20_a0 {
     char pad_0[320];
     u8 f_140;
 };
-struct unk_00838c0c_a1 {
+struct unk_008d4e20_a1 {
     u8 f_0;
 };
-int fn_00838c0c(unk_00838c0c_a0* a0, unk_00838c0c_a1* a1) {
+int fn_008d4e20(unk_008d4e20_a0* a0, unk_008d4e20_a1* a1) {
     if ((int)(a0->f_140) == (int)(0)) {
         return (int)(1);
     }
@@ -32,35 +32,35 @@ int fn_00838c0c(unk_00838c0c_a0* a0, unk_00838c0c_a1* a1) {
     return (int)(1);
 }
 
-struct unk_00838c2c_a0 {
+struct unk_008d4e40_a0 {
     char pad_0[185];
     u8 f_b9;
 };
-int fn_00838c2c(unk_00838c2c_a0* a0) {
+int fn_008d4e40(unk_008d4e40_a0* a0) {
     a0->f_b9 = (u8)(1);
     return (int)(1);
 }
 
-struct unk_0083943c_a0 {
+struct unk_008d5650_a0 {
     char pad_0[40];
     u32 f_28;
 };
-struct unk_0083943c_a2 {
+struct unk_008d5650_a2 {
     char pad_0[404];
     u32 f_194;
 };
-struct unk_0083943c_a3 {
+struct unk_008d5650_a3 {
     char pad_0[4];
     u32 f_4;
 };
-int fn_0083943c(unk_0083943c_a0* a0, int a1, unk_0083943c_a2* a2, unk_0083943c_a3* a3) {
+int fn_008d5650(unk_008d5650_a0* a0, int a1, unk_008d5650_a2* a2, unk_008d5650_a3* a3) {
     int t2;
     u32 v0;
     if ((int)(a2) != (int)(0)) {
         v0 = (u32)(a2->f_194);
-        fn_00827610((u32)(a0->f_28), (u32)(a3->f_4), (int)(3));
-        fn_00b23e90((void*)(a2), (void*)(v0), (int)(199), (int)(1), (int)(0));
-        t2 = stub_00838d04((void*)(a0), (void*)(a2));
+        fn_008c13a4((u32)(a0->f_28), (u32)(a3->f_4), (int)(3));
+        fn_00bc8110((void*)(a2), (void*)(v0), (int)(199), (int)(1), (int)(0));
+        t2 = stub_008d4f18((void*)(a0), (void*)(a2));
     }
     return (int)(1);
 }

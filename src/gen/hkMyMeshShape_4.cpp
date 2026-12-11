@@ -2,10 +2,10 @@
 // shape, from unit hkMyMeshShape_4. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00b757e8 { virtual void f(); char pad[12]; };
-struct gen_b1_00b757e8 { virtual void f(); };
-struct gen_00b757e8 : gen_b0_00b757e8, gen_b1_00b757e8 { virtual void f(); };
-__attribute__((section(".text.gen_00b757e8"))) void gen_00b757e8::f() {}
+struct gen_b0_00c1ae24 { virtual void f(); char pad[12]; };
+struct gen_b1_00c1ae24 { virtual void f(); };
+struct gen_00c1ae24 : gen_b0_00c1ae24, gen_b1_00c1ae24 { virtual void f(); };
+__attribute__((section(".text.gen_00c1ae24"))) void gen_00c1ae24::f() {}
 
 extern "C" {
 

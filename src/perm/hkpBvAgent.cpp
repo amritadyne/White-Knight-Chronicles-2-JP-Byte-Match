@@ -5,11 +5,11 @@
 extern "C" {
 
 
-struct unk_00d255b0_a0 {
+struct unk_00dcc710_a0 {
     char pad_0[16];
     u32 f_10;
 };
-struct unk_00d255b0_vc0 {
+struct unk_00dcc710_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -24,11 +24,11 @@ struct unk_00d255b0_vc0 {
     virtual void vf11();
     virtual int vf12(u16);
 };
-void fn_00d255b0(unk_00d255b0_a0* a0, int a1) {
+void fn_00dcc710(unk_00dcc710_a0* a0, int a1) {
     int t0;
     int v0;
     if ((int)(a0->f_10) != (int)(0)) {
-        t0 = ((unk_00d255b0_vc0*)(a0->f_10))->vf12((u16)((u16)a1));
+        t0 = ((unk_00dcc710_vc0*)(a0->f_10))->vf12((u16)((u16)a1));
         v0 = (int)(t0);
     } else {
         v0 = (int)(a0->f_10);
@@ -36,11 +36,11 @@ void fn_00d255b0(unk_00d255b0_a0* a0, int a1) {
     return;
 }
 
-struct unk_00d25604_a0 {
+struct unk_00dcc764_a0 {
     char pad_0[16];
     u32 f_10;
 };
-struct unk_00d25604_vc0 {
+struct unk_00dcc764_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -56,11 +56,11 @@ struct unk_00d25604_vc0 {
     virtual void vf12();
     virtual int vf13(u16);
 };
-void fn_00d25604(unk_00d25604_a0* a0, int a1) {
+void fn_00dcc764(unk_00dcc764_a0* a0, int a1) {
     int t0;
     int v0;
     if ((int)(a0->f_10) != (int)(0)) {
-        t0 = ((unk_00d25604_vc0*)(a0->f_10))->vf13((u16)((u16)a1));
+        t0 = ((unk_00dcc764_vc0*)(a0->f_10))->vf13((u16)((u16)a1));
         v0 = (int)(t0);
     } else {
         v0 = (int)(a0->f_10);
@@ -68,11 +68,11 @@ void fn_00d25604(unk_00d25604_a0* a0, int a1) {
     return;
 }
 
-struct unk_00d25658_a0 {
+struct unk_00dcc7b8_a0 {
     char pad_0[16];
     u32 f_10;
 };
-struct unk_00d25658_vc0 {
+struct unk_00dcc7b8_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -89,11 +89,11 @@ struct unk_00d25658_vc0 {
     virtual void vf13();
     virtual int vf14(u16);
 };
-void fn_00d25658(unk_00d25658_a0* a0, int a1) {
+void fn_00dcc7b8(unk_00dcc7b8_a0* a0, int a1) {
     int t0;
     int v0;
     if ((int)(a0->f_10) != (int)(0)) {
-        t0 = ((unk_00d25658_vc0*)(a0->f_10))->vf14((u16)((u16)a1));
+        t0 = ((unk_00dcc7b8_vc0*)(a0->f_10))->vf14((u16)((u16)a1));
         v0 = (int)(t0);
     } else {
         v0 = (int)(a0->f_10);

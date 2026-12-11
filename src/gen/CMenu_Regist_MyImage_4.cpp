@@ -2,9 +2,9 @@
 // shape, from unit CMenu_Regist_MyImage_4. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_006d20f4 { virtual ~gen_base_006d20f4() {} };
-struct gen_006d20f4 : gen_base_006d20f4 { virtual ~gen_006d20f4(); };
-gen_006d20f4::~gen_006d20f4() {}
+struct gen_base_00704be8 { virtual ~gen_base_00704be8() {} };
+struct gen_00704be8 : gen_base_00704be8 { virtual ~gen_00704be8(); };
+gen_00704be8::~gen_00704be8() {}
 
 extern "C" {
 

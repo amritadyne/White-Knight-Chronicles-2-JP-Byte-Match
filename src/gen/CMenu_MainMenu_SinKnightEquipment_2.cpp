@@ -2,9 +2,9 @@
 // shape, from unit CMenu_MainMenu_SinKnightEquipment_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00649a68 { virtual ~gen_base_00649a68() {} };
-struct gen_00649a68 : gen_base_00649a68 { virtual ~gen_00649a68(); };
-gen_00649a68::~gen_00649a68() {}
+struct gen_base_0066cb68 { virtual ~gen_base_0066cb68() {} };
+struct gen_0066cb68 : gen_base_0066cb68 { virtual ~gen_0066cb68(); };
+gen_0066cb68::~gen_0066cb68() {}
 
 extern "C" {
 

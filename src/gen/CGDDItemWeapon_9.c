@@ -2,11 +2,11 @@
  * from unit CGDDItemWeapon_9. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x007cbbdc, not yet decompiled. */
-static void __attribute__((noinline)) stub_007cbbdc(int a0, u16 a1)
+/* Placeholder for the callee at 0x003f2cec, not yet decompiled. */
+static void __attribute__((noinline)) stub_003f2cec(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_007cc0f4(void) { stub_007cbbdc(0, 65535); }
+void fn_003f2e08(void) { stub_003f2cec(0, 65535); }
 
-void fn_007cc104(void) { stub_007cbbdc(1, 65535); }
+void fn_003f2e18(void) { stub_003f2cec(1, 65535); }
 

@@ -5,11 +5,11 @@
 extern "C" {
 
 
-struct unk_00737344_a0 {
+struct unk_0076de9c_a0 {
     char pad_0[40];
     u8 f_28;
 };
-void fn_00737344(unk_00737344_a0* a0, int a1) {
+void fn_0076de9c(unk_0076de9c_a0* a0, int a1) {
     int v0;
     if ((int)(a1) <= (int)(11)) {
         v0 = (int)(a1 + 1);

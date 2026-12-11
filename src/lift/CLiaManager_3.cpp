@@ -4,23 +4,23 @@
 
 extern "C" {
 
-int fn_0003f9a8(void*);
-void fn_0003fa78(void*, int);
+int fn_0003f9e4(void*);
+void fn_0003fab4(void*, int);
 
-struct unk_0005ee20_gm7a24;
-struct unk_0005ee20_gm7a24 {
+struct unk_0005ee60_gm7a24;
+struct unk_0005ee60_gm7a24 {
     char pad_0[4];
     u32 f_4;
 };
-struct unk_0005ee20_a0 {
+struct unk_0005ee60_a0 {
     char pad_0[8];
     u8 f_8;
 };
-extern unk_0005ee20_gm7a24 g_0005ee20_0;
-int fn_0005ee20(unk_0005ee20_a0* a0) {
+extern unk_0005ee60_gm7a24 g_0005ee60_0;
+int fn_0005ee60(unk_0005ee60_a0* a0) {
     int t0;
-    t0 = fn_0003f9a8((void*)(a0));
-    fn_0003fa78((void*)((&a0->f_8)), (int)((int)FIELD(u32, (int)((u32)(t0) << 2) + (int)((&g_0005ee20_0)->f_4), 0)));
+    t0 = fn_0003f9e4((void*)(a0));
+    fn_0003fab4((void*)((&a0->f_8)), (int)((int)FIELD(u32, (int)((u32)(t0) << 2) + (int)((&g_0005ee60_0)->f_4), 0)));
     return (int)(0);
 }
 

@@ -2,9 +2,9 @@
 // shape, from unit CResultMenu_Reward_Gilda_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0082d9c0 { virtual ~gen_base_0082d9c0() {} };
-struct gen_0082d9c0 : gen_base_0082d9c0 { virtual ~gen_0082d9c0(); };
-gen_0082d9c0::~gen_0082d9c0() {}
+struct gen_base_008c9a34 { virtual ~gen_base_008c9a34() {} };
+struct gen_008c9a34 : gen_base_008c9a34 { virtual ~gen_008c9a34(); };
+gen_008c9a34::~gen_008c9a34() {}
 
 extern "C" {
 

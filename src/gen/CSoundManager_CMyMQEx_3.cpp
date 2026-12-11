@@ -4,32 +4,32 @@
 
 extern "C" {
 
-struct unk_00b28a54 {
+struct unk_00bce3b4 {
     char pad_0[8];
     u32 f_8;
     u32 f_c;
     u32 f_10;
 };
-void fn_00b28a54(unk_00b28a54* self) { self->f_8 = 0; self->f_c = 0; self->f_10 = 0; }
+void fn_00bce3b4(unk_00bce3b4* self) { self->f_8 = 0; self->f_c = 0; self->f_10 = 0; }
 
-struct unk_00b28a68 {
+struct unk_00bce3c8 {
     char pad_0[8];
     u32 f_8;
     u32 f_c;
     u32 f_10;
 };
-void fn_00b28a68(unk_00b28a68* self) { self->f_8 = 0; self->f_c = 0; self->f_10 = 0; }
+void fn_00bce3c8(unk_00bce3c8* self) { self->f_8 = 0; self->f_c = 0; self->f_10 = 0; }
 
-int fn_00b29028(void) { return 0; }
+int fn_00bce988(void) { return 0; }
 
-int fn_00b29030(void) { return 0; }
+int fn_00bce990(void) { return 0; }
 
-int fn_00b29038(void) { return 0; }
+int fn_00bce998(void) { return 0; }
 
-int fn_00b29040(void) { return 0; }
+int fn_00bce9a0(void) { return 0; }
 
-int fn_00b29048(void) { return 0; }
+int fn_00bce9a8(void) { return 0; }
 
-int fn_00b29050(void) { return 0; }
+int fn_00bce9b0(void) { return 0; }
 
 }

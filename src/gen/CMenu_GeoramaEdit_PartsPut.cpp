@@ -4,6 +4,6 @@
 
 extern "C" {
 
-int fn_008698c4(void) { return 1; }
+int fn_00909d44(void) { return 1; }
 
 }

@@ -2,9 +2,9 @@
 // shape, from unit Havok_CShapeUserDataCharacter_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b3703c { virtual ~gen_base_00b3703c() {} };
-struct gen_00b3703c : gen_base_00b3703c { virtual ~gen_00b3703c(); };
-gen_00b3703c::~gen_00b3703c() {}
+struct gen_base_00bdc99c { virtual ~gen_base_00bdc99c() {} };
+struct gen_00bdc99c : gen_base_00bdc99c { virtual ~gen_00bdc99c(); };
+gen_00bdc99c::~gen_00bdc99c() {}
 
 extern "C" {
 

@@ -2,11 +2,11 @@
  * from unit CModeSelectWin_SubTop. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0088d1e8, not yet decompiled. */
-static void __attribute__((noinline)) stub_0088d1e8(int a0, u16 a1)
+/* Placeholder for the callee at 0x0092df78, not yet decompiled. */
+static void __attribute__((noinline)) stub_0092df78(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0088d318(void) { stub_0088d1e8(0, 65535); }
+void fn_0092e0a8(void) { stub_0092df78(0, 65535); }
 
-void fn_0088d328(void) { stub_0088d1e8(1, 65535); }
+void fn_0092e0b8(void) { stub_0092df78(1, 65535); }
 

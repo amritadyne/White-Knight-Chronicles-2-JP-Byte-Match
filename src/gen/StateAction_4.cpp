@@ -2,9 +2,9 @@
 // shape, from unit StateAction_4. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b673c0 { virtual ~gen_base_00b673c0() {} };
-struct gen_00b673c0 : gen_base_00b673c0 { virtual ~gen_00b673c0(); };
-gen_00b673c0::~gen_00b673c0() {}
+struct gen_base_00c0c9fc { virtual ~gen_base_00c0c9fc() {} };
+struct gen_00c0c9fc : gen_base_00c0c9fc { virtual ~gen_00c0c9fc(); };
+gen_00c0c9fc::~gen_00c0c9fc() {}
 
 extern "C" {
 

@@ -2,11 +2,11 @@
  * from unit CMenu_Easy_CrystalShot_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0081a3b0, not yet decompiled. */
-static void __attribute__((noinline)) stub_0081a3b0(int a0, u16 a1)
+/* Placeholder for the callee at 0x008b3c80, not yet decompiled. */
+static void __attribute__((noinline)) stub_008b3c80(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0081a47c(void) { stub_0081a3b0(0, 65535); }
+void fn_008b3d4c(void) { stub_008b3c80(0, 65535); }
 
-void fn_0081a48c(void) { stub_0081a3b0(1, 65535); }
+void fn_008b3d5c(void) { stub_008b3c80(1, 65535); }
 

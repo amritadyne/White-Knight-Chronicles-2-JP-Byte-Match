@@ -5,41 +5,18 @@
 extern "C" {
 
 
-struct unk_00bea4d0_gm404;
-struct unk_00bea4d0_gm404_0;
-struct unk_00bea4d0_gm404 {
-    unk_00bea4d0_gm404_0* f_0;
+struct unk_00c92c88_a0 {
+    char pad_0[32];
+    u32 f_20;
 };
-struct unk_00bea4d0_gm404_0 {
-    char pad_0[8];
-    u32 f_8;
-};
-extern unk_00bea4d0_gm404 g_00bea4d0_0;
-void fn_00bea4d0(int a0) {
-    (&g_00bea4d0_0)->f_0->f_8 = (u32)(a0);
-}
-
-struct unk_00bea4e0_gm404;
-struct unk_00bea4e0_gm404 {
-    u32 f_0;
-};
-extern unk_00bea4e0_gm404 g_00bea4e0_0;
-void* fn_00bea4e0(void) {
-    return (void*)((&g_00bea4e0_0)->f_0 + 24);
-}
-
-struct unk_00bea4f4_gm404;
-struct unk_00bea4f4_gm404_0;
-struct unk_00bea4f4_gm404 {
-    unk_00bea4f4_gm404_0* f_0;
-};
-struct unk_00bea4f4_gm404_0 {
-    char pad_0[8];
-    u32 f_8;
-};
-extern unk_00bea4f4_gm404 g_00bea4f4_0;
-u32 fn_00bea4f4(void) {
-    return (u32)((&g_00bea4f4_0)->f_0->f_8);
+int fn_00c92c88(unk_00c92c88_a0* a0, int a1) {
+    int v1;
+    if ((int)(a0->f_20) != (int)(0)) {
+        v1 = (int)((u32)(~((u32)(FIELD(u32, (int)((u32)(a1) << 2) + (int)(a0->f_20), 0)) | (u32)(FIELD(u32, (int)((u32)(a1) << 2) + (int)(a0->f_20), 0)))) >> 31);
+    } else {
+        v1 = (int)(0);
+    }
+    return (int)(v1);
 }
 
 }

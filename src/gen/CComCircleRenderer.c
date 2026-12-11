@@ -2,11 +2,11 @@
  * from unit CComCircleRenderer. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00665178, not yet decompiled. */
-static void __attribute__((noinline)) stub_00665178(int a0, u16 a1)
+/* Placeholder for the callee at 0x0068a994, not yet decompiled. */
+static void __attribute__((noinline)) stub_0068a994(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00665220(void) { stub_00665178(0, 65535); }
+void fn_0068aa3c(void) { stub_0068a994(0, 65535); }
 
-void fn_00665230(void) { stub_00665178(1, 65535); }
+void fn_0068aa4c(void) { stub_0068a994(1, 65535); }
 

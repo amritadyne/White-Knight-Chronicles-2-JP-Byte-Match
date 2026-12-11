@@ -5,27 +5,27 @@
 extern "C" {
 
 
-struct unk_00db2390_a2 {
+struct unk_00e594f0_a2 {
     u32 f_0;
     u32 f_4;
 };
-void fn_00db2390(int a0, int a1, unk_00db2390_a2* a2) {
+void fn_00e594f0(int a0, int a1, unk_00e594f0_a2* a2) {
     a2->f_4 = (u32)(7);
     a2->f_0 = (u32)(60);
 }
 
-struct unk_00db2478_a0 {
+struct unk_00e595d8_a0 {
     u8 f_0;
 };
-struct unk_00db2478_a1 {
+struct unk_00e595d8_a1 {
     char pad_0[24];
     u32 f_18;
     char pad_1c[4];
     u8 f_20;
 };
-unk_00db2478_a0 fn_00db2478(unk_00db2478_a1* a1) {
-    unk_00db2478_a0 r_;
-    unk_00db2478_a0* a0 = &r_;
+unk_00e595d8_a0 fn_00e595d8(unk_00e595d8_a1* a1) {
+    unk_00e595d8_a0 r_;
+    unk_00e595d8_a0* a0 = &r_;
     int v1;
     if ((int)(a1->f_18) != (int)(0)) {
         v1 = (int)((u32)(-__builtin_abs((int)((int)(signed char)(a1->f_20)))) >> 31);

@@ -2,11 +2,11 @@
  * from unit CFloorCaptionMenu. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00826ec8, not yet decompiled. */
-static void __attribute__((noinline)) stub_00826ec8(int a0, u16 a1)
+/* Placeholder for the callee at 0x008c0b50, not yet decompiled. */
+static void __attribute__((noinline)) stub_008c0b50(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00826f70(void) { stub_00826ec8(0, 65535); }
+void fn_008c0bf8(void) { stub_008c0b50(0, 65535); }
 
-void fn_00826f80(void) { stub_00826ec8(1, 65535); }
+void fn_008c0c08(void) { stub_008c0b50(1, 65535); }
 

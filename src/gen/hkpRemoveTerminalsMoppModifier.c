@@ -2,9 +2,9 @@
  * from unit hkpRemoveTerminalsMoppModifier. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00ce2da0, not yet decompiled. */
-static void __attribute__((noinline)) stub_00ce2da0(int a0, u16 a1)
+/* Placeholder for the callee at 0x00d89f00, not yet decompiled. */
+static void __attribute__((noinline)) stub_00d89f00(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00ce2e6c(void) { stub_00ce2da0(1, 65535); }
+void fn_00d89fcc(void) { stub_00d89f00(1, 65535); }
 

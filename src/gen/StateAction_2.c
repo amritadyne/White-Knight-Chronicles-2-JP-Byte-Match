@@ -2,11 +2,11 @@
  * from unit StateAction_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0027a260, not yet decompiled. */
-static void __attribute__((noinline)) stub_0027a260(int a0, u16 a1)
+/* Placeholder for the callee at 0x00281274, not yet decompiled. */
+static void __attribute__((noinline)) stub_00281274(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0027a324(void) { stub_0027a260(0, 65535); }
+void fn_00281338(void) { stub_00281274(0, 65535); }
 
-void fn_0027a334(void) { stub_0027a260(1, 65535); }
+void fn_00281348(void) { stub_00281274(1, 65535); }
 

@@ -2,9 +2,9 @@
 // shape, from unit hkKdTreeCpuBroadphaseCastCollector_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00f3ba5c { virtual ~gen_base_00f3ba5c() {} };
-struct gen_00f3ba5c : gen_base_00f3ba5c { virtual ~gen_00f3ba5c(); };
-gen_00f3ba5c::~gen_00f3ba5c() {}
+struct gen_base_00fe2bbc { virtual ~gen_base_00fe2bbc() {} };
+struct gen_00fe2bbc : gen_base_00fe2bbc { virtual ~gen_00fe2bbc(); };
+gen_00fe2bbc::~gen_00fe2bbc() {}
 
 extern "C" {
 

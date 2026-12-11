@@ -5,7 +5,7 @@
 extern "C" {
 
 
-float fn_00edb678(int a0) {
+float fn_00f827d8(int a0) {
     if ((int)(a0) != (int)(0)) {
         if ((int)(a0) != (int)(1)) {
             return (float)(0.0f);

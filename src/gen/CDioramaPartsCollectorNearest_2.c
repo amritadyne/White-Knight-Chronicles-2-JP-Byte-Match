@@ -2,27 +2,27 @@
  * from unit CDioramaPartsCollectorNearest_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x008ae704, not yet decompiled. */
-static void __attribute__((noinline)) stub_008ae704(int a0, u16 a1)
+/* Placeholder for the callee at 0x0094f524, not yet decompiled. */
+static void __attribute__((noinline)) stub_0094f524(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x008ae810, not yet decompiled. */
-static void __attribute__((noinline)) stub_008ae810(int a0, u16 a1)
+/* Placeholder for the callee at 0x0094f630, not yet decompiled. */
+static void __attribute__((noinline)) stub_0094f630(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x008aebfc, not yet decompiled. */
-static void __attribute__((noinline)) stub_008aebfc(int a0, u16 a1)
+/* Placeholder for the callee at 0x0094fa1c, not yet decompiled. */
+static void __attribute__((noinline)) stub_0094fa1c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_008ae7ac(void) { stub_008ae704(0, 65535); }
+void fn_0094f5cc(void) { stub_0094f524(0, 65535); }
 
-void fn_008ae7bc(void) { stub_008ae704(1, 65535); }
+void fn_0094f5dc(void) { stub_0094f524(1, 65535); }
 
-void fn_008ae8b8(void) { stub_008ae810(0, 65535); }
+void fn_0094f6d8(void) { stub_0094f630(0, 65535); }
 
-void fn_008ae8c8(void) { stub_008ae810(1, 65535); }
+void fn_0094f6e8(void) { stub_0094f630(1, 65535); }
 
-void fn_008aeca4(void) { stub_008aebfc(0, 65535); }
+void fn_0094fac4(void) { stub_0094fa1c(0, 65535); }
 
-void fn_008aecb4(void) { stub_008aebfc(1, 65535); }
+void fn_0094fad4(void) { stub_0094fa1c(1, 65535); }
 

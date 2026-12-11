@@ -2,11 +2,11 @@
  * from unit CCharaMakeMenu_Controller_CMyMQEx. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0076ccc4, not yet decompiled. */
-static void __attribute__((noinline)) stub_0076ccc4(int a0, u16 a1)
+/* Placeholder for the callee at 0x007efcf4, not yet decompiled. */
+static void __attribute__((noinline)) stub_007efcf4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0076d9d8(void) { stub_0076ccc4(0, 65535); }
+void fn_007f0a08(void) { stub_007efcf4(0, 65535); }
 
-void fn_0076d9e8(void) { stub_0076ccc4(1, 65535); }
+void fn_007f0a18(void) { stub_007efcf4(1, 65535); }
 

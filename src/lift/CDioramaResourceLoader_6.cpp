@@ -5,15 +5,15 @@
 extern "C" {
 
 
-struct unk_00b9f5e0_a0_0;
-struct unk_00b9f5e0_a0_0 {
+struct unk_00c46740_a0_0;
+struct unk_00c46740_a0_0 {
     u32 f_0;
 };
-struct unk_00b9f5e0_a0 {
-    unk_00b9f5e0_a0_0* f_0;
+struct unk_00c46740_a0 {
+    unk_00c46740_a0_0* f_0;
     u32 f_4;
 };
-void* fn_00b9f5e0(unk_00b9f5e0_a0* a0) {
+void* fn_00c46740(unk_00c46740_a0* a0) {
     int v2;
     if ((int)(a0->f_0) != (int)(0)) {
         v2 = (int)((int)(a0->f_0->f_0) + (int)(a0->f_4));

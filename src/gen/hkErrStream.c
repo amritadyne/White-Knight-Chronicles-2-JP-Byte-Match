@@ -2,11 +2,11 @@
  * from unit hkErrStream. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0009678c, not yet decompiled. */
-static void __attribute__((noinline)) stub_0009678c(int a0, u16 a1)
+/* Placeholder for the callee at 0x00096ca0, not yet decompiled. */
+static void __attribute__((noinline)) stub_00096ca0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0009683c(void) { stub_0009678c(0, 65535); }
+void fn_00096d50(void) { stub_00096ca0(0, 65535); }
 
-void fn_0009684c(void) { stub_0009678c(1, 65535); }
+void fn_00096d60(void) { stub_00096ca0(1, 65535); }
 

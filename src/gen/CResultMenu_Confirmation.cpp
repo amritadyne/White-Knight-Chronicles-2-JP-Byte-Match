@@ -2,24 +2,24 @@
 // shape, from unit CResultMenu_Confirmation. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_008399f8 { virtual ~gen_base_008399f8() {} };
-struct gen_008399f8 : gen_base_008399f8 { virtual ~gen_008399f8(); };
-gen_008399f8::~gen_008399f8() {}
+struct gen_base_008d5c0c { virtual ~gen_base_008d5c0c() {} };
+struct gen_008d5c0c : gen_base_008d5c0c { virtual ~gen_008d5c0c(); };
+gen_008d5c0c::~gen_008d5c0c() {}
 
 extern "C" {
 
-int fn_00838bc8(void) { return 1; }
+int fn_008d4ddc(void) { return 1; }
 
-int fn_00838bd0(void) { return 1; }
+int fn_008d4de4(void) { return 1; }
 
-int fn_00838bd8(void) { return 1; }
+int fn_008d4dec(void) { return 1; }
 
-void* fn_00838bf0(void* self) { return (char*)self + 44; }
+void* fn_008d4e04(void* self) { return (char*)self + 44; }
 
-int fn_00838bfc(void) { return 1; }
+int fn_008d4e10(void) { return 1; }
 
-int fn_00838c04(void) { return 1; }
+int fn_008d4e18(void) { return 1; }
 
-void fn_00838c28(void) {}
+void fn_008d4e3c(void) {}
 
 }

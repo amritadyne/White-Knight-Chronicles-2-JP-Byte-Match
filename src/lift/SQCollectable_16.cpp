@@ -4,15 +4,15 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_009b7990(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_00a5ba40(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
-struct unk_009b7a80_a1 {
+struct unk_00a5bb30_a1 {
     char pad_0[76];
     u32 f_4c;
 };
-int fn_009b7a80(int a0, unk_009b7a80_a1* a1) {
+int fn_00a5bb30(int a0, unk_00a5bb30_a1* a1) {
     int t0;
-    t0 = stub_009b7990((void*)(a1));
+    t0 = stub_00a5ba40((void*)(a1));
     if ((int)(t0) == (int)(0)) {
         return (int)(-21);
     }

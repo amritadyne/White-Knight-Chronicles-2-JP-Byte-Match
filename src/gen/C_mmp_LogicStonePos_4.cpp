@@ -2,9 +2,9 @@
 // shape, from unit C_mmp_LogicStonePos_4. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b95730 { virtual ~gen_base_00b95730() {} };
-struct gen_00b95730 : gen_base_00b95730 { virtual ~gen_00b95730(); };
-gen_00b95730::~gen_00b95730() {}
+struct gen_base_00c3b2e8 { virtual ~gen_base_00c3b2e8() {} };
+struct gen_00c3b2e8 : gen_base_00c3b2e8 { virtual ~gen_00c3b2e8(); };
+gen_00c3b2e8::~gen_00c3b2e8() {}
 
 extern "C" {
 

@@ -2,11 +2,11 @@
  * from unit LOGICSTONE_TRGPOINT. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x005ac784, not yet decompiled. */
-static void __attribute__((noinline)) stub_005ac784(int a0, u16 a1)
+/* Placeholder for the callee at 0x005c977c, not yet decompiled. */
+static void __attribute__((noinline)) stub_005c977c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_005ac82c(void) { stub_005ac784(0, 65535); }
+void fn_005c9824(void) { stub_005c977c(0, 65535); }
 
-void fn_005ac83c(void) { stub_005ac784(1, 65535); }
+void fn_005c9834(void) { stub_005c977c(1, 65535); }
 

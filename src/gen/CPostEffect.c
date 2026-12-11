@@ -2,11 +2,11 @@
  * from unit CPostEffect. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x004a5e70, not yet decompiled. */
-static void __attribute__((noinline)) stub_004a5e70(int a0, u16 a1)
+/* Placeholder for the callee at 0x004c1164, not yet decompiled. */
+static void __attribute__((noinline)) stub_004c1164(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_004a5f78(void) { stub_004a5e70(0, 65535); }
+void fn_004c1278(void) { stub_004c1164(0, 65535); }
 
-void fn_004a5f88(void) { stub_004a5e70(1, 65535); }
+void fn_004c1288(void) { stub_004c1164(1, 65535); }
 

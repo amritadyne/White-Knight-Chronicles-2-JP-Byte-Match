@@ -2,11 +2,11 @@
  * from unit CScene_WorldMap_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00322eec, not yet decompiled. */
-static void __attribute__((noinline)) stub_00322eec(int a0, u16 a1)
+/* Placeholder for the callee at 0x00331030, not yet decompiled. */
+static void __attribute__((noinline)) stub_00331030(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00322f94(void) { stub_00322eec(0, 65535); }
+void fn_003310d8(void) { stub_00331030(0, 65535); }
 
-void fn_00322fa4(void) { stub_00322eec(1, 65535); }
+void fn_003310e8(void) { stub_00331030(1, 65535); }
 

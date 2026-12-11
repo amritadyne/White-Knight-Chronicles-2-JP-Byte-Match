@@ -4,25 +4,61 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_007bf108(void* p0, float p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-void fn_007d4db4(u32, float);
+static void __attribute__((noinline)) stub_0083e4d0(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_0083fda0(void* p0, void* p1, int p2, int p3, int p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
+static void* __attribute__((noinline)) stub_008451d0(void* p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void __attribute__((noinline)) stub_0084754c(void* p0, float p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+void fn_00863040(u32, float);
+int fn_009b3b60(u32);
 
-struct unk_007bf740_a0 {
-    char pad_0[3980];
-    u32 f_f8c;
-    char pad_f90[20];
-    u32 f_fa4;
+struct unk_0084532c_gm7acc;
+struct unk_0084532c_gm7acc_0;
+struct unk_0084532c_gm7acc {
+    unk_0084532c_gm7acc_0* f_0;
 };
-struct unk_007bf740_a1 {
+struct unk_0084532c_gm7acc_0 {
+    char pad_0[248];
+    u32 f_f8;
+};
+struct unk_0084532c_a0 {
+    char pad_0[4396];
+    u32 f_112c;
+};
+extern unk_0084532c_gm7acc g_0084532c_0;
+int fn_0084532c(unk_0084532c_a0* a0) {
+    int t0;
+    void* t2;
+    int t3;
+    int v0;
+    t0 = fn_009b3b60((u32)((&g_0084532c_0)->f_0->f_f8));
+    if ((int)((u32)(t0) & 0xff) == (int)(0)) {
+        a0->f_112c = (u32)((u32)(a0->f_112c) | 0x5);
+        stub_0083e4d0((void*)(a0));
+        t2 = stub_008451d0((void*)(a0), (int)(5));
+        t3 = stub_0083fda0((void*)(a0), (void*)(t2), (int)(0), (int)(0), (int)(0));
+        v0 = (int)(0);
+    } else {
+        v0 = (int)(1);
+    }
+    return (int)(v0);
+}
+
+struct unk_00847ba0_a0 {
+    char pad_0[4384];
+    u32 f_1120;
+    char pad_1124[20];
+    u32 f_1138;
+};
+struct unk_00847ba0_a1 {
     char pad_0[16];
     float f_10;
 };
-int fn_007bf740(unk_007bf740_a0* a0, unk_007bf740_a1* a1) {
-    if ((int)(a0->f_f8c) != (int)(4)) {
+int fn_00847ba0(unk_00847ba0_a0* a0, unk_00847ba0_a1* a1) {
+    if ((int)(a0->f_1120) != (int)(4)) {
         return (int)(1);
     }
-    fn_007d4db4((u32)(a0->f_fa4), (float)(a1->f_10 / 30.0f));
-    stub_007bf108((void*)(a0), (float)(a1->f_10));
+    fn_00863040((u32)(a0->f_1138), (float)(a1->f_10 / 30.0f));
+    stub_0084754c((void*)(a0), (float)(a1->f_10));
     return (int)(1);
 }
 

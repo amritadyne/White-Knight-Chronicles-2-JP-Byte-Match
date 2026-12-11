@@ -2,9 +2,9 @@
 // shape, from unit CMapEnvDrawListener_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b773bc { virtual ~gen_base_00b773bc() {} };
-struct gen_00b773bc : gen_base_00b773bc { virtual ~gen_00b773bc(); };
-gen_00b773bc::~gen_00b773bc() {}
+struct gen_base_00c1c9f8 { virtual ~gen_base_00c1c9f8() {} };
+struct gen_00c1c9f8 : gen_base_00c1c9f8 { virtual ~gen_00c1c9f8(); };
+gen_00c1c9f8::~gen_00c1c9f8() {}
 
 extern "C" {
 

@@ -5,7 +5,7 @@
 extern "C" {
 
 
-struct unk_006315c8_a0 {
+struct unk_006549b4_a0 {
     char pad_0[96];
     u16 f_60;
     u16 f_62;
@@ -16,7 +16,7 @@ struct unk_006315c8_a0 {
     char pad_71[103];
     u16 f_d8;
 };
-int fn_006315c8(unk_006315c8_a0* a0) {
+int fn_006549b4(unk_006549b4_a0* a0) {
     a0->f_70 = (u8)(1);
     a0->f_60 = (u16)(2);
     if (!((u32)(a0->f_d8) > (u32)(10))) {

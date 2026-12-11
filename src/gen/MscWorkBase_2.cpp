@@ -4,7 +4,7 @@
 
 extern "C" {
 
-extern char g_00b71040[];
-void fn_00b71040(void* self) { FIELD(void*, self, 0) = g_00b71040; }
+extern char g_00c166ec[];
+void fn_00c166ec(void* self) { FIELD(void*, self, 0) = g_00c166ec; }
 
 }

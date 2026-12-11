@@ -5,7 +5,7 @@
 extern "C" {
 
 
-void* fn_00b2901c(int a0, int a1) {
+void* fn_00bce97c(int a0, int a1) {
     return (void*)((int)(a0) + (int)(a1));
 }
 

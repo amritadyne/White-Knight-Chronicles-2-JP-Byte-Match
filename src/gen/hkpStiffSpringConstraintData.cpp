@@ -2,20 +2,20 @@
 // shape, from unit hkpStiffSpringConstraintData. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00d4702c { virtual ~gen_base_00d4702c() {} };
-struct gen_00d4702c : gen_base_00d4702c { virtual ~gen_00d4702c(); };
-gen_00d4702c::~gen_00d4702c() {}
+struct gen_base_00dee18c { virtual ~gen_base_00dee18c() {} };
+struct gen_00dee18c : gen_base_00dee18c { virtual ~gen_00dee18c(); };
+gen_00dee18c::~gen_00dee18c() {}
 
 extern "C" {
 
-extern char g_00d46eb8[];
-void* fn_00d46eb8(void) { return g_00d46eb8; }
+extern char g_00dee018[];
+void* fn_00dee018(void) { return g_00dee018; }
 
-void fn_00d47038(void) {}
+void fn_00dee198(void) {}
 
-void fn_00d4703c(void) {}
+void fn_00dee19c(void) {}
 
-extern char g_00d47040[];
-void* fn_00d47040(void) { return g_00d47040; }
+extern char g_00dee1a0[];
+void* fn_00dee1a0(void) { return g_00dee1a0; }
 
 }

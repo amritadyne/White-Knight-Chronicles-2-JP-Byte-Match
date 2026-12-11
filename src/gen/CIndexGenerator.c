@@ -2,19 +2,19 @@
  * from unit CIndexGenerator. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x002cfde8, not yet decompiled. */
-static void __attribute__((noinline)) stub_002cfde8(int a0, u16 a1)
+/* Placeholder for the callee at 0x002d7170, not yet decompiled. */
+static void __attribute__((noinline)) stub_002d7170(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x002d0108, not yet decompiled. */
-static void __attribute__((noinline)) stub_002d0108(int a0, u16 a1)
+/* Placeholder for the callee at 0x002d7490, not yet decompiled. */
+static void __attribute__((noinline)) stub_002d7490(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_002cfe90(void) { stub_002cfde8(0, 65535); }
+void fn_002d7218(void) { stub_002d7170(0, 65535); }
 
-void fn_002cfea0(void) { stub_002cfde8(1, 65535); }
+void fn_002d7228(void) { stub_002d7170(1, 65535); }
 
-void fn_002d01b0(void) { stub_002d0108(0, 65535); }
+void fn_002d7538(void) { stub_002d7490(0, 65535); }
 
-void fn_002d01c0(void) { stub_002d0108(1, 65535); }
+void fn_002d7548(void) { stub_002d7490(1, 65535); }
 

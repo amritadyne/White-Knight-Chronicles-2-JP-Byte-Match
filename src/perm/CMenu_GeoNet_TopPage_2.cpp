@@ -4,37 +4,37 @@
 
 extern "C" {
 
-int fn_006876f4(void*);
-int fn_00694048(void*, u32);
+int fn_006ada3c(void*);
+int fn_006bc2d0(void*, u32);
 
-struct unk_006ca8a4_g4a4c;
-struct unk_006ca8a4_a0_8c8;
-struct unk_006ca8a4_g4a4c {
+struct unk_006fcf10_g4f54;
+struct unk_006fcf10_a0_6c8;
+struct unk_006fcf10_g4f54 {
     u32 f_0;
     u32 f_4;
 };
-struct unk_006ca8a4_a0_8c8 {
-    char pad_0[11558];
-    u8 f_2d26;
+struct unk_006fcf10_a0_6c8 {
+    char pad_0[13206];
+    u8 f_3396;
 };
-struct unk_006ca8a4_a0 {
-    char pad_0[2248];
-    unk_006ca8a4_a0_8c8* f_8c8;
+struct unk_006fcf10_a0 {
+    char pad_0[1736];
+    unk_006fcf10_a0_6c8* f_6c8;
 };
-extern unk_006ca8a4_g4a4c g_006ca8a4_0;
-void fn_006ca8a4(unk_006ca8a4_a0* a0) {
+extern unk_006fcf10_g4f54 g_006fcf10_0;
+void fn_006fcf10(unk_006fcf10_a0* a0) {
     int t0;
     int t1;
     int t2;
-    if ((int)(a0->f_8c8->f_2d26) == (int)(0)) {
+    if ((int)(a0->f_6c8->f_3396) == (int)(0)) {
         return;
     }
-    t0 = fn_006876f4((void*)(a0->f_8c8));
+    t0 = fn_006ada3c((void*)(a0->f_6c8));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
-        t1 = fn_00694048((void*)(a0->f_8c8), (u32)((&g_006ca8a4_0)->f_0));
+        t1 = fn_006bc2d0((void*)(a0->f_6c8), (u32)((&g_006fcf10_0)->f_0));
         return;
     }
-    t2 = fn_00694048((void*)(a0->f_8c8), (u32)((&g_006ca8a4_0)->f_4));
+    t2 = fn_006bc2d0((void*)(a0->f_6c8), (u32)((&g_006fcf10_0)->f_4));
     return;
 }
 

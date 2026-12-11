@@ -5,22 +5,22 @@
 extern "C" {
 
 
-struct unk_0082eac0_a0 {
+struct unk_008cab18_a0 {
     char pad_0[284];
     u32 f_11c;
 };
-void* fn_0082eac0(unk_0082eac0_a0* a0) {
+void* fn_008cab18(unk_008cab18_a0* a0) {
     return (void*)((char*)((char*)a0 + (int)((int)(a0->f_11c) * 76)) + 40);
 }
 
-struct unk_0082eadc_a0 {
+struct unk_008cab34_a0 {
     char pad_0[250];
     u8 f_fa;
 };
-struct unk_0082eadc_a1 {
+struct unk_008cab34_a1 {
     u8 f_0;
 };
-int fn_0082eadc(unk_0082eadc_a0* a0, unk_0082eadc_a1* a1) {
+int fn_008cab34(unk_008cab34_a0* a0, unk_008cab34_a1* a1) {
     if ((int)(a0->f_fa) == (int)(0)) {
         return (int)(1);
     }
@@ -28,11 +28,11 @@ int fn_0082eadc(unk_0082eadc_a0* a0, unk_0082eadc_a1* a1) {
     return (int)(1);
 }
 
-struct unk_0082eb44_a0 {
+struct unk_008cab9c_a0 {
     char pad_0[820];
     u32 f_334;
 };
-struct unk_0082eb44_vc0 {
+struct unk_008cab9c_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -41,11 +41,11 @@ struct unk_0082eb44_vc0 {
     virtual void vf5();
     virtual int vf6(void);
 };
-void* fn_0082eb44(unk_0082eb44_a0* a0) {
+void* fn_008cab9c(unk_008cab9c_a0* a0) {
     int t0;
     int v1;
     if ((int)(a0->f_334) != (int)(0)) {
-        t0 = ((unk_0082eb44_vc0*)(a0->f_334))->vf6();
+        t0 = ((unk_008cab9c_vc0*)(a0->f_334))->vf6();
         v1 = (int)(t0);
     } else {
         v1 = (int)(0);
@@ -53,32 +53,32 @@ void* fn_0082eb44(unk_0082eb44_a0* a0) {
     return (void*)(v1);
 }
 
-struct unk_0082eba0_a0 {
+struct unk_008cabf8_a0 {
     char pad_0[42];
     u16 f_2a;
     char pad_2c[2];
     u16 f_2e;
 };
-void* fn_0082eba0(unk_0082eba0_a0* a0) {
+void* fn_008cabf8(unk_008cabf8_a0* a0) {
     return (void*)((int)((int)(short)(a0->f_2a)) + (int)((int)(short)(a0->f_2e)));
 }
 
-struct unk_0082ebbc_a0 {
+struct unk_008cac14_a0 {
     char pad_0[820];
     u32 f_334;
 };
-struct unk_0082ebbc_vc0 {
+struct unk_008cac14_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual int vf4(void);
 };
-void* fn_0082ebbc(unk_0082ebbc_a0* a0) {
+void* fn_008cac14(unk_008cac14_a0* a0) {
     int t0;
     int v1;
     if ((int)(a0->f_334) != (int)(0)) {
-        t0 = ((unk_0082ebbc_vc0*)(a0->f_334))->vf4();
+        t0 = ((unk_008cac14_vc0*)(a0->f_334))->vf4();
         v1 = (int)(t0);
     } else {
         v1 = (int)(0);

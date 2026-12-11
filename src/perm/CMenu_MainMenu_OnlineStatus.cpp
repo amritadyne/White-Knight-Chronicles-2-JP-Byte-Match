@@ -4,14 +4,14 @@
 
 extern "C" {
 
-void* fn_00048e1c(void*, int, int);
-int fn_007a8488(void*, void*, u8, void*, void*, void*);
+void* fn_00048e64(void*, int, int);
+int fn_00bc7cd0(void*, void*, u8, void*, void*, void*);
 
-struct unk_00633f90_a1 {
+struct unk_0065737c_a1 {
     char pad_0[404];
     u32 f_194;
 };
-void fn_00633f90(int a0, unk_00633f90_a1* a1, int a2) {
+void fn_0065737c(int a0, unk_0065737c_a1* a1, int a2) {
     void* t0;
     void* t1;
     void* t2;
@@ -20,10 +20,10 @@ void fn_00633f90(int a0, unk_00633f90_a1* a1, int a2) {
     int v1;
     if ((int)(a1) != (int)(0)) {
         v0 = (u32)(a1->f_194);
-        t0 = fn_00048e1c((void*)(a1), (int)(886), (int)(330));
-        t1 = fn_00048e1c((void*)(a1), (int)(887), (int)(330));
-        t2 = fn_00048e1c((void*)(a1), (int)(885), (int)(330));
-        t3 = fn_007a8488((void*)(a1), (void*)(v0), (u8)((u8)a2), (void*)(t0), (void*)(t1), (void*)(t2));
+        t0 = fn_00048e64((void*)(a1), (int)(886), (int)(330));
+        t1 = fn_00048e64((void*)(a1), (int)(887), (int)(330));
+        t2 = fn_00048e64((void*)(a1), (int)(885), (int)(330));
+        t3 = fn_00bc7cd0((void*)(a1), (void*)(v0), (u8)((u8)a2), (void*)(t0), (void*)(t1), (void*)(t2));
         v1 = (int)(t3);
     } else {
         v1 = (int)(a1);

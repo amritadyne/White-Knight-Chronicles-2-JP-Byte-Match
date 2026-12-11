@@ -4,21 +4,21 @@
 
 extern "C" {
 
-struct unk_005c3f14 {
+struct unk_005e0f0c {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
 };
-void fn_005c3f14(unk_005c3f14* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
+void fn_005e0f0c(unk_005e0f0c* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; }
 
-void fn_005c3f2c(void* self, u32 value) { FIELD(u32, self, 0) = value; }
+void fn_005e0f24(void* self, u32 value) { FIELD(u32, self, 0) = value; }
 
-struct unk_005c41c0 {
+struct unk_005e11b8 {
     char pad_0[36];
     u32 f_24;
     u32 f_28;
 };
-void fn_005c41c0(unk_005c41c0* self) { self->f_24 = 0; self->f_28 = 0; }
+void fn_005e11b8(unk_005e11b8* self) { self->f_24 = 0; self->f_28 = 0; }
 
 }

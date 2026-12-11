@@ -2,16 +2,13 @@
 // shape, from unit hkpVehicleDefaultSuspension. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00e9ef28 { virtual ~gen_base_00e9ef28() {} };
-struct gen_00e9ef28 : gen_base_00e9ef28 { virtual ~gen_00e9ef28(); };
-gen_00e9ef28::~gen_00e9ef28() {}
+struct gen_base_00f46088 { virtual ~gen_base_00f46088() {} };
+struct gen_00f46088 : gen_base_00f46088 { virtual ~gen_00f46088(); };
+gen_00f46088::~gen_00f46088() {}
 
 extern "C" {
 
-extern char g_00e9ef20[];
-void* fn_00e9ef20(void) { return g_00e9ef20; }
-
-extern char g_00e9ef78[];
-void* fn_00e9ef78(void) { return g_00e9ef78; }
+extern char g_00f460d8[];
+void* fn_00f460d8(void) { return g_00f460d8; }
 
 }

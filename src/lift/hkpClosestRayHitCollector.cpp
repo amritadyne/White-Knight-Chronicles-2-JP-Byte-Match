@@ -5,15 +5,15 @@
 extern "C" {
 
 
-int fn_000b91d4(int a0, int a1) {
+int fn_000b96e8(int a0, int a1) {
     return (int)((int)((u32)((u32)(a1) << 16) | (u32)(a0)));
 }
 
-u16 fn_000b91e4(int a0) {
+u16 fn_000b96f8(int a0) {
     return (u16)((u16)a0);
 }
 
-u32 fn_000b91ec(int a0) {
+u32 fn_000b9700(int a0) {
     return (u32)(((u32)(a0) >> 16));
 }
 

@@ -2,11 +2,11 @@
  * from unit CRenderTex. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x000d86a8, not yet decompiled. */
-static void __attribute__((noinline)) stub_000d86a8(int a0, u16 a1)
+/* Placeholder for the callee at 0x000d8b1c, not yet decompiled. */
+static void __attribute__((noinline)) stub_000d8b1c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_000d8750(void) { stub_000d86a8(0, 65535); }
+void fn_000d8bc4(void) { stub_000d8b1c(0, 65535); }
 
-void fn_000d8760(void) { stub_000d86a8(1, 65535); }
+void fn_000d8bd4(void) { stub_000d8b1c(1, 65535); }
 

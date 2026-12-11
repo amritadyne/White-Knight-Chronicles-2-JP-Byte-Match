@@ -4,6 +4,6 @@
 
 extern "C" {
 
-float fn_00f3ba04(void* self) { return FIELD(float, self, 8); }
+float fn_00fe2b64(void* self) { return FIELD(float, self, 8); }
 
 }

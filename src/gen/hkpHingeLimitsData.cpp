@@ -2,28 +2,28 @@
 // shape, from unit hkpHingeLimitsData. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00d47ab0 { virtual ~gen_base_00d47ab0() {} };
-struct gen_00d47ab0 : gen_base_00d47ab0 { virtual ~gen_00d47ab0(); };
-gen_00d47ab0::~gen_00d47ab0() {}
+struct gen_base_00deec10 { virtual ~gen_base_00deec10() {} };
+struct gen_00deec10 : gen_base_00deec10 { virtual ~gen_00deec10(); };
+gen_00deec10::~gen_00deec10() {}
 
 extern "C" {
 
-extern char g_00d4793c[];
-void* fn_00d4793c(void) { return g_00d4793c; }
+extern char g_00deea9c[];
+void* fn_00deea9c(void) { return g_00deea9c; }
 
-void fn_00d47abc(void) {}
+void fn_00deec1c(void) {}
 
-extern char g_00d47ac0[];
-void* fn_00d47ac0(void) { return g_00d47ac0; }
+extern char g_00deec20[];
+void* fn_00deec20(void) { return g_00deec20; }
 
-extern char g_00d47b0c[];
-void* fn_00d47b0c(void) { return g_00d47b0c; }
+extern char g_00deec6c[];
+void* fn_00deec6c(void) { return g_00deec6c; }
 
-void fn_00d47ca8(void) {}
+void fn_00deee08(void) {}
 
-void fn_00d47cac(void) {}
+void fn_00deee0c(void) {}
 
-extern char g_00d47cb0[];
-void* fn_00d47cb0(void) { return g_00d47cb0; }
+extern char g_00deee10[];
+void* fn_00deee10(void) { return g_00deee10; }
 
 }

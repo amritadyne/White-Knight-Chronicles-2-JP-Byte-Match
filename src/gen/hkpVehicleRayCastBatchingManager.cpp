@@ -4,7 +4,7 @@
 
 extern "C" {
 
-extern char g_00e9eaec[];
-void* fn_00e9eaec(void) { return g_00e9eaec; }
+extern char g_00f45c4c[];
+void* fn_00f45c4c(void) { return g_00f45c4c; }
 
 }

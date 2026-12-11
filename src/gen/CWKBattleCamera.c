@@ -2,11 +2,11 @@
  * from unit CWKBattleCamera. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x005233fc, not yet decompiled. */
-static void __attribute__((noinline)) stub_005233fc(int a0, u16 a1)
+/* Placeholder for the callee at 0x0053ff54, not yet decompiled. */
+static void __attribute__((noinline)) stub_0053ff54(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_005234a4(void) { stub_005233fc(0, 65535); }
+void fn_0053fffc(void) { stub_0053ff54(0, 65535); }
 
-void fn_005234b4(void) { stub_005233fc(1, 65535); }
+void fn_0054000c(void) { stub_0053ff54(1, 65535); }
 

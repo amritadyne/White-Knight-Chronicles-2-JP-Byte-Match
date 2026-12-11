@@ -4,29 +4,29 @@
 
 extern "C" {
 
-int fn_00949580(void*, void*, void*);
+int fn_009ed630(void*, void*, void*);
 
-struct unk_0093b220_a1_8c;
-struct unk_0093b220_a1_8c_0;
-struct unk_0093b220_a1_8c {
-    unk_0093b220_a1_8c_0* f_0;
+struct unk_009df2d0_a1_8c;
+struct unk_009df2d0_a1_8c_0;
+struct unk_009df2d0_a1_8c {
+    unk_009df2d0_a1_8c_0* f_0;
 };
-struct unk_0093b220_a1_8c_0 {
+struct unk_009df2d0_a1_8c_0 {
     u32 f_0;
 };
-struct unk_0093b220_a0 {
+struct unk_009df2d0_a0 {
     char pad_0[24];
     u32 f_18;
 };
-struct unk_0093b220_a1 {
+struct unk_009df2d0_a1 {
     char pad_0[140];
-    unk_0093b220_a1_8c* f_8c;
+    unk_009df2d0_a1_8c* f_8c;
 };
-int fn_0093b220(unk_0093b220_a0* a0, unk_0093b220_a1* a1, int a2, void* a3) {
+int fn_009df2d0(unk_009df2d0_a0* a0, unk_009df2d0_a1* a1, int a2, void* a3) {
     int t0;
     int v0;
     if ((int)(a0->f_18) != (int)(0)) {
-        t0 = fn_00949580((void*)(a0->f_18), (void*)((int)((u32)(a2) << 3) + (int)(a1->f_8c->f_0->f_0)), (void*)(a3));
+        t0 = fn_009ed630((void*)(a0->f_18), (void*)((int)((u32)(a2) << 3) + (int)(a1->f_8c->f_0->f_0)), (void*)(a3));
         v0 = (int)((u32)(t0) & 0xff);
     } else {
         v0 = (int)(0);

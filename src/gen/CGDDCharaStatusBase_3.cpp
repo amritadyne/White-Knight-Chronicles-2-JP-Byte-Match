@@ -2,8 +2,19 @@
 // shape, from unit CGDDCharaStatusBase_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
+struct gen_base_00c21b60 { virtual ~gen_base_00c21b60() {} };
+struct gen_00c21b60 : gen_base_00c21b60 { virtual ~gen_00c21b60(); };
+gen_00c21b60::~gen_00c21b60() {}
+
 extern "C" {
 
-int fn_00b7bb24(void) { return 4; }
+struct unk_00c21b6c {
+    u32 f_0;
+    u32 f_4;
+    u32 f_8;
+    u32 f_c;
+    u32 f_10;
+};
+void fn_00c21b6c(unk_00c21b6c* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; self->f_10 = 0; }
 
 }

@@ -2,19 +2,19 @@
  * from unit CMapBlockIdCollector_5. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00339dfc, not yet decompiled. */
-static void __attribute__((noinline)) stub_00339dfc(int a0, u16 a1)
+/* Placeholder for the callee at 0x0034e7b4, not yet decompiled. */
+static void __attribute__((noinline)) stub_0034e7b4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00351f84, not yet decompiled. */
-static void __attribute__((noinline)) stub_00351f84(int a0, u16 a1)
+/* Placeholder for the callee at 0x00361944, not yet decompiled. */
+static void __attribute__((noinline)) stub_00361944(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00339f08(void) { stub_00339dfc(0, 65535); }
+void fn_0034e8c0(void) { stub_0034e7b4(0, 65535); }
 
-void fn_00339f18(void) { stub_00339dfc(1, 65535); }
+void fn_0034e8d0(void) { stub_0034e7b4(1, 65535); }
 
-void fn_0035202c(void) { stub_00351f84(0, 65535); }
+void fn_003619ec(void) { stub_00361944(0, 65535); }
 
-void fn_0035203c(void) { stub_00351f84(1, 65535); }
+void fn_003619fc(void) { stub_00361944(1, 65535); }
 

@@ -4,14 +4,14 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_000b9304(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_000b9818(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 
-void fn_000b95d8(int a0) {
-    stub_000b9304((int)(a0));
+void fn_000b9aec(int a0) {
+    stub_000b9818((int)(a0));
 }
 
-void fn_000b95dc(int a0) {
-    stub_000b9304((int)(a0));
+void fn_000b9af0(int a0) {
+    stub_000b9818((int)(a0));
 }
 
 }

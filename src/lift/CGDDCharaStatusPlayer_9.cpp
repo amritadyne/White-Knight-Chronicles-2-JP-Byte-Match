@@ -4,37 +4,37 @@
 
 extern "C" {
 
-void* fn_00421a00(u32, u32, int, u32);
+void* fn_00438e68(u32, u32, int, u32);
 
-struct unk_003a3a38_gm1620;
-struct unk_003a3a38_gm1620_0;
-struct unk_003a3a38_gm1620_0_6c;
-struct unk_003a3a38_gm1620_0_6c_8;
-struct unk_003a3a38_gm1620 {
-    unk_003a3a38_gm1620_0* f_0;
+struct unk_003b69c0_gm14b4;
+struct unk_003b69c0_gm14b4_0;
+struct unk_003b69c0_gm14b4_0_6c;
+struct unk_003b69c0_gm14b4_0_6c_8;
+struct unk_003b69c0_gm14b4 {
+    unk_003b69c0_gm14b4_0* f_0;
 };
-struct unk_003a3a38_gm1620_0 {
+struct unk_003b69c0_gm14b4_0 {
     char pad_0[108];
-    unk_003a3a38_gm1620_0_6c* f_6c;
+    unk_003b69c0_gm14b4_0_6c* f_6c;
 };
-struct unk_003a3a38_gm1620_0_6c {
+struct unk_003b69c0_gm14b4_0_6c {
     char pad_0[8];
-    unk_003a3a38_gm1620_0_6c_8* f_8;
+    unk_003b69c0_gm14b4_0_6c_8* f_8;
 };
-struct unk_003a3a38_gm1620_0_6c_8 {
+struct unk_003b69c0_gm14b4_0_6c_8 {
     char pad_0[68];
     u32 f_44;
 };
-struct unk_003a3a38_a0 {
+struct unk_003b69c0_a0 {
     char pad_0[12];
     u32 f_c;
     char pad_10[3352];
     u32 f_d28;
 };
-extern unk_003a3a38_gm1620 g_003a3a38_0;
-void* fn_003a3a38(unk_003a3a38_a0* a0) {
+extern unk_003b69c0_gm14b4 g_003b69c0_0;
+void* fn_003b69c0(unk_003b69c0_a0* a0) {
     void* t0;
-    t0 = fn_00421a00((u32)((&g_003a3a38_0)->f_0->f_6c->f_8->f_44), (u32)(a0->f_c), (int)(0), (u32)(a0->f_d28));
+    t0 = fn_00438e68((u32)((&g_003b69c0_0)->f_0->f_6c->f_8->f_44), (u32)(a0->f_c), (int)(0), (u32)(a0->f_d28));
     return (void*)(t0);
 }
 

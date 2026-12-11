@@ -4,37 +4,37 @@
 
 extern "C" {
 
-void fn_0053ab08(u32, u32);
-int fn_0053bffc(u32, int);
-void fn_0053c0d4(u32, void*);
+void fn_005577a0(u32, u32);
+int fn_00558cd0(u32, int);
+void fn_00558da8(u32, void*);
 
-struct unk_00286664_l;
-struct unk_00286664_a1_10;
-struct unk_00286664_l {
+struct unk_0028d68c_l;
+struct unk_0028d68c_a1_10;
+struct unk_0028d68c_l {
     vec f_0;
 };
-struct unk_00286664_a1_10 {
+struct unk_0028d68c_a1_10 {
     char pad_0[208];
     vec f_d0;
 };
-struct unk_00286664_a0 {
+struct unk_0028d68c_a0 {
     char pad_0[4];
     u32 f_4;
 };
-struct unk_00286664_a1 {
+struct unk_0028d68c_a1 {
     char pad_0[16];
-    unk_00286664_a1_10* f_10;
+    unk_0028d68c_a1_10* f_10;
     u32 f_14;
 };
-void fn_00286664(unk_00286664_a0* a0, unk_00286664_a1* a1) {
+void fn_0028d68c(unk_0028d68c_a0* a0, unk_0028d68c_a1* a1) {
     int t1;
-    unk_00286664_l l;
+    unk_0028d68c_l l;
     if ((int)(a0->f_4) != (int)(4)) {
         l.f_0 = a1->f_10->f_d0;
-        fn_0053c0d4((u32)(a1->f_14), (void*)((&l)));
-        t1 = fn_0053bffc((u32)(a1->f_14), (int)(0));
+        fn_00558da8((u32)(a1->f_14), (void*)((&l)));
+        t1 = fn_00558cd0((u32)(a1->f_14), (int)(0));
     }
-    fn_0053ab08((u32)(a1->f_14), (u32)(731321537));
+    fn_005577a0((u32)(a1->f_14), (u32)(731321537));
 }
 
 }

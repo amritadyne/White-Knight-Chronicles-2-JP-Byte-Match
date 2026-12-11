@@ -2,9 +2,9 @@
 // shape, from unit CMenu_GeoNet_Mail_Reception_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_006ef3bc { virtual ~gen_base_006ef3bc() {} };
-struct gen_006ef3bc : gen_base_006ef3bc { virtual ~gen_006ef3bc(); };
-gen_006ef3bc::~gen_006ef3bc() {}
+struct gen_base_007242b0 { virtual ~gen_base_007242b0() {} };
+struct gen_007242b0 : gen_base_007242b0 { virtual ~gen_007242b0(); };
+gen_007242b0::~gen_007242b0() {}
 
 extern "C" {
 

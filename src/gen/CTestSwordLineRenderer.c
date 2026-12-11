@@ -2,11 +2,11 @@
  * from unit CTestSwordLineRenderer. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x002a2d2c, not yet decompiled. */
-static void __attribute__((noinline)) stub_002a2d2c(int a0, u16 a1)
+/* Placeholder for the callee at 0x002a9ebc, not yet decompiled. */
+static void __attribute__((noinline)) stub_002a9ebc(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_002a2dfc(void) { stub_002a2d2c(0, 65535); }
+void fn_002a9f8c(void) { stub_002a9ebc(0, 65535); }
 
-void fn_002a2e0c(void) { stub_002a2d2c(1, 65535); }
+void fn_002a9f9c(void) { stub_002a9ebc(1, 65535); }
 

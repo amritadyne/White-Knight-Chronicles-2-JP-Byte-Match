@@ -2,10 +2,14 @@
 // shape, from unit CMenu_GeoNet_Friend_PopUp. Each one compiles to the original bytes.
 #include "wkc2.h"
 
+struct gen_base_007668a8 { virtual ~gen_base_007668a8() {} };
+struct gen_007668a8 : gen_base_007668a8 { virtual ~gen_007668a8(); };
+gen_007668a8::~gen_007668a8() {}
+
 extern "C" {
 
-int fn_007300a4(void) { return 3; }
+int fn_0076672c(void) { return 3; }
 
-int fn_00730164(void) { return 158; }
+int fn_007667ec(void) { return 158; }
 
 }

@@ -2,9 +2,9 @@
  * from unit hkBaseObject_10. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00cf8c68, not yet decompiled. */
-static void __attribute__((noinline)) stub_00cf8c68(int a0, u16 a1)
+/* Placeholder for the callee at 0x00d9fdc8, not yet decompiled. */
+static void __attribute__((noinline)) stub_00d9fdc8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00cf8d2c(void) { stub_00cf8c68(1, 65535); }
+void fn_00d9fe8c(void) { stub_00d9fdc8(1, 65535); }
 

@@ -5,11 +5,11 @@
 extern "C" {
 
 
-struct unk_008fa6e0_a0 {
+struct unk_0099cc78_a0 {
     char pad_0[48];
     u8 f_30;
 };
-void fn_008fa6e0(unk_008fa6e0_a0* a0) {
+void fn_0099cc78(unk_0099cc78_a0* a0) {
     FIELD(vec, (&a0->f_30), 0) = (vector float){0, 0, 0, 0};
     FIELD(vec, (&a0->f_30), 16) = (vector float){0, 0, 0, 0};
     FIELD(u32, (&a0->f_30), 32) = (u32)(3);
@@ -17,11 +17,11 @@ void fn_008fa6e0(unk_008fa6e0_a0* a0) {
     return;
 }
 
-struct unk_008fa778_a0 {
+struct unk_0099cd10_a0 {
     char pad_0[48];
     u8 f_30;
 };
-void fn_008fa778(unk_008fa778_a0* a0) {
+void fn_0099cd10(unk_0099cd10_a0* a0) {
     FIELD(vec, (&a0->f_30), 0) = (vector float){0, 0, 0, 0};
     FIELD(vec, (&a0->f_30), 16) = (vector float){0, 0, 0, 0};
     FIELD(u32, (&a0->f_30), 32) = (u32)(3);

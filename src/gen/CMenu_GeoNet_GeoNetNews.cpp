@@ -2,8 +2,10 @@
 // shape, from unit CMenu_GeoNet_GeoNetNews. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-extern "C" {
+struct gen_base_006de3b8 { virtual ~gen_base_006de3b8() {} };
+struct gen_006de3b8 : gen_base_006de3b8 { virtual ~gen_006de3b8(); };
+gen_006de3b8::~gen_006de3b8() {}
 
-int fn_006ace58(void) { return 1; }
+extern "C" {
 
 }

@@ -4,31 +4,31 @@
 
 extern "C" {
 
-int fn_00fb07c8(int);
+int fn_010584a8(int);
 
-struct unk_00bfe150_a0 {
+struct unk_00ca52b0_a0 {
     u8 f_0;
 };
-struct unk_00bfe150_a1 {
+struct unk_00ca52b0_a1 {
     char pad_0[32];
     u32 f_20;
 };
-unk_00bfe150_a0 fn_00bfe150(unk_00bfe150_a1* a1) {
-    unk_00bfe150_a0 r_;
-    unk_00bfe150_a0* a0 = &r_;
+unk_00ca52b0_a0 fn_00ca52b0(unk_00ca52b0_a1* a1) {
+    unk_00ca52b0_a0 r_;
+    unk_00ca52b0_a0* a0 = &r_;
     a0->f_0 = (u8)((u32)(-__builtin_abs((int)(~((u32)(a1->f_20) | (u32)(a1->f_20))))) >> 31);
     return r_;
 }
 
-struct unk_00bfe348_a0 {
+struct unk_00ca54a8_a0 {
     char pad_0[32];
     u32 f_20;
 };
-void fn_00bfe348(unk_00bfe348_a0* a0) {
+void fn_00ca54a8(unk_00ca54a8_a0* a0) {
     int t0;
     int v1;
     if ((int)(a0->f_20) != (int)(-1)) {
-        t0 = fn_00fb07c8((int)((int)a0->f_20));
+        t0 = fn_010584a8((int)((int)a0->f_20));
         a0->f_20 = (u32)(-1);
         v1 = (int)(t0);
     } else {

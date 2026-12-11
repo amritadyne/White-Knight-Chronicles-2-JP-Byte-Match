@@ -4,58 +4,58 @@
 
 extern "C" {
 
-void fn_002d0c7c(int, int, void*);
-void fn_002d0d9c(u32, u32);
-void fn_00faf414(void*);
+void fn_002d8004(int, int, void*);
+void fn_002d8124(u32, u32);
+void fn_01056574(void*);
 
-struct unk_002cff70_a0 {
+struct unk_002d72f8_a0 {
     void* f_0;
 };
-extern char g_002cff70_0[];
-void fn_002cff70(unk_002cff70_a0* a0) {
-    a0->f_0 = (void*)(g_002cff70_0);
-    fn_00faf414((void*)(a0));
+extern char g_002d72f8_0[];
+void fn_002d72f8(unk_002d72f8_a0* a0) {
+    a0->f_0 = (void*)(g_002d72f8_0);
+    fn_01056574((void*)(a0));
 }
 
-struct unk_002d0010_a0_0;
-struct unk_002d0010_a0_0 {
+struct unk_002d7398_a0_0;
+struct unk_002d7398_a0_0 {
     u32 f_0;
 };
-struct unk_002d0010_a0 {
-    unk_002d0010_a0_0* f_0;
+struct unk_002d7398_a0 {
+    unk_002d7398_a0_0* f_0;
     u32 f_4;
 };
-void fn_002d0010(unk_002d0010_a0* a0) {
-    fn_002d0d9c((u32)(a0->f_0->f_0), (u32)(a0->f_4));
+void fn_002d7398(unk_002d7398_a0* a0) {
+    fn_002d8124((u32)(a0->f_0->f_0), (u32)(a0->f_4));
 }
 
-struct unk_002d0040_a0_0;
-struct unk_002d0040_a0_0 {
+struct unk_002d73c8_a0_0;
+struct unk_002d73c8_a0_0 {
     u32 f_0;
 };
-struct unk_002d0040_a0 {
-    unk_002d0040_a0_0* f_0;
+struct unk_002d73c8_a0 {
+    unk_002d73c8_a0_0* f_0;
     u32 f_4;
 };
-void fn_002d0040(unk_002d0040_a0* a0) {
-    fn_002d0d9c((u32)(a0->f_0->f_0), (u32)(a0->f_4));
+void fn_002d73c8(unk_002d73c8_a0* a0) {
+    fn_002d8124((u32)(a0->f_0->f_0), (u32)(a0->f_4));
 }
 
-struct unk_002d0070_a0 {
+struct unk_002d73f8_a0 {
     char pad_0[4];
     u32 f_4;
 };
-void fn_002d0070(unk_002d0070_a0* a0, int a1, int a2) {
-    fn_002d0c7c((int)(a1), (int)(a2), (void*)(a0));
+void fn_002d73f8(unk_002d73f8_a0* a0, int a1, int a2) {
+    fn_002d8004((int)(a1), (int)(a2), (void*)(a0));
     a0->f_4 = (u32)(a2);
 }
 
-struct unk_002d00bc_a0 {
+struct unk_002d7444_a0 {
     char pad_0[4];
     u32 f_4;
 };
-void fn_002d00bc(unk_002d00bc_a0* a0, int a1, int a2) {
-    fn_002d0c7c((int)(a1), (int)(a2), (void*)(a0));
+void fn_002d7444(unk_002d7444_a0* a0, int a1, int a2) {
+    fn_002d8004((int)(a1), (int)(a2), (void*)(a0));
     a0->f_4 = (u32)(a2);
 }
 

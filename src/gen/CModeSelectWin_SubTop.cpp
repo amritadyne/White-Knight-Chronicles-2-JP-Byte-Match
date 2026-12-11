@@ -2,18 +2,18 @@
 // shape, from unit CModeSelectWin_SubTop. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0088cc74 { virtual ~gen_base_0088cc74() {} };
-struct gen_0088cc74 : gen_base_0088cc74 { virtual ~gen_0088cc74(); };
-gen_0088cc74::~gen_0088cc74() {}
+struct gen_base_0092da04 { virtual ~gen_base_0092da04() {} };
+struct gen_0092da04 : gen_base_0092da04 { virtual ~gen_0092da04(); };
+gen_0092da04::~gen_0092da04() {}
 
 extern "C" {
 
-int fn_0088ca54(void) { return 1; }
+int fn_0092d7e4(void) { return 1; }
 
-void* fn_0088ca5c(void* self) { return (char*)self + 40; }
+void* fn_0092d7ec(void* self) { return (char*)self + 40; }
 
-int fn_0088ca68(void) { return 1; }
+int fn_0092d7f8(void) { return 1; }
 
-int fn_0088ca70(void) { return 1; }
+int fn_0092d800(void) { return 1; }
 
 }

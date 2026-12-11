@@ -2,16 +2,16 @@
 // shape, from unit CScene_SelectLanguage. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00321164 { virtual ~gen_base_00321164() {} };
-struct gen_00321164 : gen_base_00321164 { virtual ~gen_00321164(); };
-gen_00321164::~gen_00321164() {}
+struct gen_base_0032f2a8 { virtual ~gen_base_0032f2a8() {} };
+struct gen_0032f2a8 : gen_base_0032f2a8 { virtual ~gen_0032f2a8(); };
+gen_0032f2a8::~gen_0032f2a8() {}
 
 extern "C" {
 
-void fn_00321048(void) {}
+void fn_0032f18c(void) {}
 
-void fn_0032104c(void) {}
+void fn_0032f190(void) {}
 
-void* fn_00321090(void* self) { return (char*)self + 12; }
+void* fn_0032f1d4(void* self) { return (char*)self + 12; }
 
 }

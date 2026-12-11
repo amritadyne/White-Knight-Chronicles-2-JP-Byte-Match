@@ -2,10 +2,10 @@
 // shape, from unit IGDDSerialize_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
+struct gen_base_00420a44 { virtual ~gen_base_00420a44() {} };
+struct gen_00420a44 : gen_base_00420a44 { virtual ~gen_00420a44(); };
+gen_00420a44::~gen_00420a44() {}
+
 extern "C" {
-
-int fn_00b78cbc(void) { return 1; }
-
-int fn_00b78cc4(void) { return 1; }
 
 }

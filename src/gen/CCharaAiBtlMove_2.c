@@ -2,11 +2,11 @@
  * from unit CCharaAiBtlMove_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00286444, not yet decompiled. */
-static void __attribute__((noinline)) stub_00286444(int a0, u16 a1)
+/* Placeholder for the callee at 0x0028d46c, not yet decompiled. */
+static void __attribute__((noinline)) stub_0028d46c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0028654c(void) { stub_00286444(0, 65535); }
+void fn_0028d574(void) { stub_0028d46c(0, 65535); }
 
-void fn_0028655c(void) { stub_00286444(1, 65535); }
+void fn_0028d584(void) { stub_0028d46c(1, 65535); }
 

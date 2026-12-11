@@ -2,11 +2,11 @@
  * from unit CMenu_GeoramaEdit_Tutorial_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00885460, not yet decompiled. */
-static void __attribute__((noinline)) stub_00885460(int a0, u16 a1)
+/* Placeholder for the callee at 0x0092605c, not yet decompiled. */
+static void __attribute__((noinline)) stub_0092605c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_008858b4(void) { stub_00885460(0, 65535); }
+void fn_009264b0(void) { stub_0092605c(0, 65535); }
 
-void fn_008858c4(void) { stub_00885460(1, 65535); }
+void fn_009264c0(void) { stub_0092605c(1, 65535); }
 

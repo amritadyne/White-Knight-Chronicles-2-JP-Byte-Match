@@ -5,14 +5,14 @@
 extern "C" {
 
 
-struct unk_00822734_a0 {
+struct unk_008bc11c_a0 {
     char pad_0[216];
     u8 f_d8;
 };
-struct unk_00822734_a1 {
+struct unk_008bc11c_a1 {
     u8 f_0;
 };
-int fn_00822734(unk_00822734_a0* a0, unk_00822734_a1* a1) {
+int fn_008bc11c(unk_008bc11c_a0* a0, unk_008bc11c_a1* a1) {
     if ((int)(a0->f_d8) == (int)(0)) {
         return (int)(1);
     }

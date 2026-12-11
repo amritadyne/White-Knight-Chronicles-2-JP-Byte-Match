@@ -4,59 +4,59 @@
 
 extern "C" {
 
-void fn_000c3408(void*);
-void fn_000c34dc(int);
-void fn_000c3524(void*);
-void fn_00faf414(void*);
+void fn_000c3844(void*);
+void fn_000c3918(int);
+void fn_000c3960(void*);
+void fn_01056574(void*);
 
-void fn_004b2324(int a0) {
-    fn_000c34dc((int)(a0));
+void fn_004cedc4(int a0) {
+    fn_000c3918((int)(a0));
 }
 
-struct unk_004b23c4_a0 {
+struct unk_004cee64_a0 {
     void* f_0;
 };
-extern char g_004b23c4_0[];
-void fn_004b23c4(unk_004b23c4_a0* a0) {
-    a0->f_0 = (void*)(g_004b23c4_0);
-    fn_000c3524((void*)(a0));
-    fn_00faf414((void*)(a0));
+extern char g_004cee64_0[];
+void fn_004cee64(unk_004cee64_a0* a0) {
+    a0->f_0 = (void*)(g_004cee64_0);
+    fn_000c3960((void*)(a0));
+    fn_01056574((void*)(a0));
 }
 
-struct unk_004b2408_a0 {
+struct unk_004ceea8_a0 {
     void* f_0;
 };
-extern char g_004b2408_0[];
-void fn_004b2408(unk_004b2408_a0* a0) {
-    a0->f_0 = (void*)(g_004b2408_0);
-    fn_000c3524((void*)(a0));
+extern char g_004ceea8_0[];
+void fn_004ceea8(unk_004ceea8_a0* a0) {
+    a0->f_0 = (void*)(g_004ceea8_0);
+    fn_000c3960((void*)(a0));
 }
 
-struct unk_004b2438_a0 {
+struct unk_004ceed8_a0 {
     void* f_0;
 };
-extern char g_004b2438_0[];
-void fn_004b2438(unk_004b2438_a0* a0) {
-    a0->f_0 = (void*)(g_004b2438_0);
-    fn_000c3524((void*)(a0));
+extern char g_004ceed8_0[];
+void fn_004ceed8(unk_004ceed8_a0* a0) {
+    a0->f_0 = (void*)(g_004ceed8_0);
+    fn_000c3960((void*)(a0));
 }
 
-struct unk_004b2468_a0 {
+struct unk_004cef08_a0 {
     void* f_0;
 };
-extern char g_004b2468_0[];
-void fn_004b2468(unk_004b2468_a0* a0) {
-    fn_000c3408((void*)(a0));
-    a0->f_0 = (void*)(g_004b2468_0);
+extern char g_004cef08_0[];
+void fn_004cef08(unk_004cef08_a0* a0) {
+    fn_000c3844((void*)(a0));
+    a0->f_0 = (void*)(g_004cef08_0);
 }
 
-struct unk_004b24a0_a0 {
+struct unk_004cef40_a0 {
     void* f_0;
 };
-extern char g_004b24a0_0[];
-void fn_004b24a0(unk_004b24a0_a0* a0) {
-    fn_000c3408((void*)(a0));
-    a0->f_0 = (void*)(g_004b24a0_0);
+extern char g_004cef40_0[];
+void fn_004cef40(unk_004cef40_a0* a0) {
+    fn_000c3844((void*)(a0));
+    a0->f_0 = (void*)(g_004cef40_0);
 }
 
 }

@@ -2,11 +2,11 @@
  * from unit CLensFlare_CPiece. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x004afddc, not yet decompiled. */
-static void __attribute__((noinline)) stub_004afddc(int a0, u16 a1)
+/* Placeholder for the callee at 0x004cc87c, not yet decompiled. */
+static void __attribute__((noinline)) stub_004cc87c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_004afe84(void) { stub_004afddc(0, 65535); }
+void fn_004cc924(void) { stub_004cc87c(0, 65535); }
 
-void fn_004afe94(void) { stub_004afddc(1, 65535); }
+void fn_004cc934(void) { stub_004cc87c(1, 65535); }
 

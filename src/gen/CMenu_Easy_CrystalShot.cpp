@@ -2,18 +2,18 @@
 // shape, from unit CMenu_Easy_CrystalShot. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00819f08 { virtual ~gen_base_00819f08() {} };
-struct gen_00819f08 : gen_base_00819f08 { virtual ~gen_00819f08(); };
-gen_00819f08::~gen_00819f08() {}
+struct gen_base_008b37d8 { virtual ~gen_base_008b37d8() {} };
+struct gen_008b37d8 : gen_base_008b37d8 { virtual ~gen_008b37d8(); };
+gen_008b37d8::~gen_008b37d8() {}
 
 extern "C" {
 
-int fn_00819bac(void) { return 1; }
+int fn_008b347c(void) { return 1; }
 
-int fn_00819bb4(void* self, void* other) { FIELD(u8, other, 0) = 0; return 1; }
+int fn_008b3484(void* self, void* other) { FIELD(u8, other, 0) = 0; return 1; }
 
-int fn_00819be0(void) { return 1; }
+int fn_008b34b0(void) { return 1; }
 
-int fn_00819be8(void) { return 1; }
+int fn_008b34b8(void) { return 1; }
 
 }

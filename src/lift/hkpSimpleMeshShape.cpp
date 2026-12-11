@@ -4,20 +4,20 @@
 
 extern "C" {
 
-void fn_00d2e5f8(int);
-void fn_00d2e604(int);
-void fn_00d2ead8(int, int);
+void fn_00dd5758(int);
+void fn_00dd5764(int);
+void fn_00dd5c38(int, int);
 
-void fn_00ce188c(int a0) {
-    fn_00d2e604((int)(a0));
+void fn_00d889ec(int a0) {
+    fn_00dd5764((int)(a0));
 }
 
-void fn_00ce1b44(int a0) {
-    fn_00d2e5f8((int)(a0));
+void fn_00d88ca4(int a0) {
+    fn_00dd5758((int)(a0));
 }
 
-void fn_00ce1b68(int a0, int a1) {
-    fn_00d2ead8((int)(a0), (int)(a1));
+void fn_00d88cc8(int a0, int a1) {
+    fn_00dd5c38((int)(a0), (int)(a1));
 }
 
 }

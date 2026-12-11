@@ -2,18 +2,18 @@
 // shape, from unit CMenu_GeoNet_MatchingList. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00708620 { virtual ~gen_base_00708620() {} };
-struct gen_00708620 : gen_base_00708620 { virtual ~gen_00708620(); };
-gen_00708620::~gen_00708620() {}
+struct gen_base_0073db60 { virtual ~gen_base_0073db60() {} };
+struct gen_0073db60 : gen_base_0073db60 { virtual ~gen_0073db60(); };
+gen_0073db60::~gen_0073db60() {}
 
 extern "C" {
 
-int fn_007083c8(void) { return 1; }
+int fn_0073d908(void) { return 1; }
 
-int fn_007083d0(void) { return 2; }
+int fn_0073d910(void) { return 2; }
 
-void fn_007083f4(void* self, u8 value) { FIELD(u8, self, 161) = value; }
+void fn_0073d934(void* self, u8 value) { FIELD(u8, self, 161) = value; }
 
-void fn_007083fc(void* self, u8 value) { FIELD(u8, self, 160) = value; }
+void fn_0073d93c(void* self, u8 value) { FIELD(u8, self, 160) = value; }
 
 }

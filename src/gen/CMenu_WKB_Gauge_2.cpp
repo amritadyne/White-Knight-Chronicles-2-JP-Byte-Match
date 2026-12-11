@@ -2,12 +2,12 @@
 // shape, from unit CMenu_WKB_Gauge_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0066b2ec { virtual ~gen_base_0066b2ec() {} };
-struct gen_0066b2ec : gen_base_0066b2ec { virtual ~gen_0066b2ec(); };
-gen_0066b2ec::~gen_0066b2ec() {}
+struct gen_base_00690b20 { virtual ~gen_base_00690b20() {} };
+struct gen_00690b20 : gen_base_00690b20 { virtual ~gen_00690b20(); };
+gen_00690b20::~gen_00690b20() {}
 
 extern "C" {
 
-int fn_0066b37c(void) { return 5; }
+int fn_00690bb0(void) { return 5; }
 
 }

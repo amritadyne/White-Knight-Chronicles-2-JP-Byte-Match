@@ -2,11 +2,11 @@
  * from unit CFreeCamera_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0052082c, not yet decompiled. */
-static void __attribute__((noinline)) stub_0052082c(int a0, u16 a1)
+/* Placeholder for the callee at 0x0053d384, not yet decompiled. */
+static void __attribute__((noinline)) stub_0053d384(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_005208d4(void) { stub_0052082c(0, 65535); }
+void fn_0053d42c(void) { stub_0053d384(0, 65535); }
 
-void fn_005208e4(void) { stub_0052082c(1, 65535); }
+void fn_0053d43c(void) { stub_0053d384(1, 65535); }
 

@@ -2,11 +2,11 @@
  * from unit CET_SeqCmd_SetOffSetPos_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00908104, not yet decompiled. */
-static void __attribute__((noinline)) stub_00908104(int a0, u16 a1)
+/* Placeholder for the callee at 0x009aa69c, not yet decompiled. */
+static void __attribute__((noinline)) stub_009aa69c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_009081ac(void) { stub_00908104(0, 65535); }
+void fn_009aa744(void) { stub_009aa69c(0, 65535); }
 
-void fn_009081bc(void) { stub_00908104(1, 65535); }
+void fn_009aa754(void) { stub_009aa69c(1, 65535); }
 

@@ -2,11 +2,11 @@
  * from unit CMenu_Easy_Emotion. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0081c7f8, not yet decompiled. */
-static void __attribute__((noinline)) stub_0081c7f8(int a0, u16 a1)
+/* Placeholder for the callee at 0x008b60c8, not yet decompiled. */
+static void __attribute__((noinline)) stub_008b60c8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0081c8c4(void) { stub_0081c7f8(0, 65535); }
+void fn_008b6194(void) { stub_008b60c8(0, 65535); }
 
-void fn_0081c8d4(void) { stub_0081c7f8(1, 65535); }
+void fn_008b61a4(void) { stub_008b60c8(1, 65535); }
 

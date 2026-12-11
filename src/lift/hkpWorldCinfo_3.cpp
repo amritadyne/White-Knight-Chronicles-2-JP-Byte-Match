@@ -4,16 +4,16 @@
 
 extern "C" {
 
-void fn_00d78074_2(int, int);
+void fn_00e1f1d4_2(int, int);
 
-struct unk_00d78048_a0 {
+struct unk_00e1f1a8_a0 {
     void* f_0;
     char pad_4[32];
     float f_24;
 };
-extern char g_00d78048_0[];
-void fn_00d78048(unk_00d78048_a0* a0, int a1) {
-    a0->f_0 = (void*)(g_00d78048_0);
+extern char g_00e1f1a8_0[];
+void fn_00e1f1a8(unk_00e1f1a8_a0* a0, int a1) {
+    a0->f_0 = (void*)(g_00e1f1a8_0);
     if ((int)(a1) == (int)(0)) {
         return;
     }
@@ -23,14 +23,14 @@ void fn_00d78048(unk_00d78048_a0* a0, int a1) {
     a0->f_24 = 1.0f;
 }
 
-struct unk_00d78074_a0 {
+struct unk_00e1f1d4_a0 {
     void* f_0;
     char pad_4[32];
     float f_24;
 };
-extern char g_00d78074_0[];
-void fn_00d78074(unk_00d78074_a0* a0, int a1) {
-    a0->f_0 = (void*)(g_00d78074_0);
+extern char g_00e1f1d4_0[];
+void fn_00e1f1d4(unk_00e1f1d4_a0* a0, int a1) {
+    a0->f_0 = (void*)(g_00e1f1d4_0);
     if ((int)(a1) == (int)(0)) {
         return;
     }
@@ -40,8 +40,8 @@ void fn_00d78074(unk_00d78074_a0* a0, int a1) {
     a0->f_24 = 1.0f;
 }
 
-void fn_00d786e0(int a0, int a1) {
-    fn_00d78074_2((int)(a0), (int)(a1));
+void fn_00e1f840(int a0, int a1) {
+    fn_00e1f1d4_2((int)(a0), (int)(a1));
 }
 
 }

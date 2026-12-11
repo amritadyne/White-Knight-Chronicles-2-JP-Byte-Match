@@ -2,9 +2,9 @@
 // shape, from unit CScene_GameOver_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0031f9e4 { virtual ~gen_base_0031f9e4() {} };
-struct gen_0031f9e4 : gen_base_0031f9e4 { virtual ~gen_0031f9e4(); };
-gen_0031f9e4::~gen_0031f9e4() {}
+struct gen_base_0032b3c0 { virtual ~gen_base_0032b3c0() {} };
+struct gen_0032b3c0 : gen_base_0032b3c0 { virtual ~gen_0032b3c0(); };
+gen_0032b3c0::~gen_0032b3c0() {}
 
 extern "C" {
 

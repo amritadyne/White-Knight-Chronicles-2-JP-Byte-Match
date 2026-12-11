@@ -2,11 +2,11 @@
  * from unit CActManager_CMyMQEx_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0023fa64, not yet decompiled. */
-static void __attribute__((noinline)) stub_0023fa64(int a0, u16 a1)
+/* Placeholder for the callee at 0x00244468, not yet decompiled. */
+static void __attribute__((noinline)) stub_00244468(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0023fb80(void) { stub_0023fa64(0, 65535); }
+void fn_00244584(void) { stub_00244468(0, 65535); }
 
-void fn_0023fb90(void) { stub_0023fa64(1, 65535); }
+void fn_00244594(void) { stub_00244468(1, 65535); }
 

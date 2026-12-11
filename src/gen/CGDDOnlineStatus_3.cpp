@@ -2,9 +2,9 @@
 // shape, from unit CGDDOnlineStatus_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b7d120 { virtual ~gen_base_00b7d120() {} };
-struct gen_00b7d120 : gen_base_00b7d120 { virtual ~gen_00b7d120(); };
-gen_00b7d120::~gen_00b7d120() {}
+struct gen_base_00c22fb0 { virtual ~gen_base_00c22fb0() {} };
+struct gen_00c22fb0 : gen_base_00c22fb0 { virtual ~gen_00c22fb0(); };
+gen_00c22fb0::~gen_00c22fb0() {}
 
 extern "C" {
 

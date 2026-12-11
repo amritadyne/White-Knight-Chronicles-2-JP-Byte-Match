@@ -2,9 +2,9 @@
  * from unit hkpConstraintData_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00dae0ac, not yet decompiled. */
-static void __attribute__((noinline)) stub_00dae0ac(int a0, u16 a1)
+/* Placeholder for the callee at 0x00e5520c, not yet decompiled. */
+static void __attribute__((noinline)) stub_00e5520c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00dae0d4(void) { stub_00dae0ac(1, 65535); }
+void fn_00e55234(void) { stub_00e5520c(1, 65535); }
 

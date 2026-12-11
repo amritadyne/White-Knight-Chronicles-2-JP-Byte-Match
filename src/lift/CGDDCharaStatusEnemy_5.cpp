@@ -4,9 +4,9 @@
 
 extern "C" {
 
-void* fn_0041f368(u16);
+void* fn_004367d0(u16);
 
-struct unk_003950a8_a0 {
+struct unk_003a7bcc_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -147,13 +147,14 @@ struct unk_003950a8_a0 {
     virtual void vf137();
     virtual void vf138();
     virtual void vf139();
-    virtual int vf140(int, int, int, int);
+    virtual void vf140();
+    virtual int vf141(int, int, int, int);
 };
-void* fn_003950a8(unk_003950a8_a0* a0, int a1, int a2) {
+void* fn_003a7bcc(unk_003a7bcc_a0* a0, int a1, int a2) {
     int t0;
     void* t1;
-    t0 = a0->vf140((int)(1), (int)(a1), (int)(a2), (int)(1));
-    t1 = fn_0041f368((u16)((u16)t0));
+    t0 = a0->vf141((int)(1), (int)(a1), (int)(a2), (int)(1));
+    t1 = fn_004367d0((u16)((u16)t0));
     return (void*)(t1);
 }
 

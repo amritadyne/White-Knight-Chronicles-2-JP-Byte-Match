@@ -4,18 +4,18 @@
 
 extern "C" {
 
-void fn_00150ca4(void) {}
+void fn_00156ea4(void) {}
 
-void fn_00150ca8(void) {}
+void fn_00156ea8(void) {}
 
-void fn_00150cac(void) {}
+void fn_00156eac(void) {}
 
-void fn_00150cb0(void) {}
+void fn_00156eb0(void) {}
 
-void fn_00150cb4(void) {}
+void fn_00156eb4(void) {}
 
-void fn_00150cb8(void) {}
+void fn_00156eb8(void) {}
 
-void fn_00150d48(void) {}
+void fn_00156f48(void) {}
 
 }

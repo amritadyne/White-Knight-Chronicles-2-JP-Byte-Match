@@ -2,15 +2,15 @@
  * from unit hkpSimpleMeshShape. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00ce1604, not yet decompiled. */
-static void __attribute__((noinline)) stub_00ce1604(int a0, u16 a1)
+/* Placeholder for the callee at 0x00d88764, not yet decompiled. */
+static void __attribute__((noinline)) stub_00d88764(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00ce18b0, not yet decompiled. */
-static void __attribute__((noinline)) stub_00ce18b0(int a0, u16 a1)
+/* Placeholder for the callee at 0x00d88a10, not yet decompiled. */
+static void __attribute__((noinline)) stub_00d88a10(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00ce178c(void) { stub_00ce1604(1, 65535); }
+void fn_00d888ec(void) { stub_00d88764(1, 65535); }
 
-void fn_00ce1b34(void) { stub_00ce18b0(1, 65535); }
+void fn_00d88c94(void) { stub_00d88a10(1, 65535); }
 

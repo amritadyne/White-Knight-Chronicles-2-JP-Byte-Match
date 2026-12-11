@@ -2,9 +2,9 @@
 // shape, from unit CMenu_MainMenu_WantedMonster_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_006613f4 { virtual ~gen_base_006613f4() {} };
-struct gen_006613f4 : gen_base_006613f4 { virtual ~gen_006613f4(); };
-gen_006613f4::~gen_006613f4() {}
+struct gen_base_00686e10 { virtual ~gen_base_00686e10() {} };
+struct gen_00686e10 : gen_base_00686e10 { virtual ~gen_00686e10(); };
+gen_00686e10::~gen_00686e10() {}
 
 extern "C" {
 

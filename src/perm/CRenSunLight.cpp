@@ -4,24 +4,24 @@
 
 extern "C" {
 
-int fn_00035a98(void*);
-int fn_00035c84(void*);
+int fn_00035ad4(void*);
+int fn_00035cc0(void*);
 
-struct unk_004b76c4_a0 {
+struct unk_004d4164_a0 {
     char pad_0[56];
     u32 f_38;
     u32 f_3c;
 };
-void fn_004b76c4(unk_004b76c4_a0* a0) {
+void fn_004d4164(unk_004d4164_a0* a0) {
     int t0;
     int t1;
     int v1;
     if ((int)(a0->f_38) != (int)(-1)) {
-        t0 = fn_00035a98((void*)(a0->f_38));
+        t0 = fn_00035ad4((void*)(a0->f_38));
         a0->f_38 = (u32)(-1);
     }
     if ((int)(a0->f_3c) != (int)(-1)) {
-        t1 = fn_00035c84((void*)(a0->f_3c));
+        t1 = fn_00035cc0((void*)(a0->f_3c));
         a0->f_3c = (u32)(-1);
         v1 = (int)(t1);
     } else {

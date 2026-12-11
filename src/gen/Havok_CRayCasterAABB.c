@@ -2,19 +2,19 @@
  * from unit Havok_CRayCasterAABB. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x000b923c, not yet decompiled. */
-static void __attribute__((noinline)) stub_000b923c(int a0, u16 a1)
+/* Placeholder for the callee at 0x000b9750, not yet decompiled. */
+static void __attribute__((noinline)) stub_000b9750(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x000b9a38, not yet decompiled. */
-static void __attribute__((noinline)) stub_000b9a38(int a0, u16 a1)
+/* Placeholder for the callee at 0x000b9f4c, not yet decompiled. */
+static void __attribute__((noinline)) stub_000b9f4c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_000b92e4(void) { stub_000b923c(0, 65535); }
+void fn_000b97f8(void) { stub_000b9750(0, 65535); }
 
-void fn_000b92f4(void) { stub_000b923c(1, 65535); }
+void fn_000b9808(void) { stub_000b9750(1, 65535); }
 
-void fn_000b9ae0(void) { stub_000b9a38(0, 65535); }
+void fn_000b9ff4(void) { stub_000b9f4c(0, 65535); }
 
-void fn_000b9af0(void) { stub_000b9a38(1, 65535); }
+void fn_000ba004(void) { stub_000b9f4c(1, 65535); }
 

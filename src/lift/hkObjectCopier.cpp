@@ -5,11 +5,11 @@
 extern "C" {
 
 
-int fn_00c5d3d8(int a0, int a1) {
+int fn_00d04538(int a0, int a1) {
     return (int)(a1);
 }
 
-int fn_00c5d3e0(int a0, int a1, int a2) {
+int fn_00d04540(int a0, int a1, int a2) {
     if ((int)(a0) >= (int)(a1)) {
         if ((int)(a0) < (int)(a2)) {
             return (int)(1);

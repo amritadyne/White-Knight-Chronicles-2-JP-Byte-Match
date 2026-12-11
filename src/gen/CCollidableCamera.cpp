@@ -4,15 +4,15 @@
 
 extern "C" {
 
-struct unk_0051d2a4 {
+struct unk_00539dfc {
     char pad_0[292];
     u32 f_124;
     char pad_128[4];
     u32 f_12c;
     u32 f_130;
 };
-void fn_0051d2a4(unk_0051d2a4* self) { self->f_124 = 0; self->f_12c = 0; self->f_130 = 0; }
+void fn_00539dfc(unk_00539dfc* self) { self->f_124 = 0; self->f_12c = 0; self->f_130 = 0; }
 
-void fn_0051d2b8(void) {}
+void fn_00539e10(void) {}
 
 }

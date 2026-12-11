@@ -4,37 +4,37 @@
 
 extern "C" {
 
-void fn_00b28830(int);
-int fn_00fb0fc8(void*, int, int, int);
-void fn_00fb1008(void*);
+void fn_00bcdde0(int);
+int fn_01058ca8(void*, int, int, int);
+void fn_01058ce8(void*);
 
-extern char g_00a3f248_0[];
-void fn_00a3f248(void) {
-    fn_00fb1008((void*)(g_00a3f248_0));
+extern char g_00ae32f8_0[];
+void fn_00ae32f8(void) {
+    fn_01058ce8((void*)(g_00ae32f8_0));
 }
 
-extern char g_00a3f270_0[];
-int fn_00a3f270(int a0, int a1, int a2) {
+extern char g_00ae3320_0[];
+int fn_00ae3320(int a0, int a1, int a2) {
     int t0;
-    t0 = fn_00fb0fc8((void*)(g_00a3f270_0), (int)(a0), (int)(a1), (int)(a2));
+    t0 = fn_01058ca8((void*)(g_00ae3320_0), (int)(a0), (int)(a1), (int)(a2));
     return (int)(t0);
 }
 
-struct unk_00a3fc6c_a0 {
+struct unk_00ae3d1c_a0 {
     char pad_0[26];
     u16 f_1a;
 };
-u32 fn_00a3fc6c(unk_00a3fc6c_a0* a0) {
+u32 fn_00ae3d1c(unk_00ae3d1c_a0* a0) {
     return (u32)(((u32)(a0->f_1a) >> 1) & 0x1);
 }
 
-struct unk_00a3fcc0_a0 {
+struct unk_00ae3d70_a0 {
     char pad_0[16];
     u32 f_10;
     char pad_14[32];
     u32 f_34;
 };
-void* fn_00a3fcc0(unk_00a3fcc0_a0* a0) {
+void* fn_00ae3d70(unk_00ae3d70_a0* a0) {
     int v0;
     if ((int)(a0->f_34) != (int)(0)) {
         v0 = (int)((int)(a0->f_34) + (int)(a0->f_10));
@@ -44,13 +44,13 @@ void* fn_00a3fcc0(unk_00a3fcc0_a0* a0) {
     return (void*)(v0);
 }
 
-struct unk_00a3fce0_a0 {
+struct unk_00ae3d90_a0 {
     char pad_0[52];
     u32 f_34;
     char pad_38[4];
     u32 f_3c;
 };
-void* fn_00a3fce0(unk_00a3fce0_a0* a0) {
+void* fn_00ae3d90(unk_00ae3d90_a0* a0) {
     int v0;
     if ((int)(a0->f_34) != (int)(0)) {
         v0 = (int)(a0->f_3c);
@@ -60,12 +60,12 @@ void* fn_00a3fce0(unk_00a3fce0_a0* a0) {
     return (void*)(v0);
 }
 
-void fn_00a3ff74(int a0) {
+void fn_00ae4024(int a0) {
     int v11;
     if ((int)(a0) > (int)(0)) {
         v11 = (int)(0);
         do {
-            fn_00b28830((int)(32));
+            fn_00bcdde0((int)(32));
             v11 = (int)(v11 + 1);
         } while ((int)(a0) != (int)(v11));
     }

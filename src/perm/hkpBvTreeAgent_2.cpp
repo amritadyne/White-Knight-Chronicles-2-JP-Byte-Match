@@ -5,17 +5,17 @@
 extern "C" {
 
 
-struct unk_00cfe048_g243c;
-struct unk_00cfe048_g247c;
-struct unk_00cfe048_g243c {
+struct unk_00da51a8_g3d08;
+struct unk_00da51a8_g3d48;
+struct unk_00da51a8_g3d08 {
     u8 f_0;
 };
-struct unk_00cfe048_g247c {
+struct unk_00da51a8_g3d48 {
     u8 f_0;
 };
-extern unk_00cfe048_g243c g_00cfe048_0;
-extern unk_00cfe048_g247c g_00cfe048_1;
-void fn_00cfe048(int a0, int a1) {
+extern unk_00da51a8_g3d08 g_00da51a8_0;
+extern unk_00da51a8_g3d48 g_00da51a8_1;
+void fn_00da51a8(int a0, int a1) {
     if (!((int)(a0) != (int)(1))) {
     } else {
         return;
@@ -23,8 +23,8 @@ void fn_00cfe048(int a0, int a1) {
     if ((int)(a1) != (int)(65535)) {
         return;
     }
-    (&g_00cfe048_1)->f_0 = (u8)(0);
-    (&g_00cfe048_0)->f_0 = (u8)(a0);
+    (&g_00da51a8_1)->f_0 = (u8)(0);
+    (&g_00da51a8_0)->f_0 = (u8)(a0);
 }
 
 }

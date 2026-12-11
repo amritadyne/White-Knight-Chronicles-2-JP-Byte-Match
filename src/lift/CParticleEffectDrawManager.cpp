@@ -4,92 +4,92 @@
 
 extern "C" {
 
-void fn_008d8e2c(void*);
-void fn_00ab2830(int, int, int);
-void fn_00ab2db0(int);
+void fn_0097b3ac(void*);
+void fn_00b568e0(int, int, int);
+void fn_00b56e60(int);
 
-struct unk_008caff4_a0 {
+struct unk_0096d574_a0 {
     char pad_0[16];
     u8 f_10;
 };
-void fn_008caff4(unk_008caff4_a0* a0) {
-    fn_008d8e2c((void*)((&a0->f_10)));
+void fn_0096d574(unk_0096d574_a0* a0) {
+    fn_0097b3ac((void*)((&a0->f_10)));
 }
 
-void fn_008cb020(int a0, int a1) {
-    fn_00ab2830((int)(a1), (int)(9), (int)(1));
-    fn_00ab2830((int)(a1), (int)(1), (int)(1));
-    fn_00ab2830((int)(a1), (int)(23), (int)(516));
-    fn_00ab2830((int)(a1), (int)(24), (int)(0));
-    fn_00ab2830((int)(a1), (int)(14), (int)(0));
-    fn_00ab2830((int)(a1), (int)(2), (int)(1));
-    fn_00ab2830((int)(a1), (int)(13), (int)(0));
-    fn_00ab2830((int)(a1), (int)(3), (int)(513));
-    fn_00ab2830((int)(a1), (int)(12), (int)(65793));
-    fn_00ab2830((int)(a1), (int)(25), (int)(770));
-    fn_00ab2830((int)(a1), (int)(27), (int)(0));
-    fn_00ab2830((int)(a1), (int)(26), (int)(771));
-    fn_00ab2830((int)(a1), (int)(28), (int)(0));
-    fn_00ab2830((int)(a1), (int)(29), (int)(32774));
-    fn_00ab2830((int)(a1), (int)(30), (int)(32774));
-    fn_00ab2db0((int)(a1));
+void fn_0096d5a0(int a0, int a1) {
+    fn_00b568e0((int)(a1), (int)(9), (int)(1));
+    fn_00b568e0((int)(a1), (int)(1), (int)(1));
+    fn_00b568e0((int)(a1), (int)(23), (int)(516));
+    fn_00b568e0((int)(a1), (int)(24), (int)(0));
+    fn_00b568e0((int)(a1), (int)(14), (int)(0));
+    fn_00b568e0((int)(a1), (int)(2), (int)(1));
+    fn_00b568e0((int)(a1), (int)(13), (int)(0));
+    fn_00b568e0((int)(a1), (int)(3), (int)(513));
+    fn_00b568e0((int)(a1), (int)(12), (int)(65793));
+    fn_00b568e0((int)(a1), (int)(25), (int)(770));
+    fn_00b568e0((int)(a1), (int)(27), (int)(0));
+    fn_00b568e0((int)(a1), (int)(26), (int)(771));
+    fn_00b568e0((int)(a1), (int)(28), (int)(0));
+    fn_00b568e0((int)(a1), (int)(29), (int)(32774));
+    fn_00b568e0((int)(a1), (int)(30), (int)(32774));
+    fn_00b56e60((int)(a1));
 }
 
-void fn_008cb18c(int a0, int a1) {
-    fn_00ab2830((int)(a1), (int)(9), (int)(1));
-    fn_00ab2830((int)(a1), (int)(1), (int)(1));
-    fn_00ab2830((int)(a1), (int)(23), (int)(516));
-    fn_00ab2830((int)(a1), (int)(24), (int)(0));
-    fn_00ab2830((int)(a1), (int)(14), (int)(0));
-    fn_00ab2830((int)(a1), (int)(2), (int)(1));
-    fn_00ab2830((int)(a1), (int)(13), (int)(0));
-    fn_00ab2830((int)(a1), (int)(3), (int)(513));
-    fn_00ab2830((int)(a1), (int)(12), (int)(65793));
-    fn_00ab2830((int)(a1), (int)(25), (int)(770));
-    fn_00ab2830((int)(a1), (int)(27), (int)(0));
-    fn_00ab2830((int)(a1), (int)(26), (int)(1));
-    fn_00ab2830((int)(a1), (int)(28), (int)(0));
-    fn_00ab2830((int)(a1), (int)(29), (int)(32779));
-    fn_00ab2830((int)(a1), (int)(30), (int)(32774));
-    fn_00ab2db0((int)(a1));
+void fn_0096d70c(int a0, int a1) {
+    fn_00b568e0((int)(a1), (int)(9), (int)(1));
+    fn_00b568e0((int)(a1), (int)(1), (int)(1));
+    fn_00b568e0((int)(a1), (int)(23), (int)(516));
+    fn_00b568e0((int)(a1), (int)(24), (int)(0));
+    fn_00b568e0((int)(a1), (int)(14), (int)(0));
+    fn_00b568e0((int)(a1), (int)(2), (int)(1));
+    fn_00b568e0((int)(a1), (int)(13), (int)(0));
+    fn_00b568e0((int)(a1), (int)(3), (int)(513));
+    fn_00b568e0((int)(a1), (int)(12), (int)(65793));
+    fn_00b568e0((int)(a1), (int)(25), (int)(770));
+    fn_00b568e0((int)(a1), (int)(27), (int)(0));
+    fn_00b568e0((int)(a1), (int)(26), (int)(1));
+    fn_00b568e0((int)(a1), (int)(28), (int)(0));
+    fn_00b568e0((int)(a1), (int)(29), (int)(32779));
+    fn_00b568e0((int)(a1), (int)(30), (int)(32774));
+    fn_00b56e60((int)(a1));
 }
 
-void fn_008cb2f8(int a0, int a1) {
-    fn_00ab2830((int)(a1), (int)(9), (int)(1));
-    fn_00ab2830((int)(a1), (int)(1), (int)(1));
-    fn_00ab2830((int)(a1), (int)(23), (int)(516));
-    fn_00ab2830((int)(a1), (int)(24), (int)(0));
-    fn_00ab2830((int)(a1), (int)(14), (int)(0));
-    fn_00ab2830((int)(a1), (int)(2), (int)(1));
-    fn_00ab2830((int)(a1), (int)(13), (int)(0));
-    fn_00ab2830((int)(a1), (int)(3), (int)(513));
-    fn_00ab2830((int)(a1), (int)(12), (int)(65793));
-    fn_00ab2830((int)(a1), (int)(25), (int)(770));
-    fn_00ab2830((int)(a1), (int)(27), (int)(0));
-    fn_00ab2830((int)(a1), (int)(26), (int)(1));
-    fn_00ab2830((int)(a1), (int)(28), (int)(0));
-    fn_00ab2830((int)(a1), (int)(29), (int)(32774));
-    fn_00ab2830((int)(a1), (int)(30), (int)(32774));
-    fn_00ab2db0((int)(a1));
+void fn_0096d878(int a0, int a1) {
+    fn_00b568e0((int)(a1), (int)(9), (int)(1));
+    fn_00b568e0((int)(a1), (int)(1), (int)(1));
+    fn_00b568e0((int)(a1), (int)(23), (int)(516));
+    fn_00b568e0((int)(a1), (int)(24), (int)(0));
+    fn_00b568e0((int)(a1), (int)(14), (int)(0));
+    fn_00b568e0((int)(a1), (int)(2), (int)(1));
+    fn_00b568e0((int)(a1), (int)(13), (int)(0));
+    fn_00b568e0((int)(a1), (int)(3), (int)(513));
+    fn_00b568e0((int)(a1), (int)(12), (int)(65793));
+    fn_00b568e0((int)(a1), (int)(25), (int)(770));
+    fn_00b568e0((int)(a1), (int)(27), (int)(0));
+    fn_00b568e0((int)(a1), (int)(26), (int)(1));
+    fn_00b568e0((int)(a1), (int)(28), (int)(0));
+    fn_00b568e0((int)(a1), (int)(29), (int)(32774));
+    fn_00b568e0((int)(a1), (int)(30), (int)(32774));
+    fn_00b56e60((int)(a1));
 }
 
-void fn_008cb464(int a0, int a1) {
-    fn_00ab2830((int)(a1), (int)(9), (int)(1));
-    fn_00ab2830((int)(a1), (int)(1), (int)(1));
-    fn_00ab2830((int)(a1), (int)(23), (int)(516));
-    fn_00ab2830((int)(a1), (int)(24), (int)(0));
-    fn_00ab2830((int)(a1), (int)(14), (int)(0));
-    fn_00ab2830((int)(a1), (int)(2), (int)(1));
-    fn_00ab2830((int)(a1), (int)(13), (int)(0));
-    fn_00ab2830((int)(a1), (int)(3), (int)(513));
-    fn_00ab2830((int)(a1), (int)(12), (int)(16843009));
-    fn_00ab2830((int)(a1), (int)(25), (int)(770));
-    fn_00ab2830((int)(a1), (int)(27), (int)(1));
-    fn_00ab2830((int)(a1), (int)(26), (int)(1));
-    fn_00ab2830((int)(a1), (int)(28), (int)(0));
-    fn_00ab2830((int)(a1), (int)(29), (int)(32774));
-    fn_00ab2830((int)(a1), (int)(30), (int)(32774));
-    fn_00ab2db0((int)(a1));
+void fn_0096d9e4(int a0, int a1) {
+    fn_00b568e0((int)(a1), (int)(9), (int)(1));
+    fn_00b568e0((int)(a1), (int)(1), (int)(1));
+    fn_00b568e0((int)(a1), (int)(23), (int)(516));
+    fn_00b568e0((int)(a1), (int)(24), (int)(0));
+    fn_00b568e0((int)(a1), (int)(14), (int)(0));
+    fn_00b568e0((int)(a1), (int)(2), (int)(1));
+    fn_00b568e0((int)(a1), (int)(13), (int)(0));
+    fn_00b568e0((int)(a1), (int)(3), (int)(513));
+    fn_00b568e0((int)(a1), (int)(12), (int)(16843009));
+    fn_00b568e0((int)(a1), (int)(25), (int)(770));
+    fn_00b568e0((int)(a1), (int)(27), (int)(1));
+    fn_00b568e0((int)(a1), (int)(26), (int)(1));
+    fn_00b568e0((int)(a1), (int)(28), (int)(0));
+    fn_00b568e0((int)(a1), (int)(29), (int)(32774));
+    fn_00b568e0((int)(a1), (int)(30), (int)(32774));
+    fn_00b56e60((int)(a1));
 }
 
 }

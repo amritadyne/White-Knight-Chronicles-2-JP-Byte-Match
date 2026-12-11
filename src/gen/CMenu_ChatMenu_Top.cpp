@@ -4,19 +4,19 @@
 
 extern "C" {
 
-int fn_0078137c(void) { return 1; }
+int fn_00804af0(void) { return 1; }
 
-int fn_007813a4(void) { return 1; }
+int fn_00804b18(void) { return 1; }
 
-int fn_007813ac(void) { return 1; }
+int fn_00804b20(void) { return 1; }
 
-struct unk_007814bc {
+struct unk_00804c30 {
     char pad_0[12208];
     u32 f_2fb0;
     u32 f_2fb4;
     char pad_2fb8[42];
     u8 f_2fe2;
 };
-void fn_007814bc(unk_007814bc* self) { self->f_2fb0 = 0; self->f_2fb4 = 0; self->f_2fe2 = 0; }
+void fn_00804c30(unk_00804c30* self) { self->f_2fb0 = 0; self->f_2fb4 = 0; self->f_2fe2 = 0; }
 
 }

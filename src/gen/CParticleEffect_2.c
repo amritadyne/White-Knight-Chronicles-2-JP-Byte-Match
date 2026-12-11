@@ -2,11 +2,11 @@
  * from unit CParticleEffect_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x008cacc4, not yet decompiled. */
-static void __attribute__((noinline)) stub_008cacc4(int a0, u16 a1)
+/* Placeholder for the callee at 0x0096d244, not yet decompiled. */
+static void __attribute__((noinline)) stub_0096d244(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_008cad6c(void) { stub_008cacc4(0, 65535); }
+void fn_0096d2ec(void) { stub_0096d244(0, 65535); }
 
-void fn_008cad7c(void) { stub_008cacc4(1, 65535); }
+void fn_0096d2fc(void) { stub_0096d244(1, 65535); }
 

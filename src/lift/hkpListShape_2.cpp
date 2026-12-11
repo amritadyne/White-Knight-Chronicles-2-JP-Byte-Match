@@ -4,10 +4,10 @@
 
 extern "C" {
 
-void fn_00cdf918(int, int);
+void fn_00d86a78(int, int);
 
-void fn_00ce12e0(int a0, int a1) {
-    fn_00cdf918((int)(a0), (int)(a1));
+void fn_00d88440(int a0, int a1) {
+    fn_00d86a78((int)(a0), (int)(a1));
 }
 
 }

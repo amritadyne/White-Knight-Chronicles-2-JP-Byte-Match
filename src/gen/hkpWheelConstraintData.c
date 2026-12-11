@@ -2,15 +2,15 @@
  * from unit hkpWheelConstraintData. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00d470a0, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d470a0(int a0, u16 a1)
+/* Placeholder for the callee at 0x00dee200, not yet decompiled. */
+static void __attribute__((noinline)) stub_00dee200(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d47258, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d47258(int a0, u16 a1)
+/* Placeholder for the callee at 0x00dee3b8, not yet decompiled. */
+static void __attribute__((noinline)) stub_00dee3b8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00d471fc(void) { stub_00d470a0(1, 65535); }
+void fn_00dee35c(void) { stub_00dee200(1, 65535); }
 
-void fn_00d47320(void) { stub_00d47258(1, 65535); }
+void fn_00dee480(void) { stub_00dee3b8(1, 65535); }
 

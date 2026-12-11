@@ -2,9 +2,9 @@
 // shape, from unit CGDDEnemyGeneratorStatus_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b7c7bc { virtual ~gen_base_00b7c7bc() {} };
-struct gen_00b7c7bc : gen_base_00b7c7bc { virtual ~gen_00b7c7bc(); };
-gen_00b7c7bc::~gen_00b7c7bc() {}
+struct gen_base_00c22668 { virtual ~gen_base_00c22668() {} };
+struct gen_00c22668 : gen_base_00c22668 { virtual ~gen_00c22668(); };
+gen_00c22668::~gen_00c22668() {}
 
 extern "C" {
 

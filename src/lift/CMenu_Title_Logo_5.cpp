@@ -5,23 +5,23 @@
 extern "C" {
 
 
-struct unk_0067aae8_a0_24;
-struct unk_0067aae8_a0_24 {
-    char pad_0[3940];
-    u32 f_f64;
+struct unk_006a05a4_a0_24;
+struct unk_006a05a4_a0_24 {
+    char pad_0[4324];
+    u32 f_10e4;
 };
-struct unk_0067aae8_a0 {
+struct unk_006a05a4_a0 {
     char pad_0[36];
-    unk_0067aae8_a0_24* f_24;
+    unk_006a05a4_a0_24* f_24;
 };
-int fn_0067aae8(unk_0067aae8_a0* a0, int a1, int a2, int a3) {
+int fn_006a05a4(unk_006a05a4_a0* a0, int a1, int a2, int a3) {
     if ((int)(a0->f_24) == (int)(0)) {
         return (int)(1);
     }
     if ((int)(a3) == (int)(0)) {
         return (int)(1);
     }
-    a0->f_24->f_f64 = (u32)(0);
+    a0->f_24->f_10e4 = (u32)(0);
     return (int)(1);
 }
 

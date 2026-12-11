@@ -2,12 +2,12 @@
 // shape, from unit CMenu_GeoNet_Mail_RegistFriend. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_006f22b8 { virtual ~gen_base_006f22b8() {} };
-struct gen_006f22b8 : gen_base_006f22b8 { virtual ~gen_006f22b8(); };
-gen_006f22b8::~gen_006f22b8() {}
+struct gen_base_007271b4 { virtual ~gen_base_007271b4() {} };
+struct gen_007271b4 : gen_base_007271b4 { virtual ~gen_007271b4(); };
+gen_007271b4::~gen_007271b4() {}
 
 extern "C" {
 
-int fn_006f21c4(void) { return 2; }
+int fn_007270c0(void) { return 2; }
 
 }

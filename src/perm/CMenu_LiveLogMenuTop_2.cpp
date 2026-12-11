@@ -4,14 +4,14 @@
 
 extern "C" {
 
-void fn_00046230(void*);
+void fn_00046278(void*);
 
-struct unk_0078c724_a0 {
+struct unk_0080fea0_a0 {
     char pad_0[6220];
     u8 f_184c;
 };
-void fn_0078c724(unk_0078c724_a0* a0) {
-    fn_00046230((void*)((&a0->f_184c)));
+void fn_0080fea0(unk_0080fea0_a0* a0) {
+    fn_00046278((void*)((&a0->f_184c)));
     FIELD(u16, (&a0->f_184c), 56) = (u16)(0);
     FIELD(u16, (&a0->f_184c), 40) = (u16)(0);
     FIELD(u16, (&a0->f_184c), 58) = (u16)(0);

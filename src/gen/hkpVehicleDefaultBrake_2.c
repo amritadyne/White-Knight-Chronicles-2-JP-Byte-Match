@@ -2,9 +2,9 @@
  * from unit hkpVehicleDefaultBrake_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00e9dd84, not yet decompiled. */
-static void __attribute__((noinline)) stub_00e9dd84(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f44ee4, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f44ee4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00e9ded0(void) { stub_00e9dd84(1, 65535); }
+void fn_00f45030(void) { stub_00f44ee4(1, 65535); }
 

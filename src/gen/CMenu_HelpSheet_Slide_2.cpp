@@ -2,9 +2,9 @@
 // shape, from unit CMenu_HelpSheet_Slide_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00841c60 { virtual ~gen_base_00841c60() {} };
-struct gen_00841c60 : gen_base_00841c60 { virtual ~gen_00841c60(); };
-gen_00841c60::~gen_00841c60() {}
+struct gen_base_008dde10 { virtual ~gen_base_008dde10() {} };
+struct gen_008dde10 : gen_base_008dde10 { virtual ~gen_008dde10(); };
+gen_008dde10::~gen_008dde10() {}
 
 extern "C" {
 

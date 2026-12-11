@@ -2,9 +2,9 @@
 // shape, from unit MscWorkDoor_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b7757c { virtual ~gen_base_00b7757c() {} };
-struct gen_00b7757c : gen_base_00b7757c { virtual ~gen_00b7757c(); };
-gen_00b7757c::~gen_00b7757c() {}
+struct gen_base_00c1cbb8 { virtual ~gen_base_00c1cbb8() {} };
+struct gen_00c1cbb8 : gen_base_00c1cbb8 { virtual ~gen_00c1cbb8(); };
+gen_00c1cbb8::~gen_00c1cbb8() {}
 
 extern "C" {
 

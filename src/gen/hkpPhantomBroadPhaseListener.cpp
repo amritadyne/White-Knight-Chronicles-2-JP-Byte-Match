@@ -2,25 +2,25 @@
 // shape, from unit hkpPhantomBroadPhaseListener. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00dc6000 { virtual void f(); char pad[4]; };
-struct gen_b1_00dc6000 { virtual void f(); };
-struct gen_00dc6000 : gen_b0_00dc6000, gen_b1_00dc6000 { virtual void f(); };
-__attribute__((section(".text.gen_00dc6000"))) void gen_00dc6000::f() {}
+struct gen_b0_00e6d160 { virtual void f(); char pad[4]; };
+struct gen_b1_00e6d160 { virtual void f(); };
+struct gen_00e6d160 : gen_b0_00e6d160, gen_b1_00e6d160 { virtual void f(); };
+__attribute__((section(".text.gen_00e6d160"))) void gen_00e6d160::f() {}
 
-struct gen_b0_00dc6128 { virtual void f(); char pad[4]; };
-struct gen_b1_00dc6128 { virtual void f(); };
-struct gen_00dc6128 : gen_b0_00dc6128, gen_b1_00dc6128 { virtual void f(); };
-__attribute__((section(".text.gen_00dc6128"))) void gen_00dc6128::f() {}
+struct gen_b0_00e6d288 { virtual void f(); char pad[4]; };
+struct gen_b1_00e6d288 { virtual void f(); };
+struct gen_00e6d288 : gen_b0_00e6d288, gen_b1_00e6d288 { virtual void f(); };
+__attribute__((section(".text.gen_00e6d288"))) void gen_00e6d288::f() {}
 
-struct gen_b0_00dc6250 { virtual void f(); char pad[4]; };
-struct gen_b1_00dc6250 { virtual void f(); };
-struct gen_00dc6250 : gen_b0_00dc6250, gen_b1_00dc6250 { virtual void f(); };
-__attribute__((section(".text.gen_00dc6250"))) void gen_00dc6250::f() {}
+struct gen_b0_00e6d3b0 { virtual void f(); char pad[4]; };
+struct gen_b1_00e6d3b0 { virtual void f(); };
+struct gen_00e6d3b0 : gen_b0_00e6d3b0, gen_b1_00e6d3b0 { virtual void f(); };
+__attribute__((section(".text.gen_00e6d3b0"))) void gen_00e6d3b0::f() {}
 
-struct gen_b0_00dc62b0 { virtual void f(); char pad[4]; };
-struct gen_b1_00dc62b0 { virtual void f(); };
-struct gen_00dc62b0 : gen_b0_00dc62b0, gen_b1_00dc62b0 { virtual void f(); };
-__attribute__((section(".text.gen_00dc62b0"))) void gen_00dc62b0::f() {}
+struct gen_b0_00e6d410 { virtual void f(); char pad[4]; };
+struct gen_b1_00e6d410 { virtual void f(); };
+struct gen_00e6d410 : gen_b0_00e6d410, gen_b1_00e6d410 { virtual void f(); };
+__attribute__((section(".text.gen_00e6d410"))) void gen_00e6d410::f() {}
 
 extern "C" {
 

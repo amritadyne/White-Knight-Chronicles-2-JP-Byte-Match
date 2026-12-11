@@ -5,11 +5,11 @@
 extern "C" {
 
 
-struct unk_00b7cda0_a0 {
+struct unk_00c22c88_a0 {
     char pad_0[20];
     u32 f_14;
 };
-int fn_00b7cda0(unk_00b7cda0_a0* a0) {
+int fn_00c22c88(unk_00c22c88_a0* a0) {
     return (int)((int)((u32)(__builtin_abs((int)((u32)(a0->f_14) & 0xffffff00)) + -1) >> 31));
 }
 

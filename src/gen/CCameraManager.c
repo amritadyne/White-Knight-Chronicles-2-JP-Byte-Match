@@ -2,19 +2,19 @@
  * from unit CCameraManager. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0051a7bc, not yet decompiled. */
-static void __attribute__((noinline)) stub_0051a7bc(int a0, u16 a1)
+/* Placeholder for the callee at 0x00537314, not yet decompiled. */
+static void __attribute__((noinline)) stub_00537314(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x0051ac98, not yet decompiled. */
-static void __attribute__((noinline)) stub_0051ac98(int a0, u16 a1)
+/* Placeholder for the callee at 0x005377f0, not yet decompiled. */
+static void __attribute__((noinline)) stub_005377f0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0051a864(void) { stub_0051a7bc(0, 65535); }
+void fn_005373bc(void) { stub_00537314(0, 65535); }
 
-void fn_0051a874(void) { stub_0051a7bc(1, 65535); }
+void fn_005373cc(void) { stub_00537314(1, 65535); }
 
-void fn_0051ad40(void) { stub_0051ac98(0, 65535); }
+void fn_00537898(void) { stub_005377f0(0, 65535); }
 
-void fn_0051ad50(void) { stub_0051ac98(1, 65535); }
+void fn_005378a8(void) { stub_005377f0(1, 65535); }
 

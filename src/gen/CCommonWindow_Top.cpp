@@ -2,18 +2,18 @@
 // shape, from unit CCommonWindow_Top. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00889c14 { virtual ~gen_base_00889c14() {} };
-struct gen_00889c14 : gen_base_00889c14 { virtual ~gen_00889c14(); };
-gen_00889c14::~gen_00889c14() {}
+struct gen_base_0092a840 { virtual ~gen_base_0092a840() {} };
+struct gen_0092a840 : gen_base_0092a840 { virtual ~gen_0092a840(); };
+gen_0092a840::~gen_0092a840() {}
 
 extern "C" {
 
-int fn_00888f00(void) { return 1; }
+int fn_00929b84(void) { return 1; }
 
-void* fn_00888f08(void* self) { return (char*)self + 40; }
+void* fn_00929b8c(void* self) { return (char*)self + 40; }
 
-int fn_00888f14(void) { return 1; }
+int fn_00929b98(void) { return 1; }
 
-int fn_00888f1c(void) { return 1; }
+int fn_00929ba0(void) { return 1; }
 
 }

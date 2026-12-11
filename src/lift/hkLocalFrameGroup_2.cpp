@@ -5,48 +5,48 @@
 extern "C" {
 
 
-int fn_00c10ac8(int a0, int a1) {
+int fn_00cb7c28(int a0, int a1) {
     return (int)(a1);
 }
 
-int fn_00c10ad0(int a0, int a1) {
+int fn_00cb7c30(int a0, int a1) {
     return (int)(a1);
 }
 
-struct unk_00c10ae0_a0 {
+struct unk_00cb7c40_a0 {
     u32 f_0;
 };
-u32 fn_00c10ae0(unk_00c10ae0_a0* a0, int a1) {
+u32 fn_00cb7c40(unk_00cb7c40_a0* a0, int a1) {
     return (u32)(FIELD(u32, (int)((u32)(a1) << 3) + (int)(a0->f_0), 0));
 }
 
-struct unk_00c10af8_a0 {
+struct unk_00cb7c58_a0 {
     u32 f_0;
 };
-u32 fn_00c10af8(unk_00c10af8_a0* a0, int a1) {
+u32 fn_00cb7c58(unk_00cb7c58_a0* a0, int a1) {
     return (u32)(FIELD(u32, (int)((u32)(a1) << 3) + (int)(a0->f_0), 4));
 }
 
-struct unk_00c10b10_a0 {
+struct unk_00cb7c70_a0 {
     u32 f_0;
 };
-void fn_00c10b10(unk_00c10b10_a0* a0, int a1, int a2) {
+void fn_00cb7c70(unk_00cb7c70_a0* a0, int a1, int a2) {
     FIELD(u32, (int)((u32)(a1) << 3) + (int)(a0->f_0), 4) = (u32)(a2);
 }
 
-struct unk_00c10b4c_a0 {
+struct unk_00cb7cac_a0 {
     char pad_0[4];
     u32 f_4;
 };
-u32 fn_00c10b4c(unk_00c10b4c_a0* a0) {
+u32 fn_00cb7cac(unk_00cb7cac_a0* a0) {
     return (u32)((u32)(a0->f_4) & 0x7fffffff);
 }
 
-struct unk_00c10b58_a0 {
+struct unk_00cb7cb8_a0 {
     char pad_0[8];
     u32 f_8;
 };
-u32 fn_00c10b58(unk_00c10b58_a0* a0) {
+u32 fn_00cb7cb8(unk_00cb7cb8_a0* a0) {
     return (u32)((u32)(a0->f_8 + 1) & 0x7fffffff);
 }
 

@@ -2,9 +2,9 @@
 // shape, from unit _GLOBAL__N__ZN26hkpSampledHeightFieldShapeC2ERK30hkpSampledHeightFieldBaseCinfoNS_15HeightFieldTypeE_RotateNormalHitCollector_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00cf09c4 { virtual ~gen_base_00cf09c4() {} };
-struct gen_00cf09c4 : gen_base_00cf09c4 { virtual ~gen_00cf09c4(); };
-gen_00cf09c4::~gen_00cf09c4() {}
+struct gen_base_00d97b24 { virtual ~gen_base_00d97b24() {} };
+struct gen_00d97b24 : gen_base_00d97b24 { virtual ~gen_00d97b24(); };
+gen_00d97b24::~gen_00d97b24() {}
 
 extern "C" {
 

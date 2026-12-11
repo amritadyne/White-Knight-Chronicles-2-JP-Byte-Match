@@ -2,9 +2,9 @@
 // shape, from unit MX_mxRSurface_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00bd5ca4 { virtual ~gen_base_00bd5ca4() {} };
-struct gen_00bd5ca4 : gen_base_00bd5ca4 { virtual ~gen_00bd5ca4(); };
-gen_00bd5ca4::~gen_00bd5ca4() {}
+struct gen_base_00c7ce04 { virtual ~gen_base_00c7ce04() {} };
+struct gen_00c7ce04 : gen_base_00c7ce04 { virtual ~gen_00c7ce04(); };
+gen_00c7ce04::~gen_00c7ce04() {}
 
 extern "C" {
 

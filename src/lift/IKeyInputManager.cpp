@@ -4,43 +4,43 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_00a4157c(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
-static void __attribute__((noinline)) stub_00a41624(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-static void* __attribute__((noinline)) stub_00a4177c(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
-void fn_00b23e20(void*);
+static void __attribute__((noinline)) stub_00ae562c(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_00ae56d4(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void* __attribute__((noinline)) stub_00ae582c(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
+void fn_00bc8190(void*);
 
-struct unk_00a4171c_a0 {
+struct unk_00ae57cc_a0 {
     void* f_0;
 };
-extern char g_00a4171c_0[];
-void fn_00a4171c(unk_00a4171c_a0* a0) {
-    a0->f_0 = (void*)(g_00a4171c_0);
-    stub_00a4157c((void*)(a0));
-    fn_00b23e20((void*)(a0));
+extern char g_00ae57cc_0[];
+void fn_00ae57cc(unk_00ae57cc_a0* a0) {
+    a0->f_0 = (void*)(g_00ae57cc_0);
+    stub_00ae562c((void*)(a0));
+    fn_00bc8190((void*)(a0));
 }
 
-struct unk_00a4175c_a0 {
+struct unk_00ae580c_a0 {
     void* f_0;
 };
-extern char g_00a4175c_0[];
-void fn_00a4175c(unk_00a4175c_a0* a0) {
-    a0->f_0 = (void*)(g_00a4175c_0);
-    stub_00a4157c((void*)(a0));
+extern char g_00ae580c_0[];
+void fn_00ae580c(unk_00ae580c_a0* a0) {
+    a0->f_0 = (void*)(g_00ae580c_0);
+    stub_00ae562c((void*)(a0));
 }
 
-struct unk_00a4176c_a0 {
+struct unk_00ae581c_a0 {
     void* f_0;
 };
-extern char g_00a4176c_0[];
-void fn_00a4176c(unk_00a4176c_a0* a0) {
-    a0->f_0 = (void*)(g_00a4176c_0);
-    stub_00a4157c((void*)(a0));
+extern char g_00ae581c_0[];
+void fn_00ae581c(unk_00ae581c_a0* a0) {
+    a0->f_0 = (void*)(g_00ae581c_0);
+    stub_00ae562c((void*)(a0));
 }
 
-void fn_00a418a8(void* a0) {
+void fn_00ae5958(void* a0) {
     void* t0;
-    t0 = stub_00a4177c();
-    stub_00a41624((void*)(t0), (void*)(a0));
+    t0 = stub_00ae582c();
+    stub_00ae56d4((void*)(t0), (void*)(a0));
 }
 
 }

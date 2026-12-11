@@ -4,43 +4,43 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_00048c5c(int p0, void* p1, void* p2, void* p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
-static void __attribute__((noinline)) stub_00049048(void* p0, u16 p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-static void* __attribute__((noinline)) stub_00049050(void* p0, void* p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-static int __attribute__((noinline)) stub_00049fe8(void* p0, float p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-static void __attribute__((noinline)) stub_0004a484(void* p0, void* p1, void* p2, float p3, void* p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
-static void __attribute__((noinline)) stub_0004a4d8(void* p0, void* p1, float p2, void* p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
-static int __attribute__((noinline)) stub_0004a4f0(void* p0, float p1, float p2, void* p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
-static int __attribute__((noinline)) stub_0004a5a4(void* p0, float p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-static int __attribute__((noinline)) stub_0004a5cc(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-static int __attribute__((noinline)) stub_0004a5e8(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
-static int __attribute__((noinline)) stub_0004a600(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
-static void* __attribute__((noinline)) stub_0004c13c(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-static void* __attribute__((noinline)) stub_0004cca8(int p0, int p1, int p2) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
-static void* __attribute__((noinline)) stub_0004e888(int p0, int p1, int p2, int p3) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
-static void* __attribute__((noinline)) stub_0004ead8(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
-static void* __attribute__((noinline)) stub_0004ee30(int p0, int p1, int p2, int p3) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
-static void* __attribute__((noinline)) stub_0004eef0(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
-static void __attribute__((noinline)) stub_0004f22c(int p0, int p1, int p2, int p3, int p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
-static int __attribute__((noinline)) stub_0005200c(int p0, void* p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+static int __attribute__((noinline)) stub_00048ca4(int p0, void* p1, void* p2, void* p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+static void __attribute__((noinline)) stub_00049090(void* p0, u16 p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void* __attribute__((noinline)) stub_00049098(void* p0, void* p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_0004a030(void* p0, float p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void __attribute__((noinline)) stub_0004a4cc(void* p0, void* p1, void* p2, float p3, void* p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
+static void __attribute__((noinline)) stub_0004a520(void* p0, void* p1, float p2, void* p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
+static int __attribute__((noinline)) stub_0004a538(void* p0, float p1, float p2, void* p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+static int __attribute__((noinline)) stub_0004a5ec(void* p0, float p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_0004a614(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_0004a630(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_0004a648(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static void* __attribute__((noinline)) stub_0004c184(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void* __attribute__((noinline)) stub_0004ccf0(int p0, int p1, int p2) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+static void* __attribute__((noinline)) stub_0004e8d0(int p0, int p1, int p2, int p3) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+static void* __attribute__((noinline)) stub_0004eb20(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
+static void* __attribute__((noinline)) stub_0004ee78(int p0, int p1, int p2, int p3) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+static void* __attribute__((noinline)) stub_0004ef38(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
+static void __attribute__((noinline)) stub_0004f274(int p0, int p1, int p2, int p3, int p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
+static int __attribute__((noinline)) stub_00052054(int p0, void* p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 
-struct unk_0004e104_a4 {
+struct unk_0004e14c_a4 {
     u16 f_0;
 };
-struct unk_0004e104_a5 {
+struct unk_0004e14c_a5 {
     u16 f_0;
 };
-void fn_0004e104(int a0, int a1, int a2, void* a3, unk_0004e104_a4* a4, unk_0004e104_a5* a5) {
+void fn_0004e14c(int a0, int a1, int a2, void* a3, unk_0004e14c_a4* a4, unk_0004e14c_a5* a5) {
     void* t0;
     void* t1;
     int t2;
     int v0;
     int v1;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
-        t1 = stub_00049050((void*)(t0), (void*)(a3));
+        t1 = stub_00049098((void*)(t0), (void*)(a3));
         if ((int)(t1) != (int)(0)) {
-            t2 = stub_00048c5c((int)(a0), (void*)(t0), (void*)(a4), (void*)(a5));
+            t2 = stub_00048ca4((int)(a0), (void*)(t0), (void*)(a4), (void*)(a5));
             a4->f_0 = (u16)((int)(a4->f_0) + (int)(FIELD(u16, t1, 4)));
             a5->f_0 = (u16)((int)(a5->f_0) + (int)(FIELD(u16, t1, 6)));
             v0 = (int)(t2);
@@ -54,25 +54,25 @@ void fn_0004e104(int a0, int a1, int a2, void* a3, unk_0004e104_a4* a4, unk_0004
     return;
 }
 
-void fn_0004e270(int a0, int a1, int a2, int a3) {
+void fn_0004e2b8(int a0, int a1, int a2, int a3) {
     void* t0;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
         FIELD(u8, t0, 190) = (u8)(a3);
     }
     return;
 }
 
-void fn_0004e2a8(int a0, int a1, int a2, int a3) {
+void fn_0004e2f0(int a0, int a1, int a2, int a3) {
     void* t0;
     void* t2;
     void* v0;
     void* v1;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
         if ((int)((u32)(a3) & 0xffff) != (int)(FIELD(u16, t0, 188))) {
-            stub_00049048((void*)(t0), (u16)((u16)a3));
-            t2 = stub_0004c13c((int)(a0), (int)(a1));
+            stub_00049090((void*)(t0), (u16)((u16)a3));
+            t2 = stub_0004c184((int)(a0), (int)(a1));
             if ((int)(t2) != (int)(0)) {
                 FIELD(u8, t2, 72) = (u8)(1);
             }
@@ -87,9 +87,9 @@ void fn_0004e2a8(int a0, int a1, int a2, int a3) {
     return;
 }
 
-void fn_0004e680(int a0, int a1, int a2, int a3, int a4) {
+void fn_0004e6c8(int a0, int a1, int a2, int a3, int a4) {
     void* t0;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
         FIELD(float, t0, 4) = (float)(int)((int)(short)(a3));
         FIELD(float, t0, 8) = (float)(int)((int)(short)(a4));
@@ -97,33 +97,33 @@ void fn_0004e680(int a0, int a1, int a2, int a3, int a4) {
     return;
 }
 
-void fn_0004e6f0(int a0, int a1, int a2, int a3) {
+void fn_0004e738(int a0, int a1, int a2, int a3) {
     void* t0;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
         FIELD(float, t0, 8) = (float)(int)((int)(short)(a3));
     }
     return;
 }
 
-void fn_0004e73c(int a0, int a1, int a2, int a3) {
+void fn_0004e784(int a0, int a1, int a2, int a3) {
     void* t0;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
         FIELD(float, t0, 4) = (float)(int)((int)(short)(a3));
     }
     return;
 }
 
-struct unk_0004e818_a3 {
+struct unk_0004e860_a3 {
     u16 f_0;
 };
-struct unk_0004e818_a4 {
+struct unk_0004e860_a4 {
     u16 f_0;
 };
-void fn_0004e818(int a0, int a1, int a2, unk_0004e818_a3* a3, unk_0004e818_a4* a4) {
+void fn_0004e860(int a0, int a1, int a2, unk_0004e860_a3* a3, unk_0004e860_a4* a4) {
     void* t0;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
         a3->f_0 = (u16)((int)(FIELD(float, t0, 4)));
         a4->f_0 = (u16)((int)(FIELD(float, t0, 8)));
@@ -131,10 +131,10 @@ void fn_0004e818(int a0, int a1, int a2, unk_0004e818_a3* a3, unk_0004e818_a4* a
     return;
 }
 
-int fn_0004eb38(int a0, int a1, int a2, int a3, int a4, int a5) {
+int fn_0004eb80(int a0, int a1, int a2, int a3, int a4, int a5) {
     void* t0;
     int v0;
-    t0 = stub_0004ead8();
+    t0 = stub_0004eb20();
     if (!((int)(t0) != (int)(0))) {
         v0 = (int)(0);
     } else {
@@ -145,15 +145,15 @@ int fn_0004eb38(int a0, int a1, int a2, int a3, int a4, int a5) {
     return (int)(v0);
 }
 
-struct unk_0004ef4c_a4 {
+struct unk_0004ef94_a4 {
     u16 f_0;
 };
-struct unk_0004ef4c_a5 {
+struct unk_0004ef94_a5 {
     u16 f_0;
 };
-void fn_0004ef4c(int a0, int a1, int a2, int a3, unk_0004ef4c_a4* a4, unk_0004ef4c_a5* a5) {
+void fn_0004ef94(int a0, int a1, int a2, int a3, unk_0004ef94_a4* a4, unk_0004ef94_a5* a5) {
     void* t0;
-    t0 = stub_0004eef0();
+    t0 = stub_0004ef38();
     if ((int)(t0) != (int)(0)) {
         a4->f_0 = (u16)(FIELD(u16, t0, 16));
         a5->f_0 = (u16)(FIELD(u16, t0, 18));
@@ -161,9 +161,9 @@ void fn_0004ef4c(int a0, int a1, int a2, int a3, unk_0004ef4c_a4* a4, unk_0004ef
     return;
 }
 
-void fn_0004f00c(int a0, int a1, int a2, int a3, int a4, int a5) {
+void fn_0004f054(int a0, int a1, int a2, int a3, int a4, int a5) {
     void* t0;
-    t0 = stub_0004eef0();
+    t0 = stub_0004ef38();
     if ((int)(t0) != (int)(0)) {
         FIELD(u16, t0, 16) = (u16)(a4);
         FIELD(u16, t0, 18) = (u16)(a5);
@@ -171,33 +171,33 @@ void fn_0004f00c(int a0, int a1, int a2, int a3, int a4, int a5) {
     return;
 }
 
-void fn_0004f054(int a0, int a1, int a2, int a3, int a4) {
+void fn_0004f09c(int a0, int a1, int a2, int a3, int a4) {
     void* t0;
-    t0 = stub_0004eef0();
+    t0 = stub_0004ef38();
     if ((int)(t0) != (int)(0)) {
         FIELD(u16, t0, 18) = (u16)(a4);
     }
     return;
 }
 
-void fn_0004f08c(int a0, int a1, int a2, int a3, int a4) {
+void fn_0004f0d4(int a0, int a1, int a2, int a3, int a4) {
     void* t0;
-    t0 = stub_0004eef0();
+    t0 = stub_0004ef38();
     if ((int)(t0) != (int)(0)) {
         FIELD(u16, t0, 16) = (u16)(a4);
     }
     return;
 }
 
-struct unk_0004f0c4_a4 {
+struct unk_0004f10c_a4 {
     float f_0;
 };
-struct unk_0004f0c4_a5 {
+struct unk_0004f10c_a5 {
     float f_0;
 };
-void fn_0004f0c4(int a0, int a1, int a2, int a3, unk_0004f0c4_a4* a4, unk_0004f0c4_a5* a5) {
+void fn_0004f10c(int a0, int a1, int a2, int a3, unk_0004f10c_a4* a4, unk_0004f10c_a5* a5) {
     void* t0;
-    t0 = stub_0004e888((int)(a0), (int)(a1), (int)(a2), (int)(a3));
+    t0 = stub_0004e8d0((int)(a0), (int)(a1), (int)(a2), (int)(a3));
     if ((int)(t0) != (int)(0)) {
         a4->f_0 = FIELD(float, t0, 8);
         a5->f_0 = FIELD(float, t0, 12);
@@ -205,9 +205,9 @@ void fn_0004f0c4(int a0, int a1, int a2, int a3, unk_0004f0c4_a4* a4, unk_0004f0
     return;
 }
 
-void fn_0004f174(int a0, int a1, int a2, int a3, float f0, float f1) {
+void fn_0004f1bc(int a0, int a1, int a2, int a3, float f0, float f1) {
     void* t0;
-    t0 = stub_0004e888((int)(a0), (int)(a1), (int)(a2), (int)(a3));
+    t0 = stub_0004e8d0((int)(a0), (int)(a1), (int)(a2), (int)(a3));
     if ((int)(t0) != (int)(0)) {
         FIELD(float, t0, 8) = f0;
         FIELD(float, t0, 12) = f1;
@@ -215,37 +215,37 @@ void fn_0004f174(int a0, int a1, int a2, int a3, float f0, float f1) {
     return;
 }
 
-void fn_0004f1bc(int a0, int a1, int a2, int a3, float f0) {
+void fn_0004f204(int a0, int a1, int a2, int a3, float f0) {
     void* t0;
-    t0 = stub_0004e888((int)(a0), (int)(a1), (int)(a2), (int)(a3));
+    t0 = stub_0004e8d0((int)(a0), (int)(a1), (int)(a2), (int)(a3));
     if ((int)(t0) != (int)(0)) {
         FIELD(float, t0, 12) = f0;
     }
     return;
 }
 
-void fn_0004f1f4(int a0, int a1, int a2, int a3, float f0) {
+void fn_0004f23c(int a0, int a1, int a2, int a3, float f0) {
     void* t0;
-    t0 = stub_0004e888((int)(a0), (int)(a1), (int)(a2), (int)(a3));
+    t0 = stub_0004e8d0((int)(a0), (int)(a1), (int)(a2), (int)(a3));
     if ((int)(t0) != (int)(0)) {
         FIELD(float, t0, 8) = f0;
     }
     return;
 }
 
-void fn_0004f278(int a0, int a1, int a2, int a3, int a4) {
+void fn_0004f2c0(int a0, int a1, int a2, int a3, int a4) {
     void* t1;
-    stub_0004f22c((int)(a0), (int)(a1), (int)(a2), (int)(a3), (int)(2));
-    t1 = stub_0004ee30((int)(a0), (int)(a1), (int)(a2), (int)(a3));
+    stub_0004f274((int)(a0), (int)(a1), (int)(a2), (int)(a3), (int)(2));
+    t1 = stub_0004ee78((int)(a0), (int)(a1), (int)(a2), (int)(a3));
     if ((int)(t1) != (int)(0)) {
         FIELD(u32, t1, 12) = (u32)((u32)(a4) & 0xff);
     }
     return;
 }
 
-void fn_0004f510(int a0, int a1, int a2, int a3, int a4, int a5) {
+void fn_0004f558(int a0, int a1, int a2, int a3, int a4, int a5) {
     void* t0;
-    t0 = stub_0004e888((int)(a0), (int)(a1), (int)(a2), (int)(a3));
+    t0 = stub_0004e8d0((int)(a0), (int)(a1), (int)(a2), (int)(a3));
     if ((int)(t0) != (int)(0)) {
         if ((int)((u32)(FIELD(u16, t0, 44)) & 0x7) == (int)(0)) {
             FIELD(u16, t0, 16) = (u16)(a4);
@@ -262,9 +262,9 @@ void fn_0004f510(int a0, int a1, int a2, int a3, int a4, int a5) {
     return;
 }
 
-void fn_0004f588(int a0, int a1, int a2, int a3, int a4) {
+void fn_0004f5d0(int a0, int a1, int a2, int a3, int a4) {
     void* t0;
-    t0 = stub_0004e888((int)(a0), (int)(a1), (int)(a2), (int)(a3));
+    t0 = stub_0004e8d0((int)(a0), (int)(a1), (int)(a2), (int)(a3));
     if ((int)(t0) != (int)(0)) {
         if ((int)((u32)(FIELD(u16, t0, 44)) & 0x7) == (int)(0)) {
             FIELD(u16, t0, 18) = (u16)(a4);
@@ -279,9 +279,9 @@ void fn_0004f588(int a0, int a1, int a2, int a3, int a4) {
     return;
 }
 
-void fn_0004f5ec(int a0, int a1, int a2, int a3, int a4) {
+void fn_0004f634(int a0, int a1, int a2, int a3, int a4) {
     void* t0;
-    t0 = stub_0004e888((int)(a0), (int)(a1), (int)(a2), (int)(a3));
+    t0 = stub_0004e8d0((int)(a0), (int)(a1), (int)(a2), (int)(a3));
     if ((int)(t0) != (int)(0)) {
         if ((int)((u32)(FIELD(u16, t0, 44)) & 0x7) == (int)(0)) {
             FIELD(u16, t0, 16) = (u16)(a4);
@@ -296,15 +296,15 @@ void fn_0004f5ec(int a0, int a1, int a2, int a3, int a4) {
     return;
 }
 
-struct unk_0004f650_a4 {
+struct unk_0004f698_a4 {
     u16 f_0;
 };
-struct unk_0004f650_a5 {
+struct unk_0004f698_a5 {
     u16 f_0;
 };
-void fn_0004f650(int a0, int a1, int a2, int a3, unk_0004f650_a4* a4, unk_0004f650_a5* a5) {
+void fn_0004f698(int a0, int a1, int a2, int a3, unk_0004f698_a4* a4, unk_0004f698_a5* a5) {
     void* t0;
-    t0 = stub_0004e888((int)(a0), (int)(a1), (int)(a2), (int)(a3));
+    t0 = stub_0004e8d0((int)(a0), (int)(a1), (int)(a2), (int)(a3));
     if ((int)(t0) != (int)(0)) {
         if ((int)((u32)(FIELD(u16, t0, 44)) & 0x7) == (int)(0)) {
             a4->f_0 = (u16)(FIELD(u16, t0, 16));
@@ -321,27 +321,27 @@ void fn_0004f650(int a0, int a1, int a2, int a3, unk_0004f650_a4* a4, unk_0004f6
     return;
 }
 
-void fn_0004f868(int a0, int a1, int a2, int a3, int a4) {
+void fn_0004f8b0(int a0, int a1, int a2, int a3, int a4) {
     void* t0;
-    t0 = stub_0004e888((int)(a0), (int)(a1), (int)(a2), (int)(a3));
+    t0 = stub_0004e8d0((int)(a0), (int)(a1), (int)(a2), (int)(a3));
     if ((int)(t0) != (int)(0)) {
         FIELD(u16, t0, 6) = (u16)(a4);
     }
     return;
 }
 
-void fn_0004f8a0(int a0, int a1, int a2, int a3, int a4) {
+void fn_0004f8e8(int a0, int a1, int a2, int a3, int a4) {
     void* t0;
-    t0 = stub_0004e888((int)(a0), (int)(a1), (int)(a2), (int)(a3));
+    t0 = stub_0004e8d0((int)(a0), (int)(a1), (int)(a2), (int)(a3));
     if ((int)(t0) != (int)(0)) {
         FIELD(u16, t0, 4) = (u16)(a4);
     }
     return;
 }
 
-void fn_0004f8d8(int a0, int a1, int a2, int a3, int a4, int a5) {
+void fn_0004f920(int a0, int a1, int a2, int a3, int a4, int a5) {
     void* t0;
-    t0 = stub_0004e888((int)(a0), (int)(a1), (int)(a2), (int)(a3));
+    t0 = stub_0004e8d0((int)(a0), (int)(a1), (int)(a2), (int)(a3));
     if ((int)(t0) != (int)(0)) {
         FIELD(u16, t0, 4) = (u16)(a4);
         FIELD(u16, t0, 6) = (u16)(a5);
@@ -349,15 +349,15 @@ void fn_0004f8d8(int a0, int a1, int a2, int a3, int a4, int a5) {
     return;
 }
 
-struct unk_0004f920_a4 {
+struct unk_0004f968_a4 {
     u16 f_0;
 };
-struct unk_0004f920_a5 {
+struct unk_0004f968_a5 {
     u16 f_0;
 };
-void fn_0004f920(int a0, int a1, int a2, int a3, unk_0004f920_a4* a4, unk_0004f920_a5* a5) {
+void fn_0004f968(int a0, int a1, int a2, int a3, unk_0004f968_a4* a4, unk_0004f968_a5* a5) {
     void* t0;
-    t0 = stub_0004e888((int)(a0), (int)(a1), (int)(a2), (int)(a3));
+    t0 = stub_0004e8d0((int)(a0), (int)(a1), (int)(a2), (int)(a3));
     if ((int)(t0) != (int)(0)) {
         a4->f_0 = (u16)(FIELD(u16, t0, 4));
         a5->f_0 = (u16)(FIELD(u16, t0, 6));
@@ -365,103 +365,103 @@ void fn_0004f920(int a0, int a1, int a2, int a3, unk_0004f920_a4* a4, unk_0004f9
     return;
 }
 
-void fn_0004f9e8(int a0, int a1, int a2, float f0) {
+void fn_0004fa30(int a0, int a1, int a2, float f0) {
     void* t0;
     int t1;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
-        t1 = stub_0004a5a4((void*)(t0), (float)(f0));
+        t1 = stub_0004a5ec((void*)(t0), (float)(f0));
         return;
     }
     return;
 }
 
-void fn_0004fb9c(int a0, int a1, int a2, float f0, float f1, void* a5) {
+void fn_0004fbe4(int a0, int a1, int a2, float f0, float f1, void* a5) {
     void* t0;
     int t1;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
-        t1 = stub_0004a4f0((void*)(t0), (float)(f0), (float)(f1), (void*)(a5));
+        t1 = stub_0004a538((void*)(t0), (float)(f0), (float)(f1), (void*)(a5));
         return;
     }
     return;
 }
 
-void fn_0004fc18(int a0, int a1, int a2, void* a3, void* a4, float f0, int a6, void* a7) {
+void fn_0004fc60(int a0, int a1, int a2, void* a3, void* a4, float f0, int a6, void* a7) {
     void* t0;
     int t2;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
-        stub_0004a484((void*)(t0), (void*)(a3), (void*)(a4), (float)(f0), (void*)(a7));
-        t2 = stub_0004a5cc((void*)(t0), (int)((int)(signed char)(a6)));
+        stub_0004a4cc((void*)(t0), (void*)(a3), (void*)(a4), (float)(f0), (void*)(a7));
+        t2 = stub_0004a614((void*)(t0), (int)((int)(signed char)(a6)));
         return;
     }
     return;
 }
 
-void fn_0004fcd4(int a0, int a1, int a2, void* a3, void* a4, float f0, void* a6) {
+void fn_0004fd1c(int a0, int a1, int a2, void* a3, void* a4, float f0, void* a6) {
     void* t0;
     int t2;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
-        stub_0004a484((void*)(t0), (void*)(a3), (void*)(a4), (float)(f0), (void*)(a6));
-        t2 = stub_0004a5cc((void*)(t0), (int)(0));
+        stub_0004a4cc((void*)(t0), (void*)(a3), (void*)(a4), (float)(f0), (void*)(a6));
+        t2 = stub_0004a614((void*)(t0), (int)(0));
         return;
     }
     return;
 }
 
-void fn_0004fd74(int a0, int a1, int a2, void* a3, float f0, void* a5) {
+void fn_0004fdbc(int a0, int a1, int a2, void* a3, float f0, void* a5) {
     void* t0;
     int t2;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
-        stub_0004a4d8((void*)(t0), (void*)(a3), (float)(f0), (void*)(a5));
-        t2 = stub_0004a5cc((void*)(t0), (int)(0));
+        stub_0004a520((void*)(t0), (void*)(a3), (float)(f0), (void*)(a5));
+        t2 = stub_0004a614((void*)(t0), (int)(0));
         return;
     }
     return;
 }
 
-void fn_0004fe00(int a0, int a1, int a2) {
+void fn_0004fe48(int a0, int a1, int a2) {
     void* t0;
     int t1;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
-        t1 = stub_0004a600((void*)(t0));
+        t1 = stub_0004a648((void*)(t0));
         return;
     }
     return;
 }
 
-void fn_0004ff00(int a0, int a1, int a2, float f0) {
+void fn_0004ff48(int a0, int a1, int a2, float f0) {
     void* t0;
     int t1;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
-        t1 = stub_00049fe8((void*)(t0), (float)(f0));
+        t1 = stub_0004a030((void*)(t0), (float)(f0));
         return;
     }
     return;
 }
 
-void fn_0004ff60(int a0, int a1, int a2) {
+void fn_0004ffa8(int a0, int a1, int a2) {
     void* t0;
     int t1;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
-        t1 = stub_0004a5e8((void*)(t0));
+        t1 = stub_0004a630((void*)(t0));
         return;
     }
     return;
 }
 
-void fn_000528b4(int a0, int a1, int a2) {
+void fn_000528fc(int a0, int a1, int a2) {
     void* t0;
     int t1;
-    t0 = stub_0004cca8((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
-        t1 = stub_0005200c((int)(a0), (void*)(t0), (int)(0));
+        t1 = stub_00052054((int)(a0), (void*)(t0), (int)(0));
         return;
     }
     return;

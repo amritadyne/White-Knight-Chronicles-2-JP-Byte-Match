@@ -5,25 +5,25 @@
 extern "C" {
 
 
-struct unk_00b87874_a0 {
+struct unk_00c2d42c_a0 {
     char pad_0[240];
     vec f_f0;
 };
-struct unk_00b87874_a1 {
+struct unk_00c2d42c_a1 {
     vec f_0;
 };
-void fn_00b87874(unk_00b87874_a0* a0, unk_00b87874_a1* a1) {
+void fn_00c2d42c(unk_00c2d42c_a0* a0, unk_00c2d42c_a1* a1) {
     a0->f_f0 = a1->f_0;
 }
 
-struct unk_00b87884_a0 {
+struct unk_00c2d43c_a0 {
     char pad_0[224];
     vec f_e0;
 };
-struct unk_00b87884_a1 {
+struct unk_00c2d43c_a1 {
     vec f_0;
 };
-void fn_00b87884(unk_00b87884_a0* a0, unk_00b87884_a1* a1) {
+void fn_00c2d43c(unk_00c2d43c_a0* a0, unk_00c2d43c_a1* a1) {
     a0->f_e0 = a1->f_0;
 }
 

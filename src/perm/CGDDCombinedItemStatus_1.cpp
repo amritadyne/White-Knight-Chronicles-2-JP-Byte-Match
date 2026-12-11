@@ -4,51 +4,51 @@
 
 extern "C" {
 
-int fn_003c0e38(void*, u16);
-int fn_003c5674(void*, u32);
-void* fn_0042469c(void*, u8);
+int fn_003d5124(void*, u16);
+int fn_003d9704(void*, u32);
+void* fn_0043bb04(void*, u8);
 
-struct unk_003b2e00_gm14f0;
-struct unk_003b2e00_gm14f0_0;
-struct unk_003b2e00_gm14f0_0_6c;
-struct unk_003b2e00_gm14f0_0_6c_8;
-struct unk_003b2e00_gm14f0 {
-    unk_003b2e00_gm14f0_0* f_0;
+struct unk_003c6628_gm1384;
+struct unk_003c6628_gm1384_0;
+struct unk_003c6628_gm1384_0_6c;
+struct unk_003c6628_gm1384_0_6c_8;
+struct unk_003c6628_gm1384 {
+    unk_003c6628_gm1384_0* f_0;
 };
-struct unk_003b2e00_gm14f0_0 {
+struct unk_003c6628_gm1384_0 {
     char pad_0[108];
-    unk_003b2e00_gm14f0_0_6c* f_6c;
+    unk_003c6628_gm1384_0_6c* f_6c;
 };
-struct unk_003b2e00_gm14f0_0_6c {
+struct unk_003c6628_gm1384_0_6c {
     char pad_0[8];
-    unk_003b2e00_gm14f0_0_6c_8* f_8;
+    unk_003c6628_gm1384_0_6c_8* f_8;
 };
-struct unk_003b2e00_gm14f0_0_6c_8 {
+struct unk_003c6628_gm1384_0_6c_8 {
     char pad_0[144];
     u32 f_90;
-    char pad_94[96];
-    u32 f_f4;
+    char pad_94[116];
+    u32 f_108;
 };
-struct unk_003b2e00_a0 {
+struct unk_003c6628_a0 {
     char pad_0[12];
     u32 f_c;
 };
-extern unk_003b2e00_gm14f0 g_003b2e00_0;
-int fn_003b2e00(unk_003b2e00_a0* a0) {
+extern unk_003c6628_gm1384 g_003c6628_0;
+int fn_003c6628(unk_003c6628_a0* a0) {
     int t0;
     int t1;
     void* t2;
     u32 v0;
     void* v1;
-    if (*(void**)&((&g_003b2e00_0)->f_0->f_6c) != 0) {
-        if (*(void**)&((&g_003b2e00_0)->f_0->f_6c->f_8) != 0) {
-            if (*(void**)&((&g_003b2e00_0)->f_0->f_6c->f_8->f_f4) != 0) {
-                if (*(void**)&((&g_003b2e00_0)->f_0->f_6c->f_8->f_90) != 0) {
-                    v0 = (u32)((&g_003b2e00_0)->f_0->f_6c->f_8->f_90);
-                    v1 = (void*)((&g_003b2e00_0)->f_0->f_6c->f_8->f_f4);
-                    t0 = fn_003c5674((void*)(v1), (u32)(a0->f_c));
-                    t1 = fn_003c0e38((void*)(v1), (u16)((u16)t0));
-                    t2 = fn_0042469c((void*)(v0), (u8)((u8)t1));
+    if (*(void**)&((&g_003c6628_0)->f_0->f_6c) != 0) {
+        if (*(void**)&((&g_003c6628_0)->f_0->f_6c->f_8) != 0) {
+            if (*(void**)&((&g_003c6628_0)->f_0->f_6c->f_8->f_108) != 0) {
+                if (*(void**)&((&g_003c6628_0)->f_0->f_6c->f_8->f_90) != 0) {
+                    v0 = (u32)((&g_003c6628_0)->f_0->f_6c->f_8->f_90);
+                    v1 = (void*)((&g_003c6628_0)->f_0->f_6c->f_8->f_108);
+                    t0 = fn_003d9704((void*)(v1), (u32)(a0->f_c));
+                    t1 = fn_003d5124((void*)(v1), (u16)((u16)t0));
+                    t2 = fn_0043bb04((void*)(v0), (u8)((u8)t1));
                     if ((int)(t2) != (int)(0)) {
                         return (int)(FIELD(u8, t2, 0));
                     }

@@ -4,57 +4,57 @@
 
 extern "C" {
 
-int fn_00032e60(u32);
-int fn_00032ec4(u32);
+int fn_00032e9c(u32);
+int fn_00032f00(u32);
 
-struct unk_0021b664_a1_0;
-struct unk_0021b664_a1_0 {
+struct unk_00221b44_a1_0;
+struct unk_00221b44_a1_0 {
     u32 f_0;
 };
-struct unk_0021b664_a0 {
+struct unk_00221b44_a0 {
     char pad_0[44];
     u8 f_2c;
 };
-struct unk_0021b664_a1 {
-    unk_0021b664_a1_0* f_0;
+struct unk_00221b44_a1 {
+    unk_00221b44_a1_0* f_0;
 };
-void fn_0021b664(unk_0021b664_a0* a0, unk_0021b664_a1* a1) {
+void fn_00221b44(unk_00221b44_a0* a0, unk_00221b44_a1* a1) {
     int t0;
     int t1;
     if ((int)((&a0->f_2c)) != (int)(a1)) {
         if (*(void**)&(FIELD(u32, (&a0->f_2c), 0)) != 0) {
-            t0 = fn_00032ec4((u32)(FIELD(u32, FIELD(u32, (&a0->f_2c), 0), 0)));
+            t0 = fn_00032f00((u32)(FIELD(u32, FIELD(u32, (&a0->f_2c), 0), 0)));
             FIELD(u32, (&a0->f_2c), 0) = (u32)(0);
         }
         FIELD(void*, (&a0->f_2c), 0) = (void*)(a1->f_0);
         if ((int)(a1->f_0) != (int)(0)) {
-            t1 = fn_00032e60((u32)(a1->f_0->f_0));
+            t1 = fn_00032e9c((u32)(a1->f_0->f_0));
         }
     }
 }
 
-struct unk_0021b6e4_a1_0;
-struct unk_0021b6e4_a1_0 {
+struct unk_00221bc4_a1_0;
+struct unk_00221bc4_a1_0 {
     u32 f_0;
 };
-struct unk_0021b6e4_a0 {
+struct unk_00221bc4_a0 {
     char pad_0[28];
     u8 f_1c;
 };
-struct unk_0021b6e4_a1 {
-    unk_0021b6e4_a1_0* f_0;
+struct unk_00221bc4_a1 {
+    unk_00221bc4_a1_0* f_0;
 };
-void fn_0021b6e4(unk_0021b6e4_a0* a0, unk_0021b6e4_a1* a1) {
+void fn_00221bc4(unk_00221bc4_a0* a0, unk_00221bc4_a1* a1) {
     int t0;
     int t1;
     if ((int)((&a0->f_1c)) != (int)(a1)) {
         if (*(void**)&(FIELD(u32, (&a0->f_1c), 0)) != 0) {
-            t0 = fn_00032ec4((u32)(FIELD(u32, FIELD(u32, (&a0->f_1c), 0), 0)));
+            t0 = fn_00032f00((u32)(FIELD(u32, FIELD(u32, (&a0->f_1c), 0), 0)));
             FIELD(u32, (&a0->f_1c), 0) = (u32)(0);
         }
         FIELD(void*, (&a0->f_1c), 0) = (void*)(a1->f_0);
         if ((int)(a1->f_0) != (int)(0)) {
-            t1 = fn_00032e60((u32)(a1->f_0->f_0));
+            t1 = fn_00032e9c((u32)(a1->f_0->f_0));
         }
     }
 }

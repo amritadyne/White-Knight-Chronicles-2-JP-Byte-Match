@@ -2,11 +2,11 @@
  * from unit CMenu_GeoNet_MatchingList. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00708814, not yet decompiled. */
-static void __attribute__((noinline)) stub_00708814(int a0, u16 a1)
+/* Placeholder for the callee at 0x0073dd54, not yet decompiled. */
+static void __attribute__((noinline)) stub_0073dd54(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00708a2c(void) { stub_00708814(0, 65535); }
+void fn_0073df78(void) { stub_0073dd54(0, 65535); }
 
-void fn_00708a3c(void) { stub_00708814(1, 65535); }
+void fn_0073df88(void) { stub_0073dd54(1, 65535); }
 

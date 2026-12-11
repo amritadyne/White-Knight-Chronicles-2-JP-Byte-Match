@@ -4,22 +4,22 @@
 
 extern "C" {
 
-void fn_00b23e20(void*);
+void fn_00bc8190(void*);
 
-struct unk_00b9f60c_a0 {
+struct unk_00c4676c_a0 {
     u32 f_0;
 };
-int fn_00b9f60c(unk_00b9f60c_a0* a0) {
+int fn_00c4676c(unk_00c4676c_a0* a0) {
     return (int)((int)((u32)(-__builtin_abs((int)(a0->f_0))) >> 31));
 }
 
-struct unk_00b9f628_a0 {
+struct unk_00c46788_a0 {
     void* f_0;
 };
-extern char g_00b9f628_0[];
-void fn_00b9f628(unk_00b9f628_a0* a0) {
-    a0->f_0 = (void*)(g_00b9f628_0);
-    fn_00b23e20((void*)(a0));
+extern char g_00c46788_0[];
+void fn_00c46788(unk_00c46788_a0* a0) {
+    a0->f_0 = (void*)(g_00c46788_0);
+    fn_00bc8190((void*)(a0));
 }
 
 }

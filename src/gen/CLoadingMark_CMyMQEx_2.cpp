@@ -4,20 +4,20 @@
 
 extern "C" {
 
-u8 fn_000e19f8(void* self) { return FIELD(u8, self, 1800); }
+u8 fn_000e1e6c(void* self) { return FIELD(u8, self, 1800); }
 
-void fn_000e1a28(void) {}
+void fn_000e1e9c(void) {}
 
-void fn_000e1a2c(void) {}
+void fn_000e1ea0(void) {}
 
-void fn_000e1a30(void) {}
+void fn_000e1ea4(void) {}
 
-void fn_000e1a34(void) {}
+void fn_000e1ea8(void) {}
 
-extern char g_000e1a78[];
-void fn_000e1a78(float value) { FIELD(float, g_000e1a78, 0) = value; }
+extern char g_000e1eec[];
+void fn_000e1eec(float value) { FIELD(float, g_000e1eec, 0) = value; }
 
-extern char g_000e1a84[];
-float fn_000e1a84(void) { return FIELD(float, g_000e1a84, 0); }
+extern char g_000e1ef8[];
+float fn_000e1ef8(void) { return FIELD(float, g_000e1ef8, 0); }
 
 }

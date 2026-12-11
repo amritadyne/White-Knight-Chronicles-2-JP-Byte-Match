@@ -5,12 +5,12 @@
 extern "C" {
 
 
-struct unk_007a1c9c_a0 {
+struct unk_00826b34_a0 {
     char pad_0[9];
     u8 f_9;
 };
-extern char g_007a1c9c_0[];
-int fn_007a1c9c(unk_007a1c9c_a0* a0) {
+extern char g_00826b34_0[];
+int fn_00826b34(unk_00826b34_a0* a0) {
     switch (a0->f_9) {
     case 2:
         return (int)(95);
@@ -42,12 +42,12 @@ int fn_007a1c9c(unk_007a1c9c_a0* a0) {
     }
 }
 
-struct unk_007a1dc4_a0 {
+struct unk_00826c68_a0 {
     char pad_0[9];
     u8 f_9;
 };
-extern char g_007a1dc4_0[];
-int fn_007a1dc4(unk_007a1dc4_a0* a0) {
+extern char g_00826c68_0[];
+int fn_00826c68(unk_00826c68_a0* a0) {
     switch (a0->f_9) {
     case 1:
     case 2:
@@ -89,12 +89,12 @@ int fn_007a1dc4(unk_007a1dc4_a0* a0) {
     }
 }
 
-struct unk_007a2034_a0 {
+struct unk_00826ed8_a0 {
     char pad_0[9];
     u8 f_9;
 };
-extern char g_007a2034_0[];
-int fn_007a2034(unk_007a2034_a0* a0) {
+extern char g_00826ed8_0[];
+int fn_00826ed8(unk_00826ed8_a0* a0) {
     switch (a0->f_9) {
     case 6:
         return (int)(26);
@@ -107,6 +107,10 @@ int fn_007a2034(unk_007a2034_a0* a0) {
         break;
     case 43:
         return (int)(111);
+        break;
+    case 12:
+    case 13:
+        return (int)(122);
         break;
     case 2:
     case 3:
@@ -124,35 +128,35 @@ int fn_007a2034(unk_007a2034_a0* a0) {
     }
 }
 
-struct unk_007a2150_a0 {
+struct unk_00826ffc_a0 {
     char pad_0[9];
     u8 f_9;
 };
-int fn_007a2150(unk_007a2150_a0* a0) {
+int fn_00826ffc(unk_00826ffc_a0* a0) {
     return (int)(110 - (int)((u32)(-(int)((u32)(a0->f_9) ^ 0x3)) >> 31));
 }
 
-struct unk_007a21f8_a0 {
+struct unk_008270b8_a0 {
     char pad_0[9];
     u8 f_9;
 };
-extern char g_007a21f8_0[];
-int fn_007a21f8(unk_007a21f8_a0* a0) {
+extern char g_008270b8_0[];
+int fn_008270b8(unk_008270b8_a0* a0) {
     switch (a0->f_9) {
     case 1:
         return (int)(89);
         break;
     case 6:
-        return (int)(127);
+        return (int)(131);
         break;
     case 5:
-        return (int)(126);
+        return (int)(130);
         break;
     case 4:
-        return (int)(125);
+        return (int)(129);
         break;
     case 3:
-        return (int)(124);
+        return (int)(128);
         break;
     case 2:
         return (int)(94);
@@ -163,11 +167,11 @@ int fn_007a21f8(unk_007a21f8_a0* a0) {
     }
 }
 
-void* fn_007a2494(int a0) {
+void* fn_00827354(int a0) {
     return (void*)((u32)(a0) & (u32)((int)(~((u32)(a0) | (u32)(a0))) >> 31));
 }
 
-int fn_007a25a8(int a0) {
+int fn_00827468(int a0) {
     return (int)((int)((u32)((u32)(__builtin_abs((int)(a0)) + -1) >> 31) ^ 0x1));
 }
 

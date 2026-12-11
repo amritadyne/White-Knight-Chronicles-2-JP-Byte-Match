@@ -5,7 +5,7 @@
 extern "C" {
 
 
-struct unk_00edbf68_a0 {
+struct unk_00f830c8_a0 {
     char pad_0[68];
     u32 f_44;
     char pad_48[20];
@@ -15,7 +15,7 @@ struct unk_00edbf68_a0 {
     char pad_6c[8];
     u32 f_74;
 };
-int fn_00edbf68(unk_00edbf68_a0* a0) {
+int fn_00f830c8(unk_00f830c8_a0* a0) {
     return (int)((int)((u32)((int)((int)(a0->f_44) + (int)(a0->f_5c)) + (int)(a0->f_68)) << 2) + (int)(a0->f_74 + 128));
 }
 

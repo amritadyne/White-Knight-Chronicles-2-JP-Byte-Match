@@ -5,32 +5,32 @@
 extern "C" {
 
 
-struct unk_002cfcc0_a0_0;
-struct unk_002cfcc0_a0_0 {
+struct unk_002d7048_a0_0;
+struct unk_002d7048_a0_0 {
     char pad_0[4];
     u32 f_4;
 };
-struct unk_002cfcc0_a0 {
-    unk_002cfcc0_a0_0* f_0;
+struct unk_002d7048_a0 {
+    unk_002d7048_a0_0* f_0;
 };
-void fn_002cfcc0(unk_002cfcc0_a0* a0) {
+void fn_002d7048(unk_002d7048_a0* a0) {
     if ((int)(a0->f_0) == (int)(0)) {
         return;
     }
     a0->f_0->f_4 = (u32)(a0->f_0->f_4 + 1);
 }
 
-struct unk_002cfce8_a0 {
+struct unk_002d7070_a0 {
     u32 f_0;
 };
-int fn_002cfce8(unk_002cfce8_a0* a0) {
+int fn_002d7070(unk_002d7070_a0* a0) {
     return (int)((int)((u32)(__builtin_abs((int)(a0->f_0)) + -1) >> 31));
 }
 
-struct unk_002cfd08_a0 {
+struct unk_002d7090_a0 {
     u32 f_0;
 };
-int fn_002cfd08(unk_002cfd08_a0* a0) {
+int fn_002d7090(unk_002d7090_a0* a0) {
     return (int)((int)((u32)(-__builtin_abs((int)(a0->f_0))) >> 31));
 }
 

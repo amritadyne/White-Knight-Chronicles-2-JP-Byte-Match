@@ -2,27 +2,27 @@
 // shape, from unit hkpBroadPhaseBorder. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00d79438 { virtual void f(); char pad[8]; };
-struct gen_b1_00d79438 { virtual void f(); };
-struct gen_00d79438 : gen_b0_00d79438, gen_b1_00d79438 { virtual void f(); };
-__attribute__((section(".text.gen_00d79438"))) void gen_00d79438::f() {}
+struct gen_b0_00e20598 { virtual void f(); char pad[8]; };
+struct gen_b1_00e20598 { virtual void f(); };
+struct gen_00e20598 : gen_b0_00e20598, gen_b1_00e20598 { virtual void f(); };
+__attribute__((section(".text.gen_00e20598"))) void gen_00e20598::f() {}
 
-struct gen_b0_00d795a4 { virtual void f(); char pad[4]; };
-struct gen_b1_00d795a4 { virtual void f(); };
-struct gen_00d795a4 : gen_b0_00d795a4, gen_b1_00d795a4 { virtual void f(); };
-__attribute__((section(".text.gen_00d795a4"))) void gen_00d795a4::f() {}
+struct gen_b0_00e20704 { virtual void f(); char pad[4]; };
+struct gen_b1_00e20704 { virtual void f(); };
+struct gen_00e20704 : gen_b0_00e20704, gen_b1_00e20704 { virtual void f(); };
+__attribute__((section(".text.gen_00e20704"))) void gen_00e20704::f() {}
 
-struct gen_b0_00d796ac { virtual void f(); char pad[8]; };
-struct gen_b1_00d796ac { virtual void f(); };
-struct gen_00d796ac : gen_b0_00d796ac, gen_b1_00d796ac { virtual void f(); };
-__attribute__((section(".text.gen_00d796ac"))) void gen_00d796ac::f() {}
+struct gen_b0_00e2080c { virtual void f(); char pad[8]; };
+struct gen_b1_00e2080c { virtual void f(); };
+struct gen_00e2080c : gen_b0_00e2080c, gen_b1_00e2080c { virtual void f(); };
+__attribute__((section(".text.gen_00e2080c"))) void gen_00e2080c::f() {}
 
 extern "C" {
 
-void fn_00d79430(void) {}
+void fn_00e20590(void) {}
 
-void fn_00d79434(void) {}
+void fn_00e20594(void) {}
 
-void fn_00d79440(void) {}
+void fn_00e205a0(void) {}
 
 }

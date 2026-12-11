@@ -2,11 +2,11 @@
  * from unit CSoftFocus_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x004b6c14, not yet decompiled. */
-static void __attribute__((noinline)) stub_004b6c14(int a0, u16 a1)
+/* Placeholder for the callee at 0x004d36b4, not yet decompiled. */
+static void __attribute__((noinline)) stub_004d36b4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_004b6cbc(void) { stub_004b6c14(0, 65535); }
+void fn_004d375c(void) { stub_004d36b4(0, 65535); }
 
-void fn_004b6ccc(void) { stub_004b6c14(1, 65535); }
+void fn_004d376c(void) { stub_004d36b4(1, 65535); }
 

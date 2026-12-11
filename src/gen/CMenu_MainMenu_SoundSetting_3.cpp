@@ -2,9 +2,9 @@
 // shape, from unit CMenu_MainMenu_SoundSetting_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0064f3e0 { virtual ~gen_base_0064f3e0() {} };
-struct gen_0064f3e0 : gen_base_0064f3e0 { virtual ~gen_0064f3e0(); };
-gen_0064f3e0::~gen_0064f3e0() {}
+struct gen_base_00672bf0 { virtual ~gen_base_00672bf0() {} };
+struct gen_00672bf0 : gen_base_00672bf0 { virtual ~gen_00672bf0(); };
+gen_00672bf0::~gen_00672bf0() {}
 
 extern "C" {
 

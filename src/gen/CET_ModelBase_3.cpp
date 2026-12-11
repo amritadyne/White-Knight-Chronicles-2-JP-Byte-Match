@@ -4,48 +4,48 @@
 
 extern "C" {
 
-void fn_00ba6e40(void) {}
+void fn_00c4dfa0(void) {}
 
-int fn_00ba6e44(void) { return 0; }
+int fn_00c4dfa4(void) { return 0; }
 
-void fn_00ba6e4c(void) {}
+void fn_00c4dfac(void) {}
 
-int fn_00ba6e50(void) { return 0; }
+int fn_00c4dfb0(void) { return 0; }
 
-void fn_00ba6e58(void) {}
+void fn_00c4dfb8(void) {}
 
-int fn_00ba6e5c(void) { return 0; }
+int fn_00c4dfbc(void) { return 0; }
 
-void fn_00ba6e64(void) {}
+void fn_00c4dfc4(void) {}
 
-int fn_00ba6e68(void) { return 0; }
+int fn_00c4dfc8(void) { return 0; }
 
-void fn_00ba6e70(void) {}
+void fn_00c4dfd0(void) {}
 
-int fn_00ba6e74(void) { return 0; }
+int fn_00c4dfd4(void) { return 0; }
 
-void fn_00ba6e7c(void) {}
+void fn_00c4dfdc(void) {}
 
-int fn_00ba6e80(void) { return 1; }
+int fn_00c4dfe0(void) { return 1; }
 
-void fn_00ba6e88(void) {}
+void fn_00c4dfe8(void) {}
 
-int fn_00ba6e8c(void) { return 0; }
+int fn_00c4dfec(void) { return 0; }
 
-void fn_00ba6e94(void) {}
+void fn_00c4dff4(void) {}
 
-void fn_00ba6ea8(void) {}
+void fn_00c4e008(void) {}
 
-void fn_00ba6ec0(void) {}
+void fn_00c4e020(void) {}
 
-void fn_00ba6ec4(void) {}
+void fn_00c4e024(void) {}
 
-int fn_00ba6ec8(void) { return 0; }
+int fn_00c4e028(void) { return 0; }
 
-void fn_00ba6ed0(void) {}
+void fn_00c4e030(void) {}
 
-int fn_00ba6ed4(void) { return 0; }
+int fn_00c4e034(void) { return 0; }
 
-int fn_00ba6edc(void) { return 0; }
+int fn_00c4e03c(void) { return 0; }
 
 }

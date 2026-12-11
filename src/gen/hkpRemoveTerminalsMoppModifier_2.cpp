@@ -2,20 +2,20 @@
 // shape, from unit hkpRemoveTerminalsMoppModifier_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00d33218 { virtual void f(); char pad[4]; };
-struct gen_b1_00d33218 { virtual void f(); };
-struct gen_00d33218 : gen_b0_00d33218, gen_b1_00d33218 { virtual void f(); };
-__attribute__((section(".text.gen_00d33218"))) void gen_00d33218::f() {}
+struct gen_b0_00dda378 { virtual void f(); char pad[4]; };
+struct gen_b1_00dda378 { virtual void f(); };
+struct gen_00dda378 : gen_b0_00dda378, gen_b1_00dda378 { virtual void f(); };
+__attribute__((section(".text.gen_00dda378"))) void gen_00dda378::f() {}
 
-struct gen_b0_00d33820 { virtual void f(); char pad[4]; };
-struct gen_b1_00d33820 { virtual void f(); };
-struct gen_00d33820 : gen_b0_00d33820, gen_b1_00d33820 { virtual void f(); };
-__attribute__((section(".text.gen_00d33820"))) void gen_00d33820::f() {}
+struct gen_b0_00dda980 { virtual void f(); char pad[4]; };
+struct gen_b1_00dda980 { virtual void f(); };
+struct gen_00dda980 : gen_b0_00dda980, gen_b1_00dda980 { virtual void f(); };
+__attribute__((section(".text.gen_00dda980"))) void gen_00dda980::f() {}
 
-struct gen_b0_00d338e0 { virtual void f(); char pad[4]; };
-struct gen_b1_00d338e0 { virtual void f(); };
-struct gen_00d338e0 : gen_b0_00d338e0, gen_b1_00d338e0 { virtual void f(); };
-__attribute__((section(".text.gen_00d338e0"))) void gen_00d338e0::f() {}
+struct gen_b0_00ddaa40 { virtual void f(); char pad[4]; };
+struct gen_b1_00ddaa40 { virtual void f(); };
+struct gen_00ddaa40 : gen_b0_00ddaa40, gen_b1_00ddaa40 { virtual void f(); };
+__attribute__((section(".text.gen_00ddaa40"))) void gen_00ddaa40::f() {}
 
 extern "C" {
 

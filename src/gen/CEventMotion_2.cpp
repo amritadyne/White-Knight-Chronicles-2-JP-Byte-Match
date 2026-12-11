@@ -4,26 +4,26 @@
 
 extern "C" {
 
-void fn_004face4(void) {}
+void fn_0051783c(void) {}
 
-void fn_004face8(void) {}
+void fn_00517840(void) {}
 
-void fn_004facec(void) {}
+void fn_00517844(void) {}
 
-void fn_004facf0(void) {}
+void fn_00517848(void) {}
 
-void fn_004facf4(void) {}
+void fn_0051784c(void) {}
 
-void fn_004facf8(void) {}
+void fn_00517850(void) {}
 
-void fn_004facfc(void) {}
+void fn_00517854(void) {}
 
-void fn_004fad00(void) {}
+void fn_00517858(void) {}
 
-struct unk_004fbee8 {
+struct unk_00518a40 {
     char pad_0[9];
     u8 f_9;
 };
-void fn_004fbee8(unk_004fbee8* self) { self->f_9 = 1; }
+void fn_00518a40(unk_00518a40* self) { self->f_9 = 1; }
 
 }

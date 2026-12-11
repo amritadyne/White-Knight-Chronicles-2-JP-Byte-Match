@@ -4,110 +4,110 @@
 
 extern "C" {
 
-void fn_00b1ee80_2(void*, int, int);
-void fn_00b1ee80(int, int, int);
-void fn_00b8857c_2(void*);
-void fn_00faf414(void*);
+void fn_00bc2f30_2(void*, int, int);
+void fn_00bc2f30(int, int, int);
+void fn_00c2e134_2(void*);
+void fn_01056574(void*);
 
-void fn_00b88530(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(112));
+void fn_00c2e0e8(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(112));
 }
 
-struct unk_00b8857c_a0 {
+struct unk_00c2e134_a0 {
     char pad_0[4];
     u8 f_4;
 };
-void fn_00b8857c(unk_00b8857c_a0* a0) {
-    fn_00b1ee80_2((void*)((&a0->f_4)), (int)(0), (int)(2400));
+void fn_00c2e134(unk_00c2e134_a0* a0) {
+    fn_00bc2f30_2((void*)((&a0->f_4)), (int)(0), (int)(2400));
 }
 
-void fn_00b888a0(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(328));
+void fn_00c2e458(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(328));
 }
 
-void fn_00b888cc(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(252));
+void fn_00c2e484(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(252));
 }
 
-void fn_00b88994(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(203));
+void fn_00c2e54c(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(203));
 }
 
-void fn_00b889c0(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(196));
+void fn_00c2e578(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(196));
 }
 
-void fn_00b88a08(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(120));
+void fn_00c2e5c0(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(120));
 }
 
-void fn_00b88a34(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(3844));
+void fn_00c2e5ec(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(3844));
 }
 
-void fn_00b88a60(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(224));
+void fn_00c2e618(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(224));
 }
 
-void fn_00b88a8c(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(11780));
+void fn_00c2e644(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(11780));
 }
 
-void fn_00b88b38(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(640));
+void fn_00c2e6f0(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(640));
 }
 
-void fn_00b88b64(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(1536));
+void fn_00c2e71c(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(1536));
 }
 
-void fn_00b88b90(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(464));
+void fn_00c2e748(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(464));
 }
 
-void fn_00b88bbc(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(512));
+void fn_00c2e774(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(512));
 }
 
-void fn_00b88be8(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(1032));
+void fn_00c2e7a0(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(1032));
 }
 
-void fn_00b88c14(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(1128));
+void fn_00c2e7cc(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(1128));
 }
 
-void fn_00b88c40(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(264));
+void fn_00c2e7f8(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(264));
 }
 
-void fn_00b88c94(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(112));
+void fn_00c2e84c(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(112));
 }
 
-struct unk_00b88e58_a0 {
+struct unk_00c2ea10_a0 {
     void* f_0;
 };
-extern char g_00b88e58_0[];
-void fn_00b88e58(unk_00b88e58_a0* a0) {
-    a0->f_0 = (void*)(g_00b88e58_0);
-    fn_00b8857c_2((void*)(a0));
+extern char g_00c2ea10_0[];
+void fn_00c2ea10(unk_00c2ea10_a0* a0) {
+    a0->f_0 = (void*)(g_00c2ea10_0);
+    fn_00c2e134_2((void*)(a0));
 }
 
-struct unk_00b88e88_a0 {
+struct unk_00c2ea40_a0 {
     void* f_0;
 };
-extern char g_00b88e88_0[];
-void fn_00b88e88(unk_00b88e88_a0* a0) {
-    a0->f_0 = (void*)(g_00b88e88_0);
-    fn_00faf414((void*)(a0));
+extern char g_00c2ea40_0[];
+void fn_00c2ea40(unk_00c2ea40_a0* a0) {
+    a0->f_0 = (void*)(g_00c2ea40_0);
+    fn_01056574((void*)(a0));
 }
 
-void fn_00b88ed0(int a0) {
-    fn_00b1ee80((int)(a0), (int)(0), (int)(40));
+void fn_00c2ea88(int a0) {
+    fn_00bc2f30((int)(a0), (int)(0), (int)(40));
 }
 
-void fn_00b88f20(void* a0) {
+void fn_00c2ead8(void* a0) {
     int v0;
     for (v0 = 0; v0 < 37; v0++) {
         FIELD(float, (char*)a0 + (int)(v0) * 4, 0) = -10000000.0f;

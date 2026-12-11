@@ -2,16 +2,16 @@
 // shape, from unit MscWorkBase. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_002d90b8 { virtual ~gen_base_002d90b8() {} };
-struct gen_002d90b8 : gen_base_002d90b8 { virtual ~gen_002d90b8(); };
-gen_002d90b8::~gen_002d90b8() {}
+struct gen_base_002e0440 { virtual ~gen_base_002e0440() {} };
+struct gen_002e0440 : gen_base_002e0440 { virtual ~gen_002e0440(); };
+gen_002e0440::~gen_002e0440() {}
 
 extern "C" {
 
-int fn_002d90c4(void) { return 0; }
+int fn_002e044c(void) { return 0; }
 
-int fn_002d90cc(void) { return 0; }
+int fn_002e0454(void) { return 0; }
 
-int fn_002d9120(void) { return 0; }
+int fn_002e04a8(void) { return 0; }
 
 }

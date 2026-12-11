@@ -2,11 +2,11 @@
  * from unit CMenu_GeoNet_CommonSelectWin. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x006f7600, not yet decompiled. */
-static void __attribute__((noinline)) stub_006f7600(int a0, u16 a1)
+/* Placeholder for the callee at 0x0072c508, not yet decompiled. */
+static void __attribute__((noinline)) stub_0072c508(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_006f7738(void) { stub_006f7600(0, 65535); }
+void fn_0072c64c(void) { stub_0072c508(0, 65535); }
 
-void fn_006f7748(void) { stub_006f7600(1, 65535); }
+void fn_0072c65c(void) { stub_0072c508(1, 65535); }
 

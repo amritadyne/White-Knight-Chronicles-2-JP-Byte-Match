@@ -2,15 +2,15 @@
  * from unit hkpHingeConstraintData. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00d44d14, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d44d14(int a0, u16 a1)
+/* Placeholder for the callee at 0x00debe74, not yet decompiled. */
+static void __attribute__((noinline)) stub_00debe74(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00d44ef4, not yet decompiled. */
-static void __attribute__((noinline)) stub_00d44ef4(int a0, u16 a1)
+/* Placeholder for the callee at 0x00dec054, not yet decompiled. */
+static void __attribute__((noinline)) stub_00dec054(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00d44e70(void) { stub_00d44d14(1, 65535); }
+void fn_00debfd0(void) { stub_00debe74(1, 65535); }
 
-void fn_00d45050(void) { stub_00d44ef4(1, 65535); }
+void fn_00dec1b0(void) { stub_00dec054(1, 65535); }
 

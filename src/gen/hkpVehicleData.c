@@ -2,9 +2,9 @@
  * from unit hkpVehicleData. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00e9d70c, not yet decompiled. */
-static void __attribute__((noinline)) stub_00e9d70c(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f4486c, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f4486c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00e9d86c(void) { stub_00e9d70c(1, 65535); }
+void fn_00f449cc(void) { stub_00f4486c(1, 65535); }
 

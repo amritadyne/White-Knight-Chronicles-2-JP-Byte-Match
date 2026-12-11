@@ -4,18 +4,18 @@
 
 extern "C" {
 
-struct unk_00855120 {
-    char pad_0[7592];
-    u32 f_1da8;
+struct unk_008f5408 {
+    char pad_0[8360];
+    u32 f_20a8;
 };
-void fn_00855120(unk_00855120* self) { self->f_1da8 = 2048; }
+void fn_008f5408(unk_008f5408* self) { self->f_20a8 = 2048; }
 
-u8 fn_008552e8(void* self) { return FIELD(u8, FIELD(void*, self, 300), 140); }
+u8 fn_008f55d0(void* self) { return FIELD(u8, FIELD(void*, self, 300), 140); }
 
-u8 fn_008552f4(void* self) { return FIELD(u8, FIELD(void*, self, 328), 1772); }
+u8 fn_008f55dc(void* self) { return FIELD(u8, FIELD(void*, self, 328), 1772); }
 
-void fn_0085533c(void) {}
+void fn_008f5624(void) {}
 
-void fn_0085537c(void) {}
+void fn_008f5664(void) {}
 
 }

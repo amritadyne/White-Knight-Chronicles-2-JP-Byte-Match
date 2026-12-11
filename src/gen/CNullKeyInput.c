@@ -2,11 +2,11 @@
  * from unit CNullKeyInput. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00a418dc, not yet decompiled. */
-static void __attribute__((noinline)) stub_00a418dc(int a0, u16 a1)
+/* Placeholder for the callee at 0x00ae598c, not yet decompiled. */
+static void __attribute__((noinline)) stub_00ae598c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00a419c8(void) { stub_00a418dc(0, 65535); }
+void fn_00ae5a78(void) { stub_00ae598c(0, 65535); }
 
-void fn_00a419d8(void) { stub_00a418dc(1, 65535); }
+void fn_00ae5a88(void) { stub_00ae598c(1, 65535); }
 

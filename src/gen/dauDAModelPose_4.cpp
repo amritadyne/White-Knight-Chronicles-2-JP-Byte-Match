@@ -4,28 +4,28 @@
 
 extern "C" {
 
-void* fn_00199534(void* self) { return (char*)self + 1; }
+void* fn_0019f860(void* self) { return (char*)self + 1; }
 
-u32 fn_00199930(void* self) { return FIELD(u32, self, 212); }
+u32 fn_0019fc5c(void* self) { return FIELD(u32, self, 212); }
 
-u32 fn_00199938(void* self) { return FIELD(u32, self, 256); }
+u32 fn_0019fc64(void* self) { return FIELD(u32, self, 256); }
 
-u32 fn_00199940(void* self) { return FIELD(u32, self, 264); }
+u32 fn_0019fc6c(void* self) { return FIELD(u32, self, 264); }
 
-u32 fn_00199948(void* self) { return FIELD(u32, self, 180); }
+u32 fn_0019fc74(void* self) { return FIELD(u32, self, 180); }
 
-u32 fn_00199950(void* self) { return FIELD(u32, self, 272); }
+u32 fn_0019fc7c(void* self) { return FIELD(u32, self, 272); }
 
-u32 fn_00199958(void* self) { return FIELD(u32, self, 280); }
+u32 fn_0019fc84(void* self) { return FIELD(u32, self, 280); }
 
-u32 fn_00199960(void* self) { return FIELD(u32, self, 240); }
+u32 fn_0019fc8c(void* self) { return FIELD(u32, self, 240); }
 
-void fn_001999dc(void) {}
+void fn_0019fd08(void) {}
 
-u32 fn_001999e0(void* self) { return FIELD(u32, self, 0); }
+u32 fn_0019fd0c(void* self) { return FIELD(u32, self, 0); }
 
-int fn_00199a0c(void) { return 1; }
+int fn_0019fd38(void) { return 1; }
 
-int fn_00199a14(void) { return 1; }
+int fn_0019fd40(void) { return 1; }
 
 }

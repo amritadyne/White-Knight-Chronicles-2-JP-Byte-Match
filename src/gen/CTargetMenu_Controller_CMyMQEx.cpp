@@ -4,12 +4,12 @@
 
 extern "C" {
 
-int fn_008135f0(void) { return 0; }
+int fn_008acdcc(void) { return 0; }
 
-struct unk_0081371c {
-    char pad_0[4028];
-    u16 f_fbc;
+struct unk_008acef8 {
+    char pad_0[4416];
+    u16 f_1140;
 };
-void fn_0081371c(unk_0081371c* self) { self->f_fbc = 0; }
+void fn_008acef8(unk_008acef8* self) { self->f_1140 = 0; }
 
 }

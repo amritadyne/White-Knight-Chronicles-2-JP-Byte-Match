@@ -5,29 +5,29 @@
 extern "C" {
 
 
-struct unk_00bb8ff4_a0_4;
-struct unk_00bb8ff4_a0_4 {
+struct unk_00c60154_a0_4;
+struct unk_00c60154_a0_4 {
     char pad_0[44];
     u8 f_2c;
 };
-struct unk_00bb8ff4_a0 {
+struct unk_00c60154_a0 {
     char pad_0[4];
-    unk_00bb8ff4_a0_4* f_4;
+    unk_00c60154_a0_4* f_4;
 };
-void fn_00bb8ff4(unk_00bb8ff4_a0* a0) {
+void fn_00c60154(unk_00c60154_a0* a0) {
     a0->f_4->f_2c = (u8)(1);
 }
 
-struct unk_00bb9004_a0_4;
-struct unk_00bb9004_a0_4 {
+struct unk_00c60164_a0_4;
+struct unk_00c60164_a0_4 {
     char pad_0[44];
     u8 f_2c;
 };
-struct unk_00bb9004_a0 {
+struct unk_00c60164_a0 {
     char pad_0[4];
-    unk_00bb9004_a0_4* f_4;
+    unk_00c60164_a0_4* f_4;
 };
-void fn_00bb9004(unk_00bb9004_a0* a0) {
+void fn_00c60164(unk_00c60164_a0* a0) {
     a0->f_4->f_2c = (u8)(1);
 }
 

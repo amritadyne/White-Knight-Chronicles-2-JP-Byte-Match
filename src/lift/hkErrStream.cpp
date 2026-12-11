@@ -4,57 +4,57 @@
 
 extern "C" {
 
-static void* __attribute__((noinline)) stub_0009665c(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
-void fn_00b1f950(void*);
-void fn_00b1f970(void*);
+static void* __attribute__((noinline)) stub_00096b70(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
+void fn_00bc3a20(void*);
+void fn_00bc3a40(void*);
 
-struct unk_0009663c_gm7510;
-struct unk_0009663c_gm7510 {
+struct unk_00096b50_gm7510;
+struct unk_00096b50_gm7510 {
     char pad_0[4];
     u32 f_4;
 };
-extern unk_0009663c_gm7510 g_0009663c_0;
-int fn_0009663c(void) {
-    return (int)((int)((u32)(-__builtin_abs((int)((&g_0009663c_0)->f_4))) >> 31));
+extern unk_00096b50_gm7510 g_00096b50_0;
+int fn_00096b50(void) {
+    return (int)((int)((u32)(-__builtin_abs((int)((&g_00096b50_0)->f_4))) >> 31));
 }
 
-struct unk_0009668c_gm7510;
-struct unk_0009668c_gm7510_14;
-struct unk_0009668c_gm7510 {
+struct unk_00096ba0_gm7510;
+struct unk_00096ba0_gm7510_14;
+struct unk_00096ba0_gm7510 {
     char pad_0[20];
-    unk_0009668c_gm7510_14* f_14;
+    unk_00096ba0_gm7510_14* f_14;
 };
-struct unk_0009668c_gm7510_14 {
+struct unk_00096ba0_gm7510_14 {
     char pad_0[2588];
     u32 f_a1c;
 };
-extern unk_0009668c_gm7510 g_0009668c_0;
-void fn_0009668c(void) {
-    (&g_0009668c_0)->f_14->f_a1c = (u32)(1);
+extern unk_00096ba0_gm7510 g_00096ba0_0;
+void fn_00096ba0(void) {
+    (&g_00096ba0_0)->f_14->f_a1c = (u32)(1);
 }
 
-void fn_00096750(void) {
+void fn_00096c64(void) {
     void* t0;
     void* t2;
-    t0 = stub_0009665c();
-    fn_00b1f950((void*)(t0));
-    t2 = stub_0009665c();
-    fn_00b1f970((void*)(t2));
+    t0 = stub_00096b70();
+    fn_00bc3a20((void*)(t0));
+    t2 = stub_00096b70();
+    fn_00bc3a40((void*)(t2));
 }
 
-struct unk_0009685c_gm7510;
-struct unk_0009685c_gm7510_14;
-struct unk_0009685c_gm7510 {
+struct unk_00096d70_gm7510;
+struct unk_00096d70_gm7510_14;
+struct unk_00096d70_gm7510 {
     char pad_0[20];
-    unk_0009685c_gm7510_14* f_14;
+    unk_00096d70_gm7510_14* f_14;
 };
-struct unk_0009685c_gm7510_14 {
+struct unk_00096d70_gm7510_14 {
     char pad_0[2588];
     u32 f_a1c;
 };
-extern unk_0009685c_gm7510 g_0009685c_0;
-void fn_0009685c(void) {
-    (&g_0009685c_0)->f_14->f_a1c = (u32)(0);
+extern unk_00096d70_gm7510 g_00096d70_0;
+void fn_00096d70(void) {
+    (&g_00096d70_0)->f_14->f_a1c = (u32)(0);
 }
 
 }

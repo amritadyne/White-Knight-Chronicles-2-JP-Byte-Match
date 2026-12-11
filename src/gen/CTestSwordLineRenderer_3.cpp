@@ -4,11 +4,11 @@
 
 extern "C" {
 
-void fn_002a7d24(void) {}
+void fn_002aeeb4(void) {}
 
-void fn_002a7d28(void) {}
+void fn_002aeeb8(void) {}
 
-extern char g_002a7d2c[];
-u32 fn_002a7d2c(void) { return FIELD(u32, g_002a7d2c, 0); }
+extern char g_002aeebc[];
+u32 fn_002aeebc(void) { return FIELD(u32, g_002aeebc, 0); }
 
 }

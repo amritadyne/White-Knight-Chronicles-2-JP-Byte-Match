@@ -4,12 +4,12 @@
 
 extern "C" {
 
-void fn_00ae0cc8(void* self, u32 value) { FIELD(u32, self, 36) = value; }
+void fn_00b84d78(void* self, u32 value) { FIELD(u32, self, 36) = value; }
 
-u16 fn_00ae0ce8(void* self) { return FIELD(u16, self, 40); }
+u16 fn_00b84d98(void* self) { return FIELD(u16, self, 40); }
 
-u16 fn_00ae0cf0(void* self) { return FIELD(u16, self, 42); }
+u16 fn_00b84da0(void* self) { return FIELD(u16, self, 42); }
 
-void* fn_00ae0cf8(void* self) { return (char*)self + 32; }
+void* fn_00b84da8(void* self) { return (char*)self + 32; }
 
 }

@@ -2,11 +2,11 @@
  * from unit CEventMapCaption. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x004f99a0, not yet decompiled. */
-static void __attribute__((noinline)) stub_004f99a0(int a0, u16 a1)
+/* Placeholder for the callee at 0x005164f8, not yet decompiled. */
+static void __attribute__((noinline)) stub_005164f8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_004f9a48(void) { stub_004f99a0(0, 65535); }
+void fn_005165a0(void) { stub_005164f8(0, 65535); }
 
-void fn_004f9a58(void) { stub_004f99a0(1, 65535); }
+void fn_005165b0(void) { stub_005164f8(1, 65535); }
 

@@ -5,21 +5,21 @@
 extern "C" {
 
 
-struct unk_00d28dc4_a4 {
+struct unk_00dcff24_a4 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(void);
 };
-void fn_00d28dc4(int a0, int a1, int a2, int a3, unk_00d28dc4_a4* a4) {
+void fn_00dcff24(int a0, int a1, int a2, int a3, unk_00dcff24_a4* a4) {
     a4->vf2();
 }
 
-struct unk_00d28e04_a3 {
+struct unk_00dcff64_a3 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2(int, int);
 };
-void fn_00d28e04(int a0, int a1, int a2, unk_00d28e04_a3* a3) {
+void fn_00dcff64(int a0, int a1, int a2, unk_00dcff64_a3* a3) {
     a3->vf2((int)(a0), (int)(a1));
 }
 

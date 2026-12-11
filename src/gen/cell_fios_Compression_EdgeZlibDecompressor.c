@@ -2,11 +2,11 @@
  * from unit cell_fios_Compression_EdgeZlibDecompressor. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00038738, not yet decompiled. */
-static void __attribute__((noinline)) stub_00038738(int a0, u16 a1)
+/* Placeholder for the callee at 0x00038774, not yet decompiled. */
+static void __attribute__((noinline)) stub_00038774(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_000387e0(void) { stub_00038738(0, 65535); }
+void fn_0003881c(void) { stub_00038774(0, 65535); }
 
-void fn_000387f0(void) { stub_00038738(1, 65535); }
+void fn_0003882c(void) { stub_00038774(1, 65535); }
 

@@ -4,52 +4,52 @@
 
 extern "C" {
 
-void fn_00053748(int);
-int fn_00066ab4(void*, int);
-int fn_00068588(void*, int, void*, void*, void*, void*, void*);
+void fn_00053790(int);
+int fn_00066af4(void*, int);
+int fn_000685c8(void*, int, void*, void*, void*, void*, void*);
 
-struct unk_00682774_g3d3c;
-struct unk_00682774_g3d3c_0;
-struct unk_00682774_g3d3c {
-    unk_00682774_g3d3c_0* f_0;
+struct unk_006a830c_g40e4;
+struct unk_006a830c_g40e4_0;
+struct unk_006a830c_g40e4 {
+    unk_006a830c_g40e4_0* f_0;
 };
-struct unk_00682774_g3d3c_0 {
+struct unk_006a830c_g40e4_0 {
     char pad_0[112];
     u32 f_70;
 };
-extern unk_00682774_g3d3c g_00682774_0;
-extern char g_00682774_1[];
-void fn_00682774(int a0, void* a1, void* a2, void* a3, void* a4) {
+extern unk_006a830c_g40e4 g_006a830c_0;
+extern char g_006a830c_1[];
+void fn_006a830c(int a0, void* a1, void* a2, void* a3, void* a4) {
     int t0;
     int v0;
-    if ((int)((&g_00682774_0)->f_0->f_70) != (int)(0)) {
-        t0 = fn_00068588((void*)((&g_00682774_0)->f_0->f_70), (int)(4), (void*)(g_00682774_1), (void*)(a1), (void*)(a2), (void*)(a3), (void*)(a4));
+    if ((int)((&g_006a830c_0)->f_0->f_70) != (int)(0)) {
+        t0 = fn_000685c8((void*)((&g_006a830c_0)->f_0->f_70), (int)(4), (void*)(g_006a830c_1), (void*)(a1), (void*)(a2), (void*)(a3), (void*)(a4));
         v0 = (int)(t0);
     } else {
-        v0 = (int)((&g_00682774_0)->f_0->f_70);
+        v0 = (int)((&g_006a830c_0)->f_0->f_70);
     }
     return;
 }
 
-struct unk_006828ac_g3d3c;
-struct unk_006828ac_g3d3c_0;
-struct unk_006828ac_g3d3c {
-    unk_006828ac_g3d3c_0* f_0;
+struct unk_006a8444_g40e4;
+struct unk_006a8444_g40e4_0;
+struct unk_006a8444_g40e4 {
+    unk_006a8444_g40e4_0* f_0;
 };
-struct unk_006828ac_g3d3c_0 {
+struct unk_006a8444_g40e4_0 {
     char pad_0[112];
     u32 f_70;
 };
-extern unk_006828ac_g3d3c g_006828ac_0;
-void fn_006828ac(int a0) {
+extern unk_006a8444_g40e4 g_006a8444_0;
+void fn_006a8444(int a0) {
     int t1;
     int v0;
-    fn_00053748((int)(a0));
-    if ((int)((&g_006828ac_0)->f_0->f_70) != (int)(0)) {
-        t1 = fn_00066ab4((void*)((&g_006828ac_0)->f_0->f_70), (int)(4));
+    fn_00053790((int)(a0));
+    if ((int)((&g_006a8444_0)->f_0->f_70) != (int)(0)) {
+        t1 = fn_00066af4((void*)((&g_006a8444_0)->f_0->f_70), (int)(4));
         v0 = (int)(t1);
     } else {
-        v0 = (int)((&g_006828ac_0)->f_0->f_70);
+        v0 = (int)((&g_006a8444_0)->f_0->f_70);
     }
     return;
 }

@@ -2,19 +2,19 @@
  * from unit CMenu_Cmn_Obj_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x007aea78, not yet decompiled. */
-static void __attribute__((noinline)) stub_007aea78(int a0, u16 a1)
+/* Placeholder for the callee at 0x00833dfc, not yet decompiled. */
+static void __attribute__((noinline)) stub_00833dfc(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x007af028, not yet decompiled. */
-static void __attribute__((noinline)) stub_007af028(int a0, u16 a1)
+/* Placeholder for the callee at 0x008343ac, not yet decompiled. */
+static void __attribute__((noinline)) stub_008343ac(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_007aeb20(void) { stub_007aea78(0, 65535); }
+void fn_00833ea4(void) { stub_00833dfc(0, 65535); }
 
-void fn_007aeb30(void) { stub_007aea78(1, 65535); }
+void fn_00833eb4(void) { stub_00833dfc(1, 65535); }
 
-void fn_007af0d0(void) { stub_007af028(0, 65535); }
+void fn_00834454(void) { stub_008343ac(0, 65535); }
 
-void fn_007af0e0(void) { stub_007af028(1, 65535); }
+void fn_00834464(void) { stub_008343ac(1, 65535); }
 

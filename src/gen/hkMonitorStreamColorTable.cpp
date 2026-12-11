@@ -4,16 +4,16 @@
 
 extern "C" {
 
-extern char g_00be9e98[];
-void* fn_00be9e98(void) { return g_00be9e98; }
+extern char g_00c90ff8[];
+void* fn_00c90ff8(void) { return g_00c90ff8; }
 
-extern char g_00bea250[];
-void fn_00bea250(void* self) { FIELD(void*, self, 0) = g_00bea250; }
+extern char g_00c913b0[];
+void fn_00c913b0(void* self) { FIELD(void*, self, 0) = g_00c913b0; }
 
-void fn_00bea390(void) {}
+void fn_00c914f0(void) {}
 
-void fn_00bea394(void) {}
+void fn_00c914f4(void) {}
 
-int fn_00bea398(void) { return 0; }
+int fn_00c914f8(void) { return 0; }
 
 }

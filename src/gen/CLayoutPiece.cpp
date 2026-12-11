@@ -4,16 +4,16 @@
 
 extern "C" {
 
-void* fn_00048db8(void* self) { return (char*)self + 340; }
+void* fn_00048e00(void* self) { return (char*)self + 340; }
 
-void fn_00049048(void* self, u16 value) { FIELD(u16, self, 188) = value; }
+void fn_00049090(void* self, u16 value) { FIELD(u16, self, 188) = value; }
 
-void fn_00049b64(void* self, u8 value) { FIELD(u8, self, 191) = value; }
+void fn_00049bac(void* self, u8 value) { FIELD(u8, self, 191) = value; }
 
-extern char g_0004a968[];
-void fn_0004a968(void* self) { FIELD(void*, self, 0) = g_0004a968; }
+extern char g_0004a9b0[];
+void fn_0004a9b0(void* self) { FIELD(void*, self, 0) = g_0004a9b0; }
 
-extern char g_0004aa78[];
-void fn_0004aa78(void* self) { FIELD(void*, self, 0) = g_0004aa78; }
+extern char g_0004aac0[];
+void fn_0004aac0(void* self) { FIELD(void*, self, 0) = g_0004aac0; }
 
 }

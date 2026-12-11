@@ -5,48 +5,48 @@
 extern "C" {
 
 
-struct unk_008fa874_a0 {
+struct unk_0099ce0c_a0 {
     u32 f_0;
     u8 f_4;
     u8 f_5;
 };
-void fn_008fa874(unk_008fa874_a0* a0) {
+void fn_0099ce0c(unk_0099ce0c_a0* a0) {
     a0->f_4 = (u8)(0);
     a0->f_0 = (u32)(0);
     a0->f_5 = (u8)(0);
 }
 
-struct unk_008fa894_a0 {
+struct unk_0099ce2c_a0 {
     u32 f_0;
     u8 f_4;
     u8 f_5;
 };
-void fn_008fa894(unk_008fa894_a0* a0) {
+void fn_0099ce2c(unk_0099ce2c_a0* a0) {
     a0->f_4 = (u8)(0);
     a0->f_0 = (u32)(0);
     a0->f_5 = (u8)(0);
 }
 
-struct unk_008fa8bc_a0 {
+struct unk_0099ce54_a0 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
 };
-void fn_008fa8bc(unk_008fa8bc_a0* a0) {
+void fn_0099ce54(unk_0099ce54_a0* a0) {
     a0->f_8 = (u32)(0);
     a0->f_4 = (u32)(0);
     a0->f_c = (u32)(0);
     a0->f_0 = (u32)(0);
 }
 
-struct unk_008fa8dc_a0 {
+struct unk_0099ce74_a0 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
 };
-void fn_008fa8dc(unk_008fa8dc_a0* a0) {
+void fn_0099ce74(unk_0099ce74_a0* a0) {
     a0->f_8 = (u32)(0);
     a0->f_4 = (u32)(0);
     a0->f_c = (u32)(0);

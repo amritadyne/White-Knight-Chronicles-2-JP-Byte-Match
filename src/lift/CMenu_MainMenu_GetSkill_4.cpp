@@ -4,17 +4,17 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_0060e1c8(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-static void __attribute__((noinline)) stub_0060f74c(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_0062d564(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_0062eae8(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 
-struct unk_0060fa04_a0 {
+struct unk_0062eda0_a0 {
     char pad_0[428];
     u16 f_1ac;
 };
-void fn_0060fa04(unk_0060fa04_a0* a0, int a1, int a2) {
+void fn_0062eda0(unk_0062eda0_a0* a0, int a1, int a2) {
     a0->f_1ac = (u16)(a1);
-    stub_0060e1c8((void*)(a0), (int)(a2));
-    stub_0060f74c((void*)(a0), (int)(a2));
+    stub_0062d564((void*)(a0), (int)(a2));
+    stub_0062eae8((void*)(a0), (int)(a2));
 }
 
 }

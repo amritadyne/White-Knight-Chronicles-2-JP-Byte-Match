@@ -2,9 +2,9 @@
 // shape, from unit IGDDSerialize_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0040923c { virtual ~gen_base_0040923c() {} };
-struct gen_0040923c : gen_base_0040923c { virtual ~gen_0040923c(); };
-gen_0040923c::~gen_0040923c() {}
+struct gen_base_0041fa84 { virtual ~gen_base_0041fa84() {} };
+struct gen_0041fa84 : gen_base_0041fa84 { virtual ~gen_0041fa84(); };
+gen_0041fa84::~gen_0041fa84() {}
 
 extern "C" {
 

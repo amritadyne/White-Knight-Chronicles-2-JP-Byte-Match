@@ -2,9 +2,9 @@
 // shape, from unit hkKdTreeCollidableRayBundleCaster_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00f37944 { virtual ~gen_base_00f37944() {} };
-struct gen_00f37944 : gen_base_00f37944 { virtual ~gen_00f37944(); };
-gen_00f37944::~gen_00f37944() {}
+struct gen_base_00fdeaa4 { virtual ~gen_base_00fdeaa4() {} };
+struct gen_00fdeaa4 : gen_base_00fdeaa4 { virtual ~gen_00fdeaa4(); };
+gen_00fdeaa4::~gen_00fdeaa4() {}
 
 extern "C" {
 

@@ -5,32 +5,32 @@
 extern "C" {
 
 
-struct unk_00d45c80_a0 {
+struct unk_00decde0_a0 {
     char pad_0[96];
     u8 f_60;
 };
-struct unk_00d45c80_a1 {
+struct unk_00decde0_a1 {
     vec f_0;
     vec f_10;
     vec f_20;
 };
-void fn_00d45c80(unk_00d45c80_a0* a0, unk_00d45c80_a1* a1) {
+void fn_00decde0(unk_00decde0_a0* a0, unk_00decde0_a1* a1) {
     a1->f_0 = FIELD(vec, (&a0->f_60), 0);
     a1->f_10 = FIELD(vec, (&a0->f_60), 16);
     a1->f_20 = FIELD(vec, (&a0->f_60), 32);
     return;
 }
 
-struct unk_00d45cac_a0 {
+struct unk_00dece0c_a0 {
     char pad_0[32];
     u8 f_20;
 };
-struct unk_00d45cac_a1 {
+struct unk_00dece0c_a1 {
     vec f_0;
     vec f_10;
     vec f_20;
 };
-void fn_00d45cac(unk_00d45cac_a0* a0, unk_00d45cac_a1* a1) {
+void fn_00dece0c(unk_00dece0c_a0* a0, unk_00dece0c_a1* a1) {
     a1->f_0 = FIELD(vec, (&a0->f_20), 0);
     a1->f_10 = FIELD(vec, (&a0->f_20), 16);
     a1->f_20 = FIELD(vec, (&a0->f_20), 32);

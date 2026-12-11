@@ -2,11 +2,11 @@
  * from unit CMenu_ChatMenu_FixedList. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00781590, not yet decompiled. */
-static void __attribute__((noinline)) stub_00781590(int a0, u16 a1)
+/* Placeholder for the callee at 0x00804d04, not yet decompiled. */
+static void __attribute__((noinline)) stub_00804d04(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00781638(void) { stub_00781590(0, 65535); }
+void fn_00804dac(void) { stub_00804d04(0, 65535); }
 
-void fn_00781648(void) { stub_00781590(1, 65535); }
+void fn_00804dbc(void) { stub_00804d04(1, 65535); }
 

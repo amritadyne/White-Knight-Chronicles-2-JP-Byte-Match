@@ -2,11 +2,11 @@
  * from unit uskCScript_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x001941a0, not yet decompiled. */
-static void __attribute__((noinline)) stub_001941a0(int a0, u16 a1)
+/* Placeholder for the callee at 0x0019a4cc, not yet decompiled. */
+static void __attribute__((noinline)) stub_0019a4cc(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00194c50(void) { stub_001941a0(0, 65535); }
+void fn_0019af7c(void) { stub_0019a4cc(0, 65535); }
 
-void fn_00194c60(void) { stub_001941a0(1, 65535); }
+void fn_0019af8c(void) { stub_0019a4cc(1, 65535); }
 

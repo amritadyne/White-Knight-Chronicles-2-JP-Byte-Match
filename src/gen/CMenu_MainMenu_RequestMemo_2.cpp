@@ -2,10 +2,15 @@
 // shape, from unit CMenu_MainMenu_RequestMemo_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0064056c { virtual ~gen_base_0064056c() {} };
-struct gen_0064056c : gen_base_0064056c { virtual ~gen_0064056c(); };
-gen_0064056c::~gen_0064056c() {}
+struct gen_base_006641dc { virtual ~gen_base_006641dc() {} };
+struct gen_006641dc : gen_base_006641dc { virtual ~gen_006641dc(); };
+gen_006641dc::~gen_006641dc() {}
 
 extern "C" {
+
+struct unk_006663f8 {
+    u32 f_0;
+};
+void fn_006663f8(unk_006663f8* self) { self->f_0 = 0; }
 
 }

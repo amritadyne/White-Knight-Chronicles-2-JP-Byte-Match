@@ -2,15 +2,13 @@
 // shape, from unit hkMemoryMeshShape. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00ccd934 { virtual ~gen_base_00ccd934() {} };
-struct gen_00ccd934 : gen_base_00ccd934 { virtual ~gen_00ccd934(); };
-gen_00ccd934::~gen_00ccd934() {}
+struct gen_base_00d74a94 { virtual ~gen_base_00d74a94() {} };
+struct gen_00d74a94 : gen_base_00d74a94 { virtual ~gen_00d74a94(); };
+gen_00d74a94::~gen_00d74a94() {}
 
 extern "C" {
 
-void fn_00ccd930(void) {}
-
-extern char g_00ccd984[];
-void* fn_00ccd984(void) { return g_00ccd984; }
+extern char g_00d74ae4[];
+void* fn_00d74ae4(void) { return g_00d74ae4; }
 
 }

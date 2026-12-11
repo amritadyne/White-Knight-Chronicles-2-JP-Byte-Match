@@ -2,9 +2,9 @@
 // shape, from unit dauDAModelPose_5. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b45e94 { virtual ~gen_base_00b45e94() {} };
-struct gen_00b45e94 : gen_base_00b45e94 { virtual ~gen_00b45e94(); };
-gen_00b45e94::~gen_00b45e94() {}
+struct gen_base_00beb7f4 { virtual ~gen_base_00beb7f4() {} };
+struct gen_00beb7f4 : gen_base_00beb7f4 { virtual ~gen_00beb7f4(); };
+gen_00beb7f4::~gen_00beb7f4() {}
 
 extern "C" {
 

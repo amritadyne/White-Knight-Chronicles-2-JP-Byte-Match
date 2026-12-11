@@ -4,13 +4,13 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_0031b198(void* p0, vector float p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_00326a20(void* p0, vector float p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 
-struct unk_0031b2f8_l;
-struct unk_0031b2f8_l {
+struct unk_00326b80_l;
+struct unk_00326b80_l {
     vec f_0;
 };
-struct unk_0031b2f8_a0 {
+struct unk_00326b80_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -93,11 +93,11 @@ struct unk_0031b2f8_a0 {
     virtual void vf79();
     virtual void vf80(void*);
 };
-u16 fn_0031b2f8(unk_0031b2f8_a0* a0) {
+u16 fn_00326b80(unk_00326b80_a0* a0) {
     int t1;
-    unk_0031b2f8_l l;
+    unk_00326b80_l l;
     a0->vf80((void*)((&l)));
-    t1 = stub_0031b198((void*)(a0), (vector float)(l.f_0));
+    t1 = stub_00326a20((void*)(a0), (vector float)(l.f_0));
     return (u16)((u16)t1);
 }
 

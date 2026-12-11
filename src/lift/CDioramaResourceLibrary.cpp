@@ -4,20 +4,20 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_00899d14(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-int fn_00b9f860(void*);
+static int __attribute__((noinline)) stub_0093ab08(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+int fn_00c469c0(void*);
 
-struct unk_00899e28_a0 {
+struct unk_0093ac1c_a0 {
     char pad_0[16];
     u8 f_10;
 };
-void* fn_00899e28(unk_00899e28_a0* a0, int a1) {
+void* fn_0093ac1c(unk_0093ac1c_a0* a0, int a1) {
     int t0;
     int t1;
     int v1;
-    t0 = stub_00899d14((void*)(a0), (int)(a1));
+    t0 = stub_0093ab08((void*)(a0), (int)(a1));
     if ((int)(FIELD(u32, (&a0->f_10), 4)) != (int)(t0)) {
-        t1 = fn_00b9f860((void*)((int)((u32)(t0) << 3) + (int)(FIELD(u32, (&a0->f_10), 0))));
+        t1 = fn_00c469c0((void*)((int)((u32)(t0) << 3) + (int)(FIELD(u32, (&a0->f_10), 0))));
         v1 = (int)(t1);
     } else {
         v1 = (int)(0);

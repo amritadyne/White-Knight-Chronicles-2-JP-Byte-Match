@@ -5,23 +5,23 @@
 extern "C" {
 
 
-struct unk_008b1cc4_a0 {
+struct unk_00952ae4_a0 {
     char pad_0[16];
     u32 f_10;
     u16 f_14;
 };
-void fn_008b1cc4(unk_008b1cc4_a0* a0, int a1, int a2) {
+void fn_00952ae4(unk_00952ae4_a0* a0, int a1, int a2) {
     a0->f_10 = (u32)(a1);
     a0->f_14 = (u16)(a2);
 }
 
-struct unk_008b1ef4_a0 {
+struct unk_00952d14_a0 {
     char pad_0[20];
     u16 f_14;
     char pad_16[2];
     u32 f_18;
 };
-void fn_008b1ef4(unk_008b1ef4_a0* a0, int a1) {
+void fn_00952d14(unk_00952d14_a0* a0, int a1) {
     int t0;
     if (*(void**)&(a0->f_18) != 0) {
         t0 = ((int (*)(u16, u16))(a0->f_18))((u16)(a0->f_14), (u16)((u16)a1));
@@ -29,13 +29,13 @@ void fn_008b1ef4(unk_008b1ef4_a0* a0, int a1) {
     a0->f_14 = (u16)(a1);
 }
 
-struct unk_008b2148_a0 {
+struct unk_00952f68_a0 {
     float f_0;
     float f_4;
     float f_8;
     u32 f_c;
 };
-void fn_008b2148(unk_008b2148_a0* a0, float f0) {
+void fn_00952f68(unk_00952f68_a0* a0, float f0) {
     a0->f_8 = f0;
     a0->f_0 = 1.0f;
     a0->f_4 = 1.0f;

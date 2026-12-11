@@ -5,7 +5,7 @@
 extern "C" {
 
 
-struct unk_0027947c_a0 {
+struct unk_00280490_a0 {
     char pad_0[3856];
     u32 f_f10;
     u32 f_f14;
@@ -14,7 +14,7 @@ struct unk_0027947c_a0 {
     char pad_f2c[32];
     float f_f4c;
 };
-void fn_0027947c(unk_0027947c_a0* a0) {
+void fn_00280490(unk_00280490_a0* a0) {
     a0->f_f4c = -1.0f;
     a0->f_f10 = (u32)(0);
     a0->f_f14 = (u32)(-1);

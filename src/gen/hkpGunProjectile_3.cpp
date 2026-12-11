@@ -2,15 +2,15 @@
 // shape, from unit hkpGunProjectile_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00e99658 { virtual void f(); char pad[4]; };
-struct gen_b1_00e99658 { virtual void f(); };
-struct gen_00e99658 : gen_b0_00e99658, gen_b1_00e99658 { virtual void f(); };
-__attribute__((section(".text.gen_00e99658"))) void gen_00e99658::f() {}
+struct gen_b0_00f407b8 { virtual void f(); char pad[4]; };
+struct gen_b1_00f407b8 { virtual void f(); };
+struct gen_00f407b8 : gen_b0_00f407b8, gen_b1_00f407b8 { virtual void f(); };
+__attribute__((section(".text.gen_00f407b8"))) void gen_00f407b8::f() {}
 
-struct gen_b0_00e9975c { virtual void f(); char pad[4]; };
-struct gen_b1_00e9975c { virtual void f(); };
-struct gen_00e9975c : gen_b0_00e9975c, gen_b1_00e9975c { virtual void f(); };
-__attribute__((section(".text.gen_00e9975c"))) void gen_00e9975c::f() {}
+struct gen_b0_00f408bc { virtual void f(); char pad[4]; };
+struct gen_b1_00f408bc { virtual void f(); };
+struct gen_00f408bc : gen_b0_00f408bc, gen_b1_00f408bc { virtual void f(); };
+__attribute__((section(".text.gen_00f408bc"))) void gen_00f408bc::f() {}
 
 extern "C" {
 

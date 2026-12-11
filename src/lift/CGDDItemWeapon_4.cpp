@@ -4,47 +4,18 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_003d3c84(void* p0, void* p1, void* p2, void* p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
-void* fn_0044ed0c(u32, void*, int);
+static void* __attribute__((noinline)) stub_003ea758(int p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
-struct unk_003d7afc_gm1398;
-struct unk_003d7afc_gm1398_0;
-struct unk_003d7afc_gm1398_0_6c;
-struct unk_003d7afc_gm1398_0_6c_8;
-struct unk_003d7afc_gm1398 {
-    unk_003d7afc_gm1398_0* f_0;
-};
-struct unk_003d7afc_gm1398_0 {
-    char pad_0[108];
-    unk_003d7afc_gm1398_0_6c* f_6c;
-};
-struct unk_003d7afc_gm1398_0_6c {
-    char pad_0[8];
-    unk_003d7afc_gm1398_0_6c_8* f_8;
-};
-struct unk_003d7afc_gm1398_0_6c_8 {
-    char pad_0[76];
-    u32 f_4c;
-};
-struct unk_003d7afc_a3 {
-    u32 f_0;
-};
-extern unk_003d7afc_gm1398 g_003d7afc_0;
-int fn_003d7afc(void* a0, void* a1, void* a2, unk_003d7afc_a3* a3) {
+int fn_003ebf70(int a0) {
     void* t0;
-    int t1;
-    int v1;
-    if ((int)(a3) != (int)(0)) {
-        a3->f_0 = (u32)(0);
-    }
-    t0 = fn_0044ed0c((u32)((&g_003d7afc_0)->f_0->f_6c->f_8->f_4c), (void*)(a1), (int)(1));
+    int v0;
+    t0 = stub_003ea758((int)(a0));
     if ((int)(t0) != (int)(0)) {
-        t1 = stub_003d3c84((void*)(a0), (void*)(t0), (void*)(a2), (void*)(a3));
-        v1 = (int)((u32)(t1) & 0xff);
+        v0 = (int)((int)FIELD(BF8, t0, 9).b5);
     } else {
-        v1 = (int)(0);
+        v0 = (int)(0);
     }
-    return (int)(v1);
+    return (int)(v0);
 }
 
 }

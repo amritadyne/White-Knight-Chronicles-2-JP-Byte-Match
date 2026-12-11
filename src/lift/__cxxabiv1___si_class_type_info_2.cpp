@@ -4,13 +4,13 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_00b17de0(void* p0, int p1, int p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+static int __attribute__((noinline)) stub_00bbbe90(void* p0, int p1, int p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
 
-struct unk_00b18150_a0 {
+struct unk_00bbc200_a0 {
     char pad_0[8];
     u32 f_8;
 };
-struct unk_00b18150_vc0 {
+struct unk_00bbc200_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -19,13 +19,13 @@ struct unk_00b18150_vc0 {
     virtual void vf5();
     virtual int vf6(int, int, int);
 };
-int fn_00b18150(unk_00b18150_a0* a0, int a1, int a2, int a3) {
+int fn_00bbc200(unk_00bbc200_a0* a0, int a1, int a2, int a3) {
     int t0;
     int t1;
     int v0;
-    t0 = stub_00b17de0((void*)(a0), (int)(a1), (int)(a2), (int)(a3));
+    t0 = stub_00bbbe90((void*)(a0), (int)(a1), (int)(a2), (int)(a3));
     if ((int)((u32)(t0) & 0xff) == (int)(0)) {
-        t1 = ((unk_00b18150_vc0*)(a0->f_8))->vf6((int)(a1), (int)(a2), (int)(a3));
+        t1 = ((unk_00bbc200_vc0*)(a0->f_8))->vf6((int)(a1), (int)(a2), (int)(a3));
         v0 = (int)((u32)(t1) & 0xff);
     } else {
         v0 = (int)(1);

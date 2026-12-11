@@ -2,33 +2,33 @@
  * from unit hkpSerializedDisplayRbTransforms. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00e7e1dc, not yet decompiled. */
-static void __attribute__((noinline)) stub_00e7e1dc(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f2533c, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f2533c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00e7e3a8, not yet decompiled. */
-static void __attribute__((noinline)) stub_00e7e3a8(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f25508, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f25508(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00e7e678, not yet decompiled. */
-static void __attribute__((noinline)) stub_00e7e678(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f257d8, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f257d8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00e7e854, not yet decompiled. */
-static void __attribute__((noinline)) stub_00e7e854(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f259b4, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f259b4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00e7eb78, not yet decompiled. */
-static void __attribute__((noinline)) stub_00e7eb78(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f25cd8, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f25cd8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00e7e328(void) { stub_00e7e1dc(1, 65535); }
+void fn_00f25488(void) { stub_00f2533c(1, 65535); }
 
-void fn_00e7e5f8(void) { stub_00e7e3a8(1, 65535); }
+void fn_00f25758(void) { stub_00f25508(1, 65535); }
 
-void fn_00e7e7d4(void) { stub_00e7e678(1, 65535); }
+void fn_00f25934(void) { stub_00f257d8(1, 65535); }
 
-void fn_00e7eaf8(void) { stub_00e7e854(1, 65535); }
+void fn_00f25c58(void) { stub_00f259b4(1, 65535); }
 
-void fn_00e7ecd4(void) { stub_00e7eb78(1, 65535); }
+void fn_00f25e34(void) { stub_00f25cd8(1, 65535); }
 

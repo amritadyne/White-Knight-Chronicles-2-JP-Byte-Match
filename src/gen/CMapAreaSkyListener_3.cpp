@@ -2,12 +2,10 @@
 // shape, from unit CMapAreaSkyListener_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-extern "C" {
+struct gen_base_00c1c980 { virtual ~gen_base_00c1c980() {} };
+struct gen_00c1c980 : gen_base_00c1c980 { virtual ~gen_00c1c980(); };
+gen_00c1c980::~gen_00c1c980() {}
 
-struct unk_002d7aac {
-    char pad_0[4];
-    u32 f_4;
-};
-void fn_002d7aac(unk_002d7aac* self) { self->f_4 = 0; }
+extern "C" {
 
 }

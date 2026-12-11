@@ -2,20 +2,20 @@
 // shape, from unit CGDDSystemStatus_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b7d300 { virtual ~gen_base_00b7d300() {} };
-struct gen_00b7d300 : gen_base_00b7d300 { virtual ~gen_00b7d300(); };
-gen_00b7d300::~gen_00b7d300() {}
+struct gen_base_00c23190 { virtual ~gen_base_00c23190() {} };
+struct gen_00c23190 : gen_base_00c23190 { virtual ~gen_00c23190(); };
+gen_00c23190::~gen_00c23190() {}
 
 extern "C" {
 
-struct unk_00b7d9b0 {
+struct unk_00c23840 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
 };
-void fn_00b7d9b0(unk_00b7d9b0* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; }
+void fn_00c23840(unk_00c23840* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; }
 
-struct unk_00b7d9c4 {
+struct unk_00c23854 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
@@ -26,9 +26,9 @@ struct unk_00b7d9c4 {
     u32 f_1c;
     u32 f_20;
 };
-void fn_00b7d9c4(unk_00b7d9c4* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; self->f_10 = 0; self->f_14 = 0; self->f_18 = 0; self->f_1c = 0; self->f_20 = 0; }
+void fn_00c23854(unk_00c23854* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; self->f_10 = 0; self->f_14 = 0; self->f_18 = 0; self->f_1c = 0; self->f_20 = 0; }
 
-struct unk_00b7d9f0 {
+struct unk_00c23880 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
@@ -36,12 +36,12 @@ struct unk_00b7d9f0 {
     u32 f_10;
     u32 f_14;
 };
-void fn_00b7d9f0(unk_00b7d9f0* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; self->f_10 = 0; self->f_14 = 0; }
+void fn_00c23880(unk_00c23880* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; self->f_10 = 0; self->f_14 = 0; }
 
-struct unk_00b7da10 {
+struct unk_00c238a0 {
     u8 f_0;
     u8 f_1;
 };
-void fn_00b7da10(unk_00b7da10* self) { self->f_0 = 0; self->f_1 = 0; }
+void fn_00c238a0(unk_00c238a0* self) { self->f_0 = 0; self->f_1 = 0; }
 
 }

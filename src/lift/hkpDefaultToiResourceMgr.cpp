@@ -5,7 +5,7 @@
 extern "C" {
 
 
-struct unk_00e4856c_a1 {
+struct unk_00eef6cc_a1 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -16,9 +16,9 @@ struct unk_00e4856c_a1 {
     virtual void vf7(void*);
     virtual void vf8(void);
 };
-extern char g_00e4856c_0[];
-void fn_00e4856c(int a0, unk_00e4856c_a1* a1) {
-    a1->vf7((void*)(g_00e4856c_0));
+extern char g_00eef6cc_0[];
+void fn_00eef6cc(int a0, unk_00eef6cc_a1* a1) {
+    a1->vf7((void*)(g_00eef6cc_0));
     a1->vf8();
 }
 

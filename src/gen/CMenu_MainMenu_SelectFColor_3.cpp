@@ -2,9 +2,9 @@
 // shape, from unit CMenu_MainMenu_SelectFColor_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00646610 { virtual ~gen_base_00646610() {} };
-struct gen_00646610 : gen_base_00646610 { virtual ~gen_00646610(); };
-gen_00646610::~gen_00646610() {}
+struct gen_base_00669de0 { virtual ~gen_base_00669de0() {} };
+struct gen_00669de0 : gen_base_00669de0 { virtual ~gen_00669de0(); };
+gen_00669de0::~gen_00669de0() {}
 
 extern "C" {
 

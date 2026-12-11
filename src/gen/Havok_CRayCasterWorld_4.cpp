@@ -2,9 +2,9 @@
 // shape, from unit Havok_CRayCasterWorld_4. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b3860c { virtual ~gen_base_00b3860c() {} };
-struct gen_00b3860c : gen_base_00b3860c { virtual ~gen_00b3860c(); };
-gen_00b3860c::~gen_00b3860c() {}
+struct gen_base_00bddf6c { virtual ~gen_base_00bddf6c() {} };
+struct gen_00bddf6c : gen_base_00bddf6c { virtual ~gen_00bddf6c(); };
+gen_00bddf6c::~gen_00bddf6c() {}
 
 extern "C" {
 

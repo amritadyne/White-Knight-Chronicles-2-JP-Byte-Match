@@ -4,23 +4,23 @@
 
 extern "C" {
 
-void fn_00dbd360(void*, int, int, int, int, int);
-void fn_00dbd960(void*, int, int, int, int, int, int);
+void fn_00e644c0(void*, int, int, int, int, int);
+void fn_00e64ac0(void*, int, int, int, int, int, int);
 
-struct unk_00dabb34_a0 {
+struct unk_00e52c94_a0 {
     char pad_0[20];
     u8 f_14;
 };
-void fn_00dabb34(unk_00dabb34_a0* a0, int a1, int a2, int a3, int a4, int a5, int a6) {
-    fn_00dbd960((void*)((&a0->f_14)), (int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5), (int)(a6));
+void fn_00e52c94(unk_00e52c94_a0* a0, int a1, int a2, int a3, int a4, int a5, int a6) {
+    fn_00e64ac0((void*)((&a0->f_14)), (int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5), (int)(a6));
 }
 
-struct unk_00dabb60_a0 {
+struct unk_00e52cc0_a0 {
     char pad_0[20];
     u8 f_14;
 };
-void fn_00dabb60(unk_00dabb60_a0* a0, int a1, int a2, int a3, int a4, int a5) {
-    fn_00dbd360((void*)((&a0->f_14)), (int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5));
+void fn_00e52cc0(unk_00e52cc0_a0* a0, int a1, int a2, int a3, int a4, int a5) {
+    fn_00e644c0((void*)((&a0->f_14)), (int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5));
 }
 
 }

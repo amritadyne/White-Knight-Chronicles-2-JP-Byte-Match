@@ -2,24 +2,24 @@
 // shape, from unit CScene_Event. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_003100e0 { virtual ~gen_base_003100e0() {} };
-struct gen_003100e0 : gen_base_003100e0 { virtual ~gen_003100e0(); };
-gen_003100e0::~gen_003100e0() {}
+struct gen_base_0031b3e4 { virtual ~gen_base_0031b3e4() {} };
+struct gen_0031b3e4 : gen_base_0031b3e4 { virtual ~gen_0031b3e4(); };
+gen_0031b3e4::~gen_0031b3e4() {}
 
 extern "C" {
 
-int fn_0030d314(void) { return 1; }
+int fn_00318618(void) { return 1; }
 
-int fn_0030d3b0(void) { return 1; }
+int fn_003186b4(void) { return 1; }
 
-u32 fn_0030d3b8(void* self) { return FIELD(u32, self, 248); }
+u32 fn_003186bc(void* self) { return FIELD(u32, self, 248); }
 
-u32 fn_0030d3c0(void* self) { return FIELD(u32, self, 248); }
+u32 fn_003186c4(void* self) { return FIELD(u32, self, 248); }
 
-u32 fn_0030d3f4(void* self) { return FIELD(u32, self, 1020); }
+u32 fn_003186f8(void* self) { return FIELD(u32, self, 1020); }
 
-void* fn_0030dc90(void* self) { return (char*)self + 1040; }
+void* fn_00318f94(void* self) { return (char*)self + 1040; }
 
-u16 fn_0030dc9c(void* self) { return FIELD(u16, self, 20); }
+u16 fn_00318fa0(void* self) { return FIELD(u16, self, 20); }
 
 }

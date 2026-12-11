@@ -4,49 +4,49 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_0089bd1c(int p0) { __asm__ volatile ("" : : "r"(p0)); }
-static void __attribute__((noinline)) stub_0089cd2c(int p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
-void fn_00b26ce0(int);
-void fn_00b26cf0(int);
-void* fn_00b26d10(u32, int, int);
+static void __attribute__((noinline)) stub_0093cb10(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_0093db20(int p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+void fn_00bcc130(int);
+void fn_00bcc140(int);
+void* fn_00bcc160(u32, int, int);
 
-void fn_0089bd6c(int a0) {
-    fn_00b26ce0((int)(a0));
+void fn_0093cb60(int a0) {
+    fn_00bcc130((int)(a0));
 }
 
-void fn_0089bd90(int a0) {
-    fn_00b26cf0((int)(a0));
-    stub_0089bd1c((int)(a0));
+void fn_0093cb84(int a0) {
+    fn_00bcc140((int)(a0));
+    stub_0093cb10((int)(a0));
 }
 
-struct unk_0089be24_gm6174;
-struct unk_0089be24_gm6174_0;
-struct unk_0089be24_gm6174_0_6c;
-struct unk_0089be24_gm6174_0_6c_8;
-struct unk_0089be24_gm6174 {
-    unk_0089be24_gm6174_0* f_0;
+struct unk_0093cc18_gm4938;
+struct unk_0093cc18_gm4938_0;
+struct unk_0093cc18_gm4938_0_6c;
+struct unk_0093cc18_gm4938_0_6c_8;
+struct unk_0093cc18_gm4938 {
+    unk_0093cc18_gm4938_0* f_0;
 };
-struct unk_0089be24_gm6174_0 {
+struct unk_0093cc18_gm4938_0 {
     char pad_0[108];
-    unk_0089be24_gm6174_0_6c* f_6c;
+    unk_0093cc18_gm4938_0_6c* f_6c;
 };
-struct unk_0089be24_gm6174_0_6c {
+struct unk_0093cc18_gm4938_0_6c {
     char pad_0[8];
-    unk_0089be24_gm6174_0_6c_8* f_8;
+    unk_0093cc18_gm4938_0_6c_8* f_8;
 };
-struct unk_0089be24_gm6174_0_6c_8 {
+struct unk_0093cc18_gm4938_0_6c_8 {
     char pad_0[76];
     u32 f_4c;
 };
-extern unk_0089be24_gm6174 g_0089be24_0;
-void* fn_0089be24(int a0) {
+extern unk_0093cc18_gm4938 g_0093cc18_0;
+void* fn_0093cc18(int a0) {
     void* t0;
-    t0 = fn_00b26d10((u32)((&g_0089be24_0)->f_0->f_6c->f_8->f_4c), (int)(a0), (int)(1));
+    t0 = fn_00bcc160((u32)((&g_0093cc18_0)->f_0->f_6c->f_8->f_4c), (int)(a0), (int)(1));
     return (void*)(t0);
 }
 
-void fn_0089cf2c(int a0, int a1) {
-    stub_0089cd2c((int)(a0), (int)(a1), (int)(0));
+void fn_0093dd20(int a0, int a1) {
+    stub_0093db20((int)(a0), (int)(a1), (int)(0));
 }
 
 }

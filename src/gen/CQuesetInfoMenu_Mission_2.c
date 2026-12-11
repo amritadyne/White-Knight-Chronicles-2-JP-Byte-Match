@@ -2,11 +2,11 @@
  * from unit CQuesetInfoMenu_Mission_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0083d924, not yet decompiled. */
-static void __attribute__((noinline)) stub_0083d924(int a0, u16 a1)
+/* Placeholder for the callee at 0x008d9ad4, not yet decompiled. */
+static void __attribute__((noinline)) stub_008d9ad4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0083d9cc(void) { stub_0083d924(0, 65535); }
+void fn_008d9b7c(void) { stub_008d9ad4(0, 65535); }
 
-void fn_0083d9dc(void) { stub_0083d924(1, 65535); }
+void fn_008d9b8c(void) { stub_008d9ad4(1, 65535); }
 

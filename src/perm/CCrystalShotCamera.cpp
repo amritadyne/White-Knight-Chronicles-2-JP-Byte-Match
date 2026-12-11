@@ -5,12 +5,12 @@
 extern "C" {
 
 
-struct unk_0051db50_a0 {
+struct unk_0053a6a8_a0 {
     char pad_0[348];
     float f_15c;
     float f_160;
 };
-void fn_0051db50(unk_0051db50_a0* a0, int a1) {
+void fn_0053a6a8(unk_0053a6a8_a0* a0, int a1) {
     if (!((int)(a1) == (int)(0))) {
     } else {
         a0->f_15c = 26.0f;
@@ -24,7 +24,7 @@ void fn_0051db50(unk_0051db50_a0* a0, int a1) {
     a0->f_160 = 210.0f;
 }
 
-struct unk_0051db88_a0 {
+struct unk_0053a6e0_a0 {
     char pad_0[400];
     u32 f_190;
     u32 f_194;
@@ -33,13 +33,13 @@ struct unk_0051db88_a0 {
     float f_1a0;
     float f_1a4;
 };
-struct unk_0051db88_a1 {
+struct unk_0053a6e0_a1 {
     float f_0;
     float f_4;
     float f_8;
     float f_c;
 };
-void fn_0051db88(unk_0051db88_a0* a0, unk_0051db88_a1* a1) {
+void fn_0053a6e0(unk_0053a6e0_a0* a0, unk_0053a6e0_a1* a1) {
     a0->f_198 = a1->f_0;
     a0->f_19c = a1->f_4;
     a0->f_1a0 = a1->f_8;

@@ -2,19 +2,19 @@
  * from unit CET_SeqCmd_SetOffSetPos_3. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x009082cc, not yet decompiled. */
-static void __attribute__((noinline)) stub_009082cc(int a0, u16 a1)
+/* Placeholder for the callee at 0x009aa864, not yet decompiled. */
+static void __attribute__((noinline)) stub_009aa864(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x009084d0, not yet decompiled. */
-static void __attribute__((noinline)) stub_009084d0(int a0, u16 a1)
+/* Placeholder for the callee at 0x009aaa68, not yet decompiled. */
+static void __attribute__((noinline)) stub_009aaa68(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00908374(void) { stub_009082cc(0, 65535); }
+void fn_009aa90c(void) { stub_009aa864(0, 65535); }
 
-void fn_00908384(void) { stub_009082cc(1, 65535); }
+void fn_009aa91c(void) { stub_009aa864(1, 65535); }
 
-void fn_00908578(void) { stub_009084d0(0, 65535); }
+void fn_009aab10(void) { stub_009aaa68(0, 65535); }
 
-void fn_00908588(void) { stub_009084d0(1, 65535); }
+void fn_009aab20(void) { stub_009aaa68(1, 65535); }
 

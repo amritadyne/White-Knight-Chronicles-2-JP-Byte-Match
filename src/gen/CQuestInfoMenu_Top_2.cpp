@@ -2,9 +2,9 @@
 // shape, from unit CQuestInfoMenu_Top_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0083e718 { virtual ~gen_base_0083e718() {} };
-struct gen_0083e718 : gen_base_0083e718 { virtual ~gen_0083e718(); };
-gen_0083e718::~gen_0083e718() {}
+struct gen_base_008da8c8 { virtual ~gen_base_008da8c8() {} };
+struct gen_008da8c8 : gen_base_008da8c8 { virtual ~gen_008da8c8(); };
+gen_008da8c8::~gen_008da8c8() {}
 
 extern "C" {
 

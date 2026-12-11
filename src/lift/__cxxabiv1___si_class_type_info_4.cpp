@@ -4,34 +4,34 @@
 
 extern "C" {
 
-void* fn_00b193f0(void);
+void* fn_00bbd4a0(void);
 
-int fn_00b18fb8(void) {
+int fn_00bbd068(void) {
     void* t0;
-    t0 = fn_00b193f0();
+    t0 = fn_00bbd4a0();
     return (int)((int)((u32)(-__builtin_abs((int)(FIELD(u32, t0, 4)))) >> 31));
 }
 
-struct unk_00b1954c_l;
-struct unk_00b1954c_l {
+struct unk_00bbd5fc_l;
+struct unk_00bbd5fc_l {
     u32 f_0;
 };
-struct unk_00b1954c_a0 {
+struct unk_00bbd5fc_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
     virtual void vf3();
     virtual int vf4(void*, void*, int);
 };
-struct unk_00b1954c_a1 {
+struct unk_00bbd5fc_a1 {
     virtual void vf0();
     virtual void vf1();
     virtual int vf2(void);
 };
-int fn_00b1954c(unk_00b1954c_a0* a0, unk_00b1954c_a1* a1, void* a2) {
+int fn_00bbd5fc(unk_00bbd5fc_a0* a0, unk_00bbd5fc_a1* a1, void* a2) {
     int t0;
     int t1;
-    unk_00b1954c_l l;
+    unk_00bbd5fc_l l;
     int v1;
     l.f_0 = (u32)(FIELD(u32, a2, 0));
     t0 = a1->vf2();

@@ -2,11 +2,11 @@
  * from unit CMenu_GeoNet_Adventure_Diary_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x007104f4, not yet decompiled. */
-static void __attribute__((noinline)) stub_007104f4(int a0, u16 a1)
+/* Placeholder for the callee at 0x00745ca4, not yet decompiled. */
+static void __attribute__((noinline)) stub_00745ca4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00710850(void) { stub_007104f4(0, 65535); }
+void fn_00746078(void) { stub_00745ca4(0, 65535); }
 
-void fn_00710860(void) { stub_007104f4(1, 65535); }
+void fn_00746088(void) { stub_00745ca4(1, 65535); }
 

@@ -2,9 +2,9 @@
 // shape, from unit MX_mxRVertexProgram_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00bde250 { virtual ~gen_base_00bde250() {} };
-struct gen_00bde250 : gen_base_00bde250 { virtual ~gen_00bde250(); };
-gen_00bde250::~gen_00bde250() {}
+struct gen_base_00c853b0 { virtual ~gen_base_00c853b0() {} };
+struct gen_00c853b0 : gen_base_00c853b0 { virtual ~gen_00c853b0(); };
+gen_00c853b0::~gen_00c853b0() {}
 
 extern "C" {
 

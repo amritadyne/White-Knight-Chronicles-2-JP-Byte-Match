@@ -2,11 +2,11 @@
  * from unit smeRenTexAnime. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x001a4d74, not yet decompiled. */
-static void __attribute__((noinline)) stub_001a4d74(int a0, u16 a1)
+/* Placeholder for the callee at 0x001ab0a0, not yet decompiled. */
+static void __attribute__((noinline)) stub_001ab0a0(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_001a4ea4(void) { stub_001a4d74(0, 65535); }
+void fn_001ab1d0(void) { stub_001ab0a0(0, 65535); }
 
-void fn_001a4eb4(void) { stub_001a4d74(1, 65535); }
+void fn_001ab1e0(void) { stub_001ab0a0(1, 65535); }
 

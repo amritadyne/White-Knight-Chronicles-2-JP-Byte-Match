@@ -2,9 +2,9 @@
 // shape, from unit CMapCmdBuffInternal_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b75658 { virtual ~gen_base_00b75658() {} };
-struct gen_00b75658 : gen_base_00b75658 { virtual ~gen_00b75658(); };
-gen_00b75658::~gen_00b75658() {}
+struct gen_base_00c1ac94 { virtual ~gen_base_00c1ac94() {} };
+struct gen_00c1ac94 : gen_base_00c1ac94 { virtual ~gen_00c1ac94(); };
+gen_00c1ac94::~gen_00c1ac94() {}
 
 extern "C" {
 

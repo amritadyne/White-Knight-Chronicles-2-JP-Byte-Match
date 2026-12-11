@@ -4,6 +4,6 @@
 
 extern "C" {
 
-void* fn_00d3fc90(void* self) { return (char*)self + 16; }
+void* fn_00de6df0(void* self) { return (char*)self + 16; }
 
 }

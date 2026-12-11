@@ -2,22 +2,18 @@
 // shape, from unit CMenu_BaseLoadWindow. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_007539c0 { virtual ~gen_base_007539c0() {} };
-struct gen_007539c0 : gen_base_007539c0 { virtual ~gen_007539c0(); };
-gen_007539c0::~gen_007539c0() {}
-
 extern "C" {
 
-int fn_00753514(void) { return 1; }
+int fn_007d53c0(void) { return 1; }
 
-int fn_0075351c(void* self, void* other) { FIELD(u8, other, 0) = 0; return 1; }
+int fn_007d53c8(void* self, void* other) { FIELD(u8, other, 0) = 0; return 1; }
 
-void* fn_0075352c(void* self) { return (char*)self + 40; }
+void* fn_007d53d8(void* self) { return (char*)self + 40; }
 
-int fn_00753538(void) { return 1; }
+int fn_007d53e4(void) { return 1; }
 
-int fn_00753540(void) { return 1; }
+int fn_007d53ec(void) { return 1; }
 
-int fn_00753548(void) { return 1; }
+int fn_007d53f4(void) { return 1; }
 
 }

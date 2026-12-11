@@ -2,9 +2,9 @@
 // shape, from unit CMenu_Shop_CoreCustomize_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_007c2064 { virtual ~gen_base_007c2064() {} };
-struct gen_007c2064 : gen_base_007c2064 { virtual ~gen_007c2064(); };
-gen_007c2064::~gen_007c2064() {}
+struct gen_base_0084a8c4 { virtual ~gen_base_0084a8c4() {} };
+struct gen_0084a8c4 : gen_base_0084a8c4 { virtual ~gen_0084a8c4(); };
+gen_0084a8c4::~gen_0084a8c4() {}
 
 extern "C" {
 

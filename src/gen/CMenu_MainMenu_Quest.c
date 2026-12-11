@@ -2,11 +2,11 @@
  * from unit CMenu_MainMenu_Quest. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0063c964, not yet decompiled. */
-static void __attribute__((noinline)) stub_0063c964(int a0, u16 a1)
+/* Placeholder for the callee at 0x0065fe3c, not yet decompiled. */
+static void __attribute__((noinline)) stub_0065fe3c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0063ca0c(void) { stub_0063c964(0, 65535); }
+void fn_0065fee4(void) { stub_0065fe3c(0, 65535); }
 
-void fn_0063ca1c(void) { stub_0063c964(1, 65535); }
+void fn_0065fef4(void) { stub_0065fe3c(1, 65535); }
 

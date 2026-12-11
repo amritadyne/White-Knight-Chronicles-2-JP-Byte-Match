@@ -2,9 +2,9 @@
 // shape, from unit CGDDPlaySaveData_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00b7d210 { virtual ~gen_base_00b7d210() {} };
-struct gen_00b7d210 : gen_base_00b7d210 { virtual ~gen_00b7d210(); };
-gen_00b7d210::~gen_00b7d210() {}
+struct gen_base_00c230a0 { virtual ~gen_base_00c230a0() {} };
+struct gen_00c230a0 : gen_base_00c230a0 { virtual ~gen_00c230a0(); };
+gen_00c230a0::~gen_00c230a0() {}
 
 extern "C" {
 

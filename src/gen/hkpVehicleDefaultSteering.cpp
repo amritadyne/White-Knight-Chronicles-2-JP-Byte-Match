@@ -2,13 +2,13 @@
 // shape, from unit hkpVehicleDefaultSteering. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00e9ec58 { virtual ~gen_base_00e9ec58() {} };
-struct gen_00e9ec58 : gen_base_00e9ec58 { virtual ~gen_00e9ec58(); };
-gen_00e9ec58::~gen_00e9ec58() {}
+struct gen_base_00f45db8 { virtual ~gen_base_00f45db8() {} };
+struct gen_00f45db8 : gen_base_00f45db8 { virtual ~gen_00f45db8(); };
+gen_00f45db8::~gen_00f45db8() {}
 
 extern "C" {
 
-extern char g_00e9eca8[];
-void* fn_00e9eca8(void) { return g_00e9eca8; }
+extern char g_00f45e08[];
+void* fn_00f45e08(void) { return g_00f45e08; }
 
 }

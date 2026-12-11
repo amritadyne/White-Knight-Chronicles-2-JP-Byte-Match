@@ -2,11 +2,11 @@
  * from unit meICtrlMotFrameAnime. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00ac8f3c, not yet decompiled. */
-static void __attribute__((noinline)) stub_00ac8f3c(int a0, u16 a1)
+/* Placeholder for the callee at 0x00b6cfec, not yet decompiled. */
+static void __attribute__((noinline)) stub_00b6cfec(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00ac8fe4(void) { stub_00ac8f3c(0, 65535); }
+void fn_00b6d094(void) { stub_00b6cfec(0, 65535); }
 
-void fn_00ac8ff4(void) { stub_00ac8f3c(1, 65535); }
+void fn_00b6d0a4(void) { stub_00b6cfec(1, 65535); }
 

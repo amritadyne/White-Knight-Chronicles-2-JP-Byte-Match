@@ -2,12 +2,12 @@
 // shape, from unit hkpKdTreeWorldLinearCaster_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00f37950 { virtual ~gen_base_00f37950() {} };
-struct gen_00f37950 : gen_base_00f37950 { virtual ~gen_00f37950(); };
-gen_00f37950::~gen_00f37950() {}
+struct gen_base_00fdeab0 { virtual ~gen_base_00fdeab0() {} };
+struct gen_00fdeab0 : gen_base_00fdeab0 { virtual ~gen_00fdeab0(); };
+gen_00fdeab0::~gen_00fdeab0() {}
 
 extern "C" {
 
-float fn_00f37b10(void* self) { return FIELD(float, FIELD(void*, self, 12), 4); }
+float fn_00fdec70(void* self) { return FIELD(float, FIELD(void*, self, 12), 4); }
 
 }

@@ -5,41 +5,41 @@
 extern "C" {
 
 
-struct unk_00db9620_a2 {
+struct unk_00e60780_a2 {
     u32 f_0;
     u32 f_4;
 };
-void fn_00db9620(int a0, int a1, unk_00db9620_a2* a2) {
+void fn_00e60780(int a0, int a1, unk_00e60780_a2* a2) {
     a2->f_4 = (u32)(3);
     a2->f_0 = (u32)(28);
 }
 
-struct unk_00db964c_a0 {
+struct unk_00e607ac_a0 {
     char pad_0[80];
     u8 f_50;
 };
-struct unk_00db964c_a1 {
+struct unk_00e607ac_a1 {
     vec f_0;
     vec f_10;
     vec f_20;
 };
-void fn_00db964c(unk_00db964c_a0* a0, unk_00db964c_a1* a1) {
+void fn_00e607ac(unk_00e607ac_a0* a0, unk_00e607ac_a1* a1) {
     a1->f_0 = FIELD(vec, (&a0->f_50), 0);
     a1->f_10 = FIELD(vec, (&a0->f_50), 16);
     a1->f_20 = FIELD(vec, (&a0->f_50), 32);
     return;
 }
 
-struct unk_00db97b0_a0 {
+struct unk_00e60910_a0 {
     char pad_0[32];
     u8 f_20;
 };
-struct unk_00db97b0_a1 {
+struct unk_00e60910_a1 {
     vec f_0;
     vec f_10;
     vec f_20;
 };
-void fn_00db97b0(unk_00db97b0_a0* a0, unk_00db97b0_a1* a1) {
+void fn_00e60910(unk_00e60910_a0* a0, unk_00e60910_a1* a1) {
     a1->f_0 = FIELD(vec, (&a0->f_20), 0);
     a1->f_10 = FIELD(vec, (&a0->f_20), 16);
     a1->f_20 = FIELD(vec, (&a0->f_20), 32);

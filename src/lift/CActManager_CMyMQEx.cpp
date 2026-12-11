@@ -5,7 +5,7 @@
 extern "C" {
 
 
-int fn_00231f48(int a0) {
+int fn_00238514(int a0) {
     if ((int)(a0) != (int)(1625653650)) {
         if ((int)(a0) != (int)(595295656)) {
             return (int)((int)((u32)(__builtin_abs((int)((u32)(a0) ^ (u32)(3128044562))) + -1) >> 31));

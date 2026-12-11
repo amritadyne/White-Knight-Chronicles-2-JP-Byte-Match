@@ -4,22 +4,22 @@
 
 extern "C" {
 
-void* fn_002dcd48(u32);
-void fn_00309e20(void*, int, void*);
-int fn_00315368(void*);
-int fn_00315374(void*);
+void* fn_002e4124(u32);
+void fn_00315124(void*, int, void*);
+int fn_0032066c(void*);
+int fn_00320678(void*);
 
-struct unk_0031f878_a0 {
+struct unk_0032b254_a0 {
     char pad_0[4];
     u32 f_4;
 };
-void* fn_0031f878(unk_0031f878_a0* a0) {
+void* fn_0032b254(unk_0032b254_a0* a0) {
     void* t0;
     int t1;
     int v0;
-    t0 = fn_002dcd48((u32)(a0->f_4));
+    t0 = fn_002e4124((u32)(a0->f_4));
     if ((int)(t0) != (int)(0)) {
-        t1 = fn_00315374((void*)(t0));
+        t1 = fn_00320678((void*)(t0));
         v0 = (int)(t1);
     } else {
         v0 = (int)(0);
@@ -27,17 +27,17 @@ void* fn_0031f878(unk_0031f878_a0* a0) {
     return (void*)(v0);
 }
 
-struct unk_0031f8c0_a0 {
+struct unk_0032b29c_a0 {
     char pad_0[4];
     u32 f_4;
 };
-void* fn_0031f8c0(unk_0031f8c0_a0* a0) {
+void* fn_0032b29c(unk_0032b29c_a0* a0) {
     void* t0;
     int t1;
     int v0;
-    t0 = fn_002dcd48((u32)(a0->f_4));
+    t0 = fn_002e4124((u32)(a0->f_4));
     if ((int)(t0) != (int)(0)) {
-        t1 = fn_00315368((void*)(t0));
+        t1 = fn_0032066c((void*)(t0));
         v0 = (int)(t1);
     } else {
         v0 = (int)(0);
@@ -45,24 +45,24 @@ void* fn_0031f8c0(unk_0031f8c0_a0* a0) {
     return (void*)(v0);
 }
 
-struct unk_0031f9f0_a0 {
+struct unk_0032b3cc_a0 {
     void* f_0;
 };
-extern char g_0031f9f0_0[];
-extern char g_0031f9f0_1[];
-void fn_0031f9f0(unk_0031f9f0_a0* a0, int a1) {
-    fn_00309e20((void*)(a0), (int)(a1), (void*)(g_0031f9f0_0));
-    a0->f_0 = (void*)(g_0031f9f0_1);
+extern char g_0032b3cc_0[];
+extern char g_0032b3cc_1[];
+void fn_0032b3cc(unk_0032b3cc_a0* a0, int a1) {
+    fn_00315124((void*)(a0), (int)(a1), (void*)(g_0032b3cc_0));
+    a0->f_0 = (void*)(g_0032b3cc_1);
 }
 
-struct unk_0031fa2c_a0 {
+struct unk_0032b408_a0 {
     void* f_0;
 };
-extern char g_0031fa2c_0[];
-extern char g_0031fa2c_1[];
-void fn_0031fa2c(unk_0031fa2c_a0* a0, int a1) {
-    fn_00309e20((void*)(a0), (int)(a1), (void*)(g_0031fa2c_0));
-    a0->f_0 = (void*)(g_0031fa2c_1);
+extern char g_0032b408_0[];
+extern char g_0032b408_1[];
+void fn_0032b408(unk_0032b408_a0* a0, int a1) {
+    fn_00315124((void*)(a0), (int)(a1), (void*)(g_0032b408_0));
+    a0->f_0 = (void*)(g_0032b408_1);
 }
 
 }

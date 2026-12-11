@@ -5,7 +5,7 @@
 extern "C" {
 
 
-struct unk_00384418_a0 {
+struct unk_00396e08_a0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -279,11 +279,12 @@ struct unk_00384418_a0 {
     virtual void vf270();
     virtual void vf271();
     virtual void vf272();
-    virtual int vf273(void);
+    virtual void vf273();
+    virtual int vf274(void);
     char pad_4[4080];
     u32 f_ff4;
 };
-struct unk_00384418_vc1 {
+struct unk_00396e08_vc1 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -292,11 +293,11 @@ struct unk_00384418_vc1 {
     virtual void vf5();
     virtual int vf6(void);
 };
-void fn_00384418(unk_00384418_a0* a0) {
+void fn_00396e08(unk_00396e08_a0* a0) {
     int t0;
     void* t1;
     int t2;
-    t0 = a0->vf273();
+    t0 = a0->vf274();
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         return;
     }
@@ -304,27 +305,9 @@ void fn_00384418(unk_00384418_a0* a0) {
     if ((int)(t1) == (int)(0)) {
         return;
     }
-    t2 = ((unk_00384418_vc1*)(t1))->vf6();
+    t2 = ((unk_00396e08_vc1*)(t1))->vf6();
     a0->f_ff4 = (u32)(t2);
     return;
-}
-
-struct unk_00384598_a0 {
-    char pad_0[4096];
-    u8 f_1000;
-    char pad_1001[31];
-    void* f_1020;
-    void* f_1024;
-    void* f_1028;
-    char pad_102c[4];
-    u8 f_1030;
-};
-extern char g_00384598_0[];
-void fn_00384598(unk_00384598_a0* a0) {
-    a0->f_1030 = (u8)(2);
-    a0->f_1020 = (void*)((&a0->f_1000));
-    a0->f_1024 = (void*)((&a0->f_1000));
-    a0->f_1028 = (void*)(g_00384598_0);
 }
 
 }

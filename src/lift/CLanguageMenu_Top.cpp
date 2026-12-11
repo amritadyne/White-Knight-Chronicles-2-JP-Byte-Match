@@ -5,18 +5,18 @@
 extern "C" {
 
 
-struct unk_00854144_a0_28;
-struct unk_00854144_a0_28 {
-    char pad_0[3964];
-    u8 f_f7c;
+struct unk_008f442c_a0_28;
+struct unk_008f442c_a0_28 {
+    char pad_0[4348];
+    u8 f_10fc;
 };
-struct unk_00854144_a0 {
+struct unk_008f442c_a0 {
     char pad_0[40];
-    unk_00854144_a0_28* f_28;
+    unk_008f442c_a0_28* f_28;
 };
-int fn_00854144(unk_00854144_a0* a0, int a1, int a2) {
+int fn_008f442c(unk_008f442c_a0* a0, int a1, int a2) {
     if ((int)(a2) != (int)(0)) {
-        a0->f_28->f_f7c = (u8)(1);
+        a0->f_28->f_10fc = (u8)(1);
     }
     return (int)(1);
 }

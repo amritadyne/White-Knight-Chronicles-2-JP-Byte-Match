@@ -5,7 +5,7 @@
 extern "C" {
 
 
-int fn_00be9cd8(int a0, int a1) {
+int fn_00c90e38(int a0, int a1) {
     int v0;
     if (!((int)(a1) <= (int)(16))) {
         v0 = (int)(((u32)(a1 + 15) & 0xfffffff0) + 16);
@@ -15,12 +15,12 @@ int fn_00be9cd8(int a0, int a1) {
     return (int)(v0);
 }
 
-struct unk_00be9dc0_a0 {
+struct unk_00c90f20_a0 {
     u8 f_0;
 };
-unk_00be9dc0_a0 fn_00be9dc0(void) {
-    unk_00be9dc0_a0 r_;
-    unk_00be9dc0_a0* a0 = &r_;
+unk_00c90f20_a0 fn_00c90f20(void) {
+    unk_00c90f20_a0 r_;
+    unk_00c90f20_a0* a0 = &r_;
     a0->f_0 = (u8)(1);
     return r_;
 }

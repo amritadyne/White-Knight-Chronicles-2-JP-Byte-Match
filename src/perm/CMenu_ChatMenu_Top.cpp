@@ -4,41 +4,41 @@
 
 extern "C" {
 
-int fn_0077f868(void*);
-int fn_00780328(void*, void*);
-int fn_0078a4c4(void*);
-int fn_0078ab20(void*, void*);
+int fn_00802fdc(void*);
+int fn_00803a9c(void*, void*);
+int fn_0080dc40(void*);
+int fn_0080e29c(void*, void*);
 
-struct unk_00780f88_a0 {
+struct unk_008046fc_a0 {
     char pad_0[4];
     u32 f_4;
     u32 f_8;
 };
-int fn_00780f88(unk_00780f88_a0* a0) {
+int fn_008046fc(unk_008046fc_a0* a0) {
     int t0;
     int t1;
     if (*(void**)&(a0->f_4) != 0) {
-        t0 = fn_0077f868((void*)(a0->f_4));
+        t0 = fn_00802fdc((void*)(a0->f_4));
     }
     if ((int)(a0->f_8) != (int)(0)) {
-        t1 = fn_0078a4c4((void*)(a0->f_8));
+        t1 = fn_0080dc40((void*)(a0->f_8));
     }
     return (int)(1);
 }
 
-struct unk_00780fe4_a0 {
+struct unk_00804758_a0 {
     char pad_0[4];
     u32 f_4;
     u32 f_8;
 };
-int fn_00780fe4(unk_00780fe4_a0* a0, void* a1) {
+int fn_00804758(unk_00804758_a0* a0, void* a1) {
     int t0;
     int t1;
     if (*(void**)&(a0->f_4) != 0) {
-        t0 = fn_00780328((void*)(a0->f_4), (void*)(a1));
+        t0 = fn_00803a9c((void*)(a0->f_4), (void*)(a1));
     }
     if ((int)(a0->f_8) != (int)(0)) {
-        t1 = fn_0078ab20((void*)(a0->f_8), (void*)(a1));
+        t1 = fn_0080e29c((void*)(a0->f_8), (void*)(a1));
     }
     return (int)(1);
 }

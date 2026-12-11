@@ -4,25 +4,25 @@
 
 extern "C" {
 
-extern char g_005b0014[];
-void* fn_005b0014(void) { return g_005b0014; }
+extern char g_005cd00c[];
+void* fn_005cd00c(void) { return g_005cd00c; }
 
-struct unk_005b0168 {
+struct unk_005cd160 {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
     u32 f_10;
 };
-void fn_005b0168(unk_005b0168* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; self->f_10 = 0; }
+void fn_005cd160(unk_005cd160* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; self->f_10 = 0; }
 
-struct unk_005b0184 {
+struct unk_005cd17c {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     u32 f_c;
     u32 f_10;
 };
-void fn_005b0184(unk_005b0184* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; self->f_10 = 0; }
+void fn_005cd17c(unk_005cd17c* self) { self->f_0 = 0; self->f_4 = 0; self->f_8 = 0; self->f_c = 0; self->f_10 = 0; }
 
 }

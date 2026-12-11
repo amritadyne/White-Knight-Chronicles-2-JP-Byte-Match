@@ -5,52 +5,52 @@
 extern "C" {
 
 
-struct unk_00b45f78_a0 {
+struct unk_00beb8d8_a0 {
     u32 f_0;
 };
-int fn_00b45f78(unk_00b45f78_a0* a0) {
+int fn_00beb8d8(unk_00beb8d8_a0* a0) {
     return (int)((int)((u32)(-__builtin_abs((int)(a0->f_0))) >> 31));
 }
 
-struct unk_00b46054_a0 {
+struct unk_00beb9b4_a0 {
     u32 f_0;
 };
-int fn_00b46054(unk_00b46054_a0* a0) {
+int fn_00beb9b4(unk_00beb9b4_a0* a0) {
     return (int)((int)((u32)(-__builtin_abs((int)(a0->f_0))) >> 31));
 }
 
-struct unk_00b46070_a0 {
+struct unk_00beb9d0_a0 {
     u32 f_0;
 };
-int fn_00b46070(unk_00b46070_a0* a0) {
+int fn_00beb9d0(unk_00beb9d0_a0* a0) {
     return (int)((int)((u32)(__builtin_abs((int)(a0->f_0)) + -1) >> 31));
 }
 
-struct unk_00b46090_a0 {
+struct unk_00beb9f0_a0 {
     u32 f_0;
 };
-int fn_00b46090(unk_00b46090_a0* a0) {
+int fn_00beb9f0(unk_00beb9f0_a0* a0) {
     return (int)((int)((u32)(__builtin_abs((int)(a0->f_0)) + -1) >> 31));
 }
 
-struct unk_00b460b0_a0 {
+struct unk_00beba10_a0 {
     u32 f_0;
 };
-int fn_00b460b0(unk_00b460b0_a0* a0) {
+int fn_00beba10(unk_00beba10_a0* a0) {
     return (int)((int)((u32)(-__builtin_abs((int)(a0->f_0))) >> 31));
 }
 
-struct unk_00b460cc_a0 {
+struct unk_00beba2c_a0 {
     u32 f_0;
 };
-int fn_00b460cc(unk_00b460cc_a0* a0) {
+int fn_00beba2c(unk_00beba2c_a0* a0) {
     return (int)((int)((u32)(__builtin_abs((int)(a0->f_0)) + -1) >> 31));
 }
 
-struct unk_00b460ec_a0 {
+struct unk_00beba4c_a0 {
     u32 f_0;
 };
-int fn_00b460ec(unk_00b460ec_a0* a0) {
+int fn_00beba4c(unk_00beba4c_a0* a0) {
     return (int)((int)((u32)(__builtin_abs((int)(a0->f_0)) + -1) >> 31));
 }
 

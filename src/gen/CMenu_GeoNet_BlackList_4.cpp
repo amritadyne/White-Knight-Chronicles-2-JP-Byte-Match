@@ -2,9 +2,9 @@
 // shape, from unit CMenu_GeoNet_BlackList_4. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_006bd410 { virtual ~gen_base_006bd410() {} };
-struct gen_006bd410 : gen_base_006bd410 { virtual ~gen_006bd410(); };
-gen_006bd410::~gen_006bd410() {}
+struct gen_base_006ef5e4 { virtual ~gen_base_006ef5e4() {} };
+struct gen_006ef5e4 : gen_base_006ef5e4 { virtual ~gen_006ef5e4(); };
+gen_006ef5e4::~gen_006ef5e4() {}
 
 extern "C" {
 

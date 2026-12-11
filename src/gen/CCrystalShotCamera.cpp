@@ -4,13 +4,13 @@
 
 extern "C" {
 
-void fn_0051dbbc(void* self, u8 value) { FIELD(u8, self, 433) = value; }
+void fn_0053a714(void* self, u8 value) { FIELD(u8, self, 433) = value; }
 
-struct unk_0051dbc4 {
+struct unk_0053a71c {
     char pad_0[436];
     u32 f_1b4;
     u32 f_1b8;
 };
-void fn_0051dbc4(unk_0051dbc4* self) { self->f_1b4 = 0; self->f_1b8 = 0; }
+void fn_0053a71c(unk_0053a71c* self) { self->f_1b4 = 0; self->f_1b8 = 0; }
 
 }

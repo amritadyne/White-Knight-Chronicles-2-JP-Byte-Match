@@ -4,22 +4,22 @@
 
 extern "C" {
 
-int fn_00685da4(u32);
+int fn_006abce0(u32);
 
-struct unk_00716408_a0 {
-    char pad_0[216];
-    u32 f_d8;
+struct unk_0074c40c_a0 {
+    char pad_0[224];
+    u32 f_e0;
 };
-struct unk_00716408_a1 {
+struct unk_0074c40c_a1 {
     u8 f_0;
 };
-int fn_00716408(unk_00716408_a0* a0, unk_00716408_a1* a1) {
+int fn_0074c40c(unk_0074c40c_a0* a0, unk_0074c40c_a1* a1) {
     int t0;
-    if ((int)(FIELD(u32, (int)(a0) + 393216, 18708)) != (int)(0)) {
+    if ((int)(FIELD(u32, (int)(a0) + 393216, 18728)) != (int)(0)) {
         a1->f_0 = (u8)(1);
         return (int)(1);
     }
-    t0 = fn_00685da4((u32)(a0->f_d8));
+    t0 = fn_006abce0((u32)(a0->f_e0));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         a1->f_0 = (u8)(1);
         return (int)(1);

@@ -8,7 +8,7 @@ static void* __attribute__((noinline)) stub_0001416c(int p0, int p1) { void* r; 
 static void* __attribute__((noinline)) stub_000142ac(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void* __attribute__((noinline)) stub_000145d8(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void* __attribute__((noinline)) stub_000147c4(int p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
-int fn_00b1ee30(void*, void*, int);
+int fn_00bc2ee0(void*, void*, int);
 
 int fn_000141bc(int a0, int a1, void* a2) {
     void* t0;
@@ -16,7 +16,7 @@ int fn_000141bc(int a0, int a1, void* a2) {
     int v0;
     t0 = stub_0001416c((int)(a0), (int)(a1));
     if ((int)(t0) != (int)(0)) {
-        t1 = fn_00b1ee30((void*)(a2), (void*)(t0), (int)(584));
+        t1 = fn_00bc2ee0((void*)(a2), (void*)(t0), (int)(584));
         v0 = (int)(1);
     } else {
         v0 = (int)(0);
@@ -46,7 +46,7 @@ int fn_000142fc(int a0, int a1, void* a2) {
     int v0;
     t0 = stub_000142ac((int)(a0), (int)(a1));
     if ((int)(t0) != (int)(0)) {
-        t1 = fn_00b1ee30((void*)(a2), (void*)(t0), (int)(888));
+        t1 = fn_00bc2ee0((void*)(a2), (void*)(t0), (int)(888));
         v0 = (int)(1);
     } else {
         v0 = (int)(0);
@@ -60,7 +60,7 @@ int fn_00014640(int a0, void* a1, int a2) {
     int v0;
     t0 = stub_000145d8((int)(a0), (int)(a2));
     if ((int)(t0) != (int)(0)) {
-        t1 = fn_00b1ee30((void*)(a1), (void*)(t0), (int)(80));
+        t1 = fn_00bc2ee0((void*)(a1), (void*)(t0), (int)(80));
         v0 = (int)(1);
     } else {
         v0 = (int)(0);

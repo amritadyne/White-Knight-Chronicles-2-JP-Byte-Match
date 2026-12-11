@@ -2,19 +2,13 @@
 // shape, from unit CGDDTargetMonsterStatus_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00409608 { virtual ~gen_base_00409608() {} };
-struct gen_00409608 : gen_base_00409608 { virtual ~gen_00409608(); };
-gen_00409608::~gen_00409608() {}
+struct gen_base_0041fe50 { virtual ~gen_base_0041fe50() {} };
+struct gen_0041fe50 : gen_base_0041fe50 { virtual ~gen_0041fe50(); };
+gen_0041fe50::~gen_0041fe50() {}
 
 extern "C" {
 
-extern char g_004095cc[];
-void fn_004095cc(void* self) { FIELD(void*, self, 0) = g_004095cc; }
-
-int fn_00409768(void) { return 1; }
-
-int fn_00409770(void) { return 1; }
-
-int fn_00409778(void) { return 1; }
+extern char g_0041fe14[];
+void fn_0041fe14(void* self) { FIELD(void*, self, 0) = g_0041fe14; }
 
 }

@@ -2,9 +2,9 @@
 // shape, from unit hkpSymmetricAgentFlipCastCollector_15. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00d2c410 { virtual ~gen_base_00d2c410() {} };
-struct gen_00d2c410 : gen_base_00d2c410 { virtual ~gen_00d2c410(); };
-gen_00d2c410::~gen_00d2c410() {}
+struct gen_base_00dd3570 { virtual ~gen_base_00dd3570() {} };
+struct gen_00dd3570 : gen_base_00dd3570 { virtual ~gen_00dd3570(); };
+gen_00dd3570::~gen_00dd3570() {}
 
 extern "C" {
 

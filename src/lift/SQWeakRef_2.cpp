@@ -4,13 +4,13 @@
 
 extern "C" {
 
-int fn_0092b86c_2(int, void*);
-int fn_0092b86c_3(void*, void*);
-void fn_0092b86c(void*, void*);
-static int __attribute__((noinline)) stub_0093a608(int p0, int p1, int p2, void* p3, int p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
+int fn_009cf91c_2(int, void*);
+int fn_009cf91c_3(void*, void*);
+void fn_009cf91c(void*, void*);
+static int __attribute__((noinline)) stub_009de6b8(int p0, int p1, int p2, void* p3, int p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
 
-extern char g_0093a608_0[];
-int fn_0093a608(void* a0, void* a1, void* a2, void* a3, u32 a4) {
+extern char g_009de6b8_0[];
+int fn_009de6b8(void* a0, void* a1, void* a2, void* a3, u32 a4) {
     int t0;
     if ((int)(a4) == (int)(0)) {
         return (int)(1);
@@ -19,25 +19,25 @@ int fn_0093a608(void* a0, void* a1, void* a2, void* a3, u32 a4) {
     if ((int)(a4) == (int)(t0)) {
         return (int)(1);
     }
-    fn_0092b86c((void*)(a0), (void*)(g_0093a608_0));
+    fn_009cf91c((void*)(a0), (void*)(g_009de6b8_0));
     return (int)(0);
 }
 
-struct unk_0093a6b4_l;
-struct unk_0093a6b4_l {
+struct unk_009de764_l;
+struct unk_009de764_l {
     u32 f_0;
 };
-extern char g_0093a6b4_0[];
-int fn_0093a6b4(int a0, int a1, int a2, int a3) {
+extern char g_009de764_0[];
+int fn_009de764(int a0, int a1, int a2, int a3) {
     int t0;
     int t1;
-    unk_0093a6b4_l l;
+    unk_009de764_l l;
     int v0;
     int v2;
-    t0 = stub_0093a608((int)(a0), (int)(a1), (int)(a2), (void*)((&l)), (int)(4));
+    t0 = stub_009de6b8((int)(a0), (int)(a1), (int)(a2), (void*)((&l)), (int)(4));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         if ((int)(l.f_0) != (int)(a3)) {
-            t1 = fn_0092b86c_2((int)(a0), (void*)(g_0093a6b4_0));
+            t1 = fn_009cf91c_2((int)(a0), (void*)(g_009de764_0));
             v0 = (int)(0);
         } else {
             v0 = (int)(1);
@@ -49,14 +49,14 @@ int fn_0093a6b4(int a0, int a1, int a2, int a3) {
     return (int)(v2);
 }
 
-extern char g_0093a72c_0[];
-int fn_0093a72c(void* a0, void* a1, int a2, int a3, u32 a4) {
+extern char g_009de7dc_0[];
+int fn_009de7dc(void* a0, void* a1, int a2, int a3, u32 a4) {
     int t0;
     int t1;
     int v0;
     t0 = ((int (*)(int, int, int))(a1))((int)(a2), (int)(a3), (int)((int)a4));
     if ((int)(a4) != (int)(t0)) {
-        t1 = fn_0092b86c_3((void*)(a0), (void*)(g_0093a72c_0));
+        t1 = fn_009cf91c_3((void*)(a0), (void*)(g_009de7dc_0));
         v0 = (int)(0);
     } else {
         v0 = (int)(1);

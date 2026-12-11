@@ -2,23 +2,23 @@
 // shape, from unit hkaInterleavedUncompressedAnimation. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00eb5034 { virtual ~gen_base_00eb5034() {} };
-struct gen_00eb5034 : gen_base_00eb5034 { virtual ~gen_00eb5034(); };
-gen_00eb5034::~gen_00eb5034() {}
+struct gen_base_00f5c194 { virtual ~gen_base_00f5c194() {} };
+struct gen_00f5c194 : gen_base_00f5c194 { virtual ~gen_00f5c194(); };
+gen_00f5c194::~gen_00f5c194() {}
 
 extern "C" {
 
-extern char g_00eb5084[];
-void* fn_00eb5084(void) { return g_00eb5084; }
+extern char g_00f5c1e4[];
+void* fn_00f5c1e4(void) { return g_00f5c1e4; }
 
-void fn_00eb5160(void) {}
+void fn_00f5c2c0(void) {}
 
-extern char g_00eb5164[];
-void* fn_00eb5164(void) { return g_00eb5164; }
+extern char g_00f5c2c4[];
+void* fn_00f5c2c4(void) { return g_00f5c2c4; }
 
-void fn_00eb516c(void) {}
+void fn_00f5c2cc(void) {}
 
-extern char g_00eb5170[];
-void* fn_00eb5170(void) { return g_00eb5170; }
+extern char g_00f5c2d0[];
+void* fn_00f5c2d0(void) { return g_00f5c2d0; }
 
 }

@@ -4,28 +4,28 @@
 
 extern "C" {
 
-int fn_00d8a9d0(u32, void*, void*);
-int fn_00d8b620(u32, void*, void*);
-int fn_00d8c548(u32, void*, void*);
-int fn_00d8c658(u32, void*, void*);
-int fn_00d8c990(u32, void*, void*);
-int fn_00d8cc08(u32, void*, void*);
-int fn_00d8ef80(u32, void*, void*);
-int fn_00d8f0e4(u32, void*, void*);
-int fn_00d8f380(u32, void*, void*);
-int fn_00d8f5d8(u32, void*, void*);
-int fn_00d8f6d4(u32, void*, void*);
-int fn_00d8f7e0(u32, void*, void*);
-int fn_00d8f8c8(u32, void*, void*);
-int fn_00d8fad8(u32, void*, void*);
+int fn_00e31b30(u32, void*, void*);
+int fn_00e32780(u32, void*, void*);
+int fn_00e336a8(u32, void*, void*);
+int fn_00e337b8(u32, void*, void*);
+int fn_00e33af0(u32, void*, void*);
+int fn_00e33d68(u32, void*, void*);
+int fn_00e360e0(u32, void*, void*);
+int fn_00e36244(u32, void*, void*);
+int fn_00e364e0(u32, void*, void*);
+int fn_00e36738(u32, void*, void*);
+int fn_00e36834(u32, void*, void*);
+int fn_00e36940(u32, void*, void*);
+int fn_00e36a28(u32, void*, void*);
+int fn_00e36c38(u32, void*, void*);
 
-struct unk_00d83dc4_a1 {
+struct unk_00e2af24_a1 {
     u8 f_0;
     char pad_1[19];
     u32 f_14;
 };
-extern char g_00d83dc4_0[];
-int fn_00d83dc4(void* a0, unk_00d83dc4_a1* a1) {
+extern char g_00e2af24_0[];
+int fn_00e2af24(void* a0, unk_00e2af24_a1* a1) {
     int t0;
     int t1;
     int t2;
@@ -42,60 +42,60 @@ int fn_00d83dc4(void* a0, unk_00d83dc4_a1* a1) {
     int t13;
     switch (a1->f_0) {
     case 0:
-        t0 = fn_00d8cc08((u32)(a1->f_14), (void*)(a0), (void*)(a1));
+        t0 = fn_00e33d68((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t0);
         break;
     case 1:
-        t1 = fn_00d8c548((u32)(a1->f_14), (void*)(a0), (void*)(a1));
+        t1 = fn_00e336a8((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t1);
         break;
     case 3:
-        t2 = fn_00d8c990((u32)(a1->f_14), (void*)(a0), (void*)(a1));
+        t2 = fn_00e33af0((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t2);
         break;
     case 4:
-        t3 = fn_00d8c658((u32)(a1->f_14), (void*)(a0), (void*)(a1));
+        t3 = fn_00e337b8((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t3);
         break;
     case 5:
-        t4 = fn_00d8fad8((u32)(a1->f_14), (void*)(a0), (void*)(a1));
+        t4 = fn_00e36c38((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t4);
         break;
     case 6:
-        t5 = fn_00d8f380((u32)(a1->f_14), (void*)(a0), (void*)(a1));
+        t5 = fn_00e364e0((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t5);
         break;
     case 7:
-        t6 = fn_00d8f7e0((u32)(a1->f_14), (void*)(a0), (void*)(a1));
+        t6 = fn_00e36940((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t6);
         break;
     case 8:
-        t7 = fn_00d8f8c8((u32)(a1->f_14), (void*)(a0), (void*)(a1));
+        t7 = fn_00e36a28((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t7);
         break;
     case 9:
-        t8 = fn_00d8f6d4((u32)(a1->f_14), (void*)(a0), (void*)(a1));
+        t8 = fn_00e36834((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t8);
         break;
     case 10:
-        t9 = fn_00d8f5d8((u32)(a1->f_14), (void*)(a0), (void*)(a1));
+        t9 = fn_00e36738((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t9);
         break;
     case 11:
-        t10 = fn_00d8ef80((u32)(a1->f_14), (void*)(a0), (void*)(a1));
+        t10 = fn_00e360e0((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t10);
         break;
     case 12:
-        t11 = fn_00d8b620((u32)(a1->f_14), (void*)(a0), (void*)(a1));
+        t11 = fn_00e32780((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t11);
         break;
     case 14:
-        t12 = fn_00d8f0e4((u32)(a1->f_14), (void*)(a0), (void*)(a1));
+        t12 = fn_00e36244((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t12);
         break;
     case 13:
     case 15:
-        t13 = fn_00d8a9d0((u32)(a1->f_14), (void*)(a0), (void*)(a1));
+        t13 = fn_00e31b30((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t13);
         break;
     default:

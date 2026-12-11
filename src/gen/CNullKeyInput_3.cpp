@@ -2,9 +2,9 @@
 // shape, from unit CNullKeyInput_3. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00bb8444 { virtual ~gen_base_00bb8444() {} };
-struct gen_00bb8444 : gen_base_00bb8444 { virtual ~gen_00bb8444(); };
-gen_00bb8444::~gen_00bb8444() {}
+struct gen_base_00c5f5a4 { virtual ~gen_base_00c5f5a4() {} };
+struct gen_00c5f5a4 : gen_base_00c5f5a4 { virtual ~gen_00c5f5a4(); };
+gen_00c5f5a4::~gen_00c5f5a4() {}
 
 extern "C" {
 

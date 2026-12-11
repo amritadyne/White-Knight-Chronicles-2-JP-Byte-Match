@@ -2,15 +2,15 @@
  * from unit hkpVehicleDefaultSteering. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00e9ebc0, not yet decompiled. */
-static void __attribute__((noinline)) stub_00e9ebc0(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f45d20, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f45d20(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00e9ecb0, not yet decompiled. */
-static void __attribute__((noinline)) stub_00e9ecb0(int a0, u16 a1)
+/* Placeholder for the callee at 0x00f45e10, not yet decompiled. */
+static void __attribute__((noinline)) stub_00f45e10(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00e9ec48(void) { stub_00e9ebc0(1, 65535); }
+void fn_00f45da8(void) { stub_00f45d20(1, 65535); }
 
-void fn_00e9ed74(void) { stub_00e9ecb0(1, 65535); }
+void fn_00f45ed4(void) { stub_00f45e10(1, 65535); }
 

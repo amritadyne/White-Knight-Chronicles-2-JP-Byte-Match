@@ -4,29 +4,13 @@
 
 extern "C" {
 
-void fn_00046230(void*);
-static void __attribute__((noinline)) stub_0064347c(int p0) { __asm__ volatile ("" : : "r"(p0)); }
-void fn_00fb3248(void*, void*, int, int, int, int, void*);
+void fn_0105af68(void*, void*, int, int, int, int, void*);
 
-extern char g_00642fa0_0[];
-extern char g_00642fa0_1[];
-void fn_00642fa0(int a0) {
+extern char g_0066653c_0[];
+extern char g_0066653c_1[];
+void fn_0066653c(int a0) {
     char l[8] __attribute__((aligned(8)));
-    fn_00fb3248((void*)((&l)), (void*)(g_00642fa0_1), (int)(a0), (int)(1001), (int)(16384), (int)(0), (void*)(g_00642fa0_0));
-}
-
-struct unk_0064347c_a0 {
-    char pad_0[40];
-    u8 f_28;
-};
-int fn_0064347c(unk_0064347c_a0* a0) {
-    fn_00046230((void*)((&a0->f_28)));
-    return (int)(0);
-}
-
-int fn_006434ac(int a0) {
-    stub_0064347c((int)(a0));
-    return (int)(1);
+    fn_0105af68((void*)((&l)), (void*)(g_0066653c_1), (int)(a0), (int)(1001), (int)(16384), (int)(0), (void*)(g_0066653c_0));
 }
 
 }

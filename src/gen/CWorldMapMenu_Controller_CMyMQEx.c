@@ -2,11 +2,11 @@
  * from unit CWorldMapMenu_Controller_CMyMQEx. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00795890, not yet decompiled. */
-static void __attribute__((noinline)) stub_00795890(int a0, u16 a1)
+/* Placeholder for the callee at 0x0081974c, not yet decompiled. */
+static void __attribute__((noinline)) stub_0081974c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0079595c(void) { stub_00795890(0, 65535); }
+void fn_00819818(void) { stub_0081974c(0, 65535); }
 
-void fn_0079596c(void) { stub_00795890(1, 65535); }
+void fn_00819828(void) { stub_0081974c(1, 65535); }
 

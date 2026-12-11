@@ -4,22 +4,22 @@
 
 extern "C" {
 
-void fn_00dd3d88(int, int);
-void fn_00dd5600(int, int, int, int);
-void* fn_00ddffd8(int, int, int, int);
+void fn_00e7aee8(int, int);
+void fn_00e7c760(int, int, int, int);
+void* fn_00e87138(int, int, int, int);
 
-void* fn_00dd2334(int a0, int a1, int a2, int a3) {
+void* fn_00e79494(int a0, int a1, int a2, int a3) {
     void* t0;
-    t0 = fn_00ddffd8((int)(a0), (int)(a1), (int)(a2), (int)(a3));
+    t0 = fn_00e87138((int)(a0), (int)(a1), (int)(a2), (int)(a3));
     return (void*)(t0);
 }
 
-void fn_00dd2e98(int a0, int a1, int a2) {
-    fn_00dd3d88((int)(a1), (int)(a2));
+void fn_00e79ff8(int a0, int a1, int a2) {
+    fn_00e7aee8((int)(a1), (int)(a2));
 }
 
-void fn_00dd2f64(int a0, int a1, int a2, int a3, int a4) {
-    fn_00dd5600((int)(a1), (int)(a4), (int)(a2), (int)(a3));
+void fn_00e7a0c4(int a0, int a1, int a2, int a3, int a4) {
+    fn_00e7c760((int)(a1), (int)(a4), (int)(a2), (int)(a3));
 }
 
 }

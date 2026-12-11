@@ -5,14 +5,14 @@
 extern "C" {
 
 
-struct unk_004ac48c_a0 {
+struct unk_004c8f2c_a0 {
     char pad_0[29];
     u8 f_1d;
     char pad_1e[2];
     u32 f_20;
     u32 f_24;
 };
-void fn_004ac48c(unk_004ac48c_a0* a0, int a1, int a2) {
+void fn_004c8f2c(unk_004c8f2c_a0* a0, int a1, int a2) {
     if (!((int)(a0->f_1d) != (int)(0))) {
     } else {
         return;
@@ -22,7 +22,7 @@ void fn_004ac48c(unk_004ac48c_a0* a0, int a1, int a2) {
     a0->f_1d = (u8)(1);
 }
 
-struct unk_004ac4ac_a0 {
+struct unk_004c8f4c_a0 {
     u8 f_0;
     u8 f_1;
     char pad_2[2];
@@ -31,7 +31,7 @@ struct unk_004ac4ac_a0 {
     u32 f_c;
     u8 f_10;
 };
-void fn_004ac4ac(unk_004ac4ac_a0* a0) {
+void fn_004c8f4c(unk_004c8f4c_a0* a0) {
     a0->f_0 = (u8)(0);
     a0->f_c = (u32)(0);
     a0->f_8 = (u32)(0);
@@ -40,7 +40,7 @@ void fn_004ac4ac(unk_004ac4ac_a0* a0) {
     a0->f_1 = (u8)(0);
 }
 
-struct unk_004ac4d0_a0 {
+struct unk_004c8f70_a0 {
     u8 f_0;
     u8 f_1;
     char pad_2[2];
@@ -49,7 +49,7 @@ struct unk_004ac4d0_a0 {
     u32 f_c;
     u8 f_10;
 };
-void fn_004ac4d0(unk_004ac4d0_a0* a0) {
+void fn_004c8f70(unk_004c8f70_a0* a0) {
     a0->f_0 = (u8)(0);
     a0->f_c = (u32)(0);
     a0->f_8 = (u32)(0);
@@ -58,7 +58,7 @@ void fn_004ac4d0(unk_004ac4d0_a0* a0) {
     a0->f_1 = (u8)(0);
 }
 
-struct unk_004ac4f4_a0 {
+struct unk_004c8f94_a0 {
     u8 f_0;
     u8 f_1;
     char pad_2[2];
@@ -67,7 +67,7 @@ struct unk_004ac4f4_a0 {
     u32 f_c;
     u8 f_10;
 };
-void fn_004ac4f4(unk_004ac4f4_a0* a0, int a1, int a2, int a3) {
+void fn_004c8f94(unk_004c8f94_a0* a0, int a1, int a2, int a3) {
     a0->f_0 = (u8)(0);
     a0->f_4 = (u32)(a1);
     a0->f_8 = (u32)(a2);
@@ -76,7 +76,7 @@ void fn_004ac4f4(unk_004ac4f4_a0* a0, int a1, int a2, int a3) {
     a0->f_10 = (u8)(a3);
 }
 
-struct unk_004ac518_a0 {
+struct unk_004c8fb8_a0 {
     u8 f_0;
     u8 f_1;
     char pad_2[2];
@@ -84,7 +84,7 @@ struct unk_004ac518_a0 {
     u32 f_8;
     u32 f_c;
 };
-void fn_004ac518(unk_004ac518_a0* a0, int a1) {
+void fn_004c8fb8(unk_004c8fb8_a0* a0, int a1) {
     a0->f_0 = (u8)(1);
     a0->f_8 = (u32)(-1);
     a0->f_4 = (u32)(0);

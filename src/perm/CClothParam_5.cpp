@@ -4,17 +4,17 @@
 
 extern "C" {
 
-void fn_0007d084(void*);
+void fn_0007d598(void*);
 
-struct unk_00b44f3c_a0 {
+struct unk_00bea89c_a0 {
     u32 f_0;
     u32 f_4;
 };
-struct unk_00b44f3c_a2 {
+struct unk_00bea89c_a2 {
     u32 f_0;
 };
-void fn_00b44f3c(unk_00b44f3c_a0* a0, int a1, unk_00b44f3c_a2* a2) {
-    fn_0007d084((void*)(a0));
+void fn_00bea89c(unk_00bea89c_a0* a0, int a1, unk_00bea89c_a2* a2) {
+    fn_0007d598((void*)(a0));
     a0->f_4 = (u32)(a2->f_0);
     a0->f_0 = (u32)(a1);
 }

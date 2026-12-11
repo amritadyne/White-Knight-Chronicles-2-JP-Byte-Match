@@ -2,36 +2,36 @@
 // shape, from unit hkpListShape_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00ce01b0 { virtual void f(); char pad[12]; };
-struct gen_b1_00ce01b0 { virtual void f(); };
-struct gen_00ce01b0 : gen_b0_00ce01b0, gen_b1_00ce01b0 { virtual void f(); };
-__attribute__((section(".text.gen_00ce01b0"))) void gen_00ce01b0::f() {}
+struct gen_b0_00d87310 { virtual void f(); char pad[12]; };
+struct gen_b1_00d87310 { virtual void f(); };
+struct gen_00d87310 : gen_b0_00d87310, gen_b1_00d87310 { virtual void f(); };
+__attribute__((section(".text.gen_00d87310"))) void gen_00d87310::f() {}
 
-struct gen_b0_00ce04a8 { virtual void f(); char pad[12]; };
-struct gen_b1_00ce04a8 { virtual void f(); };
-struct gen_00ce04a8 : gen_b0_00ce04a8, gen_b1_00ce04a8 { virtual void f(); };
-__attribute__((section(".text.gen_00ce04a8"))) void gen_00ce04a8::f() {}
+struct gen_b0_00d87608 { virtual void f(); char pad[12]; };
+struct gen_b1_00d87608 { virtual void f(); };
+struct gen_00d87608 : gen_b0_00d87608, gen_b1_00d87608 { virtual void f(); };
+__attribute__((section(".text.gen_00d87608"))) void gen_00d87608::f() {}
 
-struct gen_b0_00ce05a0 { virtual void f(); char pad[12]; };
-struct gen_b1_00ce05a0 { virtual void f(); };
-struct gen_00ce05a0 : gen_b0_00ce05a0, gen_b1_00ce05a0 { virtual void f(); };
-__attribute__((section(".text.gen_00ce05a0"))) void gen_00ce05a0::f() {}
+struct gen_b0_00d87700 { virtual void f(); char pad[12]; };
+struct gen_b1_00d87700 { virtual void f(); };
+struct gen_00d87700 : gen_b0_00d87700, gen_b1_00d87700 { virtual void f(); };
+__attribute__((section(".text.gen_00d87700"))) void gen_00d87700::f() {}
 
 extern "C" {
 
-void fn_00ce1288(void) {}
+void fn_00d883e8(void) {}
 
-extern char g_00ce128c[];
-void* fn_00ce128c(void) { return g_00ce128c; }
+extern char g_00d883ec[];
+void* fn_00d883ec(void) { return g_00d883ec; }
 
-extern char g_00ce12d8[];
-void* fn_00ce12d8(void) { return g_00ce12d8; }
+extern char g_00d88438[];
+void* fn_00d88438(void) { return g_00d88438; }
 
-void fn_00ce1464(void) {}
+void fn_00d885c4(void) {}
 
-extern char g_00ce1468[];
-void* fn_00ce1468(void) { return g_00ce1468; }
+extern char g_00d885c8[];
+void* fn_00d885c8(void) { return g_00d885c8; }
 
-void fn_00ce1538(void) {}
+void fn_00d88698(void) {}
 
 }

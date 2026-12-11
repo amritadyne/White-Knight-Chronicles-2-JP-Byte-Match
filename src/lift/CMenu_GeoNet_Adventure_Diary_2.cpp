@@ -4,36 +4,31 @@
 
 extern "C" {
 
-int fn_00685da4(u32);
-void fn_00b1ee80_2(void*, int, int);
-void fn_00b1ee80(void*, int, u32);
+int fn_006abce0(u32);
+void fn_00bc2f30(void*, int, u32);
 
-struct unk_0070fa40_a0 {
-    char pad_0[3783];
-    u8 f_ec7;
+struct unk_00745048_a0 {
+    char pad_0[3863];
+    u8 f_f17;
 };
-void fn_0070fa40(unk_0070fa40_a0* a0) {
-    fn_00b1ee80((void*)((&a0->f_ec7)), (int)(0), (u32)(36864));
+void fn_00745048(unk_00745048_a0* a0) {
+    fn_00bc2f30((void*)((&a0->f_f17)), (int)(0), (u32)(36864));
 }
 
-void fn_0070fa78(int a0) {
-    fn_00b1ee80_2((void*)(((int)(a0) + 65536) + -22841), (int)(0), (int)(128));
-}
-
-struct unk_0070fc94_a0 {
+struct unk_007452dc_a0 {
     char pad_0[40];
     u32 f_28;
 };
-struct unk_0070fc94_a1 {
+struct unk_007452dc_a1 {
     u8 f_0;
 };
-int fn_0070fc94(unk_0070fc94_a0* a0, unk_0070fc94_a1* a1) {
+int fn_007452dc(unk_007452dc_a0* a0, unk_007452dc_a1* a1) {
     int t0;
-    if ((int)(FIELD(u32, (int)(a0) + 65536, -18412)) != (int)(0)) {
+    if ((int)(FIELD(u32, (int)(a0) + 65536, -18332)) != (int)(0)) {
         a1->f_0 = (u8)(1);
         return (int)(1);
     }
-    t0 = fn_00685da4((u32)(a0->f_28));
+    t0 = fn_006abce0((u32)(a0->f_28));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         a1->f_0 = (u8)(1);
         return (int)(1);

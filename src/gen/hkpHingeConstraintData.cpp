@@ -2,31 +2,31 @@
 // shape, from unit hkpHingeConstraintData. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00d44e80 { virtual ~gen_base_00d44e80() {} };
-struct gen_00d44e80 : gen_base_00d44e80 { virtual ~gen_00d44e80(); };
-gen_00d44e80::~gen_00d44e80() {}
+struct gen_base_00debfe0 { virtual ~gen_base_00debfe0() {} };
+struct gen_00debfe0 : gen_base_00debfe0 { virtual ~gen_00debfe0(); };
+gen_00debfe0::~gen_00debfe0() {}
 
-struct gen_base_00d44ee8 { virtual ~gen_base_00d44ee8() {} };
-struct gen_00d44ee8 : gen_base_00d44ee8 { virtual ~gen_00d44ee8(); };
-gen_00d44ee8::~gen_00d44ee8() {}
+struct gen_base_00dec048 { virtual ~gen_base_00dec048() {} };
+struct gen_00dec048 : gen_base_00dec048 { virtual ~gen_00dec048(); };
+gen_00dec048::~gen_00dec048() {}
 
-struct gen_base_00d45060 { virtual ~gen_base_00d45060() {} };
-struct gen_00d45060 : gen_base_00d45060 { virtual ~gen_00d45060(); };
-gen_00d45060::~gen_00d45060() {}
+struct gen_base_00dec1c0 { virtual ~gen_base_00dec1c0() {} };
+struct gen_00dec1c0 : gen_base_00dec1c0 { virtual ~gen_00dec1c0(); };
+gen_00dec1c0::~gen_00dec1c0() {}
 
 extern "C" {
 
-extern char g_00d44d0c[];
-void* fn_00d44d0c(void) { return g_00d44d0c; }
+extern char g_00debe6c[];
+void* fn_00debe6c(void) { return g_00debe6c; }
 
-void fn_00d44e8c(void) {}
+void fn_00debfec(void) {}
 
-void fn_00d44e90(void) {}
+void fn_00debff0(void) {}
 
-extern char g_00d44e94[];
-void* fn_00d44e94(void) { return g_00d44e94; }
+extern char g_00debff4[];
+void* fn_00debff4(void) { return g_00debff4; }
 
-extern char g_00d44ee0[];
-void* fn_00d44ee0(void) { return g_00d44ee0; }
+extern char g_00dec040[];
+void* fn_00dec040(void) { return g_00dec040; }
 
 }

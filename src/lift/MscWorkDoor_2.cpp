@@ -4,21 +4,21 @@
 
 extern "C" {
 
-static void* __attribute__((noinline)) stub_002d8c00(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
+static void* __attribute__((noinline)) stub_002dff88(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
 
-struct unk_00b7751c_a0 {
+struct unk_00c1cb58_a0 {
     void* f_0;
 };
-struct unk_00b7751c_vc0 {
+struct unk_00c1cb58_vc0 {
     virtual void vf0();
     virtual void vf1(void*);
 };
-extern char g_00b7751c_0[];
-void fn_00b7751c(unk_00b7751c_a0* a0) {
+extern char g_00c1cb58_0[];
+void fn_00c1cb58(unk_00c1cb58_a0* a0) {
     void* t0;
-    a0->f_0 = (void*)(g_00b7751c_0);
-    t0 = stub_002d8c00();
-    ((unk_00b7751c_vc0*)(t0))->vf1((void*)(a0));
+    a0->f_0 = (void*)(g_00c1cb58_0);
+    t0 = stub_002dff88();
+    ((unk_00c1cb58_vc0*)(t0))->vf1((void*)(a0));
 }
 
 }

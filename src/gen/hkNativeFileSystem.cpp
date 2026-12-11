@@ -4,9 +4,9 @@
 
 extern "C" {
 
-struct unk_00bf22a0 {
+struct unk_00c99400 {
     u32 f_0;
 };
-void fn_00bf22a0(unk_00bf22a0* self) { self->f_0 = 2; }
+void fn_00c99400(unk_00c99400* self) { self->f_0 = 2; }
 
 }

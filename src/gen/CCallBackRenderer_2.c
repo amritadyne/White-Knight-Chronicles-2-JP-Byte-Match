@@ -2,11 +2,11 @@
  * from unit CCallBackRenderer_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x000c3880, not yet decompiled. */
-static void __attribute__((noinline)) stub_000c3880(int a0, u16 a1)
+/* Placeholder for the callee at 0x000c36bc, not yet decompiled. */
+static void __attribute__((noinline)) stub_000c36bc(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_000c3928(void) { stub_000c3880(0, 65535); }
+void fn_000c3764(void) { stub_000c36bc(0, 65535); }
 
-void fn_000c3938(void) { stub_000c3880(1, 65535); }
+void fn_000c3774(void) { stub_000c36bc(1, 65535); }
 

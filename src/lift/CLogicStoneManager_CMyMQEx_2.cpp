@@ -4,35 +4,35 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_005ae408(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_005cb400(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 
-struct unk_005af7c0_a0 {
+struct unk_005cc7b8_a0 {
     char pad_0[288];
     u8 f_120;
 };
-void fn_005af7c0(unk_005af7c0_a0* a0) {
+void fn_005cc7b8(unk_005cc7b8_a0* a0) {
     if ((int)(a0->f_120) != (int)(3)) {
         return;
     }
-    stub_005ae408((void*)(a0));
+    stub_005cb400((void*)(a0));
 }
 
-struct unk_005b0590_a0 {
+struct unk_005cd588_a0 {
     char pad_0[529];
     u8 f_211;
 };
-int fn_005b0590(unk_005b0590_a0* a0) {
+int fn_005cd588(unk_005cd588_a0* a0) {
     a0->f_211 = (u8)(0);
     return (int)(1);
 }
 
-struct unk_005b0794_a1 {
+struct unk_005cd78c_a1 {
     float f_0;
 };
-struct unk_005b0794_a2 {
+struct unk_005cd78c_a2 {
     float f_0;
 };
-void fn_005b0794(int a0, unk_005b0794_a1* a1, unk_005b0794_a2* a2) {
+void fn_005cd78c(int a0, unk_005cd78c_a1* a1, unk_005cd78c_a2* a2) {
     a1->f_0 = 0.5f;
     a2->f_0 = 0.5f;
 }

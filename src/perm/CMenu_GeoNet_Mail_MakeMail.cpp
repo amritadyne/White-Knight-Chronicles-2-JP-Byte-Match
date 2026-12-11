@@ -4,20 +4,20 @@
 
 extern "C" {
 
-void* fn_00048e1c(void*, int, int);
+void* fn_00048e64(void*, int, int);
 
-struct unk_006e4e2c_a0 {
-    char pad_0[40];
-    u32 f_28;
+struct unk_0071847c_a0 {
+    char pad_0[44];
+    u32 f_2c;
 };
-void fn_006e4e2c(unk_006e4e2c_a0* a0, int a1, int a2) {
+void fn_0071847c(unk_0071847c_a0* a0, int a1, int a2) {
     void* t0;
     int v0;
-    t0 = fn_00048e1c((void*)(a0->f_28 + 936), (int)(1072), (int)(320));
+    t0 = fn_00048e64((void*)(a0->f_2c + 1000), (int)(1072), (int)(320));
     for (v0 = 0; v0 < 5; v0++) {
         if ((int)((char*)t0 + (int)(v0) * 1) != (int)(a2)) {
         } else {
-            FIELD(u16, (int)(a0) + 65536, -22224) = (u16)((int)(v0) * 1);
+            FIELD(u16, (int)(a0) + 65536, -22220) = (u16)((int)(v0) * 1);
         }
     }
     return;

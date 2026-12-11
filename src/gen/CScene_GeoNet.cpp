@@ -2,12 +2,12 @@
 // shape, from unit CScene_GeoNet. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_0031fd38 { virtual ~gen_base_0031fd38() {} };
-struct gen_0031fd38 : gen_base_0031fd38 { virtual ~gen_0031fd38(); };
-gen_0031fd38::~gen_0031fd38() {}
+struct gen_base_0032b79c { virtual ~gen_base_0032b79c() {} };
+struct gen_0032b79c : gen_base_0032b79c { virtual ~gen_0032b79c(); };
+gen_0032b79c::~gen_0032b79c() {}
 
 extern "C" {
 
-void fn_0031fae4(void) {}
+void fn_0032b4c0(void) {}
 
 }

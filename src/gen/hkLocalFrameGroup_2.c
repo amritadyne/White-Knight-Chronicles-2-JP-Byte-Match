@@ -2,27 +2,27 @@
  * from unit hkLocalFrameGroup_2. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00c10784, not yet decompiled. */
-static void __attribute__((noinline)) stub_00c10784(int a0, u16 a1)
+/* Placeholder for the callee at 0x00cb78e4, not yet decompiled. */
+static void __attribute__((noinline)) stub_00cb78e4(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00c10858, not yet decompiled. */
-static void __attribute__((noinline)) stub_00c10858(int a0, u16 a1)
+/* Placeholder for the callee at 0x00cb79b8, not yet decompiled. */
+static void __attribute__((noinline)) stub_00cb79b8(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00c1092c, not yet decompiled. */
-static void __attribute__((noinline)) stub_00c1092c(int a0, u16 a1)
+/* Placeholder for the callee at 0x00cb7a8c, not yet decompiled. */
+static void __attribute__((noinline)) stub_00cb7a8c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x00c10a00, not yet decompiled. */
-static void __attribute__((noinline)) stub_00c10a00(int a0, u16 a1)
+/* Placeholder for the callee at 0x00cb7b60, not yet decompiled. */
+static void __attribute__((noinline)) stub_00cb7b60(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00c1083c(void) { stub_00c10784(1, 65535); }
+void fn_00cb799c(void) { stub_00cb78e4(1, 65535); }
 
-void fn_00c10910(void) { stub_00c10858(1, 65535); }
+void fn_00cb7a70(void) { stub_00cb79b8(1, 65535); }
 
-void fn_00c109e4(void) { stub_00c1092c(1, 65535); }
+void fn_00cb7b44(void) { stub_00cb7a8c(1, 65535); }
 
-void fn_00c10ab8(void) { stub_00c10a00(1, 65535); }
+void fn_00cb7c18(void) { stub_00cb7b60(1, 65535); }
 

@@ -4,22 +4,22 @@
 
 extern "C" {
 
-void* fn_0038e954(u32, void*, int);
-void* fn_003e50ac(int);
-static void* __attribute__((noinline)) stub_007dd490(u16 p0, void* p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void* __attribute__((noinline)) stub_0086b7b0(u16 p0, void* p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+void* fn_00bc88b0(int);
+void* fn_00bc9360(u32, void*, int);
 
-struct unk_007dd84c_a0_28;
-struct unk_007dd84c_a0_28 {
-    char pad_0[248];
-    u32 f_f8;
+struct unk_0086bb6c_a0_28;
+struct unk_0086bb6c_a0_28 {
+    char pad_0[268];
+    u32 f_10c;
 };
-struct unk_007dd84c_a0 {
+struct unk_0086bb6c_a0 {
     char pad_0[40];
-    unk_007dd84c_a0_28* f_28;
-    char pad_2c[844];
-    u16 f_378;
+    unk_0086bb6c_a0_28* f_28;
+    char pad_2c[1432];
+    u16 f_5c4;
 };
-struct unk_007dd84c_vc0 {
+struct unk_0086bb6c_vc0 {
     virtual void vf0();
     virtual void vf1();
     virtual void vf2();
@@ -372,19 +372,25 @@ struct unk_007dd84c_vc0 {
     virtual void vf349();
     virtual void vf350();
     virtual void vf351();
-    virtual int vf352(u32);
+    virtual void vf352();
+    virtual void vf353();
+    virtual void vf354();
+    virtual void vf355();
+    virtual void vf356();
+    virtual void vf357();
+    virtual int vf358(u32);
 };
-void fn_007dd84c(unk_007dd84c_a0* a0) {
+void fn_0086bb6c(unk_0086bb6c_a0* a0) {
     void* t0;
     void* t1;
     void* t2;
     int t3;
     int v0;
-    t0 = fn_003e50ac((int)(0));
-    t1 = fn_0038e954((u32)(a0->f_28->f_f8), (void*)(t0), (int)(0));
-    t2 = stub_007dd490((u16)(a0->f_378), (void*)(a0->f_28));
+    t0 = fn_00bc88b0((int)(0));
+    t1 = fn_00bc9360((u32)(a0->f_28->f_10c), (void*)(t0), (int)(0));
+    t2 = stub_0086b7b0((u16)(a0->f_5c4), (void*)(a0->f_28));
     if ((int)(t2) != (int)(0)) {
-        t3 = ((unk_007dd84c_vc0*)(t1))->vf352((u32)(FIELD(u32, t2, 8)));
+        t3 = ((unk_0086bb6c_vc0*)(t1))->vf358((u32)(FIELD(u32, t2, 8)));
         v0 = (int)(t3);
     } else {
         v0 = (int)(t1);

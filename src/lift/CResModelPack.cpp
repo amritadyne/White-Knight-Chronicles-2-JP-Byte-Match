@@ -4,53 +4,53 @@
 
 extern "C" {
 
-int fn_00032e60(u32);
-void* fn_00076974(void*, int, int, int, int, int);
-static void __attribute__((noinline)) stub_0021b3c8(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+int fn_00032e9c(u32);
+void* fn_000769b4(void*, int, int, int, int, int);
+static void __attribute__((noinline)) stub_002218a8(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 
-extern char g_0021b4fc_0[];
-void fn_0021b4fc(void* a0, int a1) {
+extern char g_002219dc_0[];
+void fn_002219dc(void* a0, int a1) {
     void* t0;
-    t0 = fn_00076974((void*)(g_0021b4fc_0), (int)(a1), (int)(0), (int)(-1), (int)(0), (int)(0));
-    stub_0021b3c8((void*)(a0), (void*)(t0));
+    t0 = fn_000769b4((void*)(g_002219dc_0), (int)(a1), (int)(0), (int)(-1), (int)(0), (int)(0));
+    stub_002218a8((void*)(a0), (void*)(t0));
 }
 
-struct unk_0021b548_a1_2c;
-struct unk_0021b548_a1_2c {
+struct unk_00221a28_a1_2c;
+struct unk_00221a28_a1_2c {
     u32 f_0;
 };
-struct unk_0021b548_a0 {
+struct unk_00221a28_a0 {
     void* f_0;
 };
-struct unk_0021b548_a1 {
+struct unk_00221a28_a1 {
     char pad_0[44];
-    unk_0021b548_a1_2c* f_2c;
+    unk_00221a28_a1_2c* f_2c;
 };
-void* fn_0021b548(unk_0021b548_a0* a0, unk_0021b548_a1* a1) {
+void* fn_00221a28(unk_00221a28_a0* a0, unk_00221a28_a1* a1) {
     int t0;
     a0->f_0 = (void*)(a1->f_2c);
     if ((int)(a1->f_2c) != (int)(0)) {
-        t0 = fn_00032e60((u32)(a1->f_2c->f_0));
+        t0 = fn_00032e9c((u32)(a1->f_2c->f_0));
     }
     return (void*)(a0);
 }
 
-struct unk_0021b618_a1_1c;
-struct unk_0021b618_a1_1c {
+struct unk_00221af8_a1_1c;
+struct unk_00221af8_a1_1c {
     u32 f_0;
 };
-struct unk_0021b618_a0 {
+struct unk_00221af8_a0 {
     void* f_0;
 };
-struct unk_0021b618_a1 {
+struct unk_00221af8_a1 {
     char pad_0[28];
-    unk_0021b618_a1_1c* f_1c;
+    unk_00221af8_a1_1c* f_1c;
 };
-void* fn_0021b618(unk_0021b618_a0* a0, unk_0021b618_a1* a1) {
+void* fn_00221af8(unk_00221af8_a0* a0, unk_00221af8_a1* a1) {
     int t0;
     a0->f_0 = (void*)(a1->f_1c);
     if ((int)(a1->f_1c) != (int)(0)) {
-        t0 = fn_00032e60((u32)(a1->f_1c->f_0));
+        t0 = fn_00032e9c((u32)(a1->f_1c->f_0));
     }
     return (void*)(a0);
 }

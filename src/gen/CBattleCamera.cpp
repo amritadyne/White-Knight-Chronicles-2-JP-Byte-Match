@@ -4,25 +4,25 @@
 
 extern "C" {
 
-void fn_005129b0(void) {}
+void fn_0052f508(void) {}
 
-void fn_00512a14(void) {}
+void fn_0052f56c(void) {}
 
-void fn_00512a18(void) {}
+void fn_0052f570(void) {}
 
-int fn_00512a1c(void) { return 0; }
+int fn_0052f574(void) { return 0; }
 
-struct unk_00512bcc {
+struct unk_0052f724 {
     char pad_0[792];
     u8 f_318;
 };
-void fn_00512bcc(unk_00512bcc* self) { self->f_318 = 1; }
+void fn_0052f724(unk_0052f724* self) { self->f_318 = 1; }
 
-struct unk_00512bd8 {
+struct unk_0052f730 {
     char pad_0[852];
     u32 f_354;
     u32 f_358;
 };
-void fn_00512bd8(unk_00512bd8* self) { self->f_354 = 0; self->f_358 = 0; }
+void fn_0052f730(unk_0052f730* self) { self->f_354 = 0; self->f_358 = 0; }
 
 }

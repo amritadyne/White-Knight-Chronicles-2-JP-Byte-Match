@@ -2,9 +2,9 @@
 // shape, from unit hkpVehicleDefaultAnalogDriverInput. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00e9e2a8 { virtual ~gen_base_00e9e2a8() {} };
-struct gen_00e9e2a8 : gen_base_00e9e2a8 { virtual ~gen_00e9e2a8(); };
-gen_00e9e2a8::~gen_00e9e2a8() {}
+struct gen_base_00f45408 { virtual ~gen_base_00f45408() {} };
+struct gen_00f45408 : gen_base_00f45408 { virtual ~gen_00f45408(); };
+gen_00f45408::~gen_00f45408() {}
 
 extern "C" {
 

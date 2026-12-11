@@ -2,9 +2,9 @@
  * from unit hkpStorageSampledHeightFieldShape. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00cf73bc, not yet decompiled. */
-static void __attribute__((noinline)) stub_00cf73bc(int a0, u16 a1)
+/* Placeholder for the callee at 0x00d9e51c, not yet decompiled. */
+static void __attribute__((noinline)) stub_00d9e51c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_00cf7488(void) { stub_00cf73bc(1, 65535); }
+void fn_00d9e5e8(void) { stub_00d9e51c(1, 65535); }
 

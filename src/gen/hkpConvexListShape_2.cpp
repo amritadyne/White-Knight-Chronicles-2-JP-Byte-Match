@@ -2,49 +2,49 @@
 // shape, from unit hkpConvexListShape_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_b0_00d3dd90 { virtual void f(); char pad[16]; };
-struct gen_b1_00d3dd90 { virtual void f(); };
-struct gen_00d3dd90 : gen_b0_00d3dd90, gen_b1_00d3dd90 { virtual void f(); };
-__attribute__((section(".text.gen_00d3dd90"))) void gen_00d3dd90::f() {}
+struct gen_b0_00de4ef0 { virtual void f(); char pad[16]; };
+struct gen_b1_00de4ef0 { virtual void f(); };
+struct gen_00de4ef0 : gen_b0_00de4ef0, gen_b1_00de4ef0 { virtual void f(); };
+__attribute__((section(".text.gen_00de4ef0"))) void gen_00de4ef0::f() {}
 
-struct gen_b0_00d3dda0 { virtual void f(); char pad[16]; };
-struct gen_b1_00d3dda0 { virtual void f(); };
-struct gen_00d3dda0 : gen_b0_00d3dda0, gen_b1_00d3dda0 { virtual void f(); };
-__attribute__((section(".text.gen_00d3dda0"))) void gen_00d3dda0::f() {}
+struct gen_b0_00de4f00 { virtual void f(); char pad[16]; };
+struct gen_b1_00de4f00 { virtual void f(); };
+struct gen_00de4f00 : gen_b0_00de4f00, gen_b1_00de4f00 { virtual void f(); };
+__attribute__((section(".text.gen_00de4f00"))) void gen_00de4f00::f() {}
 
-struct gen_b0_00d3e0b0 { virtual void f(); char pad[16]; };
-struct gen_b1_00d3e0b0 { virtual void f(); };
-struct gen_00d3e0b0 : gen_b0_00d3e0b0, gen_b1_00d3e0b0 { virtual void f(); };
-__attribute__((section(".text.gen_00d3e0b0"))) void gen_00d3e0b0::f() {}
+struct gen_b0_00de5210 { virtual void f(); char pad[16]; };
+struct gen_b1_00de5210 { virtual void f(); };
+struct gen_00de5210 : gen_b0_00de5210, gen_b1_00de5210 { virtual void f(); };
+__attribute__((section(".text.gen_00de5210"))) void gen_00de5210::f() {}
 
-struct gen_b0_00d3e0dc { virtual void f(); char pad[16]; };
-struct gen_b1_00d3e0dc { virtual void f(); };
-struct gen_00d3e0dc : gen_b0_00d3e0dc, gen_b1_00d3e0dc { virtual void f(); };
-__attribute__((section(".text.gen_00d3e0dc"))) void gen_00d3e0dc::f() {}
+struct gen_b0_00de523c { virtual void f(); char pad[16]; };
+struct gen_b1_00de523c { virtual void f(); };
+struct gen_00de523c : gen_b0_00de523c, gen_b1_00de523c { virtual void f(); };
+__attribute__((section(".text.gen_00de523c"))) void gen_00de523c::f() {}
 
-struct gen_b0_00d3e3a0 { virtual void f(); char pad[16]; };
-struct gen_b1_00d3e3a0 { virtual void f(); };
-struct gen_00d3e3a0 : gen_b0_00d3e3a0, gen_b1_00d3e3a0 { virtual void f(); };
-__attribute__((section(".text.gen_00d3e3a0"))) void gen_00d3e3a0::f() {}
+struct gen_b0_00de5500 { virtual void f(); char pad[16]; };
+struct gen_b1_00de5500 { virtual void f(); };
+struct gen_00de5500 : gen_b0_00de5500, gen_b1_00de5500 { virtual void f(); };
+__attribute__((section(".text.gen_00de5500"))) void gen_00de5500::f() {}
 
-struct gen_b0_00d3edc0 { virtual void f(); char pad[16]; };
-struct gen_b1_00d3edc0 { virtual void f(); };
-struct gen_00d3edc0 : gen_b0_00d3edc0, gen_b1_00d3edc0 { virtual void f(); };
-__attribute__((section(".text.gen_00d3edc0"))) void gen_00d3edc0::f() {}
+struct gen_b0_00de5f20 { virtual void f(); char pad[16]; };
+struct gen_b1_00de5f20 { virtual void f(); };
+struct gen_00de5f20 : gen_b0_00de5f20, gen_b1_00de5f20 { virtual void f(); };
+__attribute__((section(".text.gen_00de5f20"))) void gen_00de5f20::f() {}
 
-struct gen_b0_00d3eea8 { virtual void f(); char pad[16]; };
-struct gen_b1_00d3eea8 { virtual void f(); };
-struct gen_00d3eea8 : gen_b0_00d3eea8, gen_b1_00d3eea8 { virtual void f(); };
-__attribute__((section(".text.gen_00d3eea8"))) void gen_00d3eea8::f() {}
+struct gen_b0_00de6008 { virtual void f(); char pad[16]; };
+struct gen_b1_00de6008 { virtual void f(); };
+struct gen_00de6008 : gen_b0_00de6008, gen_b1_00de6008 { virtual void f(); };
+__attribute__((section(".text.gen_00de6008"))) void gen_00de6008::f() {}
 
 extern "C" {
 
-int fn_00d3dd98(void) { return 0; }
+int fn_00de4ef8(void) { return 0; }
 
-int fn_00d3dda8(void) { return 0; }
+int fn_00de4f08(void) { return 0; }
 
-void* fn_00d3ddb0(void* self) { return (char*)self + 20; }
+void* fn_00de4f10(void* self) { return (char*)self + 20; }
 
-int fn_00d3e0e4(void* self) { return FIELD(int, self, 72); }
+int fn_00de5244(void* self) { return FIELD(int, self, 72); }
 
 }

@@ -4,53 +4,53 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_0083e8d0(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
-static void __attribute__((noinline)) stub_0083e914(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
-void fn_00b23e90(void*, void*, int, int, int);
-void fn_00b24480(void*, void*, int, float);
+static void __attribute__((noinline)) stub_008daa80(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_008daac4(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+void fn_00bc8110(void*, void*, int, int, int);
+void fn_00bc8680(void*, void*, int, float);
 
-struct unk_0083e7c4_a0 {
+struct unk_008da974_a0 {
     char pad_0[116];
     u32 f_74;
 };
-void* fn_0083e7c4(unk_0083e7c4_a0* a0) {
+void* fn_008da974(unk_008da974_a0* a0) {
     return (void*)((char*)((char*)a0 + (int)((int)(a0->f_74) * 76)) + 40);
 }
 
-struct unk_0083e7f0_a0 {
+struct unk_008da9a0_a0 {
     char pad_0[132];
     u32 f_84;
 };
-void fn_0083e7f0(unk_0083e7f0_a0* a0) {
+void fn_008da9a0(unk_008da9a0_a0* a0) {
     if ((int)(a0->f_84) >= (int)(0)) {
         return;
     }
     a0->f_84 = (u32)((u32)(a0->f_84) & 0x7fffffff);
 }
 
-struct unk_0083ec70_a0 {
+struct unk_008dae20_a0 {
     char pad_0[120];
     u32 f_78;
     char pad_7c[8];
     u32 f_84;
 };
-struct unk_0083ec70_a2 {
+struct unk_008dae20_a2 {
     char pad_0[404];
     u32 f_194;
 };
-int fn_0083ec70(unk_0083ec70_a0* a0, int a1, unk_0083ec70_a2* a2) {
+int fn_008dae20(unk_008dae20_a0* a0, int a1, unk_008dae20_a2* a2) {
     u32 v0;
     v0 = (u32)(a2->f_194);
-    stub_0083e914((void*)(a0));
+    stub_008daac4((void*)(a0));
     a0->f_78 = (u32)(1);
-    stub_0083e8d0((void*)(a0));
+    stub_008daa80((void*)(a0));
     if ((int)(a0->f_84) >= (int)(0)) {
         a0->f_84 = (u32)((u32)(a0->f_84) | 0x80000000);
     }
-    fn_00b23e90((void*)(a2), (void*)(v0), (int)(2), (int)(1), (int)(1));
-    fn_00b23e90((void*)(a2), (void*)(v0), (int)(5), (int)(1), (int)(1));
-    fn_00b24480((void*)(a2), (void*)(v0), (int)(2), (float)(0.0f));
-    fn_00b23e90((void*)(a2), (void*)(v0), (int)(4), (int)(1), (int)(0));
+    fn_00bc8110((void*)(a2), (void*)(v0), (int)(2), (int)(1), (int)(1));
+    fn_00bc8110((void*)(a2), (void*)(v0), (int)(5), (int)(1), (int)(1));
+    fn_00bc8680((void*)(a2), (void*)(v0), (int)(2), (float)(0.0f));
+    fn_00bc8110((void*)(a2), (void*)(v0), (int)(4), (int)(1), (int)(0));
     return (int)(2);
 }
 

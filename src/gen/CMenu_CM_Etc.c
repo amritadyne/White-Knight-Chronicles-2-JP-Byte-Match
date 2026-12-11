@@ -2,11 +2,11 @@
  * from unit CMenu_CM_Etc. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x0076fabc, not yet decompiled. */
-static void __attribute__((noinline)) stub_0076fabc(int a0, u16 a1)
+/* Placeholder for the callee at 0x007f2c68, not yet decompiled. */
+static void __attribute__((noinline)) stub_007f2c68(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_0076fb64(void) { stub_0076fabc(0, 65535); }
+void fn_007f2d10(void) { stub_007f2c68(0, 65535); }
 
-void fn_0076fb74(void) { stub_0076fabc(1, 65535); }
+void fn_007f2d20(void) { stub_007f2c68(1, 65535); }
 

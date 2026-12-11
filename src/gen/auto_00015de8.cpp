@@ -4,15 +4,15 @@
 
 extern "C" {
 
-void fn_00017508(void) {}
+void fn_00017540(void) {}
 
-void fn_0001750c(void) {}
+void fn_00017544(void) {}
 
-void fn_00017510(void) {}
+void fn_00017548(void) {}
 
-void fn_00017514(void) {}
+void fn_0001754c(void) {}
 
-extern char g_00017ad4[];
-void* fn_00017ad4(void) { return g_00017ad4; }
+extern char g_00017b0c[];
+void* fn_00017b0c(void) { return g_00017b0c; }
 
 }

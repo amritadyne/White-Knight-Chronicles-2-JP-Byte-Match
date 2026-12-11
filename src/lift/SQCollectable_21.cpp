@@ -4,26 +4,26 @@
 
 extern "C" {
 
-void fn_0093a2d8(void*);
-void fn_00b23e20(void*);
+void fn_009de388(void*);
+void fn_00bc8190(void*);
 
-struct unk_00ba9440_a0 {
+struct unk_00c505a0_a0 {
     void* f_0;
 };
-extern char g_00ba9440_0[];
-void fn_00ba9440(unk_00ba9440_a0* a0) {
-    a0->f_0 = (void*)(g_00ba9440_0);
-    fn_0093a2d8((void*)(a0));
-    fn_00b23e20((void*)(a0));
+extern char g_00c505a0_0[];
+void fn_00c505a0(unk_00c505a0_a0* a0) {
+    a0->f_0 = (void*)(g_00c505a0_0);
+    fn_009de388((void*)(a0));
+    fn_00bc8190((void*)(a0));
 }
 
-struct unk_00ba9484_a0 {
+struct unk_00c505e4_a0 {
     void* f_0;
 };
-extern char g_00ba9484_0[];
-void fn_00ba9484(unk_00ba9484_a0* a0) {
-    a0->f_0 = (void*)(g_00ba9484_0);
-    fn_0093a2d8((void*)(a0));
+extern char g_00c505e4_0[];
+void fn_00c505e4(unk_00c505e4_a0* a0) {
+    a0->f_0 = (void*)(g_00c505e4_0);
+    fn_009de388((void*)(a0));
 }
 
 }

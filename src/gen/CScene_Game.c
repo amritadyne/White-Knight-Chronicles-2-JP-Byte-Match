@@ -2,11 +2,11 @@
  * from unit CScene_Game. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x00315410, not yet decompiled. */
-static void __attribute__((noinline)) stub_00315410(int a0, u16 a1)
+/* Placeholder for the callee at 0x00320714, not yet decompiled. */
+static void __attribute__((noinline)) stub_00320714(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_003154b8(void) { stub_00315410(0, 65535); }
+void fn_003207bc(void) { stub_00320714(0, 65535); }
 
-void fn_003154c8(void) { stub_00315410(1, 65535); }
+void fn_003207cc(void) { stub_00320714(1, 65535); }
 

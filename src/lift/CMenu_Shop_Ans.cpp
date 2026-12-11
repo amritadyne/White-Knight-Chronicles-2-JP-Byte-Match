@@ -5,11 +5,11 @@
 extern "C" {
 
 
-struct unk_007b1bc0_a0 {
+struct unk_00836f44_a0 {
     char pad_0[196];
     u32 f_c4;
 };
-void* fn_007b1bc0(unk_007b1bc0_a0* a0) {
+void* fn_00836f44(unk_00836f44_a0* a0) {
     return (void*)((char*)((char*)a0 + (int)((int)(a0->f_c4) * 76)) + 44);
 }
 

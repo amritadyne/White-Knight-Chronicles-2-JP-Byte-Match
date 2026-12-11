@@ -4,29 +4,35 @@
 
 extern "C" {
 
-int fn_00685da4(u32);
+int fn_006abce0(u32);
 
-struct unk_006ace60_a0 {
+struct unk_006de118_a0 {
     char pad_0[17916];
     u32 f_45fc;
 };
-void* fn_006ace60(unk_006ace60_a0* a0) {
+void* fn_006de118(unk_006de118_a0* a0) {
     return (void*)((char*)((char*)a0 + (int)((int)(a0->f_45fc) * 76)) + 17764);
 }
 
-struct unk_006ad02c_a0 {
+struct unk_006de354_a0 {
     char pad_0[17760];
     u32 f_4560;
+    char pad_4564[180];
+    u8 f_4618;
 };
-struct unk_006ad02c_a1 {
+struct unk_006de354_a1 {
     u8 f_0;
 };
-int fn_006ad02c(unk_006ad02c_a0* a0, unk_006ad02c_a1* a1) {
+int fn_006de354(unk_006de354_a0* a0, unk_006de354_a1* a1) {
     int t0;
-    t0 = fn_00685da4((u32)(a0->f_4560));
-    if ((int)((u32)(t0) & 0xff) != (int)(0)) {
-        a1->f_0 = (u8)(1);
+    t0 = fn_006abce0((u32)(a0->f_4560));
+    if ((int)((u32)(t0) & 0xff) == (int)(0)) {
+        if ((int)(a0->f_4618) == (int)(0)) {
+        } else {
+            return (int)(1);
+        }
     }
+    a1->f_0 = (u8)(1);
     return (int)(1);
 }
 

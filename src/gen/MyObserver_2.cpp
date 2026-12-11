@@ -2,9 +2,9 @@
 // shape, from unit MyObserver_2. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00bb8fe8 { virtual ~gen_base_00bb8fe8() {} };
-struct gen_00bb8fe8 : gen_base_00bb8fe8 { virtual ~gen_00bb8fe8(); };
-gen_00bb8fe8::~gen_00bb8fe8() {}
+struct gen_base_00c60148 { virtual ~gen_base_00c60148() {} };
+struct gen_00c60148 : gen_base_00c60148 { virtual ~gen_00c60148(); };
+gen_00c60148::~gen_00c60148() {}
 
 extern "C" {
 

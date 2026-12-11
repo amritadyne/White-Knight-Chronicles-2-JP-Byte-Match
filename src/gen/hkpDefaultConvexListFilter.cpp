@@ -2,13 +2,13 @@
 // shape, from unit hkpDefaultConvexListFilter. Each one compiles to the original bytes.
 #include "wkc2.h"
 
-struct gen_base_00cd6398 { virtual ~gen_base_00cd6398() {} };
-struct gen_00cd6398 : gen_base_00cd6398 { virtual ~gen_00cd6398(); };
-gen_00cd6398::~gen_00cd6398() {}
+struct gen_base_00d7d4f8 { virtual ~gen_base_00d7d4f8() {} };
+struct gen_00d7d4f8 : gen_base_00d7d4f8 { virtual ~gen_00d7d4f8(); };
+gen_00d7d4f8::~gen_00d7d4f8() {}
 
 extern "C" {
 
-extern char g_00cd63e8[];
-void* fn_00cd63e8(void) { return g_00cd63e8; }
+extern char g_00d7d548[];
+void* fn_00d7d548(void) { return g_00d7d548; }
 
 }

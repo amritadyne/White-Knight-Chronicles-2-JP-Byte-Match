@@ -2,35 +2,35 @@
  * from unit CDioramaStepSequencer. Each one compiles to the original bytes. */
 #include "wkc2.h"
 
-/* Placeholder for the callee at 0x008b1af4, not yet decompiled. */
-static void __attribute__((noinline)) stub_008b1af4(int a0, u16 a1)
+/* Placeholder for the callee at 0x00952914, not yet decompiled. */
+static void __attribute__((noinline)) stub_00952914(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x008b1f64, not yet decompiled. */
-static void __attribute__((noinline)) stub_008b1f64(int a0, u16 a1)
+/* Placeholder for the callee at 0x00952d84, not yet decompiled. */
+static void __attribute__((noinline)) stub_00952d84(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x008b2058, not yet decompiled. */
-static void __attribute__((noinline)) stub_008b2058(int a0, u16 a1)
+/* Placeholder for the callee at 0x00952e78, not yet decompiled. */
+static void __attribute__((noinline)) stub_00952e78(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-/* Placeholder for the callee at 0x008b265c, not yet decompiled. */
-static void __attribute__((noinline)) stub_008b265c(int a0, u16 a1)
+/* Placeholder for the callee at 0x0095347c, not yet decompiled. */
+static void __attribute__((noinline)) stub_0095347c(int a0, u16 a1)
 { __asm__ volatile ("" : : "r"(a0), "r"(a1)); }
 
-void fn_008b1b9c(void) { stub_008b1af4(0, 65535); }
+void fn_009529bc(void) { stub_00952914(0, 65535); }
 
-void fn_008b1bac(void) { stub_008b1af4(1, 65535); }
+void fn_009529cc(void) { stub_00952914(1, 65535); }
 
-void fn_008b200c(void) { stub_008b1f64(0, 65535); }
+void fn_00952e2c(void) { stub_00952d84(0, 65535); }
 
-void fn_008b201c(void) { stub_008b1f64(1, 65535); }
+void fn_00952e3c(void) { stub_00952d84(1, 65535); }
 
-void fn_008b2100(void) { stub_008b2058(0, 65535); }
+void fn_00952f20(void) { stub_00952e78(0, 65535); }
 
-void fn_008b2110(void) { stub_008b2058(1, 65535); }
+void fn_00952f30(void) { stub_00952e78(1, 65535); }
 
-void fn_008b2704(void) { stub_008b265c(0, 65535); }
+void fn_00953524(void) { stub_0095347c(0, 65535); }
 
-void fn_008b2714(void) { stub_008b265c(1, 65535); }
+void fn_00953534(void) { stub_0095347c(1, 65535); }
 
