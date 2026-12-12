@@ -339,6 +339,22 @@ tools.
     which cuts it from 25,000 variants to 1,900. Marking it likely (beq+)
     found nothing more. record_indexes also takes `x - N` indexes and u8
     indexes masked after the shift.
+  - Functions the lifter rejects (13,202 never reach the checker; counts
+    from build/urtest/fails.py, which records lift.WHY per function):
+    jump into a loop body 2,201; branch out of a loop body 1,544; op N/N
+    979 and opcode N 897 (opcode 30 in 629: rldicr 458 and rldimi 372 of
+    them; mftb 218; sc 211; tw 140; mulhwu 102; addze 100); vtable
+    internals as values 827; spill 782; stack load 611; too much
+    duplicated code 559; register read before set 430; indirect branch
+    426.
+  - `rldicr rX,rY,2,61` (sldi) then lwzx is `g[i]` with a narrow index
+    parameter (s16, short, u16, u8 or signed char: already extended, so
+    GCC shifts the whole register; fn_0022ebf4 matches as
+    `u32 fn(s16 a0) { return g_0022ebf4_0[a0]; }` with
+    `extern u32 g_0022ebf4_0[];`). An int or long long index, or a cast
+    pointer `((u32*)g)[i]`, gives rlwinm + extsw instead: only an array
+    reference keeps the 64-bit index. The lifter would have to declare
+    such globals as arrays.
   - fn_00017a58 (15% lifted; 86.7% by hand, build/try/gp2.cpp): copies 8
     12-byte records from a1 into 16-byte records at a0+0xc4, counting in
     a0->f_144 and returning the pointer after the last one written. The
