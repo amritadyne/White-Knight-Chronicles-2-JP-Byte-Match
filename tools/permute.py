@@ -30,7 +30,7 @@ from lift import SIZES, arity_finder, file_text, lift, passed_results, short_nam
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
-MAX_WORDS = 96          # functions up to this many instructions
+MAX_WORDS = 200         # functions up to this many instructions
 BIG_FUZZY = 5.0         # larger functions: only the few cheap forms, and only if this close (a layout difference keeps the score low)
 MAX_VARIANTS = 720      # orders tried per function (every order of a run of 6)
 MAX_EXTRAS = 150        # other forms (and a few orders of each) per function

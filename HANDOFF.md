@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **21,977 of 51,929 functions** (6.43% of code, 804 of 4,662
+- Matched: **21,984 of 51,929 functions** (6.45% of code, 807 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -242,7 +242,9 @@ tools.
     orders (every order of a run of 6), 150 other forms with 24 orders
     each. It works in chunks of 400 functions (all variants at once took
     9 GB). First run 39 minutes, 1,288,889 new variants, 158 matches;
-    later runs only compile what the lifter changed.
+    later runs only compile what the lifter changed. Then up to 200
+    instructions: 862,000 more variants (50 minutes), only 7 matches;
+    larger functions rarely differ by statement order alone.
   - The full cycle (`build/cycle.sh`, stage times in its log) takes 4
     minutes now that the permuter skips variants tried before (39 before).
   841 constructors and destructors match in `src/cls` (destructors in
