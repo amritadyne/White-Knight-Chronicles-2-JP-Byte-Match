@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,427 of 51,929 functions** (6.74% of code, 812 of 4,662
+- Matched: **22,439 of 51,929 functions** (6.74% of code, 812 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -322,9 +322,11 @@ tools.
       of records `a0->r_<low>[i].f_<rel>`. fn_000186ec reaches 85.7% by
       hand with it plus the lifter fix; only store order is left for the
       permuter. Hundreds of lifted lines have index shapes, but only 24
-      near-misses have the shapes it parses so far (3 direct matches);
-      index expressions of other variables (`(int)(vN) * N`, u8 indexes,
-      2D tables like `a0->t[a1][(u8)a2]`) are the next step.
+      near-misses had the shapes it parsed at first (3 direct matches).
+      Single-term indexes without the `(int)` wrapper and field indexes
+      (`a1->f_4`) gave +12 more. Still open: u8 indexes, 2D tables like
+      `a0->t[a1][(u8)a2]`, indexes already scaled in a variable (1,102
+      field reads) and `(X + -N) << S` indexes.
     - permute.py `indexed_offsets`: `(char*)a0 + (i << S)` as
       `&a0->r_0[i]` (add-operand order, fn_0003dde0; 1 direct).
   - Run one pipeline at a time, in one shell: a backgrounded chain that

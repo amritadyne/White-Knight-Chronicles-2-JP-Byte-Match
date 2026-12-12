@@ -1135,14 +1135,17 @@ def _strip_parens(text):
     return text
 
 
+_IDX = r'([avt]\d+(?:->f_[0-9a-f]+)?)'
 SCALE_FORMS = [
-    (re.compile(r'\(int\)\(\(u32\)\(([av]\d+)\) << (\d+)\)'), lambda g: 1 << int(g[1])),
-    (re.compile(r'\(int\)\(\(u32\)\(([av]\d+)\) << (\d+)\) \+ \(int\)\(\(u32\)\(\1\) << (\d+)\)'),
+    (re.compile(rf'\(int\)\(\(u32\)\({_IDX}\) << (\d+)\)'), lambda g: 1 << int(g[1])),
+    (re.compile(rf'\(u32\)\({_IDX}\) << (\d+)'), lambda g: 1 << int(g[1])),
+    (re.compile(rf'\(int\)\(\(u32\)\({_IDX}\) << (\d+)\) \+ \(int\)\(\(u32\)\(\1\) << (\d+)\)'),
      lambda g: (1 << int(g[1])) + (1 << int(g[2]))),
-    (re.compile(r'\(int\)\(\(u32\)\(([av]\d+)\) << (\d+)\) - \(int\)\(\(u32\)\(\1\) << (\d+)\)'),
+    (re.compile(rf'\(int\)\(\(u32\)\({_IDX}\) << (\d+)\) - \(int\)\(\(u32\)\(\1\) << (\d+)\)'),
      lambda g: (1 << int(g[1])) - (1 << int(g[2]))),
-    (re.compile(r'\(int\)\(\(u32\)\(\(int\)\(([av]\d+)\) \* (\d+)\) << (\d+)\)'), lambda g: int(g[1]) << int(g[2])),
-    (re.compile(r'\(int\)\(([av]\d+)\) \* (\d+)'), lambda g: int(g[1])),
+    (re.compile(rf'\(int\)\(\(u32\)\(\(int\)\({_IDX}\) \* (\d+)\) << (\d+)\)'), lambda g: int(g[1]) << int(g[2])),
+    (re.compile(rf'\(u32\)\(\(int\)\({_IDX}\) \* (\d+)\) << (\d+)'), lambda g: int(g[1]) << int(g[2])),
+    (re.compile(rf'\(int\)\({_IDX}\) \* (\d+)'), lambda g: int(g[1])),
 ]
 
 
