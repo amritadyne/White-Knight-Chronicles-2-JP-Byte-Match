@@ -2605,6 +2605,44 @@ def unread_results(code, callees):
             changed = True
     return (text, out) if changed else None
 
+def passed_results(code, callees):
+    """(code, callees) with each call whose one argument is the result of
+    the call just before it (nothing else reading that result) as two
+    calls without arguments or results; None if there is none. The lifter
+    sees r3 still holding the first result when the second callee reads
+    r3, but the source may be f(); g(); (fn_0007bb54: the int result
+    otherwise gets an extsw)."""
+    names = {callee_name(key, c[2]): key for key, c in callees.items()}
+    lines = code.split('\n')
+    out, changed = dict(callees), False
+    for i in range(len(lines) - 1):
+        m = re.fullmatch(r'(\s*)(t\d+) = (?:\(\w+\)\()?((?:fn|stub)_[0-9a-f]{8}(?:_\d+)?)\(\)\)?;', lines[i])
+        if not m or m.group(3) not in names:
+            continue
+        temp = m.group(2)
+        n = re.fullmatch(rf'(\s*)((?:fn|stub)_[0-9a-f]{{8}}(?:_\d+)?)\((?:\(\w+\*?\)\()?{temp}\)?\);', lines[i + 1])
+        if not n or n.group(2) not in names or len(re.findall(rf'\b{temp}\b', code)) != 3:
+            continue
+        first, second = names[m.group(3)], names[n.group(2)]
+        if len(out[second][1]) != 1 or out[first][1]:
+            continue
+        lines[i] = f'{m.group(1)}{m.group(3)}();'
+        lines[i + 1] = f'{n.group(1)}{n.group(2)}();'
+        out[first] = ('void', [], out[first][2])
+        out[second] = (out[second][0], [], out[second][2])
+        changed = True
+    if not changed:
+        return None
+    text = '\n'.join(lines)
+    for key in out:
+        name = callee_name(key, out[key][2])
+        if out[key] != callees[key] and re.search(rf'\b{name}\([^)]', text):
+            return None                                  # called elsewhere with arguments
+    text = '\n'.join(l for l in text.split('\n')
+                     if not (re.fullmatch(r'\s*\S+ (t\d+);', l)
+                             and len(re.findall(rf'\b{re.fullmatch(r"\s*\S+ (t\d+);", l).group(1)}\b', text)) == 1))
+    return text, out
+
 def callee_address(key):
     return key if isinstance(key, int) else key[0]
 

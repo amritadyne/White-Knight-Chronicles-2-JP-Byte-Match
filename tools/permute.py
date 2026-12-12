@@ -26,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_functions, load_units
-from lift import SIZES, arity_finder, file_text, lift, short_name, unread_results
+from lift import SIZES, arity_finder, file_text, lift, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -521,6 +521,9 @@ def _forms(item):
     forms = [(decls, v, calls) for v in (cheap_variants(code) if big else variants(code))]
     # Results nothing reads dropped and their callees void (unread_results),
     # with the plain order and a few others.
+    passed = passed_results(code, calls)
+    if passed is not None:
+        forms.append((decls, passed[0], passed[1]))
     unread = unread_results(code, calls)
     if unread is not None:
         forms += [(decls, v, unread[1]) for v in ([unread[0]] + (cheap_variants(unread[0])[:2] if big
