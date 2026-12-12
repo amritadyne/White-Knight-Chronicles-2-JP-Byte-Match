@@ -25,6 +25,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
+from common import JOBS
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_functions, load_units
 from lift import SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, wide_returns, wide_tests, builtin_calls, wide_passes, lift, passed_results, short_name, unread_results
 
@@ -1245,7 +1246,7 @@ def main():
     # recorded before the next chunk is made (all of them at once took more
     # memory than the machine has once the limits went up).
     found, total = {}, 0
-    with multiprocessing.Pool(os.cpu_count(), initializer=_worker_init) as pool, tried_path.open('a') as record:
+    with multiprocessing.Pool(JOBS, initializer=_worker_init) as pool, tried_path.open('a') as record:
         for c in range(0, len(todo), CHUNK):
             jobs, info, digests, texts = [], {}, {}, {}
             for address, _, forms in pool.imap(_forms, todo[c:c + CHUNK], chunksize=4):

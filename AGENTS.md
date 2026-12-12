@@ -47,6 +47,8 @@ work for hours without supervision and without breaking things.
   about 4 minutes (times from 2026-12-12, 16 threads). Don't poll in a tight loop. If a compile ever looks stale,
   delete `build/obj/cache.json`; after a change to how the checker compares,
   delete `build/perm_tried.txt`.
+- **Sharing the machine:** set `WKC2_JOBS=4` (or any number) to cap the
+  worker pools and compiler processes (default: all cores).
 - **Windows:** pass `python` to the shell scripts (`sh tools/lift_all.sh
   python`). `python3` there is the Microsoft Store stub.
 - **Hand-written code goes in `src/game/`.** Other `src/` directories and

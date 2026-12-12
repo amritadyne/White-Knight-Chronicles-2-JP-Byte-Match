@@ -24,6 +24,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import JOBS
 from common import BUILD, CXA_CALL_UNEXPECTED, ROOT, Original, load_functions, load_units, OPD
 
 OUT = ROOT / 'src' / 'lift'
@@ -3085,7 +3086,7 @@ def main():
             if a not in elsewhere and a not in prune and size // 4 <= MAX_WORDS]
     # One worker per CPU: lifting is plain Python and independent per function.
     import multiprocessing, os
-    with multiprocessing.Pool(os.cpu_count(), initializer=_worker_init) as pool:
+    with multiprocessing.Pool(JOBS, initializer=_worker_init) as pool:
         results = list(pool.imap(_lift_one, todo, chunksize=32))
     for address, result in results:
         if result is None:

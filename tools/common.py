@@ -30,6 +30,9 @@ BUILD = ROOT / 'build'
 COMPILER = ROOT / 'tools' / 'ppu-gcc'                     # built by tools/build_compiler.sh
 # Code generation options: natural C loops match with plain -O2. Files that
 # need other flags are listed in config/flags.txt.
+# Parallel jobs (compiler processes and worker pools); set WKC2_JOBS to
+# leave the rest of the machine free.
+JOBS = int(os.environ.get('WKC2_JOBS') or 0) or os.cpu_count()
 CFLAGS = os.environ.get('WKC2_CFLAGS', '-O2').split()   # override for experiments; per file: config/flags.txt
 
 

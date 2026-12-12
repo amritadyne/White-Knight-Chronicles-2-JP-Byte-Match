@@ -25,6 +25,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import JOBS
 from common import (BUILD, CFLAGS, COMPILER, ROOT, Object, Original, load_flags, load_functions,
                     load_symbols, load_units)
 
@@ -133,7 +134,7 @@ def _compile_in_image(jobs, tag, script):
         run = (f'tar xf - && for d in $(cut -d" " -f3 build/jobs_{tag}.txt | xargs -n1 dirname | sort -u); '
                f'do mkdir -p "$d"; done && sh build/compile_{tag}.sh > build/failed.txt && '
                f'find build/obj -type f | tar cf - -T - build/failed.txt')
-        out = subprocess.run(['docker', 'run', '--rm', '-i', image, 'sh', '-c', run],
+        out = subprocess.run(['docker', 'run', '--rm', '-i', '--cpus', str(JOBS), image, 'sh', '-c', run],
                              input=buf.getvalue(), capture_output=True)
         if out.returncode != 0:
             raise RuntimeError(f'compiler container failed: {out.stderr.decode(errors="replace")[-2000:]}')
@@ -175,7 +176,7 @@ def compile_texts(texts, flags=CFLAGS):
     image = _image()
     one = ('"$0" -B/c/libexec/gcc/ppu-lv2/4.1.1/ -B/c/bin/ppu-lv2- $(echo "$3" | tr , " ") -Iinclude '
            '-c "$1" -o "$2" 2> "$2.log" || true')
-    script = f"#!/bin/sh\nxargs -P \"$(nproc)\" -n 4 sh -c '{one}' < jobs.txt\n"
+    script = f"#!/bin/sh\nxargs -P {JOBS} -n 4 sh -c '{one}' < jobs.txt\n"
     for b in range(0, len(names), BATCH):
         part = names[b:b + BATCH]
         buf = io.BytesIO()
@@ -191,7 +192,7 @@ def compile_texts(texts, flags=CFLAGS):
             for n, name in enumerate(part):
                 add(tf, f's/{n}.cpp', texts[name].encode('utf-8'))
         run = 'tar xf - && mkdir -p o && sh compile.sh && tar cf - o'
-        res = subprocess.run(['docker', 'run', '--rm', '-i', image, 'sh', '-c', run],
+        res = subprocess.run(['docker', 'run', '--rm', '-i', '--cpus', str(JOBS), image, 'sh', '-c', run],
                              input=buf.getvalue(), capture_output=True)
         if res.returncode != 0:
             raise RuntimeError(f'compiler container failed: {res.stderr.decode(errors="replace")[-2000:]}')
@@ -266,7 +267,7 @@ def compile_all(sources, flags_of=None, texts=None, remember=True):
     (BUILD / f'jobs_{tag}.txt').write_text(''.join(lines), newline='\n')
     one = (f'"$0" -B{tools}/libexec/gcc/ppu-lv2/4.1.1/ -B{tools}/bin/ppu-lv2- $(echo "$3" | tr , " ") -Iinclude '
            '-c "$1" -o "$2" 2> "$2.log" || echo FAILED "$1"')
-    script = ['#!/bin/sh', f"xargs -P \"$(nproc)\" -n 4 sh -c '{one}' < build/jobs_{tag}.txt"]
+    script = ['#!/bin/sh', f"xargs -P {JOBS} -n 4 sh -c '{one}' < build/jobs_{tag}.txt"]
     (BUILD / f'compile_{tag}.sh').write_text('\n'.join(script) + '\n', newline='\n')
     if os.name == 'nt':
         failed_text = _compile_in_image(jobs, tag, '\n'.join(script) + '\n')
