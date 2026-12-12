@@ -12,7 +12,9 @@ void fn_00bc2f30(void*, int, int);
 
 struct unk_00127f48_gm6588;
 struct unk_00127f48_gm6588 {
-    char pad_0[3072];
+    char pad_0[1024];
+    u8 f_400;
+    char pad_401[2047];
     u8 f_c00;
     u8 f_c01;
 };
@@ -37,14 +39,9 @@ void fn_00127f48(int a0, int a1) {
     }
 }
 
-struct unk_00128598_gm6588;
-struct unk_00128598_gm6588 {
-    char pad_0[1024];
-    u8 f_400;
-};
-unk_00128598_gm6588 g_00128598_0;
+struct unk_00127f48_gm6588;
 void fn_00128598(void) {
-    fn_00bc2f30((void*)((&(&g_00128598_0)->f_400)), (int)(0), (int)(2048));
+    fn_00bc2f30((void*)((&(&g_00127f48_0)->f_400)), (int)(0), (int)(2048));
 }
 
 }

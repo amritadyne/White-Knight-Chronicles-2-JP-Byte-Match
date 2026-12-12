@@ -21,6 +21,7 @@ void fn_01058da8(void);
 void fn_01058f08(void);
 void fn_01058f48(int, int, void*, void*, int);
 int fn_01058fa8(int, void*, u32, void*, void*, void*, void*, void*);
+void fn_01058fe8(int, void*);
 int fn_010590e8(void*);
 int fn_01059148(int, void*, u32, void*, void*, void*, void*, void*);
 void fn_0105af68(void*, void*, void*, int, int, int, void*);
@@ -222,6 +223,17 @@ u8 fn_008d6c84(unk_008d6c84_a0* a0) {
 void fn_008d6cb8(void* a0) {
     fn_01058f08();
     stub_008d6b84_2((void*)(a0), (int)(1));
+}
+
+struct unk_008d6cf0_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+void fn_008d6cf0(unk_008d6cf0_a0* a0, int a1) {
+    u32 v0;
+    v0 = (u32)(a0->f_4);
+    a0->f_4 = (u32)(a1);
+    fn_01058fe8((int)(0), (void*)((int)(a1) - (int)(v0)));
 }
 
 struct unk_008d6d6c_a0 {

@@ -46,6 +46,7 @@ static void __attribute__((noinline)) stub_002ee4bc(int p0, float p1) { __asm__ 
 static void __attribute__((noinline)) stub_002ee5b4(int p0, float p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_002eeed8_2(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_002eeed8(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static int __attribute__((noinline)) stub_002eef70(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void __attribute__((noinline)) stub_002eefb0_2(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static int __attribute__((noinline)) stub_002eefb0(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static void __attribute__((noinline)) stub_002efbac(int p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
@@ -1527,6 +1528,34 @@ void fn_002eef18(unk_002eef18_a0* a0) {
     int t0;
     t0 = ((unk_002eef18_vc0*)(a0->f_170))->vf39();
     stub_002eeed8_2((void*)(a0), (int)((int)(signed char)(t0)));
+}
+
+struct unk_002eefb0_a0 {
+    char pad_0[436];
+    u32 f_1b4;
+    char pad_1b8[16];
+    u32 f_1c8;
+};
+int fn_002eefb0(unk_002eefb0_a0* a0) {
+    int t0;
+    int v0;
+    int v3;
+    int v5;
+    if ((int)(a0->f_1b4) >= (int)(0)) {
+        if ((int)(a0->f_1c8) != (int)(a0->f_1b4)) {
+            a0->f_1c8 = (u32)(a0->f_1b4);
+            v0 = (int)((int)a0->f_1b4);
+            a0->f_1b4 = (u32)(-1);
+            t0 = stub_002eef70((void*)(a0), (int)(v0));
+            v3 = (int)(1);
+        } else {
+            v3 = (int)(0);
+        }
+        v5 = (int)(v3);
+    } else {
+        v5 = (int)(0);
+    }
+    return (int)(v5);
 }
 
 int fn_002ef008(int a0) {

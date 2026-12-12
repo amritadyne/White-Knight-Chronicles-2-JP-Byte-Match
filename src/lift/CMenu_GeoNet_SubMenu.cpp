@@ -4,6 +4,9 @@
 
 extern "C" {
 
+int fn_00048e64(void*, int, int);
+void fn_0004e14c(void*, u32, void*, int, void*, void*);
+void fn_0004e4d4(void*, u32, u32, int, int);
 int fn_006abce0(u32);
 static int __attribute__((noinline)) stub_006f9ff0(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
@@ -23,6 +26,28 @@ int fn_006fa054(int a0, int a1) {
         }
     }
     return (int)((int)(short)(a1));
+}
+
+struct unk_006fa0ec_a0 {
+    char pad_0[204];
+    u32 f_cc;
+    char pad_d0[276];
+    u16 f_1e4;
+    u16 f_1e6;
+};
+struct unk_006fa0ec_a1 {
+    char pad_0[404];
+    u32 f_194;
+};
+void fn_006fa0ec(unk_006fa0ec_a0* a0, unk_006fa0ec_a1* a1, int a2) {
+    int t0;
+    u32 v0;
+    v0 = (u32)(a1->f_194);
+    t0 = fn_00048e64((void*)(a1), (int)(93), (int)(190));
+    fn_0004e14c((void*)(a1), (u32)(v0), (void*)((int)(t0) + (int)((u32)(a2) & 0xffff)), (int)(0), (void*)((&a0->f_1e4)), (void*)((&a0->f_1e6)));
+    a0->f_1e4 = (u16)(a0->f_1e4 + -40);
+    a0->f_1e6 = (u16)(a0->f_1e6 + -24);
+    fn_0004e4d4((void*)(a1), (u32)(v0), (u32)(a0->f_cc), (int)((int)(short)(a0->f_1e4)), (int)((int)(short)(a0->f_1e6)));
 }
 
 struct unk_006fa284_a0 {

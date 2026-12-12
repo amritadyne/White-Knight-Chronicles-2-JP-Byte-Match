@@ -6,6 +6,19 @@ extern "C" {
 
 void* fn_00bdac54_2(int, int);
 
+struct unk_00bda8a0_a0 {
+    u8 f_0;
+};
+struct unk_00bda8a0_a1 {
+    u8 f_0;
+};
+void fn_00bda8a0(unk_00bda8a0_a0* a0, unk_00bda8a0_a1* a1) {
+    u8 v0;
+    v0 = (u8)(a0->f_0);
+    a0->f_0 = (u8)(a1->f_0);
+    a1->f_0 = (u8)(v0);
+}
+
 void* fn_00bda8b4(int a0, int a1) {
     return (void*)((u32)((int)(a0) + (int)(a1)) & ~(u32)(a1));
 }

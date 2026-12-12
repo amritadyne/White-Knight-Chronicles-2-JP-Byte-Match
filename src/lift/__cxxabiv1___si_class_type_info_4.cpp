@@ -32,7 +32,7 @@ int fn_00bbd5fc(unk_00bbd5fc_a0* a0, unk_00bbd5fc_a1* a1, void* a2) {
     int t0;
     int t1;
     unk_00bbd5fc_l l;
-    int v1;
+    int v2;
     l.f_0 = (u32)(FIELD(u32, a2, 0));
     t0 = a1->vf2();
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
@@ -41,11 +41,11 @@ int fn_00bbd5fc(unk_00bbd5fc_a0* a0, unk_00bbd5fc_a1* a1, void* a2) {
     t1 = a0->vf4((void*)(a1), (void*)((&l)), (int)(1));
     if ((int)((u32)(t1) & 0xff) != (int)(0)) {
         FIELD(u32, a2, 0) = (u32)(l.f_0);
-        v1 = (int)(1);
+        v2 = (int)(1);
     } else {
-        v1 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v1);
+    return (int)(v2);
 }
 
 }

@@ -36,14 +36,4 @@ void fn_000f3438(int a0, int a1) {
     }
 }
 
-struct unk_000f3744_gm6a48;
-struct unk_000f3744_gm6a48 {
-    char pad_0[128];
-    u8 f_80;
-};
-unk_000f3744_gm6a48 g_000f3744_0;
-void* fn_000f3744(void) {
-    return (void*)((&(&g_000f3744_0)->f_80));
-}
-
 }

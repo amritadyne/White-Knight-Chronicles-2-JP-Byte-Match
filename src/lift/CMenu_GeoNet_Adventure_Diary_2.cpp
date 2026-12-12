@@ -4,8 +4,31 @@
 
 extern "C" {
 
+void fn_0004daa4(void*, u32, void*, void*, void*);
+void fn_0004e4d4(void*, u32, u32, int, int);
 int fn_006abce0(u32);
 void fn_00bc2f30(void*, int, u32);
+
+struct unk_00744ea8_a0 {
+    char pad_0[432];
+    u32 f_1b0;
+    u32 f_1b4;
+    char pad_1b8[3410];
+    u16 f_f0a;
+    u16 f_f0c;
+};
+struct unk_00744ea8_a1 {
+    char pad_0[404];
+    u32 f_194;
+};
+void fn_00744ea8(unk_00744ea8_a0* a0, unk_00744ea8_a1* a1, int a2) {
+    u32 v0;
+    v0 = (u32)(a1->f_194);
+    fn_0004daa4((void*)(a1), (u32)(v0), (void*)((int)(a2) + (int)(a0->f_1b4)), (void*)((&a0->f_f0a)), (void*)((&a0->f_f0c)));
+    a0->f_f0a = (u16)(a0->f_f0a + -40);
+    a0->f_f0c = (u16)(a0->f_f0c + -40);
+    fn_0004e4d4((void*)(a1), (u32)(v0), (u32)(a0->f_1b0), (int)((int)(short)(a0->f_f0a)), (int)((int)(short)(a0->f_f0c)));
+}
 
 struct unk_00745048_a0 {
     char pad_0[3863];
@@ -18,13 +41,15 @@ void fn_00745048(unk_00745048_a0* a0) {
 struct unk_007452dc_a0 {
     char pad_0[40];
     u32 f_28;
+    char pad_2c[47160];
+    u32 f_b864;
 };
 struct unk_007452dc_a1 {
     u8 f_0;
 };
 int fn_007452dc(unk_007452dc_a0* a0, unk_007452dc_a1* a1) {
     int t0;
-    if ((int)(FIELD(u32, (int)(a0) + 65536, -18332)) != (int)(0)) {
+    if ((int)(a0->f_b864) != (int)(0)) {
         a1->f_0 = (u8)(1);
         return (int)(1);
     }

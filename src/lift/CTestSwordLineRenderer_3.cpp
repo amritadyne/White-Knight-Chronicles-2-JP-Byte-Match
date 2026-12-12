@@ -50,10 +50,17 @@ void fn_002af010(unk_002af010_a0* a0, int a1) {
     fn_00c15bcc((u32)(a0->f_4), (int)(a1));
 }
 
-void fn_002af514(void* a0) {
-    fn_00bc2f30((void*)(((int)(a0) + 131072) + 11268), (int)(0), (int)(11136));
-    FIELD(u32, (int)(a0) + 131072, 22404) = (u32)(0);
-    fn_00bc2f30((void*)((char*)((int)(a0) + 131072) + 22408), (int)(0), (int)(48));
+struct unk_002af514_a0 {
+    char pad_0[142340];
+    u8 f_22c04;
+    char pad_22c05[11135];
+    u32 f_25784;
+    u8 f_25788;
+};
+void fn_002af514(unk_002af514_a0* a0) {
+    fn_00bc2f30((void*)((&a0->f_22c04)), (int)(0), (int)(11136));
+    a0->f_25784 = (u32)(0);
+    fn_00bc2f30((void*)((&a0->f_25788)), (int)(0), (int)(48));
 }
 
 struct unk_002af62c_a0 {

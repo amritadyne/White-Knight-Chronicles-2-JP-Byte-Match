@@ -5,6 +5,7 @@
 extern "C" {
 
 void fn_002d7048(void*);
+int fn_00bc2f30(void*, int, u32);
 void fn_00c17a50(void*, void*, void*, void*);
 void* fn_00c17b2c(void*);
 void* fn_00c17d58(void*);
@@ -93,6 +94,23 @@ void* fn_00c17e10(unk_00c17e10_a0* a0) {
     a0->f_1c = (u32)(a0->f_14->f_0->f_0);
     t0 = fn_00c17d58((void*)(a0));
     return (void*)(t0);
+}
+
+struct unk_00c18054_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+void* fn_00c18054(unk_00c18054_a0* a0, int a1, int a2) {
+    int t0;
+    void* v0;
+    void* v1;
+    v0 = (void*)(a0->f_4);
+    v1 = (void*)(v0);
+    a0->f_4 = (u32)((int)(a0->f_4) + (int)((u32)(a1) << 1));
+    if ((int)(a2) != (int)(0)) {
+        t0 = fn_00bc2f30((void*)(v1), (int)(0), (u32)((u32)((u32)(a1) << 1) & 0xfffffffe));
+    }
+    return (void*)(v1);
 }
 
 void fn_00c1825c(int a0) {

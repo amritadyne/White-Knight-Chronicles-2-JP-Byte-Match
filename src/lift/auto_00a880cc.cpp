@@ -5,6 +5,37 @@
 extern "C" {
 
 
+struct unk_00a884f4_gm1910;
+struct unk_00a884f4_gm1910 {
+    char pad_0[8700];
+    u32 f_21fc;
+};
+extern unk_00a884f4_gm1910 g_00a884f4_0;
+void* fn_00a884f4(int a0) {
+    u32 v0;
+    v0 = (u32)((&g_00a884f4_0)->f_21fc);
+    (&g_00a884f4_0)->f_21fc = (u32)(a0);
+    return (void*)(v0);
+}
+
+struct unk_00a88514_a0 {
+    u32 f_0;
+    char pad_4[4];
+    u32 f_8;
+};
+void* fn_00a88514(unk_00a88514_a0* a0, int a1, int a2, int a3) {
+    int v0;
+    int v1;
+    v0 = (int)((int)(a0->f_8) + (int)(a0->f_0));
+    a0->f_8 = (u32)(a0->f_8 + 4);
+    FIELD(u8, v0, 1) = (u8)(a3);
+    FIELD(u8, v0, 0) = (u8)(a1);
+    v1 = (int)((int)(a0->f_8) + (int)(a0->f_0));
+    a0->f_8 = (u32)((int)(a3) + (int)(a0->f_8));
+    FIELD(u16, v0, 2) = (u16)(a2);
+    return (void*)(v1);
+}
+
 struct unk_00a88558_gm1910;
 struct unk_00a88558_gm1910 {
     char pad_0[68];
@@ -13,6 +44,35 @@ struct unk_00a88558_gm1910 {
 extern unk_00a88558_gm1910 g_00a88558_0;
 int fn_00a88558(void) {
     return (int)((int)((u32)(~((u32)((&g_00a88558_0)->f_44) | (u32)((&g_00a88558_0)->f_44))) >> 31));
+}
+
+struct unk_00a885f4_gm1910;
+struct unk_00a885f4_gm1910 {
+    char pad_0[52];
+    u32 f_34;
+};
+extern unk_00a885f4_gm1910 g_00a885f4_0;
+int fn_00a885f4(int a0) {
+    u32 v0;
+    v0 = (u32)((&g_00a885f4_0)->f_34);
+    (&g_00a885f4_0)->f_34 = (u32)(a0);
+    return (int)((int)v0);
+}
+
+struct unk_00a88618_gm1910;
+struct unk_00a88618_gm1910 {
+    char pad_0[36];
+    u32 f_24;
+    char pad_28[4];
+    u32 f_2c;
+};
+extern unk_00a88618_gm1910 g_00a88618_0;
+int fn_00a88618(int a0) {
+    u32 v0;
+    v0 = (u32)((&g_00a88618_0)->f_24);
+    (&g_00a88618_0)->f_24 = (u32)(a0);
+    (&g_00a88618_0)->f_2c = (u32)(-1);
+    return (int)((int)v0);
 }
 
 struct unk_00a88644_gm1910;

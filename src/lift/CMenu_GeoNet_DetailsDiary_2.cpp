@@ -9,13 +9,15 @@ int fn_006abce0(u32);
 struct unk_0074c40c_a0 {
     char pad_0[224];
     u32 f_e0;
+    char pad_e4[411716];
+    u32 f_64928;
 };
 struct unk_0074c40c_a1 {
     u8 f_0;
 };
 int fn_0074c40c(unk_0074c40c_a0* a0, unk_0074c40c_a1* a1) {
     int t0;
-    if ((int)(FIELD(u32, (int)(a0) + 393216, 18728)) != (int)(0)) {
+    if ((int)(a0->f_64928) != (int)(0)) {
         a1->f_0 = (u8)(1);
         return (int)(1);
     }

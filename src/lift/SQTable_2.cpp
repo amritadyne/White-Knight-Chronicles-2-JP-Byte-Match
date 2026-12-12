@@ -64,6 +64,17 @@ void* fn_009ef0c0(unk_009ef0c0_a0* a0, int a1) {
     return (void*)((int)((u32)((int)(a1) + (int)(a0->f_30)) << 3) + (int)(a0->f_18));
 }
 
+struct unk_009ef0dc_a0 {
+    char pad_0[24];
+    u32 f_18;
+    char pad_1c[20];
+    u32 f_30;
+};
+void* fn_009ef0dc(unk_009ef0dc_a0* a0) {
+    a0->f_30 = (u32)(a0->f_30 + -1);
+    return (void*)((int)((u32)(a0->f_30) << 3) + (int)(a0->f_18));
+}
+
 struct unk_009ef100_a0 {
     char pad_0[24];
     u32 f_18;

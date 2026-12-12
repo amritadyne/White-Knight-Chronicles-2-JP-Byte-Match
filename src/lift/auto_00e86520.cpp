@@ -17,8 +17,8 @@ struct unk_00e86fb4_a0 {
 __thread unk_00e86fb4_tm6dc8 tls_00e86fb4_0;
 void fn_00e86fb4(unk_00e86fb4_a0* a0) {
     int t0;
-    if ((int)(FIELD(u32, (&a0->f_50), 8)) >= (int)(0)) {
-        t0 = fn_00c8f930((u32)((&tls_00e86fb4_0)->f_0), (u32)(FIELD(u32, (&a0->f_50), 0)), (int)((int)((u32)(FIELD(u32, (&a0->f_50), 8)) << 3)), (int)(24));
+    if ((int)(((u32*)(&a0->f_50))[2]) >= (int)(0)) {
+        t0 = fn_00c8f930((u32)((&tls_00e86fb4_0)->f_0), (u32)(((u32*)(&a0->f_50))[0]), (int)((int)((u32)(((u32*)(&a0->f_50))[2]) << 3)), (int)(24));
     }
 }
 

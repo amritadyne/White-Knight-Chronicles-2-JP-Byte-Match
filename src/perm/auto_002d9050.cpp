@@ -41,15 +41,10 @@ void fn_002d9050(int a0, int a1) {
     }
 }
 
-struct unk_002d9124_gm25b4;
-struct unk_002d9124_gm25b4 {
-    char pad_0[16];
-    u8 f_10;
-};
-unk_002d9124_gm25b4 g_002d9124_0;
+struct unk_002d9050_gm25b4;
 void fn_002d9124(int a0) {
     fn_002d850c((int)(a0));
-    fn_00c1c3dc((void*)((&(&g_002d9124_0)->f_10)), (int)(a0));
+    fn_00c1c3dc((void*)((&(&g_002d9050_0)->f_10)), (int)(a0));
 }
 
 }

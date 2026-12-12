@@ -6,6 +6,8 @@ extern "C" {
 
 void fn_00bcdc40(int);
 void* fn_00bcdf30(int, int);
+void* fn_00c61740(void*, void*);
+int fn_00c6b7a8(void*);
 
 struct unk_00b89b4c_g11d8;
 struct unk_00b89b4c_g11d8 {
@@ -31,6 +33,25 @@ void fn_00b89c70(int a0, int a1) {
     fn_00bcdc40((int)(a1));
     (&g_00b89c70_0)->f_0 = (u32)((&g_00b89c70_0)->f_0 + -1);
     (&g_00b89c70_0)->f_4 = (u32)((&g_00b89c70_0)->f_4 + -52);
+}
+
+struct unk_00b8a3c4_a0 {
+    char pad_0[32];
+    u32 f_20;
+};
+extern char g_00b8a3c4_0[];
+extern char g_00b8a3c4_1[];
+void* fn_00b8a3c4(unk_00b8a3c4_a0* a0, int a1) {
+    void* t0;
+    int t1;
+    u32 v1;
+    if ((u32)(a1) > (u32)(31)) {
+        t0 = fn_00c61740((void*)(g_00b8a3c4_1), (void*)(g_00b8a3c4_0));
+        t1 = fn_00c6b7a8((void*)(t0));
+    }
+    v1 = (u32)(a0->f_20);
+    a0->f_20 = (u32)(a1);
+    return (void*)(v1);
 }
 
 }

@@ -38,33 +38,6 @@ void fn_00152a78(int a0, int a1) {
     }
 }
 
-struct unk_0015405c_gm6170;
-struct unk_0015405c_gm6170 {
-    char pad_0[4];
-    u8 f_4;
-    u8 f_5;
-};
-unk_0015405c_gm6170 g_0015405c_0;
-void fn_0015405c(int a0, int a1) {
-    if (!((int)(a0) != (int)(1))) {
-        if ((int)(a1) != (int)(65535)) {
-            return;
-        }
-        fn_00bc2ea0((void*)((&(&g_0015405c_0)->f_4)));
-        fn_00bc2eb0((void*)((&(&g_0015405c_0)->f_5)));
-    } else {
-        if ((int)(a0) == (int)(0)) {
-            if ((int)(a1) != (int)(65535)) {
-                return;
-            }
-            fn_00bc2ec0((void*)((&(&g_0015405c_0)->f_5)));
-            fn_00bc2ed0((void*)((&(&g_0015405c_0)->f_4)));
-            return;
-        }
-        return;
-    }
-}
-
 void fn_0015423c(int a0_) {
     void* a0 = (void*)a0_;
     stub_001541dc((void*)(a0));

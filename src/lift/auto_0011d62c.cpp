@@ -10,9 +10,11 @@ static void __attribute__((noinline)) stub_0011d368(void* p0, int p1) { __asm__ 
 struct unk_0011d7cc_a0 {
     char pad_0[568];
     u8 f_238;
+    char pad_239[42791];
+    u8 f_a960;
 };
 int fn_0011d7cc(unk_0011d7cc_a0* a0) {
-    if ((int)(FIELD(u8, (int)(a0) + 65536, -22176)) != (int)(0)) {
+    if ((int)(a0->f_a960) != (int)(0)) {
         return (int)(1);
     }
     a0->f_238 = (u8)(1);
@@ -40,9 +42,11 @@ int fn_0011d93c(unk_0011d93c_a0* a0) {
 struct unk_0011d978_a0 {
     char pad_0[16382];
     u16 f_3ffe;
+    char pad_4000[26976];
+    u8 f_a960;
 };
 int fn_0011d978(unk_0011d978_a0* a0) {
-    if ((int)(FIELD(u8, (int)(a0) + 65536, -22176)) != (int)(0)) {
+    if ((int)(a0->f_a960) != (int)(0)) {
         return (int)(1);
     }
     a0->f_3ffe = (u16)(4);
@@ -208,10 +212,12 @@ int fn_0011e334(int a0) {
 struct unk_0011e400_a0 {
     char pad_0[19920];
     u8 f_4dd0;
+    char pad_4dd1[23439];
+    u8 f_a960;
 };
 int fn_0011e400(unk_0011e400_a0* a0) {
     int v1;
-    if ((int)(FIELD(u8, (int)(a0) + 65536, -22176)) == (int)(1)) {
+    if ((int)(a0->f_a960) == (int)(1)) {
         v1 = (int)((int)(signed char)(a0->f_4dd0));
     } else {
         v1 = (int)(0);

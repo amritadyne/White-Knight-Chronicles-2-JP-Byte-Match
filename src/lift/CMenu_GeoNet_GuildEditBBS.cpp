@@ -23,13 +23,15 @@ void fn_007aa900(int a0) {
 struct unk_007aaae8_a0 {
     char pad_0[44];
     u32 f_2c;
+    char pad_30[39256];
+    u32 f_9988;
 };
 struct unk_007aaae8_a1 {
     u8 f_0;
 };
 int fn_007aaae8(unk_007aaae8_a0* a0, unk_007aaae8_a1* a1) {
     int t0;
-    if ((int)(FIELD(u32, (int)(a0) + 65536, -26232)) != (int)(0)) {
+    if ((int)(a0->f_9988) != (int)(0)) {
         a1->f_0 = (u8)(1);
         return (int)(1);
     }

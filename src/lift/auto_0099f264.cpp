@@ -10,6 +10,8 @@ static void __attribute__((noinline)) stub_0099dca4(int p0) { __asm__ volatile (
 static void __attribute__((noinline)) stub_0099dde8(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_0099dee8(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_0099f354(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+void fn_00bcd390(int, int, int);
+void* fn_00bcd3a0(int, int, int, int);
 
 int fn_0099f488(int a0) {
     stub_0099dee8((int)(a0));
@@ -17,6 +19,42 @@ int fn_0099f488(int a0) {
     stub_0099dde8((int)(a0));
     stub_0099f354((int)(a0));
     return (int)(1);
+}
+
+void fn_0099f6d4(int a0, int a1) throw() {
+    fn_00bcd390((int)(a1), (int)(a0), (int)(0));
+}
+
+void* fn_0099f724(int a0, int a1) throw() {
+    void* t0;
+    t0 = fn_00bcd3a0((int)(a1), (int)(a0), (int)(16), (int)(0));
+    return (void*)(t0);
+}
+
+void fn_0099f77c(int a0, int a1) throw() {
+    fn_00bcd390((int)(a1), (int)(a0), (int)(0));
+}
+
+void* fn_0099f7cc(int a0, int a1) throw() {
+    void* t0;
+    t0 = fn_00bcd3a0((int)(a1), (int)(a0), (int)(16), (int)(0));
+    return (void*)(t0);
+}
+
+void fn_0099f824(int a0, int a1) throw() {
+    fn_00bcd390((int)(a1), (int)(a0), (int)(0));
+}
+
+void* fn_0099f874(int a0, int a1) throw() {
+    void* t0;
+    t0 = fn_00bcd3a0((int)(a1), (int)(a0), (int)(16), (int)(0));
+    return (void*)(t0);
+}
+
+void* fn_0099f8cc(int a0, int a1) throw() {
+    void* t0;
+    t0 = fn_00bcd3a0((int)(a1), (int)(a0), (int)(16), (int)(0));
+    return (void*)(t0);
 }
 
 struct unk_009a0704_a0 {

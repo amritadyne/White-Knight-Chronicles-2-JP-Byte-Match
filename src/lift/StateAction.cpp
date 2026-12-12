@@ -4,6 +4,7 @@
 
 extern "C" {
 
+static void __attribute__((noinline)) stub_00280550(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 
 struct unk_002804c4_a0 {
     char pad_0[4052];
@@ -14,6 +15,20 @@ struct unk_002804c4_a0 {
 void fn_002804c4(unk_002804c4_a0* a0, float f0) {
     a0->f_fd8 = f0;
     a0->f_fd4 = (u8)(1);
+}
+
+struct unk_00280604_a0 {
+    char pad_0[24];
+    u32 f_18;
+};
+void fn_00280604(unk_00280604_a0* a0) {
+    void* v0;
+    if ((int)(a0->f_18) == (int)(0)) {
+        return;
+    }
+    v0 = (void*)(a0->f_18);
+    a0->f_18 = (u32)(0);
+    stub_00280550((void*)(a0), (void*)(v0));
 }
 
 }

@@ -21,7 +21,13 @@ struct unk_0006bb98_gm79d4;
 struct unk_0006bb98_gm79d4 {
     char pad_0[1996];
     u8 f_7cc;
-    char pad_7cd[5797];
+    char pad_7cd[1589];
+    u8 f_e02;
+    char pad_e03[127];
+    u8 f_e82;
+    char pad_e83[129];
+    u8 f_f04;
+    char pad_f05[3949];
     u8 f_1e72;
     char pad_1e73[127];
     u8 f_1ef2;
@@ -55,16 +61,7 @@ int fn_0006bb98(void) {
     return (int)(v4);
 }
 
-struct unk_0006bc30_gm79d4;
-struct unk_0006bc30_gm79d4 {
-    char pad_0[3586];
-    u8 f_e02;
-    char pad_e03[127];
-    u8 f_e82;
-    char pad_e83[129];
-    u8 f_f04;
-};
-unk_0006bc30_gm79d4 g_0006bc30_0;
+struct unk_0006bb98_gm79d4;
 int fn_0006bc30(void) {
     void* t1;
     int t2;
@@ -72,42 +69,16 @@ int fn_0006bc30(void) {
     int t5;
     stub_0006b488();
     t1 = stub_0006a2c0();
-    t2 = fn_0105a7a8((int)(3), (void*)(t1), (void*)((&(&g_0006bc30_0)->f_f04)));
+    t2 = fn_0105a7a8((int)(3), (void*)(t1), (void*)((&(&g_0006bb98_0)->f_f04)));
     if ((int)(t2) >= (int)(0)) {
         if ((int)(t2) != (int)(2)) {
             stub_0006b900();
             t4 = stub_0006b814();
         }
-        t5 = fn_0105a6e8((void*)((&(&g_0006bc30_0)->f_e02)), (void*)((&(&g_0006bc30_0)->f_e82)));
+        t5 = fn_0105a6e8((void*)((&(&g_0006bb98_0)->f_e02)), (void*)((&(&g_0006bb98_0)->f_e82)));
     }
     stub_0006b444();
     return (int)(t2);
-}
-
-struct unk_0006dd70_gm797c;
-struct unk_0006dd70_gm797c {
-    char pad_0[1];
-    u8 f_1;
-};
-unk_0006dd70_gm797c g_0006dd70_0;
-void fn_0006dd70(int a0, int a1) {
-    if (!((int)(a0) != (int)(1))) {
-        if ((int)(a1) != (int)(65535)) {
-            return;
-        }
-        fn_00bc2ea0((void*)((&g_0006dd70_0)));
-        fn_00bc2eb0((void*)((&(&g_0006dd70_0)->f_1)));
-    } else {
-        if ((int)(a0) == (int)(0)) {
-            if ((int)(a1) != (int)(65535)) {
-                return;
-            }
-            fn_00bc2ec0((void*)((&(&g_0006dd70_0)->f_1)));
-            fn_00bc2ed0((void*)((&g_0006dd70_0)));
-            return;
-        }
-        return;
-    }
 }
 
 }

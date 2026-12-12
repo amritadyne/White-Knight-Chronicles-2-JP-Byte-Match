@@ -12,7 +12,7 @@ struct unk_003d5548_a0 {
 int fn_003d5548(unk_003d5548_a0* a0) {
     int v0;
     int v2;
-    int v4;
+    int v6;
     if ((int)(a0->f_4) != (int)(0)) {
         v2 = (int)(a0->f_4 + 17944);
         for (v0 = 0; v0 < 1024; v0++) {
@@ -21,11 +21,11 @@ int fn_003d5548(unk_003d5548_a0* a0) {
             }
             v2 = (int)((char*)v2 + 1);
         }
-        v4 = (int)(1);
+        v6 = (int)(1);
     } else {
-        v4 = (int)(0);
+        v6 = (int)(0);
     }
-    return (int)(v4);
+    return (int)(v6);
 }
 
 struct unk_003d5f68_a0_8;

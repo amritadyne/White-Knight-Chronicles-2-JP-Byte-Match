@@ -23,9 +23,11 @@ struct unk_000129a8_a0_0 {
 };
 struct unk_000129a8_a0 {
     unk_000129a8_a0_0* f_0;
+    char pad_4[93928];
+    u32 f_16eec;
 };
 float fn_000129a8(unk_000129a8_a0* a0) {
-    return (float)((float)(u32)(FIELD(u32, (int)(a0) + 65536, 28396)) * a0->f_0->f_1a8);
+    return (float)((float)(u32)(a0->f_16eec) * a0->f_0->f_1a8);
 }
 
 }

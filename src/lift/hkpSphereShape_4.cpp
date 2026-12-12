@@ -22,7 +22,7 @@ struct unk_00f06394_a1 {
 void fn_00f06394(unk_00f06394_a0* a0, unk_00f06394_a1* a1) {
     a1->f_90 = a0->f_4;
     a1->f_80 = a0->f_10;
-    FIELD(vec, (&a1->f_50), 0) = FIELD(vec, (&a0->f_20), 0);
+    ((vec*)(&a1->f_50))[0] = ((vec*)(&a0->f_20))[0];
     FIELD(vec, (&a1->f_50), 16) = FIELD(vec, (&a0->f_20), 16);
     FIELD(vec, (&a1->f_50), 32) = FIELD(vec, (&a0->f_20), 32);
 }

@@ -27,18 +27,13 @@ void fn_00b7b5c0(int a0) {
     fn_00b898f4((void*)((&(&g_00b7b5c0_0)->f_174)));
 }
 
-struct unk_00b7becc_gd7c;
-struct unk_00b7becc_gd7c {
-    char pad_0[80];
-    u8 f_50;
-};
-unk_00b7becc_gd7c g_00b7becc_0;
+struct unk_00b7b5c0_gd7c;
 extern char g_00b7becc_1[];
 extern char g_00b7becc_2[];
 void* fn_00b7becc(int a0, int a1) {
     void* t0;
     void* t1;
-    t0 = fn_00b89d40((void*)((&(&g_00b7becc_0)->f_50)), (int)(a0), (int)(a1));
+    t0 = fn_00b89d40((void*)((&(&g_00b7b5c0_0)->f_50)), (int)(a0), (int)(a1));
     if ((int)(t0) != (int)(0)) {
         return (void*)(t0);
     }

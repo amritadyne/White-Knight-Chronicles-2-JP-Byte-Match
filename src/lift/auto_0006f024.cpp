@@ -32,11 +32,16 @@ u8 fn_0006f688(int a0) {
     return (u8)((u8)t1);
 }
 
-extern char g_0006f81c_0[];
+struct unk_0006f81c_gm790c;
+struct unk_0006f81c_gm790c {
+    char pad_0[40018];
+    u16 f_9c52;
+};
+extern unk_0006f81c_gm790c g_0006f81c_0;
 int fn_0006f81c(int a0) {
     int v0;
     if ((u32)(a0) <= (u32)(15)) {
-        v0 = (int)((u32)((int)(FIELD(u16, (int)(g_0006f81c_0) + 65536, -25518)) >> (int)((u32)(a0) & 0xf)) & 0x1);
+        v0 = (int)((u32)((int)((&g_0006f81c_0)->f_9c52) >> (int)((u32)(a0) & 0xf)) & 0x1);
     } else {
         v0 = (int)(0);
     }

@@ -10,13 +10,13 @@ struct unk_00c2b9bc_a0 {
     u8 f_500;
 };
 int fn_00c2b9bc(unk_00c2b9bc_a0* a0) {
-    if ((int)((u32)(FIELD(u8, (&a0->f_500), 4)) & 0x1) != (int)(0)) {
-        if (!(FIELD(float, (&a0->f_500), 80) >= 0.5f)) {
+    if ((int)((u32)(((u8*)(&a0->f_500))[4]) & 0x1) != (int)(0)) {
+        if (!(((float*)(&a0->f_500))[20] >= 0.5f)) {
         } else {
             return (int)(1);
         }
     }
-    return (int)((int)((u32)(-__builtin_abs((int)(FIELD(u32, FIELD(u32, (&a0->f_500), 32), 64)))) >> 31));
+    return (int)((int)((u32)(-__builtin_abs((int)(FIELD(u32, ((u32*)(&a0->f_500))[8], 64)))) >> 31));
 }
 
 }

@@ -16,6 +16,27 @@ static int __attribute__((noinline)) stub_00aa59b8(int p0, int p1, int p2) { int
 static void __attribute__((noinline)) stub_00aa5b28(void* p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 void fn_00bc87a0(int, void*);
 
+struct unk_00aa51d4_gm11a0;
+struct unk_00aa51d4_gm11a0 {
+    char pad_0[32];
+    u32 f_20;
+};
+extern unk_00aa51d4_gm11a0 g_00aa51d4_0;
+int fn_00aa51d4(int a0) {
+    u32 v0;
+    v0 = (u32)((&g_00aa51d4_0)->f_20);
+    (&g_00aa51d4_0)->f_20 = (u32)(a0);
+    return (int)((int)v0);
+}
+
+struct unk_00aa51f8_a0 {
+    u32 f_0;
+};
+u32 fn_00aa51f8(unk_00aa51f8_a0* a0) {
+    a0->f_0 = (u32)(((int)(a0->f_0) * (int)(1664525)) + 1);
+    return (u32)(((u32)(a0->f_0) >> 12) & 0x7fff);
+}
+
 void fn_00aa547c(int a0) {
     stub_00aa53b0((int)(a0), (int)(1));
 }

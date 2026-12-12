@@ -4,7 +4,32 @@
 
 extern "C" {
 
+int fn_00048e64(void*, int, int);
+void fn_0004e14c(void*, u32, void*, int, void*, void*);
+void fn_0004e4d4(void*, u32, u32, int, int);
 void fn_00bc2f10(void*, void*, int);
+
+struct unk_006381c4_a0 {
+    char pad_0[120];
+    u32 f_78;
+    char pad_7c[64];
+    u16 f_bc;
+    u16 f_be;
+};
+struct unk_006381c4_a1 {
+    char pad_0[404];
+    u32 f_194;
+};
+void fn_006381c4(unk_006381c4_a0* a0, unk_006381c4_a1* a1, int a2) {
+    int t0;
+    u32 v0;
+    v0 = (u32)(a1->f_194);
+    t0 = fn_00048e64((void*)(a1), (int)(913), (int)(1500));
+    fn_0004e14c((void*)(a1), (u32)(v0), (void*)((int)(t0) + (int)((int)(short)(a2))), (int)(0), (void*)((&a0->f_bc)), (void*)((&a0->f_be)));
+    a0->f_bc = (u16)(a0->f_bc + -40);
+    a0->f_be = (u16)(a0->f_be + -24);
+    fn_0004e4d4((void*)(a1), (u32)(v0), (u32)(a0->f_78), (int)((int)(short)(a0->f_bc)), (int)((int)(short)(a0->f_be)));
+}
 
 struct unk_00638308_a0 {
     char pad_0[4];

@@ -13,6 +13,8 @@ alone. Existing src/perm files are kept and extended.
 """
 import bisect
 import itertools
+import multiprocessing
+import os
 import re
 import struct
 import sys
@@ -22,7 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import compare, compile_all, reloc_masks
 from common import BUILD, ROOT, Object, Original, load_functions, load_units
-from lift import arity_finder, file_text, lift, short_name
+from lift import SIZES, arity_finder, file_text, lift, short_name
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -192,7 +194,7 @@ def int_params(code):
     """The code with each pointer parameter taken as an int and cast on
     entry, one at a time and all together: the original then zero-extends
     it (clrldi rN,rN,32) before its first use as an address."""
-    m = re.match(r'^(.*?\w+\()(.*?)(\) \{)$', code.split('\n', 1)[0])
+    m = re.match(r'^(.*?\w+\()(.*?)(\)(?: throw\(\))? \{)$', code.split('\n', 1)[0])
     if not m or not m.group(2) or m.group(2) == 'void':
         return []
     params = [s.strip() for s in m.group(2).split(',')]
@@ -362,7 +364,7 @@ def struct_return(code):
     and GCC returns it (fn_00417f58). The parameter becomes the address of
     the returned local, so the body stays as it is."""
     lines = code.split('\n')
-    m = re.match(r'^\S.*? (fn_[0-9a-f]{8})\((unk_\w+_a0)\* a0(?:, (.*))?\) \{$', lines[0])
+    m = re.match(r'^\S.*? (fn_[0-9a-f]{8})\((unk_\w+_a0)\* a0(?:, (.*))?\)(?: throw\(\))? \{$', lines[0])
     if not m:
         return None
     body = lines[1:]
@@ -381,8 +383,38 @@ def cheap_variants(code):
     out = [struct_return(code), voided(code)] + pointer_tests(code)[-1:]
     # Whole-function source forms (cheap: one or two each): all pointer
     # parameters as int, ||-merged ifs, every early return as if/else.
-    out += int_params(code)[-1:] + merge_ors(code) + tail_flips(code)[-1:]
+    out += int_params(code)[-1:] + merge_ors(code) + tail_flips(code)[-1:] + memsets(code)
     return [v for v in dict.fromkeys(out) if v]
+
+
+ZERO_BYTE = re.compile(r'^(\s*)(?:\(\(u8\*\)(?P<b1>.+)\)\[(?P<i1>\d+)\]|FIELD\(u8, (?P<b2>.+), (?P<i2>\d+)\)) = \(u8\)\(0\);$')
+
+
+def memsets(code):
+    """A run of byte stores of 0 to consecutive offsets of one base as an
+    inlined memset: GCC expands __builtin_memset of a byte-aligned buffer
+    into byte stores, the first one with update (stbu), as the game has."""
+    lines = code.split('\n')
+    out, i, changed = [], 0, False
+    while i < len(lines):
+        m = ZERO_BYTE.match(lines[i])
+        if m:
+            base = m.group('b1') or m.group('b2')
+            offs, j = [], i
+            while j < len(lines):
+                n = ZERO_BYTE.match(lines[j])
+                if not n or (n.group('b1') or n.group('b2')) != base:
+                    break
+                offs.append(int(n.group('i1') or n.group('i2')))
+                j += 1
+            lo, hi = min(offs), max(offs)
+            if len(offs) >= 8 and len(set(offs)) == len(offs) == hi - lo + 1:
+                out.append(f'{m.group(1)}__builtin_memset((u8*)({base}) + {lo}, 0, {len(offs)});')
+                i, changed = j, True
+                continue
+        out.append(lines[i])
+        i += 1
+    return ['\n'.join(out)] if changed else []
 
 
 def variants(code):
@@ -392,7 +424,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:8]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
@@ -403,6 +435,109 @@ def defined_globals(decls):
     """The declarations with each typed extern global (extern T g_...;)
     turned into a definition in this file."""
     return [re.sub(r'^extern (?!char )(\S.*\bg_[0-9a-f]{8}_\d+;)$', r'\1', d) for d in decls]
+
+
+DEFINED = re.compile(r'^(unk_[0-9a-f]{8}_(g\w+)) (g_[0-9a-f]{8}_\d+);$')
+STRUCT_BODY = re.compile(r'^struct (unk_\w+) \{\n(.*)\n\};$', re.S)
+FIELD_LINE = re.compile(r'^    (\S.*?) (f_[0-9a-f]+);$', re.M)
+
+
+def defined_slots(decls):
+    """The TOC slots of the globals these declarations define in the file."""
+    return {m.group(2) for m in map(DEFINED.match, decls) if m}
+
+
+def merge_slots(keep):
+    """Functions of one file that define a global on the same TOC slot read
+    one object: GCC reaches all of them from one section anchor, so separate
+    copies would move each other's members. Returns keep with one merged
+    object per such slot, or None when their fields disagree."""
+    owners = defaultdict(list)                       # slot -> [(index, tag, var)]
+    for i, (_, decls, _) in enumerate(keep):
+        for m in map(DEFINED.match, decls):
+            if m:
+                owners[m.group(2)].append((i, m.group(1), m.group(3)))
+    shared = {s: o for s, o in owners.items() if len(o) > 1}
+    if not shared:
+        return keep
+    bodies = {}
+    for _, decls, _ in keep:
+        for d in decls:
+            m = STRUCT_BODY.match(d)
+            if m:
+                bodies[m.group(1)] = m.group(2)
+    keep = [(a, list(d), c) for a, d, c in keep]
+    for slot, own in shared.items():
+        fields = {}
+        for _, tag, _ in own:
+            for ty, name in FIELD_LINE.findall(bodies.get(tag, '')):
+                off = int(name[2:], 16)
+                if fields.setdefault(off, ty) != ty:
+                    return None
+        lines, pos = [], 0
+        for off in sorted(fields):
+            if off < pos:
+                return None
+            if off > pos:
+                lines.append(f'    char pad_{pos:x}[{off - pos}];')
+            lines.append(f'    {fields[off]} f_{off:x};')
+            pos = off + SIZES.get(fields[off], 4)
+        i0, tag0, var0 = own[0]
+        refs = sorted(set(re.findall(r'\bunk_\w+', ''.join(fields.values()))) - {tag0})
+        a, decls, code = keep[i0]
+        decls = [('\n'.join(f'struct {r};' for r in refs) + '\n' if refs else '')
+                 + f'struct {tag0} {{\n' + '\n'.join(lines) + '\n};'
+                 if STRUCT_BODY.match(d) and STRUCT_BODY.match(d).group(1) == tag0 else d for d in decls]
+        keep[i0] = (a, decls, code)
+        for i, tag, var in own[1:]:
+            a, decls, code = keep[i]
+            decls = [d for d in decls if not (STRUCT_BODY.match(d) and STRUCT_BODY.match(d).group(1) == tag)
+                     and not (DEFINED.match(d) and DEFINED.match(d).group(3) == var)]
+            sub = lambda s: re.sub(rf'\b{var}\b', var0, re.sub(rf'\b{tag}\b', tag0, s))
+            keep[i] = (a, [sub(d) for d in decls], sub(code))
+    return keep
+
+
+_W = {}
+
+
+def _worker_init():
+    """A pool worker's own copy of the executable and the lifter's tables."""
+    _W['orig'] = Original()
+    _W['functions'] = load_functions()
+    _W['arity'] = arity_finder(_W['orig'], _W['functions'])
+
+
+def _forms(item):
+    """(address, calls, [(decls, code)]): the variants tried for a near-miss."""
+    address, big = item
+    size = _W['functions'][address]
+    result = lift(address, struct.unpack(f'>{size // 4}I', _W['orig'].read(address, size)), _W['arity'])
+    if result is None:
+        return address, {}, []
+    decls, code, calls = result
+    forms = [(decls, v) for v in (cheap_variants(code) if big else variants(code))]
+    # Globals defined in this file: GCC then reaches every member from the
+    # one TOC slot of the object (section anchors), as the original does
+    # for a file's own data; an extern member's address gets a slot of its own.
+    defined = defined_globals(decls)
+    if defined != decls:
+        forms += [(defined, v) for v in ([code] + merge_ors(code) + tail_flips(code)[-1:] if big
+                                         else [code] + tail_flips(code) + flips(code))]
+    return address, calls, forms
+
+
+def _compare(task):
+    """(path, address) when the compiled variant at path matches, else (None, address)."""
+    path, obj_path, address = task
+    obj = Object(obj_path)
+    for name, section, start, size in obj.functions():
+        if name == f'.fn_{address:08x}':
+            ours = obj.section_bytes(section)[start:start + size]
+            fuzzy, exact = compare(ours, _W['orig'].read(address, _W['functions'][address]),
+                                   reloc_masks(obj, section, start, size))
+            return (path if exact else None), address
+    return None, address
 
 
 def main():
@@ -420,50 +555,32 @@ def main():
     WORK.mkdir(parents=True, exist_ok=True)
     for old in WORK.glob('*'):
         old.unlink()
-    jobs, info = [], {}
+    todo = []
     for address, fuzzy in sorted(misses.items()):
         size = functions.get(address)
         big = size and size // 4 > MAX_WORDS
         if not size or address in done or big and fuzzy < BIG_FUZZY:
             continue
-        result = lift(address, struct.unpack(f'>{size // 4}I', orig.read(address, size)), arity)
-        if result is None:
-            continue
-        decls, code, calls = result
-        forms = [(decls, v) for v in (cheap_variants(code) if big else variants(code))]
-        # Globals defined in this file: GCC then reaches every member from the
-        # one TOC slot of the object (section anchors), as the original does
-        # for a file's own data; an extern member's address gets a slot of its own.
-        defined = defined_globals(decls)
-        if defined != decls:
-            forms += [(defined, v) for v in ([code] + merge_ors(code) + tail_flips(code)[-1:] if big
-                                             else [code] + tail_flips(code) + flips(code))]
-        for k, (form_decls, variant) in enumerate(forms):
-            path = WORK / f'{address:08x}_{k}.cpp'
-            path.write_text(file_text([], calls, [(address, form_decls, variant)]), encoding='utf-8', newline='\n')
-            jobs.append(path)
-            info[path] = (address, form_decls, variant, calls)
-    print(f'{len(jobs)} variants of {len({i[0] for i in info.values()})} functions')
-    if not jobs:
-        return
-    compiled = compile_all(jobs)
-    found = {}
-    for path in jobs:
-        obj_path = compiled[path]
-        if isinstance(obj_path, str):
-            continue
-        address = info[path][0]
-        if address in found:
-            continue
-        obj = Object(obj_path)
-        for name, section, start, size in obj.functions():
-            if name != f'.fn_{address:08x}':
-                continue
-            ours = obj.section_bytes(section)[start:start + size]
-            fuzzy, exact = compare(ours, orig.read(address, functions[address]),
-                                   reloc_masks(obj, section, start, size))
-            if exact:
-                found[address] = info[path]
+        todo.append((address, bool(big)))
+    # Lifting and variant generation run in a pool of workers, one per CPU:
+    # it is plain Python, and serial it left all but one core idle.
+    jobs, info = [], {}
+    with multiprocessing.Pool(os.cpu_count(), initializer=_worker_init) as pool:
+        for address, calls, forms in pool.imap(_forms, todo, chunksize=8):
+            for k, (form_decls, variant) in enumerate(forms):
+                path = WORK / f'{address:08x}_{k}.cpp'
+                path.write_text(file_text([], calls, [(address, form_decls, variant)]), encoding='utf-8', newline='\n')
+                jobs.append(path)
+                info[path] = (address, form_decls, variant, calls)
+        print(f'{len(jobs)} variants of {len({i[0] for i in info.values()})} functions')
+        if not jobs:
+            return
+        compiled = compile_all(jobs)
+        tasks = [(str(path), compiled[path], info[path][0]) for path in jobs if not isinstance(compiled[path], str)]
+        found = {}
+        for path, address in pool.imap(_compare, tasks, chunksize=64):
+            if path is not None and address not in found:
+                found[address] = info[Path(path)]
     print(f'{len(found)} functions match in another order')
     # Group by unit; a file holds functions whose callee declarations agree
     # and that do not call each other.
@@ -476,9 +593,13 @@ def main():
     for unit, items in groups.items():
         files = []                                       # [(callees, keep)]
         for address, decls, code, calls in items:
+            # A file defines globals of at most one TOC slot (one section
+            # anchor), merged into one object when several functions use it.
             for callees, keep in files:
                 if all(callees.get(t, c) == c for t, c in calls.items()) \
-                        and not any(t in {a for a, *_ in keep} for t in calls) and address not in callees:
+                        and not any(t in {a for a, *_ in keep} for t in calls) and address not in callees \
+                        and len(set().union(defined_slots(decls), *(defined_slots(d) for _, d, _ in keep))) <= 1 \
+                        and merge_slots(keep + [(address, decls, code)]) is not None:
                     callees.update(calls)
                     keep.append((address, decls, code))
                     break
@@ -490,7 +611,7 @@ def main():
                 path = PERM / f'{short_name(unit)}_{n}_{keep[0][0]:08x}.cpp'
             header = ['// Generated by tools/permute.py: lifted functions of unit ' + unit + ' whose',
                       '// statements needed another order to compile to the original bytes.']
-            path.write_text(file_text(header, callees, keep), encoding='utf-8', newline='\n')
+            path.write_text(file_text(header, callees, merge_slots(keep)), encoding='utf-8', newline='\n')
 
 
 if __name__ == '__main__':

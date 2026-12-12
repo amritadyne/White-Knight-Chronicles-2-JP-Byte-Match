@@ -191,15 +191,15 @@ struct unk_0023065c_gm427c_0 {
 };
 extern unk_0023065c_gm427c g_0023065c_0;
 int fn_0023065c(void) {
-    int v0;
+    int v2;
     if ((int)((&g_0023065c_0)->f_0->f_4c) < (int)(0)) {
         (&g_0023065c_0)->f_0->f_4c = (u32)((u32)((&g_0023065c_0)->f_0->f_4c) & 0x7fffffff);
         (&g_0023065c_0)->f_0->f_14 = (u32)((&g_0023065c_0)->f_0->f_14 + 1);
-        v0 = (int)(0);
+        v2 = (int)(0);
     } else {
-        v0 = (int)(1);
+        v2 = (int)(1);
     }
-    return (int)(v0);
+    return (int)(v2);
 }
 
 struct unk_00230750_gm427c;

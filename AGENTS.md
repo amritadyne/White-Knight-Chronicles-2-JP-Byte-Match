@@ -39,8 +39,9 @@ work for hours without supervision and without breaking things.
   between stages). `tools/try.py` and `tools/lift_try.py` are safe at any
   time.
 - **Pipelines are long; run them in the background.** Rough times: `check.py`
-  takes 3–5 minutes, `lift_all.sh` about 30, `permute_all.sh` about 45, a
-  full regeneration from scratch about 90. Don't poll in a tight loop.
+  takes about 2 minutes, `lift_all.sh` about 5, `permute_all.sh` (it ends
+  with `lift_all.sh`) estimated under an hour, mostly compiling about 270,000
+  variants (times from 2026-12-12, 16 threads). Don't poll in a tight loop.
 - **Windows:** pass `python` to the shell scripts (`sh tools/lift_all.sh
   python`). `python3` there is the Microsoft Store stub.
 - **Hand-written code goes in `src/game/`.** Other `src/` directories and
@@ -93,12 +94,14 @@ or the permuter can match hundreds of functions. The loop:
 5. **Measure with the full cycle** in the background:
 
    ```sh
-   sh tools/lift_all.sh python && sh tools/permute_all.sh python \
+   sh tools/permute_all.sh python \
      && python tools/port_usa.py --write && python tools/check.py -v > build/check.log \
      && python tools/progress_map.py; tail -1 build/check.log
    ```
 
-   Keep the change only if the total goes up. Also check that nothing
+   (`permute_all.sh` starts with its own unpruned lift and ends with
+   `lift_all.sh`, so a `lift_all.sh` before it is wasted.) Keep the change
+   only if the total goes up. Also check that nothing
    matched before was lost: compare the MATCH addresses in the old and new
    `build/check.log`.
 

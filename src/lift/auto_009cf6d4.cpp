@@ -19,7 +19,7 @@ struct unk_009d02b8_a0 {
     u8 f_10;
 };
 int fn_009d02b8(unk_009d02b8_a0* a0, int a1) {
-    return (int)((int)FIELD(u32, (int)((u32)(((int)(FIELD(u32, (&a0->f_10), 4)) - (int)(a1)) + -1) << 2) + (int)(FIELD(u32, (&a0->f_10), 0)), 0));
+    return (int)((int)FIELD(u32, (int)((u32)(((int)(((u32*)(&a0->f_10))[1]) - (int)(a1)) + -1) << 2) + (int)(((u32*)(&a0->f_10))[0]), 0));
 }
 
 struct unk_009d02e4_a0 {
@@ -27,7 +27,7 @@ struct unk_009d02e4_a0 {
     u8 f_10;
 };
 int fn_009d02e4(unk_009d02e4_a0* a0) {
-    return (int)((int)FIELD(u32, ((int)((u32)(FIELD(u32, (&a0->f_10), 4)) << 2) + (int)(FIELD(u32, (&a0->f_10), 0))) + -4, 0));
+    return (int)((int)FIELD(u32, ((int)((u32)(((u32*)(&a0->f_10))[1]) << 2) + (int)(((u32*)(&a0->f_10))[0])) + -4, 0));
 }
 
 }

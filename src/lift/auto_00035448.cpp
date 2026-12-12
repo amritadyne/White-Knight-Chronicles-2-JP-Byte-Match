@@ -6,9 +6,14 @@ extern "C" {
 
 void* fn_00bc2f90(void);
 
-extern char g_00035770_0[];
+struct unk_00035770_gm7ce0;
+struct unk_00035770_gm7ce0 {
+    char pad_0[203964];
+    u32 f_31cbc;
+};
+extern unk_00035770_gm7ce0 g_00035770_0;
 u32 fn_00035770(void) {
-    return (u32)(FIELD(u32, (int)(g_00035770_0) + 196608, 7356));
+    return (u32)((&g_00035770_0)->f_31cbc);
 }
 
 void* fn_00035aac(void) {

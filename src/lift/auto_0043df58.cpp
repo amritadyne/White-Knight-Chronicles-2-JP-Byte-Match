@@ -19,14 +19,14 @@ struct unk_0043df58_gmb34_0 {
 };
 extern unk_0043df58_gmb34 g_0043df58_0;
 int fn_0043df58(void) {
-    int v0;
+    int v2;
     if ((int)((&g_0043df58_0)->f_0->f_18) != (int)(0)) {
         (&g_0043df58_0)->f_0->f_18 = (u32)((&g_0043df58_0)->f_0->f_18 + 16);
-        v0 = (int)(1);
+        v2 = (int)(1);
     } else {
-        v0 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v0);
+    return (int)(v2);
 }
 
 struct unk_0043e8d4_a0 {

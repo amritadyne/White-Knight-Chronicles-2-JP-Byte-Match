@@ -7,6 +7,33 @@ extern "C" {
 void fn_00bc2f30(int, int, int);
 void fn_01059a88(int, void*, int, void*);
 
+struct unk_000fa7c0_gm69b4;
+struct unk_000fa7c0_gm69b4 {
+    char pad_0[40];
+    u32 f_28;
+};
+extern unk_000fa7c0_gm69b4 g_000fa7c0_0;
+void* fn_000fa7c0(void) {
+    (&g_000fa7c0_0)->f_28 = (u32)((&g_000fa7c0_0)->f_28 + 1);
+    return (void*)((&g_000fa7c0_0)->f_28);
+}
+
+struct unk_000fa7ec_a0 {
+    char pad_0[855748];
+    u8 f_d0ec4;
+    char pad_d0ec5[255];
+    u8 f_d0fc4;
+};
+struct unk_000fa7ec_a1 {
+    void* f_0;
+};
+u8 fn_000fa7ec(unk_000fa7ec_a0* a0, unk_000fa7ec_a1* a1) {
+    if (a1 != 0) {
+        a1->f_0 = (void*)((&a0->f_d0ec4));
+    }
+    return (u8)(a0->f_d0fc4);
+}
+
 int fn_000fa840(int a0, int a1) {
     int v0;
     int v2;

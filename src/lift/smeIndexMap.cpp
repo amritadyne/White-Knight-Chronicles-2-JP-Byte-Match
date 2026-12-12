@@ -509,7 +509,7 @@ struct unk_001e4e00_gm4be0_0_3c {
 extern unk_001e4e00_gm4be0 g_001e4e00_0;
 int fn_001e4e00(void) {
     int v0;
-    int v1;
+    int v2;
     if ((int)((&g_001e4e00_0)->f_0->f_3c->f_23fc) != (int)(0)) {
         if ((u32)((&g_001e4e00_0)->f_0->f_3c->f_1cbc) <= (u32)(7)) {
             (&g_001e4e00_0)->f_0->f_3c->f_1cbc = (u8)((&g_001e4e00_0)->f_0->f_3c->f_1cbc + 1);
@@ -517,11 +517,11 @@ int fn_001e4e00(void) {
         } else {
             v0 = (int)(1);
         }
-        v1 = (int)(v0);
+        v2 = (int)(v0);
     } else {
-        v1 = (int)(1);
+        v2 = (int)(1);
     }
-    return (int)(v1);
+    return (int)(v2);
 }
 
 }

@@ -12,6 +12,8 @@ struct unk_005a419c_g193c;
 struct unk_005a419c_g193c {
     char pad_0[648];
     u8 f_288;
+    char pad_289[255];
+    u8 f_388;
 };
 unk_005a419c_g193c g_005a419c_0;
 void* fn_005a419c(void* a0, void* a1) {
@@ -20,16 +22,11 @@ void* fn_005a419c(void* a0, void* a1) {
     return (void*)((&(&g_005a419c_0)->f_288));
 }
 
-struct unk_005a4790_g193c;
-struct unk_005a4790_g193c {
-    char pad_0[904];
-    u8 f_388;
-};
-unk_005a4790_g193c g_005a4790_0;
+struct unk_005a419c_g193c;
 void* fn_005a4790(void* a0, void* a1) {
-    fn_00bc2f30((void*)((&(&g_005a4790_0)->f_388)), (int)(0), (int)(256));
-    stub_005a428c((void*)(a0), (void*)((&(&g_005a4790_0)->f_388)), (void*)(a1));
-    return (void*)((&(&g_005a4790_0)->f_388));
+    fn_00bc2f30((void*)((&(&g_005a419c_0)->f_388)), (int)(0), (int)(256));
+    stub_005a428c((void*)(a0), (void*)((&(&g_005a419c_0)->f_388)), (void*)(a1));
+    return (void*)((&(&g_005a419c_0)->f_388));
 }
 
 }

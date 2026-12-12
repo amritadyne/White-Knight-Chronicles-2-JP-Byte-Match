@@ -122,4 +122,13 @@ void* fn_0019fbe0(unk_0019fbe0_a0* a0, int a1) {
     return (void*)(v1);
 }
 
+struct unk_0019fccc_a0 {
+    char pad_0[608];
+    u32 f_260;
+};
+float fn_0019fccc(unk_0019fccc_a0* a0) {
+    a0->f_260 = (u32)(((int)((int)(a0->f_260) * (int)(214013)) + 2555904) + -24893);
+    return (float)((float)(u32)(((u32)(a0->f_260) >> 16)) / 65535.0f);
+}
+
 }

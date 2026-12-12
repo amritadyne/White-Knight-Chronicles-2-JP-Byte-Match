@@ -6,6 +6,33 @@ extern "C" {
 
 static void __attribute__((noinline)) stub_0092177c(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 void fn_00bc8090(void*);
+void fn_00bc89b0(void*, u32, u32, int, int);
+int fn_00bc8c70(void*, int, u32);
+void fn_00bc8cc0(void*, u32, void*, int, void*, void*);
+
+struct unk_00921628_a0 {
+    char pad_0[120];
+    u32 f_78;
+    char pad_7c[16];
+    u32 f_8c;
+    char pad_90[20];
+    u16 f_a4;
+    u16 f_a6;
+};
+struct unk_00921628_a1 {
+    char pad_0[404];
+    u32 f_194;
+};
+void fn_00921628(unk_00921628_a0* a0, unk_00921628_a1* a1, int a2) {
+    int t0;
+    u32 v0;
+    v0 = (u32)(a1->f_194);
+    t0 = fn_00bc8c70((void*)(a1), (int)(209), (u32)(a0->f_8c));
+    fn_00bc8cc0((void*)(a1), (u32)(v0), (void*)((int)(t0) + (int)((int)(short)(a2))), (int)(0), (void*)((&a0->f_a4)), (void*)((&a0->f_a6)));
+    a0->f_a4 = (u16)(a0->f_a4 + -40);
+    a0->f_a6 = (u16)(a0->f_a6 + -24);
+    fn_00bc89b0((void*)(a1), (u32)(v0), (u32)(a0->f_78), (int)((int)(short)(a0->f_a4)), (int)((int)(short)(a0->f_a6)));
+}
 
 void fn_009218ac(int a0) {
     stub_0092177c((int)(a0));
@@ -17,7 +44,7 @@ struct unk_009218b0_a0 {
 };
 void fn_009218b0(unk_009218b0_a0* a0) {
     fn_00bc8090((void*)((&a0->f_28)));
-    FIELD(u8, (&a0->f_28), 72) = (u8)(1);
+    ((u8*)(&a0->f_28))[72] = (u8)(1);
 }
 
 }

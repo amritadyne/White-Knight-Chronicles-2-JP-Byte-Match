@@ -10,7 +10,11 @@ int fn_00aa4b14(void*, int);
 
 struct unk_00a8372c_gm199c;
 struct unk_00a8372c_gm199c {
-    char pad_0[68];
+    char pad_0[20];
+    u8 f_14;
+    char pad_15[23];
+    u8 f_2c;
+    char pad_2d[23];
     u8 f_44;
 };
 unk_00a8372c_gm199c g_00a8372c_0;
@@ -22,30 +26,20 @@ int fn_00a8372c(void) {
     return (int)(t1);
 }
 
-struct unk_00a8377c_gm199c;
-struct unk_00a8377c_gm199c {
-    char pad_0[44];
-    u8 f_2c;
-};
-unk_00a8377c_gm199c g_00a8377c_0;
+struct unk_00a8372c_gm199c;
 int fn_00a8377c(void) {
     int t1;
     fn_00a92520();
-    t1 = fn_00aa4b14((void*)((&(&g_00a8377c_0)->f_2c)), (int)(0));
+    t1 = fn_00aa4b14((void*)((&(&g_00a8372c_0)->f_2c)), (int)(0));
     fn_00a91634();
     return (int)(t1);
 }
 
-struct unk_00a837cc_gm199c;
-struct unk_00a837cc_gm199c {
-    char pad_0[20];
-    u8 f_14;
-};
-unk_00a837cc_gm199c g_00a837cc_0;
+struct unk_00a8372c_gm199c;
 int fn_00a837cc(void) {
     int t1;
     fn_00a92520();
-    t1 = fn_00aa4b14((void*)((&(&g_00a837cc_0)->f_14)), (int)(0));
+    t1 = fn_00aa4b14((void*)((&(&g_00a8372c_0)->f_14)), (int)(0));
     fn_00a91634();
     return (int)(t1);
 }

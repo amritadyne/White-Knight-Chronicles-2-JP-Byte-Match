@@ -49,14 +49,14 @@ struct unk_00333694_a0 {
     u8 f_1b;
 };
 int fn_00333694(unk_00333694_a0* a0) {
-    int v0;
+    int v3;
     if ((int)(a0->f_1b) != (int)(0)) {
         a0->f_1b = (u8)(a0->f_1b + -1);
-        v0 = (int)(1);
+        v3 = (int)(1);
     } else {
-        v0 = (int)(0);
+        v3 = (int)(0);
     }
-    return (int)(v0);
+    return (int)(v3);
 }
 
 }

@@ -39,7 +39,7 @@ struct unk_005c0b44_a0 {
 };
 void* fn_005c0b44(unk_005c0b44_a0* a0, int a1) {
     int v0;
-    if ((u32)(FIELD(u32, (&a0->f_4), 320)) > (u32)(a1)) {
+    if ((u32)(((u32*)(&a0->f_4))[80]) > (u32)(a1)) {
         v0 = (int)((char*)(&a0->f_4) + (int)((u32)(a1) << 3));
     } else {
         v0 = (int)(0);

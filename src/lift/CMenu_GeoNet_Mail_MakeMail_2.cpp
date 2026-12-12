@@ -4,18 +4,53 @@
 
 extern "C" {
 
+void fn_0004daa4(void*, u32, void*, void*, void*);
+void fn_000506a0(void*, u32, u32, int, int, float, int);
 int fn_006abce0(u32);
+static void* __attribute__((noinline)) stub_007182e0(void* p0, void* p1, int p2) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+
+struct unk_00719300_a0 {
+    char pad_0[44];
+    u32 f_2c;
+    char pad_30[160];
+    u32 f_d0;
+    char pad_d4[10];
+    u16 f_de;
+    u16 f_e0;
+};
+struct unk_00719300_a1 {
+    char pad_0[404];
+    u32 f_194;
+};
+void fn_00719300(unk_00719300_a0* a0, unk_00719300_a1* a1, int a2) {
+    void* t0;
+    u32 v0;
+    int v1;
+    v0 = (u32)(a1->f_194);
+    v1 = (int)(a0->f_2c + 1000);
+    t0 = stub_007182e0((void*)(a0), (void*)(a1), (int)(a2));
+    fn_0004daa4((void*)(v1), (u32)(v0), (void*)(t0), (void*)((&a0->f_de)), (void*)((&a0->f_e0)));
+    a0->f_de = (u16)(a0->f_de + -40);
+    a0->f_e0 = (u16)(a0->f_e0 + -40);
+    fn_000506a0((void*)(v1), (u32)(v0), (u32)(a0->f_d0), (int)((int)(short)(a0->f_de)), (int)((int)(short)(a0->f_e0)), (float)(0.15000000596046448f), (int)(8));
+}
 
 struct unk_00719550_a0 {
     char pad_0[44];
     u32 f_2c;
+    char pad_30[45688];
+    u8 f_b2a8;
+    char pad_b2a9[1];
+    u8 f_b2aa;
+    char pad_b2ab[1];
+    u32 f_b2ac;
 };
 struct unk_00719550_a1 {
     u8 f_0;
 };
 int fn_00719550(unk_00719550_a0* a0, unk_00719550_a1* a1) {
     int t0;
-    if ((int)(FIELD(u32, (int)(a0) + 65536, -19796)) != (int)(0)) {
+    if ((int)(a0->f_b2ac) != (int)(0)) {
         a1->f_0 = (u8)(1);
         return (int)(1);
     }
@@ -24,11 +59,11 @@ int fn_00719550(unk_00719550_a0* a0, unk_00719550_a1* a1) {
         a1->f_0 = (u8)(1);
         return (int)(1);
     }
-    if ((int)(FIELD(u8, (int)(a0) + 65536, -19800)) != (int)(0)) {
+    if ((int)(a0->f_b2a8) != (int)(0)) {
         a1->f_0 = (u8)(1);
         return (int)(1);
     }
-    if ((int)(FIELD(u8, (int)(a0) + 65536, -19798)) != (int)(0)) {
+    if ((int)(a0->f_b2aa) != (int)(0)) {
         a1->f_0 = (u8)(1);
         return (int)(1);
     }

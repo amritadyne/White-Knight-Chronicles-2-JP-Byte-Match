@@ -15,6 +15,18 @@ void fn_00badaa0(int a0) {
     fn_00bada68((int)(a0));
 }
 
+struct unk_00badac4_gm5f98;
+struct unk_00badac4_gm5f98 {
+    u32 f_0;
+};
+extern unk_00badac4_gm5f98 g_00badac4_0;
+void* fn_00badac4(int a0) {
+    u32 v0;
+    v0 = (u32)((&g_00badac4_0)->f_0);
+    (&g_00badac4_0)->f_0 = (u32)(a0);
+    return (void*)(v0);
+}
+
 struct unk_00badae0_a0 {
     void* f_0;
 };

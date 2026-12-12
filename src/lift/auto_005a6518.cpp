@@ -71,4 +71,13 @@ float fn_005a8b58(unk_005a8b58_a0* a0, unk_005a8b58_a1* a1) {
     return (float)(a0->f_c * a1->f_c + (a0->f_4 * a1->f_4 + (a0->f_14 * a1->f_14 + (a0->f_10 * a1->f_10 + (a0->f_0 * a1->f_0 + (a0->f_8 * a1->f_8))))));
 }
 
+struct unk_005a8ba4_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+u32 fn_005a8ba4(unk_005a8ba4_a0* a0) {
+    a0->f_4 = (u32)(((int)(a0->f_4) * (int)(1812433253)) + 1);
+    return (u32)(((u32)(a0->f_4) >> 16));
+}
+
 }

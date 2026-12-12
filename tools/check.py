@@ -12,11 +12,15 @@ A call the original makes through a TOC-switching stub keeps its TOC
 restore (ld r2,40(r1)) where the object has the linker's placeholder nop.
 """
 import fnmatch
+import hashlib
+import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tarfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -67,6 +71,70 @@ def compare(ours, orig, masks):
     return (100.0 * same / total if total else 100.0), (same == total and n_ours == n_orig)
 
 
+IMAGE = 'wkc2-cc'
+BATCH = 20000       # sources per container run
+
+
+def _image():
+    """The compiler image: ubuntu:14.04 with tools/ppu-gcc copied in as /c.
+    Rebuilt when the compiler changes (its tag is a hash of the files). The
+    compiler then runs from the container's own disk: loaded from the Windows
+    folder through Docker's file sharing it cost more than the compiles."""
+    h = hashlib.sha1()
+    for f in sorted(COMPILER.rglob('*')):
+        if f.is_file():
+            st = f.stat()
+            h.update(f'{f.relative_to(COMPILER).as_posix()} {st.st_size} {int(st.st_mtime)}'.encode())
+    tag = f'{IMAGE}:{h.hexdigest()[:12]}'
+    if subprocess.run(['docker', 'image', 'inspect', tag], capture_output=True).returncode != 0:
+        ctx = BUILD / 'ccimage'
+        if ctx.exists():
+            shutil.rmtree(ctx)
+        shutil.copytree(COMPILER, ctx / 'ppu-gcc')
+        (ctx / 'Dockerfile').write_text('FROM ubuntu:14.04\nCOPY ppu-gcc /c\nWORKDIR /w\n', newline='\n')
+        subprocess.run(['docker', 'build', '-q', '-t', tag, str(ctx)], check=True, capture_output=True)
+        shutil.rmtree(ctx)
+    return tag
+
+
+def _compile_in_image(jobs, tag, script):
+    """Compile in the image without sharing folders: sources, headers and the
+    job list go in as a tar on stdin, objects and logs come back as a tar on
+    stdout, BATCH sources per container. Returns the FAILED lines."""
+    image = _image()
+    lines = (BUILD / f'jobs_{tag}.txt').read_text().splitlines(keepends=True)
+    failed = []
+    for b in range(0, len(lines), BATCH):
+        part = lines[b:b + BATCH]
+        buf = io.BytesIO()
+        with tarfile.open(fileobj=buf, mode='w') as tf:
+            tf.add(ROOT / 'include', arcname='include')
+            for src, _ in jobs[b:b + BATCH]:
+                tf.add(ROOT / src, arcname=src)
+            for name, text in ((f'build/jobs_{tag}.txt', ''.join(part)), (f'build/compile_{tag}.sh', script)):
+                data = text.encode()
+                info = tarfile.TarInfo(name)
+                info.size = len(data)
+                tf.addfile(info, io.BytesIO(data))
+        run = (f'tar xf - && for d in $(cut -d" " -f3 build/jobs_{tag}.txt | xargs -n1 dirname | sort -u); '
+               f'do mkdir -p "$d"; done && sh build/compile_{tag}.sh > build/failed.txt && '
+               f'find build/obj -type f | tar cf - -T - build/failed.txt')
+        out = subprocess.run(['docker', 'run', '--rm', '-i', image, 'sh', '-c', run],
+                             input=buf.getvalue(), capture_output=True)
+        if out.returncode != 0:
+            raise RuntimeError(f'compiler container failed: {out.stderr.decode(errors="replace")[-2000:]}')
+        with tarfile.open(fileobj=io.BytesIO(out.stdout)) as tf:
+            for m in tf.getmembers():
+                data = tf.extractfile(m).read()
+                if m.name == 'build/failed.txt':
+                    failed.append(data.decode())
+                else:
+                    target = ROOT / m.name
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(data)
+    return ''.join(failed)
+
+
 def compile_all(sources):
     """Compile every source in one compiler session; {source: object path or error}."""
     BUILD.mkdir(exist_ok=True)
@@ -99,15 +167,13 @@ def compile_all(sources):
     script = ['#!/bin/sh', f"xargs -P \"$(nproc)\" -n 4 sh -c '{one}' < build/jobs_{tag}.txt"]
     (BUILD / f'compile_{tag}.sh').write_text('\n'.join(script) + '\n', newline='\n')
     if os.name == 'nt':
-        cmd = ['docker', 'run', '--rm', '-v', f'{COMPILER}:/c:ro', '-v', f'{ROOT}:/w', '-w', '/w',
-               os.environ.get('WKC2_CC_IMAGE', 'ubuntu:14.04'), 'sh', f'build/compile_{tag}.sh']
+        failed_text = _compile_in_image(jobs, tag, '\n'.join(script) + '\n')
     else:
-        cmd = ['sh', f'build/compile_{tag}.sh']
-    out = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True,
-                         env=dict(os.environ, MSYS_NO_PATHCONV='1'))
+        out = subprocess.run(['sh', f'build/compile_{tag}.sh'], cwd=ROOT, capture_output=True, text=True)
+        failed_text = out.stdout
     for f in (BUILD / f'jobs_{tag}.txt', BUILD / f'compile_{tag}.sh'):
         f.unlink(missing_ok=True)
-    failed = {line.split(' ', 1)[1] for line in out.stdout.splitlines() if line.startswith('FAILED ')}
+    failed = {line.split(' ', 1)[1] for line in failed_text.splitlines() if line.startswith('FAILED ')}
     for src in sources:
         # Parallel jobs can interleave their FAILED lines, so a missing object counts too.
         if src.relative_to(ROOT).as_posix() in failed or not results[src].exists():

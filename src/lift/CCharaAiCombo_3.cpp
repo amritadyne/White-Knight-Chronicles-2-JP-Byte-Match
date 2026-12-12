@@ -13,6 +13,12 @@ void fn_004db36c(void*);
 struct unk_00293b9c_a0 {
     char pad_0[272];
     u8 f_110;
+    char pad_111[290931];
+    u8 f_47184;
+    char pad_47185[3];
+    u8 f_47188;
+    char pad_47189[55];
+    u8 f_471c0;
 };
 void fn_00293b9c(unk_00293b9c_a0* a0) {
     int v0;
@@ -22,10 +28,10 @@ void fn_00293b9c(unk_00293b9c_a0* a0) {
         stub_002939f4((void*)(v12));
         v12 = (void*)((char*)v12 + 5648);
     }
-    fn_0028bb2c((void*)(((int)(a0) + 262144) + 29060));
-    fn_00286550((void*)((char*)((int)(a0) + 262144) + 29064));
+    fn_0028bb2c((void*)((&a0->f_47184)));
+    fn_00286550((void*)((&a0->f_47188)));
     fn_000c0304((void*)(a0));
-    fn_004db36c((void*)((char*)((int)(a0) + 262144) + 29120));
+    fn_004db36c((void*)((&a0->f_471c0)));
 }
 
 }

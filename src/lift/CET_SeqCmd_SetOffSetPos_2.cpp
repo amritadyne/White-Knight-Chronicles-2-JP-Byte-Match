@@ -5,6 +5,7 @@
 extern "C" {
 
 static void __attribute__((noinline)) stub_009aa4c8(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+void* fn_00bcd3a0(int, int, int, int);
 
 struct unk_009aa680_a0 {
     char pad_0[16];
@@ -15,6 +16,12 @@ void fn_009aa680(unk_009aa680_a0* a0) {
     a0->f_20 = (u32)(0);
     a0->f_10 = (vector float){0, 0, 0, 0};
     stub_009aa4c8((void*)(a0));
+}
+
+void* fn_009aa764(int a0, int a1) throw() {
+    void* t0;
+    t0 = fn_00bcd3a0((int)(a1), (int)(a0), (int)(16), (int)(0));
+    return (void*)(t0);
 }
 
 }

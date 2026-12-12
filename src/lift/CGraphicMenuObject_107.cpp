@@ -34,6 +34,8 @@ struct unk_007b4f34_a0 {
     u32 f_24;
     char pad_28[190];
     u16 f_e6;
+    char pad_e8[78514];
+    u16 f_1339a;
 };
 void fn_007b4f34(unk_007b4f34_a0* a0, void* a1) {
     int t3;
@@ -52,7 +54,7 @@ void fn_007b4f34(unk_007b4f34_a0* a0, void* a1) {
     v1 = (u32)(a0->f_24);
     t5 = fn_006ab6d0((u32)(v1));
     t6 = fn_006b5fe0((u32)(v1), (int)(31924), (int)(t5), (int)(1), (int)(100));
-    FIELD(u16, (int)(a0) + 65536, 13210) = (u16)(t6);
+    a0->f_1339a = (u16)(t6);
     fn_006ab858((u32)(a0->f_24), (int)(2));
     stub_007b4e14((void*)(a0), (void*)(a1), (int)(1));
 }

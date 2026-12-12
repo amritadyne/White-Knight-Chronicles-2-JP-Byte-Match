@@ -51,6 +51,19 @@ void* fn_0041ee50(void) {
     return (void*)(v3);
 }
 
+struct unk_0041ee8c_a0 {
+    u32 f_0;
+};
+struct unk_0041ee8c_a1 {
+    u32 f_0;
+};
+void fn_0041ee8c(unk_0041ee8c_a0* a0, unk_0041ee8c_a1* a1) {
+    u32 v0;
+    v0 = (u32)(a0->f_0);
+    a0->f_0 = (u32)(a1->f_0);
+    a1->f_0 = (u32)(v0);
+}
+
 struct unk_0041eea0_a0 {
     char pad_0[16];
     u32 f_10;

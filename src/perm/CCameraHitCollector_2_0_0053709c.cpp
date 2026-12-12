@@ -35,14 +35,4 @@ void fn_0053709c(int a0, int a1) {
     }
 }
 
-struct unk_00537308_ged8;
-struct unk_00537308_ged8 {
-    char pad_0[392];
-    u8 f_188;
-};
-unk_00537308_ged8 g_00537308_0;
-void* fn_00537308(void) {
-    return (void*)((&(&g_00537308_0)->f_188));
-}
-
 }

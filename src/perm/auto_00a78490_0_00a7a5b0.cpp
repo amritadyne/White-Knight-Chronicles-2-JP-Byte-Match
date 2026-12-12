@@ -12,6 +12,8 @@ struct unk_00a7a5b0_gm1b98;
 struct unk_00a7a5b0_gm1b98 {
     char pad_0[4];
     u8 f_4;
+    char pad_5[15];
+    u8 f_14;
 };
 unk_00a7a5b0_gm1b98 g_00a7a5b0_0;
 int fn_00a7a5b0(int a0) {
@@ -20,16 +22,11 @@ int fn_00a7a5b0(int a0) {
     return (int)(t0);
 }
 
-struct unk_00a7a5e4_gm1b98;
-struct unk_00a7a5e4_gm1b98 {
-    char pad_0[20];
-    u8 f_14;
-};
-unk_00a7a5e4_gm1b98 g_00a7a5e4_0;
+struct unk_00a7a5b0_gm1b98;
 int fn_00a7a5e4(void) {
     int t1;
     fn_00a92520();
-    t1 = fn_00aa4b14((void*)((&(&g_00a7a5e4_0)->f_14)), (int)(0));
+    t1 = fn_00aa4b14((void*)((&(&g_00a7a5b0_0)->f_14)), (int)(0));
     fn_00a91634();
     return (int)(t1);
 }

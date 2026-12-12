@@ -28,10 +28,12 @@ struct unk_0074bbcc_a0 {
     u32 f_e0;
     char pad_e4[456];
     u32 f_2ac;
+    char pad_2b0[112141];
+    u8 f_1b8bd;
 };
 extern unk_0074bbcc_g5dec g_0074bbcc_0;
 void fn_0074bbcc(unk_0074bbcc_a0* a0) {
-    if ((int)(FIELD(u8, (int)(a0) + 131072, -18243)) == (int)(0)) {
+    if ((int)(a0->f_1b8bd) == (int)(0)) {
         if ((int)(a0->f_2ac) != (int)(3)) {
             fn_006bc2d0((u32)(a0->f_e0), (u32)((&g_0074bbcc_0)->f_4));
             return;
@@ -39,7 +41,7 @@ void fn_0074bbcc(unk_0074bbcc_a0* a0) {
         fn_006bc2d0((u32)(a0->f_e0), (u32)((&g_0074bbcc_0)->f_0));
         return;
     }
-    if ((int)(FIELD(u8, (int)(a0) + 131072, -18243)) != (int)(1)) {
+    if ((int)(a0->f_1b8bd) != (int)(1)) {
         if ((int)(a0->f_2ac) != (int)(5)) {
             fn_006bc2d0((u32)(a0->f_e0), (u32)((&g_0074bbcc_0)->f_10));
             return;

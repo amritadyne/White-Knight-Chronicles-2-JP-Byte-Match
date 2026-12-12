@@ -16,8 +16,8 @@ void* fn_0093ac1c(unk_0093ac1c_a0* a0, int a1) {
     int t1;
     int v1;
     t0 = stub_0093ab08((void*)(a0), (int)(a1));
-    if ((int)(FIELD(u32, (&a0->f_10), 4)) != (int)(t0)) {
-        t1 = fn_00c469c0((void*)((int)((u32)(t0) << 3) + (int)(FIELD(u32, (&a0->f_10), 0))));
+    if ((int)(((u32*)(&a0->f_10))[1]) != (int)(t0)) {
+        t1 = fn_00c469c0((void*)((int)((u32)(t0) << 3) + (int)(((u32*)(&a0->f_10))[0])));
         v1 = (int)(t1);
     } else {
         v1 = (int)(0);

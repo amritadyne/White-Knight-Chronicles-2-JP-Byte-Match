@@ -42,8 +42,8 @@ struct unk_000bbe98_a0 {
 };
 int fn_000bbe98(unk_000bbe98_a0* a0, int a1, int a2, int a3, int a4, int a5) {
     stub_000bbd68((void*)(a0), (int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5));
-    FIELD(u32, (&a0->f_4), 12) = (u32)(0);
-    FIELD(float, (&a0->f_4), 8) = 0.20000000298023224f;
+    ((u32*)(&a0->f_4))[3] = (u32)(0);
+    ((float*)(&a0->f_4))[2] = 0.20000000298023224f;
     return (int)(1);
 }
 

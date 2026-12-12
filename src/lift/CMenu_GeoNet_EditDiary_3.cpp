@@ -9,16 +9,22 @@ void fn_0004dfc8(void*, u32, int, int, int);
 void fn_0004e444(void*, u32, int, int);
 static void __attribute__((noinline)) stub_00756188(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 
+struct unk_007587b8_a0 {
+    char pad_0[39280];
+    u16 f_9970;
+    char pad_9972[10];
+    u16 f_997c;
+};
 struct unk_007587b8_a2 {
     char pad_0[404];
     u32 f_194;
 };
-int fn_007587b8(void* a0, int a1, unk_007587b8_a2* a2) {
+int fn_007587b8(unk_007587b8_a0* a0, int a1, unk_007587b8_a2* a2) {
     u32 v0;
     v0 = (u32)(a2->f_194);
     fn_0004dfc8((void*)(a2), (u32)(v0), (int)(1459), (int)(1), (int)(0));
-    fn_0004e444((void*)(a2), (u32)(v0), (int)(1459), (int)((int)(short)(FIELD(u16, (int)(a0) + 65536, -26256))));
-    fn_0004dbfc((void*)(a2), (u32)(v0), (int)(1486), (int)(3), (u16)(FIELD(u16, (int)(a0) + 65536, -26244)));
+    fn_0004e444((void*)(a2), (u32)(v0), (int)(1459), (int)((int)(short)(a0->f_9970)));
+    fn_0004dbfc((void*)(a2), (u32)(v0), (int)(1486), (int)(3), (u16)(a0->f_997c));
     stub_00756188((void*)(a0));
     return (int)(1);
 }

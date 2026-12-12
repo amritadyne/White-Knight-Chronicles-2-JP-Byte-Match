@@ -162,7 +162,7 @@ struct unk_006bb9ec_a0 {
 };
 void fn_006bb9ec(unk_006bb9ec_a0* a0) {
     u32 v0;
-    v0 = (u32)(FIELD(u32, (&a0->f_3e8), 404));
+    v0 = (u32)(((u32*)(&a0->f_3e8))[101]);
     fn_0004fe94((void*)((&a0->f_3e8)), (u32)(v0), (int)(175), (float)(0.0f));
     fn_0004fbe4((void*)((&a0->f_3e8)), (u32)(v0), (int)(175), (float)(1.0f), (float)(0.3499999940395355f), (int)(4));
 }
@@ -173,7 +173,7 @@ struct unk_006bbdac_a0 {
 };
 void fn_006bbdac(unk_006bbdac_a0* a0) {
     u32 v0;
-    v0 = (u32)(FIELD(u32, (&a0->f_3e8), 404));
+    v0 = (u32)(((u32*)(&a0->f_3e8))[101]);
     fn_0004fe94((void*)((&a0->f_3e8)), (u32)(v0), (int)(701), (float)(0.0f));
     fn_0004fe94((void*)((&a0->f_3e8)), (u32)(v0), (int)(699), (float)(0.0f));
     fn_0004fbe4((void*)((&a0->f_3e8)), (u32)(v0), (int)(701), (float)(1.0f), (float)(0.3499999940395355f), (int)(4));
@@ -186,7 +186,7 @@ struct unk_006bbe70_a0 {
 };
 void fn_006bbe70(unk_006bbe70_a0* a0) {
     u32 v0;
-    v0 = (u32)(FIELD(u32, (&a0->f_3e8), 404));
+    v0 = (u32)(((u32*)(&a0->f_3e8))[101]);
     fn_0004fe48((void*)((&a0->f_3e8)), (u32)(v0), (int)(695));
     fn_0004fbe4((void*)((&a0->f_3e8)), (u32)(v0), (int)(695), (float)(0.0f), (float)(0.3499999940395355f), (int)(8));
 }
@@ -196,7 +196,7 @@ struct unk_006bbf5c_a0 {
     u8 f_3e8;
 };
 void fn_006bbf5c(unk_006bbf5c_a0* a0) {
-    stub_006ad5c8((void*)(a0), (void*)((&a0->f_3e8)), (u32)(FIELD(u32, (&a0->f_3e8), 404)), (int)(1651));
+    stub_006ad5c8((void*)(a0), (void*)((&a0->f_3e8)), (u32)(((u32*)(&a0->f_3e8))[101]), (int)(1651));
 }
 
 struct unk_006bbf74_a0 {
@@ -204,7 +204,7 @@ struct unk_006bbf74_a0 {
     u8 f_3e8;
 };
 void fn_006bbf74(unk_006bbf74_a0* a0) {
-    stub_006ad640((void*)(a0), (void*)((&a0->f_3e8)), (u32)(FIELD(u32, (&a0->f_3e8), 404)), (int)(1651));
+    stub_006ad640((void*)(a0), (void*)((&a0->f_3e8)), (u32)(((u32*)(&a0->f_3e8))[101]), (int)(1651));
 }
 
 struct unk_006bbf8c_a0 {
@@ -213,7 +213,7 @@ struct unk_006bbf8c_a0 {
 };
 void fn_006bbf8c(unk_006bbf8c_a0* a0) {
     u32 v0;
-    v0 = (u32)(FIELD(u32, (&a0->f_3e8), 404));
+    v0 = (u32)(((u32*)(&a0->f_3e8))[101]);
     fn_0004fe48((void*)((&a0->f_3e8)), (u32)(v0), (int)(1401));
     fn_0004fe94((void*)((&a0->f_3e8)), (u32)(v0), (int)(1401), (float)(1.0f));
 }
@@ -224,7 +224,7 @@ struct unk_006bbff0_a0 {
 };
 void fn_006bbff0(unk_006bbff0_a0* a0) {
     u32 v0;
-    v0 = (u32)(FIELD(u32, (&a0->f_3e8), 404));
+    v0 = (u32)(((u32*)(&a0->f_3e8))[101]);
     fn_0004fe48((void*)((&a0->f_3e8)), (u32)(v0), (int)(1642));
     fn_0004fbe4((void*)((&a0->f_3e8)), (u32)(v0), (int)(1642), (float)(0.0f), (float)(0.3499999940395355f), (int)(8));
 }
@@ -235,7 +235,7 @@ struct unk_006bc05c_a0 {
 };
 void fn_006bc05c(unk_006bc05c_a0* a0) {
     u32 v0;
-    v0 = (u32)(FIELD(u32, (&a0->f_3e8), 404));
+    v0 = (u32)(((u32*)(&a0->f_3e8))[101]);
     fn_0004fe48((void*)((&a0->f_3e8)), (u32)(v0), (int)(1697));
     fn_0004fe94((void*)((&a0->f_3e8)), (u32)(v0), (int)(1697), (float)(0.0f));
 }
@@ -246,7 +246,7 @@ struct unk_006bc0c0_a0 {
 };
 void fn_006bc0c0(unk_006bc0c0_a0* a0) {
     u32 v0;
-    v0 = (u32)(FIELD(u32, (&a0->f_3e8), 404));
+    v0 = (u32)(((u32*)(&a0->f_3e8))[101]);
     fn_0004fe48((void*)((&a0->f_3e8)), (u32)(v0), (int)(1697));
     fn_0004fe94((void*)((&a0->f_3e8)), (u32)(v0), (int)(1697), (float)(1.0f));
 }
@@ -257,7 +257,7 @@ struct unk_006bc124_a0 {
 };
 void fn_006bc124(unk_006bc124_a0* a0) {
     u32 v0;
-    v0 = (u32)(FIELD(u32, (&a0->f_3e8), 404));
+    v0 = (u32)(((u32*)(&a0->f_3e8))[101]);
     fn_0004fe48((void*)((&a0->f_3e8)), (u32)(v0), (int)(756));
     fn_0004fbe4((void*)((&a0->f_3e8)), (u32)(v0), (int)(756), (float)(0.0f), (float)(0.3499999940395355f), (int)(8));
 }
@@ -267,7 +267,7 @@ struct unk_006bc190_a0 {
     u8 f_3e8;
 };
 void fn_006bc190(unk_006bc190_a0* a0) {
-    fn_0004fe94((void*)((&a0->f_3e8)), (u32)(FIELD(u32, (&a0->f_3e8), 404)), (int)(590), (float)(0.0f));
+    fn_0004fe94((void*)((&a0->f_3e8)), (u32)(((u32*)(&a0->f_3e8))[101]), (int)(590), (float)(0.0f));
 }
 
 struct unk_006bc1c8_a0 {
@@ -276,7 +276,7 @@ struct unk_006bc1c8_a0 {
 };
 void fn_006bc1c8(unk_006bc1c8_a0* a0) {
     u32 v0;
-    v0 = (u32)(FIELD(u32, (&a0->f_3e8), 404));
+    v0 = (u32)(((u32*)(&a0->f_3e8))[101]);
     fn_0004fe48((void*)((&a0->f_3e8)), (u32)(v0), (int)(88));
     fn_0004fbe4((void*)((&a0->f_3e8)), (u32)(v0), (int)(88), (float)(1.0f), (float)(0.3499999940395355f), (int)(1));
 }
@@ -286,7 +286,7 @@ struct unk_006bc234_a0 {
     u8 f_3e8;
 };
 void fn_006bc234(unk_006bc234_a0* a0) {
-    fn_0004fe94((void*)((&a0->f_3e8)), (u32)(FIELD(u32, (&a0->f_3e8), 404)), (int)(88), (float)(0.0f));
+    fn_0004fe94((void*)((&a0->f_3e8)), (u32)(((u32*)(&a0->f_3e8))[101]), (int)(88), (float)(0.0f));
 }
 
 struct unk_006bc26c_a0 {
@@ -295,7 +295,7 @@ struct unk_006bc26c_a0 {
 };
 void fn_006bc26c(unk_006bc26c_a0* a0) {
     u32 v0;
-    v0 = (u32)(FIELD(u32, (&a0->f_3e8), 404));
+    v0 = (u32)(((u32*)(&a0->f_3e8))[101]);
     fn_0004fe48((void*)((&a0->f_3e8)), (u32)(v0), (int)(88));
     fn_0004fe94((void*)((&a0->f_3e8)), (u32)(v0), (int)(88), (float)(1.0f));
 }
@@ -305,7 +305,7 @@ struct unk_006bc3ac_a0 {
     u8 f_3e8;
 };
 void fn_006bc3ac(unk_006bc3ac_a0* a0) {
-    fn_0004fbe4((void*)((&a0->f_3e8)), (u32)(FIELD(u32, (&a0->f_3e8), 404)), (int)(175), (float)(0.0f), (float)(0.3499999940395355f), (int)(8));
+    fn_0004fbe4((void*)((&a0->f_3e8)), (u32)(((u32*)(&a0->f_3e8))[101]), (int)(175), (float)(0.0f), (float)(0.3499999940395355f), (int)(8));
 }
 
 struct unk_006bc74c_g41f4;
@@ -1006,7 +1006,7 @@ struct unk_006c9800_a0 {
     u8 f_3e8;
 };
 void fn_006c9800(unk_006c9800_a0* a0) {
-    fn_0004dfc8((void*)((&a0->f_3e8)), (u32)(FIELD(u32, (&a0->f_3e8), 404)), (int)(1611), (int)(1), (int)(0));
+    fn_0004dfc8((void*)((&a0->f_3e8)), (u32)(((u32*)(&a0->f_3e8))[101]), (int)(1611), (int)(1), (int)(0));
 }
 
 struct unk_006c99e8_a0 {
@@ -1015,7 +1015,7 @@ struct unk_006c99e8_a0 {
 };
 void fn_006c99e8(unk_006c99e8_a0* a0) {
     u32 v0;
-    v0 = (u32)(FIELD(u32, (&a0->f_3e8), 404));
+    v0 = (u32)(((u32*)(&a0->f_3e8))[101]);
     fn_0004dfc8((void*)((&a0->f_3e8)), (u32)(v0), (int)(181), (int)(1), (int)(0));
     fn_0004dfc8((void*)((&a0->f_3e8)), (u32)(v0), (int)(182), (int)(1), (int)(0));
     fn_0004dfc8((void*)((&a0->f_3e8)), (u32)(v0), (int)(1466), (int)(1), (int)(1));

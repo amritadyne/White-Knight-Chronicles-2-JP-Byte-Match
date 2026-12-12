@@ -17,14 +17,9 @@ void fn_00ab5388(int a0) {
     stub_00ab515c((void*)((&(&g_00ab5388_0)->f_8)), (int)(a0), (int)(512));
 }
 
-struct unk_00ab539c_gmd2c;
-struct unk_00ab539c_gmd2c {
-    char pad_0[8];
-    u8 f_8;
-};
-unk_00ab539c_gmd2c g_00ab539c_0;
+struct unk_00ab5388_gmd2c;
 void* fn_00ab539c(void) {
-    return (void*)((&(&g_00ab539c_0)->f_8));
+    return (void*)((&(&g_00ab5388_0)->f_8));
 }
 
 void* fn_00ab5a9c(void* a0, int a1_, int a2) {

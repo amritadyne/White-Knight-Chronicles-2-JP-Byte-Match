@@ -4,20 +4,73 @@
 
 extern "C" {
 
+void fn_0004dfc8(void*, u32, int, int, int);
+void fn_0004fe94(void*, u32, int, float);
+int fn_006ab6d0(u32);
+int fn_006b5d68(u32, int, int);
+int fn_006b6308(u32, int, int);
+static void __attribute__((noinline)) stub_00795294(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static int __attribute__((noinline)) stub_00795a5c(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void __attribute__((noinline)) stub_00795d88(void* p0, void* p1, void* p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 
-int fn_0079628c(void* a0, int a1, void* a2, void* a3) {
+struct unk_0079628c_a0_409c8;
+struct unk_0079628c_a0_409c8 {
+    char pad_0[14716];
+    u32 f_397c;
+};
+struct unk_0079628c_a0 {
+    char pad_0[264648];
+    unk_0079628c_a0_409c8* f_409c8;
+};
+int fn_0079628c(unk_0079628c_a0* a0, int a1, void* a2, void* a3) {
     int t1;
     int v2;
     if ((int)(a2) != (int)(0)) {
         stub_00795d88((void*)(a0), (void*)(a2), (void*)(a3));
         t1 = stub_00795a5c((void*)(a0), (void*)(a2));
-        v2 = (int)((((u32)(__builtin_abs((int)((u32)(FIELD(u32, FIELD(u32, (int)(a0) + 262144, 2504), 14716)) ^ 0x2d)) + -1) >> 30) & 0x2) + 1);
+        v2 = (int)((((u32)(__builtin_abs((int)((u32)(a0->f_409c8->f_397c) ^ 0x2d)) + -1) >> 30) & 0x2) + 1);
     } else {
         v2 = (int)(2);
     }
     return (int)(v2);
+}
+
+struct unk_00796874_a0 {
+    char pad_0[42];
+    u16 f_2a;
+    char pad_2c[1002];
+    u16 f_416;
+    char pad_418[263600];
+    u32 f_409c8;
+};
+struct unk_00796874_a1 {
+    char pad_0[404];
+    u32 f_194;
+};
+void fn_00796874(unk_00796874_a0* a0, unk_00796874_a1* a1) {
+    int t3;
+    int t4;
+    int t5;
+    int t6;
+    u32 v0;
+    void* v1;
+    u32 v2;
+    u32 v3;
+    v0 = (u32)(a1->f_194);
+    v1 = (void*)(a0->f_409c8 + 1000);
+    fn_0004dfc8((void*)(v1), (u32)(v0), (int)(177), (int)(1), (int)(0));
+    fn_0004fe94((void*)(v1), (u32)(v0), (int)(177), (float)(0.0f));
+    stub_00795294((void*)(a0));
+    v2 = (u32)(a0->f_409c8);
+    t3 = fn_006ab6d0((u32)(v2));
+    t4 = fn_006b6308((u32)(v2), (int)(31922), (int)(t3));
+    a0->f_2a = (u16)(t4);
+    v3 = (u32)(a0->f_409c8);
+    t5 = fn_006ab6d0((u32)(v3));
+    t6 = fn_006b5d68((u32)(v3), (int)(31928), (int)(t5));
+    a0->f_416 = (u16)(t6);
+    fn_0004dfc8((void*)(v1), (u32)(v0), (int)(1466), (int)(1), (int)(0));
+    fn_0004dfc8((void*)(v1), (u32)(v0), (int)(191), (int)(1), (int)(1));
 }
 
 }

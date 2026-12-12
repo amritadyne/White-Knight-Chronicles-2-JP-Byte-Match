@@ -32,7 +32,7 @@ struct unk_00730b5c_a0 {
 };
 void fn_00730b5c(unk_00730b5c_a0* a0) {
     fn_00046278((void*)((&a0->f_28)));
-    FIELD(u8, (&a0->f_28), 72) = (u8)(0);
+    ((u8*)(&a0->f_28))[72] = (u8)(0);
 }
 
 struct unk_00730ca4_a0 {

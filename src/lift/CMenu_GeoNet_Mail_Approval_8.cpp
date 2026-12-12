@@ -37,8 +37,8 @@ struct unk_00459d70_gma64_0 {
 extern unk_00459d70_gma64 g_00459d70_0;
 int fn_00459d70(void) {
     int v0;
-    int v2;
-    int v5;
+    int v3;
+    int v6;
     if ((int)((&g_00459d70_0)->f_0->f_0) != (int)(0)) {
         if ((int)((&g_00459d70_0)->f_0->f_4) != (int)(0)) {
             if ((u32)((&g_00459d70_0)->f_0->f_1c) > (u32)((&g_00459d70_0)->f_0->f_30)) {
@@ -47,15 +47,15 @@ int fn_00459d70(void) {
             } else {
                 v0 = (int)(0);
             }
-            v2 = (int)(v0);
+            v3 = (int)(v0);
         } else {
-            v2 = (int)(0);
+            v3 = (int)(0);
         }
-        v5 = (int)(v2);
+        v6 = (int)(v3);
     } else {
-        v5 = (int)(0);
+        v6 = (int)(0);
     }
-    return (int)(v5);
+    return (int)(v6);
 }
 
 struct unk_00459db8_gma64;
@@ -96,8 +96,8 @@ struct unk_00459df4_gma64_0 {
 extern unk_00459df4_gma64 g_00459df4_0;
 int fn_00459df4(void) {
     int v0;
-    int v2;
-    int v5;
+    int v3;
+    int v6;
     if ((int)((&g_00459df4_0)->f_0->f_0) != (int)(0)) {
         if ((int)((&g_00459df4_0)->f_0->f_c) != (int)(0)) {
             if ((u32)((&g_00459df4_0)->f_0->f_24) > (u32)((&g_00459df4_0)->f_0->f_34)) {
@@ -106,15 +106,15 @@ int fn_00459df4(void) {
             } else {
                 v0 = (int)(0);
             }
-            v2 = (int)(v0);
+            v3 = (int)(v0);
         } else {
-            v2 = (int)(0);
+            v3 = (int)(0);
         }
-        v5 = (int)(v2);
+        v6 = (int)(v3);
     } else {
-        v5 = (int)(0);
+        v6 = (int)(0);
     }
-    return (int)(v5);
+    return (int)(v6);
 }
 
 struct unk_00459e3c_gma64;
@@ -164,8 +164,8 @@ struct unk_00459e74_gma64_0 {
 extern unk_00459e74_gma64 g_00459e74_0;
 int fn_00459e74(void) {
     int v0;
-    int v2;
-    int v5;
+    int v3;
+    int v6;
     if ((int)((&g_00459e74_0)->f_0->f_0) != (int)(0)) {
         if ((int)((&g_00459e74_0)->f_0->f_10) != (int)(0)) {
             if ((u32)((&g_00459e74_0)->f_0->f_28) > (u32)((&g_00459e74_0)->f_0->f_38)) {
@@ -174,15 +174,15 @@ int fn_00459e74(void) {
             } else {
                 v0 = (int)(0);
             }
-            v2 = (int)(v0);
+            v3 = (int)(v0);
         } else {
-            v2 = (int)(0);
+            v3 = (int)(0);
         }
-        v5 = (int)(v2);
+        v6 = (int)(v3);
     } else {
-        v5 = (int)(0);
+        v6 = (int)(0);
     }
-    return (int)(v5);
+    return (int)(v6);
 }
 
 struct unk_00459ebc_gma64;

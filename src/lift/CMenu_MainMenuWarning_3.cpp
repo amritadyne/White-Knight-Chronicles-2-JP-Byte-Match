@@ -5,6 +5,17 @@
 extern "C" {
 
 
+struct unk_0068a704_a0 {
+    char pad_0[4336];
+    u32 f_10f0;
+};
+void* fn_0068a704(unk_0068a704_a0* a0) {
+    void* v0;
+    v0 = (void*)((((u32)(a0->f_10f0) << 16) | ((u32)(a0->f_10f0) >> 16)) & 0xffffffff);
+    a0->f_10f0 = (u32)(((int)(a0->f_10f0) * (int)(98769)) + 123);
+    return (void*)(v0);
+}
+
 struct unk_0068a76c_a0_10c0;
 struct unk_0068a76c_a0_10c0 {
     char pad_0[40];

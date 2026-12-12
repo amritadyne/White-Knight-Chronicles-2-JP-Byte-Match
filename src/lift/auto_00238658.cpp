@@ -23,7 +23,7 @@ int fn_00238b6c(unk_00238b6c_a0* a0) {
     if ((int)((u32)(t0) & 0xff) == (int)(0)) {
         return (int)(0);
     }
-    return (int)((int)(((u32)(FIELD(u32, FIELD(u32, FIELD(u32, (&a0->f_2d0), 0), 0), 68)) >> 30) & 0x1));
+    return (int)((int)(((u32)(FIELD(u32, FIELD(u32, ((u32*)(&a0->f_2d0))[0], 0), 68)) >> 30) & 0x1));
 }
 
 struct unk_00238d8c_a0 {

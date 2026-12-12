@@ -19,4 +19,12 @@ void fn_009ae530(int a0) {
     stub_009adc00((int)(a0));
 }
 
+struct unk_009ae568_a0 {
+    u32 f_0;
+};
+int fn_009ae568(unk_009ae568_a0* a0) {
+    a0->f_0 = (u32)(((int)(a0->f_0) * (int)(1566083941)) + 1);
+    return (int)(a0->f_0);
+}
+
 }

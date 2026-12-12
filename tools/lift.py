@@ -24,7 +24,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import BUILD, ROOT, Original, load_functions, load_units, OPD
+from common import BUILD, CXA_CALL_UNEXPECTED, ROOT, Original, load_functions, load_units, OPD
 
 OUT = ROOT / 'src' / 'lift'
 LOADS = {32: 'u32', 34: 'u8', 40: 'u16', 42: 's16', 48: 'float', 50: 'double'}
@@ -593,6 +593,12 @@ class Lifter:
                     return Value(f'FIELD(u32, {base.text}, 0)', 'u32', vt=('vptr', base))
         if self.virtual and d == 0 and ctype == 'u32':
             return Value(f'FIELD({ctype}, {base.text}, {d})', ctype, vt=('vptr', base))
+        size = SIZES.get(ctype, 4)
+        if getattr(base, 'member', False) and d >= 0 and d % size == 0:
+            # Through an embedded sub-object's address: indexed, not char*
+            # arithmetic, or GCC's alias analysis orders the stores otherwise
+            # (it keeps the sub-object in a register of its own, as the game).
+            return Value(f'(({ctype}*){base.text})[{d // size}]', ctype)
         return Value(f'FIELD({ctype}, {base.text}, {d})', ctype)
 
     def run(self):
@@ -1441,6 +1447,13 @@ class Lifter:
                 v.toc_off = getattr(base, 'toc_off', 0) + (d << 16)
                 self.set(rt, v)
                 return
+            if base.ctype in ('ptr', 'addr', 'gaddr') and getattr(base, 'path', None) is not None and d > 0:
+                # The high half of a member's offset (addis r9,r3,1; stw r0,-10796(r9)):
+                # still an address in the object, for members past 32 KB.
+                v = Value(f'(char*){paren(base)} + {d << 16}', 'addr', 1)
+                v.flat = (base, d << 16)
+                self.set(rt, v)
+                return
             self.set(rt, Value(f'(int)({base.text}) + {d << 16}', 'int', 1))
             return
         if op in (24, 25, 26, 27) and w != NOP:                      # ori oris xori xoris
@@ -1562,6 +1575,8 @@ class Lifter:
                 self.set(rt, Value(str(d), 'int'))
                 return
             base = self.reg(ra)
+            if getattr(base, 'flat', None) is not None:              # a member past 32 KB
+                base, d = base.flat[0], base.flat[1] + d
             if base.ctype == 'toc':
                 raise Fail('address inside the TOC')
             if base.ctype == 'tlsha':                                 # a thread-local variable's address
@@ -1585,7 +1600,9 @@ class Lifter:
                     # Kept as a base of its own (not flattened into the object):
                     # the game computes such addresses once, as for an embedded
                     # sub-object, and so does GCC for this form.
-                    self.set(rt, Value(f'(&{base.text}->f_{d:x})', 'addr'))
+                    v = Value(f'(&{base.text}->f_{d:x})', 'addr')
+                    v.member = True
+                    self.set(rt, v)
                     return
             if base.ctype in ('ptr', 'addr', 'gaddr'):
                 self.set(rt, Value(f'(char*){paren(base)} + {d}', 'addr', 1))
@@ -1828,7 +1845,45 @@ class Lifter:
         if getattr(target, 'cast', None) is not None:
             ctype = target.cast
         text = value.text if ctype in ('float', 'double') else f'({ctype})({value.text})'
+        # A live value that reads the field being written would read the new
+        # value if left as an expression (x = p->f - 40; p->f = x; g(p->f - 40)):
+        # another value is held in a variable first, and a register holding
+        # the stored value itself now equals the field.
+        reads = re.compile(r'(?<![&\w])' + re.escape(target.text) + r'(?![\w\[.(]|->)')
+        stale = [] if address_text(target.text) else \
+            [(bank, k) for bank in (self.gpr, self.fpr) for k in range(32)
+             if bank[k] is not None and reads.search(bank[k].text)]
+        for bank, k in stale:
+            v = bank[k]
+            if v is value or v.ctype in ('toc', 'frame', 'tls', 'vec') or getattr(v, 'vt', None) is not None:
+                continue
+            if len(value.text) > len(target.text) and value.text in v.text and \
+                    not reads.search(v.text.replace(value.text, '')):
+                derived = copy.copy(v)                     # (short)(p->f - 24) after p->f = p->f - 24
+                derived.text = v.text.replace(value.text, target.text)
+                for b2 in (self.gpr, self.fpr):
+                    for j in range(32):
+                        if b2[j] is v:
+                            b2[j] = derived
+                continue
+            name = f'v{len(self.vars)}'
+            vtype = getattr(v, 'cast', None) or CTYPES.get(v.ctype, 'int')
+            self.vars.append((vtype, name))
+            self.stmts.append(f'{name} = ({vtype})({v.text});')
+            held = copy.copy(v)
+            held.text, held.prec = name, 0
+            for b2 in (self.gpr, self.fpr):
+                for j in range(32):
+                    if b2[j] is v:
+                        b2[j] = held
         self.stmts.append(f'{target.text} = {text};')
+        if any(bank[k] is value for bank, k in stale):
+            now = copy.copy(value)
+            now.text, now.prec = target.text, 0
+            for bank in (self.gpr, self.fpr):
+                for j in range(32):
+                    if bank[j] is value:
+                        bank[j] = now
 
     def sum(self, a, b):
         """The value of add rD,rA,rB."""
@@ -2300,6 +2355,10 @@ class Lifter:
         if any('/*vtable slot' in l or '/*virtual*/' in l for l in body):
             raise Fail('vtable internals used as an ordinary value')
         sig = f'{ret_type} fn_{self.address:08x}({", ".join(params) if params else "void"})'
+        # Its landing pad calls __cxa_call_unexpected: declared throw().
+        if any(w >> 26 == 18 and w & 3 == 1 and branch_target(self.address + 4 * i, w) in CXA_CALL_UNEXPECTED
+               for i, w in enumerate(self.words)):
+            sig += ' throw()'
         return decls, sig + ' {\n    ' + '\n    '.join(body) + '\n}', callees
 
 
@@ -2511,6 +2570,21 @@ def short_name(unit):
     return unit[:64] + '_' + hashlib.sha1(unit.encode()).hexdigest()[:8]
 
 
+_W = {}
+
+
+def _worker_init():
+    """A pool worker's own copy of the executable and the arity table."""
+    _W['orig'] = Original()
+    _W['functions'] = load_functions()
+    _W['arity'] = arity_finder(_W['orig'], _W['functions'])
+
+
+def _lift_one(address):
+    size = _W['functions'][address]
+    return address, lift(address, struct.unpack(f'>{size // 4}I', _W['orig'].read(address, size)), _W['arity'])
+
+
 def main():
     global WHY
     if '--why' in sys.argv:
@@ -2592,11 +2666,13 @@ def main():
                   if l.split('#', 1)[0].strip()}
     arity = arity_finder(orig, functions)
     by_unit = defaultdict(list)
-    for address, size in sorted(functions.items()):
-        if address in elsewhere or address in prune or size // 4 > MAX_WORDS:
-            continue
-        words = struct.unpack(f'>{size // 4}I', orig.read(address, size))
-        result = lift(address, words, arity)
+    todo = [a for a, size in sorted(functions.items())
+            if a not in elsewhere and a not in prune and size // 4 <= MAX_WORDS]
+    # One worker per CPU: lifting is plain Python and independent per function.
+    import multiprocessing, os
+    with multiprocessing.Pool(os.cpu_count(), initializer=_worker_init) as pool:
+        results = list(pool.imap(_lift_one, todo, chunksize=32))
+    for address, result in results:
         if result is None:
             continue
         i = bisect.bisect_right(starts, address) - 1

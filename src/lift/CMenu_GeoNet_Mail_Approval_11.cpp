@@ -4,6 +4,8 @@
 
 extern "C" {
 
+int fn_00041b4c(void*);
+int fn_00041bd0(void*);
 int fn_0037a360(void*);
 static void __attribute__((noinline)) stub_0048e008(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void* __attribute__((noinline)) stub_00490dd4(int p0, int p1, int p2) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
@@ -16,6 +18,89 @@ static void __attribute__((noinline)) stub_00491a98(int p0, void* p1, void* p2, 
 
 void fn_0048e0a4(int a0) {
     stub_0048e008((int)(a0));
+}
+
+struct unk_0048f6f4_gm770;
+struct unk_0048f6f4_gm770_0;
+struct unk_0048f6f4_gm770 {
+    unk_0048f6f4_gm770_0* f_0;
+};
+struct unk_0048f6f4_gm770_0 {
+    char pad_0[72];
+    u32 f_48;
+    char pad_4c[12];
+    u32 f_58;
+    u32 f_5c;
+    u32 f_60;
+};
+extern unk_0048f6f4_gm770 g_0048f6f4_0;
+int fn_0048f6f4(void* a0) {
+    int t0;
+    int v0;
+    int v3;
+    int v6;
+    int v9;
+    if ((int)((&g_0048f6f4_0)->f_0->f_60) != (int)(0)) {
+        if ((int)((&g_0048f6f4_0)->f_0->f_58) != (int)(0)) {
+            if ((int)((&g_0048f6f4_0)->f_0->f_48) != (int)(0)) {
+                t0 = fn_00041b4c((void*)(a0));
+                v0 = (int)((int)((u32)((&g_0048f6f4_0)->f_0->f_5c) << 3) + (int)((&g_0048f6f4_0)->f_0->f_60));
+                (&g_0048f6f4_0)->f_0->f_5c = (u32)((&g_0048f6f4_0)->f_0->f_5c + 1);
+                FIELD(u32, v0, 0) = (u32)(t0);
+                v3 = (int)(1);
+            } else {
+                v3 = (int)(0);
+            }
+            v6 = (int)(v3);
+        } else {
+            v6 = (int)(0);
+        }
+        v9 = (int)(v6);
+    } else {
+        v9 = (int)(0);
+    }
+    return (int)(v9);
+}
+
+struct unk_0048f99c_gm770;
+struct unk_0048f99c_gm770_0;
+struct unk_0048f99c_gm770 {
+    unk_0048f99c_gm770_0* f_0;
+};
+struct unk_0048f99c_gm770_0 {
+    char pad_0[72];
+    u32 f_48;
+    u32 f_4c;
+    u32 f_50;
+    u32 f_54;
+};
+extern unk_0048f99c_gm770 g_0048f99c_0;
+int fn_0048f99c(void* a0) {
+    int t0;
+    int v0;
+    int v3;
+    int v6;
+    int v9;
+    if ((int)((&g_0048f99c_0)->f_0->f_54) != (int)(0)) {
+        if ((int)((&g_0048f99c_0)->f_0->f_4c) != (int)(0)) {
+            if ((int)((&g_0048f99c_0)->f_0->f_48) != (int)(0)) {
+                t0 = fn_00041bd0((void*)(a0));
+                v0 = (int)((int)((u32)((&g_0048f99c_0)->f_0->f_50) << 2) + (int)((&g_0048f99c_0)->f_0->f_54));
+                (&g_0048f99c_0)->f_0->f_50 = (u32)((&g_0048f99c_0)->f_0->f_50 + 1);
+                FIELD(u32, v0, 0) = (u32)(t0);
+                v3 = (int)(1);
+            } else {
+                v3 = (int)(0);
+            }
+            v6 = (int)(v3);
+        } else {
+            v6 = (int)(0);
+        }
+        v9 = (int)(v6);
+    } else {
+        v9 = (int)(0);
+    }
+    return (int)(v9);
 }
 
 struct unk_00490fd0_a0 {

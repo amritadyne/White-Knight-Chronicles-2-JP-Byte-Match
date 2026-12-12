@@ -4,6 +4,36 @@
 
 extern "C" {
 
+void fn_00b975e8(int);
+void fn_00b97664(int);
+
+struct unk_00bc2cc8_gm588c;
+struct unk_00bc2cc8_gm588c {
+    u32 f_0;
+};
+extern unk_00bc2cc8_gm588c g_00bc2cc8_0;
+void* fn_00bc2cc8(int a0) throw() {
+    u32 v0;
+    fn_00b97664((int)(1));
+    v0 = (u32)((&g_00bc2cc8_0)->f_0);
+    (&g_00bc2cc8_0)->f_0 = (u32)(a0);
+    fn_00b975e8((int)(1));
+    return (void*)(v0);
+}
+
+struct unk_00bc2d3c_gm5888;
+struct unk_00bc2d3c_gm5888 {
+    u32 f_0;
+};
+extern unk_00bc2d3c_gm5888 g_00bc2d3c_0;
+void* fn_00bc2d3c(int a0) throw() {
+    u32 v0;
+    fn_00b97664((int)(1));
+    v0 = (u32)((&g_00bc2d3c_0)->f_0);
+    (&g_00bc2d3c_0)->f_0 = (u32)(a0);
+    fn_00b975e8((int)(1));
+    return (void*)(v0);
+}
 
 void* fn_00bce97c(int a0, int a1) {
     return (void*)((int)(a0) + (int)(a1));

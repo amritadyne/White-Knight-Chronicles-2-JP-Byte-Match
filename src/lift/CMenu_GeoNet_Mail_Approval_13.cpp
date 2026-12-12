@@ -128,9 +128,9 @@ struct unk_0049df98_gm6a0_0 {
 extern unk_0049df98_gm6a0 g_0049df98_0;
 int fn_0049df98(void) {
     int v0;
-    int v1;
-    int v4;
-    int v8;
+    int v2;
+    int v5;
+    int v9;
     if ((int)((&g_0049df98_0)->f_0->f_1040) != (int)(0)) {
         if ((int)((&g_0049df98_0)->f_0->f_60) != (int)(0)) {
             if ((int)((&g_0049df98_0)->f_0->f_64) != (int)(0)) {
@@ -140,19 +140,19 @@ int fn_0049df98(void) {
                 } else {
                     v0 = (int)(0);
                 }
-                v1 = (int)(v0);
+                v2 = (int)(v0);
             } else {
-                v1 = (int)(0);
+                v2 = (int)(0);
             }
-            v4 = (int)(v1);
+            v5 = (int)(v2);
         } else {
-            v4 = (int)(0);
+            v5 = (int)(0);
         }
-        v8 = (int)(v4);
+        v9 = (int)(v5);
     } else {
-        v8 = (int)(0);
+        v9 = (int)(0);
     }
-    return (int)(v8);
+    return (int)(v9);
 }
 
 struct unk_0049e290_a0 {

@@ -36,7 +36,7 @@ struct unk_00dfa038_a1 {
 };
 void fn_00dfa038(unk_00dfa038_a0* a0, unk_00dfa038_a1* a1) {
     a0->f_90 = a1->f_4;
-    FIELD(vec, (&a0->f_50), 0) = FIELD(vec, (&a1->f_20), 0);
+    ((vec*)(&a0->f_50))[0] = ((vec*)(&a1->f_20))[0];
     FIELD(vec, (&a0->f_50), 16) = FIELD(vec, (&a1->f_20), 16);
     FIELD(vec, (&a0->f_50), 32) = FIELD(vec, (&a1->f_20), 32);
     a0->f_80 = a1->f_10;

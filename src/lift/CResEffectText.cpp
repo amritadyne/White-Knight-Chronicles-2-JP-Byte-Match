@@ -4,8 +4,15 @@
 
 extern "C" {
 
+void* fn_00032cc0(int, int);
 void fn_00032ff0(void*);
 void fn_01056574(void*);
+
+void* fn_002214e0(int a0, int a1) throw() {
+    void* t0;
+    t0 = fn_00032cc0((int)(a1), (int)(a0));
+    return (void*)(t0);
+}
 
 struct unk_00221530_a0 {
     void* f_0;

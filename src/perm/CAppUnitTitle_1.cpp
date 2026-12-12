@@ -11,20 +11,17 @@ struct unk_009bfeb0_gm32a0;
 struct unk_009bfeb0_gm32a0 {
     char pad_0[8];
     u8 f_8;
+    char pad_9[15];
+    u8 f_18;
 };
 unk_009bfeb0_gm32a0 g_009bfeb0_0;
 void fn_009bfeb0(void) {
     stub_009bfe64((void*)((&(&g_009bfeb0_0)->f_8)));
 }
 
-struct unk_009bff04_gm32a0;
-struct unk_009bff04_gm32a0 {
-    char pad_0[24];
-    u8 f_18;
-};
-unk_009bff04_gm32a0 g_009bff04_0;
+struct unk_009bfeb0_gm32a0;
 void fn_009bff04(void) {
-    stub_009bfebc((void*)((&(&g_009bff04_0)->f_18)));
+    stub_009bfebc((void*)((&(&g_009bfeb0_0)->f_18)));
 }
 
 }

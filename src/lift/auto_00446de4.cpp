@@ -4,6 +4,7 @@
 
 extern "C" {
 
+int fn_00041b4c(void*);
 int fn_0037a360(void*);
 static void __attribute__((noinline)) stub_00446de4(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static int __attribute__((noinline)) stub_004476c0(void* p0, void* p1, u32 p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
@@ -98,6 +99,62 @@ int fn_00446f8c(void) {
         v0 = (int)(0);
     }
     return (int)(v0);
+}
+
+struct unk_00447084_gmac8;
+struct unk_00447084_gmac8_0;
+struct unk_00447084_gmac8 {
+    unk_00447084_gmac8_0* f_0;
+};
+struct unk_00447084_gmac8_0 {
+    char pad_0[44];
+    u32 f_2c;
+    u32 f_30;
+    u32 f_34;
+};
+extern unk_00447084_gmac8 g_00447084_0;
+int fn_00447084(void* a0) {
+    int t0;
+    int v0;
+    if ((int)((&g_00447084_0)->f_0->f_34) != (int)(0)) {
+        if ((int)((&g_00447084_0)->f_0->f_2c) == (int)(0)) {
+            return (int)(0);
+        }
+        t0 = fn_00041b4c((void*)(a0));
+        v0 = (int)((int)((u32)((&g_00447084_0)->f_0->f_30) << 2) + (int)((&g_00447084_0)->f_0->f_34));
+        (&g_00447084_0)->f_0->f_30 = (u32)((&g_00447084_0)->f_0->f_30 + 1);
+        FIELD(u32, v0, 0) = (u32)(t0);
+        return (int)(1);
+    }
+    return (int)(0);
+}
+
+struct unk_0044711c_gmac8;
+struct unk_0044711c_gmac8_0;
+struct unk_0044711c_gmac8 {
+    unk_0044711c_gmac8_0* f_0;
+};
+struct unk_0044711c_gmac8_0 {
+    char pad_0[28];
+    u32 f_1c;
+    u32 f_20;
+    u32 f_24;
+};
+extern unk_0044711c_gmac8 g_0044711c_0;
+int fn_0044711c(void* a0) {
+    int t0;
+    int v0;
+    if ((int)((&g_0044711c_0)->f_0->f_24) != (int)(0)) {
+        if ((int)((&g_0044711c_0)->f_0->f_1c) == (int)(0)) {
+            return (int)(0);
+        }
+        t0 = fn_00041b4c((void*)(a0));
+        v0 = (int)((int)((u32)((&g_0044711c_0)->f_0->f_20) << 2) + (int)((&g_0044711c_0)->f_0->f_24));
+        (&g_0044711c_0)->f_0->f_20 = (u32)((&g_0044711c_0)->f_0->f_20 + 1);
+        FIELD(u32, v0, 0) = (u32)(t0);
+        return (int)(1);
+    }
+    return (int)(0);
 }
 
 u8 fn_004476c0(int a0, int a1, int a2) {

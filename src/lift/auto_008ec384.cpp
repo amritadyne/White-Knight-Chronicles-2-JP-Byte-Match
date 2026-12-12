@@ -77,15 +77,15 @@ struct unk_008ee2a8_a0 {
 };
 int fn_008ee2a8(unk_008ee2a8_a0* a0) {
     int t0;
-    int v0;
+    int v2;
     t0 = stub_008ee2a0((void*)(a0));
     if ((int)(a0->f_12d8) != (int)(t0)) {
         a0->f_12d8 = (u16)(t0);
-        v0 = (int)(1);
+        v2 = (int)(1);
     } else {
-        v0 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v0);
+    return (int)(v2);
 }
 
 struct unk_008ee3c8_a0 {

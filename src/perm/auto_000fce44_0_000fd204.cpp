@@ -24,33 +24,4 @@ void fn_000fd204(void* a0) {
     fn_00bc2f30((void*)((&(&g_000fd204_0)->f_88)), (int)(0), (int)(1024));
 }
 
-struct unk_000fda58_gm69b4;
-struct unk_000fda58_gm69b4 {
-    char pad_0[1076];
-    u8 f_434;
-};
-unk_000fda58_gm69b4 g_000fda58_0;
-void* fn_000fda58(int a0) {
-    void* t0;
-    t0 = fn_00031c3c((void*)((&(&g_000fda58_0)->f_434)), (int)(a0), (int)(16), (int)(0));
-    return (void*)(t0);
-}
-
-struct unk_000fda94_gm69b4;
-struct unk_000fda94_gm69b4 {
-    char pad_0[1076];
-    u8 f_434;
-};
-unk_000fda94_gm69b4 g_000fda94_0;
-void* fn_000fda94(void* a0, int a1) {
-    void* t0;
-    int t2;
-    t0 = fn_00031c3c((void*)((&(&g_000fda94_0)->f_434)), (int)(a1), (int)(16), (int)(0));
-    if ((int)(t0) != (int)(0)) {
-        fn_00bc2ee0((void*)(t0), (void*)(a0), (int)(a1));
-        t2 = fn_0002f4ac((void*)((&(&g_000fda94_0)->f_434)), (void*)(a0), (int)(0));
-    }
-    return (void*)(t0);
-}
-
 }

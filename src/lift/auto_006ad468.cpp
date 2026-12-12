@@ -29,7 +29,7 @@ struct unk_006ad4d4_a0 {
 };
 void fn_006ad4d4(unk_006ad4d4_a0* a0, int a1) {
     u32 v0;
-    v0 = (u32)(FIELD(u32, (&a0->f_3e8), 404));
+    v0 = (u32)(((u32*)(&a0->f_3e8))[101]);
     fn_0004fe48_2((void*)((&a0->f_3e8)), (u32)(v0), (int)(756));
     if ((int)(a1) == (int)(0)) {
         fn_0004fe94_2((void*)((&a0->f_3e8)), (u32)(v0), (int)(756), (float)(1.0f));
@@ -43,7 +43,7 @@ struct unk_006ad588_a0 {
     u8 f_3e8;
 };
 void fn_006ad588(unk_006ad588_a0* a0) {
-    fn_0004fbe4((void*)((&a0->f_3e8)), (u32)(FIELD(u32, (&a0->f_3e8), 404)), (int)(88), (float)(0.0f), (float)(0.3499999940395355f), (int)(8));
+    fn_0004fbe4((void*)((&a0->f_3e8)), (u32)(((u32*)(&a0->f_3e8))[101]), (int)(88), (float)(0.0f), (float)(0.3499999940395355f), (int)(8));
 }
 
 struct unk_006ad724_a0 {

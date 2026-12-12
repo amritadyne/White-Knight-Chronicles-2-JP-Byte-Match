@@ -6,13 +6,17 @@ extern "C" {
 
 void fn_0004dfc8(void*, u32, int, int, int);
 
+struct unk_00763f34_a0 {
+    char pad_0[143443];
+    u8 f_23053;
+};
 struct unk_00763f34_a2 {
     char pad_0[404];
     u32 f_194;
 };
-int fn_00763f34(void* a0, int a1, unk_00763f34_a2* a2) {
+int fn_00763f34(unk_00763f34_a0* a0, int a1, unk_00763f34_a2* a2) {
     fn_0004dfc8((void*)(a2), (u32)(a2->f_194), (int)(914), (int)(1), (int)(0));
-    FIELD(u8, (int)(a0) + 131072, 12371) = (u8)(0);
+    a0->f_23053 = (u8)(0);
     return (int)(1);
 }
 

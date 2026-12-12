@@ -12,12 +12,12 @@ struct unk_00abed60_a0 {
 };
 void* fn_00abed60(unk_00abed60_a0* a0, int a1, void* a2) {
     int v0;
-    if ((u32)(FIELD(u32, (&a0->f_1ec), 36)) > (u32)(a1)) {
+    if ((u32)(((u32*)(&a0->f_1ec))[9]) > (u32)(a1)) {
         v0 = (int)((u32)(a1) << 2);
     } else {
         v0 = (int)(0);
     }
-    fn_00ac7a50((void*)(a2), (u32)(FIELD(u32, (int)(v0) + (int)(FIELD(u32, (&a0->f_1ec), 28)), 0)), (int)(256));
+    fn_00ac7a50((void*)(a2), (u32)(FIELD(u32, (int)(v0) + (int)(((u32*)(&a0->f_1ec))[7]), 0)), (int)(256));
     return (void*)(a2);
 }
 

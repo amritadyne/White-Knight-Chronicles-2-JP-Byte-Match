@@ -5,6 +5,18 @@
 extern "C" {
 
 
+struct unk_0011d208_gm669c;
+struct unk_0011d208_gm669c {
+    u32 f_0;
+};
+extern unk_0011d208_gm669c g_0011d208_0;
+void* fn_0011d208(void) {
+    void* v0;
+    v0 = (void*)((&g_0011d208_0)->f_0);
+    (&g_0011d208_0)->f_0 = (u32)((&g_0011d208_0)->f_0 + 1);
+    return (void*)(v0);
+}
+
 struct unk_0011d368_a0 {
     char pad_0[556];
     u8 f_22c;

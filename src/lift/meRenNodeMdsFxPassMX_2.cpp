@@ -26,6 +26,18 @@ u32 fn_00aea198(unk_00aea198_a0* a0, int a1) {
     return (u32)(FIELD(u32, (int)((u32)(a1) << 2) + (int)(a0->f_20), 0));
 }
 
+struct unk_00aec64c_a0 {
+    char pad_0[88];
+    u32 f_58;
+    u32 f_5c;
+};
+void fn_00aec64c(unk_00aec64c_a0* a0, int a1) {
+    int v0;
+    v0 = (int)((int)((u32)(a0->f_58) << 2) + (int)(a0->f_5c));
+    a0->f_58 = (u32)(a0->f_58 + 1);
+    FIELD(u32, v0, 0) = (u32)(a1);
+}
+
 struct unk_00aec69c_a0 {
     char pad_0[4];
     float f_4;

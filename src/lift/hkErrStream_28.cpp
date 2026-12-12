@@ -17,8 +17,8 @@ struct unk_00ef29b0_a0 {
 __thread unk_00ef29b0_tm6dc8 tls_00ef29b0_0;
 void fn_00ef29b0(unk_00ef29b0_a0* a0) {
     int t0;
-    if ((int)(FIELD(u32, (&a0->f_34), 8)) >= (int)(0)) {
-        t0 = fn_00c8f930((u32)((&tls_00ef29b0_0)->f_0), (u32)(FIELD(u32, (&a0->f_34), 0)), (int)((int)((u32)(FIELD(u32, (&a0->f_34), 8)) << 2)), (int)(24));
+    if ((int)(((u32*)(&a0->f_34))[2]) >= (int)(0)) {
+        t0 = fn_00c8f930((u32)((&tls_00ef29b0_0)->f_0), (u32)(((u32*)(&a0->f_34))[0]), (int)((int)((u32)(((u32*)(&a0->f_34))[2]) << 2)), (int)(24));
     }
 }
 
@@ -33,8 +33,8 @@ struct unk_00ef2c0c_a0 {
 __thread unk_00ef2c0c_tm6dc8 tls_00ef2c0c_0;
 void fn_00ef2c0c(unk_00ef2c0c_a0* a0) {
     int t0;
-    if ((int)(FIELD(u32, (&a0->f_34), 8)) >= (int)(0)) {
-        t0 = fn_00c8f930((u32)((&tls_00ef2c0c_0)->f_0), (u32)(FIELD(u32, (&a0->f_34), 0)), (int)((int)((u32)(FIELD(u32, (&a0->f_34), 8)) << 2)), (int)(24));
+    if ((int)(((u32*)(&a0->f_34))[2]) >= (int)(0)) {
+        t0 = fn_00c8f930((u32)((&tls_00ef2c0c_0)->f_0), (u32)(((u32*)(&a0->f_34))[0]), (int)((int)((u32)(((u32*)(&a0->f_34))[2]) << 2)), (int)(24));
     }
 }
 

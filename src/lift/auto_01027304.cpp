@@ -7,9 +7,19 @@ extern "C" {
 void fn_00b97634(u32);
 void fn_00b976b0(u32);
 void fn_00bada68(void*);
+void fn_00badb1c(void*);
 void fn_00bae268(void*);
 void fn_00bb6aa4(void*);
 void fn_00bb6acc(void*);
+
+struct unk_01027364_a0 {
+    void* f_0;
+};
+extern char g_01027364_0[];
+void fn_01027364(unk_01027364_a0* a0) throw() {
+    a0->f_0 = (void*)(g_01027364_0);
+    fn_00badb1c((void*)(a0));
+}
 
 struct unk_010273c8_a0 {
     virtual void vf0();

@@ -18,15 +18,17 @@ struct unk_006ed0f4_g4d74 {
 struct unk_006ed0f4_a0 {
     char pad_0[31872];
     u32 f_7c80;
+    char pad_7c84[8074];
+    u16 f_9c0e;
 };
 extern unk_006ed0f4_g4d74 g_006ed0f4_0;
 void fn_006ed0f4(unk_006ed0f4_a0* a0) {
-    if ((int)(FIELD(u16, (int)(a0) + 65536, -25586)) != (int)(0)) {
-        if ((int)(FIELD(u16, (int)(a0) + 65536, -25586)) != (int)(1)) {
-            if ((int)(FIELD(u16, (int)(a0) + 65536, -25586)) != (int)(2)) {
-                if ((int)(FIELD(u16, (int)(a0) + 65536, -25586)) != (int)(3)) {
-                    if ((int)(FIELD(u16, (int)(a0) + 65536, -25586)) != (int)(4)) {
-                        if ((int)(FIELD(u16, (int)(a0) + 65536, -25586)) != (int)(5)) {
+    if ((int)(a0->f_9c0e) != (int)(0)) {
+        if ((int)(a0->f_9c0e) != (int)(1)) {
+            if ((int)(a0->f_9c0e) != (int)(2)) {
+                if ((int)(a0->f_9c0e) != (int)(3)) {
+                    if ((int)(a0->f_9c0e) != (int)(4)) {
+                        if ((int)(a0->f_9c0e) != (int)(5)) {
                             return;
                         }
                         fn_006bc2d0((u32)(a0->f_7c80), (u32)((&g_006ed0f4_0)->f_14));

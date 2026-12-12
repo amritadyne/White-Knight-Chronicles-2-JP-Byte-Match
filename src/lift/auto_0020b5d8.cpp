@@ -109,4 +109,16 @@ void fn_0020da58(void* a0, int a1) {
     stub_0020d91c((void*)(a0), (void*)(t0));
 }
 
+struct unk_002109dc_gm4904;
+struct unk_002109dc_gm4904 {
+    u32 f_0;
+};
+extern unk_002109dc_gm4904 g_002109dc_0;
+void* fn_002109dc(void) {
+    void* v0;
+    v0 = (void*)((&g_002109dc_0)->f_0);
+    (&g_002109dc_0)->f_0 = (u32)((&g_002109dc_0)->f_0 + 1);
+    return (void*)(v0);
+}
+
 }

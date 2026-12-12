@@ -17,13 +17,15 @@ void* fn_0070cd34(unk_0070cd34_a0* a0) {
 struct unk_0070d0fc_a0 {
     char pad_0[40];
     u32 f_28;
+    char pad_2c[182528];
+    u32 f_2c92c;
 };
 struct unk_0070d0fc_a1 {
     u8 f_0;
 };
 int fn_0070d0fc(unk_0070d0fc_a0* a0, unk_0070d0fc_a1* a1) {
     int t0;
-    if ((int)(FIELD(u32, (int)(a0) + 196608, -14036)) != (int)(0)) {
+    if ((int)(a0->f_2c92c) != (int)(0)) {
         a1->f_0 = (u8)(1);
         return (int)(1);
     }

@@ -29,10 +29,12 @@ struct unk_00780e18_a0 {
     u32 f_210;
     char pad_214[456];
     u32 f_3dc;
+    char pad_3e0[112453];
+    u8 f_1bb25;
 };
 extern unk_00780e18_g63e8 g_00780e18_0;
 void fn_00780e18(unk_00780e18_a0* a0) {
-    if ((int)(FIELD(u8, (int)(a0) + 131072, -17627)) == (int)(0)) {
+    if ((int)(a0->f_1bb25) == (int)(0)) {
         if ((int)(a0->f_3dc) != (int)(3)) {
             fn_006bc2d0((u32)(a0->f_210), (u32)((&g_00780e18_0)->f_4));
             return;
@@ -40,7 +42,7 @@ void fn_00780e18(unk_00780e18_a0* a0) {
         fn_006bc2d0((u32)(a0->f_210), (u32)((&g_00780e18_0)->f_0));
         return;
     }
-    if ((int)(FIELD(u8, (int)(a0) + 131072, -17627)) != (int)(1)) {
+    if ((int)(a0->f_1bb25) != (int)(1)) {
         if ((int)(a0->f_3dc) != (int)(5)) {
             fn_006bc2d0((u32)(a0->f_210), (u32)((&g_00780e18_0)->f_10));
             return;
@@ -58,10 +60,12 @@ void fn_00780e18(unk_00780e18_a0* a0) {
 struct unk_00781028_a0 {
     char pad_0[528];
     u32 f_210;
+    char pad_214[37518];
+    u8 f_94a2;
 };
 int fn_00781028(unk_00781028_a0* a0) {
     int t0;
-    t0 = fn_00bc2fc0((void*)(a0->f_210 + 14986), (void*)(((int)(a0) + 65536) + -27486));
+    t0 = fn_00bc2fc0((void*)(a0->f_210 + 14986), (void*)((&a0->f_94a2)));
     return (int)((int)((u32)(__builtin_abs((int)(t0)) + -1) >> 31));
 }
 

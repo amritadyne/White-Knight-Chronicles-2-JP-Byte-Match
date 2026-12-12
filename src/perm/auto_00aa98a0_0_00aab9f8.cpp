@@ -30,18 +30,13 @@ int fn_00aab9f8(void) {
     return (int)(1);
 }
 
-struct unk_00aabb8c_gm1004;
-struct unk_00aabb8c_gm1004 {
-    char pad_0[8];
-    u8 f_8;
-};
-unk_00aabb8c_gm1004 g_00aabb8c_0;
+struct unk_00aab9f8_gm1004;
 void* fn_00aabb8c(int a0, int a1) {
     int t0;
     int v0;
     t0 = stub_00aaba8c((int)(a0), (int)(a1));
     if ((int)(t0) >= (int)(0)) {
-        v0 = (int)((char*)(&(&g_00aabb8c_0)->f_8) + (int)((int)(t0) * 600));
+        v0 = (int)((char*)(&(&g_00aab9f8_0)->f_8) + (int)((int)(t0) * 600));
     } else {
         v0 = (int)(0);
     }

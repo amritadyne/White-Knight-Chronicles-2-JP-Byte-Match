@@ -4,6 +4,8 @@
 
 extern "C" {
 
+int fn_00048e64(void*, int, int);
+void fn_0004dfc8_2(void*, u32, void*, int, int);
 void fn_0004dfc8(void*, u32, int, int, int);
 void fn_006bc234(u32);
 static void __attribute__((noinline)) stub_0074c0d4(void* p0, void* p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
@@ -35,6 +37,33 @@ void fn_0074d500(unk_0074d500_a0* a0, unk_0074d500_a1* a1) {
     fn_0004dfc8((void*)(a1), (u32)(a1->f_194), (int)(926), (int)(1), (int)(0));
     fn_006bc234((u32)(a0->f_e0));
     stub_0074c1e0((void*)(a0), (void*)(a1), (int)(0));
+}
+
+struct unk_0074e7dc_a0 {
+    char pad_0[204200];
+    u16 f_31da8;
+    char pad_31daa[2826];
+    u16 f_328b4;
+    char pad_328b6[204906];
+    u8 f_64920;
+};
+struct unk_0074e7dc_a1 {
+    char pad_0[404];
+    u32 f_194;
+};
+void fn_0074e7dc(unk_0074e7dc_a0* a0, unk_0074e7dc_a1* a1) {
+    int t0;
+    int t2;
+    u32 v0;
+    v0 = (u32)(a1->f_194);
+    t0 = fn_00048e64((void*)(a1), (int)(1747), (int)(130));
+    fn_0004dfc8_2((void*)(a1), (u32)(v0), (void*)((int)(t0) + (int)(a0->f_328b4)), (int)(1), (int)(1));
+    t2 = fn_00048e64((void*)(a1), (int)(1748), (int)(130));
+    fn_0004dfc8_2((void*)(a1), (u32)(v0), (void*)((int)(t2) + (int)(a0->f_328b4)), (int)(1), (int)(0));
+    if ((int)((u32)(a0->f_328b4) & 0xffff) < (int)(a0->f_31da8 + -1)) {
+        a0->f_328b4 = (u16)(a0->f_328b4 + 1);
+        a0->f_64920 = (u8)(1);
+    }
 }
 
 }

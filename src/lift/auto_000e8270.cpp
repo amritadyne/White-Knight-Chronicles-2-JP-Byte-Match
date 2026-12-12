@@ -26,17 +26,17 @@ struct unk_000e866c_a0 {
 };
 int fn_000e866c(unk_000e866c_a0* a0) {
     int t1;
-    int v1;
+    int v2;
     fn_000e956c_2((void*)(a0), (int)(0));
     if ((int)(a0->f_1a4) != (int)(0)) {
         a0->f_1a4 = (u32)(a0->f_1a4 + -1);
         t1 = fn_000e94b0_2((void*)(a0));
-        v1 = (int)(0);
+        v2 = (int)(0);
     } else {
-        v1 = (int)(-1);
+        v2 = (int)(-1);
     }
     fn_000e9538_2((void*)(a0));
-    return (int)(v1);
+    return (int)(v2);
 }
 
 void fn_000e89f8(int a0) {

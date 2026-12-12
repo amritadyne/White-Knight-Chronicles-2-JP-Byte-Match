@@ -28,16 +28,18 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **20,573 of 51,929 functions** (5.54% of code, 602 of 4,662
+- Matched: **20,975 of 51,929 functions** (5.87% of code, 604 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
     permuted and class files);
   - `permute_all.sh`: `permute.py` 3,102 in all (`src/perm/`; the
     2026-12-11 research run added 962 from 280,187 variants of 12,806
-    near-misses), `classgen.py` 89 constructors (`src/cls/`); 20,573 after
-    the final lifter rounds;
-  - `tools/port_usa.py`: 28 (`src/usa/`, `config/symbols_usa.txt`; it only
+    near-misses), `classgen.py` 89 constructors (`src/cls/`); 20,974 after
+    the final lifter rounds (2026-12-12: the permuted files rebuilt one TOC
+    slot per file, 3,143 of 3,143 matching, and 13 functions salvaged from
+    an interrupted permuter run);
+  - `tools/port_usa.py`: 29 (`src/usa/`, `config/symbols_usa.txt`; it only
     adds what nothing else matched, so the number falls as the lifter gains).
 - Lifter research, 2026-12-11 (19,823 -> 20,493, nothing lost). Found with
   `tools/deltas.py` (near-misses grouped by instruction difference) and
@@ -87,6 +89,63 @@ tools.
   GCC needs real nested members. 450 near-misses contain such an `addis`.
   Next steps: apply the `flat` change, measure, then emit nested struct
   types for member addresses used as a base.
+- Research round 3, 2026-12-12 (20,573 -> 20,975, nothing lost; the
+  permuter's new variants and `throw()` are in the tools but had no full
+  permuter run yet):
+  - Permuted files lost functions the permuter had matched alone: each
+    function defines its own copy of a global, and in a shared file the
+    copies (and objects on other TOC slots) move each other off the anchor
+    offsets the code uses. 98 committed `src/perm` files: 114 of 410
+    functions matched; rebuilt with one TOC slot per file and one merged
+    object per slot, 410 of 410. `permute.py` now groups that way.
+  - Members past 32 KB and embedded sub-objects: see the `flat` lead above,
+    now in `lift.py`, with stores through a member's address written
+    indexed (`((u32*)(&p->f_x))[2]`), not `FIELD` (char* arithmetic changes
+    GCC's alias analysis and with it store order).
+  - A store to a field another live value still reads made the lifter read
+    the new value (`x = p->f - 40; p->f = x; g(p->f - 40)`): such values are
+    now re-read from the field or held in a variable first.
+  - Exception specifications: a landing pad that calls
+    `__cxa_call_unexpected` (0xbbdc78, stubs 0xbc33a0 and 0x1056914) means
+    the function was declared `throw()`; the lifter adds it.
+  - 3,539 unmatched functions have an exception cleanup path (only 20 such
+    functions match). Shapes matched by hand: a constructor with a base
+    that has a destructor (`fn_000461ec`: member addresses taken into
+    pointers first, the final call to a function of the same file so that
+    it is a sibcall); a destructor `X::~X() {}` with a member that has a
+    destructor (`fn_00046184`). Only 4 functions are plain destructors
+    without a vtable; most cleanup functions store vtable pointers, which
+    is `classgen.py`'s domain (its 465 near-misses are the lever).
+  - Still open: the destructor shape that loads the vtable into r11 before
+    the prologue (USA notes; about half of classgen's sampled near-misses,
+    `fn_00bddf78`): also tried -fno-exceptions, -fno-unwind-tables,
+    -fno-asynchronous-unwind-tables, -fno-rtti, -mcpu/-mtune=cell, -fpic,
+    -fno-section-anchors, -fno-common, COMDAT vtables (all virtuals
+    inline), inlined base constructors. The same r11 choice blocks
+    constructors (`fn_006136c0`: `b = 0` on the second bitfield of a word
+    matches everything else), so it is one unknown behind many of
+    classgen's near-misses. GCC's allocation order here is about r0, r9,
+    r11: r11 means r0 and r9 were both unavailable in the original. In the
+    destructor r0 was excluded (the value was once an address base?), in
+    the constructor r9 was taken (a copy of this deleted after allocation?).
+  - A run of byte zero-stores starting with `stbu` is an inlined
+    `__builtin_memset(&member, 0, n)` on a byte-aligned member
+    (`fn_002215d4` matches that way); only 6 functions have it.
+- Pipeline speed, 2026-12-12. A cycle took 3.5-4 hours with the CPU half
+  idle:
+  - `check.py` compiles in the image `wkc2-cc:<hash of tools/ppu-gcc>`
+    (built automatically from `ubuntu:14.04` plus the compiler): sources,
+    headers and the job list go in as a tar on stdin, objects and logs
+    come back as a tar on stdout, 20,000 sources per container. Before,
+    every compile loaded the compiler, the headers and the source through
+    Docker's Windows file sharing and wrote two files back: 80 files/s
+    against 270 now, objects byte-identical.
+  - `lift.py` and `permute.py` lift and build variants in a pool of one
+    worker per CPU (lifting everything: 70 s -> 9 s, same output);
+    `permute.py` also compares the compiled variants in the pool.
+  - `permute_all.sh` begins with its own unpruned lift and ends with
+    `lift_all.sh`: a `lift_all.sh` before it (as the cycle used to be
+    written) was a wasted third of every cycle.
   Next groups to look at: `python tools/deltas.py` on a fresh unpruned
   check; the largest remaining one was 4,971 near-misses first differing at
   a register save (`std`), mostly address arithmetic GCC schedules

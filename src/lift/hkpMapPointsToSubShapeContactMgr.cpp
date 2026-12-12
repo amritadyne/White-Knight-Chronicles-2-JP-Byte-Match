@@ -91,7 +91,7 @@ struct unk_00dbc0d8_a0 {
 };
 void fn_00dbc0d8(unk_00dbc0d8_a0* a0, int a1) {
     fn_00e7c760((void*)((&a0->f_30)), (u32)(a0->f_74), (u32)(a0->f_8), (int)(a1));
-    FIELD(u32, (&a0->f_30), 0) = (u32)(0);
+    ((u32*)(&a0->f_30))[0] = (u32)(0);
     a0->f_78 = (u8)(1);
 }
 

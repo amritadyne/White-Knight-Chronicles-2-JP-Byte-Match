@@ -8,11 +8,13 @@ int fn_00041b4c_2(void*);
 void* fn_00041b4c(void*);
 void* fn_00041bd0(void*);
 int fn_0004e0d4(void*, u32, int, int);
+void* fn_0016820c(u32, int);
 void fn_00170b50(u32, int);
 static int __attribute__((noinline)) stub_007e65f8(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_007e66b4(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_007e6764(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_007e6854(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_007ed35c(void* p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 static int __attribute__((noinline)) stub_007ed678(void* p0, int p1, void* p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 void fn_00bc3120(int, void*, int, void*, void*, int, int, int);
 
@@ -195,6 +197,45 @@ int fn_007eb4a4(unk_007eb4a4_a0* a0) {
         v0 = (int)(0);
     }
     return (int)(v0);
+}
+
+struct unk_007ed54c_g737c;
+struct unk_007ed54c_g737c_0;
+struct unk_007ed54c_g737c {
+    unk_007ed54c_g737c_0* f_0;
+};
+struct unk_007ed54c_g737c_0 {
+    char pad_0[4];
+    u32 f_4;
+};
+struct unk_007ed54c_a0 {
+    char pad_0[5156];
+    u16 f_1424;
+};
+extern unk_007ed54c_g737c g_007ed54c_0;
+int fn_007ed54c(unk_007ed54c_a0* a0) {
+    void* t0;
+    void* t1;
+    int t2;
+    u32 v0;
+    v0 = (u32)((&g_007ed54c_0)->f_0->f_4);
+    t0 = fn_0016820c((u32)(v0), (int)(10000));
+    if ((int)(t0) != (int)(0)) {
+        if ((int)(FIELD(u16, t0, 34)) != (int)(0)) {
+            return (int)(0);
+        }
+        t1 = fn_0016820c((u32)(v0), (int)(12000));
+        if ((int)(t1) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(FIELD(u16, t1, 34)) != (int)(0)) {
+            return (int)(0);
+        }
+        a0->f_1424 = (u16)((u32)(a0->f_1424) ^ 0x1);
+        t2 = stub_007ed35c((void*)(a0), (int)((int)(short)(a0->f_1424)), (int)(0));
+        return (int)((int)((u32)(t2) & 0xff));
+    }
+    return (int)(0);
 }
 
 struct unk_007ed624_a1 {

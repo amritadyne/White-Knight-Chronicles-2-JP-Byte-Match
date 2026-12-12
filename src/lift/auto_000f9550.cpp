@@ -50,11 +50,15 @@ int fn_000f9e80(int a0) {
     return (int)((int)((u32)(-__builtin_abs((int)((u32)(t0) | (u32)(t1)))) >> 31));
 }
 
-int fn_000f9f68(void* a0, int a1) {
+struct unk_000f9f68_a0 {
+    char pad_0[774392];
+    u64 f_bd0f8;
+};
+int fn_000f9f68(unk_000f9f68_a0* a0, int a1) {
     if ((int)(a1) != (int)(0)) {
-        return (int)((int)(((u32)(FIELD(u64, (int)(a0) + 786432, -12040)) >> 23) & 0x1));
+        return (int)((int)(((u32)(a0->f_bd0f8) >> 23) & 0x1));
     }
-    return (int)((int)(((u32)(FIELD(u64, (int)(a0) + 786432, -12040)) >> 22) & 0x1));
+    return (int)((int)(((u32)(a0->f_bd0f8) >> 22) & 0x1));
 }
 
 int fn_000fa004(int a0) {

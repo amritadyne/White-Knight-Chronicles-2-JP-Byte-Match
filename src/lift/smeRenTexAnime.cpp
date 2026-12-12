@@ -56,14 +56,19 @@ void* fn_001aadc8(unk_001aadc8_a0* a0) {
 }
 
 struct unk_001abe40_gm50ec;
+struct unk_001abe40_gm5138;
 struct unk_001abe40_gm50ec {
     u32 f_0;
 };
+struct unk_001abe40_gm5138 {
+    char pad_0[66256];
+    u8 f_102d0;
+};
 extern unk_001abe40_gm50ec g_001abe40_0;
-extern char g_001abe40_1[];
+extern unk_001abe40_gm5138 g_001abe40_1;
 void fn_001abe40(void) {
     fn_00bc4590((u32)((&g_001abe40_0)->f_0));
-    FIELD(u8, (int)(g_001abe40_1) + 65536, 720) = (u8)(1);
+    (&g_001abe40_1)->f_102d0 = (u8)(1);
 }
 
 extern char g_001ac0b0_0[];
@@ -72,14 +77,19 @@ void fn_001ac0b0(void) {
 }
 
 struct unk_001ac1a0_gm50ec;
+struct unk_001ac1a0_gm5138;
 struct unk_001ac1a0_gm50ec {
     u32 f_0;
 };
+struct unk_001ac1a0_gm5138 {
+    char pad_0[66256];
+    u8 f_102d0;
+};
 extern unk_001ac1a0_gm50ec g_001ac1a0_0;
-extern char g_001ac1a0_1[];
+extern unk_001ac1a0_gm5138 g_001ac1a0_1;
 void fn_001ac1a0(void) {
     fn_00bc45b0((u32)((&g_001ac1a0_0)->f_0));
-    FIELD(u8, (int)(g_001ac1a0_1) + 65536, 720) = (u8)(0);
+    (&g_001ac1a0_1)->f_102d0 = (u8)(0);
 }
 
 struct unk_001ac5d0_a0 {

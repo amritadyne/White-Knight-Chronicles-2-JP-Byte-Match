@@ -46,31 +46,4 @@ void* fn_00017af4(int a0_) {
     return (void*)((int)(a0->f_ac) + (int)(a0->f_b8));
 }
 
-struct unk_00017b14_gm7f30;
-struct unk_00017b14_gm7f30 {
-    char pad_0[5256];
-    u8 f_1488;
-    u8 f_1489;
-};
-unk_00017b14_gm7f30 g_00017b14_0;
-void fn_00017b14(int a0, int a1) {
-    if (!((int)(a0) != (int)(1))) {
-        if ((int)(a1) != (int)(65535)) {
-            return;
-        }
-        fn_00bc2ea0((void*)((&(&g_00017b14_0)->f_1488)));
-        fn_00bc2eb0((void*)((&(&g_00017b14_0)->f_1489)));
-    } else {
-        if ((int)(a0) == (int)(0)) {
-            if ((int)(a1) != (int)(65535)) {
-                return;
-            }
-            fn_00bc2ec0((void*)((&(&g_00017b14_0)->f_1489)));
-            fn_00bc2ed0((void*)((&(&g_00017b14_0)->f_1488)));
-            return;
-        }
-        return;
-    }
-}
-
 }

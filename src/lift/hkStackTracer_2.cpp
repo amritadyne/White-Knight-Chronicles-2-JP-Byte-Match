@@ -22,8 +22,8 @@ struct unk_00cc34e4_a0 {
 };
 void* fn_00cc34e4(unk_00cc34e4_a0* a0) {
     int v0;
-    if ((int)(FIELD(u32, (&a0->f_c), 4)) != (int)(0)) {
-        v0 = (int)(FIELD(u32, (&a0->f_c), 0));
+    if ((int)(((u32*)(&a0->f_c))[1]) != (int)(0)) {
+        v0 = (int)(((u32*)(&a0->f_c))[0]);
     } else {
         v0 = (int)(0);
     }

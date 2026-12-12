@@ -35,30 +35,4 @@ void fn_00833dfc(int a0, int a1) {
     }
 }
 
-struct unk_008343ac_gm7c64;
-struct unk_008343ac_gm7c64 {
-    char pad_0[1];
-    u8 f_1;
-};
-unk_008343ac_gm7c64 g_008343ac_0;
-void fn_008343ac(int a0, int a1) {
-    if (!((int)(a0) != (int)(1))) {
-        if ((int)(a1) != (int)(65535)) {
-            return;
-        }
-        fn_00bc8050((void*)((&g_008343ac_0)));
-        fn_00bc8060((void*)((&(&g_008343ac_0)->f_1)));
-    } else {
-        if ((int)(a0) == (int)(0)) {
-            if ((int)(a1) != (int)(65535)) {
-                return;
-            }
-            fn_00bc8070((void*)((&(&g_008343ac_0)->f_1)));
-            fn_00bc8080((void*)((&g_008343ac_0)));
-            return;
-        }
-        return;
-    }
-}
-
 }

@@ -22,6 +22,9 @@ OPD = (0x137ab38, 0x76b50)  # 1.01: (0x12b97f0, 0x71b48); (address, size) of .op
 # register) and its ~3,900 callers passing the saved exception in r3.
 # (In 1.01, 0xb19bc8, called the same way from frameless tails, is __cxa_call_unexpected.)
 UNWIND_RESUME = {0xbaae64, 0xbc80b0, 0xbc3340}   # 1.01: {0xb06db4, 0xb1f290, 0xb23b40}; (USA: the stub 0xb383b8)
+# __cxa_call_unexpected and its stubs: a function that calls it was declared
+# with an exception specification, throw().
+CXA_CALL_UNEXPECTED = {0xbbdc78, 0xbc33a0, 0x1056914}
 # ------------------------------------------------------------------------------
 BUILD = ROOT / 'build'
 COMPILER = ROOT / 'tools' / 'ppu-gcc'                     # built by tools/build_compiler.sh

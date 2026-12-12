@@ -15,6 +15,8 @@ struct unk_00032ba8_gm7d0c;
 struct unk_00032ba8_gm7d0c {
     char pad_0[1];
     u8 f_1;
+    char pad_2[2];
+    u8 f_4;
 };
 unk_00032ba8_gm7d0c g_00032ba8_0;
 void fn_00032ba8(int a0, int a1) {
@@ -37,12 +39,8 @@ void fn_00032ba8(int a0, int a1) {
     }
 }
 
-struct unk_00032e9c_gm7d0c;
+struct unk_00032ba8_gm7d0c;
 struct unk_00032e9c_a0_4;
-struct unk_00032e9c_gm7d0c {
-    char pad_0[4];
-    u8 f_4;
-};
 struct unk_00032e9c_a0_4 {
     char pad_0[4];
     u32 f_4;
@@ -51,11 +49,10 @@ struct unk_00032e9c_a0 {
     char pad_0[4];
     unk_00032e9c_a0_4* f_4;
 };
-unk_00032e9c_gm7d0c g_00032e9c_0;
 void fn_00032e9c(unk_00032e9c_a0* a0) {
-    fn_0105b108((void*)((&(&g_00032e9c_0)->f_4)));
+    fn_0105b108((void*)((&(&g_00032ba8_0)->f_4)));
     a0->f_4->f_4 = (u32)(a0->f_4->f_4 + 1);
-    fn_0105b068((void*)((&(&g_00032e9c_0)->f_4)));
+    fn_0105b068((void*)((&(&g_00032ba8_0)->f_4)));
 }
 
 }

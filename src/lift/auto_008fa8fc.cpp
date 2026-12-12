@@ -14,7 +14,7 @@ struct unk_008faf08_a0 {
     u8 f_158;
 };
 void fn_008faf08(unk_008faf08_a0* a0) {
-    fn_00bcb8f0((void*)((&a0->f_158)), (u32)(FIELD(u32, (&a0->f_158), 404)), (int)(12), (int)(1168));
+    fn_00bcb8f0((void*)((&a0->f_158)), (u32)(((u32*)(&a0->f_158))[101]), (int)(12), (int)(1168));
     stub_008f8258((void*)(a0), (void*)((&a0->f_158)), (int)(12), (int)(1018), (float)(1.0f));
 }
 
@@ -23,7 +23,7 @@ struct unk_008faf6c_a0 {
     u8 f_158;
 };
 void fn_008faf6c(unk_008faf6c_a0* a0) {
-    fn_00bc8e30((void*)((&a0->f_158)), (u32)(FIELD(u32, (&a0->f_158), 404)), (int)(16), (float)(1.0f));
+    fn_00bc8e30((void*)((&a0->f_158)), (u32)(((u32*)(&a0->f_158))[101]), (int)(16), (float)(1.0f));
 }
 
 struct unk_008fafa4_a0 {
@@ -31,7 +31,7 @@ struct unk_008fafa4_a0 {
     u8 f_158;
 };
 void fn_008fafa4(unk_008fafa4_a0* a0) {
-    fn_00bc8160((void*)((&a0->f_158)), (u32)(FIELD(u32, (&a0->f_158), 404)), (int)(16), (float)(1.0f));
+    fn_00bc8160((void*)((&a0->f_158)), (u32)(((u32*)(&a0->f_158))[101]), (int)(16), (float)(1.0f));
 }
 
 struct unk_008fafdc_a0 {
@@ -39,7 +39,7 @@ struct unk_008fafdc_a0 {
     u8 f_158;
 };
 void fn_008fafdc(unk_008fafdc_a0* a0) {
-    fn_00bc8e30((void*)((&a0->f_158)), (u32)(FIELD(u32, (&a0->f_158), 404)), (int)(27), (float)(1.0f));
+    fn_00bc8e30((void*)((&a0->f_158)), (u32)(((u32*)(&a0->f_158))[101]), (int)(27), (float)(1.0f));
 }
 
 struct unk_008fb014_a0 {
@@ -47,7 +47,7 @@ struct unk_008fb014_a0 {
     u8 f_158;
 };
 void fn_008fb014(unk_008fb014_a0* a0) {
-    fn_00bc8160((void*)((&a0->f_158)), (u32)(FIELD(u32, (&a0->f_158), 404)), (int)(27), (float)(1.0f));
+    fn_00bc8160((void*)((&a0->f_158)), (u32)(((u32*)(&a0->f_158))[101]), (int)(27), (float)(1.0f));
 }
 
 struct unk_008fb04c_a0 {
@@ -55,7 +55,7 @@ struct unk_008fb04c_a0 {
     u8 f_1100;
 };
 void fn_008fb04c(unk_008fb04c_a0* a0) {
-    fn_00bc8e30((void*)((&a0->f_1100)), (u32)(FIELD(u32, (&a0->f_1100), 404)), (int)(3), (float)(1.0f));
+    fn_00bc8e30((void*)((&a0->f_1100)), (u32)(((u32*)(&a0->f_1100))[101]), (int)(3), (float)(1.0f));
 }
 
 struct unk_008fb084_a0 {
@@ -63,7 +63,7 @@ struct unk_008fb084_a0 {
     u8 f_1100;
 };
 void fn_008fb084(unk_008fb084_a0* a0) {
-    fn_00bc8160((void*)((&a0->f_1100)), (u32)(FIELD(u32, (&a0->f_1100), 404)), (int)(3), (float)(1.0f));
+    fn_00bc8160((void*)((&a0->f_1100)), (u32)(((u32*)(&a0->f_1100))[101]), (int)(3), (float)(1.0f));
 }
 
 }
