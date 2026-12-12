@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import JOBS
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_functions, load_units
-from lift import SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, wide_returns, wide_tests, builtin_calls, wide_passes, lift, passed_results, short_name, unread_results
+from lift import SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -693,6 +693,41 @@ def xor_compares(code):
     return [new] if new != code else []
 
 
+ZERO_TEST = re.compile(r'^( +)if \(\((int|u32)\)\(([^()]*(?:\([^()]*\))*[^()]*)\) ([!=]=) \((?:int|u32)\)\(0\)\) \{$', re.M)
+
+
+def hinted(words):
+    """Whether any conditional branch in words carries a static prediction
+    hint (BO 01z1t/0011t with the a bit set: beq-, bne+ ...)."""
+    for w in words:
+        if w >> 26 in (16, 19):
+            bo = (w >> 21) & 31
+            if bo in (6, 7, 14, 15):
+                return True
+    return False
+
+
+def expect_tests(code, limit=6):
+    """The code with tests against zero marked unlikely to be zero
+    (__builtin_expect((int)(x) == 0, 0)), each alone and then all: the
+    original's branch carries a static hint (beq-) that GCC gives only to
+    such tests (fn_00a43dfc). [] if there is none."""
+    tests = list(ZERO_TEST.finditer(code))
+    if not tests:
+        return []
+
+    def mark(m, likely=0):
+        ind, ty, x, op = m.groups()
+        cond = f'__builtin_expect(({ty})({x}) == 0, {likely})'
+        return f'{ind}if ({cond} == 0) {{' if op == '!=' else f'{ind}if ({cond}) {{'
+    out = []
+    for m in tests[:limit]:
+        out.append(code[:m.start()] + mark(m) + code[m.end():])
+    if len(tests) > 1:
+        out.append(ZERO_TEST.sub(mark, code))
+    return out
+
+
 def composites(code):
     """Two whole-function transforms one after the other (a void version
     with int parameters, merged ifs with a flipped tail, ...): the single
@@ -1135,8 +1170,13 @@ def _strip_parens(text):
     return text
 
 
-_IDX = r'([avt]\d+(?:->f_[0-9a-f]+)?)'
+_IDX = r'([avt]\d+(?:->f_[0-9a-f]+)?(?: \+ -?\d+)?)'
 SCALE_FORMS = [
+    # u8 index into a byte table: (u32)(i + -1) & 0xff
+    (re.compile(rf'\(u32\)\({_IDX}\) & 0x(ff)'), lambda g: 1),
+    # u8 index masked after the shift: ((u32)(i + -1) << 1) & 0x1fe
+    (re.compile(rf'\(\(u32\)\({_IDX}\) << (\d+)\) & 0x([0-9a-f]+)'),
+     lambda g: 1 << int(g[1]) if int(g[2], 16) == 0xff << int(g[1]) else 0),
     (re.compile(rf'\(int\)\(\(u32\)\({_IDX}\) << (\d+)\)'), lambda g: 1 << int(g[1])),
     (re.compile(rf'\(u32\)\({_IDX}\) << (\d+)'), lambda g: 1 << int(g[1])),
     (re.compile(rf'\(int\)\(\(u32\)\({_IDX}\) << (\d+)\) \+ \(int\)\(\(u32\)\(\1\) << (\d+)\)'),
@@ -1161,7 +1201,8 @@ def _scaled(text):
         g = pat.fullmatch(text)
         if g:
             stride = size(g.groups())
-            return (g.group(1), stride, off) if stride > 1 else None
+            index = f'(u8)({g.group(1)})' if ' & 0x' in pat.pattern else g.group(1)
+            return (index, stride, off) if stride > 1 or (stride == 1 and index.startswith('(u8)')) else None
     return None
 
 
@@ -1182,12 +1223,16 @@ def record_indexes(decls, code, address):
         km = re.match(r', (-?\d+)\)', code[close:])
         if sc is None or not km:
             continue
-        found.setdefault((m.group(2), sc[0], sc[1]), []).append(
+        off_key = sc[2] + int(km.group(1)) if sc[1] == 1 else None   # byte tables: one array per offset
+        found.setdefault((m.group(2), sc[0], sc[1], off_key), []).append(
             (m.start(), close + km.end(), 'field', sc[2] + int(km.group(1)), m.group(1)))
     if not found:
         return None
     text = code
-    for (base, var, stride), uses in found.items():
+    lows = {}                                             # base -> offsets where arrays start
+    for (b_, _, _, _), us in found.items():
+        lows.setdefault(b_, []).append(min(u[3] for u in us))
+    for (base, var, stride, off_key), uses in found.items():
         low = min(off for *_, off, _ in uses)
         fields = {}
         for *_, off, ty in uses:
@@ -1198,8 +1243,9 @@ def record_indexes(decls, code, address):
         struct = next((d for d in decls if tag and d.startswith(f'struct {tag} {{')), None)
         if struct is None:
             return None
-        offsets = sorted(int(f.group(2)[2:], 16) for f in (STRUCT_LINE.match(l) for l in struct.split('\n')[1:-1])
-                         if f and not f.group(2).startswith('pad_'))
+        offsets = sorted(int(re.match(r'[fr]_([0-9a-f]+)', f.group(2)).group(1), 16)
+                         for f in (STRUCT_LINE.match(l) for l in struct.split('\n')[1:-1])
+                         if f and re.match(r'[fr]_[0-9a-f]+', f.group(2))) + sorted(lows[base])
         after = [o for o in offsets if o >= low + stride]
         count = max(1, (after[0] - low) // stride) if after else 1
         arr = f'{base}->r_{low:x}'
@@ -1207,6 +1253,8 @@ def record_indexes(decls, code, address):
         def sub(m):
             sc = _scaled(m.group(3))
             if sc is None or sc[0] != var or sc[1] != stride or m.group(2) != base:
+                return m.group(0)
+            if off_key is not None and sc[2] + int(m.group(4)) != off_key:
                 return m.group(0)
             return f'{arr}[{var}].f_{sc[2] + int(m.group(4)) - low:x}'
         pattern = (r'FIELD\(([\w ]+), \(char\*\)(a\d+|\(&l\)) \+ \(int\)\(((?:[^()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))*)\), (-?\d+)\)')
@@ -1307,7 +1355,7 @@ def _forms(item):
         forms.append((decls, passed[0], passed[1]))
     forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls) + wide_params(code, calls)
               + wide_returns(code, calls) + wide_tests(code, calls) + builtin_calls(code, calls)
-              + wide_passes(code, calls)]
+              + wide_passes(code, calls) + short_args(code, calls)]
     unread = unread_results(code, calls)
     if unread is not None:
         forms += [(decls, v, unread[1]) for v in ([unread[0]] + (cheap_variants(unread[0])[:2] if big
@@ -1315,6 +1363,8 @@ def _forms(item):
     # Globals defined in this file: GCC then reaches every member from the
     # one TOC slot of the object (section anchors), as the original does
     # for a file's own data; an extern member's address gets a slot of its own.
+    if hinted(struct.unpack(f'>{size // 4}I', _W['orig'].read(address, size))):
+        forms += [(decls, v, calls) for v in expect_tests(code)]
     recs = record_indexes(decls, code, address)
     if recs is not None:
         forms += [(recs[0], v, calls) for v in [recs[1]] + flips(recs[1])[:4] + reorders(recs[1])[:8]]

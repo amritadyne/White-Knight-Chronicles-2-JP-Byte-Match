@@ -2976,6 +2976,48 @@ def wide_passes(code, callees):
     return out
 
 
+NARROW_ARG = re.compile(r'\(int\)\(\(int\)\((short|signed char)\)\((.*)\)\)|\(int\)\((short|signed char)\)\((.*)\)')
+
+
+def short_args(code, callees):
+    """[(code, callees)] with each callee's arguments that are sign-extended
+    from a short or signed char ((int)((int)(short)(x))) passed as that
+    type, the callee's parameter declared so: the original extends the
+    argument as the narrow type (extsh where ours has extsw, fn_00043250).
+    One variant for each callee. [] if there is none."""
+    first, body = code.split('\n', 1)
+    out = []
+    for key, (rtype, types, local) in callees.items():
+        fname = callee_name(key, local)
+        spans = _call_spans(body, fname)
+        if not spans:
+            continue
+        narrow = {}
+        for _, _, args in spans:
+            for i, arg in enumerate(args):
+                m = NARROW_ARG.fullmatch(arg)
+                if m and i < len(types) and types[i] in ('int', 'u32'):
+                    narrow.setdefault(i, set()).add(m.group(1) or m.group(3))
+        narrow = {i: next(iter(s)) for i, s in narrow.items() if len(s) == 1}
+        if not narrow:
+            continue
+        new = body
+        for start, end, args in sorted(spans, key=lambda s: -s[0]):
+            rebuilt = []
+            for i, arg in enumerate(args):
+                m = NARROW_ARG.fullmatch(arg)
+                if i in narrow and m:
+                    rebuilt.append(f'({narrow[i]})({m.group(2) if m.group(2) is not None else m.group(4)})')
+                else:
+                    rebuilt.append(arg)
+            new = new[:start] + f'{fname}(' + ', '.join(rebuilt) + ')' + new[end:]
+        changed = dict(callees)
+        nt = [narrow.get(i, ty) for i, ty in enumerate(types)]
+        changed[key] = (rtype, tuple(nt) if isinstance(types, tuple) else nt, local)
+        out.append((f'{first}\n{new}', changed))
+    return out
+
+
 def callee_address(key):
     return key if isinstance(key, int) else key[0]
 

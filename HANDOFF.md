@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,439 of 51,929 functions** (6.74% of code, 812 of 4,662
+- Matched: **22,461 of 51,929 functions** (6.76% of code, 812 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -329,6 +329,33 @@ tools.
       field reads) and `(X + -N) << S` indexes.
     - permute.py `indexed_offsets`: `(char*)a0 + (i << S)` as
       `&a0->r_0[i]` (add-operand order, fn_0003dde0; 1 direct).
+  - +22 in one cycle from three forms. `lift.short_args`: an argument
+    sign-extended from short or signed char ((int)((int)(short)(x)))
+    passed as that type, with the callee's parameter declared so (extsh,
+    fn_00043250; 6 direct). `permute.expect_tests`: a zero test marked
+    unlikely, `if (__builtin_expect((int)(x) == 0, 0) == 0)`, which gives
+    GCC's static hint (beq-, fn_00a43dfc; 11 direct). It is tried only
+    when the original has a hinted branch (`hinted()`: BO 6, 7, 14 or 15),
+    which cuts it from 25,000 variants to 1,900. Marking it likely (beq+)
+    found nothing more. record_indexes also takes `x - N` indexes and u8
+    indexes masked after the shift.
+  - fn_00017a58 (15% lifted; 86.7% by hand, build/try/gp2.cpp): copies 8
+    12-byte records from a1 into 16-byte records at a0+0xc4, counting in
+    a0->f_144 and returning the pointer after the last one written. The
+    original keeps the addresses as integers converted at each use
+    (clrldi before every store, `u32 p = (u32)a0 + 196; p += 16`), and the
+    store order is a, b, z = 0, c. Left: the original returns p (and a0
+    when a2 <= 0) without the final clrldi; void, int, u32 and long long
+    returns, and long long addresses, didn't give that.
+  - fn_0007c388 / fn_0007c62c (18% lifted): a hand-written string length
+    (`while (*p) p++; n = p - s;`) rounded up to a multiple of a1. The
+    null test has to stay `(int)(a0) != (int)(0)` for cmpwi. Natural loops
+    reach the original's loop exactly (lbzu loop, build/try/gn8.cpp), but
+    the empty-string path (li r9,0 before the test) and `a1 + n` operand
+    order did not come out; 16.7% best in full.
+  - Stepped pointers in loops: of 535 do-while loops with one, most are
+    string scans or run to an end address; only 3 count to a constant.
+    418 are counted for loops (99 handled by indexed_loops).
   - Run one pipeline at a time, in one shell: a backgrounded chain that
     seemed to have died started a second cycle, and check.py then failed on
     a source file the other run had just deleted.
