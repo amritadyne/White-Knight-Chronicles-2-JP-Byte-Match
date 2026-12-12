@@ -2079,7 +2079,7 @@ class Lifter:
             src = getattr(self.freg(fb), 'i2f', None)
             if src is None:
                 raise Fail('fcfid of a non-integer')
-            t_ = 'u32' if src.ctype == 'u32' else 'int'
+            t_ = 'u32' if src.ctype in ('u32', 'ptr') else 'int'          # a pointer is zero-extended (clrldi)
             self.fpr[ft] = Value(f'(double)({t_})({src.text})', 'double')
             self.fpr[ft].int_src = (t_, src)
             self.ffresh.add(ft)
@@ -2750,6 +2750,44 @@ def wide_params(code, callees, limit=4):
                 new[key] = (rtype, tuple(types) if isinstance(callees[key][1], tuple) else types, local)
         out.append(('\n'.join([m.group(1) + ', '.join(ps) + m.group(3), text]), new))
     return out[:limit]
+
+def wide_returns(code, callees):
+    """[(code, callees)] with an int function whose result comes from a
+    call declared long long, together with the callee and the variables on
+    the way: the original returns the callee's register as it came (mr
+    where ours has extsw, fn_0001cff8). [] if no call result reaches the
+    return."""
+    first, body = code.split('\n', 1)
+    m = re.match(r'^(int|u32) (fn_[0-9a-f]{8}\(.*)$', first)
+    if not m:
+        return []
+    rets = re.findall(r'^ +return (.*);$', body, re.M)
+    todo = [v for r in rets for v in re.findall(r'\b([vt]\d+)\b', r)]
+    chain = set()
+    while todo:
+        v = todo.pop()
+        if v in chain:
+            continue
+        chain.add(v)
+        for rhs in re.findall(rf'^ +{v} = (.*);$', body, re.M):
+            if not re.search(r'\b(?:fn|stub)_[0-9a-f]{8}\(', rhs):   # a call's arguments stay as they are
+                todo += re.findall(r'\b([vt]\d+)\b', rhs)
+    names = {key: callee_name(key, local) for key, (_, _, local) in callees.items()}
+    fed = [key for key, fname in names.items()
+           if callees[key][0] in ('int', 'u32') and any(re.search(rf'^ +{v} = {fname}\(', body, re.M) for v in chain)]
+    if not fed or not chain:
+        return []
+    for v in chain:
+        body = re.sub(rf'^    (?:int|u32) {v};$', f'    long long {v};', body, flags=re.M)
+        body = re.sub(rf'\((?:int|u32)\)\({v}\)', f'({v})', body)
+    for v in chain:                                      # v = (int)(f(...)); keeps the full value
+        body = re.sub(rf'^( +{v} = )\((?:int|u32)\)\((.*)\);$', r'\1(\2);', body, flags=re.M)
+    body = re.sub(r'^( +return )\((?:int|u32)\)\((.*)\);$', r'\1(\2);', body, flags=re.M)
+    new = dict(callees)
+    for key in fed:
+        rtype, types, local = new[key]
+        new[key] = ('long long', types, local)
+    return [(f'long long {m.group(2)}\n{body}', new)]
 
 def callee_address(key):
     return key if isinstance(key, int) else key[0]

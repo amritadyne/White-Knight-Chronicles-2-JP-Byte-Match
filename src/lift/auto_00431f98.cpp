@@ -23,6 +23,32 @@ void* fn_00431f98(int a0, float f0, float f1) {
     return (void*)((u32)(t2 * ((1.0f - f0) * f1)));
 }
 
+void* fn_004321f0(int a0, void* a1) {
+    int t0;
+    int t1;
+    float t2;
+    t0 = stub_00431834((int)(a0));
+    if ((int)(t0) != (int)(3689906357)) {
+        return (void*)(0);
+    }
+    t1 = stub_00431684((int)(a0), (int)(0));
+    t2 = fn_005a2b20((int)((int)(short)(t1)), (float)((float)(int)((int)(short)(t1))));
+    return (void*)((u32)(t2 * (float)(u32)(a1)));
+}
+
+void* fn_004322a8(int a0, void* a1) {
+    int t0;
+    int t1;
+    float t2;
+    t0 = stub_00431834((int)(a0));
+    if ((int)(t0) != (int)(1122423055)) {
+        return (void*)(0);
+    }
+    t1 = stub_00431684((int)(a0), (int)(0));
+    t2 = fn_005a2b20((int)((int)(short)(t1)), (float)((float)(int)((int)(short)(t1))));
+    return (void*)((u32)(t2 * (float)(u32)(a1)));
+}
+
 int fn_00432cf8(int a0, u32 a1) {
     int t0;
     int t1;

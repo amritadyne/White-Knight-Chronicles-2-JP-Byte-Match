@@ -18,7 +18,7 @@ struct unk_00035734_e {
     char pad_94[40];
 };
 static char g_pad_00035734[203980];
-void* g_keep_00035734() { return g_pad_00035734; }
+void* stub_keep_00035734() { return g_pad_00035734; }
 static unk_00035734_e g_00035734_0[64];
 void fn_00035734(int a0, unk_00035734_a1* a1, unk_00035734_a2* a2) {
     if ((int)(a0) == (int)(-1)) {

@@ -10,7 +10,7 @@ struct unk_000358cc_e {
     char pad_4[392];
 };
 static char g_pad_000358cc[20];
-void* g_keep_000358cc() { return g_pad_000358cc; }
+void* stub_keep_000358cc() { return g_pad_000358cc; }
 static unk_000358cc_e g_000358cc_0[64];
 void* fn_000358cc(int a0) {
     int v0;

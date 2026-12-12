@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,170 of 51,929 functions** (6.58% of code, 810 of 4,662
+- Matched: **22,317 of 51,929 functions** (6.65% of code, 812 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -273,6 +273,27 @@ tools.
     original's same-file callees are stand-ins named `stub_...`; check.py
     now also skips classes named `stub_...` (an out-of-line element
     destructor is needed for the loop's compare order).
+  - Whole-function forms added to the permuter (+147 in one cycle):
+    `store_flags` (GCC's sign-bit forms written as comparisons:
+    `(u32)(x + -1) >> 31` is `x == 0`, `(u32)(-(x)) >> 31` is `x != 0`;
+    77 direct), `return_types` (u8/u16 returns as u32/int, int and u32
+    swapped; fn_003f9e74), `branch_returns` (a returned variable set in
+    each branch becomes a return in each branch, recursively;
+    fn_00a0a3ac), `lift.wide_returns` (an int result from a call returned
+    as long long with the callee; fn_0001cff8), and in the lifter an
+    unsigned-to-float conversion of a pointer value is `(float)(u32)`.
+  - `permute.indexed_loops` (in the next cycle): a pointer stepped through
+    a counted loop becomes a member array of records indexed by the
+    counter; only a declared array member gives GCC's strength reduction
+    (a cast pointer or untyped `base + i*S` does not). 5 of 105 candidates
+    match so far; do-while loops (176 near-misses) and nested loops are
+    not handled yet.
+  - Not solved, argument order (about 200 near-misses: delta pairs
+    mr/clrldi, mr/addi, two clrldi, lwz/clrldi): the original sets up a
+    later argument register before an earlier one (fn_00375ac0,
+    fn_000645dc, fn_0036941c). Tried: parameter and callee types (u32,
+    int, unsigned long long), the call as a member function, an inline
+    helper, non-static stubs. None changes the order.
   - Not solved: `fn_0018fa30` (group 1, missing clrldi): the base of the
     indexed vector stores is a zero-extended `this`; an `unsigned`
     parameter gives that, and loading the four vectors into temporaries

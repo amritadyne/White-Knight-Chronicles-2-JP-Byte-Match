@@ -11,7 +11,7 @@ struct unk_0003565c_e {
     char pad_94[40];
 };
 static char g_pad_0003565c[203980];
-void* g_keep_0003565c() { return g_pad_0003565c; }
+void* stub_keep_0003565c() { return g_pad_0003565c; }
 static unk_0003565c_e g_0003565c_0[64];
 u32 fn_0003565c(int a0) {
     return (u32)(g_0003565c_0[a0].f_90);

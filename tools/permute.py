@@ -26,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_functions, load_units
-from lift import SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, lift, passed_results, short_name, unread_results
+from lift import SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, wide_returns, lift, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -505,13 +505,173 @@ def switch_types(code):
     return out
 
 
+def _close(text, i):
+    """Index just past the parenthesis that closes the one at text[i]."""
+    depth = 0
+    for j in range(i, len(text)):
+        depth += {'(': 1, ')': -1}.get(text[j], 0)
+        if depth == 0:
+            return j + 1
+    return -1
+
+
+def store_flags(code):
+    """The code with GCC's sign-bit forms of a comparison written as the
+    comparison: (u32)(x + -1) >> 31 is x == 0 and (u32)(-(x)) >> 31 is
+    x != 0 when x is a zero-extended byte or halfword, and GCC then works
+    on the 64-bit register (rldicl r,r,1,63) where the shift form gives
+    rlwinm (fn_0078d5cc, fn_00862b78). [] if there are none."""
+    out, i, changed = [], 0, False
+    key = '((u32)('
+    while True:
+        j = code.find(key, i)
+        if j < 0:
+            out.append(code[i:])
+            break
+        inner_start = j + len('((u32)')
+        inner_end = _close(code, inner_start)
+        tail = code[inner_end:inner_end + len(' >> 31)')]
+        if inner_end < 0 or tail != ' >> 31)':
+            out.append(code[i:j + 1])
+            i = j + 1
+            continue
+        inner = code[inner_start + 1:inner_end - 1]
+        new = None
+        if inner.endswith(' + -1'):
+            new = f'({inner[:-len(' + -1')]} == 0)'
+        elif inner.startswith('-(int)(') and _close(inner, len('-(int)')) == len(inner):
+            new = f'({inner[len('-(int)'):]} != 0)'
+        elif inner.startswith('-(') and _close(inner, 1) == len(inner):
+            new = f'({inner[1:]} != 0)'
+        if new is None:
+            out.append(code[i:j + 1])
+            i = j + 1
+            continue
+        out.append(code[i:j] + new)
+        i = inner_end + len(' >> 31)')
+        changed = True
+    return [''.join(out)] if changed else []
+
+
+RETURN_TYPES = {'u8': ('u32', 'int'), 'u16': ('u32', 'int'), 's8': ('int', 'u32'), 's16': ('int', 'u32'),
+                'int': ('u32',), 'u32': ('int',)}
+
+
+def return_types(code):
+    """The code with another declared return type: the lifter reads it from
+    how the caller-visible register is extended, but a byte field returned
+    as unsigned int is zero-extended the same way (clrldi r3,r0,56 for
+    u32, fn_003f9e74), and int and u32 differ only in extsw/clrldi."""
+    first, rest = code.split('\n', 1)
+    m = re.match(r'^(\w+) (fn_[0-9a-f]{8}\(.*)$', first)
+    if not m or m.group(1) not in RETURN_TYPES:
+        return []
+    return [f'{ty} {m.group(2)}\n{rest}' for ty in RETURN_TYPES[m.group(1)]]
+
+
+def _statements(lines, ind):
+    """lines (one block's body at indentation ind) grouped into statements:
+    a compound statement keeps all its lines up to its closing brace."""
+    out, i = [], 0
+    pad = ' ' * ind
+    while i < len(lines):
+        j = i + 1
+        if lines[i].endswith('{'):
+            while j < len(lines) and not (lines[j].startswith(pad + '}') and lines[j][ind:ind + 1] == '}' and lines[j] == pad + '}'):
+                j += 1
+            j += 1
+        out.append(lines[i:j])
+        i = j
+    return out
+
+
+def _tail_returns(stmt, ind, var, template):
+    """The compound statement stmt (an if/else chain at indentation ind)
+    with each branch's final assignment to var turned into a return of
+    template, or None when a branch does not end in one (or in a return)."""
+    pad = ' ' * ind
+    if not stmt[0].startswith(pad + 'if ') or not stmt[0].endswith('{'):
+        return None
+    heads = [k for k, l in enumerate(stmt) if l.startswith(pad + '}') or k == 0]
+    if not stmt[heads[-1]].startswith(pad + '} else {') and len(heads) and stmt[-1] != pad + '}':
+        return None
+    if not any(stmt[k] == pad + '} else {' for k in heads):
+        return None                                      # a path that skips every branch
+    out = []
+    for n, k in enumerate(heads):
+        end = heads[n + 1] if n + 1 < len(heads) else len(stmt) - 1
+        if k == len(stmt) - 1:
+            break
+        body = stmt[k + 1:end]
+        out.append(stmt[k])
+        parts = _statements(body, ind + 4)
+        if not parts:
+            return None
+        last = parts[-1]
+        m = re.fullmatch(rf' {{{ind + 4}}}{var} = (.*);', last[0]) if len(last) == 1 else None
+        if m:
+            parts[-1] = [f'{pad}    return {template.replace("@", "(" + m.group(1) + ")")};']
+            parts = _fold_returns(parts, ind + 4) or parts
+        elif len(last) == 1 and last[0].strip().startswith('return'):
+            pass
+        else:
+            new = _tail_returns(last, ind + 4, var, template)
+            if new is None:
+                return None
+            parts[-1] = new
+        out += [l for part in parts for l in part]
+    out.append(stmt[-1])
+    return out
+
+
+def _fold_returns(parts, ind):
+    """parts (statements of one block at indentation ind) with a final
+    return of one variable folded into the if/else before it (see
+    branch_returns), or None when it does not end that way."""
+    pad = ' ' * ind
+    m = re.fullmatch(rf'{pad}return (.*);', parts[-1][0]) if parts and len(parts[-1]) == 1 else None
+    if not m:
+        return None
+    names = set(re.findall(r'\b([vt]\d+)\b', m.group(1)))
+    if len(names) != 1:
+        return None
+    var = names.pop()
+    template = re.sub(rf'\b{var}\b', '@', m.group(1))
+    parts = parts[:-1]
+    while parts and len(parts[-1]) == 1:                 # v2 = (int)(v1); before the return
+        a = re.fullmatch(rf'{pad}{var} = (.*);', parts[-1][0])
+        inner = set(re.findall(r'\b([vt]\d+)\b', a.group(1))) if a else set()
+        if not a or len(inner) != 1:
+            return None
+        name = inner.pop()
+        template = template.replace('@', '(' + re.sub(rf'\b{name}\b', '@', a.group(1)) + ')')
+        var = name
+        parts = parts[:-1]
+    if not parts:
+        return None
+    new = _tail_returns(parts[-1], ind, var, template)
+    return None if new is None else parts[:-1] + [new]
+
+
+def branch_returns(code):
+    """The code with a final return of a variable set in each branch of the
+    if/else before it written as a return in each branch, recursively: GCC
+    lays out and predicts early returns differently (fn_00a0a3ac). [] if
+    the function does not end that way."""
+    lines = code.split('\n')
+    parts = _fold_returns(_statements(lines[1:-1], 4), 4)
+    if parts is None:
+        return []
+    return ['\n'.join([lines[0]] + [l for part in parts for l in part] + [lines[-1]])]
+
 def composites(code):
     """Two whole-function transforms one after the other (a void version
     with int parameters, merged ifs with a flipped tail, ...): the single
     transforms are tried already, but a function may need two."""
     single = [lambda c: [voided(c)], lambda c: [struct_return(c)], lambda c: int_params(c)[-1:],
               merge_ors, lambda c: tail_flips(c)[-1:], memsets, lambda c: pointer_tests(c)[-1:],
-              lambda c: inline_helpers(c)[-1:], lambda c: flips(c)[:2], lambda c: swaps(c)[:2], hoist_loads]
+              lambda c: inline_helpers(c)[-1:], lambda c: flips(c)[:2], lambda c: swaps(c)[:2], hoist_loads,
+              store_flags, switch_types, return_types, branch_returns]
     firsts = []
     for f in single:
         firsts += [(i, v) for i, v in [(single.index(f), v) for v in f(code)] if v and v != code]
@@ -534,7 +694,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in switch_types(code) + hoist_loads(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
@@ -597,7 +757,7 @@ def static_arrays(decls, code, address):
     new = [d for d in decls if not re.search(rf'\b{g}\b', d)]
     new += ['struct ' + tag + ' {\n' + '\n'.join(lines) + '\n};',
             f'static char g_pad_{address:08x}[{y}];',          # referenced first, so placed first
-            f'void* g_keep_{address:08x}() {{ return g_pad_{address:08x}; }}',
+            f'void* stub_keep_{address:08x}() {{ return g_pad_{address:08x}; }}',
             f'static {tag} {g}[64];']
     return new, STATIC_INDEX.sub(repl, code)
 
@@ -689,7 +849,8 @@ def _forms(item):
     passed = passed_results(code, calls)
     if passed is not None:
         forms.append((decls, passed[0], passed[1]))
-    forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls) + wide_params(code, calls)]
+    forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls) + wide_params(code, calls)
+              + wide_returns(code, calls)]
     unread = unread_results(code, calls)
     if unread is not None:
         forms += [(decls, v, unread[1]) for v in ([unread[0]] + (cheap_variants(unread[0])[:2] if big
