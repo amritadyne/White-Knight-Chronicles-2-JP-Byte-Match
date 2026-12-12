@@ -379,13 +379,63 @@ def struct_return(code):
                       f'    {tag}* a0 = &r_;'] + body)
 
 
+CALL_ON = re.compile(r'    (?:t\d+ = )?(?:fn|stub)_[0-9a-f]{8}(?:_\d+)?\(\(void\*\)\((a0|\(&a0->f_[0-9a-f]+\))\)[,)]')
+
+
+def inline_helpers(code):
+    """Runs of statements on one object as inline helpers taking it through
+    a pointer of another type: a call on the object or on one of its members
+    (&a0->f_N), with the statements after it that use the same base, is a
+    member function of a sub-object inlined (fn_005be580: memset(this, -1,
+    sizeof *this); n = 0; of two members). The helper's parameter is a new
+    pseudo register, which changes the allocation. One variant per run,
+    and one with every run."""
+    lines = code.split('\n')
+    m = re.match(r'^\S.*? fn_[0-9a-f]{8}\((unk_\w+_a0)\* a0\b', lines[0])
+    if not m:
+        return []
+    tag = m.group(1)
+    runs = []
+    i = 1
+    while i < len(lines) - 1:
+        c = CALL_ON.match(lines[i])
+        if c:
+            base = c.group(1)
+            j = i + 1
+            while j < len(lines) - 1 and lines[j].startswith('    ') and not lines[j].startswith('     ') \
+                    and base in lines[j] and not re.search(r'\b(if|for|while|return)\b', lines[j]) \
+                    and (base != 'a0' or not re.search(r'&a0->', lines[j])):
+                j += 1
+            if j - i >= 2 and not any(re.search(r'\bt\d+\b', l) for l in lines[i:j]):
+                runs.append((i, j))
+            i = j
+        else:
+            i += 1
+    if not runs:
+        return []
+    def make(chosen):
+        head, out = [], list(lines)
+        for n, (i, j) in reversed(list(enumerate(runs))):
+            if n not in chosen:
+                continue
+            name = f'{tag}_h{n}'
+            head.append(f'struct {name};\nstatic inline void {name}_run({name}* p) {{\n    {tag}* a0 = ({tag}*)p;\n'
+                        + '\n'.join(lines[i:j]) + '\n}')
+            out[i:j] = [f'    {name}_run(({name}*)a0);']
+        return '\n'.join(reversed(head)) + '\n' + '\n'.join(out)
+    variants = [make({n}) for n in range(len(runs))]
+    if len(runs) > 1:
+        variants.append(make(set(range(len(runs)))))
+    return variants[:6]
+
+
 def cheap_variants(code):
     """The few whole-function forms worth a compile for larger functions:
     a struct returned by value, the void version and pointer tests."""
     out = [struct_return(code), voided(code)] + pointer_tests(code)[-1:]
     # Whole-function source forms (cheap: one or two each): all pointer
     # parameters as int, ||-merged ifs, every early return as if/else.
-    out += int_params(code)[-1:] + merge_ors(code) + tail_flips(code)[-1:] + memsets(code)
+    out += int_params(code)[-1:] + merge_ors(code) + tail_flips(code)[-1:] + memsets(code) + inline_helpers(code)
     return [v for v in dict.fromkeys(out) if v]
 
 
@@ -426,7 +476,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:8]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]

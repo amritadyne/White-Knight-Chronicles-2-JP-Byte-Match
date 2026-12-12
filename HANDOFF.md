@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **21,783 of 51,929 functions** (6.20% of code, 802 of 4,662
+- Matched: **21,820 of 51,929 functions** (6.22% of code, 803 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -219,6 +219,14 @@ tools.
     (`R() : f4(0)`, `B`) with a zeroing loop (`u32* p = arr; ... *p++ =
     0`): only the registers of the two base vtables are swapped (r10/r8);
     hidden levels anywhere and other owners of f4 do not fix it.
+  - Inlined member functions of sub-objects: a run of statements that
+    starts with a call on the object or on one member (`&a0->f_N`) and
+    goes on using that base becomes a static inline helper taking the
+    pointer as another (opaque) type and casting it back
+    (`permute.inline_helpers`). The helper's parameter is a new pseudo
+    register; a plain local copy or a helper of the same type is
+    propagated away. `fn_005be580` (`memset(this, -1, sizeof *this);
+    n = 0;` on two members): 37 matches.
   - The full cycle (`build/cycle.sh`, stage times in its log) takes 4
     minutes now that the permuter skips variants tried before (39 before).
   841 constructors and destructors match in `src/cls` (destructors in
