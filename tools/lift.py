@@ -2711,6 +2711,46 @@ def int_args(code, callees, limit=4):
                 return out
     return out
 
+def wide_params(code, callees, limit=4):
+    """[(code, callees)] with an int parameter that the function only passes
+    on to calls declared long long, in the function and at those callees'
+    positions: the original then passes the register on as it came
+    (mr where ours has extsw, fn_009bf968). Each such parameter alone, then
+    all of them."""
+    m = re.match(r'^(.*?\w+\()(.*?)(\)(?: throw\(\))? \{)$', code.split('\n', 1)[0])
+    if not m or not m.group(2) or m.group(2) == 'void':
+        return []
+    params = [s.strip() for s in m.group(2).split(',')]
+    first, body = code.split('\n', 1)
+    names = {key: callee_name(key, local) for key, (_, _, local) in callees.items()}
+    found = {}                                           # param index -> [(key, position)]
+    for k, s in enumerate(params):
+        pm = re.fullmatch(r'(int|u32) (a\d+)', s)
+        if not pm:
+            continue
+        ty, name = pm.groups()
+        uses, total = [], len(re.findall(rf'\b{name}\b', body))
+        for key, fname in names.items():
+            for _, _, args in _call_spans(body, fname):
+                uses += [(key, i) for i, arg in enumerate(args) if arg == f'({ty})({name})']
+        if uses and len(uses) == total:
+            found[k] = uses
+    sets = [[k] for k in found] + ([list(found)] if len(found) > 1 else [])
+    out = []
+    for sel in sets:
+        ps, new, text = list(params), dict(callees), body
+        for k in sel:
+            ty, name = params[k].split()
+            ps[k] = f'long long {name}'
+            text = text.replace(f'({ty})({name})', name)
+            for key, i in found[k]:
+                rtype, types, local = new[key]
+                types = list(types)
+                types[i] = 'long long'
+                new[key] = (rtype, tuple(types) if isinstance(callees[key][1], tuple) else types, local)
+        out.append(('\n'.join([m.group(1) + ', '.join(ps) + m.group(3), text]), new))
+    return out[:limit]
+
 def callee_address(key):
     return key if isinstance(key, int) else key[0]
 

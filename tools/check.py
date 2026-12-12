@@ -340,8 +340,8 @@ def main():
             continue
         obj = Object(obj_path)
         for name, section, start, size in obj.functions():
-            if name.startswith('.stub_'):
-                continue                      # placeholder callee of a generated thunk
+            if name.startswith('.stub_') or re.match(r'\._ZN\d+stub_', name):
+                continue                      # placeholder callee (a stub_ function or class)
             m = re.fullmatch(r'\.fn_([0-9a-f]{8})', name)   # C-linkage fn_<address> maps itself
             if m:
                 address = int(m.group(1), 16)

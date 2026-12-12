@@ -1,3 +1,6 @@
 # address  compiled function symbol
 # Which function in src/ stands for which function of the original. The
 # symbol is the code entry symbol (".name") of the compiled object.
+00c4e528 ._ZN11CETRender_3D2Ev
+00c4e5ac ._ZN11CETRender_3D0Ev
+00c4e528 ._ZN11CETRender_3D1Ev

@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,121 of 51,929 functions** (6.55% of code, 809 of 4,662
+- Matched: **22,170 of 51,929 functions** (6.58% of code, 810 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -262,6 +262,17 @@ tools.
     function references first, so GCC places it at the original's offset
     from the section anchor and adds the field offset to the scaled index
     (fn_0003565c). Together: 15.
+  - Parameters only passed on to calls declared long long, with the
+    callees' parameters (`lift.wide_params`, fn_009bf968: mr where ours
+    has extsw); switched-on parameters declared u8/u16
+    (`permute.switch_types`, fn_005a2b88: the jump table index is masked
+    to a byte). 49 with the first hand-written files.
+  - `src/game/` started: fn_0002f1c0 (counting nonzero fields with
+    `if (x != 0) n++`), and the CETRender_3 destructors (fn_00c4e528,
+    fn_00c4e5ac: a member array of 512 records destroyed in reverse). The
+    original's same-file callees are stand-ins named `stub_...`; check.py
+    now also skips classes named `stub_...` (an out-of-line element
+    destructor is needed for the loop's compare order).
   - Not solved: `fn_0018fa30` (group 1, missing clrldi): the base of the
     indexed vector stores is a zero-extended `this`; an `unsigned`
     parameter gives that, and loading the four vectors into temporaries

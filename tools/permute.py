@@ -26,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_functions, load_units
-from lift import SIZES, arity_finder, fewer_args, file_text, int_args, lift, passed_results, short_name, unread_results
+from lift import SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, lift, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -492,6 +492,19 @@ def hoist_loads(code):
     return ['\n'.join([lines[0]] + body[:k] + moved + rest + [lines[-1]])]
 
 
+def switch_types(code):
+    """The code with a parameter it switches on declared u8, then u16: the
+    original indexes the jump table with the byte or halfword (rlwinm
+    r9,r3,2,22,29), where the lifter declares int (fn_005a2b88)."""
+    first, body = code.split('\n', 1)
+    out = []
+    for name in dict.fromkeys(re.findall(r'\bswitch \((?:\(\w+\))?\(?(a\d+)\)?\)', body)):
+        pm = re.search(rf'\b(int|u32) {name}\b(?=[,)])', first)
+        if pm:
+            out += [first[:pm.start()] + f'{ty} {name}' + first[pm.end():] + '\n' + body for ty in ('u8', 'u16')]
+    return out
+
+
 def composites(code):
     """Two whole-function transforms one after the other (a void version
     with int parameters, merged ifs with a flipped tail, ...): the single
@@ -521,7 +534,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in hoist_loads(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in switch_types(code) + hoist_loads(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
@@ -676,7 +689,7 @@ def _forms(item):
     passed = passed_results(code, calls)
     if passed is not None:
         forms.append((decls, passed[0], passed[1]))
-    forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls)]
+    forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls) + wide_params(code, calls)]
     unread = unread_results(code, calls)
     if unread is not None:
         forms += [(decls, v, unread[1]) for v in ([unread[0]] + (cheap_variants(unread[0])[:2] if big
