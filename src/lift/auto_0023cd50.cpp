@@ -9,11 +9,9 @@ static void* __attribute__((noinline)) stub_00238b28(void* p0, void* p1) { void*
 static int __attribute__((noinline)) stub_0023aa24(u32 p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 static void __attribute__((noinline)) stub_0023d2c4(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 void* fn_003d11f8(void*, u32, int);
-void* fn_0042d000(void*, void*, int);
 int fn_00bc5f90(void*, void*);
 int fn_00bc5fa0(void*);
 void* fn_00bc5fb0(u32, int);
-int fn_00bc5fc0(void*, u32, u32, int);
 
 struct unk_0023d2c4_gm4184;
 struct unk_0023d2c4_gm4184 {
@@ -124,57 +122,6 @@ u8 fn_0023d874(int a0, int a1) {
     int t0;
     t0 = stub_0023aa24((u32)((&g_0023d874_0)->f_0), (int)(a0), (int)(a1));
     return (u8)((u8)t0);
-}
-
-struct unk_0023d8a8_gm4184;
-struct unk_0023d8a8_gm4184 {
-    u32 f_0;
-};
-struct unk_0023d8a8_a0 {
-    u32 f_0;
-    u32 f_4;
-    u32 f_8;
-};
-extern unk_0023d8a8_gm4184 g_0023d8a8_0;
-int fn_0023d8a8(unk_0023d8a8_a0* a0) {
-    int t0;
-    t0 = fn_00bc5fc0((void*)((&g_0023d8a8_0)->f_0 + 30096), (u32)(a0->f_0), (u32)(a0->f_4), (int)((int)a0->f_8));
-    return (int)((int)((u32)(__builtin_abs((int)(t0)) + -1) >> 31));
-}
-
-struct unk_0023de38_gm4170;
-struct unk_0023de38_gm4170_0;
-struct unk_0023de38_gm4170_0_6c;
-struct unk_0023de38_gm4170_0_6c_8;
-struct unk_0023de38_gm4170 {
-    unk_0023de38_gm4170_0* f_0;
-};
-struct unk_0023de38_gm4170_0 {
-    char pad_0[108];
-    unk_0023de38_gm4170_0_6c* f_6c;
-};
-struct unk_0023de38_gm4170_0_6c {
-    char pad_0[8];
-    unk_0023de38_gm4170_0_6c_8* f_8;
-};
-struct unk_0023de38_gm4170_0_6c_8 {
-    char pad_0[84];
-    u32 f_54;
-};
-extern unk_0023de38_gm4170 g_0023de38_0;
-void* fn_0023de38(void* a0) {
-    void* t0;
-    if ((int)(a0) == (int)(0)) {
-        return (void*)(0);
-    }
-    if ((int)((&g_0023de38_0)->f_0->f_6c->f_8) == (int)(0)) {
-        return (void*)(0);
-    }
-    if ((int)((&g_0023de38_0)->f_0->f_6c->f_8->f_54) == (int)(0)) {
-        return (void*)(0);
-    }
-    t0 = fn_0042d000((void*)((&g_0023de38_0)->f_0->f_6c->f_8->f_54), (void*)(a0), (int)(0));
-    return (void*)(t0);
 }
 
 }

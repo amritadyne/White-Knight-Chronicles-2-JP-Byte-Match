@@ -8,6 +8,8 @@ void fn_000c3844(void*);
 void fn_000c3918(int);
 void fn_000c3960(void*);
 static int __attribute__((noinline)) stub_000c43c8(int p0, int p1, int p2, int p3, int p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
+static int __attribute__((noinline)) stub_000c4528(int p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+static int __attribute__((noinline)) stub_000c45e8(int p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 void fn_01056574(void*);
 
 u8 fn_000c44b8(int a0, int a1, int a2, int a3) {
@@ -19,6 +21,30 @@ u8 fn_000c44b8(int a0, int a1, int a2, int a3) {
 u8 fn_000c44f0(int a0, int a1, int a2, int a3) {
     int t0;
     t0 = stub_000c43c8((int)(a0), (int)(0), (int)(a1), (int)(a2), (int)(a3));
+    return (u8)((u8)t0);
+}
+
+u8 fn_000c4590(int a0, int a1) {
+    int t0;
+    t0 = stub_000c4528((int)(a0), (int)(1), (int)(a1));
+    return (u8)((u8)t0);
+}
+
+u8 fn_000c45bc(int a0, int a1) {
+    int t0;
+    t0 = stub_000c4528((int)(a0), (int)(0), (int)(a1));
+    return (u8)((u8)t0);
+}
+
+u8 fn_000c4648(int a0, int a1) {
+    int t0;
+    t0 = stub_000c45e8((int)(a0), (int)(1), (int)(a1));
+    return (u8)((u8)t0);
+}
+
+u8 fn_000c4674(int a0, int a1) {
+    int t0;
+    t0 = stub_000c45e8((int)(a0), (int)(0), (int)(a1));
     return (u8)((u8)t0);
 }
 

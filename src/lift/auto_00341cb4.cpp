@@ -10,7 +10,6 @@ void* fn_0003faac(void*);
 int fn_0003fab4_2(void*, int);
 void fn_0003fab4(void*, int);
 int fn_0022696c(u32, u32);
-int fn_003337a0(void*, int, u16);
 int fn_0041b050(void*, void*, void*);
 void fn_00bc5340(void*);
 
@@ -99,43 +98,6 @@ int fn_0034263c(void* a0) {
         v0 = (int)(0);
     }
     fn_0003fab4((void*)(a0), (int)(v0));
-    return (int)(1);
-}
-
-struct unk_0034295c_gm1b80;
-struct unk_0034295c_gm1b80_0;
-struct unk_0034295c_gm1b80_0_0;
-struct unk_0034295c_gm1b80_0_0_1fc;
-struct unk_0034295c_gm1b80 {
-    unk_0034295c_gm1b80_0* f_0;
-};
-struct unk_0034295c_gm1b80_0 {
-    unk_0034295c_gm1b80_0_0* f_0;
-};
-struct unk_0034295c_gm1b80_0_0 {
-    char pad_0[508];
-    unk_0034295c_gm1b80_0_0_1fc* f_1fc;
-};
-struct unk_0034295c_gm1b80_0_0_1fc {
-    char pad_0[16272];
-    u32 f_3f90;
-};
-extern unk_0034295c_gm1b80 g_0034295c_0;
-int fn_0034295c(void* a0, int a1) {
-    int t0;
-    int t1;
-    int v1;
-    if ((int)(a1) > (int)(0)) {
-        t0 = fn_0003f9e4((void*)(a0));
-        v1 = (int)(t0);
-    } else {
-        v1 = (int)(0);
-    }
-    if ((int)((&g_0034295c_0)->f_0->f_0) != (int)(0)) {
-        if ((int)((&g_0034295c_0)->f_0->f_0->f_1fc) != (int)(0)) {
-            t1 = fn_003337a0((void*)((&g_0034295c_0)->f_0->f_0->f_1fc), (int)((int)(&g_0034295c_0)->f_0->f_0->f_1fc->f_3f90), (u16)((u16)v1));
-        }
-    }
     return (int)(1);
 }
 

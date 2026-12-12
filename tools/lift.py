@@ -1879,8 +1879,27 @@ class Lifter:
         # A register the caller last used in a compare holds a compared value
         # (r4 = 65535; cmpw r9,r4), not an argument the callee ignores.
         extend = (gfresh & self.bfresh if complete else gfresh) - self.compared
-        while last + 1 in extend:
-            last += 1
+        # An incoming parameter the caller has not touched (and no call has
+        # clobbered) is passed on as it is: f(a0, a1, a3) leaves r4 alone and
+        # sets r5. Such registers bridge a gap before a filled one.
+        def passed_on(r):
+            return not self.made_call and r <= 10 and \
+                ((self.gpr[r] is None and r not in self.args) or (r in self.args and self.gpr[r] is self.args[r]))
+        while True:
+            if last + 1 in extend:
+                last += 1
+                continue
+            k = last + 1
+            while passed_on(k) and k - last <= 2:
+                k += 1
+            # Only for a moved parameter or a constant after the gap: a
+            # scratch register (r9 = &g; r11 = r9->a) is not an argument.
+            v = self.gpr[k] if k <= 10 else None
+            if k > last + 1 and k in extend and v is not None and \
+                    (any(v is a for a in self.args.values()) or re.fullmatch(r'\(?-?\d+\)?', v.text)):
+                last = k
+                continue
+            break
         # A filled register whose value is part of another argument is the
         # scratch of an address chain (r9 = p->a; r3 = r9->b), not an argument.
         def scratch(r):

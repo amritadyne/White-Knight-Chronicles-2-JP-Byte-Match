@@ -40,10 +40,13 @@ static void* __attribute__((noinline)) stub_002e4124(void) { void* r; __asm__ vo
 static void __attribute__((noinline)) stub_002e4814(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static int __attribute__((noinline)) stub_002e5f50(int p0, u32 p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void __attribute__((noinline)) stub_002e829c(int p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+static void __attribute__((noinline)) stub_002ee4bc(int p0, float p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_002ee5b4(int p0, float p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_002eeed8_2(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_002eeed8(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_002eefb0_2(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static int __attribute__((noinline)) stub_002eefb0(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static void __attribute__((noinline)) stub_002efbac(int p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static int __attribute__((noinline)) stub_002efc24_2(int p0, u8 p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void __attribute__((noinline)) stub_002efc24_3(void* p0, u8 p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_002efc24_4(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
@@ -1812,6 +1815,12 @@ struct unk_002efbac_gm23bc_0 {
 extern unk_002efbac_gm23bc g_002efbac_0;
 void fn_002efbac(int a0, int a1) {
     fn_00018d60((u32)((&g_002efbac_0)->f_0->f_78), (int)(a1));
+}
+
+void fn_002efbdc(int a0) {
+    stub_002efbac((int)(a0), (void*)(-1));
+    stub_002ee5b4((int)(a0), (float)(1.0f));
+    stub_002ee4bc((int)(a0), (float)(0.0f));
 }
 
 int fn_002efdd0(int a0) {

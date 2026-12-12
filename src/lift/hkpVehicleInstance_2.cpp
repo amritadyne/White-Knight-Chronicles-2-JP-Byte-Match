@@ -22,4 +22,19 @@ void fn_00f47b4c(unk_00f47b4c_a0* a0) {
     ((unk_00f47b4c_vc0*)(a0->f_3c))->vf6();
 }
 
+struct unk_00f47dd4_a0 {
+    char pad_0[56];
+    u32 f_38;
+};
+struct unk_00f47dd4_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(int, void*, int);
+};
+void fn_00f47dd4(unk_00f47dd4_a0* a0, int a1, int a2) {
+    ((unk_00f47dd4_vc0*)(a0->f_38))->vf4((int)(a1), (void*)(a0), (int)(a2));
+}
+
 }

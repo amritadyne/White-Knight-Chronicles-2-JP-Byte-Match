@@ -7,7 +7,6 @@ extern "C" {
 void fn_00b9c544(void*, void*);
 static void __attribute__((noinline)) stub_00bbf610(int p0, int p1, void* p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static void __attribute__((noinline)) stub_00bbf840(int p0, int p1, int p2, void* p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
-void* fn_00bc0a00(void*, int, void*, int);
 
 extern char g_00bbf140_0[];
 extern char g_00bbf140_1[];
@@ -15,18 +14,6 @@ extern char g_00bbf140_2[];
 void* fn_00bbf140(void) {
     fn_00b9c544((void*)(g_00bbf140_0), (void*)(g_00bbf140_1));
     return (void*)(g_00bbf140_2);
-}
-
-struct unk_00bbf5cc_a0 {
-    char pad_0[32];
-    void* f_20;
-    u8 f_24;
-};
-void* fn_00bbf5cc(unk_00bbf5cc_a0* a0, int a1) {
-    void* t0;
-    a0->f_20 = (void*)(a0);
-    t0 = fn_00bc0a00((void*)(a0), (int)(32), (void*)((&a0->f_24)), (int)(a1));
-    return (void*)(t0);
 }
 
 __thread char tls_00bbf834_0[4];

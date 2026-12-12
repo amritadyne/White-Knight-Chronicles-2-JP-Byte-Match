@@ -5,12 +5,17 @@
 extern "C" {
 
 void fn_00ae9724_2(u32);
-void fn_00ae9748(int);
+void fn_00ae9748_2(int);
+void fn_0105af08(int, int);
 void fn_0105af28(void);
 void fn_0105b1c8(void);
 
 void fn_00ae9724(void) {
     fn_0105af28();
+}
+
+void fn_00ae9748(int a0) {
+    fn_0105af08((int)(a0), (int)(0));
 }
 
 void fn_00ae9770(void) {
@@ -40,7 +45,7 @@ struct unk_00ae996c_a0 {
 };
 void fn_00ae996c(unk_00ae996c_a0* a0, int a1) {
     a0->f_0 = (u32)(a1);
-    fn_00ae9748((int)(a1));
+    fn_00ae9748_2((int)(a1));
 }
 
 struct unk_00ae9998_a0 {
@@ -48,7 +53,7 @@ struct unk_00ae9998_a0 {
 };
 void fn_00ae9998(unk_00ae9998_a0* a0, int a1) {
     a0->f_0 = (u32)(a1);
-    fn_00ae9748((int)(a1));
+    fn_00ae9748_2((int)(a1));
 }
 
 struct unk_00ae9ad4_a0 {

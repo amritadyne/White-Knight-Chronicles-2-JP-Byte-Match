@@ -23,6 +23,34 @@ void* fn_00de28b0(unk_00de28b0_a0* a0) {
     return (void*)(t0);
 }
 
+struct unk_00de28f8_a0 {
+    char pad_0[24];
+    u32 f_18;
+    u32 f_1c;
+};
+struct unk_00de28f8_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual int vf7(int, int);
+};
+int fn_00de28f8(unk_00de28f8_a0* a0, int a1) {
+    int t0;
+    int v0;
+    t0 = ((unk_00de28f8_vc0*)(a0->f_18))->vf7((int)(a1), (int)(256));
+    if ((u32)(t0) <= (u32)(256)) {
+        a0->f_1c = (u32)(t0);
+        v0 = (int)(48);
+    } else {
+        v0 = (int)(-1);
+    }
+    return (int)(v0);
+}
+
 struct unk_00de2b3c_a0 {
     char pad_0[24];
     u32 f_18;

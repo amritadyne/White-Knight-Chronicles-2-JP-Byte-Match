@@ -9,6 +9,7 @@ void fn_00bc87a0_2(void*, int);
 void fn_00bc87a0(int, int);
 void* fn_00bc9350(int, int);
 int fn_00bc97a0(int, int);
+int fn_00bcb570(int, int, int);
 void* fn_00bcb6a0(int, int);
 void* fn_00bcdd30(int, int);
 int fn_00c8f930(u32, u32, int, int);
@@ -53,6 +54,12 @@ void* fn_00c86f08(int a0, int a1) {
     void* t0;
     t0 = fn_00bc9350((int)(a0), (int)(a1));
     return (void*)(t0);
+}
+
+int fn_00c86f60(int a0, int a1) {
+    int t0;
+    t0 = fn_00bcb570((int)(a0), (int)(0), (int)(a1));
+    return (int)(t0);
 }
 
 void fn_00c86fcc(int a0, int a1) {

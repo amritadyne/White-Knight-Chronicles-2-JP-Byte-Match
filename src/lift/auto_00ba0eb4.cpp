@@ -8,18 +8,10 @@ int fn_00b9d528(void*, int);
 void fn_00b9dac4(void*, int);
 void* fn_00b9e8e8(void*, int);
 void* fn_00ba0734(void*, int, int);
-void* fn_00ba0988(void*, int, int, int);
 void* fn_00ba0aac(void*, int, int);
 void* fn_00ba0ad8(void*, int, int);
 void fn_00ba0ba4(void);
 void fn_00ba0d44(void*);
-
-extern char g_00ba0eb4_0[];
-void* fn_00ba0eb4(int a0, int a1, int a2) {
-    void* t0;
-    t0 = fn_00ba0988((void*)(g_00ba0eb4_0), (int)(a0), (int)(a1), (int)(a2));
-    return (void*)(t0);
-}
 
 extern char g_00ba0ef4_0[];
 int fn_00ba0ef4(int a0) {

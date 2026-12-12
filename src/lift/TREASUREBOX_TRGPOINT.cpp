@@ -4,7 +4,6 @@
 
 extern "C" {
 
-void* fn_00034814(void*, int, void*, int);
 void* fn_004acbcc(u32, int, int);
 void* fn_004ad084(u32, int);
 static void __attribute__((noinline)) stub_00527374(int p0, u32 p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
@@ -66,28 +65,6 @@ extern unk_00527454_ga6c g_00527454_0;
 void* fn_00527454(int a0, int a1) {
     void* t0;
     t0 = fn_004ad084((u32)((&g_00527454_0)->f_0->f_6c->f_8->f_7c), (int)(a1));
-    return (void*)(t0);
-}
-
-struct unk_005275dc_a0_28;
-struct unk_005275dc_a0_28 {
-    char pad_0[4];
-    u32 f_4;
-};
-struct unk_005275dc_a0 {
-    char pad_0[40];
-    unk_005275dc_a0_28* f_28;
-};
-extern char g_005275dc_0[];
-void* fn_005275dc(unk_005275dc_a0* a0) {
-    void* t0;
-    if ((int)(a0->f_28) == (int)(0)) {
-        return (void*)(0);
-    }
-    if ((int)(a0->f_28->f_4) == (int)(0)) {
-        return (void*)(0);
-    }
-    t0 = fn_00034814((void*)(a0->f_28->f_4), (int)(0), (void*)(g_005275dc_0), (int)(0));
     return (void*)(t0);
 }
 

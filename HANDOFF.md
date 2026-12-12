@@ -28,16 +28,16 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **20,493 of 51,929 functions** (5.46% of code, 601 of 4,662
+- Matched: **20,567 of 51,929 functions** (5.54% of code, 602 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
     permuted and class files);
   - `permute_all.sh`: `permute.py` 3,102 in all (`src/perm/`; the
     2026-12-11 research run added 962 from 280,187 variants of 12,806
-    near-misses), `classgen.py` 89 constructors (`src/cls/`); 20,493 after
+    near-misses), `classgen.py` 89 constructors (`src/cls/`); 20,513 after
     the final lifter rounds;
-  - `tools/port_usa.py`: 13 (`src/usa/`, `config/symbols_usa.txt`).
+  - `tools/port_usa.py`: 65 (`src/usa/`, `config/symbols_usa.txt`).
 - Lifter research, 2026-12-11 (19,823 -> 20,493, nothing lost). Found with
   `tools/deltas.py` (near-misses grouped by instruction difference) and
   solved one example each with `tools/lift_try.py`:
@@ -53,6 +53,25 @@ tools.
     one `if (a || b)` (`merge_ors`).
   - `check.py`: each compile run has its own job list, so `try.py` can run
     beside a pipeline (a shared `build/jobs.txt` once broke a run).
+- Research round 2, 2026-12-12 (20,493 -> 20,567; 78 gained, 4 lost, the
+  4 fixed since and measured in the next run):
+  - `lift.py`: an incoming parameter the caller leaves untouched is passed
+    on (`f(a0, a1, a3)` sets r5 but not r4): the argument list now bridges
+    a gap of at most two such registers when the register after it holds a
+    parameter or a constant (not an address base: a copy of a value already
+    passed lower down, the 4 losses at 0x8df7bc).
+  - `permute.py`: functions over 48 instructions get the structural forms
+    too (`int_params`, `merge_ors`, `tail_flips`, defined globals) and the
+    fuzzy gate for them is 5% instead of 20% (a layout difference keeps the
+    score low even when one change fixes it). 272,799 variants of 14,679
+    near-misses.
+  - Looked at, not solved: repeated stores of vtable pointers to one field
+    (282 near-misses, inlined destructor chains: GCC drops the earlier
+    stores from C, `volatile` keeps them with other registers, a real class
+    hierarchy does not reproduce them); index arithmetic done in 64 bits
+    (133, `lwz r9,0(r11); add r9,r9,r3` with `extsw` before: no cast tried
+    reproduces it); a constant shared by stores of different widths (register
+    choice); loops written `do ... while (i++ != N)`.
   Next groups to look at: `python tools/deltas.py` on a fresh unpruned
   check; the largest remaining one was 4,971 near-misses first differing at
   a register save (`std`), mostly address arithmetic GCC schedules

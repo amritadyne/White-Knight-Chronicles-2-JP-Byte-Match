@@ -27,7 +27,7 @@ from lift import arity_finder, file_text, lift, short_name
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
 MAX_WORDS = 48          # functions up to this many instructions
-BIG_FUZZY = 20.0        # larger functions: only the few cheap forms, and only if this close
+BIG_FUZZY = 5.0         # larger functions: only the few cheap forms, and only if this close (a layout difference keeps the score low)
 MAX_VARIANTS = 120      # orders tried per function (every order of a run of 5)
 MAX_EXTRAS = 72         # other forms (and a few orders of each) per function
 ASSIGN = re.compile(r'^(\s+)(?!return\b)[^\s].* = .*;$')
@@ -379,6 +379,9 @@ def cheap_variants(code):
     """The few whole-function forms worth a compile for larger functions:
     a struct returned by value, the void version and pointer tests."""
     out = [struct_return(code), voided(code)] + pointer_tests(code)[-1:]
+    # Whole-function source forms (cheap: one or two each): all pointer
+    # parameters as int, ||-merged ifs, every early return as if/else.
+    out += int_params(code)[-1:] + merge_ors(code) + tail_flips(code)[-1:]
     return [v for v in dict.fromkeys(out) if v]
 
 
@@ -432,8 +435,9 @@ def main():
         # one TOC slot of the object (section anchors), as the original does
         # for a file's own data; an extern member's address gets a slot of its own.
         defined = defined_globals(decls)
-        if defined != decls and not big:
-            forms += [(defined, v) for v in [code] + tail_flips(code) + flips(code)]
+        if defined != decls:
+            forms += [(defined, v) for v in ([code] + merge_ors(code) + tail_flips(code)[-1:] if big
+                                             else [code] + tail_flips(code) + flips(code))]
         for k, (form_decls, variant) in enumerate(forms):
             path = WORK / f'{address:08x}_{k}.cpp'
             path.write_text(file_text([], calls, [(address, form_decls, variant)]), encoding='utf-8', newline='\n')

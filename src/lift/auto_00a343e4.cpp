@@ -9,6 +9,7 @@ int fn_00a3fc08(u32, u32);
 int fn_00a3fc1c(u32);
 int fn_00a3fc2c(void*);
 void fn_00a40024(void*, int);
+void fn_00a41c3c(int, int, int, int, int);
 
 struct unk_00a34968_a0 {
     u32 f_0;
@@ -97,6 +98,10 @@ u32 fn_00a37668(unk_00a37668_a0* a0) {
         v0 = (int)(3);
     }
     return (u32)((u32)(v0) & 0x3);
+}
+
+void fn_00a38664(int a0, int a1, int a2) {
+    fn_00a41c3c((int)(a0), (int)(0), (int)(a1), (int)(1), (int)(a2));
 }
 
 }

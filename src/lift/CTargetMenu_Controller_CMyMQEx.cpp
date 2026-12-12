@@ -4,26 +4,12 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_008a2b18(void* p0, int p1, int p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
 static int __attribute__((noinline)) stub_008a33f4(int p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void __attribute__((noinline)) stub_008a3928(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_008acb04(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 void fn_00bc8a60(void*);
 void fn_00bc8b00(void*, int, int, int, int, int);
 void fn_00bc8c50(void*, int);
-
-struct unk_008a2c3c_a0 {
-    char pad_0[11024];
-    u32 f_2b10;
-    char pad_2b14[8];
-    u32 f_2b1c;
-};
-u8 fn_008a2c3c(unk_008a2c3c_a0* a0, int a1, int a2) {
-    int t0;
-    a0->f_2b1c = (u32)(0);
-    t0 = stub_008a2b18((void*)(a0), (int)((int)a0->f_2b10), (int)(a1), (int)(a2));
-    return (u8)((u8)t0);
-}
 
 struct unk_008a38f8_l;
 struct unk_008a38f8_l {

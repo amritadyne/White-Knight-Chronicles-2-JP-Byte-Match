@@ -7,6 +7,9 @@ extern "C" {
 static void* __attribute__((noinline)) stub_00aaa1b4(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
 static void* __attribute__((noinline)) stub_00aaa38c(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
 static void* __attribute__((noinline)) stub_00aaad0c(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
+static void* __attribute__((noinline)) stub_00aabb8c_2(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void __attribute__((noinline)) stub_00aabb8c_3(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static int __attribute__((noinline)) stub_00aabb8c(int p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 
 void fn_00aaa25c(void* a0) {
     void* t0;
@@ -28,6 +31,58 @@ void* fn_00aaadb4(void* a0) {
     t0 = stub_00aaad0c();
     t1 = ((void* (*)(void*))(t0))((void*)(a0));
     return (void*)(t1);
+}
+
+void* fn_00aabdd0(int a0) {
+    int t0;
+    int v0;
+    t0 = stub_00aabb8c((int)(a0), (int)(0));
+    if ((int)(t0) != (int)(0)) {
+        v0 = (int)(t0 + 28);
+    } else {
+        v0 = (int)(0);
+    }
+    return (void*)(v0);
+}
+
+void* fn_00aabe08(int a0) {
+    int t0;
+    int v0;
+    t0 = stub_00aabb8c((int)(a0), (int)(0));
+    if ((int)(t0) != (int)(0)) {
+        v0 = (int)(t0 + 12);
+    } else {
+        v0 = (int)(0);
+    }
+    return (void*)(v0);
+}
+
+int fn_00aabef0(int a0) {
+    void* t0;
+    int v0;
+    t0 = stub_00aabb8c_2((int)(a0), (int)(0));
+    if ((int)(t0) != (int)(0)) {
+        v0 = (int)(((u32)(FIELD(u32, t0, 8)) >> 1) & 0x1);
+    } else {
+        v0 = (int)(0);
+    }
+    return (int)(v0);
+}
+
+int fn_00aabf2c(int a0) {
+    void* t0;
+    int v0;
+    t0 = stub_00aabb8c_2((int)(a0), (int)(0));
+    if ((int)(t0) != (int)(0)) {
+        v0 = (int)((u32)(FIELD(u32, t0, 8)) & 0x1);
+    } else {
+        v0 = (int)(0);
+    }
+    return (int)(v0);
+}
+
+void fn_00aabf68(int a0) {
+    stub_00aabb8c_3((int)(a0), (int)(0));
 }
 
 }

@@ -5,19 +5,11 @@
 extern "C" {
 
 void fn_00bcdde0(int);
-int fn_01058ca8(void*, int, int, int);
 void fn_01058ce8(void*);
 
 extern char g_00ae32f8_0[];
 void fn_00ae32f8(void) {
     fn_01058ce8((void*)(g_00ae32f8_0));
-}
-
-extern char g_00ae3320_0[];
-int fn_00ae3320(int a0, int a1, int a2) {
-    int t0;
-    t0 = fn_01058ca8((void*)(g_00ae3320_0), (int)(a0), (int)(a1), (int)(a2));
-    return (int)(t0);
 }
 
 struct unk_00ae3d1c_a0 {

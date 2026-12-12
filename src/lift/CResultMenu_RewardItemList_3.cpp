@@ -4,20 +4,7 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_008cb620(void* p0, int p1, int p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
 static int __attribute__((noinline)) stub_008cbeec(int p0, int p1, int p2, int p3, int p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
-
-struct unk_008cbeb0_a0 {
-    char pad_0[42];
-    u16 f_2a;
-    char pad_2c[2];
-    u16 f_2e;
-};
-u8 fn_008cbeb0(unk_008cbeb0_a0* a0, int a1) {
-    int t0;
-    t0 = stub_008cb620((void*)(a0), (int)(a1), (int)((int)(short)(a0->f_2e)), (int)((int)(short)((int)(a0->f_2e) + (int)(a0->f_2a))));
-    return (u8)((u8)t0);
-}
 
 u8 fn_008cc5a4(int a0, int a1, int a2, int a3, int a4) {
     int t0;

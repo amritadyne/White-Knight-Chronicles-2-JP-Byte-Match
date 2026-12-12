@@ -7,6 +7,8 @@ extern "C" {
 static void __attribute__((noinline)) stub_00b7b244(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 void* fn_00c61740(void*, void*);
 int fn_00c6b7a8(void*);
+void* fn_00c6d290(void*, int);
+int fn_0105af08(int, int);
 int fn_0105af28(void);
 
 void fn_00b7b380(int a0, int a1) {
@@ -27,6 +29,21 @@ void fn_00b7b388(void) {
     if ((int)(t0) != (int)(0)) {
         t1 = fn_00c61740((void*)(g_00b7b388_1), (void*)(g_00b7b388_0));
         t2 = fn_00c6b7a8((void*)(t1));
+    }
+}
+
+extern char g_00b7b3d0_0[];
+extern char g_00b7b3d0_1[];
+void fn_00b7b3d0(int a0) {
+    int t0;
+    void* t1;
+    void* t2;
+    int t3;
+    t0 = fn_0105af08((int)(a0), (int)(0));
+    if ((int)(t0) != (int)(0)) {
+        t1 = fn_00c61740((void*)(g_00b7b3d0_1), (void*)(g_00b7b3d0_0));
+        t2 = fn_00c6d290((void*)(t1), (int)(t0));
+        t3 = fn_00c6b7a8((void*)(t2));
     }
 }
 

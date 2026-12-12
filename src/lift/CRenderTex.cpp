@@ -7,6 +7,20 @@ extern "C" {
 void fn_00bc47d0(int);
 void fn_00bc4960(int);
 
+struct unk_000d8a9c_a0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5(int, int);
+    virtual void vf6(int);
+};
+void fn_000d8a9c(unk_000d8a9c_a0* a0, int a1) {
+    a0->vf5((int)(a1), (int)(1));
+    a0->vf6((int)(a1));
+}
+
 void fn_000d8be4(int a0, int a1) {
     fn_00bc47d0((int)(a1));
     fn_00bc4960((int)(a1));

@@ -4,29 +4,8 @@
 
 extern "C" {
 
-int fn_0004dfc8(void*, u32, u32, int, int);
 int fn_005ebe94(void*);
 int fn_005ebefc(void*);
-
-struct unk_0064e618_a0 {
-    char pad_0[228];
-    u32 f_e4;
-};
-struct unk_0064e618_a1 {
-    char pad_0[404];
-    u32 f_194;
-};
-int fn_0064e618(unk_0064e618_a0* a0, unk_0064e618_a1* a1) {
-    int t0;
-    int v0;
-    if ((int)(a1) != (int)(0)) {
-        t0 = fn_0004dfc8((void*)(a1), (u32)(a1->f_194), (u32)(a0->f_e4), (int)(1), (int)(1));
-        v0 = (int)(1);
-    } else {
-        v0 = (int)(0);
-    }
-    return (int)(v0);
-}
 
 struct unk_006527e8_a0 {
     char pad_0[284];

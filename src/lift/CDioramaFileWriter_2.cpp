@@ -4,25 +4,8 @@
 
 extern "C" {
 
-int fn_00bcc0f0(void*, int, void*, void*);
 int fn_00bcc100(void*);
 int fn_00bcc110(int, void*);
-
-struct unk_0093b994_a0 {
-    char pad_0[4];
-    u32 f_4;
-};
-int fn_0093b994(unk_0093b994_a0* a0, void* a1, void* a2) {
-    int t0;
-    int v2;
-    if ((int)(a0->f_4) != (int)(0)) {
-        t0 = fn_00bcc0f0((void*)(a2), (int)(1), (void*)(a1), (void*)(a0->f_4));
-        v2 = (int)((u32)(__builtin_abs((int)((u32)(a1) ^ (u32)(t0))) + -1) >> 31);
-    } else {
-        v2 = (int)(0);
-    }
-    return (int)(v2);
-}
 
 struct unk_0093ba04_a0 {
     char pad_0[4];

@@ -17,47 +17,6 @@ static int __attribute__((noinline)) stub_003cbfec(int p0) { int r; __asm__ vola
 static int __attribute__((noinline)) stub_003ce0c8(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_003cf31c(int p0, u32 p1, void* p2, u8 p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
 static int __attribute__((noinline)) stub_003d02f8(int p0, u32 p1, u8 p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
-void* fn_0046779c(void*, u32, int);
-void* fn_0049156c(void*, u32, int);
-
-struct unk_003ccdd0_gm1310;
-struct unk_003ccdd0_gm1310_0;
-struct unk_003ccdd0_gm1310_0_6c;
-struct unk_003ccdd0_gm1310_0_6c_8;
-struct unk_003ccdd0_gm1310 {
-    unk_003ccdd0_gm1310_0* f_0;
-};
-struct unk_003ccdd0_gm1310_0 {
-    char pad_0[108];
-    unk_003ccdd0_gm1310_0_6c* f_6c;
-};
-struct unk_003ccdd0_gm1310_0_6c {
-    char pad_0[8];
-    unk_003ccdd0_gm1310_0_6c_8* f_8;
-};
-struct unk_003ccdd0_gm1310_0_6c_8 {
-    char pad_0[76];
-    u32 f_4c;
-};
-struct unk_003ccdd0_a0 {
-    char pad_0[4];
-    u32 f_4;
-};
-extern unk_003ccdd0_gm1310 g_003ccdd0_0;
-void* fn_003ccdd0(unk_003ccdd0_a0* a0) {
-    void* t0;
-    if ((int)((&g_003ccdd0_0)->f_0->f_6c) == (int)(0)) {
-        return (void*)(0);
-    }
-    if ((int)((&g_003ccdd0_0)->f_0->f_6c->f_8) == (int)(0)) {
-        return (void*)(0);
-    }
-    if ((int)((&g_003ccdd0_0)->f_0->f_6c->f_8->f_4c) == (int)(0)) {
-        return (void*)(0);
-    }
-    t0 = fn_0046779c((void*)((&g_003ccdd0_0)->f_0->f_6c->f_8->f_4c), (u32)(a0->f_4), (int)(1));
-    return (void*)(t0);
-}
 
 int fn_003ce22c(int a0) {
     int t0;
@@ -71,44 +30,6 @@ int fn_003ce22c(int a0) {
         v0 = (int)(0);
     }
     return (int)(v0);
-}
-
-struct unk_003ceabc_gm1310;
-struct unk_003ceabc_gm1310_0;
-struct unk_003ceabc_gm1310_0_6c;
-struct unk_003ceabc_gm1310_0_6c_8;
-struct unk_003ceabc_gm1310 {
-    unk_003ceabc_gm1310_0* f_0;
-};
-struct unk_003ceabc_gm1310_0 {
-    char pad_0[108];
-    unk_003ceabc_gm1310_0_6c* f_6c;
-};
-struct unk_003ceabc_gm1310_0_6c {
-    char pad_0[8];
-    unk_003ceabc_gm1310_0_6c_8* f_8;
-};
-struct unk_003ceabc_gm1310_0_6c_8 {
-    char pad_0[72];
-    u32 f_48;
-};
-struct unk_003ceabc_a0 {
-    u32 f_0;
-};
-extern unk_003ceabc_gm1310 g_003ceabc_0;
-void* fn_003ceabc(unk_003ceabc_a0* a0) {
-    void* t0;
-    if ((int)((&g_003ceabc_0)->f_0->f_6c) == (int)(0)) {
-        return (void*)(0);
-    }
-    if ((int)((&g_003ceabc_0)->f_0->f_6c->f_8) == (int)(0)) {
-        return (void*)(0);
-    }
-    if ((int)((&g_003ceabc_0)->f_0->f_6c->f_8->f_48) == (int)(0)) {
-        return (void*)(0);
-    }
-    t0 = fn_0049156c((void*)((&g_003ceabc_0)->f_0->f_6c->f_8->f_48), (u32)(a0->f_0), (int)(1));
-    return (void*)(t0);
 }
 
 struct unk_003cf1bc_gm1310;

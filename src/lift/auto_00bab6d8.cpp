@@ -9,6 +9,7 @@ void fn_00bac0d0(int, int, int, int);
 void* fn_00bac208(int);
 void fn_00bac3e8(int, int, int, int);
 void fn_00bac470_2(void*, void*);
+int fn_0105af08(int, int);
 int fn_0105af28(void);
 int fn_0105b1c8(void);
 
@@ -35,6 +36,12 @@ void fn_00bac49c(void* a0) {
 int fn_00bacfe4(void) {
     int t0;
     t0 = fn_0105af28();
+    return (int)((int)((u32)(-__builtin_abs((int)(t0))) >> 31));
+}
+
+int fn_00bad01c(int a0) {
+    int t0;
+    t0 = fn_0105af08((int)(a0), (int)(0));
     return (int)((int)((u32)(-__builtin_abs((int)(t0))) >> 31));
 }
 

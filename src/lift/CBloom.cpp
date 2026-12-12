@@ -12,6 +12,35 @@ void fn_004c6ce8(int);
 void* fn_00bc3e60(void*, void*, void*, int);
 void fn_01056574(void*);
 
+struct unk_004c93cc_a0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20(float, int, int);
+    char pad_4[52];
+    float f_38;
+};
+void fn_004c93cc(unk_004c93cc_a0* a0) {
+    a0->vf20((float)(a0->f_38), (int)(3), (int)(186));
+}
+
 struct unk_004c94e0_a0 {
     char pad_0[36];
     float f_24;
