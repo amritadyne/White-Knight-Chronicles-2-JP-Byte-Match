@@ -664,6 +664,18 @@ def branch_returns(code):
         return []
     return ['\n'.join([lines[0]] + [l for part in parts for l in part] + [lines[-1]])]
 
+WIDE_OP = re.compile(r'\(u64\)\(\(u32\)\(([^()]*(?:\([^()]*\))*[^()]*)\) ([|^&]) (0x[0-9a-f]+)\)')
+
+
+def wide_ops(code):
+    """The code with a 64-bit value combined with a constant without first
+    being cut to 32 bits ((u64)((u32)(x) | K) as (u64)((x) | K)): the
+    original reads and writes the doubleword (ld; oris; std, fn_000fcd2c).
+    [] if there is none."""
+    new = WIDE_OP.sub(r'(u64)((\1) \2 \3)', code)
+    return [new] if new != code else []
+
+
 def composites(code):
     """Two whole-function transforms one after the other (a void version
     with int parameters, merged ifs with a flipped tail, ...): the single
@@ -671,7 +683,7 @@ def composites(code):
     single = [lambda c: [voided(c)], lambda c: [struct_return(c)], lambda c: int_params(c)[-1:],
               merge_ors, lambda c: tail_flips(c)[-1:], memsets, lambda c: pointer_tests(c)[-1:],
               lambda c: inline_helpers(c)[-1:], lambda c: flips(c)[:2], lambda c: swaps(c)[:2], hoist_loads,
-              store_flags, switch_types, return_types, branch_returns]
+              store_flags, switch_types, return_types, branch_returns, wide_ops]
     firsts = []
     for f in single:
         firsts += [(i, v) for i, v in [(single.index(f), v) for v in f(code)] if v and v != code]
@@ -694,7 +706,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]

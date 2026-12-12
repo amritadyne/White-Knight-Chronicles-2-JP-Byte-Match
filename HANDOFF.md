@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,326 of 51,929 functions** (6.66% of code, 812 of 4,662
+- Matched: **22,335 of 51,929 functions** (6.66% of code, 812 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -290,6 +290,12 @@ tools.
     (+4): a do-while up to an end address becomes a typed record
     pointer over a declared array, `for (p = a->r; p != a->r + N; p++)`
     (fn_0003dca4; 4 of 31 candidates).
+  - `permute.wide_ops` (+9): a 64-bit field combined with a constant is
+    not cut to 32 bits first (`(u64)((u32)(x) | K)` as `(u64)((x) | K)`;
+    the original does ld; oris; std, fn_000fcd2c).
+  - Run one pipeline at a time, in one shell: a backgrounded chain that
+    seemed to have died started a second cycle, and check.py then failed on
+    a source file the other run had just deleted.
   - Not solved, argument order (about 200 near-misses: delta pairs
     mr/clrldi, mr/addi, two clrldi, lwz/clrldi): the original sets up a
     later argument register before an earlier one (fn_00375ac0,
