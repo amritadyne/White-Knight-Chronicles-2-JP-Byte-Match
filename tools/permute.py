@@ -26,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_functions, load_units
-from lift import SIZES, arity_finder, fewer_args, file_text, lift, passed_results, short_name, unread_results
+from lift import SIZES, arity_finder, fewer_args, file_text, int_args, lift, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -471,13 +471,34 @@ def memsets(code):
     return ['\n'.join(out)] if changed else []
 
 
+def hoist_loads(code):
+    """Top-level assignments of a value read from globals only (no
+    parameters, calls or temporaries) moved to the start of the body,
+    before any early return: the original reads a global before testing
+    its arguments (fn_007e6290). [] if there is none."""
+    lines = code.split('\n')
+    body = lines[1:-1]
+    k = 0
+    while k < len(body) and re.fullmatch(r'    [\w ]+\*? [\w]+;', body[k]):
+        k += 1                                           # declarations stay first
+    moved = [l for l in body[k:] if re.fullmatch(r'    v\d+ = .*;', l) and 'g_' in l
+             and not re.search(r'\b(a\d+|t\d+|v\d+ = .*\bv\d+|l)\b|(?:fn|stub)_[0-9a-f]{8}\(', l.split(' = ', 1)[1])]
+    if not moved:
+        return []
+    first = next(i for i, l in enumerate(body) if l in moved)
+    if first == k:
+        return []                                        # already at the start
+    rest = [l for l in body[k:] if l not in moved]
+    return ['\n'.join([lines[0]] + body[:k] + moved + rest + [lines[-1]])]
+
+
 def composites(code):
     """Two whole-function transforms one after the other (a void version
     with int parameters, merged ifs with a flipped tail, ...): the single
     transforms are tried already, but a function may need two."""
     single = [lambda c: [voided(c)], lambda c: [struct_return(c)], lambda c: int_params(c)[-1:],
               merge_ors, lambda c: tail_flips(c)[-1:], memsets, lambda c: pointer_tests(c)[-1:],
-              lambda c: inline_helpers(c)[-1:], lambda c: flips(c)[:2], lambda c: swaps(c)[:2]]
+              lambda c: inline_helpers(c)[-1:], lambda c: flips(c)[:2], lambda c: swaps(c)[:2], hoist_loads]
     firsts = []
     for f in single:
         firsts += [(i, v) for i, v in [(single.index(f), v) for v in f(code)] if v and v != code]
@@ -500,7 +521,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in hoist_loads(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
@@ -513,14 +534,71 @@ def defined_globals(decls):
     return [re.sub(r'^extern (?!char )(\S.*\bg_[0-9a-f]{8}_\d+;)$', r'\1', d) for d in decls]
 
 
+
+STATIC_INDEX = re.compile(
+    r'FIELD\((\w+(?: \w+)?), (?:\(char\*\)\(\(char\*\)(?:\(&)?(g_[0-9a-f]{8}_\d+)\)? \+ (\d+)\)|\(char\*\)(?:\(&)?(g_[0-9a-f]{8}_\d+)\)?)'
+    r' \+ \(int\)\((?:\(\(int\)\((\w+)\) \* (\d+)\) \+ (\d+)|\(int\)\((\w+)\) \* (\d+))\), (\d+)\)')
+
+
+def static_arrays(decls, code, address):
+    """The code with a global read only as an array of records (FIELD(T,
+    g + i * S + X, Y)) defined in this file as a static array placed Y bytes
+    into the file's data: GCC then reaches it from the section anchor, adds
+    the field offset X to the scaled index before sign-extending it and
+    keeps Y in the address (fn_0003565c). (decls, code) or None."""
+    found = list(STATIC_INDEX.finditer(code))
+    if not found:
+        return None
+    names, sizes, ys, fields = set(), set(), set(), {}
+    for m in found:
+        ty, g1, hi, g2, v1, s1, x1, v2, s2, lo = m.groups()
+        names.add(g1 or g2)
+        sizes.add(int(s1 or s2))
+        ys.add(int(hi or 0) + int(lo))
+        x = int(x1 or 0)
+        if fields.setdefault(x, ty) != ty:
+            return None
+    if len(names) != 1 or len(sizes) != 1 or len(ys) != 1:
+        return None
+    g, size, y = names.pop(), sizes.pop(), ys.pop()
+    rest = STATIC_INDEX.sub('', code)
+    if re.search(rf'\b{g}\b', rest):
+        return None                                      # used some other way too
+    lines, pos = [], 0
+    for x in sorted(fields):
+        if x < pos:
+            return None
+        if x > pos:
+            lines.append(f'    char pad_{pos:x}[{x - pos}];')
+        lines.append(f'    {fields[x]} f_{x:x};')
+        pos = x + SIZES.get(fields[x], 4)
+    if pos > size:
+        return None
+    if pos < size:
+        lines.append(f'    char pad_{pos:x}[{size - pos}];')
+    tag = f'unk_{address:08x}_e'
+
+    def repl(m):
+        ty, g1, hi, g2, v1, s1, x1, v2, s2, lo = m.groups()
+        return f'{g}[{v1 or v2}].f_{int(x1 or 0):x}'
+    new = [d for d in decls if not re.search(rf'\b{g}\b', d)]
+    new += ['struct ' + tag + ' {\n' + '\n'.join(lines) + '\n};',
+            f'static char g_pad_{address:08x}[{y}];',          # referenced first, so placed first
+            f'void* g_keep_{address:08x}() {{ return g_pad_{address:08x}; }}',
+            f'static {tag} {g}[64];']
+    return new, STATIC_INDEX.sub(repl, code)
+
 DEFINED = re.compile(r'^(unk_[0-9a-f]{8}_(g\w+)) (g_[0-9a-f]{8}_\d+);$')
 STRUCT_BODY = re.compile(r'^struct (unk_\w+) \{\n(.*)\n\};$', re.S)
 FIELD_LINE = re.compile(r'^    (\S.*?) (f_[0-9a-f]+);$', re.M)
 
 
 def defined_slots(decls):
-    """The TOC slots of the globals these declarations define in the file."""
-    return {m.group(2) for m in map(DEFINED.match, decls) if m}
+    """The TOC slots of the globals these declarations define in the file
+    (a static array placed after padding counts as a slot of its own: two
+    in one file would move each other)."""
+    return {m.group(2) for m in map(DEFINED.match, decls) if m} \
+        | {m.group(1) for m in (re.match(r'^static char (g_pad_\w+)\[', d) for d in decls) if m}
 
 
 def merge_slots(keep):
@@ -598,7 +676,7 @@ def _forms(item):
     passed = passed_results(code, calls)
     if passed is not None:
         forms.append((decls, passed[0], passed[1]))
-    forms += [(decls, c, k) for c, k in fewer_args(code, calls)]
+    forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls)]
     unread = unread_results(code, calls)
     if unread is not None:
         forms += [(decls, v, unread[1]) for v in ([unread[0]] + (cheap_variants(unread[0])[:2] if big
@@ -606,6 +684,9 @@ def _forms(item):
     # Globals defined in this file: GCC then reaches every member from the
     # one TOC slot of the object (section anchors), as the original does
     # for a file's own data; an extern member's address gets a slot of its own.
+    static = static_arrays(decls, code, address)
+    if static is not None:
+        forms += [(static[0], v, calls) for v in [static[1]] + tail_flips(static[1]) + flips(static[1])[:4]]
     defined = defined_globals(decls)
     if defined != decls:
         forms += [(defined, v, calls) for v in ([code] + merge_ors(code) + tail_flips(code)[-1:] if big

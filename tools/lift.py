@@ -2692,6 +2692,25 @@ def fewer_args(code, callees, limit=6):
                 return out
     return out
 
+def int_args(code, callees, limit=4):
+    """[(code, callees)] with one callee's unsigned parameters declared int
+    (all of them, then each one alone): the type a parameter gets is a
+    guess, and the original sign-extends an argument it passes as int
+    (extsw) where an unsigned one is zero-extended (fn_00f47280)."""
+    out = []
+    for key, (rtype, types, local) in callees.items():
+        ks = [k for k, ty in enumerate(types) if ty in ('u32', 'u16', 'u8')]
+        if not ks or not re.search(rf'\b{callee_name(key, local)}\(', code):
+            continue
+        for sel in ([ks] if len(ks) == 1 else [ks] + [[k] for k in ks]):
+            new = dict(callees)
+            new[key] = (rtype, tuple('int' if k in sel else ty for k, ty in enumerate(types))
+                        if isinstance(types, tuple) else ['int' if k in sel else ty for k, ty in enumerate(types)], local)
+            out.append((code, new))
+            if len(out) >= limit:
+                return out
+    return out
+
 def callee_address(key):
     return key if isinstance(key, int) else key[0]
 

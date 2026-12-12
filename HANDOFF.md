@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,106 of 51,929 functions** (6.54% of code, 809 of 4,662
+- Matched: **22,121 of 51,929 functions** (6.55% of code, 809 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -252,6 +252,16 @@ tools.
     form): the arity finder counts a register the callee reads, but the
     value may be a leftover (`fn_0041c0dc`). 75 direct matches when
     measured alone; the full cycle gained 57.
+  - Destructors of several Havok array members (`classgen.member_destructor`
+    with more than one member, the free call declared throw()): fn_00e9e810,
+    fn_00ddaae0. Callees' unsigned parameters declared int
+    (`lift.int_args`, fn_00f47280 sign-extends a size). Global reads moved
+    before the first test (`permute.hoist_loads`, fn_007e6290). File-static
+    record arrays (`permute.static_arrays`): a global read only as
+    `g[i].field` defined static after a static padding object that a small
+    function references first, so GCC places it at the original's offset
+    from the section anchor and adds the field offset to the scaled index
+    (fn_0003565c). Together: 15.
   - Not solved: `fn_0018fa30` (group 1, missing clrldi): the base of the
     indexed vector stores is a zero-extended `this`; an `unsigned`
     parameter gives that, and loading the four vectors into temporaries

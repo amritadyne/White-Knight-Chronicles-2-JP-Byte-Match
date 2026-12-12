@@ -524,39 +524,74 @@ def as_methods(lines, calls, prefix):
 
 
 def member_destructor(made, cls, methods):
-    """A destructor whose whole body works on one member (every use of the
-    object is &this->f_N) as that member's inline destructor: the member's
-    address is then computed first, in its own register (hkArray members
-    of the Havok classes). methods: calls also as member functions (see
-    as_methods). None if the body does not have that form."""
+    """A destructor whose body works on members only (each top-level
+    statement uses one member, &this->f_N, later members first) as those
+    members' inline destructors: each member's address is then computed in
+    its own register (hkArray members of the Havok classes: fn_00de2708,
+    three in fn_00e9e810). methods: calls also as member functions (see
+    as_methods), declared throw() when there are several members (the
+    original has no cleanup code between them). None if the body does not
+    have that form."""
     decls, code, calls, symbol = made
     lines = code.split('\n')
     inner = lines[1:-1]
-    text = '\n'.join(inner)
-    offs = set(re.findall(r'\(&this->f_([0-9a-f]+)\)', text))
-    if len(offs) != 1 or re.sub(r'\(&this->f_[0-9a-f]+\)', '', text).count('this') or not text.strip():
-        return None
-    off = offs.pop()
-    mname = f'{cls}_mi{off}'
-    body = [l.replace(f'(&this->f_{off})', '(this)') for l in inner]
-    extra = []
-    if methods:
-        made_m = as_methods(body, calls, mname)
-        if made_m is None:
+    local = [l for l in inner if re.fullmatch(r'    \S+ t\d+;', l)]
+    rest = [l for l in inner if l not in local]
+    statements, i = [], 0
+    while i < len(rest):
+        j = i + 1
+        if rest[i].endswith('{'):
+            while j < len(rest) and rest[j] != '    }':
+                j += 1
+            j += 1
+        statements.append(rest[i:j])
+        i = j
+    groups = []                                          # [(offset, lines)]
+    for st in statements:
+        text = '\n'.join(st)
+        offs = set(re.findall(r'\(&this->f_([0-9a-f]+)\)', text))
+        if len(offs) != 1 or re.sub(r'\(&this->f_[0-9a-f]+\)', '', text).count('this'):
             return None
-        body, extra = made_m
+        off = offs.pop()
+        if groups and groups[-1][0] == off:
+            groups[-1][1].extend(st)
+        else:
+            groups.append((off, list(st)))
+    if not groups or [int(o, 16) for o, _ in groups] != sorted({int(o, 16) for o, _ in groups}, reverse=True):
+        return None
     out = list(decls)
-    k = next((i for i, d in enumerate(out) if re.match(rf'struct {cls}\b.*\{{', d)), None)
+    k = next((n for n, d in enumerate(out) if re.match(rf'struct {cls}\b.*\{{', d)), None)
     if k is None:
         return None
-    field = f'    u8 f_{off};'
-    if out[k].count(field) != 1:
-        return None
-    member = [f'struct {mname} {{', f'    ~{mname}() {{'] + ['    ' + l for l in body] + ['    }', '    char pad[4];', '};']
-    out[k] = out[k].replace(field, f'    {mname} f_{off};')
-    out[k:k] = extra + ['\n'.join(member)]
+    fields = out[k].split('\n')
+    types = []
+    for off, body_lines in groups:
+        mname = f'{cls}_mi{off}'
+        n = next((x for x, l in enumerate(fields) if l == f'    u8 f_{off};'), None)
+        if n is None:
+            return None
+        size = 1
+        pad = re.fullmatch(rf'    char pad_{int(off, 16) + 1:x}\[(\d+)\];', fields[n + 1]) if n + 1 < len(fields) else None
+        if pad:
+            size += int(pad.group(1))
+            del fields[n + 1]
+        fields[n] = f'    {mname} f_{off};'
+        body = [l.replace(f'(&this->f_{off})', '(this)') for l in body_lines]
+        used = [l for l in local if re.search(rf'\b{l.split()[-1][:-1]}\b', '\n'.join(body))]
+        body = used + body
+        extra = []
+        if methods:
+            made_m = as_methods(body, calls, mname)
+            if made_m is None:
+                return None
+            body, extra = made_m
+            if len(groups) > 1:
+                extra = [re.sub(r'\);\s*\};$', ') throw(); };', x) for x in extra]
+        types += extra + ['\n'.join([f'struct {mname} {{', f'    ~{mname}() {{'] + ['    ' + l for l in body]
+                                     + ['    }', f'    char pad[{max(size, 4)}];', '};'])]
+    out[k] = '\n'.join(fields)
+    out[k:k] = types
     return out, f'{lines[0]}\n}}', calls, symbol
-
 
 def vtable_chain(address, decls, code, hidden):
     """(decls, code, calls, symbol pattern) of a function that only stores
