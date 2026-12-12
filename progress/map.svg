@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 6.656% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">22,322 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 6.658% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">22,326 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -166,9 +166,9 @@
 <g><title>auto_0003bf24: 0.00% matched, 0.00% fuzzy, 6,040 bytes</title>
 <rect x="100.36" y="64.00" width="11.19" height="14.50" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_0003d6bc: 30.84% matched, 30.84% fuzzy, 3,048 bytes</title>
+<g><title>auto_0003d6bc: 37.14% matched, 37.14% fuzzy, 3,048 bytes</title>
 <rect x="111.55" y="64.00" width="7.84" height="10.44" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="111.55" y="71.22" width="7.84" height="3.22" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="111.55" y="70.56" width="7.84" height="3.88" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_0003e2a4: 0.00% matched, 0.00% fuzzy, 1,184 bytes</title>
 <rect x="111.55" y="74.44" width="7.84" height="4.06" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -3963,10 +3963,10 @@
 <rect x="382.72" y="88.20" width="6.55" height="5.15" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="382.72" y="91.86" width="6.55" height="1.49" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>TREASUREBOX_TRGPOINT_2: 4.74% matched, 4.74% fuzzy, 12,572 bytes</title>
+<g><title>TREASUREBOX_TRGPOINT_2: 6.14% matched, 6.14% fuzzy, 12,572 bytes</title>
 <rect x="359.20" y="93.35" width="26.92" height="12.54" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="359.20" y="105.30" width="26.92" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="359.20" y="105.30" width="26.92" height="0.59" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="359.20" y="105.12" width="26.92" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="359.20" y="105.12" width="26.92" height="0.77" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CTreasureBoxManager_CMyMQEx: 0.00% matched, 0.00% fuzzy, 364 bytes</title>
 <rect x="386.11" y="93.35" width="3.16" height="3.09" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

@@ -899,6 +899,146 @@ def indexed_loops(decls, code, address):
         h += 1
     return (decls, '\n'.join(lines)) if changed else None
 
+def _array_struct(decls, header, base, low, count, stride, fields, text, address):
+    """decls with base's struct holding an array of count records of stride
+    bytes at low (fields: offset -> type, added to by references in text to
+    the struct's fields in that range, which become array elements), and
+    text with those references rewritten. (decls, text, record tag) or
+    None."""
+    end = low + count * stride
+    if base.startswith('a'):
+        pm = re.search(rf'(unk_\w+)\* {base}\b', header)
+    else:
+        g = base[2:-1]
+        pm = next((x for x in (re.match(rf'^extern (unk_\w+) {g};$', d) for d in decls) if x), None)
+    if not pm:
+        return None
+    tag = pm.group(1)
+    si = next((i for i, d in enumerate(decls) if d.startswith(f'struct {tag} {{')), None)
+    if si is None:
+        return None
+    struct_fields = []
+    for l in decls[si].split('\n')[1:-1]:
+        fm = STRUCT_LINE.match(l)
+        if not fm:
+            return None
+        if not fm.group(2).startswith('pad_'):
+            struct_fields.append((int(fm.group(2)[2:], 16), fm.group(1), fm.group(2)))
+    arr = f'{base}->r_{low:x}'
+    kept = []
+    for off, ty, name in struct_fields:
+        if not low <= off < end:
+            kept.append((off, ty, name))
+            continue
+        idx, r = divmod(off - low, stride)
+        pat = re.escape(f'{base}->f_{off:x}') + r'\b'
+        if re.search(pat, text):
+            if fields.setdefault(r, ty) != ty:
+                return None
+            text = re.sub(pat, f'{arr}[{idx}].f_{r:x}', text)
+    inside = [f'{o:x}' for o, _, _ in struct_fields if low <= o < end]
+    if inside and re.search(r'(?<![\]\w>])f_(' + '|'.join(inside) + r')\b', text):
+        return None                                      # a field of the range reached some other way
+    pos, rec = 0, []
+    for r in sorted(fields):
+        if r < pos or r < 0:
+            return None
+        if r > pos:
+            rec.append(f'    char pad_{pos:x}[{r - pos}];')
+        rec.append(f'    {fields[r]} f_{r:x};')
+        pos = r + _field_size(fields[r])
+    if pos > stride:
+        return None
+    if pos < stride:
+        rec.append(f'    char pad_{pos:x}[{stride - pos}];')
+    rtag = f'unk_{address:08x}_r{low:x}'
+    kept.append((low, rtag, f'r_{low:x}[{count}]'))
+    out, pos = [], 0
+    for off, ty, name in sorted(kept):
+        if off < pos:
+            return None
+        if off > pos:
+            out.append(f'    char pad_{pos:x}[{off - pos}];')
+        out.append(f'    {ty} {name};')
+        pos = off + (count * stride if ty == rtag else _field_size(ty))
+    decls = list(decls)
+    decls[si] = f'struct {tag} {{\n' + '\n'.join(out) + '\n};'
+    decls.insert(si, f'struct {rtag} {{\n' + '\n'.join(rec) + '\n};')
+    return decls, text, rtag
+
+
+def pointer_loops(decls, code, address):
+    """The code with a pointer stepped through a do-while loop up to an end
+    address (p = &a0->f_X; do { ... p += S; } while (&a0->f_END != p);)
+    written as a typed pointer over an array of records, for (p = a0->r_X;
+    p != a0->r_X + N; p++): only a declared array lets GCC count the
+    iterations and predict the loop branch (fn_0003dca4). (decls, code) or
+    None."""
+    lines = code.split('\n')
+    changed = False
+    h = 0
+    while h < len(lines):
+        if not lines[h].endswith('do {'):
+            h += 1
+            continue
+        ind = lines[h][:-len('do {')]
+        e = next((k for k in range(h + 1, len(lines)) if lines[k].startswith(ind + '} while (')), None)
+        if e is None:
+            return None
+        sm = re.fullmatch(rf'{ind}    (v\d+) = \(void\*\)\(\(char\*\)\1 \+ (\d+)\);', lines[e - 1])
+        if not sm:
+            h = e + 1
+            continue
+        var, stride = sm.group(1), int(sm.group(2))
+        cm = re.fullmatch(rf'{ind}\}} while \(\(int\)\(\(&(a\d+|\(&g_[0-9a-f]{{8}}_\d+\))->f_([0-9a-f]+)\)\) != \(int\)\({var}\)\);', lines[e]) \
+            or re.fullmatch(rf'{ind}\}} while \(\(int\)\({var}\) != \(int\)\(\(&(a\d+|\(&g_[0-9a-f]{{8}}_\d+\))->f_([0-9a-f]+)\)\)\);', lines[e])
+        sets = [i for i, l in enumerate(lines) if re.match(rf'^ +{var} = ', l)]
+        if not cm or len(sets) != 2 or sets[0] >= h:
+            h = e + 1
+            continue
+        base, end = cm.group(1), int(cm.group(2), 16)
+        im = re.fullmatch(rf' +{var} = \(void\*\)\(\(&{re.escape(base)}->f_([0-9a-f]+)\)\);', lines[sets[0]]) \
+            or re.fullmatch(rf' +{var} = \(void\*\)\({re.escape(base)}\)();', lines[sets[0]])
+        if not im or any(re.search(rf'\b{var}\b', l) for l in lines[e + 1:]):
+            h = e + 1
+            continue
+        low = int(im.group(1) or '0', 16)
+        if end <= low or (end - low) % stride:
+            h = e + 1
+            continue
+        count = (end - low) // stride
+        fields = {}
+
+        def access(fm):
+            r = int(fm.group(2) or 0) + int(fm.group(3))
+            if fields.setdefault(r, fm.group(1)) != fm.group(1):
+                raise ValueError
+            return f'{var}->f_{r:x}'
+        body = '\n'.join(lines[h + 1:e - 1])
+        try:
+            body = re.sub(rf'FIELD\(([\w ]+), (?:\(char\*\){var} \+ (-?\d+)|{var}), (-?\d+)\)', access, body)
+        except ValueError:
+            return None
+        rest = '\n'.join(lines[:sets[0]] + lines[sets[0] + 1:h] + ['@BODY@'] + lines[e + 1:])
+        made = _array_struct(decls, lines[0], base, low, count, stride, fields, rest.replace('@BODY@', body), address)
+        if made is None:
+            h = e + 1
+            continue
+        decls, text, rtag = made
+        arr = f'{base}->r_{low:x}'
+        text = re.sub(rf'^    void\* {var};$', f'    {rtag}* {var};', text, flags=re.M)
+        new_lines = text.split('\n')
+        # put the loop back around the body: the body sits where the do was
+        start = sets[0] - (1 if sets[0] < h else 0)
+        head = h - 1                                     # index of the body's first line now
+        new_lines.insert(head, f'{ind}for ({var} = {arr}; {var} != {arr} + {count}; {var}++) {{')
+        body_len = len(body.split('\n')) if body else 0
+        new_lines.insert(head + 1 + body_len, f'{ind}}}')
+        lines = new_lines
+        changed = True
+        h = head + 1
+    return (decls, '\n'.join(lines)) if changed else None
+
 DEFINED = re.compile(r'^(unk_[0-9a-f]{8}_(g\w+)) (g_[0-9a-f]{8}_\d+);$')
 STRUCT_BODY = re.compile(r'^struct (unk_\w+) \{\n(.*)\n\};$', re.S)
 FIELD_LINE = re.compile(r'^    (\S.*?) (f_[0-9a-f]+);$', re.M)
@@ -996,6 +1136,9 @@ def _forms(item):
     # Globals defined in this file: GCC then reaches every member from the
     # one TOC slot of the object (section anchors), as the original does
     # for a file's own data; an extern member's address gets a slot of its own.
+    ptrs = pointer_loops(decls, code, address)
+    if ptrs is not None:
+        forms += [(ptrs[0], v, calls) for v in [ptrs[1]] + flips(ptrs[1])[:4] + reorders(ptrs[1])[:8]]
     indexed = indexed_loops(decls, code, address)
     if indexed is not None:
         forms += [(indexed[0], v, calls) for v in [indexed[1]] + flips(indexed[1])[:4] + tail_flips(indexed[1])[-1:]]
