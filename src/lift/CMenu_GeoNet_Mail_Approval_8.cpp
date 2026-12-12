@@ -36,26 +36,26 @@ struct unk_00459d70_gma64_0 {
 };
 extern unk_00459d70_gma64 g_00459d70_0;
 int fn_00459d70(void) {
-    int v0;
-    int v3;
-    int v6;
+    int v1;
+    int v4;
+    int v7;
     if ((int)((&g_00459d70_0)->f_0->f_0) != (int)(0)) {
         if ((int)((&g_00459d70_0)->f_0->f_4) != (int)(0)) {
             if ((u32)((&g_00459d70_0)->f_0->f_1c) > (u32)((&g_00459d70_0)->f_0->f_30)) {
                 (&g_00459d70_0)->f_0->f_30 = (u32)((&g_00459d70_0)->f_0->f_30 + 1);
-                v0 = (int)(1);
+                v1 = (int)(1);
             } else {
-                v0 = (int)(0);
+                v1 = (int)(0);
             }
-            v3 = (int)(v0);
+            v4 = (int)(v1);
         } else {
-            v3 = (int)(0);
+            v4 = (int)(0);
         }
-        v6 = (int)(v3);
+        v7 = (int)(v4);
     } else {
-        v6 = (int)(0);
+        v7 = (int)(0);
     }
-    return (int)(v6);
+    return (int)(v7);
 }
 
 struct unk_00459db8_gma64;
@@ -95,26 +95,26 @@ struct unk_00459df4_gma64_0 {
 };
 extern unk_00459df4_gma64 g_00459df4_0;
 int fn_00459df4(void) {
-    int v0;
-    int v3;
-    int v6;
+    int v1;
+    int v4;
+    int v7;
     if ((int)((&g_00459df4_0)->f_0->f_0) != (int)(0)) {
         if ((int)((&g_00459df4_0)->f_0->f_c) != (int)(0)) {
             if ((u32)((&g_00459df4_0)->f_0->f_24) > (u32)((&g_00459df4_0)->f_0->f_34)) {
                 (&g_00459df4_0)->f_0->f_34 = (u32)((&g_00459df4_0)->f_0->f_34 + 1);
-                v0 = (int)(1);
+                v1 = (int)(1);
             } else {
-                v0 = (int)(0);
+                v1 = (int)(0);
             }
-            v3 = (int)(v0);
+            v4 = (int)(v1);
         } else {
-            v3 = (int)(0);
+            v4 = (int)(0);
         }
-        v6 = (int)(v3);
+        v7 = (int)(v4);
     } else {
-        v6 = (int)(0);
+        v7 = (int)(0);
     }
-    return (int)(v6);
+    return (int)(v7);
 }
 
 struct unk_00459e3c_gma64;
@@ -163,26 +163,26 @@ struct unk_00459e74_gma64_0 {
 };
 extern unk_00459e74_gma64 g_00459e74_0;
 int fn_00459e74(void) {
-    int v0;
-    int v3;
-    int v6;
+    int v1;
+    int v4;
+    int v7;
     if ((int)((&g_00459e74_0)->f_0->f_0) != (int)(0)) {
         if ((int)((&g_00459e74_0)->f_0->f_10) != (int)(0)) {
             if ((u32)((&g_00459e74_0)->f_0->f_28) > (u32)((&g_00459e74_0)->f_0->f_38)) {
                 (&g_00459e74_0)->f_0->f_38 = (u32)((&g_00459e74_0)->f_0->f_38 + 1);
-                v0 = (int)(1);
+                v1 = (int)(1);
             } else {
-                v0 = (int)(0);
+                v1 = (int)(0);
             }
-            v3 = (int)(v0);
+            v4 = (int)(v1);
         } else {
-            v3 = (int)(0);
+            v4 = (int)(0);
         }
-        v6 = (int)(v3);
+        v7 = (int)(v4);
     } else {
-        v6 = (int)(0);
+        v7 = (int)(0);
     }
-    return (int)(v6);
+    return (int)(v7);
 }
 
 struct unk_00459ebc_gma64;

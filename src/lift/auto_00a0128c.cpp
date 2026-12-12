@@ -28,15 +28,15 @@ struct unk_00a013b8_a0 {
     u32 f_10;
 };
 int fn_00a013b8(unk_00a013b8_a0* a0) {
-    int v1;
+    int v2;
     if ((int)(a0->f_c) != (int)(0)) {
         fn_009c0408((u32)(a0->f_0), (int)((int)a0->f_10));
         a0->f_c = (u8)(0);
-        v1 = (int)(0);
+        v2 = (int)(0);
     } else {
-        v1 = (int)(-1);
+        v2 = (int)(-1);
     }
-    return (int)(v1);
+    return (int)(v2);
 }
 
 struct unk_00a01628_a0 {

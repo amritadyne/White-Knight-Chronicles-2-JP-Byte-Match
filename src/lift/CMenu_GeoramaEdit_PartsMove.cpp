@@ -19,16 +19,16 @@ struct unk_009089a0_a0 {
     u8 f_78;
 };
 int fn_009089a0(unk_009089a0_a0* a0, int a1) {
-    int v1;
+    int v2;
     if ((int)(a1) != (int)(0)) {
         if ((int)(a0->f_78) != (int)(0)) {
             a0->f_78 = (u8)(0);
         }
-        v1 = (int)(1);
+        v2 = (int)(1);
     } else {
-        v1 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v1);
+    return (int)(v2);
 }
 
 struct unk_009089d0_a0 {

@@ -1854,14 +1854,18 @@ class Lifter:
         stale = [] if address_text(target.text) else \
             [(bank, k) for bank in (self.gpr, self.fpr) for k in range(32)
              if bank[k] is not None and reads.search(bank[k].text)]
+        heldmap = {}
         for bank, k in stale:
             v = bank[k]
+            if id(v) in heldmap:
+                continue
             if v is value or v.ctype in ('toc', 'frame', 'tls', 'vec') or getattr(v, 'vt', None) is not None:
                 continue
             if len(value.text) > len(target.text) and value.text in v.text and \
                     not reads.search(v.text.replace(value.text, '')):
                 derived = copy.copy(v)                     # (short)(p->f - 24) after p->f = p->f - 24
                 derived.text = v.text.replace(value.text, target.text)
+                heldmap[id(v)] = derived
                 for b2 in (self.gpr, self.fpr):
                     for j in range(32):
                         if b2[j] is v:
@@ -1873,10 +1877,33 @@ class Lifter:
             self.stmts.append(f'{name} = ({vtype})({v.text});')
             held = copy.copy(v)
             held.text, held.prec = name, 0
+            heldmap[id(v)] = held
             for b2 in (self.gpr, self.fpr):
                 for j in range(32):
                     if b2[j] is v:
                         b2[j] = held
+        # A comparison already made reads the field's old value too
+        # (lwz; stw; cmpwi of the loaded value, fn_000186ec).
+        if not address_text(target.text):
+            for crf, entry in list(self.cr.items()):
+                parts = list(entry)
+                for n in (0, 1):
+                    x = parts[n]
+                    if not isinstance(x, Value) or x is value or not reads.search(x.text):
+                        continue
+                    if x.ctype in ('toc', 'frame', 'tls', 'vec') or getattr(x, 'vt', None) is not None:
+                        continue
+                    if id(x) not in heldmap:
+                        name = f'v{len(self.vars)}'
+                        vtype = getattr(x, 'cast', None) or CTYPES.get(x.ctype, 'int')
+                        self.vars.append((vtype, name))
+                        self.stmts.append(f'{name} = ({vtype})({x.text});')
+                        held = copy.copy(x)
+                        held.text, held.prec = name, 0
+                        heldmap[id(x)] = held
+                    parts[n] = heldmap[id(x)]
+                if parts != list(entry):
+                    self.cr[crf] = tuple(parts)
         self.stmts.append(f'{target.text} = {text};')
         if any(bank[k] is value for bank, k in stale):
             now = copy.copy(value)

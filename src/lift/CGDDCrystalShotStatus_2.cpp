@@ -23,15 +23,15 @@ struct unk_003c7804_a0 {
 };
 int fn_003c7804(unk_003c7804_a0* a0) {
     int t0;
-    int v3;
+    int v4;
     if ((int)(a0->f_8->f_12a) == (int)(0)) {
         t0 = fn_00074fc0((int)(6280), (int)(1));
         a0->f_8->f_12a = (u8)(1);
-        v3 = (int)(0);
+        v4 = (int)(0);
     } else {
-        v3 = (int)(-1);
+        v4 = (int)(-1);
     }
-    return (int)(v3);
+    return (int)(v4);
 }
 
 struct unk_003c7864_a0 {

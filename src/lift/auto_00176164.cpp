@@ -15,15 +15,15 @@ struct unk_001768c4_vc0 {
 };
 int fn_001768c4(unk_001768c4_a0* a0) {
     int t0;
-    int v2;
+    int v3;
     if ((int)(a0->f_51c) != (int)(0)) {
         t0 = ((unk_001768c4_vc0*)(a0->f_51c))->vf1();
         a0->f_51c = (u32)(0);
-        v2 = (int)(1);
+        v3 = (int)(1);
     } else {
-        v2 = (int)(0);
+        v3 = (int)(0);
     }
-    return (int)(v2);
+    return (int)(v3);
 }
 
 }

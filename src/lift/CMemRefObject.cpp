@@ -22,20 +22,20 @@ struct unk_000330d0_a0 {
     u8 f_18;
 };
 int fn_000330d0(unk_000330d0_a0* a0) {
-    int v1;
-    int v3;
+    int v2;
+    int v4;
     if ((int)(a0->f_4) != (int)(0)) {
         if ((int)(a0->f_18) == (int)(0)) {
             a0->f_18 = (u8)(1);
-            v1 = (int)(1);
+            v2 = (int)(1);
         } else {
-            v1 = (int)(0);
+            v2 = (int)(0);
         }
-        v3 = (int)(v1);
+        v4 = (int)(v2);
     } else {
-        v3 = (int)(0);
+        v4 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v4);
 }
 
 }

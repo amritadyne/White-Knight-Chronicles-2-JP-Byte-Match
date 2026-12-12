@@ -68,22 +68,22 @@ struct unk_000434c8_a0 {
     float f_10;
 };
 int fn_000434c8(unk_000434c8_a0* a0, int a1, float f0) {
-    int v0;
     int v1;
+    int v2;
     if ((int)(a0->f_8) != (int)(a1)) {
         if ((int)(a1) != (int)(-1)) {
             a0->f_c = (u32)(a0->f_8);
             a0->f_10 = f0;
             a0->f_8 = (u32)(a1);
-            v0 = (int)(a1);
+            v1 = (int)(a1);
         } else {
-            v0 = (int)(a0->f_8);
+            v1 = (int)(a0->f_8);
         }
-        v1 = (int)(v0);
+        v2 = (int)(v1);
     } else {
-        v1 = (int)(a0->f_8);
+        v2 = (int)(a0->f_8);
     }
-    return (int)(v1);
+    return (int)(v2);
 }
 
 struct unk_000434f8_a0 {

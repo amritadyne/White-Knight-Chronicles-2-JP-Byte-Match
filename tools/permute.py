@@ -1085,6 +1085,135 @@ def pointer_loops(decls, code, address):
         h = head + 1
     return (decls, '\n'.join(lines)) if changed else None
 
+SCALED = re.compile(r'\(char\*\)(a\d+) \+ \(int\)\(\(u32\)\(([av]\d+)\) << ([1-6])\)')
+
+
+def indexed_offsets(decls, code, address):
+    """The code with a parameter's address plus a scaled index,
+    (char*)a0 + (int)((u32)(i) << S), written as the address of an element
+    of a member array at offset 0, &a0->r_0[i] with records of 1 << S
+    bytes: GCC then adds the base first (add r3,r3,r11, fn_0003dde0).
+    (decls, code) or None."""
+    m = SCALED.search(code)
+    if not m:
+        return None
+    base, stride = m.group(1), 1 << int(m.group(3))
+    if any(x.group(1) == base and int(x.group(3)) != int(m.group(3)) for x in SCALED.finditer(code)):
+        return None
+    tag = _base_tag(base, code.split('\n', 1)[0], decls, code)
+    if tag is None:
+        return None
+    struct = next((d for d in decls if d.startswith(f'struct {tag} {{')), None)
+    if struct is None:
+        return None
+    offsets = [int(f.group(2)[2:], 16) for f in (STRUCT_LINE.match(l) for l in struct.split('\n')[1:-1])
+               if f and not f.group(2).startswith('pad_')]
+    first = min(offsets) if offsets else stride
+    count = first // stride
+    if count < 1:
+        return None
+    text = SCALED.sub(lambda x: f'(char*)(&{base}->r_0[{x.group(2)}])' if x.group(1) == base else x.group(0), code)
+    made = _array_struct(decls, code.split('\n', 1)[0], base, 0, count, stride, {}, text, address)
+    if made is None:
+        return None
+    return made[0], made[1]
+
+
+def _balanced(text, start):
+    """The index just past the parenthesis closing the one at start."""
+    depth = 0
+    for k in range(start, len(text)):
+        depth += (text[k] == '(') - (text[k] == ')')
+        if depth == 0:
+            return k + 1
+    return None
+
+
+def _strip_parens(text):
+    while text.startswith('(') and _balanced(text, 0) == len(text):
+        text = text[1:-1]
+    return text
+
+
+SCALE_FORMS = [
+    (re.compile(r'\(int\)\(\(u32\)\(([av]\d+)\) << (\d+)\)'), lambda g: 1 << int(g[1])),
+    (re.compile(r'\(int\)\(\(u32\)\(([av]\d+)\) << (\d+)\) \+ \(int\)\(\(u32\)\(\1\) << (\d+)\)'),
+     lambda g: (1 << int(g[1])) + (1 << int(g[2]))),
+    (re.compile(r'\(int\)\(\(u32\)\(([av]\d+)\) << (\d+)\) - \(int\)\(\(u32\)\(\1\) << (\d+)\)'),
+     lambda g: (1 << int(g[1])) - (1 << int(g[2]))),
+    (re.compile(r'\(int\)\(\(u32\)\(\(int\)\(([av]\d+)\) \* (\d+)\) << (\d+)\)'), lambda g: int(g[1]) << int(g[2])),
+    (re.compile(r'\(int\)\(([av]\d+)\) \* (\d+)'), lambda g: int(g[1])),
+]
+
+
+def _scaled(text):
+    """(index variable, stride, offset) of an int offset written as a scaled
+    variable plus a constant. None for any other text."""
+    text = _strip_parens(text)
+    off = 0
+    m = re.fullmatch(r'(.*) \+ (-?\d+)', text)
+    if m and _balanced('(' + m.group(1) + ')', 0) == len(m.group(1)) + 2:
+        text, off = _strip_parens(m.group(1)), int(m.group(2))
+    for pat, size in SCALE_FORMS:
+        g = pat.fullmatch(text)
+        if g:
+            stride = size(g.groups())
+            return (g.group(1), stride, off) if stride > 1 else None
+    return None
+
+
+def record_indexes(decls, code, address):
+    """The code with fields reached through a parameter's address plus a
+    scaled index (FIELD(T, (char*)a0 + (int)(i*72 + 272), 4), the stride
+    written as GCC's shifts and adds) as fields of records in a member
+    array, a0->r_114[i].f_0: GCC then computes the address as the
+    original does (fn_000186ec). (decls, code) or None."""
+    header = code.split('\n', 1)[0]
+    found = {}                                      # (base, var, stride) -> [(start, end, kind, off, type, k)]
+    for m in re.finditer(r'FIELD\(([\w ]+), \(char\*\)(a\d+|\(&l\)) \+ \(int\)\(', code):
+        open_ = m.end() - 1
+        close = _balanced(code, open_)
+        if close is None:
+            continue
+        sc = _scaled(code[open_ + 1:close - 1])
+        km = re.match(r', (-?\d+)\)', code[close:])
+        if sc is None or not km:
+            continue
+        found.setdefault((m.group(2), sc[0], sc[1]), []).append(
+            (m.start(), close + km.end(), 'field', sc[2] + int(km.group(1)), m.group(1)))
+    if not found:
+        return None
+    text = code
+    for (base, var, stride), uses in found.items():
+        low = min(off for *_, off, _ in uses)
+        fields = {}
+        for *_, off, ty in uses:
+            rel = off - low
+            if rel >= stride or fields.setdefault(rel, ty) != ty:
+                return None
+        tag = _base_tag(base, header, decls, text)
+        struct = next((d for d in decls if tag and d.startswith(f'struct {tag} {{')), None)
+        if struct is None:
+            return None
+        offsets = sorted(int(f.group(2)[2:], 16) for f in (STRUCT_LINE.match(l) for l in struct.split('\n')[1:-1])
+                         if f and not f.group(2).startswith('pad_'))
+        after = [o for o in offsets if o >= low + stride]
+        count = max(1, (after[0] - low) // stride) if after else 1
+        arr = f'{base}->r_{low:x}'
+
+        def sub(m):
+            sc = _scaled(m.group(3))
+            if sc is None or sc[0] != var or sc[1] != stride or m.group(2) != base:
+                return m.group(0)
+            return f'{arr}[{var}].f_{sc[2] + int(m.group(4)) - low:x}'
+        pattern = (r'FIELD\(([\w ]+), \(char\*\)(a\d+|\(&l\)) \+ \(int\)\(((?:[^()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))*)\), (-?\d+)\)')
+        text = re.sub(pattern, sub, text)
+        made = _array_struct(decls, header, base, low, count, stride, fields, text, address)
+        if made is None:
+            return None
+        decls, text = made[0], made[1]
+    return (decls, text) if text != code else None
+
 DEFINED = re.compile(r'^(unk_[0-9a-f]{8}_(g\w+)) (g_[0-9a-f]{8}_\d+);$')
 STRUCT_BODY = re.compile(r'^struct (unk_\w+) \{\n(.*)\n\};$', re.S)
 FIELD_LINE = re.compile(r'^    (\S.*?) (f_[0-9a-f]+);$', re.M)
@@ -1183,6 +1312,12 @@ def _forms(item):
     # Globals defined in this file: GCC then reaches every member from the
     # one TOC slot of the object (section anchors), as the original does
     # for a file's own data; an extern member's address gets a slot of its own.
+    recs = record_indexes(decls, code, address)
+    if recs is not None:
+        forms += [(recs[0], v, calls) for v in [recs[1]] + flips(recs[1])[:4] + reorders(recs[1])[:8]]
+    offs = indexed_offsets(decls, code, address)
+    if offs is not None:
+        forms += [(offs[0], v, calls) for v in [offs[1]] + flips(offs[1])[:4] + tail_flips(offs[1])[-1:]]
     ptrs = pointer_loops(decls, code, address)
     if ptrs is not None:
         forms += [(ptrs[0], v, calls) for v in [ptrs[1]] + flips(ptrs[1])[:4] + reorders(ptrs[1])[:8]]

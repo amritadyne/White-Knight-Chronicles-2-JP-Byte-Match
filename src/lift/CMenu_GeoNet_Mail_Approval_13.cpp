@@ -127,32 +127,32 @@ struct unk_0049df98_gm6a0_0 {
 };
 extern unk_0049df98_gm6a0 g_0049df98_0;
 int fn_0049df98(void) {
-    int v0;
-    int v2;
-    int v5;
-    int v9;
+    int v1;
+    int v3;
+    int v6;
+    int v10;
     if ((int)((&g_0049df98_0)->f_0->f_1040) != (int)(0)) {
         if ((int)((&g_0049df98_0)->f_0->f_60) != (int)(0)) {
             if ((int)((&g_0049df98_0)->f_0->f_64) != (int)(0)) {
                 if ((u32)((&g_0049df98_0)->f_0->f_64) > (u32)(FIELD(u32, (&(&g_0049df98_0)->f_0->f_68), 0))) {
                     FIELD(u32, (&(&g_0049df98_0)->f_0->f_68), 0) = (u32)(FIELD(u32, (&(&g_0049df98_0)->f_0->f_68), 0) + 1);
-                    v0 = (int)(1);
+                    v1 = (int)(1);
                 } else {
-                    v0 = (int)(0);
+                    v1 = (int)(0);
                 }
-                v2 = (int)(v0);
+                v3 = (int)(v1);
             } else {
-                v2 = (int)(0);
+                v3 = (int)(0);
             }
-            v5 = (int)(v2);
+            v6 = (int)(v3);
         } else {
-            v5 = (int)(0);
+            v6 = (int)(0);
         }
-        v9 = (int)(v5);
+        v10 = (int)(v6);
     } else {
-        v9 = (int)(0);
+        v10 = (int)(0);
     }
-    return (int)(v9);
+    return (int)(v10);
 }
 
 struct unk_0049e290_a0 {

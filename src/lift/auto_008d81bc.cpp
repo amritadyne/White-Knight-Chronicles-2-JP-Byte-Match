@@ -22,16 +22,16 @@ struct unk_008d81bc_a0 {
 extern char g_008d81bc_0[];
 int fn_008d81bc(unk_008d81bc_a0* a0) {
     int t1;
-    int v1;
+    int v2;
     if ((int)(a0->f_9c4) == (int)(0)) {
         a0->f_9c4 = (u32)(3);
         fn_008d683c((void*)((&a0->f_10)), (void*)(g_008d81bc_0), (int)(1001));
         t1 = fn_008d66fc((void*)((&a0->f_10)));
-        v1 = (int)(1);
+        v2 = (int)(1);
     } else {
-        v1 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v1);
+    return (int)(v2);
 }
 
 struct unk_008d8924_a1 {

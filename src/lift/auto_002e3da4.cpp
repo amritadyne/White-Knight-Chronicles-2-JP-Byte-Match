@@ -1538,24 +1538,24 @@ struct unk_002eefb0_a0 {
 };
 int fn_002eefb0(unk_002eefb0_a0* a0) {
     int t0;
-    int v0;
-    int v3;
-    int v5;
+    int v1;
+    int v4;
+    int v6;
     if ((int)(a0->f_1b4) >= (int)(0)) {
         if ((int)(a0->f_1c8) != (int)(a0->f_1b4)) {
             a0->f_1c8 = (u32)(a0->f_1b4);
-            v0 = (int)((int)a0->f_1b4);
+            v1 = (int)((int)a0->f_1b4);
             a0->f_1b4 = (u32)(-1);
-            t0 = stub_002eef70((void*)(a0), (int)(v0));
-            v3 = (int)(1);
+            t0 = stub_002eef70((void*)(a0), (int)(v1));
+            v4 = (int)(1);
         } else {
-            v3 = (int)(0);
+            v4 = (int)(0);
         }
-        v5 = (int)(v3);
+        v6 = (int)(v4);
     } else {
-        v5 = (int)(0);
+        v6 = (int)(0);
     }
-    return (int)(v5);
+    return (int)(v6);
 }
 
 int fn_002ef008(int a0) {

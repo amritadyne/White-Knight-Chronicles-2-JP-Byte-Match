@@ -25,15 +25,15 @@ struct unk_00a3def8_gm27d0 {
 };
 extern unk_00a3def8_gm27d0 g_00a3def8_0;
 u32 fn_00a3def8(void) {
-    int v1;
+    int v2;
     if ((int)((&g_00a3def8_0)->f_0) != (int)(0)) {
         stub_00a3de68((u32)((&g_00a3def8_0)->f_4));
         (&g_00a3def8_0)->f_0 = (u32)(0);
-        v1 = (int)(0);
+        v2 = (int)(0);
     } else {
-        v1 = (int)(5);
+        v2 = (int)(5);
     }
-    return (u32)((u32)(v1) & (u32)(5));
+    return (u32)((u32)(v2) & (u32)(5));
 }
 
 struct unk_00a3df4c_gm27d0;

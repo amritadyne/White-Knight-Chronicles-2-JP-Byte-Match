@@ -13,15 +13,15 @@ struct unk_0093ba04_a0 {
 };
 int fn_0093ba04(unk_0093ba04_a0* a0) {
     int t0;
-    int v2;
+    int v3;
     if ((int)(a0->f_4) != (int)(0)) {
         t0 = fn_00bcc100((void*)(a0->f_4));
         a0->f_4 = (u32)(0);
-        v2 = (int)((u32)(__builtin_abs((int)(t0)) + -1) >> 31);
+        v3 = (int)((u32)(__builtin_abs((int)(t0)) + -1) >> 31);
     } else {
-        v2 = (int)(0);
+        v3 = (int)(0);
     }
-    return (int)(v2);
+    return (int)(v3);
 }
 
 struct unk_0093ba68_a0 {

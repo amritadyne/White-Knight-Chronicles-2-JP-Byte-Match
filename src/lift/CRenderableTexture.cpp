@@ -24,14 +24,14 @@ struct unk_000dbd90_a0 {
     u32 f_8;
 };
 int fn_000dbd90(unk_000dbd90_a0* a0) {
-    int v1;
+    int v2;
     if ((int)(a0->f_8) == (int)(1)) {
         a0->f_8 = (u32)(2);
-        v1 = (int)(1);
+        v2 = (int)(1);
     } else {
-        v1 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v1);
+    return (int)(v2);
 }
 
 }
