@@ -726,7 +726,9 @@
 00dd30ec ._ZN15unk_00dd30ec_a0D2Ev
 00dd37dc ._ZN15unk_00dd37dc_a0D2Ev
 00ddd2f0 ._ZN15unk_00ddd2f0_a0D2Ev
+00de108c ._ZN15unk_00de108c_a0D0Ev
 00de1abc ._ZN15unk_00de1abc_a0D2Ev
+00de2708 ._ZN15unk_00de2708_a0D0Ev
 00de78f8 ._ZN15unk_00de78f8_a0D2Ev
 00de825c ._ZN15unk_00de825c_a0D2Ev
 00de9058 ._ZN15unk_00de9058_a0D2Ev
@@ -743,6 +745,8 @@
 00dfeffc ._ZN15unk_00dfeffc_a0D2Ev
 00dff200 ._ZN15unk_00dff200_a0C2Ev
 00dff240 ._ZN15unk_00dff240_a0C2Ev
+00dffd48 ._ZN15unk_00dffd48_a0D0Ev
+00e00070 ._ZN15unk_00e00070_a0D0Ev
 00e0bc38 ._ZN15unk_00e0bc38_a0D2Ev
 00e0c0a8 ._ZN15unk_00e0c0a8_a0D2Ev
 00e22880 ._ZN15unk_00e22880_a0D2Ev
@@ -785,7 +789,9 @@
 00f00768 ._ZN15unk_00f00768_a0D2Ev
 00f00df8 ._ZN15unk_00f00df8_a0D2Ev
 00f24fb8 ._ZN15unk_00f24fb8_a0D2Ev
+00f277f0 ._ZN15unk_00f277f0_a0D0Ev
 00f2ddb4 ._ZN15unk_00f2ddb4_a0D0Ev
+00f3ccd8 ._ZN15unk_00f3ccd8_a0D0Ev
 00f44d70 ._ZN15unk_00f44d70_a0D2Ev
 00f44ed0 ._ZN15unk_00f44ed0_a0D2Ev
 00f45464 ._ZN15unk_00f45464_a0D2Ev
@@ -804,6 +810,7 @@
 00f58640 ._ZN15unk_00f58640_a0D2Ev
 00f6bfa8 ._ZN15unk_00f6bfa8_a0D2Ev
 00f75eec ._ZN15unk_00f75eec_a0D2Ev
+00f76294 ._ZN15unk_00f76294_a0D0Ev
 00f81b80 ._ZN15unk_00f81b80_a0D2Ev
 00fdd554 ._ZN15unk_00fdd554_a0D0Ev
 00fddd98 ._ZN15unk_00fddd98_a0D0Ev

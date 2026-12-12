@@ -406,6 +406,101 @@ def destructor(address, decls, code, calls, pads, inline, hoist=False, peel=True
         symbol = rf'\._ZN{len(cls)}{cls}D{"0" if deleting else "2"}Ev'
     return out, code, {t: c for t, c in calls.items() if t not in drop}, symbol
 
+def split_args(text, start):
+    """The arguments of the call whose '(' is at text[start], and the index
+    after its ')'; None if unbalanced."""
+    depth, args, cur = 0, [], start + 1
+    for i in range(start, len(text)):
+        ch = text[i]
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+            if depth == 0:
+                if text[cur:i].strip():
+                    args.append(text[cur:i].strip())
+                return args, i + 1
+        elif ch == ',' and depth == 1:
+            args.append(text[cur:i].strip())
+            cur = i + 1
+    return None
+
+
+def as_methods(lines, calls, prefix):
+    """Calls whose first argument does not involve the object as member
+    function calls on that argument: GCC then evaluates the object first
+    (a Havok array's inline destructor calling its allocator, fn_00de2708).
+    (lines, declarations) or None if no call qualifies."""
+    decls, out, changed = {}, [], False
+    for line in lines:
+        pos = 0
+        while True:
+            m = re.compile(r'\bfn_([0-9a-f]{8})\(').search(line, pos)
+            if not m:
+                break
+            target = int(m.group(1), 16)
+            sig = calls.get(target)
+            parsed = split_args(line, m.end() - 1)
+            if sig is None or sig[2] or not parsed or not parsed[0] or 'this' in parsed[0][0]:
+                pos = m.end()
+                continue
+            args, after = parsed
+            rtype, types, _ = sig
+            name = f'{prefix}_c{target:08x}'
+            decls[name] = f'struct {name} {{ {rtype} m({", ".join(types[1:]) or "void"}); }};'
+            call = f'(({name}*)({args[0]}))->m({", ".join(args[1:])})'
+            line = line[:m.start()] + call + line[after:]
+            pos = m.start() + len(call)
+            changed = True
+        out.append(line)
+    if not changed:
+        return None
+    # A result nothing reads: the method returns void (an unused int
+    # result still changes the scheduling).
+    text = '\n'.join(out)
+    for i, line in enumerate(out):
+        m = re.fullmatch(rf'(\s*)(t\d+) = \(\(({prefix}_c[0-9a-f]{{8}})\*\)(.*);', line)
+        if m and len(re.findall(rf'\b{m.group(2)}\b', text)) == 2:      # its declaration and this
+            out[i] = f'{m.group(1)}(({m.group(3)}*){m.group(4)};'
+            decls[m.group(3)] = re.sub(r'\{ \S+ m\(', '{ void m(', decls[m.group(3)])
+    return out, list(decls.values())
+
+
+def member_destructor(made, cls, methods):
+    """A destructor whose whole body works on one member (every use of the
+    object is &this->f_N) as that member's inline destructor: the member's
+    address is then computed first, in its own register (hkArray members
+    of the Havok classes). methods: calls also as member functions (see
+    as_methods). None if the body does not have that form."""
+    decls, code, calls, symbol = made
+    lines = code.split('\n')
+    inner = lines[1:-1]
+    text = '\n'.join(inner)
+    offs = set(re.findall(r'\(&this->f_([0-9a-f]+)\)', text))
+    if len(offs) != 1 or re.sub(r'\(&this->f_[0-9a-f]+\)', '', text).count('this') or not text.strip():
+        return None
+    off = offs.pop()
+    mname = f'{cls}_mi{off}'
+    body = [l.replace(f'(&this->f_{off})', '(this)') for l in inner]
+    extra = []
+    if methods:
+        made_m = as_methods(body, calls, mname)
+        if made_m is None:
+            return None
+        body, extra = made_m
+    out = list(decls)
+    k = next((i for i, d in enumerate(out) if re.match(rf'struct {cls}\b.*\{{', d)), None)
+    if k is None:
+        return None
+    field = f'    u8 f_{off};'
+    if out[k].count(field) != 1:
+        return None
+    member = [f'struct {mname} {{', f'    ~{mname}() {{'] + ['    ' + l for l in body] + ['    }', '    char pad[4];', '};']
+    out[k] = out[k].replace(field, f'    {mname} f_{off};')
+    out[k:k] = extra + ['\n'.join(member)]
+    return out, f'{lines[0]}\n}}', calls, symbol
+
+
 def vtable_chain(address, decls, code, hidden):
     """(decls, code, calls, symbol pattern) of a function that only stores
     vtables into its object, as an empty destructor: the first store is the
@@ -508,18 +603,30 @@ def main():
             # the object may be it, or operator delete.
             tails = [int(c.group(2), 16) for c in map(THIS_CALL.fullmatch, code.split('\n')) if c][-2:]
             guesses = [[]] + [[t] for t in dict.fromkeys(tails)]
-        for g, pads in enumerate(guesses):
-            for inline, hoist, keep in itertools.product((False, True), repeat=3):
-                for hidden in range(-1, 6):
-                    made = destructor(address, decls, code, calls, pads, inline, hoist, not keep, hidden)
-                    if made is None and hidden < 0:
-                        continue
-                    if made is None or hidden >= 0 and not any('_root' in d for d in made[0]):
-                        break                                # the depth only matters under an inline root
-                    path = WORK / f'{address:08x}_d{g}{int(inline)}{int(hoist)}{int(keep)}{hidden + 1}.cpp'
-                    written.put(path, throwing_stubs(file_text([], made[2], [(address, made[0], made[1])])))
-                    jobs.append(path)
-                    info[path] = (address, made[0], made[1], made[3], made[2])
+        unread = lift.unread_results(code, calls)
+        for u, (dcode, dcalls) in enumerate([(code, calls)] + ([unread] if unread else [])):
+            for g, pads in enumerate(guesses):
+                for inline, hoist, keep in itertools.product((False, True), repeat=3):
+                    for hidden in range(-1, 6):
+                        made = destructor(address, decls, dcode, dcalls, pads, inline, hoist, not keep, hidden)
+                        if made is None and hidden < 0:
+                            continue
+                        if made is None or hidden >= 0 and not any('_root' in d for d in made[0]):
+                            break                                # the depth only matters under an inline root
+                        path = WORK / f'{address:08x}_d{u}{g}{int(inline)}{int(hoist)}{int(keep)}{hidden + 1}.cpp'
+                        written.put(path, throwing_stubs(file_text([], made[2], [(address, made[0], made[1])])))
+                        jobs.append(path)
+                        info[path] = (address, made[0], made[1], made[3], made[2])
+                        if inline or hoist:
+                            continue
+                        for methods in (False, True):
+                            mm = member_destructor(made, f'unk_{address:08x}_a0', methods)
+                            if mm is None:
+                                continue
+                            path = WORK / f'{address:08x}_m{u}{g}{int(keep)}{hidden + 1}{int(methods)}.cpp'
+                            written.put(path, throwing_stubs(file_text([], mm[2], [(address, mm[0], mm[1])])))
+                            jobs.append(path)
+                            info[path] = (address, mm[0], mm[1], mm[3], mm[2])
         for hidden in range(6):
             made = vtable_chain(address, decls, code, hidden)
             if made is not None:

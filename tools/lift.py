@@ -2533,6 +2533,62 @@ def callee_name(key, local):
     return f'{"stub" if local else "fn"}_{target:08x}' + (f'_{k}' if k else '')
 
 
+def _whole_call(text, names):
+    """The callee name if text is exactly one call of a known callee, else None."""
+    m = re.match(r'((?:fn|stub)_[0-9a-f]{8}(?:_\d+)?)\(', text)
+    if not m or m.group(1) not in names:
+        return None
+    depth = 0
+    for i in range(m.end() - 1, len(text)):
+        depth += {'(': 1, ')': -1}.get(text[i], 0)
+        if depth == 0:
+            return m.group(1) if i == len(text) - 1 else None
+    return None
+
+
+def unread_results(code, callees):
+    """(code, callees) with the results of calls that nothing reads dropped,
+    and each callee none of whose results is read any more declared void;
+    None if that changes no declaration. The lifter keeps a result that a
+    merge needs even when nothing reads the merged value, and GCC schedules
+    the call of an int function differently from a void one (fn_00de2708)."""
+    names = {callee_name(key, c[2]): key for key, c in callees.items()}
+    lines = code.split('\n')
+    dropped = set()
+    for temp in re.findall(r'^\s*\S+ (t\d+);$', code, re.M):
+        decl = re.compile(rf'\s*\S+ {temp};')
+        edits, ok = {}, True
+        for i, l in enumerate(lines):
+            if not re.search(rf'\b{temp}\b', l) or decl.fullmatch(l):
+                continue
+            m = re.fullmatch(rf'(\s*){temp} = (.*);', l)
+            rhs = m.group(2) if m else ''
+            c = re.match(r'\(\w+\)\(', rhs)
+            if c and rhs.endswith(')'):
+                rhs = rhs[c.end():-1]
+            name = _whole_call(rhs, names) if m and len(re.findall(rf'\b{temp}\b', l)) == 1 else None
+            if name is None:
+                ok = False
+                break
+            edits[i] = (f'{m.group(1)}{rhs};', name)
+        if not ok or not edits:
+            continue
+        for i, (line, name) in edits.items():
+            lines[i] = line
+            dropped.add(names[name])
+        lines = [l for l in lines if not decl.fullmatch(l)]
+    text = '\n'.join(lines)
+    out, changed = dict(callees), False
+    for key in dropped:
+        name = callee_name(key, callees[key][2])
+        # Still void only if every call of it is a statement of its own.
+        calls = len(re.findall(rf'\b{name}\(', text))
+        alone = len(re.findall(rf'^\s*{name}\(.*\);$', text, re.M))
+        if calls == alone and out[key][0] != 'void':
+            out[key] = ('void',) + tuple(out[key][1:])
+            changed = True
+    return (text, out) if changed else None
+
 def callee_address(key):
     return key if isinstance(key, int) else key[0]
 

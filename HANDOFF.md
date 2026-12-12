@@ -28,14 +28,14 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **21,726 of 51,929 functions** (6.18% of code, 801 of 4,662
+- Matched: **21,743 of 51,929 functions** (6.19% of code, 802 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
     permuted and class files);
   - `permute_all.sh`: `permute.py` 3,102 in all (`src/perm/`; the
     2026-12-11 research run added 962 from 280,187 variants of 12,806
-    near-misses), `classgen.py` 89 constructors (`src/cls/`; 832
+    near-misses), `classgen.py` 89 constructors (`src/cls/`; 839
     constructors and destructors since 2026-12-12); 20,974 after the final
     lifter rounds (2026-12-12: the permuted files rebuilt one TOC
     slot per file, 3,143 of 3,143 matching, and 13 functions salvaged from
@@ -174,8 +174,25 @@ tools.
   - Constructors get the same root chain (`with_root`: a root class with an
     inline constructor and 0-4 implicit levels): the vtable in r11 instead
     of r9 (`fn_006136c0`, two levels) was this.
-  832 constructors and destructors match in `src/cls` (destructors in
-  `*_dtor*.cpp`): 20,983 -> 21,166 -> 21,354 -> 21,718 -> 21,726. Not done:
+  - A destructor whose whole body works on one member (every use is
+    `&this->f_N`) is also tried as that member's inline destructor, with
+    calls whose first argument is not the object as member functions on
+    it (`member_destructor`): the Havok `hkArray` members, e.g.
+    `fn_00de2708`.
+  - GCC schedules a call of an `int` function differently from a `void`
+    one even when the result is never read. The lifter keeps results a
+    merge needs though nothing reads them (`t0 = fn(...)`, `t0` unused);
+    `lift.unread_results` drops them and declares the callee void. The
+    permuter tries that form (with its own callee declarations, a few
+    orders), and classgen runs its destructor forms on it: 10 permuter
+    matches.
+  - Not solved: `fn_00ae9428` (88%, D2 over an inline root with one
+    implicit level, a local call then a call on `&this->f_10`): only the
+    vtable store is scheduled before `mr r31,r3` instead of after it; a
+    member object with an out-of-line destructor adds landing pads, a
+    method call changes nothing, the inline wrapper is worse.
+  839 constructors and destructors match in `src/cls` (destructors in
+  `*_dtor*.cpp`): 20,983 -> 21,166 -> 21,354 -> 21,718 -> 21,726 -> 21,743. Not done:
   destructors that inline member destructors (several smart-pointer
   members, `fn_000cc0b0`), a reference-counted release whose lifted body
   is wrong (`fn_00bf39ec` family), and the 163 functions whose

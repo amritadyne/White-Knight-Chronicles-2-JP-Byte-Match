@@ -24,7 +24,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import compare, compile_all, reloc_masks
 from common import BUILD, ROOT, Object, Original, load_functions, load_units
-from lift import SIZES, arity_finder, file_text, lift, short_name
+from lift import SIZES, arity_finder, file_text, lift, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -516,14 +516,20 @@ def _forms(item):
     if result is None:
         return address, {}, []
     decls, code, calls = result
-    forms = [(decls, v) for v in (cheap_variants(code) if big else variants(code))]
+    forms = [(decls, v, calls) for v in (cheap_variants(code) if big else variants(code))]
+    # Results nothing reads dropped and their callees void (unread_results),
+    # with the plain order and a few others.
+    unread = unread_results(code, calls)
+    if unread is not None:
+        forms += [(decls, v, unread[1]) for v in ([unread[0]] + (cheap_variants(unread[0])[:2] if big
+                                                              else reorders(unread[0])[:8]))]
     # Globals defined in this file: GCC then reaches every member from the
     # one TOC slot of the object (section anchors), as the original does
     # for a file's own data; an extern member's address gets a slot of its own.
     defined = defined_globals(decls)
     if defined != decls:
-        forms += [(defined, v) for v in ([code] + merge_ors(code) + tail_flips(code)[-1:] if big
-                                         else [code] + tail_flips(code) + flips(code))]
+        forms += [(defined, v, calls) for v in ([code] + merge_ors(code) + tail_flips(code)[-1:] if big
+                                                else [code] + tail_flips(code) + flips(code))]
     return address, calls, forms
 
 
@@ -566,12 +572,12 @@ def main():
     # it is plain Python, and serial it left all but one core idle.
     jobs, info = [], {}
     with multiprocessing.Pool(os.cpu_count(), initializer=_worker_init) as pool:
-        for address, calls, forms in pool.imap(_forms, todo, chunksize=8):
-            for k, (form_decls, variant) in enumerate(forms):
+        for address, _, forms in pool.imap(_forms, todo, chunksize=8):
+            for k, (form_decls, variant, form_calls) in enumerate(forms):
                 path = WORK / f'{address:08x}_{k}.cpp'
-                path.write_text(file_text([], calls, [(address, form_decls, variant)]), encoding='utf-8', newline='\n')
+                path.write_text(file_text([], form_calls, [(address, form_decls, variant)]), encoding='utf-8', newline='\n')
                 jobs.append(path)
-                info[path] = (address, form_decls, variant, calls)
+                info[path] = (address, form_decls, variant, form_calls)
         print(f'{len(jobs)} variants of {len({i[0] for i in info.values()})} functions')
         if not jobs:
             return
