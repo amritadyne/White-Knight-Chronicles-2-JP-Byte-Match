@@ -26,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_functions, load_units
-from lift import SIZES, arity_finder, file_text, lift, passed_results, short_name, unread_results
+from lift import SIZES, arity_finder, fewer_args, file_text, lift, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -35,6 +35,7 @@ BIG_FUZZY = 5.0         # larger functions: only the few cheap forms, and only i
 MAX_VARIANTS = 720      # orders tried per function (every order of a run of 6)
 MAX_EXTRAS = 150        # other forms (and a few orders of each) per function
 CHUNK = 400             # functions whose variants are compiled together
+MAX_COMPOSITES = 40     # pairs of whole-function transforms per function
 ASSIGN = re.compile(r'^(\s+)(?!return\b)[^\s].* = .*;$')
 
 
@@ -470,6 +471,28 @@ def memsets(code):
     return ['\n'.join(out)] if changed else []
 
 
+def composites(code):
+    """Two whole-function transforms one after the other (a void version
+    with int parameters, merged ifs with a flipped tail, ...): the single
+    transforms are tried already, but a function may need two."""
+    single = [lambda c: [voided(c)], lambda c: [struct_return(c)], lambda c: int_params(c)[-1:],
+              merge_ors, lambda c: tail_flips(c)[-1:], memsets, lambda c: pointer_tests(c)[-1:],
+              lambda c: inline_helpers(c)[-1:], lambda c: flips(c)[:2], lambda c: swaps(c)[:2]]
+    firsts = []
+    for f in single:
+        firsts += [(i, v) for i, v in [(single.index(f), v) for v in f(code)] if v and v != code]
+    out = []
+    for i, first in firsts:
+        for j, g in enumerate(single):
+            if j <= i:
+                continue
+            try:
+                out += [v for v in g(first) if v and v != first]
+            except (IndexError, AttributeError, ValueError):
+                continue
+    return list(dict.fromkeys(out))[:MAX_COMPOSITES]
+
+
 def variants(code):
     """Other forms of a lifted function: statement orders, inverted ifs,
     swapped comparisons, a void version, a struct returned by value, and a
@@ -481,7 +504,7 @@ def variants(code):
         extras.append(other)
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
-    return list(dict.fromkeys(extras + reorders(code)))
+    return list(dict.fromkeys(extras + reorders(code) + composites(code)))
 
 
 def defined_globals(decls):
@@ -575,6 +598,7 @@ def _forms(item):
     passed = passed_results(code, calls)
     if passed is not None:
         forms.append((decls, passed[0], passed[1]))
+    forms += [(decls, c, k) for c, k in fewer_args(code, calls)]
     unread = unread_results(code, calls)
     if unread is not None:
         forms += [(decls, v, unread[1]) for v in ([unread[0]] + (cheap_variants(unread[0])[:2] if big

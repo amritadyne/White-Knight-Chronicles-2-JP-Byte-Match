@@ -2643,6 +2643,55 @@ def passed_results(code, callees):
                              and len(re.findall(rf'\b{re.fullmatch(r"\s*\S+ (t\d+);", l).group(1)}\b', text)) == 1))
     return text, out
 
+def _call_spans(text, name):
+    """(start, end, [argument texts]) of each call of name in text."""
+    out = []
+    for m in re.finditer(rf'\b{name}\(', text):
+        depth, args, cur = 0, [], m.end()
+        for i in range(m.end() - 1, len(text)):
+            ch = text[i]
+            if ch == '(':
+                depth += 1
+            elif ch == ')':
+                depth -= 1
+                if depth == 0:
+                    if text[cur:i].strip():
+                        args.append(text[cur:i].strip())
+                    out.append((m.start(), i + 1, args))
+                    break
+            elif ch == ',' and depth == 1:
+                args.append(text[cur:i].strip())
+                cur = i + 1
+    return out
+
+
+def fewer_args(code, callees, limit=6):
+    """[(code, callees)] with the calls of one callee given fewer trailing
+    arguments (down to none) and the callee declared so: the arity finder
+    counts a register the callee reads as a parameter, but the value may be
+    a leftover (fn_0041c0dc: the caller compared it a moment before). Only
+    arguments without side effects are dropped."""
+    out = []
+    for key, (rtype, types, local) in callees.items():
+        if not types:
+            continue
+        name = callee_name(key, local)
+        spans = _call_spans(code, name)
+        if not spans or any(len(a) != len(types) for _, _, a in spans):
+            continue
+        for k in range(len(types) - 1, -1, -1):
+            if any(re.search(r'\b(?:fn|stub)_[0-9a-f]{8}\(|\+\+|--', ' '.join(a[k:])) for _, _, a in spans):
+                break
+            text = code
+            for s, e, a in reversed(spans):
+                text = text[:s] + f'{name}({", ".join(a[:k])})' + text[e:]
+            new = dict(callees)
+            new[key] = (rtype, types[:k], local)
+            out.append((text, new))
+            if len(out) >= limit:
+                return out
+    return out
+
 def callee_address(key):
     return key if isinstance(key, int) else key[0]
 

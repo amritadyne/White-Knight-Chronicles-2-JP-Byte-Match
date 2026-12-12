@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **21,984 of 51,929 functions** (6.45% of code, 807 of 4,662
+- Matched: **22,049 of 51,929 functions** (6.50% of code, 809 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -245,6 +245,17 @@ tools.
     later runs only compile what the lifter changed. Then up to 200
     instructions: 862,000 more variants (50 minutes), only 7 matches;
     larger functions rarely differ by statement order alone.
+  - Pairs of whole-function transforms (`permute.composites`: void, struct
+    return, int parameters, merged ifs, flipped tail, memset, pointer
+    tests, inline helpers, flips, swaps, one after the other): 65 matches.
+  - Calls with fewer trailing arguments (`lift.fewer_args`, a permuter
+    form): the arity finder counts a register the callee reads, but the
+    value may be a leftover (`fn_0041c0dc`). 75 direct matches when
+    measured alone.
+  - Not solved: `fn_0018fa30` (group 1, missing clrldi): the base of the
+    indexed vector stores is a zero-extended `this`; an `unsigned`
+    parameter gives that, and loading the four vectors into temporaries
+    first reaches 41%, but no order of loads and stores goes further.
   - The full cycle (`build/cycle.sh`, stage times in its log) takes 4
     minutes now that the permuter skips variants tried before (39 before).
   841 constructors and destructors match in `src/cls` (destructors in
