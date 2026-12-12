@@ -2829,6 +2829,125 @@ def wide_tests(code, callees):
     return out
 
 
+BUILTINS = {                      # shape of the lifted callee -> C library functions GCC treats as builtins
+    ('void*', 'int', 'int'): [('memset', 'void*', ['void*', 'int', 'unsigned int'])],
+    ('void*', 'void*', 'int'): [('memcpy', 'void*', ['void*', 'const void*', 'unsigned int']),
+                                ('memmove', 'void*', ['void*', 'const void*', 'unsigned int']),
+                                ('memcmp', 'int', ['const void*', 'const void*', 'unsigned int'])],
+    ('void*', 'void*'): [('strcpy', 'char*', ['char*', 'const char*']),
+                         ('strcmp', 'int', ['const char*', 'const char*']),
+                         ('strcat', 'char*', ['char*', 'const char*'])],
+    ('void*',): [('strlen', 'unsigned int', ['const char*'])],
+}
+
+
+def builtin_calls(code, callees):
+    """[(code, callees)], one for each call of a C library function (a
+    trampoline at 0xbc0000-0xbd0000 of a fitting shape) and each builtin it
+    could be, called by the builtin's own name with a block-scope asm label
+    for the callee's symbol: GCC sets up a builtin's arguments in another
+    order (li r5 before mr r3 for memset, fn_001d12bc). [] if there is none."""
+    first, body = code.split('\n', 1)
+    out = []
+    for key, (rtype, types, local) in callees.items():
+        address = callee_address(key)
+        if local or not 0xbc0000 <= address < 0xbd0000:
+            continue
+        fname = callee_name(key, False)
+        if not re.search(rf'\b{fname}\(', body):
+            continue
+        for name, ret, params in BUILTINS.get(tuple(types), []):
+            if rtype == 'void' or name in ('memset', 'memcpy', 'memmove', 'strcpy', 'strcat') or rtype in ('int', 'u32'):
+                pass
+            else:
+                continue
+
+            def call(m):
+                args = _split_args(m.group(1))
+                if args is None or len(args) != len(params):
+                    return m.group(0)
+                return f'{name}(' + ', '.join(f'({pt})({a})' for pt, a in zip(params, args)) + ')'
+            new = re.sub(rf'\b{fname}\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)', call, body)
+            if new == body:
+                continue
+            decl = f'    {ret} {name}({", ".join(params)}) __asm__("{fname}");'
+            lines = new.split('\n')
+            k = 0
+            while k < len(lines) and re.match(r'^    [\w* ]+ [\w\[\]]+;$', lines[k]):
+                k += 1
+            lines.insert(k, decl)
+            new = '\n'.join(lines)
+            if ret != 'void*' and ret not in ('int',):     # results kept as the lifted type
+                new = re.sub(rf'= {name}\(', f'= ({rtype if rtype != "void" else "void*"}){name}(', new)
+            out.append((f'{first}\n{new}', callees))
+    return out
+
+
+def _split_args(text):
+    """The top-level comma-separated arguments of a call. None if unbalanced."""
+    args, depth, cur = [], 0, ''
+    for ch in text:
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+            if depth < 0:
+                return None
+        if ch == ',' and depth == 0:
+            args.append(cur.strip())
+            cur = ''
+        else:
+            cur += ch
+    if cur.strip():
+        args.append(cur.strip())
+    return args
+
+
+def wide_passes(code, callees):
+    """[(code, callees)], one for each int call result used only as an
+    argument of other calls, with the result, the callee's return and the
+    parameters it is passed to declared long long: the original passes the
+    register on as it came (mr where ours has extsw, fn_006ae968). [] if
+    there is none."""
+    first, body = code.split('\n', 1)
+    names = {callee_name(key, local): key for key, (_, _, local) in callees.items()}
+    out = []
+    for m in re.finditer(r'^ +([tv]\d+) = (?:\((?:int|u32)\)\()?((?:fn|stub)_[0-9a-f]{8})\(', body, re.M):
+        v, fname = m.group(1), m.group(2)
+        key = names.get(fname)
+        if key is None or callees[key][0] not in ('int', 'u32'):
+            continue
+        if len(re.findall(rf'^ +{v} = ', body, re.M)) != 1 or not re.search(rf'^    (?:int|u32) {v};$', body, re.M):
+            continue
+        uses = len(re.findall(rf'\b{v}\b', body)) - 2           # the declaration and the assignment
+        if uses < 1:
+            continue
+        new_callees = dict(callees)
+        rtype, types, local = new_callees[key]
+        new_callees[key] = ('long long', types, local)
+        found, ok = 0, True
+        for cm in re.finditer(r'\b((?:fn|stub)_[0-9a-f]{8})\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)', body):
+            args = _split_args(cm.group(2)) or []
+            for i, a in enumerate(args):
+                if re.fullmatch(rf'(?:\((?:int|u32)\)\()?{v}\)?', a):
+                    ck = names.get(cm.group(1))
+                    if ck is None or i >= len(new_callees[ck][1]) or new_callees[ck][1][i] not in ('int', 'u32', 'long long'):
+                        ok = False
+                        continue
+                    r2, t2, l2 = new_callees[ck]
+                    t2 = list(t2)
+                    t2[i] = 'long long'
+                    new_callees[ck] = (r2, t2, l2)
+                    found += 1
+        if not ok or found != uses:
+            continue
+        new = re.sub(rf'^    (?:int|u32) {v};$', f'    long long {v};', body, flags=re.M)
+        new = re.sub(rf'\((?:int|u32)\)\({v}\)', f'({v})', new)
+        new = re.sub(rf'^( +{v} = )\((?:int|u32)\)\((.*)\);$', r'\1(\2);', new, flags=re.M)
+        out.append((f'{first}\n{new}', new_callees))
+    return out
+
+
 def callee_address(key):
     return key if isinstance(key, int) else key[0]
 

@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,386 of 51,929 functions** (6.71% of code, 812 of 4,662
+- Matched: **22,422 of 51,929 functions** (6.74% of code, 812 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -301,6 +301,29 @@ tools.
     `permute.xor_compares`: GCC's xoris/cmpwi pair written as the 32-bit
     constant it compares with (fn_0059ad84; the low half is sign-extended,
     so the constant is (H << 16) ^ L).
+  - `lift.builtin_calls` and `lift.wide_passes` (+36 together): calls of the statically linked C library
+    (TOC-switching trampolines at 0xbc0000-0xbd0000; 0xbc2f30 is memset,
+    0xbc2fc0 strcmp) called by the builtin's name through a block-scope
+    asm-labelled declaration (`void* memset(void*, int, unsigned int)
+    __asm__("fn_00bc2f30");`). GCC then sets up the arguments in the
+    original's order (li r5 before mr r3, fn_001d12bc): 31 direct matches
+    of the argument-order family. `lift.wide_passes`: an int call result
+    passed only to other calls, declared long long with the callee's return
+    and the receiving parameters (mr, not extsw; fn_006ae968; 5 direct).
+  - Next, ready in build/t2/tools but not installed or measured:
+    - lift.py `store()`: a comparison already made (in `self.cr`) that read
+      the field being stored is held in a variable first, as register
+      values already were. Without this, lwz; stw; cmpwi lifts as a read
+      after the store and GCC folds the test away (fn_000186ec). This is a
+      lifter change, so check by address that nothing is lost.
+    - permute.py `record_indexes`: fields reached through
+      `(char*)a0 + (int)(i*S + OFF)`, the stride written as GCC's shifts
+      (`i<<3 + i<<6` = 72, differences, multiplies), become a member array
+      of records `a0->r_<low>[i].f_<rel>`. fn_000186ec reaches 85.7% by
+      hand with it plus the lifter fix; only store order is left for the
+      permuter. Hundreds of lifted lines have these index shapes.
+    - permute.py `indexed_offsets`: `(char*)a0 + (i << S)` as
+      `&a0->r_0[i]` (add-operand order, fn_0003dde0; 1 direct).
   - Run one pipeline at a time, in one shell: a backgrounded chain that
     seemed to have died started a second cycle, and check.py then failed on
     a source file the other run had just deleted.
