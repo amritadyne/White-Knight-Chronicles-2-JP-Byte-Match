@@ -37,7 +37,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check import compare, reloc_masks
+from check import compare, compile_all, reloc_masks
 from common import BUILD, CFLAGS, COMPILER, ROOT, Object, Original, load_functions, load_symbols
 
 WORK = BUILD / 'usa'                       # its own build folder: never shares objects with check.py
@@ -71,30 +71,12 @@ def usa_flags(repo):
 
 
 def compile_sources(sources, flags):
-    """Compile {relative path under WORK/src: flags}; {path: object or None}."""
-    jobs, results = [], {}
-    tools = '/c' if os.name == 'nt' else str(COMPILER)
-    for rel in sources:
-        obj = WORK / 'obj' / (rel + '.o')
-        obj.parent.mkdir(parents=True, exist_ok=True)
-        obj.unlink(missing_ok=True)
-        src = (WORK / 'src' / rel).relative_to(ROOT).as_posix()
-        driver = 'gcc' if rel.endswith('.c') else 'g++'
-        jobs.append(f'{tools}/bin/ppu-lv2-{driver} {src} {obj.relative_to(ROOT).as_posix()} {",".join(flags[rel])}\n')
-        results[rel] = obj
-    (WORK / 'jobs.txt').write_text(''.join(jobs), newline='\n')
-    one = (f'"$0" -B{tools}/libexec/gcc/ppu-lv2/4.1.1/ -B{tools}/bin/ppu-lv2- $(echo "$3" | tr , " ") -Iinclude '
-           '-c "$1" -o "$2" 2> "$2.log" || echo FAILED "$1"')
-    script = ['#!/bin/sh', f"xargs -P \"$(nproc)\" -n 4 sh -c '{one}' < build/usa/jobs.txt"]
-    (WORK / 'compile.sh').write_text('\n'.join(script) + '\n', newline='\n')
-    if os.name == 'nt':
-        cmd = ['docker', 'run', '--rm', '-v', f'{COMPILER}:/c:ro', '-v', f'{ROOT}:/w', '-w', '/w',
-               os.environ.get('WKC2_CC_IMAGE', 'ubuntu:14.04'), 'sh', 'build/usa/compile.sh']
-    else:
-        cmd = ['sh', 'build/usa/compile.sh']
-    subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, env=dict(os.environ, MSYS_NO_PATHCONV='1'))
-    return {rel: (obj if obj.exists() else None) for rel, obj in results.items()}
-
+    """Compile {relative path under WORK/src: flags}; {path: object or None}.
+    Through check.compile_all: the compiler image, and its cache of objects
+    whose source has not changed (most USA sources never do)."""
+    paths = {rel: WORK / 'src' / rel for rel in sources}
+    compiled = compile_all(list(paths.values()), {paths[rel]: flags[rel] for rel in sources})
+    return {rel: (None if isinstance(compiled[path], str) else compiled[path]) for rel, path in paths.items()}
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -106,18 +88,23 @@ def main():
         raise SystemExit(f'{repo} is not a checkout of the USA repository (see the top of this file)')
     write = '--write' in sys.argv
 
-    # Copy every USA source with its fn_ names renamed.
-    if (WORK / 'src').exists():
-        shutil.rmtree(WORK / 'src')
+    # Copy every USA source with its fn_ names renamed. Only changed files
+    # are written (and the compiler cache keeps their objects): rewriting all
+    # of them cost more than the rest of this tool.
     overrides = usa_flags(repo)
     sources, flags = [], {}
     for path in sorted(p for ext in ('*.c', '*.cpp') for p in (repo / 'src').rglob(ext)):
         rel = path.relative_to(repo / 'src').as_posix()
         out = WORK / 'src' / rel
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(FN.sub(r'u_\1', path.read_text(encoding='utf-8')), encoding='utf-8', newline='\n')
+        text = FN.sub(r'u_\1', path.read_text(encoding='utf-8'))
+        if not out.exists() or out.read_text(encoding='utf-8') != text:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(text, encoding='utf-8', newline='\n')
         sources.append(rel)
         flags[rel] = next((f for pattern, f in overrides if fnmatch.fnmatch('src/' + rel, pattern)), CFLAGS)
+    keep = {WORK / 'src' / rel for rel in sources}
+    for stale in [f for f in (WORK / 'src').rglob('*') if f.is_file() and f not in keep]:
+        stale.unlink()                                   # sources the USA repository no longer has
     print(f'{len(sources):,} USA sources; compiling')
     objects = compile_sources(sources, flags)
     failed = [rel for rel, obj in objects.items() if obj is None]

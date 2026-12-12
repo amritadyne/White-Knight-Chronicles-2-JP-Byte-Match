@@ -28,14 +28,14 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **21,718 of 51,929 functions** (6.17% of code, 795 of 4,662
+- Matched: **21,726 of 51,929 functions** (6.18% of code, 801 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
     permuted and class files);
   - `permute_all.sh`: `permute.py` 3,102 in all (`src/perm/`; the
     2026-12-11 research run added 962 from 280,187 variants of 12,806
-    near-misses), `classgen.py` 89 constructors (`src/cls/`; 824
+    near-misses), `classgen.py` 89 constructors (`src/cls/`; 832
     constructors and destructors since 2026-12-12); 20,974 after the final
     lifter rounds (2026-12-12: the permuted files rebuilt one TOC
     slot per file, 3,143 of 3,143 matching, and 13 functions salvaged from
@@ -171,9 +171,11 @@ tools.
   - Functions without a landing pad too (nothing in the body can throw):
     a trailing call on the object is tried as the base destructor and as
     operator delete.
-  735 destructors match this way (with the 89 constructors: 824 in
-  `src/cls`, destructors in `*_dtor*.cpp`): 20,983 -> 21,166 -> 21,354 ->
-  21,718. Not done:
+  - Constructors get the same root chain (`with_root`: a root class with an
+    inline constructor and 0-4 implicit levels): the vtable in r11 instead
+    of r9 (`fn_006136c0`, two levels) was this.
+  832 constructors and destructors match in `src/cls` (destructors in
+  `*_dtor*.cpp`): 20,983 -> 21,166 -> 21,354 -> 21,718 -> 21,726. Not done:
   destructors that inline member destructors (several smart-pointer
   members, `fn_000cc0b0`), a reference-counted release whose lifted body
   is wrong (`fn_00bf39ec` family), and the 163 functions whose
@@ -194,6 +196,16 @@ tools.
   - `permute_all.sh` begins with its own unpruned lift and ends with
     `lift_all.sh`: a `lift_all.sh` before it (as the cycle used to be
     written) was a wasted third of every cycle.
+  - `check.compile_all` keeps a cache index (`build/obj/cache.json`: object
+    -> hash of source text, flags, `include/` and the compiler) and compiles
+    only sources whose hash changed; `lift_all.sh` rewrites every lifted file
+    each round but few change. `port_usa.py` compiles through it and writes
+    only changed work files; `classgen.py` keeps a manifest of its work
+    files and rewrites only changed ones (opening a file costs about 1 ms on
+    Windows, and it makes 18,000). Check 46 s -> 5 s, `port_usa.py`
+    56 s -> 10 s, `classgen.py` 168 s -> 33 s; the classgen regeneration
+    (`classgen`, `lift_all`, `port_usa`, check) 9.5 -> 3.5 minutes, same
+    results.
   Next groups to look at: `python tools/deltas.py` on a fresh unpruned
   check; the largest remaining one was 4,971 near-misses first differing at
   a register save (`std`), mostly address arithmetic GCC schedules

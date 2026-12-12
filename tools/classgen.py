@@ -18,6 +18,7 @@ Needs build/vtables.json (tools/classes.py) and a current
 progress/report.json (only unmatched functions are tried).
 """
 import bisect
+import hashlib
 import itertools
 import json
 import re
@@ -102,6 +103,28 @@ def constructor(address, decls, code, vtable_globals, calls, cleanup=False):
     if base is not None:
         calls = {t: c for t, c in calls.items() if t != base[0]}
     return out, '\n'.join([f'{cls}::{cls}({params}) {{'] + body + ['}']), cls, calls
+
+
+def with_root(decls, cls, hidden):
+    """The constructor's class derived from a root class with an inline
+    constructor, through that many classes with implicit constructors: their
+    vtable stores are dead (the class's own store follows) and GCC deletes
+    them, but their number changes the register allocation (the vtable in
+    r11 in fn_006136c0 needs two). None if the class has a base already."""
+    head = f'struct {cls} {{'
+    if not any(d.startswith(head) for d in decls):
+        return None
+    chain, parent = [f'struct {cls}_root {{ virtual void vr(); {cls}_root() {{}} }};'], f'{cls}_root'
+    for n in range(hidden):
+        chain.append(f'struct {cls}_hidden{n} : {parent} {{ }};')
+        parent = f'{cls}_hidden{n}'
+    out = []
+    for d in decls:
+        if d.startswith(head):
+            out += chain + [f'struct {cls} : {parent} {{' + d[len(head):]]
+        else:
+            out.append(d)
+    return out
 
 
 def with_members(decls, code, cls, calls):
@@ -255,7 +278,8 @@ def destructor(address, decls, code, calls, pads, inline, hoist=False, peel=True
     size). inline: the destructor inlined into fn_<address>(unsigned)
     instead. hoist: members written through their address reached by
     pointer. peel: trailing calls on members are their destructors.
-    hidden: implicit levels above an inline root (see vtable_chain)."""
+    hidden: implicit levels above an inline root (see vtable_chain); -1:
+    no root class (a deleting destructor without a base)."""
     lines = code.split('\n')
     m = re.match(rf'^void fn_{address:08x}\((unk_{address:08x}_a0)\* a0\) \{{$', lines[0])
     if not m or pads is None:
@@ -325,7 +349,7 @@ def destructor(address, decls, code, calls, pads, inline, hoist=False, peel=True
             name = f'{cls}_base{n + 1}'
             types.append(f'struct {name} : {parent} {{ virtual ~{name}() {{}} }};')
             parent = name
-    elif levels or deleting:
+    elif (levels or deleting) and hidden >= 0:
         # No base destructor out of line: the last store is a root class
         # with an inline virtual destructor, above an implicit one whose
         # store GCC deletes (see vtable_chain).
@@ -415,6 +439,37 @@ def vtable_chain(address, decls, code, hidden):
     return out, f'{cls}::~{cls}() {{\n}}', {}, rf'\._ZN{len(cls)}{cls}D2Ev'
 
 
+class Written:
+    """The work files of one run. A file whose text is the same as in the
+    last run (build/cls/manifest.json) is not written again, and the files
+    of the last run that this one does not make are deleted: on Windows
+    opening a file costs about a millisecond, and a run writes tens of
+    thousands of them."""
+
+    def __init__(self, folder):
+        self.folder, self.texts = folder, {}
+        try:
+            self.old = json.loads((folder / 'manifest.json').read_text())
+        except (OSError, ValueError):
+            self.old = {}
+
+    def put(self, path, text):
+        digest = hashlib.sha1(text.encode('utf-8')).hexdigest()
+        self.texts[path] = text
+        if self.old.get(path.name) != digest or not path.exists():
+            path.write_text(text, encoding='utf-8', newline='\n')
+        self.old[path.name] = digest
+
+    def finish(self):
+        names = {p.name for p in self.texts}
+        for name in [n for n in self.old if n not in names]:
+            del self.old[name]
+        for stale in self.folder.glob('*.cpp'):
+            if stale.name not in names:
+                stale.unlink()
+        (self.folder / 'manifest.json').write_text(json.dumps(self.old))
+
+
 def main():
     orig, functions = Original(), load_functions()
     arity = arity_finder(orig, functions)
@@ -427,8 +482,7 @@ def main():
     if ours.exists():
         matched -= {int(l.split()[0], 16) for l in ours.read_text().splitlines() if l and not l.startswith('#')}
     WORK.mkdir(parents=True, exist_ok=True)
-    for old in WORK.glob('*'):
-        old.unlink()
+    written = Written(WORK)
     jobs, info = [], {}
     for address, size in sorted(functions.items()):
         if address in matched or size // 4 > lift.MAX_WORDS or address not in toc_of:
@@ -456,20 +510,21 @@ def main():
             guesses = [[]] + [[t] for t in dict.fromkeys(tails)]
         for g, pads in enumerate(guesses):
             for inline, hoist, keep in itertools.product((False, True), repeat=3):
-                for hidden in range(6):
+                for hidden in range(-1, 6):
                     made = destructor(address, decls, code, calls, pads, inline, hoist, not keep, hidden)
-                    if made is None or hidden and not any('_root' in d for d in made[0]):
+                    if made is None and hidden < 0:
+                        continue
+                    if made is None or hidden >= 0 and not any('_root' in d for d in made[0]):
                         break                                # the depth only matters under an inline root
-                    path = WORK / f'{address:08x}_d{g}{int(inline)}{int(hoist)}{int(keep)}{hidden}.cpp'
-                    path.write_text(throwing_stubs(file_text([], made[2], [(address, made[0], made[1])])),
-                                    encoding='utf-8', newline='\n')
+                    path = WORK / f'{address:08x}_d{g}{int(inline)}{int(hoist)}{int(keep)}{hidden + 1}.cpp'
+                    written.put(path, throwing_stubs(file_text([], made[2], [(address, made[0], made[1])])))
                     jobs.append(path)
                     info[path] = (address, made[0], made[1], made[3], made[2])
         for hidden in range(6):
             made = vtable_chain(address, decls, code, hidden)
             if made is not None:
                 path = WORK / f'{address:08x}_v{int(hidden)}.cpp'
-                path.write_text(file_text([], made[2], [(address, made[0], made[1])]), encoding='utf-8', newline='\n')
+                written.put(path, file_text([], made[2], [(address, made[0], made[1])]))
                 jobs.append(path)
                 info[path] = (address, made[0], made[1], made[3], made[2])
         made = constructor(address, decls, code, vtable_globals, calls, cleanup) if vtable_globals else None
@@ -482,15 +537,21 @@ def main():
         member = with_members(decls, code, cls, calls)
         if member is not None:
             forms.insert(0, member)                      # member objects first: the likelier source
+        for form_decls, body, form_calls in forms[:4]:
+            for hidden in range(5):
+                rooted = with_root(form_decls, cls, hidden)
+                if rooted is not None:
+                    forms.append((rooted, body, form_calls))
         for k, (form_decls, body, form_calls) in enumerate(forms):
             path = WORK / f'{address:08x}_{k}.cpp'
-            path.write_text(file_text([], form_calls, [(address, form_decls, body)]), encoding='utf-8', newline='\n')
+            written.put(path, file_text([], form_calls, [(address, form_decls, body)]))
             jobs.append(path)
             info[path] = (address, form_decls, body, rf'\._ZN{len(cls)}{cls}C2E\w*', form_calls)
     print(f'{len(jobs)} constructor and destructor variants of {len({i[0] for i in info.values()})} functions')
     if not jobs:
         return
-    compiled = compile_all(jobs)
+    written.finish()
+    compiled = compile_all(jobs, texts=written.texts)
     found = {}
     for path in jobs:
         obj_path = compiled[path]

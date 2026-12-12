@@ -75,17 +75,31 @@ IMAGE = 'wkc2-cc'
 BATCH = 20000       # sources per container run
 
 
-def _image():
-    """The compiler image: ubuntu:14.04 with tools/ppu-gcc copied in as /c.
-    Rebuilt when the compiler changes (its tag is a hash of the files). The
-    compiler then runs from the container's own disk: loaded from the Windows
-    folder through Docker's file sharing it cost more than the compiles."""
+def _compiler_digest():
+    """A hash of the compiler's files (names, sizes, times)."""
     h = hashlib.sha1()
     for f in sorted(COMPILER.rglob('*')):
         if f.is_file():
             st = f.stat()
             h.update(f'{f.relative_to(COMPILER).as_posix()} {st.st_size} {int(st.st_mtime)}'.encode())
-    tag = f'{IMAGE}:{h.hexdigest()[:12]}'
+    return h.hexdigest()
+
+
+def _headers_digest():
+    """A hash of everything under include/ (what any source may include)."""
+    h = hashlib.sha1()
+    for f in sorted((ROOT / 'include').rglob('*')):
+        if f.is_file():
+            h.update(f.relative_to(ROOT).as_posix().encode() + b'\0' + f.read_bytes() + b'\0')
+    return h.hexdigest()
+
+
+def _image():
+    """The compiler image: ubuntu:14.04 with tools/ppu-gcc copied in as /c.
+    Rebuilt when the compiler changes (its tag is a hash of the files). The
+    compiler then runs from the container's own disk: loaded from the Windows
+    folder through Docker's file sharing it cost more than the compiles."""
+    tag = f'{IMAGE}:{_compiler_digest()[:12]}'
     if subprocess.run(['docker', 'image', 'inspect', tag], capture_output=True).returncode != 0:
         ctx = BUILD / 'ccimage'
         if ctx.exists():
@@ -109,7 +123,7 @@ def _compile_in_image(jobs, tag, script):
         buf = io.BytesIO()
         with tarfile.open(fileobj=buf, mode='w') as tf:
             tf.add(ROOT / 'include', arcname='include')
-            for src, _ in jobs[b:b + BATCH]:
+            for src, *_ in jobs[b:b + BATCH]:
                 tf.add(ROOT / src, arcname=src)
             for name, text in ((f'build/jobs_{tag}.txt', ''.join(part)), (f'build/compile_{tag}.sh', script)):
                 data = text.encode()
@@ -135,28 +149,48 @@ def _compile_in_image(jobs, tag, script):
     return ''.join(failed)
 
 
-def compile_all(sources):
-    """Compile every source in one compiler session; {source: object path or error}."""
+def compile_all(sources, flags_of=None, texts=None):
+    """Compile every source in one compiler session; {source: object path or error}.
+    flags_of: {source: flags} for sources built with other flags than
+    config/flags.txt gives. texts: {source: its text}, when the caller has it
+    (saves reading every file again).
+    An object is reused when its key in build/obj/cache.json (a hash of the
+    source's text, its flags, the headers and the compiler) is still right:
+    lift_all.sh rewrites every lifted file each round, but only a few
+    change, and the other generated directories not at all. One index file,
+    not a key file per object: opening files is slow on Windows."""
     BUILD.mkdir(exist_ok=True)
-    jobs, results = [], {}
+    jobs, results, keys = [], {}, {}
+    overrides = load_flags()
+    common_key = _headers_digest() + _compiler_digest()
+    cache = _load_cache()
     for src in sources:
         obj = BUILD / 'obj' / (src.relative_to(ROOT).as_posix() + '.o')   # unit.c and unit.cpp differ
         obj.parent.mkdir(parents=True, exist_ok=True)
-        obj.unlink(missing_ok=True)       # a stale object would hide a failed compile
-        jobs.append((src.relative_to(ROOT).as_posix(), obj.relative_to(ROOT).as_posix()))
+        rel = src.relative_to(ROOT).as_posix()
+        flags = (flags_of or {}).get(src) or next((f for pattern, f in overrides if fnmatch.fnmatch(rel, pattern)), CFLAGS)
+        data = texts[src].encode('utf-8') if texts and src in texts else src.read_bytes()
+        key = hashlib.sha1(data + ' '.join(flags).encode() + rel.encode() + common_key.encode()).hexdigest()
         results[src] = obj
+        name = obj.relative_to(ROOT).as_posix()
+        if cache.get(name) == key and obj.exists():
+            continue                      # compiled from exactly this before
+        cache.pop(name, None)
+        obj.unlink(missing_ok=True)       # a stale object would hide a failed compile
+        jobs.append((rel, name, flags))
+        keys[obj] = (name, key)
+    if not jobs:
+        return results
     if os.name == 'nt':
         tools = '/c'
     else:
         tools = str(COMPILER)
-    overrides = load_flags()
     # One compiler process per source, as many at once as there are CPUs;
     # .c files go through the C driver, everything else through C++. Flags
     # travel comma-joined so each job stays four words.
     lines = []
-    for src, obj in jobs:
+    for src, obj, flags in jobs:
         driver = 'gcc' if src.endswith('.c') else 'g++'
-        flags = next((f for pattern, f in overrides if fnmatch.fnmatch(src, pattern)), CFLAGS)
         lines.append(f'{tools}/bin/ppu-lv2-{driver} {src} {obj} {",".join(flags)}' + '\n')
     # Per process: a manual tools/try.py run during a pipeline run must not
     # overwrite the pipeline's job list.
@@ -178,7 +212,36 @@ def compile_all(sources):
         # Parallel jobs can interleave their FAILED lines, so a missing object counts too.
         if src.relative_to(ROOT).as_posix() in failed or not results[src].exists():
             results[src] = (BUILD / 'obj' / (src.relative_to(ROOT).as_posix() + '.o.log')).read_text()
+        elif results[src] in keys:
+            name, key = keys[results[src]]
+            cache[name] = key
+    _save_cache(cache, {name for name, _ in keys.values()})
     return results
+
+
+CACHE = BUILD / 'obj' / 'cache.json'
+
+
+def _load_cache():
+    try:
+        return json.loads(CACHE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_cache(cache, changed):
+    """Write the index back, merged with what another process (a try.py
+    run beside a pipeline) wrote meanwhile; only this run's entries win."""
+    merged = _load_cache()
+    for name in changed:
+        if name in cache:
+            merged[name] = cache[name]
+        else:
+            merged.pop(name, None)
+    CACHE.parent.mkdir(parents=True, exist_ok=True)
+    tmp = CACHE.with_name(f'cache_{os.getpid()}.tmp')
+    tmp.write_text(json.dumps(merged))
+    os.replace(tmp, CACHE)
 
 
 def measures(items):

@@ -39,9 +39,12 @@ work for hours without supervision and without breaking things.
   between stages). `tools/try.py` and `tools/lift_try.py` are safe at any
   time.
 - **Pipelines are long; run them in the background.** Rough times: `check.py`
-  takes about 2 minutes, `lift_all.sh` about 5, `permute_all.sh` (it ends
-  with `lift_all.sh`) estimated under an hour, mostly compiling about 270,000
-  variants (times from 2026-12-12, 16 threads). Don't poll in a tight loop.
+  takes about 50 s from scratch and 5 s when few sources changed (objects
+  are cached by source hash in `build/obj/cache.json`), `lift_all.sh` about
+  2 minutes, `classgen.py` about 30 s, `port_usa.py` 10 s, `permute_all.sh`
+  (it ends with `lift_all.sh`) about 45 minutes, mostly compiling about
+  270,000 variants (times from 2026-12-12, 16 threads). Don't poll in a
+  tight loop. If a compile ever looks stale, delete `build/obj/cache.json`.
 - **Windows:** pass `python` to the shell scripts (`sh tools/lift_all.sh
   python`). `python3` there is the Microsoft Store stub.
 - **Hand-written code goes in `src/game/`.** Other `src/` directories and
