@@ -819,11 +819,10 @@ def indexed_loops(decls, code, address):
             inits = [i for i in sets if i < h]
             if len(inits) != 1 or len(sets) != 2:
                 return None
-            im = re.fullmatch(rf' +{var} = \(void\*\)\(\(&(a\d+|\(&g_[0-9a-f]{{8}}_\d+\))->f_([0-9a-f]+)\)\);', lines[inits[0]]) \
-                or re.fullmatch(rf' +{var} = \(void\*\)\((a\d+)\)();', lines[inits[0]])
-            if not im:
+            lb = _loop_base(lines[inits[0]], var)
+            if lb is None:
                 return None
-            groups.setdefault((im.group(1), stride), []).append((var, int(im.group(2) or '0', 16)))
+            groups.setdefault((lb[0], stride), []).append((var, lb[1]))
             drop |= {inits[0], si_}
         lines = [l for i, l in enumerate(lines) if i not in drop
                  and not re.fullmatch(r'    void\* (v\d+);', l) or (re.fullmatch(r'    void\* (v\d+);', l)
@@ -832,14 +831,9 @@ def indexed_loops(decls, code, address):
         for (base, stride), members in groups.items():
             low = min(off for _, off in members)
             end = low + count * stride
-            if base.startswith('a'):
-                pm = re.search(rf'(unk_\w+)\* {base}\b', lines[0])
-            else:
-                g = base[2:-1]
-                pm = next((x for x in (re.match(rf'^extern (unk_\w+) {g};$', d) for d in decls) if x), None)
-            if not pm:
+            tag = _base_tag(base, lines[0], decls, text)
+            if tag is None:
                 return None
-            tag = pm.group(1)
             si = next((i for i, d in enumerate(decls) if d.startswith(f'struct {tag} {{')), None)
             if si is None:
                 return None
@@ -911,6 +905,35 @@ def indexed_loops(decls, code, address):
         h += 1
     return (decls, '\n'.join(lines)) if changed else None
 
+def _loop_base(line, var):
+    """(base, offset) of a pointer's start: v = &a0->f_X, v = a0,
+    v = (char*)a0 + N, the same on a global or on the local struct l.
+    None for any other start."""
+    for pat, hexa in ((rf' +{var} = \(void\*\)\(\(&(a\d+|\(&g_[0-9a-f]{{8}}_\d+\)|\(&l\))->f_([0-9a-f]+)\)\);', True),
+                      (rf' +{var} = \(void\*\)\((a\d+)\)();', True),
+                      (rf' +{var} = \(void\*\)\(\((&l)\)\)();', True),
+                      (rf' +{var} = \(void\*\)\(\(char\*\)(a\d+) \+ (\d+)\);', False),
+                      (rf' +{var} = \(void\*\)\(\(\(char\*\)(&l) \+ (\d+)\)\);', False)):
+        m = re.fullmatch(pat, line)
+        if m:
+            base = '(&l)' if m.group(1) in ('&l', '(&l)') else m.group(1)
+            return base, int(m.group(2) or '0', 16 if hexa else 10)
+    return None
+
+
+def _base_tag(base, header, decls, text):
+    """The struct tag of a loop's base: a parameter's pointee, a global's
+    type or the local struct l's type. None if unknown."""
+    if base.startswith('a'):
+        m = re.search(rf'(unk_\w+)\* {base}\b', header)
+    elif base == '(&l)':
+        m = re.search(r'^    (unk_\w+) l;$', text, re.M)
+    else:
+        g = base[2:-1]
+        m = next((x for x in (re.match(rf'^extern (unk_\w+) {g};$', d) for d in decls) if x), None)
+    return m.group(1) if m else None
+
+
 def _array_struct(decls, header, base, low, count, stride, fields, text, address):
     """decls with base's struct holding an array of count records of stride
     bytes at low (fields: offset -> type, added to by references in text to
@@ -918,14 +941,9 @@ def _array_struct(decls, header, base, low, count, stride, fields, text, address
     text with those references rewritten. (decls, text, record tag) or
     None."""
     end = low + count * stride
-    if base.startswith('a'):
-        pm = re.search(rf'(unk_\w+)\* {base}\b', header)
-    else:
-        g = base[2:-1]
-        pm = next((x for x in (re.match(rf'^extern (unk_\w+) {g};$', d) for d in decls) if x), None)
-    if not pm:
+    tag = _base_tag(base, header, decls, text)
+    if tag is None:
         return None
-    tag = pm.group(1)
     si = next((i for i, d in enumerate(decls) if d.startswith(f'struct {tag} {{')), None)
     if si is None:
         return None
@@ -1002,19 +1020,18 @@ def pointer_loops(decls, code, address):
             h = e + 1
             continue
         var, stride = sm.group(1), int(sm.group(2))
-        cm = re.fullmatch(rf'{ind}\}} while \(\(int\)\(\(&(a\d+|\(&g_[0-9a-f]{{8}}_\d+\))->f_([0-9a-f]+)\)\) != \(int\)\({var}\)\);', lines[e]) \
-            or re.fullmatch(rf'{ind}\}} while \(\(int\)\({var}\) != \(int\)\(\(&(a\d+|\(&g_[0-9a-f]{{8}}_\d+\))->f_([0-9a-f]+)\)\)\);', lines[e])
+        cm = re.fullmatch(rf'{ind}\}} while \(\(int\)\(\(&(a\d+|\(&g_[0-9a-f]{{8}}_\d+\)|\(&l\))->f_([0-9a-f]+)\)\) != \(int\)\({var}\)\);', lines[e]) \
+            or re.fullmatch(rf'{ind}\}} while \(\(int\)\({var}\) != \(int\)\(\(&(a\d+|\(&g_[0-9a-f]{{8}}_\d+\)|\(&l\))->f_([0-9a-f]+)\)\)\);', lines[e])
         sets = [i for i, l in enumerate(lines) if re.match(rf'^ +{var} = ', l)]
         if not cm or len(sets) != 2 or sets[0] >= h:
             h = e + 1
             continue
         base, end = cm.group(1), int(cm.group(2), 16)
-        im = re.fullmatch(rf' +{var} = \(void\*\)\(\(&{re.escape(base)}->f_([0-9a-f]+)\)\);', lines[sets[0]]) \
-            or re.fullmatch(rf' +{var} = \(void\*\)\({re.escape(base)}\)();', lines[sets[0]])
-        if not im or any(re.search(rf'\b{var}\b', l) for l in lines[e + 1:]):
+        lb = _loop_base(lines[sets[0]], var)
+        if lb is None or lb[0] != base or any(re.search(rf'\b{var}\b', l) for l in lines[e + 1:]):
             h = e + 1
             continue
-        low = int(im.group(1) or '0', 16)
+        low = lb[1]
         if end <= low or (end - low) % stride:
             h = e + 1
             continue
