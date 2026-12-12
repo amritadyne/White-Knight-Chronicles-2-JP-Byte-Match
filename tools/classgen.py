@@ -243,7 +243,7 @@ MEMBER_CALL = re.compile(r'    (fn|stub)_([0-9a-f]{8})\(\(void\*\)\(\(&a0->f_([0
 SIZED_DELETE = re.compile(r'    fn_([0-9a-f]{8})\(\(void\*\)\(a0\), \(int\)\((\d+)\)\);')
 
 
-def destructor(address, decls, code, calls, pads, inline, hoist=False, peel=True):
+def destructor(address, decls, code, calls, pads, inline, hoist=False, peel=True, hidden=1):
     """(decls, code, calls, symbol pattern) of the function as a destructor,
     or None. The lifted function stores a vtable and runs a body; then come,
     each optional: destructors of member objects (calls on &a0->f_N, last
@@ -254,11 +254,13 @@ def destructor(address, decls, code, calls, pads, inline, hoist=False, peel=True
     class's own operator delete(void*, unsigned), and the class has that
     size). inline: the destructor inlined into fn_<address>(unsigned)
     instead. hoist: members written through their address reached by
-    pointer. peel: trailing calls on members are their destructors."""
+    pointer. peel: trailing calls on members are their destructors.
+    hidden: implicit levels above an inline root (see vtable_chain)."""
     lines = code.split('\n')
     m = re.match(rf'^void fn_{address:08x}\((unk_{address:08x}_a0)\* a0\) \{{$', lines[0])
-    if not m or not pads:
+    if not m or pads is None:
         return None
+    pad = pads[-1] if pads else None
     cls, body = m.group(1), lines[1:-1]
     local = []                                           # declarations of locals come first
     while body and re.fullmatch(r'    [\w* ]+ [tv]\d+;', body[0]):
@@ -273,17 +275,17 @@ def destructor(address, decls, code, calls, pads, inline, hoist=False, peel=True
         return (c.group(1), int(c.group(2), 16)) if c else None
     last = this_call(end - 1)
     sized = SIZED_DELETE.fullmatch(body[end - 1]) if end > 1 else None
-    if (last and last[1] != pads[-1]) or sized:          # operator delete
+    if (last and last[1] != pad) or sized:              # operator delete
         deleting = True
         drop.add(int(sized.group(1), 16) if sized else last[1])
         size = int(sized.group(2)) if sized else None
         end -= 1
-    if this_call(end - 1) and this_call(end - 1)[1] == pads[-1]:
+    if this_call(end - 1) and this_call(end - 1)[1] == pad:
         base = this_call(end - 1)
         drop.add(base[1])
         end -= 1
     levels = 0
-    while base and end > 1 and VTABLE_STORE.fullmatch(body[end - 1]):     # inline base destructors
+    while end > 1 and VTABLE_STORE.fullmatch(body[end - 1]):     # inline base destructors
         end -= 1
         levels += 1
         vtables.add(VTABLE_STORE.fullmatch(body[end]).group(1))
@@ -296,7 +298,7 @@ def destructor(address, decls, code, calls, pads, inline, hoist=False, peel=True
         members.append((off, (c.group(1), int(c.group(2), 16))))
         drop.add(int(c.group(2), 16))
         end -= 1
-    if base is None and not members or deleting and inline:
+    if base is None and not members and not levels or deleting and inline:
         return None
     if not peel and not MEMBER_CALL.fullmatch(body[end - 1]):
         return None                                      # the same as with peel
@@ -323,6 +325,21 @@ def destructor(address, decls, code, calls, pads, inline, hoist=False, peel=True
             name = f'{cls}_base{n + 1}'
             types.append(f'struct {name} : {parent} {{ virtual ~{name}() {{}} }};')
             parent = name
+    elif levels:
+        # No base destructor out of line: the last store is a root class
+        # with an inline virtual destructor, above an implicit one whose
+        # store GCC deletes (see vtable_chain).
+        types.append(f'struct {cls}_root {{ virtual ~{cls}_root() {{}} }};')
+        parent = f'{cls}_root'
+        for n in range(hidden):
+            types.append(f'struct {cls}_hidden{n} : {parent} {{ }};')
+            parent = f'{cls}_hidden{n}'
+        for n in range(levels - 1, 0, -1):
+            name = f'{cls}_base{n}'
+            types.append(f'struct {name} : {parent} {{ virtual ~{name}() {{}} }};')
+            parent = name
+        if size is not None:
+            return None
     elif size is not None:
         return None
     dtor = [f'    virtual ~{cls}() {{'] + ['    ' + l for l in inner] + ['    }'] if inline else [f'    virtual ~{cls}();']
@@ -365,6 +382,39 @@ def destructor(address, decls, code, calls, pads, inline, hoist=False, peel=True
         symbol = rf'\._ZN{len(cls)}{cls}D{"0" if deleting else "2"}Ev'
     return out, code, {t: c for t, c in calls.items() if t not in drop}, symbol
 
+def vtable_chain(address, decls, code, hidden):
+    """(decls, code, calls, symbol pattern) of a function that only stores
+    vtables into its object, as an empty destructor: the first store is the
+    class's own, each later one a base class with an inline destructor, the
+    last the root. hidden: that many more bases above the root whose
+    destructors are implicit; GCC deletes their stores (the next one
+    overwrites each through the same register), as in the Havok classes
+    under hkBaseObject. Their number changes register allocation."""
+    lines = code.split('\n')
+    m = re.match(rf'^void fn_{address:08x}\((unk_{address:08x}_a0)\* a0\) \{{$', lines[0])
+    body = lines[1:-1]
+    if not m or len(body) < 2 or not all(VTABLE_STORE.fullmatch(l) for l in body):
+        return None
+    cls = m.group(1)
+    vtables = {VTABLE_STORE.fullmatch(l).group(1) for l in body}
+    types, parent = [f'struct {cls}_root {{ virtual ~{cls}_root() {{}} }};'], f'{cls}_root'
+    for n in range(hidden):
+        types.append(f'struct {cls}_hidden{n} : {parent} {{ }};')
+        parent = f'{cls}_hidden{n}'
+    for n in range(len(body) - 2, 0, -1):
+        name = f'{cls}_base{n}'
+        types.append(f'struct {name} : {parent} {{ virtual ~{name}() {{}} }};')
+        parent = name
+    out, fields = [], []
+    for d in decls:
+        if d.startswith(f'struct {cls} {{'):
+            fields = [l for l in d.split('\n')[1:-1] if not re.fullmatch(r'    \S.* f_0;', l)]
+        elif not any(re.fullmatch(rf'extern char {v}\[\];', d) for v in vtables):
+            out.append(d)
+    out += types + ['\n'.join([f'struct {cls} : {parent} {{', f'    virtual ~{cls}();'] + fields + ['};'])]
+    return out, f'{cls}::~{cls}() {{\n}}', {}, rf'\._ZN{len(cls)}{cls}D2Ev'
+
+
 def main():
     orig, functions = Original(), load_functions()
     arity = arity_finder(orig, functions)
@@ -400,13 +450,22 @@ def main():
         if cleanup:
             pads = landing_pad_calls(address, words)
             for inline, hoist, keep in itertools.product((False, True), repeat=3):
-                made = destructor(address, decls, code, calls, pads, inline, hoist, not keep)
-                if made is not None:
-                    path = WORK / f'{address:08x}_d{int(inline)}{int(hoist)}{int(keep)}.cpp'
+                for hidden in range(6):
+                    made = destructor(address, decls, code, calls, pads, inline, hoist, not keep, hidden)
+                    if made is None or hidden and not any('_root' in d for d in made[0]):
+                        break                                # the depth only matters under an inline root
+                    path = WORK / f'{address:08x}_d{int(inline)}{int(hoist)}{int(keep)}{hidden}.cpp'
                     path.write_text(throwing_stubs(file_text([], made[2], [(address, made[0], made[1])])),
                                     encoding='utf-8', newline='\n')
                     jobs.append(path)
                     info[path] = (address, made[0], made[1], made[3], made[2])
+        for hidden in range(6):
+            made = vtable_chain(address, decls, code, hidden)
+            if made is not None:
+                path = WORK / f'{address:08x}_v{int(hidden)}.cpp'
+                path.write_text(file_text([], made[2], [(address, made[0], made[1])]), encoding='utf-8', newline='\n')
+                jobs.append(path)
+                info[path] = (address, made[0], made[1], made[3], made[2])
         made = constructor(address, decls, code, vtable_globals, calls, cleanup) if vtable_globals else None
         if made is not None and cleanup and '_base' not in made[2] and not any('_base' in d for d in made[0]):
             made = None                                  # a cleanup without a base class: not modelled

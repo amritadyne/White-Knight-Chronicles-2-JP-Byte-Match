@@ -28,14 +28,14 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **21,166 of 51,929 functions** (6.01% of code, 631 of 4,662
+- Matched: **21,354 of 51,929 functions** (6.06% of code, 657 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
     permuted and class files);
   - `permute_all.sh`: `permute.py` 3,102 in all (`src/perm/`; the
     2026-12-11 research run added 962 from 280,187 variants of 12,806
-    near-misses), `classgen.py` 89 constructors (`src/cls/`; 272
+    near-misses), `classgen.py` 89 constructors (`src/cls/`; 460
     constructors and destructors since 2026-12-12); 20,974 after the final
     lifter rounds (2026-12-12: the permuted files rebuilt one TOC
     slot per file, 3,143 of 3,143 matching, and 13 functions salvaged from
@@ -152,13 +152,24 @@ tools.
   - Members also written through their address (`((u32*)(&this->f_38))[0]`)
     are reached through a pointer taken first, as a member object's inline
     method would (`fn_000d5cf8`).
+  - Vtable stores with no out-of-line base after them (or a function that
+    only stores vtables, 2-4 of them): the last store is a root class with
+    an inline virtual destructor, and between it and the next class sit
+    one or more classes with implicit destructors. GCC deletes their
+    stores (the following store goes through the same register), and their
+    number changes the register allocation: `fn_00c1af44` needs four.
+    These are the Havok classes under `hkBaseObject` (hkReferencedObject
+    and its subclasses) and the game's `IGDDSerialize` family
+    (`fn_00c2202c`: CGDDCharaStatusEnemy -> CGDDCharaStatusBtlUnit ->
+    IGDDSerialize). The vtables' RTTI names (`build/vtables.json`) say which
+    classes they are.
   - Calls to `stub_*` placeholders must be able to throw: GCC gives a call
     to a static function that cannot throw no landing pad. Destructor files
     define the stubs non-static with a call to an undefined function.
   - Member objects with destructors: calls on `&this->f_N` after the body,
     last declared first (`fn_0004b3a4`, with the hoisted member pointer).
-  183 destructors match this way (with the 89 constructors: 272 in
-  `src/cls`, destructors in `*_dtor*.cpp`): 20,983 -> 21,166. Not done:
+  371 destructors match this way (with the 89 constructors: 460 in
+  `src/cls`, destructors in `*_dtor*.cpp`): 20,983 -> 21,166 -> 21,354. Not done:
   destructors that inline member destructors (several smart-pointer
   members, `fn_000cc0b0`), a reference-counted release whose lifted body
   is wrong (`fn_00bf39ec` family), and the 163 functions whose
