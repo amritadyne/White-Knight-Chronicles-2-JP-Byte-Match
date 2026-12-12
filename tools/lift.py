@@ -2431,6 +2431,22 @@ def drop_dead_vars(body, names):
     return out
 
 
+def thunk_types(words, result):
+    """A this-adjusting thunk (addi on an argument register, then a tail
+    branch: GCC's thunk for a virtual function returning a struct, whose
+    this is r4) passes the adjusted register on without extending it. With
+    int parameters GCC sign-extends the sum (extsw); 64-bit parameters
+    give the thunk's bytes."""
+    if result is None or len(words) != 2 or words[0] >> 26 != 14 or words[1] >> 26 != 18 or words[1] & 3:
+        return result
+    if (words[0] >> 21) & 31 != (words[0] >> 16) & 31:
+        return result
+    decls, code, callees = result
+    code = re.sub(r'\bint (a\d+)\b', r'long long \1', code).replace('(int)(', '(long long)(')
+    callees = {k: (rtype, ['long long' if ty == 'int' else ty for ty in types], local)
+               for k, (rtype, types, local) in callees.items()}
+    return decls, code, callees
+
 def lift(address, words, arity):
     try:
         first = Lifter(address, words, arity).run()
@@ -2469,7 +2485,7 @@ def lift(address, words, arity):
             return None
         global LAST
         LAST = second                          # for tools that need more than the source
-        return second.render()
+        return thunk_types(words, second.render())
     except RecursionError:
         return None
     except Fail as e:

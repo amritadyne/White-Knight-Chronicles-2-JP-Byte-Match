@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **21,745 of 51,929 functions** (6.19% of code, 802 of 4,662
+- Matched: **21,782 of 51,929 functions** (6.20% of code, 802 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -208,6 +208,13 @@ tools.
     Tried: delete in X or RO, getInstance() inline, void*/unsigned TLS,
     implicit levels (dead stores stay: 88 bytes), may_alias size, -O3,
     -fno-strict-aliasing, -fno-schedule-insns.
+  - This-adjusting thunks (`addi r4,r4,-N; b f`, GCC's thunks for virtual
+    functions returning a struct, emitted just before the function): the
+    lifter gives them `long long` parameters (`lift.thunk_types`); with
+    `int` GCC sign-extends the adjusted argument. 37 matches.
+  - Open in the same delta group ("extra extsw"): `fn_0007bb54` matches
+    as two void calls without arguments (`f(); g();`); the lifter passes
+    the first call's result to the second.
   841 constructors and destructors match in `src/cls` (destructors in
   `*_dtor*.cpp`): 20,983 -> 21,166 -> 21,354 -> 21,718 -> 21,726 -> 21,743
   -> 21,745. Not done:
