@@ -19,6 +19,7 @@ void fn_00bc87a0(void*, int);
 void fn_00bc88e0(void*, void*);
 void fn_01058da8(void);
 void fn_01058f08(void);
+void fn_01058f48(int, int, void*, void*, int);
 int fn_01058fa8(int, void*, u32, void*, void*, void*, void*, void*);
 int fn_010590e8(void*);
 int fn_01059148(int, void*, u32, void*, void*, void*, void*, void*);
@@ -221,6 +222,15 @@ u8 fn_008d6c84(unk_008d6c84_a0* a0) {
 void fn_008d6cb8(void* a0) {
     fn_01058f08();
     stub_008d6b84_2((void*)(a0), (int)(1));
+}
+
+struct unk_008d6d6c_a0 {
+    u8 f_0;
+};
+extern char g_008d6d6c_0[];
+void fn_008d6d6c(unk_008d6d6c_a0* a0, int a1, int a2) {
+    a0->f_0 = (u8)(0);
+    fn_01058f48((int)(a1), (int)(a2), (void*)(g_008d6d6c_0), (void*)(a0), (int)(0));
 }
 
 struct unk_008d6db0_a0 {

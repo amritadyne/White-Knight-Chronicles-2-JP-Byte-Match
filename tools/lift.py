@@ -1895,6 +1895,9 @@ class Lifter:
             # Only for a moved parameter or a constant after the gap: a
             # scratch register (r9 = &g; r11 = r9->a) is not an argument.
             v = self.gpr[k] if k <= 10 else None
+            # A copy of a value already passed lower down is an address base.
+            if v is not None and any(self.gpr[q] is v for q in range(3, last + 1)):
+                v = None
             if k > last + 1 and k in extend and v is not None and \
                     (any(v is a for a in self.args.values()) or re.fullmatch(r'\(?-?\d+\)?', v.text)):
                 last = k

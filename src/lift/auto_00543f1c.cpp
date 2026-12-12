@@ -8,7 +8,18 @@ static void __attribute__((noinline)) stub_00543c64(void* p0) { __asm__ volatile
 static void __attribute__((noinline)) stub_0054441c(int p0, void* p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static void __attribute__((noinline)) stub_00544768(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_00544a44(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_00544b48(void* p0, int p1, int p2, void* p3, u16 p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
 static void __attribute__((noinline)) stub_00544c78(int p0, int p1, u16 p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+
+struct unk_00544c78_a0 {
+    char pad_0[108];
+    u8 f_6c;
+    char pad_6d[11];
+    u16 f_78;
+};
+void fn_00544c78(unk_00544c78_a0* a0, int a1, int a2) {
+    stub_00544b48((void*)(a0), (int)(a1), (int)(a2), (void*)((&a0->f_6c)), (u16)(a0->f_78));
+}
 
 struct unk_00544c90_l;
 struct unk_00544c90_l {

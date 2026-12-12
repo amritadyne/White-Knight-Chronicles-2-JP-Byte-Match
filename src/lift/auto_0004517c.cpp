@@ -8,6 +8,7 @@ static void __attribute__((noinline)) stub_00043250(void* p0) { __asm__ volatile
 void fn_00053790(void*);
 void fn_00054f44(void*);
 void fn_00064498(void*);
+int fn_000645dc(void*, void*, int, int);
 int fn_00064660(void*);
 void fn_000647d4(void*);
 
@@ -18,6 +19,16 @@ struct unk_000452b4_a0 {
 int fn_000452b4(unk_000452b4_a0* a0) {
     int t0;
     t0 = fn_00064660((void*)((&a0->f_174)));
+    return (int)(t0);
+}
+
+struct unk_000452e4_a0 {
+    char pad_0[372];
+    u8 f_174;
+};
+int fn_000452e4(unk_000452e4_a0* a0, int a1, int a2) {
+    int t0;
+    t0 = fn_000645dc((void*)((&a0->f_174)), (void*)(a0), (int)(a1), (int)(a2));
     return (int)(t0);
 }
 

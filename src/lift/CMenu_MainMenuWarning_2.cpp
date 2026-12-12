@@ -19,6 +19,7 @@ static void __attribute__((noinline)) stub_0068914c(void* p0, int p1, int p2, u1
 static void __attribute__((noinline)) stub_006891bc(int p0, int p1, int p2, int p3, int p4, int p5) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); }
 static void __attribute__((noinline)) stub_00689388(void* p0, int p1, int p2, u16 p3, u16 p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
 static void __attribute__((noinline)) stub_006894d8(void* p0, int p1, int p2, u16 p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
+static void __attribute__((noinline)) stub_00689548(void* p0, int p1, int p2, u16 p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
 static void __attribute__((noinline)) stub_006897c8(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 
 void fn_006892d8(int a0, int a1, int a2) {
@@ -65,6 +66,15 @@ void fn_00689548(void* a0, int a1, int a2, int a3) {
     t0 = fn_0004f718((int)(a1), (int)(a2), (int)(149), (int)(0));
     t1 = fn_0004f718((int)(a1), (int)(a2), (int)(149), (int)(8));
     stub_006894d8((void*)(a0), (int)(a1), (int)(a2), (u16)((u16)((int)((int)(t0) + (int)(a3)) + (int)(t1))));
+}
+
+struct unk_006895e8_a0 {
+    char pad_0[130];
+    u16 f_82;
+    u16 f_84;
+};
+void fn_006895e8(unk_006895e8_a0* a0, int a1, int a2) {
+    stub_00689548((void*)(a0), (int)(a1), (int)(a2), (u16)((u16)((int)(a0->f_82) * (int)(a0->f_84))));
 }
 
 struct unk_00689600_g3bcc;
