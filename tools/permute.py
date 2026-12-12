@@ -30,10 +30,11 @@ from lift import SIZES, arity_finder, file_text, lift, passed_results, short_nam
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
-MAX_WORDS = 48          # functions up to this many instructions
+MAX_WORDS = 96          # functions up to this many instructions
 BIG_FUZZY = 5.0         # larger functions: only the few cheap forms, and only if this close (a layout difference keeps the score low)
-MAX_VARIANTS = 120      # orders tried per function (every order of a run of 5)
-MAX_EXTRAS = 72         # other forms (and a few orders of each) per function
+MAX_VARIANTS = 720      # orders tried per function (every order of a run of 6)
+MAX_EXTRAS = 150        # other forms (and a few orders of each) per function
+CHUNK = 400             # functions whose variants are compiled together
 ASSIGN = re.compile(r'^(\s+)(?!return\b)[^\s].* = .*;$')
 
 
@@ -59,7 +60,7 @@ def runs(lines):
 def orders(n):
     """Orders of a run of n statements to try: all of them for short runs,
     else reversal, adjacent swaps and rotations."""
-    if n <= 5:
+    if n <= 6:
         return list(itertools.permutations(range(n)))
     base = list(range(n))
     out = [tuple(base), tuple(reversed(base))]
@@ -478,7 +479,7 @@ def variants(code):
     extras = [v for v in (sret, void) if v]
     for other in inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
-        extras += reorders(other)[:8]
+        extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
     return list(dict.fromkeys(extras + reorders(code)))
 
@@ -631,37 +632,43 @@ def main():
         todo.append((address, bool(big)))
     # Lifting and variant generation run in a pool of workers, one per CPU:
     # it is plain Python, and serial it left all but one core idle.
-    jobs, info, digests, texts = [], {}, {}, {}
-    with multiprocessing.Pool(os.cpu_count(), initializer=_worker_init) as pool:
-        for address, _, forms in pool.imap(_forms, todo, chunksize=8):
-            for k, (form_decls, variant, form_calls) in enumerate(forms):
-                text = file_text([], form_calls, [(address, form_decls, variant)])
-                digest = hashlib.sha1((salt + text).encode('utf-8')).hexdigest()[:20]
-                if digest in tried:
-                    skipped += 1
-                    continue
-                path = WORK / f'{address:08x}_{k}.cpp'          # a name only: compiled from memory
-                texts[path] = text
-                jobs.append(path)
-                info[path] = (address, form_decls, variant, form_calls)
-                digests[path] = digest
-        print(f'{len(jobs)} variants of {len({i[0] for i in info.values()})} functions '
-              f'({skipped} tried in earlier runs without a match)')
-        if not jobs:
-            return
-        compiled = compile_texts(texts)
-        tasks = [(str(path), compiled[path], info[path][0]) for path in jobs if not isinstance(compiled[path], str)]
-        found = {}
-        for path, address in pool.imap(_compare, tasks, chunksize=64):
-            if path is not None and address not in found:
-                found[address] = info[Path(path)]
-    # Remember the variants that did not match (or did not compile): the
-    # next run skips them.
-    winners = set(found)
-    with tried_path.open('a') as f:
-        for path in jobs:
-            if info[path][0] not in winners:
-                f.write(digests[path] + '\n')
+    # In chunks of functions: their new variants are compiled, compared and
+    # recorded before the next chunk is made (all of them at once took more
+    # memory than the machine has once the limits went up).
+    found, total = {}, 0
+    with multiprocessing.Pool(os.cpu_count(), initializer=_worker_init) as pool, tried_path.open('a') as record:
+        for c in range(0, len(todo), CHUNK):
+            jobs, info, digests, texts = [], {}, {}, {}
+            for address, _, forms in pool.imap(_forms, todo[c:c + CHUNK], chunksize=4):
+                for k, (form_decls, variant, form_calls) in enumerate(forms):
+                    text = file_text([], form_calls, [(address, form_decls, variant)])
+                    digest = hashlib.sha1((salt + text).encode('utf-8')).hexdigest()[:20]
+                    if digest in tried:
+                        skipped += 1
+                        continue
+                    tried.add(digest)                    # the same text twice in one run: once
+                    path = WORK / f'{address:08x}_{k}.cpp'      # a name only: compiled from memory
+                    texts[path] = text
+                    jobs.append(path)
+                    info[path] = (address, form_decls, variant, form_calls)
+                    digests[path] = digest
+            total += len(jobs)
+            if not jobs:
+                continue
+            compiled = compile_texts(texts)
+            tasks = [(str(path), compiled[path], info[path][0]) for path in jobs if not isinstance(compiled[path], str)]
+            for path, address in pool.imap(_compare, tasks, chunksize=64):
+                if path is not None and address not in found:
+                    found[address] = info[Path(path)]
+            # Remember the variants that did not match (or did not compile):
+            # the next run skips them.
+            for path in jobs:
+                if info[path][0] not in found:
+                    record.write(digests[path] + '\n')
+            record.flush()
+            print(f'  {min(c + CHUNK, len(todo))}/{len(todo)} functions: {total} new variants, '
+                  f'{len(found)} match', flush=True)
+    print(f'{total} variants of {len(todo)} functions ({skipped} tried in earlier runs without a match)')
     print(f'{len(found)} functions match in another order')
     # Group by unit; a file holds functions whose callee declarations agree
     # and that do not call each other.
