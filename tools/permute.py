@@ -761,6 +761,144 @@ def static_arrays(decls, code, address):
             f'static {tag} {g}[64];']
     return new, STATIC_INDEX.sub(repl, code)
 
+LOOP_HEAD = re.compile(r'^( +)for \((v\d+) = 0; \2 < (\d+); \2\+\+\) \{$')
+STRUCT_LINE = re.compile(r'^    (\S.*?) (f_[0-9a-f]+|pad_[0-9a-f]+(?:\[\d+\])?);$')
+
+
+def _field_size(ty):
+    if ty == 'BF8':
+        return 1
+    return SIZES.get(ty, 4)
+
+
+def indexed_loops(decls, code, address):
+    """The code with pointers stepped through a counted loop (p = &a0->f_X;
+    for (i = 0; i < N; i++) { ... FIELD(T, p, off) ...; p += S; }) written
+    as an array of records indexed by the counter, a0->r_X[i].f_off, with
+    the struct's fields in the array's range made fields of its records:
+    GCC reduces the strength of a declared array's index differently from
+    a stepped pointer (fn_000196b4). (decls, code) or None."""
+    lines = code.split('\n')
+    decls = list(decls)
+    changed = False
+    h = 0
+    while h < len(lines):
+        m = LOOP_HEAD.match(lines[h])
+        if not m:
+            h += 1
+            continue
+        ind, iv, count = m.group(1), m.group(2), int(m.group(3))
+        e = next((k for k in range(h + 1, len(lines)) if lines[k] == ind + '}'), None)
+        if e is None:
+            return None
+        steps, k = {}, e - 1
+        while k > h:
+            sm = re.fullmatch(rf'{ind}    (v\d+) = \(void\*\)\(\(char\*\)\1 \+ (\d+)\);', lines[k])
+            if not sm:
+                break
+            steps[sm.group(1)] = (int(sm.group(2)), k)
+            k -= 1
+        if not steps or any(re.match(rf'^ +{iv} = ', l) for l in lines):
+            h = e + 1
+            continue
+        groups, drop = {}, set()
+        for var, (stride, si_) in steps.items():
+            sets = [i for i, l in enumerate(lines) if re.match(rf'^ +{var} = ', l)]
+            inits = [i for i in sets if i < h]
+            if len(inits) != 1 or len(sets) != 2:
+                return None
+            im = re.fullmatch(rf' +{var} = \(void\*\)\(\(&(a\d+|\(&g_[0-9a-f]{{8}}_\d+\))->f_([0-9a-f]+)\)\);', lines[inits[0]]) \
+                or re.fullmatch(rf' +{var} = \(void\*\)\((a\d+)\)();', lines[inits[0]])
+            if not im:
+                return None
+            groups.setdefault((im.group(1), stride), []).append((var, int(im.group(2) or '0', 16)))
+            drop |= {inits[0], si_}
+        lines = [l for i, l in enumerate(lines) if i not in drop
+                 and not re.fullmatch(r'    void\* (v\d+);', l) or (re.fullmatch(r'    void\* (v\d+);', l)
+                                                                  and l.split()[-1][:-1] not in steps)]
+        text = '\n'.join(lines)
+        for (base, stride), members in groups.items():
+            low = min(off for _, off in members)
+            end = low + count * stride
+            if base.startswith('a'):
+                pm = re.search(rf'(unk_\w+)\* {base}\b', lines[0])
+            else:
+                g = base[2:-1]
+                pm = next((x for x in (re.match(rf'^extern (unk_\w+) {g};$', d) for d in decls) if x), None)
+            if not pm:
+                return None
+            tag = pm.group(1)
+            si = next((i for i, d in enumerate(decls) if d.startswith(f'struct {tag} {{')), None)
+            if si is None:
+                return None
+            struct_fields = []
+            for l in decls[si].split('\n')[1:-1]:
+                fm = STRUCT_LINE.match(l)
+                if not fm:
+                    return None
+                if not fm.group(2).startswith('pad_'):
+                    struct_fields.append((int(fm.group(2)[2:], 16), fm.group(1), fm.group(2)))
+            fields = {}
+            arr = f'{base}->r_{low:x}'
+
+            def note(r, ty):
+                if fields.setdefault(r, ty) != ty:
+                    raise ValueError
+            try:
+                for var, off in members:
+                    rel = off - low
+
+                    def access(fm):
+                        r = rel + int(fm.group(2) or 0) + int(fm.group(3))
+                        note(r, fm.group(1))
+                        return f'{arr}[{iv}].f_{r:x}'
+                    text = re.sub(rf'FIELD\(([\w ]+), (?:\(char\*\){var} \+ (-?\d+)|{var}), (-?\d+)\)', access, text)
+                    addr = f'&{arr}[{iv}]'
+                    text = re.sub(rf'\b{var}\b', f'((void*)({addr}))' if rel == 0 else f'((void*)((char*)({addr}) + {rel}))', text)
+                kept = []
+                for off, ty, name in struct_fields:
+                    if not low <= off < end:
+                        kept.append((off, ty, name))
+                        continue
+                    idx, r = divmod(off - low, stride)
+                    pat = re.escape(f'{base}->f_{off:x}') + r'\b'
+                    if re.search(pat, text):
+                        note(r, ty)
+                        text = re.sub(pat, f'{arr}[{idx}].f_{r:x}', text)
+            except ValueError:
+                return None
+            if re.search(r'(?<![\]\w])f_(' + '|'.join(f'{o:x}' for o, _, _ in struct_fields if low <= o < end) + r')\b', text) \
+                    if any(low <= o < end for o, _, _ in struct_fields) else False:
+                return None                              # a field of the range reached some other way
+            pos, rec = 0, []
+            for r in sorted(fields):
+                if r < pos or r < 0:
+                    return None
+                if r > pos:
+                    rec.append(f'    char pad_{pos:x}[{r - pos}];')
+                rec.append(f'    {fields[r]} f_{r:x};')
+                pos = r + _field_size(fields[r])
+            if pos > stride:
+                return None
+            if pos < stride:
+                rec.append(f'    char pad_{pos:x}[{stride - pos}];')
+            rtag = f'unk_{address:08x}_r{low:x}'
+            kept.append((low, rtag, f'r_{low:x}[{count}]'))
+            out, pos = [], 0
+            for off, ty, name in sorted(kept):
+                if off < pos:
+                    return None
+                if off > pos:
+                    out.append(f'    char pad_{pos:x}[{off - pos}];')
+                out.append(f'    {ty} {name};')
+                pos = off + (count * stride if ty == rtag else _field_size(ty))
+            decls[si] = f'struct {tag} {{\n' + '\n'.join(out) + '\n};'
+            decls.insert(si, f'struct {rtag} {{\n' + '\n'.join(rec) + '\n};')
+        lines = text.split('\n')
+        changed = True
+        h += 1
+    return (decls, '\n'.join(lines)) if changed else None
+
 DEFINED = re.compile(r'^(unk_[0-9a-f]{8}_(g\w+)) (g_[0-9a-f]{8}_\d+);$')
 STRUCT_BODY = re.compile(r'^struct (unk_\w+) \{\n(.*)\n\};$', re.S)
 FIELD_LINE = re.compile(r'^    (\S.*?) (f_[0-9a-f]+);$', re.M)
@@ -858,6 +996,9 @@ def _forms(item):
     # Globals defined in this file: GCC then reaches every member from the
     # one TOC slot of the object (section anchors), as the original does
     # for a file's own data; an extern member's address gets a slot of its own.
+    indexed = indexed_loops(decls, code, address)
+    if indexed is not None:
+        forms += [(indexed[0], v, calls) for v in [indexed[1]] + flips(indexed[1])[:4] + tail_flips(indexed[1])[-1:]]
     static = static_arrays(decls, code, address)
     if static is not None:
         forms += [(static[0], v, calls) for v in [static[1]] + tail_flips(static[1]) + flips(static[1])[:4]]

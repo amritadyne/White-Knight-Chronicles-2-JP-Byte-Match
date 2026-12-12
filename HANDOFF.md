@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,317 of 51,929 functions** (6.65% of code, 812 of 4,662
+- Matched: **22,322 of 51,929 functions** (6.66% of code, 812 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -282,12 +282,14 @@ tools.
     fn_00a0a3ac), `lift.wide_returns` (an int result from a call returned
     as long long with the callee; fn_0001cff8), and in the lifter an
     unsigned-to-float conversion of a pointer value is `(float)(u32)`.
-  - `permute.indexed_loops` (in the next cycle): a pointer stepped through
+  - `permute.indexed_loops` (+5): a pointer stepped through
     a counted loop becomes a member array of records indexed by the
     counter; only a declared array member gives GCC's strength reduction
     (a cast pointer or untyped `base + i*S` does not). 5 of 105 candidates
-    match so far; do-while loops (176 near-misses) and nested loops are
-    not handled yet.
+    match; nested loops are not handled yet. `permute.pointer_loops`
+    (next cycle): a do-while up to an end address becomes a typed record
+    pointer over a declared array, `for (p = a->r; p != a->r + N; p++)`
+    (fn_0003dca4; 4 of 31 candidates).
   - Not solved, argument order (about 200 near-misses: delta pairs
     mr/clrldi, mr/addi, two clrldi, lwz/clrldi): the original sets up a
     later argument register before an earlier one (fn_00375ac0,
