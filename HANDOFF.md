@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,335 of 51,929 functions** (6.66% of code, 812 of 4,662
+- Matched: **22,386 of 51,929 functions** (6.71% of code, 812 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -293,6 +293,14 @@ tools.
   - `permute.wide_ops` (+9): a 64-bit field combined with a constant is
     not cut to 32 bits first (`(u64)((u32)(x) | K)` as `(u64)((x) | K)`;
     the original does ld; oris; std, fn_000fcd2c).
+  - `lift.wide_tests` (+44 with xor_compares): a call result tested
+    against zero through a block-scope `long long` declaration of the same
+    callee (`long long wide_X(void*) __asm__("fn_X");`): the original
+    tests the whole register (cmpdi r3,0 on cr0) where another call of the
+    same callee in the function is tested as int (fn_00a0b1bc).
+    `permute.xor_compares`: GCC's xoris/cmpwi pair written as the 32-bit
+    constant it compares with (fn_0059ad84; the low half is sign-extended,
+    so the constant is (H << 16) ^ L).
   - Run one pipeline at a time, in one shell: a backgrounded chain that
     seemed to have died started a second cycle, and check.py then failed on
     a source file the other run had just deleted.

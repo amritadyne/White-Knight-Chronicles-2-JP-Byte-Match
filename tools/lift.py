@@ -2789,6 +2789,46 @@ def wide_returns(code, callees):
         new[key] = ('long long', types, local)
     return [(f'long long {m.group(2)}\n{body}', new)]
 
+def wide_tests(code, callees):
+    """[(code, callees)], one for each call result tested against zero,
+    with the result read through a block-scope long long declaration of
+    the callee (same symbol, by asm label): the original tests the whole
+    register (cmpdi r3,0 on cr0) where another call of the same callee is
+    tested as int (fn_00a0b1bc). [] if there is none."""
+    first, body = code.split('\n', 1)
+    names = {callee_name(key, local): key for key, (_, _, local) in callees.items() if not local}
+    out = []
+    for m in re.finditer(r'^ +([tv]\d+) = (fn_[0-9a-f]{8})\((.*)\);$', body, re.M):
+        v, fname = m.group(1), m.group(2)
+        key = names.get(fname)
+        if key is None or callees[key][0] not in ('void*', 'int', 'u32'):
+            continue
+        if len(re.findall(rf'^ +{v} = ', body, re.M)) != 1:
+            continue
+        dm = re.search(rf'^    (void\*|int|u32) {v};$', body, re.M)
+        if not dm:
+            continue
+        test = rf'(?:\((?:int|u32|void\*)\)\({v}\)|\b{v}\b) ([!=]=) (?:\((?:int|u32|void\*)\)\(0\)|0)'
+        if not re.search(test, body):
+            continue
+        new = re.sub(test, rf'@W@ \1 0', body)
+        new = re.sub(rf'\((?:void\*|int|u32)\)\({v}\)', rf'@C@', new)
+        new = re.sub(rf'^( +){v} = {fname}\(', rf'\1@A@ = wide_{fname[3:]}(', new, flags=re.M)
+        new = re.sub(rf'^    {re.escape(dm.group(1))} {v};$', '    long long @A@;', new, flags=re.M)
+        new = re.sub(rf'\b{v}\b', f'(({dm.group(1)})({v}))', new)
+        new = new.replace('@W@', v).replace('@C@', f'({dm.group(1)})({v})').replace('@A@', v)
+        types = callees[key][1]
+        decl = f'    long long wide_{fname[3:]}({", ".join(types) if types else "void"}) __asm__("{fname}");'
+        # the declaration goes after the variable declarations
+        lines = new.split('\n')
+        k = 0
+        while k < len(lines) and re.match(r'^    [\w* ]+ [\w\[\]]+;$', lines[k]):
+            k += 1
+        lines.insert(k, decl)
+        out.append((f'{first}\n' + '\n'.join(lines), callees))
+    return out
+
+
 def callee_address(key):
     return key if isinstance(key, int) else key[0]
 

@@ -26,7 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_functions, load_units
-from lift import SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, wide_returns, lift, passed_results, short_name, unread_results
+from lift import SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, wide_returns, wide_tests, lift, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -676,6 +676,22 @@ def wide_ops(code):
     return [new] if new != code else []
 
 
+XOR_COMPARE = re.compile(r'\(int\)\(\(u32\)\(([^()]*(?:\([^()]*\))*[^()]*)\) \^ 0x([0-9a-f]{1,4})0000\) ([!=]=) \(int\)\((-?\d+)\)')
+
+
+def xor_compares(code):
+    """The code with GCC's comparison against a 32-bit constant (xoris
+    then cmpwi: (int)((u32)(x) ^ 0xHHHH0000) != (int)(L)) written as the
+    comparison it was, (int)(x) != 0xHHHHLLLL: GCC then puts the xor in
+    a scratch register (fn_0059ad84). [] if there is none."""
+    def fold(m):
+        value = ((int(m.group(2), 16) << 16) ^ (int(m.group(4)) & 0xffffffff)) & 0xffffffff
+        signed = value - (1 << 32) if value & 0x80000000 else value
+        return f'(int)({m.group(1)}) {m.group(3)} (int)({signed})'
+    new = XOR_COMPARE.sub(fold, code)
+    return [new] if new != code else []
+
+
 def composites(code):
     """Two whole-function transforms one after the other (a void version
     with int parameters, merged ifs with a flipped tail, ...): the single
@@ -683,7 +699,7 @@ def composites(code):
     single = [lambda c: [voided(c)], lambda c: [struct_return(c)], lambda c: int_params(c)[-1:],
               merge_ors, lambda c: tail_flips(c)[-1:], memsets, lambda c: pointer_tests(c)[-1:],
               lambda c: inline_helpers(c)[-1:], lambda c: flips(c)[:2], lambda c: swaps(c)[:2], hoist_loads,
-              store_flags, switch_types, return_types, branch_returns, wide_ops]
+              store_flags, switch_types, return_types, branch_returns, wide_ops, xor_compares]
     firsts = []
     for f in single:
         firsts += [(i, v) for i, v in [(single.index(f), v) for v in f(code)] if v and v != code]
@@ -706,7 +722,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
@@ -1157,7 +1173,7 @@ def _forms(item):
     if passed is not None:
         forms.append((decls, passed[0], passed[1]))
     forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls) + wide_params(code, calls)
-              + wide_returns(code, calls)]
+              + wide_returns(code, calls) + wide_tests(code, calls)]
     unread = unread_results(code, calls)
     if unread is not None:
         forms += [(decls, v, unread[1]) for v in ([unread[0]] + (cheap_variants(unread[0])[:2] if big
