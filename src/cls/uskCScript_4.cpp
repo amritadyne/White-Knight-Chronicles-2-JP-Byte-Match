@@ -14,10 +14,10 @@ struct unk_00bdaf1c_a0 {
 };
 unk_00bdaf1c_a0::unk_00bdaf1c_a0() {
     stub_000866c8((void*)(this));
-    FIELD(u32, (&this->f_4), 4) = (u32)(0);
-    FIELD(u32, (&this->f_4), 8) = (u32)(0);
-    FIELD(u32, (&this->f_4), 12) = (u32)(0);
-    FIELD(u32, (&this->f_4), 0) = (u32)(0);
+    ((u32*)(&this->f_4))[1] = (u32)(0);
+    ((u32*)(&this->f_4))[2] = (u32)(0);
+    ((u32*)(&this->f_4))[3] = (u32)(0);
+    ((u32*)(&this->f_4))[0] = (u32)(0);
     fn_01056574((void*)(this));
 }
 
@@ -28,10 +28,10 @@ struct unk_00bdaf84_a0 {
 };
 unk_00bdaf84_a0::unk_00bdaf84_a0() {
     stub_000866c8((void*)(this));
-    FIELD(u32, (&this->f_4), 4) = (u32)(0);
-    FIELD(u32, (&this->f_4), 8) = (u32)(0);
-    FIELD(u32, (&this->f_4), 12) = (u32)(0);
-    FIELD(u32, (&this->f_4), 0) = (u32)(0);
+    ((u32*)(&this->f_4))[1] = (u32)(0);
+    ((u32*)(&this->f_4))[2] = (u32)(0);
+    ((u32*)(&this->f_4))[3] = (u32)(0);
+    ((u32*)(&this->f_4))[0] = (u32)(0);
 }
 
 }

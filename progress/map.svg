@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 5.873% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">20,975 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 5.880% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">20,983 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -1448,10 +1448,9 @@
 <g><title>auto_001e1b20: 0.00% matched, 0.00% fuzzy, 1,308 bytes</title>
 <rect x="194.31" y="220.24" width="6.99" height="5.02" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_001e203c: 7.49% matched, 7.49% fuzzy, 3,472 bytes</title>
+<g><title>auto_001e203c: 22.93% matched, 22.93% fuzzy, 3,472 bytes</title>
 <rect x="194.31" y="225.27" width="6.99" height="13.33" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="194.31" y="237.60" width="6.99" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="194.31" y="237.60" width="6.99" height="1.00" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="194.31" y="235.54" width="6.99" height="3.06" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>smeIndexMap: 6.47% matched, 6.47% fuzzy, 39,924 bytes</title>
 <rect x="201.30" y="185.71" width="38.50" height="27.85" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -8029,8 +8028,9 @@
 <rect x="509.97" y="260.96" width="15.59" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
 <rect x="509.97" y="260.96" width="15.59" height="1.29" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CGeoramaMenu_Controller_CMyMQEx_2: 0.00% matched, 0.00% fuzzy, 4,248 bytes</title>
+<g><title>CGeoramaMenu_Controller_CMyMQEx_2: 3.48% matched, 3.48% fuzzy, 4,248 bytes</title>
 <rect x="509.97" y="262.25" width="11.21" height="10.18" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="509.97" y="272.07" width="11.21" height="0.35" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CGeoramaMenuDecide: 17.11% matched, 17.11% fuzzy, 1,660 bytes</title>
 <rect x="521.18" y="262.25" width="4.38" height="10.18" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -8826,8 +8826,9 @@
 <rect x="644.99" y="165.85" width="2.32" height="7.93" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="644.99" y="171.88" width="2.32" height="1.90" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CParticleEffectDrawManager_2: 0.00% matched, 0.00% fuzzy, 2,404 bytes</title>
+<g><title>CParticleEffectDrawManager_2: 7.99% matched, 7.99% fuzzy, 2,404 bytes</title>
 <rect x="647.30" y="165.85" width="8.14" height="7.93" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="647.30" y="173.15" width="8.14" height="0.63" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CParticleEffect_4: 0.00% matched, 0.00% fuzzy, 316 bytes</title>
 <rect x="655.44" y="165.85" width="3.70" height="2.29" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -9127,9 +9128,9 @@
 <rect x="703.35" y="123.24" width="10.26" height="6.97" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="703.35" y="129.30" width="10.26" height="0.91" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_009a55e0: 22.52% matched, 22.52% fuzzy, 3,268 bytes</title>
+<g><title>auto_009a55e0: 25.95% matched, 25.95% fuzzy, 3,268 bytes</title>
 <rect x="703.35" y="130.22" width="10.26" height="8.56" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="703.35" y="136.84" width="10.26" height="1.93" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="703.35" y="136.55" width="10.26" height="2.22" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_009a62a4: 58.10% matched, 58.10% fuzzy, 2,272 bytes</title>
 <rect x="713.61" y="123.24" width="6.18" height="9.87" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -10089,9 +10090,10 @@
 <g><title>auto_00adfcd8: 0.00% matched, 0.00% fuzzy, 2,816 bytes</title>
 <rect x="514.81" y="487.51" width="9.78" height="7.73" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_00ae07d8: 0.21% matched, 0.21% fuzzy, 3,832 bytes</title>
+<g><title>auto_00ae07d8: 3.86% matched, 3.86% fuzzy, 3,832 bytes</title>
 <rect x="524.59" y="478.83" width="14.77" height="6.97" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="524.59" y="485.78" width="14.77" height="0.01" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="524.59" y="485.53" width="14.77" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="524.59" y="485.53" width="14.77" height="0.27" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_00ae16d0: 8.25% matched, 8.25% fuzzy, 2,764 bytes</title>
 <rect x="524.59" y="485.80" width="7.86" height="9.44" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -11174,9 +11176,9 @@
 <g><title>__cxxabiv1___vmi_class_type_info_4: 0.00% matched, 0.00% fuzzy, 492 bytes</title>
 <rect x="610.30" y="435.61" width="3.76" height="3.51" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>__cxxabiv1___si_class_type_info_4: 21.64% matched, 21.64% fuzzy, 2,440 bytes</title>
+<g><title>__cxxabiv1___si_class_type_info_4: 26.39% matched, 26.39% fuzzy, 2,440 bytes</title>
 <rect x="614.06" y="422.84" width="9.54" height="6.87" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="614.06" y="428.22" width="9.54" height="1.49" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="614.06" y="427.89" width="9.54" height="1.81" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_00bbd6d8: 0.00% matched, 0.00% fuzzy, 1,440 bytes</title>
 <rect x="623.60" y="422.84" width="5.63" height="6.87" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

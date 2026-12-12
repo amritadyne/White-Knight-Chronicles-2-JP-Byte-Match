@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **20,975 of 51,929 functions** (5.87% of code, 604 of 4,662
+- Matched: **20,983 of 51,929 functions** (5.88% of code, 604 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -90,8 +90,8 @@ tools.
   Next steps: apply the `flat` change, measure, then emit nested struct
   types for member addresses used as a base.
 - Research round 3, 2026-12-12 (20,573 -> 20,975, nothing lost; the
-  permuter's new variants and `throw()` are in the tools but had no full
-  permuter run yet):
+  full cycle after it, with the permuter's new variants and `throw()`,
+  added 8: 20,983. That cycle took 44 minutes):
   - Permuted files lost functions the permuter had matched alone: each
     function defines its own copy of a global, and in a shared file the
     copies (and objects on other TOC slots) move each other off the anchor

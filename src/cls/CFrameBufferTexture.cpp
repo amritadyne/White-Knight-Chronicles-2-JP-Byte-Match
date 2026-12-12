@@ -17,10 +17,10 @@ struct unk_000d9970_a0 : unk_000d9970_a0_base {
 };
 unk_000d9970_a0::unk_000d9970_a0() {
     fn_000d8d54((void*)((&this->f_8)));
-    FIELD(u32, (&this->f_28), 176) = (u32)(0);
-    FIELD(u32, (&this->f_28), 180) = (u32)(0);
-    FIELD(u32, (&this->f_28), 204) = (u32)(0);
-    FIELD(u32, (&this->f_28), 220) = (u32)(0);
+    ((u32*)(&this->f_28))[44] = (u32)(0);
+    ((u32*)(&this->f_28))[45] = (u32)(0);
+    ((u32*)(&this->f_28))[51] = (u32)(0);
+    ((u32*)(&this->f_28))[55] = (u32)(0);
 }
 
 struct unk_000d9a04_a0_base { unk_000d9a04_a0_base(); virtual ~unk_000d9a04_a0_base(); };
@@ -34,10 +34,10 @@ struct unk_000d9a04_a0 : unk_000d9a04_a0_base {
 };
 unk_000d9a04_a0::unk_000d9a04_a0() {
     fn_000d8d54((void*)((&this->f_8)));
-    FIELD(u32, (&this->f_28), 176) = (u32)(0);
-    FIELD(u32, (&this->f_28), 180) = (u32)(0);
-    FIELD(u32, (&this->f_28), 204) = (u32)(0);
-    FIELD(u32, (&this->f_28), 220) = (u32)(0);
+    ((u32*)(&this->f_28))[44] = (u32)(0);
+    ((u32*)(&this->f_28))[45] = (u32)(0);
+    ((u32*)(&this->f_28))[51] = (u32)(0);
+    ((u32*)(&this->f_28))[55] = (u32)(0);
 }
 
 }
