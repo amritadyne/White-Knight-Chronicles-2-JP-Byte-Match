@@ -28,14 +28,14 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **21,354 of 51,929 functions** (6.06% of code, 657 of 4,662
+- Matched: **21,718 of 51,929 functions** (6.17% of code, 795 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
     permuted and class files);
   - `permute_all.sh`: `permute.py` 3,102 in all (`src/perm/`; the
     2026-12-11 research run added 962 from 280,187 variants of 12,806
-    near-misses), `classgen.py` 89 constructors (`src/cls/`; 460
+    near-misses), `classgen.py` 89 constructors (`src/cls/`; 824
     constructors and destructors since 2026-12-12); 20,974 after the final
     lifter rounds (2026-12-12: the permuted files rebuilt one TOC
     slot per file, 3,143 of 3,143 matching, and 13 functions salvaged from
@@ -168,8 +168,12 @@ tools.
     define the stubs non-static with a call to an undefined function.
   - Member objects with destructors: calls on `&this->f_N` after the body,
     last declared first (`fn_0004b3a4`, with the hoisted member pointer).
-  371 destructors match this way (with the 89 constructors: 460 in
-  `src/cls`, destructors in `*_dtor*.cpp`): 20,983 -> 21,166 -> 21,354. Not done:
+  - Functions without a landing pad too (nothing in the body can throw):
+    a trailing call on the object is tried as the base destructor and as
+    operator delete.
+  735 destructors match this way (with the 89 constructors: 824 in
+  `src/cls`, destructors in `*_dtor*.cpp`): 20,983 -> 21,166 -> 21,354 ->
+  21,718. Not done:
   destructors that inline member destructors (several smart-pointer
   members, `fn_000cc0b0`), a reference-counted release whose lifted body
   is wrong (`fn_00bf39ec` family), and the 163 functions whose

@@ -40,21 +40,4 @@ unk_0004b458_a0::~unk_0004b458_a0() {
     }
 }
 
-struct unk_0004b50c_a0_m4 { ~unk_0004b50c_a0_m4(); char pad[68]; };
-struct unk_0004b50c_a0_m48 { ~unk_0004b50c_a0_m48(); char pad[204]; };
-struct unk_0004b50c_a0 {
-    virtual ~unk_0004b50c_a0();
-    unk_0004b50c_a0_m4 f_4;
-    unk_0004b50c_a0_m48 f_48;
-    u32 f_114;
-};
-unk_0004b50c_a0::~unk_0004b50c_a0() {
-    int t0;
-    u32* m_114 = (u32*)(&this->f_114);
-    if ((int)(m_114[0]) != (int)(0)) {
-        t0 = fn_00bc3740((void*)(m_114[0]));
-        m_114[0] = (u32)(0);
-    }
-}
-
 }

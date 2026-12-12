@@ -5,12 +5,28 @@
 extern "C" {
 
 
+struct unk_00c18c94_a0_root { virtual ~unk_00c18c94_a0_root() {} };
+struct unk_00c18c94_a0_hidden0 : unk_00c18c94_a0_root { };
+struct unk_00c18c94_a0 : unk_00c18c94_a0_hidden0 {
+    virtual ~unk_00c18c94_a0();
+};
+unk_00c18c94_a0::~unk_00c18c94_a0() {
+}
+
 struct unk_00c18cd0_a0_root { virtual ~unk_00c18cd0_a0_root() {} };
 struct unk_00c18cd0_a0_hidden0 : unk_00c18cd0_a0_root { };
 struct unk_00c18cd0_a0 : unk_00c18cd0_a0_hidden0 {
     virtual ~unk_00c18cd0_a0();
 };
 unk_00c18cd0_a0::~unk_00c18cd0_a0() {
+}
+
+struct unk_00c18ce4_a0_root { virtual ~unk_00c18ce4_a0_root() {} };
+struct unk_00c18ce4_a0_hidden0 : unk_00c18ce4_a0_root { };
+struct unk_00c18ce4_a0 : unk_00c18ce4_a0_hidden0 {
+    virtual ~unk_00c18ce4_a0();
+};
+unk_00c18ce4_a0::~unk_00c18ce4_a0() {
 }
 
 struct unk_00c18d20_a0_root { virtual ~unk_00c18d20_a0_root() {} };
@@ -21,12 +37,28 @@ struct unk_00c18d20_a0 : unk_00c18d20_a0_hidden0 {
 unk_00c18d20_a0::~unk_00c18d20_a0() {
 }
 
+struct unk_00c18d34_a0_root { virtual ~unk_00c18d34_a0_root() {} };
+struct unk_00c18d34_a0_hidden0 : unk_00c18d34_a0_root { };
+struct unk_00c18d34_a0 : unk_00c18d34_a0_hidden0 {
+    virtual ~unk_00c18d34_a0();
+};
+unk_00c18d34_a0::~unk_00c18d34_a0() {
+}
+
 struct unk_00c18d70_a0_root { virtual ~unk_00c18d70_a0_root() {} };
 struct unk_00c18d70_a0_hidden0 : unk_00c18d70_a0_root { };
 struct unk_00c18d70_a0 : unk_00c18d70_a0_hidden0 {
     virtual ~unk_00c18d70_a0();
 };
 unk_00c18d70_a0::~unk_00c18d70_a0() {
+}
+
+struct unk_00c18d84_a0_root { virtual ~unk_00c18d84_a0_root() {} };
+struct unk_00c18d84_a0_hidden0 : unk_00c18d84_a0_root { };
+struct unk_00c18d84_a0 : unk_00c18d84_a0_hidden0 {
+    virtual ~unk_00c18d84_a0();
+};
+unk_00c18d84_a0::~unk_00c18d84_a0() {
 }
 
 struct unk_00c18dc0_a0_root { virtual ~unk_00c18dc0_a0_root() {} };

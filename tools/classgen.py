@@ -298,7 +298,7 @@ def destructor(address, decls, code, calls, pads, inline, hoist=False, peel=True
         members.append((off, (c.group(1), int(c.group(2), 16))))
         drop.add(int(c.group(2), 16))
         end -= 1
-    if base is None and not members and not levels or deleting and inline:
+    if base is None and not members and not levels and not deleting or deleting and inline:
         return None
     if not peel and not MEMBER_CALL.fullmatch(body[end - 1]):
         return None                                      # the same as with peel
@@ -325,7 +325,7 @@ def destructor(address, decls, code, calls, pads, inline, hoist=False, peel=True
             name = f'{cls}_base{n + 1}'
             types.append(f'struct {name} : {parent} {{ virtual ~{name}() {{}} }};')
             parent = name
-    elif levels:
+    elif levels or deleting:
         # No base destructor out of line: the last store is a root class
         # with an inline virtual destructor, above an implicit one whose
         # store GCC deletes (see vtable_chain).
@@ -448,13 +448,19 @@ def main():
         cleanup = any(w >> 26 == 18 and w & 3 == 1 and lift.branch_target(address + 4 * i, w) in UNWIND_RESUME
                       for i, w in enumerate(words))
         if cleanup:
-            pads = landing_pad_calls(address, words)
+            guesses = [landing_pad_calls(address, words)]
+        else:
+            # No landing pad to name the base destructor: a trailing call on
+            # the object may be it, or operator delete.
+            tails = [int(c.group(2), 16) for c in map(THIS_CALL.fullmatch, code.split('\n')) if c][-2:]
+            guesses = [[]] + [[t] for t in dict.fromkeys(tails)]
+        for g, pads in enumerate(guesses):
             for inline, hoist, keep in itertools.product((False, True), repeat=3):
                 for hidden in range(6):
                     made = destructor(address, decls, code, calls, pads, inline, hoist, not keep, hidden)
                     if made is None or hidden and not any('_root' in d for d in made[0]):
                         break                                # the depth only matters under an inline root
-                    path = WORK / f'{address:08x}_d{int(inline)}{int(hoist)}{int(keep)}{hidden}.cpp'
+                    path = WORK / f'{address:08x}_d{g}{int(inline)}{int(hoist)}{int(keep)}{hidden}.cpp'
                     path.write_text(throwing_stubs(file_text([], made[2], [(address, made[0], made[1])])),
                                     encoding='utf-8', newline='\n')
                     jobs.append(path)

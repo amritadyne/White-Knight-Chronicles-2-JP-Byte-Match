@@ -5,12 +5,83 @@
 extern "C" {
 
 
+struct unk_0102b9d8_a0_root { virtual ~unk_0102b9d8_a0_root() {} };
+struct unk_0102b9d8_a0 : unk_0102b9d8_a0_root {
+    virtual ~unk_0102b9d8_a0();
+};
+unk_0102b9d8_a0::~unk_0102b9d8_a0() {
+}
+
+struct unk_0102ba14_a0_root { virtual ~unk_0102ba14_a0_root() {} };
+struct unk_0102ba14_a0 : unk_0102ba14_a0_root {
+    virtual ~unk_0102ba14_a0();
+};
+unk_0102ba14_a0::~unk_0102ba14_a0() {
+}
+
+struct unk_0102ba50_a0_root { virtual ~unk_0102ba50_a0_root() {} };
+struct unk_0102ba50_a0 : unk_0102ba50_a0_root {
+    virtual ~unk_0102ba50_a0();
+};
+unk_0102ba50_a0::~unk_0102ba50_a0() {
+}
+
+struct unk_0102bba4_a0_root { virtual ~unk_0102bba4_a0_root() {} };
+struct unk_0102bba4_a0 : unk_0102bba4_a0_root {
+    virtual ~unk_0102bba4_a0();
+};
+unk_0102bba4_a0::~unk_0102bba4_a0() {
+}
+
+struct unk_0102bbe0_a0_root { virtual ~unk_0102bbe0_a0_root() {} };
+struct unk_0102bbe0_a0 : unk_0102bbe0_a0_root {
+    virtual ~unk_0102bbe0_a0();
+};
+unk_0102bbe0_a0::~unk_0102bbe0_a0() {
+}
+
+struct unk_0102bc1c_a0_root { virtual ~unk_0102bc1c_a0_root() {} };
+struct unk_0102bc1c_a0 : unk_0102bc1c_a0_root {
+    virtual ~unk_0102bc1c_a0();
+};
+unk_0102bc1c_a0::~unk_0102bc1c_a0() {
+}
+
+struct unk_0102bc58_a0_root { virtual ~unk_0102bc58_a0_root() {} };
+struct unk_0102bc58_a0 : unk_0102bc58_a0_root {
+    virtual ~unk_0102bc58_a0();
+};
+unk_0102bc58_a0::~unk_0102bc58_a0() {
+}
+
+struct unk_0102bdfc_a0_root { virtual ~unk_0102bdfc_a0_root() {} };
+struct unk_0102bdfc_a0 : unk_0102bdfc_a0_root {
+    virtual ~unk_0102bdfc_a0();
+};
+unk_0102bdfc_a0::~unk_0102bdfc_a0() {
+}
+
+struct unk_0102be38_a0_root { virtual ~unk_0102be38_a0_root() {} };
+struct unk_0102be38_a0 : unk_0102be38_a0_root {
+    virtual ~unk_0102be38_a0();
+};
+unk_0102be38_a0::~unk_0102be38_a0() {
+}
+
 struct unk_0102be74_a0_root { virtual ~unk_0102be74_a0_root() {} };
 struct unk_0102be74_a0_hidden0 : unk_0102be74_a0_root { };
 struct unk_0102be74_a0 : unk_0102be74_a0_hidden0 {
     virtual ~unk_0102be74_a0();
 };
 unk_0102be74_a0::~unk_0102be74_a0() {
+}
+
+struct unk_0102bfac_a0_root { virtual ~unk_0102bfac_a0_root() {} };
+struct unk_0102bfac_a0_hidden0 : unk_0102bfac_a0_root { };
+struct unk_0102bfac_a0 : unk_0102bfac_a0_hidden0 {
+    virtual ~unk_0102bfac_a0();
+};
+unk_0102bfac_a0::~unk_0102bfac_a0() {
 }
 
 }

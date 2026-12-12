@@ -5,6 +5,15 @@
 extern "C" {
 
 
+struct unk_00c2204c_a0_root { virtual ~unk_00c2204c_a0_root() {} };
+struct unk_00c2204c_a0_hidden0 : unk_00c2204c_a0_root { };
+struct unk_00c2204c_a0_base1 : unk_00c2204c_a0_hidden0 { virtual ~unk_00c2204c_a0_base1() {} };
+struct unk_00c2204c_a0 : unk_00c2204c_a0_base1 {
+    virtual ~unk_00c2204c_a0();
+};
+unk_00c2204c_a0::~unk_00c2204c_a0() {
+}
+
 struct unk_00c22094_a0_root { virtual ~unk_00c22094_a0_root() {} };
 struct unk_00c22094_a0_hidden0 : unk_00c22094_a0_root { };
 struct unk_00c22094_a0_base1 : unk_00c22094_a0_hidden0 { virtual ~unk_00c22094_a0_base1() {} };
