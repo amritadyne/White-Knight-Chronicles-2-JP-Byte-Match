@@ -149,26 +149,94 @@ def _compile_in_image(jobs, tag, script):
     return ''.join(failed)
 
 
-def compile_all(sources, flags_of=None, texts=None):
+def compile_texts(texts, flags=CFLAGS):
+    """Compile C++ sources held in memory; {name: object bytes, or the
+    compiler's messages if it failed}. Nothing is written to the disk on
+    Windows (sources go in and objects come out as tars): for throwaway
+    variants, of which the permuter compiles hundreds of thousands, file
+    writes and reads cost more than the compiles."""
+    names = list(texts)
+    out = {}
+    if os.name != 'nt':
+        tmp = BUILD / 'texts'
+        shutil.rmtree(tmp, ignore_errors=True)
+        tmp.mkdir(parents=True)
+        paths = {}
+        for n, name in enumerate(names):
+            paths[name] = tmp / f'{n}.cpp'
+            paths[name].write_text(texts[name], encoding='utf-8', newline='\n')
+        compiled = compile_all(list(paths.values()), {p_: flags for p_ in paths.values()}, remember=False)
+        for name, path in paths.items():
+            r = compiled[path]
+            out[name] = r if isinstance(r, str) else Path(r).read_bytes()
+        shutil.rmtree(tmp, ignore_errors=True)
+        shutil.rmtree(BUILD / 'obj' / tmp.relative_to(ROOT), ignore_errors=True)
+        return out
+    image = _image()
+    one = ('"$0" -B/c/libexec/gcc/ppu-lv2/4.1.1/ -B/c/bin/ppu-lv2- $(echo "$3" | tr , " ") -Iinclude '
+           '-c "$1" -o "$2" 2> "$2.log" || true')
+    script = f"#!/bin/sh\nxargs -P \"$(nproc)\" -n 4 sh -c '{one}' < jobs.txt\n"
+    for b in range(0, len(names), BATCH):
+        part = names[b:b + BATCH]
+        buf = io.BytesIO()
+        def add(tf, name, data):
+            info = tarfile.TarInfo(name)
+            info.size = len(data)
+            tf.addfile(info, io.BytesIO(data))
+        with tarfile.open(fileobj=buf, mode='w') as tf:
+            tf.add(ROOT / 'include', arcname='include')
+            jobs = ''.join(f'/c/bin/ppu-lv2-g++ s/{n}.cpp o/{n}.o {",".join(flags)}\n' for n in range(len(part)))
+            add(tf, 'jobs.txt', jobs.encode())
+            add(tf, 'compile.sh', script.encode())
+            for n, name in enumerate(part):
+                add(tf, f's/{n}.cpp', texts[name].encode('utf-8'))
+        run = 'tar xf - && mkdir -p o && sh compile.sh && tar cf - o'
+        res = subprocess.run(['docker', 'run', '--rm', '-i', image, 'sh', '-c', run],
+                             input=buf.getvalue(), capture_output=True)
+        if res.returncode != 0:
+            raise RuntimeError(f'compiler container failed: {res.stderr.decode(errors="replace")[-2000:]}')
+        objs, logs = {}, {}
+        with tarfile.open(fileobj=io.BytesIO(res.stdout)) as tf:
+            for m in tf.getmembers():
+                if not m.isfile():
+                    continue
+                data = tf.extractfile(m).read()
+                stem = m.name.split('/')[-1]
+                if stem.endswith('.o.log'):
+                    logs[int(stem[:-6])] = data.decode(errors='replace')
+                elif stem.endswith('.o'):
+                    objs[int(stem[:-2])] = data
+        for n, name in enumerate(part):
+            out[name] = objs[n] if n in objs and objs[n] else logs.get(n, 'no object')
+    return out
+
+def compile_all(sources, flags_of=None, texts=None, remember=True):
     """Compile every source in one compiler session; {source: object path or error}.
     flags_of: {source: flags} for sources built with other flags than
     config/flags.txt gives. texts: {source: its text}, when the caller has it
-    (saves reading every file again).
+    (saves reading every file again). remember=False: compile everything
+    and keep the cache out of it (throwaway files, such as the permuter's).
     An object is reused when its key in build/obj/cache.json (a hash of the
     source's text, its flags, the headers and the compiler) is still right:
     lift_all.sh rewrites every lifted file each round, but only a few
     change, and the other generated directories not at all. One index file,
     not a key file per object: opening files is slow on Windows."""
     BUILD.mkdir(exist_ok=True)
-    jobs, results, keys = [], {}, {}
+    jobs, results, keys, made_dirs = [], {}, {}, set()
     overrides = load_flags()
-    common_key = _headers_digest() + _compiler_digest()
-    cache = _load_cache()
+    common_key = _headers_digest() + _compiler_digest() if remember else ''
+    cache = _load_cache() if remember else {}
     for src in sources:
         obj = BUILD / 'obj' / (src.relative_to(ROOT).as_posix() + '.o')   # unit.c and unit.cpp differ
-        obj.parent.mkdir(parents=True, exist_ok=True)
+        if obj.parent not in made_dirs:
+            obj.parent.mkdir(parents=True, exist_ok=True)
+            made_dirs.add(obj.parent)
         rel = src.relative_to(ROOT).as_posix()
         flags = (flags_of or {}).get(src) or next((f for pattern, f in overrides if fnmatch.fnmatch(rel, pattern)), CFLAGS)
+        results[src] = obj
+        if not remember:                  # the caller clears its object folder first
+            jobs.append((rel, obj.relative_to(ROOT).as_posix(), flags))
+            continue
         data = texts[src].encode('utf-8') if texts and src in texts else src.read_bytes()
         key = hashlib.sha1(data + ' '.join(flags).encode() + rel.encode() + common_key.encode()).hexdigest()
         results[src] = obj
@@ -215,7 +283,8 @@ def compile_all(sources, flags_of=None, texts=None):
         elif results[src] in keys:
             name, key = keys[results[src]]
             cache[name] = key
-    _save_cache(cache, {name for name, _ in keys.values()})
+    if remember:
+        _save_cache(cache, {name for name, _ in keys.values()})
     return results
 
 

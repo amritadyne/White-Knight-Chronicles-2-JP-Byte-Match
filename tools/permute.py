@@ -12,18 +12,20 @@ Matched functions go to src/perm/<unit>.cpp; tools/lift.py then leaves them
 alone. Existing src/perm files are kept and extended.
 """
 import bisect
+import hashlib
 import itertools
 import multiprocessing
 import os
 import re
+import shutil
 import struct
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from check import compare, compile_all, reloc_masks
-from common import BUILD, ROOT, Object, Original, load_functions, load_units
+from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
+from common import BUILD, CFLAGS, ROOT, Object, Original, load_functions, load_units
 from lift import SIZES, arity_finder, file_text, lift, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
@@ -558,9 +560,15 @@ def main():
     for f in PERM.glob('*.cpp') if PERM.exists() else ():
         done |= {int(m, 16) for m in re.findall(r'^\S.*?\bfn_([0-9a-f]{8})\([^\n]*[^;]$', f.read_text(), re.M)}
     # Variants of every candidate, one file each.
-    WORK.mkdir(parents=True, exist_ok=True)
-    for old in WORK.glob('*'):
-        old.unlink()
+    shutil.rmtree(WORK, ignore_errors=True)                       # files of earlier versions of this tool
+    shutil.rmtree(BUILD / 'obj' / WORK.relative_to(ROOT), ignore_errors=True)
+    # Variants compiled in earlier runs that did not match: skipped (their
+    # text, the flags and the compiler decide the result). Writing, compiling
+    # and comparing ~270,000 files each run was most of a cycle.
+    salt = hashlib.sha1((_headers_digest() + _compiler_digest() + ' '.join(CFLAGS)).encode()).hexdigest()
+    tried_path = BUILD / 'perm_tried.txt'
+    tried = set(tried_path.read_text().split()) if tried_path.exists() else set()
+    skipped = 0
     todo = []
     for address, fuzzy in sorted(misses.items()):
         size = functions.get(address)
@@ -570,23 +578,37 @@ def main():
         todo.append((address, bool(big)))
     # Lifting and variant generation run in a pool of workers, one per CPU:
     # it is plain Python, and serial it left all but one core idle.
-    jobs, info = [], {}
+    jobs, info, digests, texts = [], {}, {}, {}
     with multiprocessing.Pool(os.cpu_count(), initializer=_worker_init) as pool:
         for address, _, forms in pool.imap(_forms, todo, chunksize=8):
             for k, (form_decls, variant, form_calls) in enumerate(forms):
-                path = WORK / f'{address:08x}_{k}.cpp'
-                path.write_text(file_text([], form_calls, [(address, form_decls, variant)]), encoding='utf-8', newline='\n')
+                text = file_text([], form_calls, [(address, form_decls, variant)])
+                digest = hashlib.sha1((salt + text).encode('utf-8')).hexdigest()[:20]
+                if digest in tried:
+                    skipped += 1
+                    continue
+                path = WORK / f'{address:08x}_{k}.cpp'          # a name only: compiled from memory
+                texts[path] = text
                 jobs.append(path)
                 info[path] = (address, form_decls, variant, form_calls)
-        print(f'{len(jobs)} variants of {len({i[0] for i in info.values()})} functions')
+                digests[path] = digest
+        print(f'{len(jobs)} variants of {len({i[0] for i in info.values()})} functions '
+              f'({skipped} tried in earlier runs without a match)')
         if not jobs:
             return
-        compiled = compile_all(jobs)
+        compiled = compile_texts(texts)
         tasks = [(str(path), compiled[path], info[path][0]) for path in jobs if not isinstance(compiled[path], str)]
         found = {}
         for path, address in pool.imap(_compare, tasks, chunksize=64):
             if path is not None and address not in found:
                 found[address] = info[Path(path)]
+    # Remember the variants that did not match (or did not compile): the
+    # next run skips them.
+    winners = set(found)
+    with tried_path.open('a') as f:
+        for path in jobs:
+            if info[path][0] not in winners:
+                f.write(digests[path] + '\n')
     print(f'{len(found)} functions match in another order')
     # Group by unit; a file holds functions whose callee declarations agree
     # and that do not call each other.

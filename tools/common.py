@@ -123,7 +123,7 @@ class Object:
     """The parts of a big-endian ELF64 relocatable object the checker needs."""
 
     def __init__(self, path):
-        d = self.data = Path(path).read_bytes()
+        d = self.data = bytes(path) if isinstance(path, (bytes, bytearray)) else Path(path).read_bytes()
         shoff, = struct.unpack_from('>Q', d, 0x28)
         shnum, shstrndx = struct.unpack_from('>HH', d, 0x3C)
         raw = [struct.unpack_from('>IIQQQQIIQQ', d, shoff + i * 64) for i in range(shnum)]

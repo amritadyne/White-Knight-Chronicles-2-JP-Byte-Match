@@ -223,6 +223,13 @@ tools.
     56 s -> 10 s, `classgen.py` 168 s -> 33 s; the classgen regeneration
     (`classgen`, `lift_all`, `port_usa`, check) 9.5 -> 3.5 minutes, same
     results.
+  - `permute.py` compiles its variants from memory (`check.compile_texts`:
+    sources in and objects out as tars, no files on the disk) and records
+    every variant that did not match in `build/perm_tried.txt` (a hash of
+    its text, the headers, the compiler and the flags); later runs skip
+    those. 16 min 46 s -> 11 min 14 s the first time, then 4-8 s when the
+    lifter output has not changed (only new variants are compiled). It used
+    to leave its ~270,000 objects in `build/obj` (1.35 million files).
   Next groups to look at: `python tools/deltas.py` on a fresh unpruned
   check; the largest remaining one was 4,971 near-misses first differing at
   a register save (`std`), mostly address arithmetic GCC schedules
