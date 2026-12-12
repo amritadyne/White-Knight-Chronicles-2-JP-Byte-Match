@@ -28,15 +28,16 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **20,983 of 51,929 functions** (5.88% of code, 604 of 4,662
+- Matched: **21,166 of 51,929 functions** (6.01% of code, 631 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
     permuted and class files);
   - `permute_all.sh`: `permute.py` 3,102 in all (`src/perm/`; the
     2026-12-11 research run added 962 from 280,187 variants of 12,806
-    near-misses), `classgen.py` 89 constructors (`src/cls/`); 20,974 after
-    the final lifter rounds (2026-12-12: the permuted files rebuilt one TOC
+    near-misses), `classgen.py` 89 constructors (`src/cls/`; 272
+    constructors and destructors since 2026-12-12); 20,974 after the final
+    lifter rounds (2026-12-12: the permuted files rebuilt one TOC
     slot per file, 3,143 of 3,143 matching, and 13 functions salvaged from
     an interrupted permuter run);
   - `tools/port_usa.py`: 29 (`src/usa/`, `config/symbols_usa.txt`; it only
@@ -131,6 +132,38 @@ tools.
   - A run of byte zero-stores starting with `stbu` is an inlined
     `__builtin_memset(&member, 0, n)` on a byte-aligned member
     (`fn_002215d4` matches that way); only 6 functions have it.
+- Destructors, 2026-12-12 (`classgen.py`): a lifted function that stores a
+  vtable, runs a body, then calls what its landing pad calls is a
+  destructor whose base class has that destructor. Shapes that match:
+  - `X::~X() { body }` with `struct X : B { virtual ~X(); }` and
+    `struct B { ~B(); }`; compared as D2, or as D0 (the deleting form)
+    when one more call on the object follows (operator delete). A size
+    argument to that call is the class's own `operator delete(void*,
+    unsigned)` and the class then has that size (`fn_000d5cf8`).
+  - Vtable stores between the body and the base call are base classes
+    with inline destructors: `struct B1 : B { virtual ~B1() {} }`, one per
+    store.
+  - Some originals copy `this` early (`mr r9,r3` before `mflr`) and pass a
+    zero-extended copy (`clrldi`) to every call: GCC does that when the
+    pointer came from an integer. Written as the destructor inlined into
+    `void fn_<addr>(unsigned p) { ((X*)p)->X::~X(); }`, they match
+    (`fn_0014d854`). GCC also extends `this` for calls whenever the
+    function computes a member address from it.
+  - Members also written through their address (`((u32*)(&this->f_38))[0]`)
+    are reached through a pointer taken first, as a member object's inline
+    method would (`fn_000d5cf8`).
+  - Calls to `stub_*` placeholders must be able to throw: GCC gives a call
+    to a static function that cannot throw no landing pad. Destructor files
+    define the stubs non-static with a call to an undefined function.
+  - Member objects with destructors: calls on `&this->f_N` after the body,
+    last declared first (`fn_0004b3a4`, with the hoisted member pointer).
+  183 destructors match this way (with the 89 constructors: 272 in
+  `src/cls`, destructors in `*_dtor*.cpp`): 20,983 -> 21,166. Not done:
+  destructors that inline member destructors (several smart-pointer
+  members, `fn_000cc0b0`), a reference-counted release whose lifted body
+  is wrong (`fn_00bf39ec` family), and the 163 functions whose
+  landing pad only restores a base vtable (`fn_0009bc34`: an inline empty
+  base destructor; ours differs only in two register choices).
 - Pipeline speed, 2026-12-12. A cycle took 3.5-4 hours with the CPU half
   idle:
   - `check.py` compiles in the image `wkc2-cc:<hash of tools/ppu-gcc>`
