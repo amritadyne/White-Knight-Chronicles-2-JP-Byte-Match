@@ -105,6 +105,63 @@ def constructor(address, decls, code, vtable_globals, calls, cleanup=False):
     return out, '\n'.join([f'{cls}::{cls}({params}) {{'] + body + ['}']), cls, calls
 
 
+ZERO_STORE = re.compile(r'    a0->f_[0-9a-f]+ = \(\w+\)\(0\);')
+
+
+def base_constructor(address, decls, code, vtable_globals, calls, zeros_last):
+    """(decls, code, class name, calls) of a constructor that stores two
+    vtables as one over a base class with an inline constructor: the first
+    store and the stores before the second are the base constructor's (it
+    takes the same parameters), the rest the class's own body. zeros_last:
+    stores of 0 before the second vtable store belong to the body after all
+    (the scheduler moved them up), at its end (fn_004ca9c0). All fields are
+    declared in the base. None if the function has another form."""
+    lines = code.split('\n')
+    m = re.match(rf'^void fn_{address:08x}\((unk_{address:08x}_a0)\* a0(.*)\) \{{$', lines[0])
+    if not m:
+        return None
+    cls, rest = m.group(1), m.group(2)
+    stores = [i for i, l in enumerate(lines)
+              if (s := re.fullmatch(r'    a0->f_0 = \(void\*\)\((\w+)\);', l)) and s.group(1) in vtable_globals]
+    if len(stores) != 2 or re.search(r'\b(fn|stub)_[0-9a-f]{8}\(', '\n'.join(lines[1:])):
+        return None
+    first, second = stores
+    others = [l for i, l in enumerate(lines[1:-1], 1) if i not in stores]
+    if re.search(r'\ba0->f_0\b', '\n'.join(others)) or any(not l.startswith('    a0->') for l in others):
+        return None                                      # simple member stores only
+    pre = [l for i, l in enumerate(lines[1:second], 1) if i != first]
+    post = lines[second + 1:-1]
+    if zeros_last:
+        base_lines = [l for l in pre if not ZERO_STORE.fullmatch(l)]
+        body = post + [l for l in pre if ZERO_STORE.fullmatch(l)]
+        if len(base_lines) == len(pre):
+            return None                                  # the same as without
+    else:
+        base_lines, body = pre, post
+    if not base_lines:
+        return None
+    params = rest[2:] if rest.startswith(', ') else ''
+    types = ', '.join(p_.rsplit(' ', 1)[0] for p_ in params.split(', ')) if params else 'void'
+    names = ', '.join(p_.rsplit(' ', 1)[1] for p_ in params.split(', ')) if params else ''
+    bname = f'{cls}_base'
+    out = []
+    for d in decls:
+        if not d.startswith(f'struct {cls} {{'):
+            if not ((e := re.fullmatch(r'extern char (\w+)\[\];', d)) and e.group(1) in vtable_globals):
+                out.append(d)
+            continue
+        fields = [l for l in d.split('\n')[1:-1] if not re.fullmatch(r'    \S.* f_0;', l)]
+        if fields and fields[0].startswith('    char pad_0['):
+            return None
+        ctor = [f'    {bname}({params or "void"}) {{'] + ['    ' + re.sub(r'\ba0\b', 'this', l) for l in base_lines] + ['    }']
+        out.append('\n'.join([f'struct {bname} {{', '    virtual void vb();'] + ctor + fields + ['};']))
+        out.append('\n'.join([f'struct {cls} : {bname} {{', f'    {cls}({types});', '    virtual void vf0();', '};']))
+    if not any(d.startswith(f'struct {cls} ') for d in out):
+        return None
+    head = f'{cls}::{cls}({params}) : {bname}({names}) {{'
+    return out, '\n'.join([head] + [re.sub(r'\ba0\b', 'this', l) for l in body] + ['}']), cls, calls
+
+
 def with_root(decls, cls, hidden):
     """The constructor's class derived from a root class with an inline
     constructor, through that many classes with implicit constructors: their
@@ -637,23 +694,27 @@ def main():
         made = constructor(address, decls, code, vtable_globals, calls, cleanup) if vtable_globals else None
         if made is not None and cleanup and '_base' not in made[2] and not any('_base' in d for d in made[0]):
             made = None                                  # a cleanup without a base class: not modelled
-        if made is None:
-            continue
-        decls, code, cls, calls = made
-        forms = [(decls, body, calls) for body in bodies(code)]
-        member = with_members(decls, code, cls, calls)
-        if member is not None:
-            forms.insert(0, member)                      # member objects first: the likelier source
-        for form_decls, body, form_calls in forms[:4]:
-            for hidden in range(5):
-                rooted = with_root(form_decls, cls, hidden)
-                if rooted is not None:
-                    forms.append((rooted, body, form_calls))
-        for k, (form_decls, body, form_calls) in enumerate(forms):
-            path = WORK / f'{address:08x}_{k}.cpp'
-            written.put(path, file_text([], form_calls, [(address, form_decls, body)]))
-            jobs.append(path)
-            info[path] = (address, form_decls, body, rf'\._ZN{len(cls)}{cls}C2E\w*', form_calls)
+        candidates = [made] + ([base_constructor(address, decls, code, vtable_globals, calls, z) for z in (False, True)]
+                               if vtable_globals and not cleanup else [])
+        for c, made in enumerate(candidates):
+            if made is None:
+                continue
+            cdecls, ccode, cls, ccalls = made
+            forms = [(cdecls, body, ccalls) for body in bodies(ccode)]
+            if c == 0:
+                member = with_members(cdecls, ccode, cls, ccalls)
+                if member is not None:
+                    forms.insert(0, member)              # member objects first: the likelier source
+                for form_decls, body, form_calls in forms[:4]:
+                    for hidden in range(5):
+                        rooted = with_root(form_decls, cls, hidden)
+                        if rooted is not None:
+                            forms.append((rooted, body, form_calls))
+            for k, (form_decls, body, form_calls) in enumerate(forms):
+                path = WORK / (f'{address:08x}_{k}.cpp' if c == 0 else f'{address:08x}_b{c}_{k}.cpp')
+                written.put(path, file_text([], form_calls, [(address, form_decls, body)]))
+                jobs.append(path)
+                info[path] = (address, form_decls, body, rf'\._ZN{len(cls)}{cls}C2E\w*', form_calls)
     print(f'{len(jobs)} constructor and destructor variants of {len({i[0] for i in info.values()})} functions')
     if not jobs:
         return

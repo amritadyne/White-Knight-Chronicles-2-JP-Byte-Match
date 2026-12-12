@@ -28,14 +28,14 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **21,743 of 51,929 functions** (6.19% of code, 802 of 4,662
+- Matched: **21,745 of 51,929 functions** (6.19% of code, 802 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
     permuted and class files);
   - `permute_all.sh`: `permute.py` 3,102 in all (`src/perm/`; the
     2026-12-11 research run added 962 from 280,187 variants of 12,806
-    near-misses), `classgen.py` 89 constructors (`src/cls/`; 839
+    near-misses), `classgen.py` 89 constructors (`src/cls/`; 841
     constructors and destructors since 2026-12-12); 20,974 after the final
     lifter rounds (2026-12-12: the permuted files rebuilt one TOC
     slot per file, 3,143 of 3,143 matching, and 13 functions salvaged from
@@ -191,8 +191,26 @@ tools.
     vtable store is scheduled before `mr r31,r3` instead of after it; a
     member object with an out-of-line destructor adds landing pads, a
     method call changes nothing, the inline wrapper is worse.
-  839 constructors and destructors match in `src/cls` (destructors in
-  `*_dtor*.cpp`): 20,983 -> 21,166 -> 21,354 -> 21,718 -> 21,726 -> 21,743. Not done:
+  - Constructors storing two vtables: the first store and the stores
+    before the second are an inline base constructor taking the same
+    parameters (`base_constructor`); stores of 0 among them may belong at
+    the end of the body instead (the scheduler moved them up,
+    `fn_004ca9c0`). Only 2 matches: most of that delta group (48, "lacks
+    lwz,stw") has calls too.
+  - Not solved: 38 Havok deleting destructors of 80 bytes (`fn_00f75f00`,
+    `fn_00c99f60`, ...): vtable stores of X and hkReferencedObject, then the
+    class allocator's inline `operator delete(p)` =
+    `heap->bufFree(p, ((hkReferencedObject*)p)->m_memSizeAndFlags, N)`
+    with the heap from a TLS pointer (a member function call). Everything
+    matches but the TLS address register (r11 for r9) with
+    `struct BO { virtual ~BO() {} }; struct RO : BO {...}`; without BO the
+    register is right but the size load moves above the stores (70%).
+    Tried: delete in X or RO, getInstance() inline, void*/unsigned TLS,
+    implicit levels (dead stores stay: 88 bytes), may_alias size, -O3,
+    -fno-strict-aliasing, -fno-schedule-insns.
+  841 constructors and destructors match in `src/cls` (destructors in
+  `*_dtor*.cpp`): 20,983 -> 21,166 -> 21,354 -> 21,718 -> 21,726 -> 21,743
+  -> 21,745. Not done:
   destructors that inline member destructors (several smart-pointer
   members, `fn_000cc0b0`), a reference-counted release whose lifted body
   is wrong (`fn_00bf39ec` family), and the 163 functions whose

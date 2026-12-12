@@ -674,6 +674,8 @@
 00ca9150 ._ZN15unk_00ca9150_a0D2Ev
 00ca9e88 ._ZN15unk_00ca9e88_a0D2Ev
 00cb7874 ._ZN15unk_00cb7874_a0D2Ev
+00cc2ca8 ._ZN15unk_00cc2ca8_a0C2Ev
+00cc2dc0 ._ZN15unk_00cc2dc0_a0C2Ev
 00cc2ddc ._ZN15unk_00cc2ddc_a0D2Ev
 00cc2df0 ._ZN15unk_00cc2df0_a0D2Ev
 00cd9334 ._ZN15unk_00cd9334_a0D2Ev
