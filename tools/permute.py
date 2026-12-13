@@ -369,7 +369,7 @@ def member_arrays(code):
     (fn_000737dc, fn_0056febc, fn_0057064c, fn_004c6ec0). All at once."""
     header = code.split('\n', 1)[0]
     address = re.search(r'\bfn_([0-9a-f]{8})\(', header).group(1)
-    out, i, decls = code, 0, []
+    out, i, decls, params = code, 0, [], set()
     while True:
         k = out.find('FIELD(', i)
         if k < 0:
@@ -378,11 +378,17 @@ def member_arrays(code):
         end = _balanced(out, k + 5)
         if end is None:
             continue
-        m = re.match(r'FIELD\(([\w*]+), \(int\)', out[k:end])
+        m = re.match(r'FIELD\(([\w*]+), \((?:int|char\*)\)', out[k:end])
         if not m or m.group(1) not in SIZEOF:
             continue
-        bs = k + m.end()                                  # the '(' of (B)
-        be = _balanced(out, bs)
+        bs = k + m.end()                                  # the '(' of (B), or a bare name
+        if out[bs] == '(':
+            be = _balanced(out, bs)
+            base = out[bs + 1:be - 1] if be else None
+        else:
+            n = re.match(r'\w+(?:->\w+|\.\w+)*', out[bs:])
+            be = bs + n.end() if n else None
+            base = n.group(0) if n else None
         if be is None or not out.startswith(' + (int)(', be):
             continue
         xs = be + len(' + (int)')
@@ -403,12 +409,19 @@ def member_arrays(code):
         rest = f' char rest[{stride - size}];' if stride > size else ''
         decls.append(f'struct {name} {{ char pad[{off}]; struct {{ {m.group(1)} v;{rest} }} arr[1]; }};'
                      if off else f'struct {name} {{ struct {{ {m.group(1)} v;{rest} }} arr[1]; }};')
-        new = f'((({name}*)({out[bs + 1:be - 1]}))->arr[{index}].v)'
+        if re.fullmatch(r'a\d+', base):
+            params.add(base)
+        new = f'((({name}*)({base}))->arr[{index}].v)'
         out = out[:k] + new + out[end:]
         i = k + len(new)
     if not decls:
         return []
-    return [(decls, out)]
+    # An int parameter used as the base taken as a pointer: an int converted
+    # to one is zero-extended first (fn_000c4b8c).
+    first, body = out.split('\n', 1)
+    for a in params:
+        first = re.sub(rf'\bint {a}\b', f'void* {a}', first)
+    return [(decls, f'{first}\n{body}')]
 
 
 

@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **23,044 of 51,929 functions** (7.05% of code, 819 of 4,662
+- Matched: **23,158 of 51,929 functions** (7.09% of code, 820 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -43,8 +43,8 @@ tools.
   - `tools/port_usa.py`: 29 (`src/usa/`, `config/symbols_usa.txt`; it only
     adds what nothing else matched, so the number falls as the lifter gains).
 - Cloud session, 2026-12-13 (Linux, 4 cores, compiler native;
-  22,508 -> 22,607 -> 22,907 -> 23,044, nothing lost; permute.py 374
-  more in five `WKC2_PERM_ONLY` cycles, 70 functions matched by hand in
+  22,508 -> 22,607 -> 22,907 -> 23,044 -> 23,158, nothing lost; permute.py 484
+  more in six `WKC2_PERM_ONLY` cycles, 74 functions matched by hand in
   `src/game/`):
   - `permute.py` forms: `hoist_args` (a call argument that only reads
     memory read into a variable one statement earlier or at the start of
@@ -137,6 +137,9 @@ tools.
       arithmetic gives `add; clrldi` (fn_000737dc, fn_0056febc,
       fn_0057064c, fn_004c6ec0). `tools/deltas.py` group "ours extra
       rldicl, lacks addi,extsw" (228 near-misses) is mostly this;
+      a later cycle (110 more) also takes a `(char*)` base, a bare
+      member path (`a0->f_8.f_4`) and an `aN` parameter base, retyping
+      that parameter from `int` to `void*` (fn_007e537c, fn_000c4b8c);
     - `magic_divides`: the high word of a multiply by a reciprocal,
       `((unsigned long long)(u32)((u32)(X) >> s) * M) >> 32`, written as
       the division it came from (the divisor is derived and checked on
@@ -158,6 +161,21 @@ tools.
       the count, then minus one (fn_0003dee8);
     - nested table lookup through a sub-object pointer, record size 88
       (fn_003206b0).
+    - a count of nonzero bytes as `if (x) n++;` three times: the first
+      test becomes 64-bit `neg; rldicl 1,63`, the sum of
+      `(u32)-(int)x >> 31` the lifter writes does not (fn_003c9b90);
+    - a bounds-checked subscript `if (a1 < 16) return &a0->e[a1];` of a
+      fixed-size member array: the add's operands come out as
+      `add r3,r0,r4`; `a0 + (a1 << 4)` gives `add r3,r4,r0`
+      (fn_0019ef48, fn_0019ef68);
+    - a `u16` index parameter: no zero extension on entry (the caller's
+      job), and the multiply's operands in the original order
+      (fn_003e4454);
+    - a 64-bit sign bit `(u64)(x - 1) >> 63` (fn_004240e8) and a `u64`
+      return where the lifter's u32 added `clrldi 32` (fn_0038abbc);
+    - `memset` as a builtin by an asm label when the lifter missed it
+      (`void* memset(void*, int, unsigned int) __asm__("fn_00bc2f30");`,
+      fn_003f3448).
   - Not solved: fn_00c90e98 (aligned malloc: the store before the
     restore of r29 stays after it whatever the store's type, volatile
     included); fn_0046baf8 (the second `return 0` path: the original
@@ -172,6 +190,15 @@ tools.
     before mr r3 in one of three like calls), fn_00a622e4 (clrldi on the
     call argument but not the store base), fn_00b9c668, fn_002ceff0 and
     fn_00140cfc (compare and add operand orders GCC canonicalizes).
+    Also tried without success: fn_00b37bcc (all 120 orders of the last
+    five stores), fn_006accb4 (vector store address form), fn_00f982f0
+    (float constant scheduling), fn_00430294 (register allocation),
+    fn_002db030 (GCC reassociates the adds), fn_008f90e8 (only prologue
+    scheduling left with six arguments; an 88-byte family),
+    fn_0055e964 (`rlwinm 24,27` kept where GCC narrows to `0,27`; int,
+    u8, u32 and nibble bitfield forms tried), fn_005526b4 and
+    fn_005aa798 (the `clrldi`/`mr` of the saved argument scheduled
+    before the first call in the original, after it in ours).
 - Lifter research, 2026-12-11 (19,823 -> 20,493, nothing lost). Found with
   `tools/deltas.py` (near-misses grouped by instruction difference) and
   solved one example each with `tools/lift_try.py`:
