@@ -25,6 +25,15 @@ tools.
 
 ## Current state
 
+- Cloud session, 2026-12-13 (late night, last): job 6, two permuter forms
+  (below, "Job 6"): `pointer_fields` (u32 members tested against zero
+  declared char*, so GCC predicts them non-null as the original does) and
+  `member_helpers` (stores into one member's bytes through an inline
+  helper taking its address: stwu). Unpruned lift and
+  `WKC2_PERM_ONLY=pointer_fields,member_helpers` over the 16,824
+  near-misses: 106; classgen, lift_all, port_usa, check: 24,908 -> 25,014
+  (+106), nothing lost. 57 of the 60 listed functions of the 0x453a68
+  template group (below) now match.
 - Cloud session, 2026-12-13 (late night, later): job 5 cycled. Landing pads
   as guard objects and six permuter forms (below, "Job 5"). Unpruned lift
   24,618 (24,554 with the job 4 lifter); permute.py on the 450 near-misses
@@ -39,11 +48,11 @@ tools.
   `tools/research/fails.py` (why each unmatched function fails to lift,
   as a census) are the measuring tools. Merged with the local session's
   flag sweep (below): lift_all, port_usa, check give 24,908, nothing of
-  either lost. Do not run the whole \`permute_all.sh\` after a lifter
+  either lost. Do not run the whole `permute_all.sh` after a lifter
   change that rewrites many texts (as the may-throw stubs do): on 4 cores
   it found 200 new variants per near-miss, hours for 16,824 of them.
-  Permute only the changed functions (\`WKC2_PERM_ADDRS\`) and the new
-  forms (\`WKC2_PERM_ONLY\`), as above.
+  Permute only the changed functions (`WKC2_PERM_ADDRS`) and the new
+  forms (`WKC2_PERM_ONLY`), as above.
 - Local session, 2026-12-13 (evening, 16 threads), 24,588 -> 24,806
   (+218, nothing lost):
   - Flag sweep (`tools/research/flag_sweep.py LOG OUTDIR`): every
@@ -235,15 +244,47 @@ tools.
       differs).
     - Varargs functions (std r(n+1)..r10 above the frame): 57 unmatched,
       most with other locals as well.
+  - Job 6 (permuter forms, measured with tools/research/measure_form.py):
+    - `pointer_fields`: GCC 4.1 predicts a pointer compared with zero as
+      non-null (the pointer heuristic); an integer test gets another
+      probability, so the null path is laid out elsewhere. A u32 member
+      only tested against zero is declared `char*` and tested `p->f != 0`
+      (stores to it cast to char*), each member alone and all at once,
+      each also with a `void*` return declared u32 and with
+      `return_types`. Solves the 35-copy template at 0x453a68 (near-miss
+      group 11 of the job 4 notes: `if (p && f(p)) return x; return 0;`).
+      15 of 383 sampled functions with such a test. The same through
+      `FIELD(char*, base, off)` for FIELD tests: 0 of 310 (dropped).
+    - `member_helpers`: a run of constant stores into one member's bytes
+      (`((u32*)(&a0->f_24))[2] = 0` and the like, with the member's own
+      store) as a static inline helper taking the member's address
+      (`mh_X(char* p) { FIELD(u32, p, 0) = 0; ... }`): the helper's
+      parameter is a pointer of its own, and the first store becomes a
+      store with update (`stwu r9,36(r29)` after a copy of a0,
+      fn_000981e8; an inlined constructor of a sub-object). 9 of 242
+      sampled.
+    - Not solved: a constructor's two vtable stores in a row (base, then
+      derived; 985 unmatched functions have a store overwritten by the
+      next statement). GCC drops the first; a store through a volatile
+      pointer keeps it (fn_006ee5bc 12% -> 61%) but no function matched
+      (0 of 328): these constructors also save a register they never use
+      (r28/r29 in fn_0072ff34, fn_006ee5bc), and in fn_00e50f88 the base
+      part is stored through a `clrldi` copy of this, so the base
+      constructor is inlined with its own converted this. An inline base
+      with `(T*)(u32)this` folds the conversion away.
+    - Not solved: fn_00654e84-like store sequences whose order the
+      original keeps exactly where GCC reschedules ours (the other
+      session's `-fno-schedule-insns` group is likely the same thing).
   - Near-miss group 1 of `deltas.py` (one `mr` too many, 248 functions,
     86 of 88 bytes): a call through a function pointer read from a global
     (`((f*)(g->f_38))(...)`) got the global's address, left in r9, as an
     extra argument. lift_job4.py drops trailing arguments that are the
     pointer's own base address (also for virtual calls): 97 of the 248 match.
-  - Not solved: near-miss group 11 (79, a 35-copy template at 0x453a68):
-    GCC lays out `if (p && f(p)) return x; return 0;` with the call path
-    falling through only under `__builtin_expect(p != 0, 1)` (96%, then a
-    branch hint bit differs); no plain source form tried gives it. Group 2
+  - Near-miss group 11 (79, a 35-copy template at 0x453a68), solved in
+    job 6: GCC lays out `if (p && f(p)) return x; return 0;` with the call
+    path falling through when p is a pointer (`char* f_4`, the pointer
+    heuristic), not an integer; `__builtin_expect` came close but set a
+    branch hint bit (`pointer_fields`, 57 of the 60 listed match). Group 2
     (186, one `mr` fewer): the original keeps a parameter in two registers
     (an inlined helper's copy, fn_00c4cf6c). "branch out of a loop body"
     (1,137): letting loop exits into shared return tails lift gave 58
@@ -339,7 +380,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **24,908 of 51,929 functions** (8.36% of code, 881 of 4,662
+- Matched: **25,014 of 51,929 functions** (8.43% of code, 884 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

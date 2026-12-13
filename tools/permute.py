@@ -2454,6 +2454,147 @@ def varargs(decls, code):
     return [(nd, head + '\n' + new)]
 
 
+PF_TEST = re.compile(r'\((?:int|u32)\)\(((a\d+|v\d+)->(f_[0-9a-f]+))\) ([!=]=) \((?:int|u32)\)\(0\)')
+
+
+def _u32_return(code):
+    """void* fn(...) returning (void*)(x) as u32 fn(...) returning (u32)(x)."""
+    first, rest = code.split('\n', 1)
+    if not first.startswith('void* fn_'):
+        return None
+    return 'u32 ' + first[len('void* '):] + '\n' + rest.replace('return (void*)(', 'return (u32)(')
+
+
+def pointer_fields(decls, code):
+    """[(decls, code)]: u32 members only tested against zero declared char*,
+    tests written `p->f != 0`: GCC predicts a pointer non-null (the null
+    path is laid out last, fn_00453a68), an integer test is not predicted.
+    Each member alone and all at once, each also with a void* return
+    declared u32."""
+    types = dict((v, t) for t, v in re.findall(r'\b(unk_\w+)\* (a\d+|v\d+)\b', code))
+    found = []
+    for m in PF_TEST.finditer(code):
+        var, field = m.group(2), m.group(3)
+        tag = types.get(var)
+        if not tag or (tag, field) in found:
+            continue
+        if any(d.startswith(f'struct {tag} {{') and f'\n    u32 {field};' in d for d in decls):
+            found.append((tag, field))
+    if not found:
+        return []
+    sets = [found] + ([[f] for f in found][:4] if len(found) > 1 else [])
+    out = []
+    for fs in sets:
+        nd = []
+        for d in decls:
+            for tag, field in fs:
+                if d.startswith(f'struct {tag} {{'):
+                    d = d.replace(f'\n    u32 {field};', f'\n    char* {field};')
+            nd.append(d)
+        vars_of = {}
+        for v, t in types.items():
+            vars_of.setdefault(t, []).append(v)
+        c = code
+        for tag, field in fs:
+            for var in vars_of.get(tag, []):
+                acc = f'{var}->{field}'
+                c = re.sub(r'\((?:int|u32)\)\(' + re.escape(acc) + r'\) ([!=]=) \((?:int|u32)\)\(0\)',
+                           lambda m: f'{acc} {m.group(1)} 0', c)
+                c = re.sub(re.escape(acc) + r' = \((?:u32|int|void\*)\)\(', f'{acc} = (char*)(', c)
+        out.append((nd, c))
+        r = _u32_return(c)
+        if r:
+            out.append((nd, r))
+        out += [(nd, x) for x in return_types(c)]
+    return out
+
+
+MH_SIZES = {'u8': 1, 's8': 1, 'char': 1, 'bool': 1, 'u16': 2, 's16': 2, 'short': 2, 'u32': 4, 'int': 4, 's32': 4,
+            'float': 4, 'void*': 4, 'u64': 8, 's64': 8, 'long long': 8, 'double': 8}
+MH_INDEXED = re.compile(r'^    \(\(([\w ]+\**)\*\)\(&(a\d+|v\d+)->(f_[0-9a-f]+)\)\)\[(\d+)\] = (.*);$')
+MH_FIELD = re.compile(r'^    FIELD\(([\w ]+\**), \(&(a\d+|v\d+)->(f_[0-9a-f]+)\), (\d+)\) = (.*);$')
+MH_PLAIN = re.compile(r'^    (a\d+|v\d+)->(f_[0-9a-f]+) = \(([\w ]+\**)\)\((.*)\);$')
+MH_CONST = re.compile(r'^[\s\d()+\-x*a-fA-Fu]*$|^[\s()\w*+-]*$')
+
+
+def _mh_store(line):
+    """(var, field, type, offset, rhs) of a store into a member or through
+    its address, or None."""
+    m = MH_INDEXED.match(line)
+    if m:
+        ty, var, field, k, rhs = m.groups()
+        if ty not in MH_SIZES:
+            return None
+        return var, field, ty, int(k) * MH_SIZES[ty], rhs
+    m = MH_FIELD.match(line)
+    if m:
+        ty, var, field, off, rhs = m.groups()
+        return var, field, ty, int(off), rhs
+    m = MH_PLAIN.match(line)
+    if m:
+        var, field, ty, rhs = m.groups()
+        return var, field, ty, 0, f'({ty})({rhs})'
+    return None
+
+
+def _mh_constant(rhs):
+    """Whether rhs names no variable (only casts and numbers)."""
+    return not re.search(r'\b(?:a|v|t|l)\d*\b|->|\bg_|\bfn_|&', rhs)
+
+
+def member_helpers(code):
+    """[code]: runs of stores into one member's bytes (((u32*)(&a0->f_24))[2]
+    and the like, constants only) as a static inline helper taking the
+    member's address: the helper's parameter is a pointer of its own, so
+    the first store becomes a store with update (stwu r9,36(r29) after
+    copying a0, fn_000981e8: an inlined constructor of a sub-object). Each
+    run alone, then all."""
+    lines = code.split('\n')
+    head_m = re.match(r'^\S.*? (fn_[0-9a-f]{8})\(', lines[0])
+    if not head_m:
+        return []
+    name = head_m.group(1)
+    runs = []
+    i = 1
+    while i < len(lines):
+        s = _mh_store(lines[i])
+        if not s or not _mh_constant(s[4]):
+            i += 1
+            continue
+        j = i + 1
+        indexed = MH_INDEXED.match(lines[i]) or MH_FIELD.match(lines[i])
+        while j < len(lines):
+            t = _mh_store(lines[j])
+            if not t or t[:2] != s[:2] or not _mh_constant(t[4]):
+                break
+            indexed = indexed or MH_INDEXED.match(lines[j]) or MH_FIELD.match(lines[j])
+            j += 1
+        if j - i >= 2 and indexed:
+            runs.append((i, j))
+        i = j
+    if not runs:
+        return []
+
+    def make(chosen):
+        out, helpers = list(lines), []
+        for n, (i, j) in reversed(list(enumerate(runs))):
+            if n not in chosen:
+                continue
+            hname = f'mh_{name[3:]}_{n}'
+            var, field = _mh_store(lines[i])[:2]
+            body = []
+            for line in lines[i:j]:
+                _, _, ty, off, rhs = _mh_store(line)
+                body.append(f'    FIELD({ty}, p, {off}) = {rhs};')
+            helpers.append(f'static inline void {hname}(char* p) {{\n' + '\n'.join(body) + '\n}')
+            out[i:j] = [f'    {hname}((char*)&{var}->{field});']
+        return '\n'.join(reversed(helpers)) + '\n' + '\n'.join(out)
+    res = [make({n}) for n in range(len(runs))][:5]
+    if len(runs) > 1:
+        res.append(make(set(range(len(runs)))))
+    return res
+
+
 def only_forms(decls, code, calls, address):
     """The forms named in WKC2_PERM_ONLY, as _forms makes them."""
     forms = []
@@ -2518,6 +2659,10 @@ def only_forms(decls, code, calls, address):
         forms += [(d, x, calls) for d, v in split_locals(decls, code) for x in [v] + reorders(v)[:2]]
     if 'varargs' in ONLY:
         forms += [(d, x, calls) for d, v in varargs(decls, code) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
+    if 'pointer_fields' in ONLY:
+        forms += [(d, x, calls) for d, v in pointer_fields(decls, code) for x in [v] + flips(v)[:2] + reorders(v)[:2]]
+    if 'member_helpers' in ONLY:
+        forms += [(decls, x, calls) for v in member_helpers(code) for x in [v] + reorders(v)[:8]]
     if 'counted_records' in ONLY:
         for extra, v in counted_records(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
@@ -2592,6 +2737,12 @@ def _forms(item):
     forms += [(d, x, calls) for d, v in split_locals(decls, code) for x in [v] + reorders(v)[:2]]
     # Varargs functions: va_list and va_start for the local block (varargs).
     forms += [(d, x, calls) for d, v in varargs(decls, code) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
+    # u32 members tested against zero declared char*: pointer tests are
+    # predicted non-null (pointer_fields).
+    forms += [(d, x, calls) for d, v in pointer_fields(decls, code) for x in [v] + flips(v)[:2] + reorders(v)[:2]]
+    # Stores into one member's bytes as an inline helper taking its address
+    # (member_helpers).
+    forms += [(decls, x, calls) for v in member_helpers(code) for x in [v] + reorders(v)[:8]]
     # Divisions by constants written as divisions (magic_divides).
     for v in magic_divides(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
