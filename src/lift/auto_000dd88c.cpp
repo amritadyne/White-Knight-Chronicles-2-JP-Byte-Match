@@ -4,8 +4,57 @@
 
 extern "C" {
 
+static int __attribute__((noinline)) stub_000dd984(void* p0, void* p1, void* p2, void* p3, void* p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
 int fn_010579e8(int);
 int fn_01057a08(int);
+
+struct unk_000ddac0_l;
+struct unk_000ddac0_l {
+    u32 f_0;
+};
+struct unk_000ddac0_a0 {
+    u32 f_0;
+};
+struct unk_000ddac0_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4(void*);
+};
+struct unk_000ddac0_vc1 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void* vf2(void);
+};
+struct unk_000ddac0_vc2 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void* vf3(void);
+};
+struct unk_000ddac0_vc3 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5(void);
+};
+int fn_000ddac0(unk_000ddac0_a0* a0, void* a1) {
+    void* t1;
+    void* t2;
+    int t3;
+    unk_000ddac0_l l;
+    u32 v0;
+    ((unk_000ddac0_vc0*)(FIELD(u32, a0, 0)))->vf4((void*)((&l)));
+    v0 = (u32)(l.f_0);
+    t1 = ((unk_000ddac0_vc1*)(FIELD(u32, a0, 0)))->vf2();
+    t2 = ((unk_000ddac0_vc2*)(FIELD(u32, a0, 0)))->vf3();
+    t3 = stub_000dd984((void*)(a0), (void*)(v0), (void*)(t1), (void*)(t2), (void*)(a1));
+    ((unk_000ddac0_vc3*)(FIELD(u32, a0, 0)))->vf5();
+    return (int)(t3);
+}
 
 int fn_000ddc24(void) {
     int t0;

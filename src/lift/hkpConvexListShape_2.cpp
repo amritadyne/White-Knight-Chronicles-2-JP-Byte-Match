@@ -5,6 +5,31 @@
 extern "C" {
 
 
+struct unk_00de4f1c_a0 {
+    char pad_0[68];
+    u32 f_44;
+};
+struct unk_00de4f1c_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14(void);
+};
+void fn_00de4f1c(unk_00de4f1c_a0* a0) {
+    ((unk_00de4f1c_vc0*)(FIELD(u32, a0->f_44, 0)))->vf14();
+}
+
 struct unk_00de5508_a0 {
     char pad_0[68];
     u32 f_44;

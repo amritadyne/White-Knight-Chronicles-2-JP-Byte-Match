@@ -8,6 +8,26 @@ void* fn_00a44554(int);
 void* fn_00a445ec(int);
 void* fn_00a44684(int);
 
+struct unk_00a43b20_a0 {
+    u32 f_0;
+    u32 f_4;
+};
+struct unk_00a43b20_a1 {
+    u32 f_0;
+    u32 f_4;
+};
+struct unk_00a43b20_a2 {
+    u32 f_0;
+};
+int fn_00a43b20(unk_00a43b20_a0* a0, unk_00a43b20_a1* a1, unk_00a43b20_a2* a2) {
+    a2->f_0 = (u32)((int)((int)((int)(a1->f_4) - (int)(a0->f_4)) / 1000) + (int)((int)((int)(a1->f_0) - (int)(a0->f_0)) * 1000));
+    if ((int)((int)((int)((int)(a1->f_4) - (int)(a0->f_4)) / 1000) + (int)((int)((int)(a1->f_0) - (int)(a0->f_0)) * 1000)) >= (int)(0)) {
+        return (int)(0);
+    }
+    a2->f_0 = (u32)(0);
+    return (int)(0);
+}
+
 struct unk_00a43b74_a0 {
     u32 f_0;
     u32 f_4;

@@ -16,6 +16,7 @@ the ones that do not match.
     python tools/lift.py --prune build/check.log
 """
 import bisect
+from collections import Counter
 import copy
 import itertools
 import re
@@ -49,6 +50,18 @@ def choose_multiplier(d, precision=32):
     while sh > 0 and (mlow >> 1) < (mhigh >> 1):
         mlow, mhigh, sh = mlow >> 1, mhigh >> 1, sh - 1
     return mhigh, sh
+
+
+def sdivisor(m, shift):
+    """The positive divisor d whose signed division GCC writes as mulhw by
+    m, srawi by shift, minus the sign. None if there is none."""
+    if m >= 1 << 31:
+        return None
+    approx = (1 << (32 + shift)) // m
+    for d in range(max(3, approx - 2), approx + 3):
+        if d & (d - 1) and choose_multiplier(d, 31) == (m, shift):
+            return d
+    return None
 
 
 def udivisor(m, shift):
@@ -587,6 +600,16 @@ class Lifter:
                     self.polymorphic.add(k)
                     self.access[(k,)].discard((0, 'u32'))
             return Value(f'/*vtable slot {d // 4}*/', 'u32', vt=('slot', obj, d // 4))
+        if base.vt is not None and base.vt[0] == 'slot' and base.vt[2] == 0 and ctype == 'u32' and d % 4 == 0 \
+                and d > 4 and self.virtual:
+            # Read as obj's vtable, but it was a member object: its own vtable, slot d / 4.
+            obj = base.vt[1]
+            for k, arg in self.args.items():
+                if obj is arg:
+                    self.polymorphic.discard(k)
+                    self.access[(k,)].add((0, 'u32'))
+            member_ = Value(f'FIELD(u32, {obj.text}, 0)', 'u32')
+            return Value(f'/*vtable slot {d // 4}*/', 'u32', vt=('slot', member_, d // 4))
         if base.vt is not None and base.vt[0] == 'slot' and ctype == 'u32' and d in (0, 4):
             return Value('/*virtual*/', 'u32', vt=('code' if d == 0 else 'toc',) + base.vt[1:])
         self.pointer(base)
@@ -614,7 +637,7 @@ class Lifter:
             if base is arg:
                 if d == 0 and ctype == 'u32' and k in self.poly:
                     return Value(f'FIELD(u32, {base.text}, 0)', 'u32', vt=('vptr', base))
-        if self.virtual and d == 0 and ctype == 'u32':
+        if self.virtual and d == 0 and ctype == 'u32' and (not NO_VPTR_GUESS or getattr(self, 'cur', -1) in vtable_loads(self.words)):
             return Value(f'FIELD({ctype}, {base.text}, {d})', ctype, vt=('vptr', base))
         size = SIZES.get(ctype, 4)
         if getattr(base, 'member', False) and d >= 0 and d % size == 0:
@@ -1452,6 +1475,7 @@ class Lifter:
             b = join
 
     def step(self, w, i):
+        self.cur = i
         if i in self.switch_index:                   # rlwinm rI,x,2: x is the switch value
             self.switch_values[self.switch_index[i]] = self.reg((w >> 21) & 31)
         self.budget -= 1
@@ -1750,6 +1774,17 @@ class Lifter:
                 if w & 1:
                     self.cr[0] = (self.gpr[rt], '0', 'signed')
                 return
+            if xo == 75:                                             # mulhw by a constant: part of x / d
+                a_, b_ = self.reg(ra), self.reg(rb)
+                if re.fullmatch(r'\d+', a_.text) and not re.fullmatch(r'\d+', b_.text):
+                    a_, b_ = b_, a_
+                if not re.fullmatch(r'\d+', b_.text):
+                    raise Fail('mulhw')
+                m = int(b_.text) & 0xFFFFFFFF
+                v = Value(f'(int)(((long long)(int)({a_.text}) * {m - (1 << 32) if m >> 31 else m}) >> 32)', 'int', 1)
+                v.smulhi = (a_, m, 0)
+                self.set(rt, v)
+                return
             if xo == 11:                                             # mulhwu by a constant: x / d
                 a_, b_ = self.reg(ra), self.reg(rb)
                 if re.fullmatch(r'\d+', a_.text) and not re.fullmatch(r'\d+', b_.text):
@@ -1775,6 +1810,9 @@ class Lifter:
                 x = self.reg(rt)
                 self.set(ra, Value(f'(int)({x.text}) >> {n}', 'int', 1))
                 self.gpr[ra].sra_of = (x, n)                         # with addze after it: x / 2^n
+                sm = getattr(x, 'smulhi', None)
+                if sm is not None and sm[2] == 0:
+                    self.gpr[ra].smulhi = (sm[0], sm[1], n)
                 if n == 31:
                     self.gpr[ra].sign_of = x                         # 0 or -1: the start of abs(x)
                 if w & 1:
@@ -1826,8 +1864,24 @@ class Lifter:
             if xo == 104:                                            # neg
                 self.set(rt, Value(f'-(int)({self.reg(ra).text})', 'int', 1))
                 return
+            if xo in (459, 491):                                     # divwu / divw
+                a_, b_ = self.reg(ra), self.reg(rb)
+                text = f'(u32)({a_.text}) / (u32)({b_.text})' if xo == 459 else f'(int)({a_.text}) / (int)({b_.text})'
+                self.set(rt, Value(text, 'u32' if xo == 459 else 'int', 1))
+                if w & 1:
+                    self.cr[0] = (self.gpr[rt], '0', 'signed')
+                return
             if xo == 235:                                            # mullw
                 self.set(rt, Value(f'(int)({self.reg(ra).text}) * (int)({self.reg(rb).text})', 'int', 1))
+                return
+            if xo in (27, 539, 794):                                 # sld srd srad
+                a, b = self.reg(rt), self.reg(rb)
+                text = {27: f'(unsigned long long)({a.text}) << (int)({b.text})',
+                        539: f'(unsigned long long)({a.text}) >> (int)({b.text})',
+                        794: f'(long long)({a.text}) >> (int)({b.text})'}[xo]
+                self.set(ra, Value(text, 'u64' if xo != 794 else 's64', 1))
+                if w & 1:
+                    self.cr[0] = (self.gpr[ra], '0', 'signed')
                 return
             if xo in (24, 536, 792):                                 # slw srw sraw
                 a, b = self.reg(rt), self.reg(rb)
@@ -1854,6 +1908,14 @@ class Lifter:
                 if xo == 266:
                     self.set(rt, self.sum(a, b))
                     return
+                sm, sg = getattr(b, 'smulhi', None), getattr(a, 'sra_of', None)
+                if sm is not None and sg is not None and sg[1] == 31 and (sg[0] is sm[0] or sg[0].text == sm[0].text):
+                    d = sdivisor(sm[1], sm[2])
+                    if d:
+                        self.set(rt, Value(f'(int)({sm[0].text}) / {d}', 'int', 1))
+                        if w & 1:
+                            self.cr[0] = (self.gpr[rt], '0', 'signed')
+                        return
                 # GCC's abs(x): t = x >> 31; (t ^ x) - t, or t - (t ^ x) for -abs(x).
                 for y_, t_, neg in ((b, a, False), (a, b, True)):
                     ab = getattr(y_, 'abs_of', None)
@@ -2674,7 +2736,64 @@ def mftb_blocks(words):
     return tuple(words)
 
 
+NO_VPTR_GUESS = False
+_VTL = {}
+
+
+def vtable_loads(words):
+    """Indices of lwz rX,0(rY) whose result is a vtable: soon after, a
+    slot is read from it (lwz rZ,d(rX)) and that slot's code and TOC words
+    (lwz rC,0(rZ); lwz r2,4(rZ)) are read for an indirect call."""
+    hit = _VTL.get('w')
+    if hit is not None and hit[0] is words:
+        return hit[1]
+    out = set()
+    for i, w in enumerate(words):
+        if w >> 26 != 32 or w & 0xFFFF != 0:
+            continue
+        rx = (w >> 21) & 31
+        slots = set()
+        code = toc = False
+        for j in range(i + 1, min(i + 16, len(words))):
+            u = words[j]
+            if u >> 26 == 32:
+                rt_, ra_, d_ = (u >> 21) & 31, (u >> 16) & 31, u & 0xFFFF
+                if ra_ == rx and rt_ != rx:
+                    slots.add(rt_)
+                elif ra_ in slots and d_ == 0:
+                    code = True
+                elif ra_ in slots and d_ == 4 and rt_ == 2:
+                    toc = True
+            if code and toc:
+                out.add(i)
+                break
+    _VTL['w'] = (words, out)
+    return out
+
+
 def lift(address, words, arity):
+    """Lift; when word 0 of an object that is not a parameter was taken
+    for a vtable but is used as data, again without that guess."""
+    global NO_VPTR_GUESS
+    why = WHY
+    probe = Counter()
+    globals()['WHY'] = probe
+    try:
+        r = _lift(address, words, arity)
+    finally:
+        globals()['WHY'] = why
+    if r is None and any(k.startswith('vtable internals') for k in probe):
+        NO_VPTR_GUESS = True
+        try:
+            r = _lift(address, words, arity)
+        finally:
+            NO_VPTR_GUESS = False
+    elif why is not None:
+        why.update(probe)
+    return r
+
+
+def _lift(address, words, arity):
     words = mftb_blocks(words)
     try:
         first = Lifter(address, words, arity).run()

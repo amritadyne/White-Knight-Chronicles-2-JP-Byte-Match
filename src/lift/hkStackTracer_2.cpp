@@ -16,6 +16,10 @@ void fn_00cc2e54(unk_00cc2e54_a0* a0) {
     a0->f_18 = (u64)(a0->f_8);
 }
 
+int fn_00cc34cc(int a0, int a1, int a2, int a3, int a4) {
+    return (int)((int)((int)((int)((int)(a0) / (int)(a1)) - (int)(a3)) / (int)(a2)) - (int)(a4));
+}
+
 struct unk_00cc34e4_a0 {
     char pad_0[12];
     u8 f_c;

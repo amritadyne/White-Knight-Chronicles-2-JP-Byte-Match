@@ -5,9 +5,61 @@
 extern "C" {
 
 void fn_00e7aee8(int, int);
+void fn_00e7cf50(void*, void*);
+
+struct unk_00e73f68_a0 {
+    u32 f_0;
+};
+struct unk_00e73f68_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void* vf5(void);
+};
+void* fn_00e73f68(unk_00e73f68_a0* a0) {
+    void* t0;
+    t0 = ((unk_00e73f68_vc0*)(FIELD(u32, a0, 0)))->vf5();
+    return (void*)(t0);
+}
 
 void fn_00e73fdc(int a0, int a1, int a2) {
     fn_00e7aee8((int)(a1), (int)(a2));
+}
+
+struct unk_00e740a8_l;
+struct unk_00e740a8_l {
+    u32 f_0;
+    void* f_4;
+    char pad_8[4];
+    u32 f_c;
+    u32 f_10;
+    u32 f_14;
+    u32 f_18;
+};
+struct unk_00e740a8_a3 {
+    u32 f_0;
+};
+struct unk_00e740a8_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual int vf5(void);
+};
+void fn_00e740a8(int a0, void* a1, int a2, unk_00e740a8_a3* a3, int a4, int a5, int a6) {
+    int t0;
+    unk_00e740a8_l l;
+    t0 = ((unk_00e740a8_vc0*)(FIELD(u32, a3, 0)))->vf5();
+    l.f_c = (u32)(t0);
+    l.f_0 = (u32)(a2);
+    l.f_4 = (void*)(a3);
+    l.f_10 = (u32)(a4);
+    l.f_14 = (u32)(a5);
+    l.f_18 = (u32)(a6);
+    fn_00e7cf50((void*)(a1), (void*)((&l)));
 }
 
 }

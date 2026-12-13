@@ -10,8 +10,97 @@ static void __attribute__((noinline)) stub_0099dca4(int p0) { __asm__ volatile (
 static void __attribute__((noinline)) stub_0099dde8(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_0099dee8(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_0099f354(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+void* fn_00bc9020(void*);
 void fn_00bcd390(int, int, int);
 void* fn_00bcd3a0(int, int, int, int);
+
+struct unk_0099f264_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual void vf25();
+    virtual void vf26();
+    virtual int vf27(void*);
+};
+extern char g_0099f264_0[];
+int fn_0099f264(void* a0) {
+    void* t0;
+    int t1;
+    int v1;
+    if ((int)(FIELD(u32, g_0099f264_0, 0)) != (int)(0)) {
+        t0 = fn_00bc9020((void*)(a0));
+        t1 = ((unk_0099f264_vc0*)(FIELD(u32, g_0099f264_0, 0)))->vf27((void*)(t0));
+        v1 = (int)(1);
+    } else {
+        v1 = (int)(0);
+    }
+    return (int)(v1);
+}
+
+struct unk_0099f2dc_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual void vf24();
+    virtual int vf25(void*);
+};
+extern char g_0099f2dc_0[];
+int fn_0099f2dc(void* a0) {
+    void* t0;
+    int t1;
+    int v1;
+    if ((int)(FIELD(u32, g_0099f2dc_0, 0)) != (int)(0)) {
+        t0 = fn_00bc9020((void*)(a0));
+        t1 = ((unk_0099f2dc_vc0*)(FIELD(u32, g_0099f2dc_0, 0)))->vf25((void*)(t0));
+        v1 = (int)(1);
+    } else {
+        v1 = (int)(0);
+    }
+    return (int)(v1);
+}
 
 int fn_0099f488(int a0) {
     stub_0099dee8((int)(a0));

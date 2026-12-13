@@ -6,6 +6,27 @@ extern "C" {
 
 int fn_0022ebf4(u8);
 void fn_0026a190(void*);
+void* fn_003a33e8(u32, int, int, int, int, int);
+
+struct unk_0023b560_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual int vf6(void*, int);
+};
+extern char g_0023b560_0[];
+void* fn_0023b560(void* a0, int a1, int a2, int a3, int a4, int a5) {
+    void* t0;
+    int t1;
+    t0 = fn_003a33e8((u32)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_0023b560_0, 0), 108), 8), 268)), (int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5));
+    if ((int)(t0) != (int)(0)) {
+        t1 = ((unk_0023b560_vc0*)(t0))->vf6((void*)(a0), (int)(3));
+    }
+    return (void*)(t0);
+}
 
 struct unk_0023b67c_a0 {
     char pad_0[30544];

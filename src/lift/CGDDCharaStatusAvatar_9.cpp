@@ -4,7 +4,35 @@
 
 extern "C" {
 
+void* fn_00238b28(void*, void*);
 void fn_00bc2f10(void*, int, int);
+
+struct unk_003aa3fc_a0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void* vf7(int);
+};
+extern char g_003aa3fc_0[];
+int fn_003aa3fc(unk_003aa3fc_a0* a0) {
+    void* t0;
+    void* t1;
+    u32 v0;
+    int v1;
+    v0 = (u32)(FIELD(u32, FIELD(u32, g_003aa3fc_0, 0), 156));
+    t0 = a0->vf7((int)(3));
+    t1 = fn_00238b28((void*)(v0), (void*)(t0));
+    if ((int)(t1) != (int)(0)) {
+        v1 = (int)(FIELD(u32, t1, 288));
+    } else {
+        v1 = (int)(0);
+    }
+    return (int)(v1);
+}
 
 struct unk_003ab274_a0 {
     char pad_0[4940];

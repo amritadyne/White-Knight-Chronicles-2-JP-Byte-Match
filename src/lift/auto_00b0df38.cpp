@@ -16,4 +16,40 @@ void fn_00b13544(unk_00b13544_a0* a0, float f0) {
     a0->f_4 = (u8)(1);
 }
 
+struct unk_00b1360c_a0 {
+    u32 f_0;
+};
+struct unk_00b1360c_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void* vf4(void);
+};
+void* fn_00b1360c(unk_00b1360c_a0* a0) {
+    void* t0;
+    t0 = ((unk_00b1360c_vc0*)(FIELD(u32, a0, 0)))->vf4();
+    return (void*)(t0);
+}
+
+struct unk_00b13654_a0 {
+    u32 f_0;
+};
+struct unk_00b13654_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void* vf8(void);
+};
+void* fn_00b13654(unk_00b13654_a0* a0) {
+    void* t0;
+    t0 = ((unk_00b13654_vc0*)(FIELD(u32, a0, 0)))->vf8();
+    return (void*)(t0);
+}
+
 }

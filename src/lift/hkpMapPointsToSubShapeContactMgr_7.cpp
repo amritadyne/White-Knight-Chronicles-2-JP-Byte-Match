@@ -6,6 +6,7 @@ extern "C" {
 
 void fn_00e7aee8(int, int);
 void fn_00e7c760(int, int, int, int);
+void fn_00e7cf50(void*, void*);
 void* fn_00e87138(int, int, int, int);
 
 void* fn_00e79494(int a0, int a1, int a2, int a3) {
@@ -20,6 +21,40 @@ void fn_00e79ff8(int a0, int a1, int a2) {
 
 void fn_00e7a0c4(int a0, int a1, int a2, int a3, int a4) {
     fn_00e7c760((int)(a1), (int)(a4), (int)(a2), (int)(a3));
+}
+
+struct unk_00e7a144_l;
+struct unk_00e7a144_l {
+    u32 f_0;
+    void* f_4;
+    char pad_8[4];
+    u32 f_c;
+    u32 f_10;
+    u32 f_14;
+    u32 f_18;
+};
+struct unk_00e7a144_a3 {
+    u32 f_0;
+};
+struct unk_00e7a144_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual int vf5(void);
+};
+void fn_00e7a144(int a0, void* a1, int a2, unk_00e7a144_a3* a3, int a4, int a5, int a6) {
+    int t0;
+    unk_00e7a144_l l;
+    t0 = ((unk_00e7a144_vc0*)(FIELD(u32, a3, 0)))->vf5();
+    l.f_c = (u32)(t0);
+    l.f_0 = (u32)(a2);
+    l.f_4 = (void*)(a3);
+    l.f_10 = (u32)(a4);
+    l.f_14 = (u32)(a5);
+    l.f_18 = (u32)(a6);
+    fn_00e7cf50((void*)(a1), (void*)((&l)));
 }
 
 }

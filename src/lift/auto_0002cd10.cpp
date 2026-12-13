@@ -12,6 +12,38 @@ void* fn_0002d1a0(int a0, int a1) {
     return (void*)((int)((u32)(t0) >> 4) + (int)((u32)(-(int)((u32)(t0) & 0xf)) >> 31));
 }
 
+struct unk_0002d27c_a0_18;
+struct unk_0002d27c_a0_18 {
+    u32 f_0;
+};
+struct unk_0002d27c_a0 {
+    char pad_0[24];
+    unk_0002d27c_a0_18* f_18;
+};
+void* fn_0002d27c(unk_0002d27c_a0* a0, int a1) {
+    int v1;
+    if ((int)(a0->f_18) != (int)(0)) {
+        v1 = (int)((u32)(a0->f_18->f_0) / (u32)((u32)(1) << (int)((int)((u32)(a1) << 1) + (int)((u32)(a1) << 3))));
+    } else {
+        v1 = (int)(0);
+    }
+    return (void*)(v1);
+}
+
+struct unk_0002d2b4_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+void* fn_0002d2b4(unk_0002d2b4_a0* a0, int a1) {
+    int v1;
+    if ((int)(a0->f_4) != (int)(0)) {
+        v1 = (int)((u32)((u32)(a0->f_4) << 4) / (u32)((u32)(1) << (int)((int)((u32)(a1) << 1) + (int)((u32)(a1) << 3))));
+    } else {
+        v1 = (int)(0);
+    }
+    return (void*)(v1);
+}
+
 struct unk_0002d3dc_a0 {
     char pad_0[32];
     void* f_20;

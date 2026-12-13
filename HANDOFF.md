@@ -25,6 +25,14 @@ tools.
 
 ## Current state
 
+- Cloud session, 2026-12-13 (evening): the batch measured in
+  `tools/research/lift_next.py` is merged into tools/lift.py (member-object
+  virtual calls, per-load vtable guess `vtable_loads()` on a retry,
+  divw/divwu, signed division by a constant via mulhw/`sdivisor()`,
+  sld/srd/srad): unpruned lift 23,835; permute.py run only on the 735
+  functions whose lifted text changed (`WKC2_PERM_ADDRS=file` restricts
+  permute.py to the hex addresses listed in the file), 18 of 643 matched;
+  classgen 845; final 23,759 -> 23,853 (+94), nothing lost.
 - Cloud session, 2026-12-13 (afternoon, 4 cores): the two functions lost
   with the tw/rldimi change (fn_0001c894, fn_0023a748) were lost to the
   header, not the lifter: declaring the `BF64` templates in wkc2.h changed
@@ -40,9 +48,8 @@ tools.
   - `rldimi` stored back to its doubleword as a 64-bit bit field,
     `((BF64<pos, width>*)&f)->b = x` (template in include/wkc2.h; 40 match
     directly). `rldicr` as sldi / clrrdi.
-  - NEXT BATCH, measured but not cycled, in `tools/research/lift_next.py`.
-    It is based on the lifter before 81bd138, so merge its changes into
-    tools/lift.py, don't copy it over. It adds member-object virtual calls
+  - (Merged and cycled 2026-12-13 evening; kept for reference.)
+    `tools/research/lift_next.py` added member-object virtual calls
     and a per-load vtable guess (`vtable_loads()`, used on retry; 690 of
     827 "vtable internals" failures lift, 66 match directly), divw/divwu
     (69 of 105 lift), signed division by a constant (mulhw, `sdivisor()`;
@@ -109,7 +116,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **23,759 of 51,929 functions** (7.44% of code, 825 of 4,662
+- Matched: **23,853 of 51,929 functions** (7.53% of code, 832 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

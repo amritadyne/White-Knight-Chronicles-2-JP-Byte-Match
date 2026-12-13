@@ -4,6 +4,8 @@
 
 extern "C" {
 
+void fn_000c3e50(u32, int, u32);
+void fn_000c3fb0(u32);
 void fn_000df660(u32, int);
 void fn_000e0360(u32, int);
 void fn_000e1220(u32, int);
@@ -34,6 +36,8 @@ void fn_003c76d0(u32);
 static void __attribute__((noinline)) stub_004bcdb4(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_004bd1c0(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 void fn_004c758c(u32, float);
+void fn_004ccf20(u32);
+void fn_004d4c3c(u32);
 void fn_0051c920(u32, int);
 void fn_0051d07c(u32, int);
 void fn_0051df6c(u32, int);
@@ -230,6 +234,41 @@ void fn_004bd7d4(unk_004bd7d4_a0* a0) {
         t1 = fn_0023b67c((u32)((&g_004bd7d4_0)->f_0->f_9c), (float)(a0->f_c));
     }
     fn_00166cf8((u32)((&g_004bd7d4_0)->f_0->f_4), (void*)(a0));
+}
+
+struct unk_004be1b8_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7(int);
+};
+struct unk_004be1b8_vc1 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7(int);
+};
+extern char g_004be1b8_0[];
+extern char g_004be1b8_1[];
+void fn_004be1b8(void) {
+    u32 v0;
+    u32 v1;
+    v0 = (u32)(FIELD(u32, FIELD(u32, g_004be1b8_0, 0), 84));
+    v1 = (u32)(FIELD(u32, FIELD(u32, g_004be1b8_1, 0), 12));
+    fn_000c3e50((u32)(v0), (int)(12), (u32)(16843009));
+    fn_000c3fb0((u32)(v0));
+    ((unk_004be1b8_vc0*)(v1))->vf7((int)(2));
+    ((unk_004be1b8_vc1*)(v1))->vf7((int)(3));
+    fn_004ccf20((u32)(FIELD(u32, v1, 332)));
+    fn_004d4c3c((u32)(FIELD(u32, v1, 336)));
 }
 
 struct unk_004be288_gm404;

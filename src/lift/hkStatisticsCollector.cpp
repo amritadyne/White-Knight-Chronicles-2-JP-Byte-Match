@@ -40,6 +40,33 @@ void* fn_00cd9a28(unk_00cd9a28_a0* a0, unk_00cd9a28_a1* a1) {
     return (void*)(0);
 }
 
+struct unk_00cd9adc_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual int vf17(int);
+};
+extern char g_00cd9adc_0[];
+int fn_00cd9adc(int a0) {
+    int t0;
+    t0 = ((unk_00cd9adc_vc0*)(FIELD(u32, g_00cd9adc_0, 0)))->vf17((int)(a0));
+    return (int)(t0);
+}
+
 struct unk_00cd9c74_a0 {
     char pad_0[12];
     u32 f_c;

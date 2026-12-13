@@ -10,4 +10,17 @@ void fn_00b35cf8(int a0, int a1) {
     stub_00b348b4((int)(a0), (int)(a1));
 }
 
+struct unk_00b37c30_a0 {
+    char pad_0[316];
+    u32 f_13c;
+    char pad_140[20];
+    u32 f_154;
+};
+u32 fn_00b37c30(unk_00b37c30_a0* a0) {
+    if ((u32)((u32)(((u32)(a0->f_154) / (u32)(a0->f_13c)) + 1023) & 0xfffffc00) > (u32)(262143)) {
+        return (u32)((u32)((u32)(((u32)(a0->f_154) / (u32)(a0->f_13c)) + 1023) & 0xfffffc00) & 0xfffffc00);
+    }
+    return (u32)((u32)(262144) & 0xfffffc00);
+}
+
 }

@@ -30,6 +30,17 @@ void fn_009649dc(unk_009649dc_a0* a0) {
     a0->f_10 = (vector float){0, 0, 0, 0};
 }
 
+struct unk_00964a4c_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+void fn_00964a4c(unk_00964a4c_a0* a0, int a1) {
+    if ((int)(a1) <= (int)(0)) {
+        return;
+    }
+    a0->f_4 = (u32)((int)(a1) * (int)(((int)(a0->f_4) / (int)(a1)) + 1));
+}
+
 void* fn_00964b9c(int a0, int a1) {
     int v0;
     if ((int)(a1) != (int)(0)) {

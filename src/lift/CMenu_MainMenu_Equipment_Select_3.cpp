@@ -5,8 +5,61 @@
 extern "C" {
 
 void* fn_00048e64(void*, int, int);
+void* fn_003eaee4(void*, u32, int);
+void* fn_00401cf4(void*, void*, int);
 static int __attribute__((noinline)) stub_00609ad8(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+void* fn_00bc7b00(u32, int);
 void fn_00bc7cd0(void*, void*, u8, void*, void*, void*);
+
+struct unk_00609ad8_a0 {
+    char pad_0[42];
+    u16 f_2a;
+    char pad_2c[2];
+    u16 f_2e;
+    char pad_30[1172];
+    u32 f_4c4;
+    char pad_4c8[12];
+    u32 f_4d4;
+};
+struct unk_00609ad8_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void* vf7(int);
+};
+extern char g_00609ad8_0[];
+void* fn_00609ad8(unk_00609ad8_a0* a0) {
+    void* t0;
+    void* t1;
+    void* t2;
+    void* t3;
+    u32 v0;
+    if ((int)(FIELD(u32, FIELD(u32, g_00609ad8_0, 0), 108)) == (int)(0)) {
+        return (void*)(0);
+    }
+    if ((int)(FIELD(u32, FIELD(u32, FIELD(u32, g_00609ad8_0, 0), 108), 8)) == (int)(0)) {
+        return (void*)(0);
+    }
+    if ((int)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_00609ad8_0, 0), 108), 8), 272)) == (int)(0)) {
+        return (void*)(0);
+    }
+    v0 = (u32)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_00609ad8_0, 0), 108), 8), 272));
+    t0 = fn_00bc7b00((u32)(a0->f_4d4), (int)(0));
+    if ((int)(t0) == (int)(0)) {
+        return (void*)(0);
+    }
+    t1 = ((unk_00609ad8_vc0*)(t0))->vf7((int)(0));
+    t2 = fn_00401cf4((void*)(v0), (void*)(t1), (int)(0));
+    if ((int)(t2) == (int)(0)) {
+        return (void*)(0);
+    }
+    t3 = fn_003eaee4((void*)(t2), (u32)(a0->f_4c4), (int)((int)((int)(short)(a0->f_2a)) + (int)((int)(short)(a0->f_2e))));
+    return (void*)(t3);
+}
 
 struct unk_00609bd4_a0 {
     char pad_0[40];

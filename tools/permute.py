@@ -2360,6 +2360,12 @@ def main():
     tried = set(tried_path.read_text().split()) if tried_path.exists() else set()
     skipped = 0
     todo = []
+    # WKC2_PERM_ADDRS=<file of hex addresses>: only these functions (those
+    # a lifter change gave new code, on a machine without perm_tried.txt).
+    only_at = os.environ.get('WKC2_PERM_ADDRS')
+    if only_at:
+        keep = {int(x, 16) for x in Path(only_at).read_text().split()}
+        misses = {a: f for a, f in misses.items() if a in keep}
     for address, fuzzy in sorted(misses.items()):
         size = functions.get(address)
         big = size and size // 4 > MAX_WORDS
