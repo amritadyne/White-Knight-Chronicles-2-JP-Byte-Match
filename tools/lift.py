@@ -3020,13 +3020,13 @@ def _builtin(body, fname, rtype, cand):
     type, parameter types) and its asm-labelled declaration; None if no call
     has the builtin's arity."""
     name, ret, params = cand
-
-    def call(m):
-        args = _split_args(m.group(1))
-        if args is None or len(args) != len(params):
-            return m.group(0)
-        return f'{name}(' + ', '.join(f'({pt})({a})' for pt, a in zip(params, args)) + ')'
-    new = re.sub(rf'\b{fname}\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)', call, body)
+    # Balanced parsing: an argument like (void*)(((int)(a0) + 65536) + -26384)
+    # nests deeper than a regular expression follows (fn_007564f4).
+    new = body
+    for start, end, args in reversed(_call_spans(body, fname)):
+        if len(args) != len(params):
+            continue
+        new = new[:start] + f'{name}(' + ', '.join(f'({pt})({a})' for pt, a in zip(params, args)) + ')' + new[end:]
     if new == body:
         return None
     decl = f'    {ret} {name}({", ".join(params)}) __asm__("{fname}");'

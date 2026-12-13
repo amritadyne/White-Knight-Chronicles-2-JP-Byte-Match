@@ -282,6 +282,135 @@ def abs_selects(code):
     return [out] if out != code else []
 
 
+DIV_HEAD = '((unsigned long long)(u32)('
+_DIV_TESTS = [0, 1, 2, 3, 7, 8, 55, 56, 57, 99, 100, 101, 65535, 65536, 0x7fffffff, 0x80000000,
+              0xfffffffe, 0xffffffff] + [(k * 2654435761) & 0xffffffff for k in range(1, 400)]
+
+
+def _divisor(magic, shift):
+    """d with ((x >> shift) * magic) >> 32 == x // d for every test value, or None."""
+    d = round((1 << (32 + shift)) / magic)
+    if d < 2:
+        return None
+    if all((((x >> shift) * magic) >> 32) == x // d for x in _DIV_TESTS):
+        return d
+    return None
+
+
+def magic_divides(code):
+    """The code with GCC's division by a constant, the high word of a
+    multiply by its reciprocal ((unsigned long long)(u32)((u32)(X) >> s)
+    * M) >> 32, written as the division (u32)(X) / d, all at once: lifted
+    as a 64-bit multiply GCC emits mulld and rldicl where the original has
+    mulhwu and rlwinm (fn_001bc3a8: an index, a pointer difference / 56)."""
+    out, i = code, 0
+    while True:
+        k = out.find(DIV_HEAD, i)
+        if k < 0:
+            break
+        i = k + 1
+        es = k + len(DIV_HEAD) - 1
+        ee = _balanced(out, es)
+        if ee is None:
+            continue
+        m = re.match(r' \* (\d+)u\) >> 32', out[ee:])
+        if not m:
+            continue
+        expr, shift = out[es:ee], 0
+        n = re.fullmatch(r'\(\(u32\)(\(.*\)) >> (\d+)\)', expr)
+        if n and _balanced(n.group(1), 0) == len(n.group(1)):
+            expr, shift = f'((u32){n.group(1)})', int(n.group(2))
+        else:
+            expr = f'((u32){expr})'
+        d = _divisor(int(m.group(1)), shift)
+        if d is None:
+            continue
+        out = out[:k] + f'({expr} / {d}u)' + out[ee + m.end():]
+    return [out] if out != code else []
+
+
+SIZEOF = {'u8': 1, 's8': 1, 'char': 1, 'bool': 1, 'u16': 2, 's16': 2, 'short': 2, 'u32': 4, 's32': 4,
+          'int': 4, 'float': 4, 'void*': 4, 'u64': 8, 's64': 8, 'double': 8}
+
+
+def _scaled_index(text):
+    """(index, element size) of a lifted scaled index, or None:
+    (u32)(I) << s, ((u32)(I) << s) & M, (int)((u32)(I) << a) +/- (int)((u32)(I) << b),
+    (int)(I) * K, or a plain variable or member (size 1)."""
+    t = text
+    while t.startswith('(') and _balanced(t, 0) == len(t):
+        t = t[1:-1]
+    m = re.fullmatch(r'\(u32\)(\(.*\)) << (\d+)(?:\) & (?:0x[0-9a-f]+|\d+))?', t)
+    if m and t.startswith('(u32)') and _balanced(m.group(1), 0) == len(m.group(1)):
+        return m.group(1), 1 << int(m.group(2))
+    m = re.fullmatch(r'\(\(u32\)(\(.*\)) << (\d+)\) & (?:0x[0-9a-f]+|\d+)', t)
+    if m and _balanced(m.group(1), 0) == len(m.group(1)):
+        return m.group(1), 1 << int(m.group(2))
+    m = re.fullmatch(r'\(int\)\(\(u32\)(\(.*\)) << (\d+)\) ([-+]) \(int\)\(\(u32\)(\(.*\)) << (\d+)\)', t)
+    if m and m.group(1) == m.group(4) and _balanced(m.group(1), 0) == len(m.group(1)):
+        a, b = 1 << int(m.group(2)), 1 << int(m.group(5))
+        return m.group(1), a + b if m.group(3) == '+' else a - b
+    m = re.fullmatch(r'\(int\)(\(.*\)) \* (\d+)', t)
+    if m and _balanced(m.group(1), 0) == len(m.group(1)):
+        return m.group(1), int(m.group(2))
+    if re.fullmatch(r'[\w.>-]+', t):
+        return t, 1
+    return None
+
+
+def member_arrays(code):
+    """[(new declarations, code)]: a member of a record in an array inside an
+    object, FIELD(T, (int)(B) + (int)(S + C), D) with S an index scaled by
+    the record size k, written as a subscript of a member array at C + D,
+    ((marr*)(B))->arr[i].v: GCC then computes the int index with the high
+    part of the offset, sign-extends it and adds the base as a 64-bit
+    address (addi; extsw; add; and the low four bits of the offset left as
+    the displacement), where integer arithmetic gives add; clrldi
+    (fn_000737dc, fn_0056febc, fn_0057064c, fn_004c6ec0). All at once."""
+    header = code.split('\n', 1)[0]
+    address = re.search(r'\bfn_([0-9a-f]{8})\(', header).group(1)
+    out, i, decls = code, 0, []
+    while True:
+        k = out.find('FIELD(', i)
+        if k < 0:
+            break
+        i = k + 1
+        end = _balanced(out, k + 5)
+        if end is None:
+            continue
+        m = re.match(r'FIELD\(([\w*]+), \(int\)', out[k:end])
+        if not m or m.group(1) not in SIZEOF:
+            continue
+        bs = k + m.end()                                  # the '(' of (B)
+        be = _balanced(out, bs)
+        if be is None or not out.startswith(' + (int)(', be):
+            continue
+        xs = be + len(' + (int)')
+        xe = _balanced(out, xs)
+        if xe is None:
+            continue
+        tail = re.fullmatch(r', (-?\d+)\)', out[xe:end])
+        inner = re.fullmatch(r'\((.*) \+ (-?\d+)\)', out[xs:xe])
+        if not tail or not inner:
+            continue
+        scaled = _scaled_index(inner.group(1))
+        size = SIZEOF[m.group(1)]
+        off = int(inner.group(2)) + int(tail.group(1))
+        if scaled is None or scaled[1] < size or off < 0:
+            continue
+        index, stride = scaled
+        name = f'marr_{address}_{len(decls)}'
+        rest = f' char rest[{stride - size}];' if stride > size else ''
+        decls.append(f'struct {name} {{ char pad[{off}]; struct {{ {m.group(1)} v;{rest} }} arr[1]; }};'
+                     if off else f'struct {name} {{ struct {{ {m.group(1)} v;{rest} }} arr[1]; }};')
+        new = f'((({name}*)({out[bs + 1:be - 1]}))->arr[{index}].v)'
+        out = out[:k] + new + out[end:]
+        i = k + len(new)
+    if not decls:
+        return []
+    return [(decls, out)]
+
+
 
 def int_params(code):
     """The code with each pointer parameter taken as an int and cast on
@@ -1762,6 +1891,12 @@ def only_forms(decls, code, calls, address):
     if 'abs_selects' in ONLY:
         for v in abs_selects(code):
             forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
+    if 'magic_divides' in ONLY:
+        for v in magic_divides(code):
+            forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
+    if 'member_arrays' in ONLY:
+        for extra, v in member_arrays(code):
+            forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
     if 'builtin_calls' in ONLY:
         forms += [(decls, c, k) for c, k in builtin_calls(code, calls)]
     return forms
@@ -1799,6 +1934,12 @@ def _forms(item):
     # An early return that is also the last one nested around the rest
     # (shared_returns), with its branches flipped.
     for v in shared_returns(code):
+        forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
+    # Records in member arrays written as subscripts (member_arrays).
+    for extra, v in member_arrays(code):
+        forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # Divisions by constants written as divisions (magic_divides).
+    for v in magic_divides(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     # Branch-free selects written as conditionals (abs_selects).
     for v in abs_selects(code):

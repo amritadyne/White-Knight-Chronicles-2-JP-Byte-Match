@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,907 of 51,929 functions** (7.02% of code, 819 of 4,662
+- Matched: **23,044 of 51,929 functions** (7.05% of code, 819 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -43,8 +43,9 @@ tools.
   - `tools/port_usa.py`: 29 (`src/usa/`, `config/symbols_usa.txt`; it only
     adds what nothing else matched, so the number falls as the lifter gains).
 - Cloud session, 2026-12-13 (Linux, 4 cores, compiler native;
-  22,508 -> 22,607 -> 22,907, nothing lost; permute.py 240 more in three
-  `WKC2_PERM_ONLY` cycles, 68 functions matched by hand in `src/game/`):
+  22,508 -> 22,607 -> 22,907 -> 23,044, nothing lost; permute.py 374
+  more in five `WKC2_PERM_ONLY` cycles, 70 functions matched by hand in
+  `src/game/`):
   - `permute.py` forms: `hoist_args` (a call argument that only reads
     memory read into a variable one statement earlier or at the start of
     the body: GCC then loads it before a preceding store to a local and
@@ -125,6 +126,26 @@ tools.
       through as the result (fn_00b56a18 returns a float getter's value);
     - `fma_swaps`: `Z + X * Y` for the lifter's `X * Y + Z`. GCC loads the
       operands in source order (fn_0049d298);
+    - `member_arrays` (129 matches in one cycle): a member of a record in
+      an array inside an object, lifted as
+      `FIELD(T, (int)(B) + (int)(S + C), D)` with S a scaled index, written
+      as a subscript of a member array at C + D,
+      `((marr*)(B))->arr[i].v`. GCC then computes the int index together
+      with the high part of the offset, sign-extends it and adds the base
+      as a 64-bit address (`addi; extsw; add`, the low four bits of the
+      offset left as the displacement: 252 = 240 + 12), where integer
+      arithmetic gives `add; clrldi` (fn_000737dc, fn_0056febc,
+      fn_0057064c, fn_004c6ec0). `tools/deltas.py` group "ours extra
+      rldicl, lacks addi,extsw" (228 near-misses) is mostly this;
+    - `magic_divides`: the high word of a multiply by a reciprocal,
+      `((unsigned long long)(u32)((u32)(X) >> s) * M) >> 32`, written as
+      the division it came from (the divisor is derived and checked on
+      sample values): lifted as a 64-bit multiply GCC emits `mulld` where
+      the original has `mulhwu` (fn_001bc3a8, a pointer difference / 56);
+    - `builtin_calls` (lift.py) parses call arguments with balanced
+      parentheses: a regular expression stopped at two levels and missed
+      `memset((void*)(((int)(a0) + 65536) + -26384), 0, 128)`
+      (fn_007564f4 and four like it);
     - `abs_selects`: GCC's branch-free select
       `((u32)((int)(-abs(E)) >> 31) & M) + C` written as
       `E == 0 ? C : C + M` (fn_006ab668).
