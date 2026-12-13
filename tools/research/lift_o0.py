@@ -79,6 +79,24 @@ def substitute(e, lv, post):
     return X(e.k, *args)
 
 
+def divide(e):
+    """(mulhw(x, M) >> s) - (x >> 31): x / d, as GCC expands a signed
+    division by a constant."""
+    a, b = e.a
+    # (t << k) - t: t * (2^k - 1), a multiplication GCC synthesized.
+    if a.k == '<<' and a.a[0] is b and a.a[1].k == 'const':
+        return X('*', b, const((1 << a.a[1].a[0]) - 1))
+    if a.k == '>>s' and a.a[0].k == 'mulhi' and a.a[1].k == 'const' and b.k == '>>s' \
+            and same(b.a[1], const(31)) and same(b.a[0], a.a[0].a[0]):
+        x, m, sh = a.a[0].a[0], a.a[0].a[1].a[0], a.a[1].a[0]
+        m = m - (1 << 32) if m >= 1 << 31 else m
+        if m > 0:
+            d = round((1 << (32 + sh)) / m)
+            if d > 1 and -(-(1 << (32 + sh)) // d) == m:
+                return X('/s', x, const(d))
+    return e
+
+
 def const(v):
     return X('const', v)
 
@@ -201,6 +219,8 @@ class Lifter:
         self.labels = set()
         self.ret_kind = None
         self.larr = set()       # slots holding local arrays
+        self.fpcalls = {}       # name: (function pointer, its storage key)
+        self.vzero = set()      # slots of 16-byte-aligned arrays (zeroed with vector stores)
 
     # -- storage keys ----------------------------------------------------------
     def sid(self, e):
@@ -277,6 +297,13 @@ class Lifter:
         else:
             raise Fail(f'dereference of {e.k}')
 
+    def vote_deep(self, e, signed):
+        if e.k in ('+', '-', '*'):
+            for x in e.a:
+                self.vote_deep(x, signed)
+        elif e.k != 'const':
+            self.vote(e, signed)
+
     def vote(self, e, signed):
         while e.k in ('zext', 'sext'):
             e = e.a[0]
@@ -301,7 +328,7 @@ class Lifter:
         if b.k == '+' or (b.k == 'zext' and b.a[0].k == '+' and b.a[0].a[1].k != 'const'):
             sim = b.k == 'zext'
             x, y = b.a[0].a if sim else b.a
-            for P, I in ((x, y), (y, x)):
+            for P, I in (((y, x), (x, y)) if sim else ((x, y), (y, x))):
                 if not sim and P.k == 'addr' and P.a[0].k == 'slot':
                     ix = self.index_of(I)
                     if ix is None:
@@ -328,6 +355,20 @@ class Lifter:
                     self.mark_ptr(P)
                 return X('idx', P, i, scale, off)
             raise Fail('indexed address of unknown shape')
+        if b.k == 'zext' and b.a[0].k == '+' and b.a[0].a[1].k == 'const' and b.a[0].a[0].k == '+' \
+                and b.a[0].a[0].a[1].k != 'const':
+            x, y = b.a[0].a[0].a
+            c = b.a[0].a[1]
+            for P, I in ((y, x), (x, y)):
+                if P.k not in ('load', 'call'):
+                    continue
+                ix = self.index_of1(I)
+                if ix is None or ix[1] != 1:
+                    continue
+                self.vote(I, False)
+                self.mark_elem(P)
+                return X('idx', P, X('+', I, c), 1, off)
+            raise Fail('indexed address plus constant of unknown shape')
         if b.k == 'zext':
             p = b.a[0]
             if p.k == '+' and p.a[1].k == 'const' and p.a[0].k in ('load', 'call'):
@@ -431,7 +472,7 @@ class Lifter:
                 self.r = {}
                 self.fr = {}
             self.cur = j
-            sw = self.switch_at(ins, j)
+            sw = self.switch_at(ins, j) or self.copy_at(ins, j) or self.wcopy_at(ins, j)
             if sw:
                 j = sw
                 continue
@@ -461,6 +502,103 @@ class Lifter:
             else:
                 self.flush_call()
         return self
+
+    def wcopy_at(self, ins, j):
+        """`lwz r0,a+k(rS); stw r0,b+k(rD)` for k = 0, 4, ..., with rS not
+        reloaded: a copy of an aligned object (memcpy). Returns the index after it."""
+        k, n = j, 0
+        a0 = b0 = src = dst = None
+        while k + 1 < len(ins) and ins[k][1] == 'lwz' and ins[k + 1][1] == 'stw' and ins[k][2][0] == 'r0' \
+                and ins[k + 1][2][0] == 'r0' and (k == j or ins[k][0] not in self.labels) \
+                and ins[k + 1][0] not in self.labels:
+            lo, lb = mem_of(ins[k][2][1])
+            so, sb = mem_of(ins[k + 1][2][1])
+            if lb == 31 or (src is not None and (lb, sb) != (src, dst)):
+                break
+            if a0 is None:
+                a0, b0, src, dst = lo, so, lb, sb
+            if lo != a0 + n or so != b0 + n:
+                break
+            n += 4
+            k += 2
+        if n < 8:
+            return None
+        S = self.r.get(src)
+        if S is None or S.k != 'zext' or S.a[0].k not in ('load', 'call'):
+            return None
+        sp = S.a[0]
+        self.mark_ptr(sp)
+        for t in range(0, n, 4):
+            self.note(X('fld', sp, a0 + t), 4, 'u')
+        sx = X('addr', X('fld', sp, a0)) if a0 else sp
+        if dst == 31:
+            lv = self.lvalue(31, b0)
+            self.facts[self.key(lv)]['addr'] = True
+            for t in range(0, n, 4):
+                self.note(self.lvalue(31, b0 + t), 4, 'u')
+            dx = X('addr', lv)
+        else:
+            D = self.r.get(dst)
+            if D is None or D.k != 'zext' or D.a[0].k not in ('load', 'call'):
+                return None
+            self.mark_ptr(D.a[0])
+            for t in range(0, n, 4):
+                self.note(X('fld', D.a[0], b0 + t), 4, 'u')
+            dx = X('addr', X('fld', D.a[0], b0)) if b0 else D.a[0]
+        self.emit(('copy', dx, sx, n))
+        self.r = {}
+        return k
+
+    def copy_at(self, ins, j):
+        """Byte loads from k(rS) and byte stores to k(rD) for k = 0..n-1, one
+        to four at a time: a copy of n bytes (memcpy of an unaligned object).
+        Returns the index after it."""
+        k, n = j, 0
+        src = dst = None
+        while True:
+            g = 0
+            while g < 4 and k + g < len(ins) and ins[k + g][1] == 'lbz' and (k + g == j or ins[k + g][0] not in self.labels):
+                g += 1
+            if g == 0 or k + 2 * g > len(ins):
+                break
+            ok = True
+            for t in range(g):
+                lo, lb = mem_of(ins[k + t][2][1])
+                st = ins[k + g + t]
+                if st[1] != 'stb' or st[2][0] != ins[k + t][2][0] or st[0] in self.labels:
+                    ok = False
+                    break
+                so, sb = mem_of(st[2][1])
+                if lo != n + t or so != n + t or (src is not None and (lb, sb) != (src, dst)) or lb == 31 or sb == 31:
+                    ok = False
+                    break
+                src, dst = lb, sb
+            if not ok:
+                break
+            n += g
+            k += 2 * g
+        if n < 2:
+            return None
+        S, D = self.r.get(src), self.r.get(dst)
+        if S is None or D is None or S.k != 'zext' or D.k != 'zext':
+            return None
+        for P in (S.a[0], D.a[0]):
+            if P.k == 'addr':
+                self.facts[self.key(P.a[0])]['addr'] = True
+            elif P.k == '+':
+                for q in P.a:
+                    if q.k in ('load', 'call') and self.is_int_ptr(q):
+                        self.mark_elem(q)
+            elif P.k in ('load', 'call'):
+                self.mark_elem(P)
+        self.emit(('copy', D.a[0], S.a[0], n))
+        self.r = {}
+        return k
+
+    def is_int_ptr(self, q):
+        """q is a pointer added to an integer: a parameter or a load not
+        otherwise known as an integer index."""
+        return q.k == 'load' and q.a[0].k == 'param'
 
     def switch_at(self, ins, j):
         """`stw rV,S(r31)` then compares of S with constants and a branch to the
@@ -507,14 +645,15 @@ class Lifter:
     def step(self, a, m, o, ins, j):
         n0 = len(self.stmts)
         self.step1(a, m, o, ins, j)
-        if m != 'bl' and o and o[0] == 'r3':
+        bl = m in ('bl', 'bctrl')
+        if not bl and o and o[0] == 'r3':
             self.r3_set = True
-        if len(self.stmts) != n0 or m == 'bl':
-            self.r3_set = m != 'bl' and o and o[0] == 'r3'
+        if len(self.stmts) != n0 or bl:
+            self.r3_set = not bl and o and o[0] == 'r3'
         self.r3_at = len(self.stmts)
-        if m != 'bl' and o and o[0] == 'f1':
+        if not bl and o and o[0] == 'f1':
             self.f1_set = True
-        elif len(self.stmts) != n0 or m == 'bl':
+        elif len(self.stmts) != n0 or bl:
             self.f1_set = False
 
     def step1(self, a, m, o, ins, j):
@@ -535,6 +674,49 @@ class Lifter:
         if m in ('lwzx', 'lbzx', 'lhzx', 'stwx', 'stbx', 'sthx'):
             r[99] = X('+', self.val(reg_of(o[1])), self.val(reg_of(o[2])))
             m, o = m[:-1], [o[0], '0(r99)']
+        if m == 'lwz' and j + 1 < len(ins) and ins[j + 1][1:] == ('mtctr', [o[0]]) and o[1] == '0(' + o[1][2:]:
+            fp = self.r.get(reg_of(o[1][2:-1]))
+            if fp is None or fp.k != 'zext' or fp.a[0].k not in ('load', 'call'):
+                raise Fail('indirect call through an unknown pointer')
+            self.ctr = fp.a[0]
+            return
+        if m == 'mtctr':
+            return
+        if m == 'vxor' and o[1] == o[2]:
+            return
+        if m == 'stvx':
+            # A zeroed 16-byte-aligned local: the vector stores of memset.
+            b = self.val(reg_of(o[2])) if o[1] == 'r0' else self.val(reg_of(o[1]))
+            k = 0 if o[1] == 'r0' else self.val(reg_of(o[2]))
+            if k != 0:
+                if k.k != 'const':
+                    raise Fail('vector store at a variable offset')
+                k = k.a[0]
+            if b.k != 'zext' or b.a[0].k != 'addr' or b.a[0].a[0].k != 'slot':
+                raise Fail('vector store of unknown shape')
+            so = b.a[0].a[0].a[0]
+            last = self.stmts[-1] if self.stmts and self.pending is None else None
+            if last and last[0] == 'vzero' and last[1] == so and last[2] == k:
+                self.stmts[-1] = ('vzero', so, k + 16)
+            elif k == 0:
+                self.facts[('slot', so)]['addr'] = True
+                self.vzero.add(so)
+                self.emit(('vzero', so, 16))
+            else:
+                raise Fail('vector store not in a run')
+            return
+        if m == 'std' and o == ['r2', '40(r1)']:
+            return
+        if m == 'lwz' and o[0] == 'r2':
+            return
+        if m == 'bctrl':
+            fp = self.ctr
+            key = self.key(fp.a[0]) if fp.k == 'load' else ('ret', fp.a[0])
+            f = self.facts[key]
+            name = f'FP{len(self.fpcalls)}'
+            self.fpcalls[name] = (fp, key)
+            f['fn'] = True
+            return self.call(name, ins, j)
         if m in LOADS:
             width, kind = LOADS[m]
             d = o[0]
@@ -639,8 +821,11 @@ class Lifter:
             if v.k == 'toc':
                 r[d] = X('addr', X('glob', v.a[0], k))
                 return
-            if v.k == 'load' and not self.is_int_ctx(v):
-                pass
+            if v.k == '+' and v.a[1].k == 'const' and getattr(self, 'last_addis', None) == ins[j - 1][0]:
+                c = (v.a[1].a[0] + k) & 0xffffffff
+                c = c - (1 << 32) if c >= 1 << 31 else c
+                r[d] = X('+', v.a[0], const(c))
+                return
             r[d] = X('+', v, const(k))
             return
         if m == 'clrldi' and o[2] == '32':
@@ -655,9 +840,17 @@ class Lifter:
             op = {'add': '+', 'mullw': '*', 'and': '&', 'or': '|', 'xor': '^', 'slw': '<<', 'srw': '>>u',
                   'sraw': '>>s', 'divw': '/s', 'divwu': '/u'}.get(m)
             if m == 'subf':
-                r[reg_of(o[0])] = X('-', y, x)
+                r[reg_of(o[0])] = divide(X('-', y, x))
+                if r[reg_of(o[0])].k == '/s':
+                    self.vote_deep(r[reg_of(o[0])].a[0], True)
             else:
                 r[reg_of(o[0])] = X(op, x, y)
+            return
+        if m in ('mulhw', 'mulhwu'):
+            x, y = self.val(reg_of(o[1])), self.val(reg_of(o[2]))
+            if y.k != 'const':
+                raise Fail('high multiply by a variable')
+            r[reg_of(o[0])] = X('mulhi' + m[5:], x, y)
             return
         if m == 'mulli':
             r[reg_of(o[0])] = X('*', self.val(reg_of(o[1])), const(int(o[2], 0)))
@@ -671,7 +864,8 @@ class Lifter:
             elif m == 'srwi':
                 n = int(o[2]); sh, mb, me = 32 - n, n, 31
             elif m == 'rotlwi':
-                raise Fail('rotate')
+                r[d] = X('rot', v, const(int(o[2])))
+                return
             else:
                 sh, mb, me = int(o[2]), int(o[3]), int(o[4])
             if sh == 0 and me == 31 and mb in (24, 16) and self.narrow(v) == 32 - mb:
@@ -690,10 +884,22 @@ class Lifter:
                 r[d] = X('<<', v, const(sh))
             elif me == 31 and mb == 32 - sh:
                 r[d] = X('>>u', v, const(32 - sh))
+                if v.k == 'mulhiu':
+                    m, n = v.a[1].a[0], 32 - sh
+                    dv = round((1 << (32 + n)) / m)
+                    if dv > 1 and -(-(1 << (32 + n)) // dv) == m:
+                        r[d] = X('/u', v.a[0], const(dv))
             elif me == 31 - sh:
                 r[d] = X('&', X('<<', v, const(sh)), const(mask))
             else:
                 raise Fail('rlwinm rotate')
+            return
+        if m == 'addze':
+            v = self.val(reg_of(o[1]))
+            if v.k != '>>s' or v.a[1].k != 'const':
+                raise Fail('addze')
+            r[reg_of(o[0])] = X('/s', v.a[0], const(1 << v.a[1].a[0]))
+            self.vote_deep(v.a[0], True)
             return
         if m == 'srawi':
             r[reg_of(o[0])] = X('>>s', self.val(reg_of(o[1])), const(int(o[2])))
@@ -710,6 +916,7 @@ class Lifter:
             if m == 'addis':
                 if v.k == 'toc':
                     raise Fail('addis of the toc')
+                self.last_addis = a
             if v.k == 'const' and op == '|':
                 r[reg_of(o[0])] = const(v.a[0] | k)
                 return
@@ -757,10 +964,32 @@ class Lifter:
             name = STUBS.get(t, f'fn_{t:08x}')
             if not ext and nxt[1] != 'nop':
                 name = f'stub_{t:08x}'          # defined in the same file: no nop after the call
+            return self.call(name, ins, j)
+        raise Fail(f'instruction {m}')
+
+    def call(self, name, ins, j):
+        if True:
             # Arguments: r3.. as set since the last statement.
             args = []
             n = 3
-            while n <= 10 and n in self.r and self.r[n].k != 'arg':
+            # Only registers written since the previous statement are arguments.
+            k = j - 1
+            while k >= 0 and ins[k][1] not in ('bl', 'bctrl', 'b', 'blr') and (
+                    not ins[k][1].startswith(('st', 'b')) or ins[k][2] == ['r2', '40(r1)']):
+                if ins[k][0] in self.labels:
+                    k -= 1
+                    break
+                k -= 1
+            # Registers written and not read again before the call.
+            written = set()
+            for _, mm, oo in ins[k + 1:j]:
+                if mm.startswith('st') or not oo:
+                    continue
+                for src in oo[1:]:
+                    mo = re.search(r'\((r\d+)\)', src)
+                    written.discard(mo.group(1) if mo else src)
+                written.add(oo[0])
+            while n <= 10 and n in self.r and self.r[n].k != 'arg' and f'r{n}' in written:
                 args.append(self.r[n])
                 n += 1
             self.flush_call()
@@ -770,8 +999,6 @@ class Lifter:
             self.r = {k: v for k, v in self.r.items() if 14 <= k <= 30}
             self.r[3] = c
             self.fr = {1: X('fcall', c)}
-            return
-        raise Fail(f'instruction {m}')
 
     def boolean(self, e):
         """A comparison GCC computed into a register: X('bool', op, a, b)."""
@@ -803,6 +1030,8 @@ class Writer:
         self.lf = lf
         self.choices = choices or {}
         self.points = {}                     # choice tag: number of options
+        self.sigs = {}                       # callee: {argument: kind}
+        self.callcast = {}
         self.si = 0                          # statement being rendered
         self.ai = 0
         self.merged = {}
@@ -825,8 +1054,17 @@ class Writer:
     def sname(self, sid):
         return f'S{self.lf.facts.canon(sid)}'
 
+    def btyped(self, e):
+        return e.k == 'load' and self.lf.facts.canon(self.lf.key(e.a[0])) in self.btypes
+
     def ctype(self, key, width=None):
+        if key in self.lf.facts and self.lf.facts.canon(key) in getattr(self, 'btypes', {}):
+            n = self.btypes[self.lf.facts.canon(key)]
+            self.bsizes.add(n)
+            return f'struct B{n}*'
         f = self.lf.facts.get(key) or {'w': width, 'ptr': False, 'signed': 0, 'float': None}
+        if f.get('fn'):
+            return f'FN{self.lf.facts.canon(key)}'
         if f['ptr']:
             return f'struct {self.sname(key)}*'
         if f.get('idxd'):
@@ -856,6 +1094,13 @@ class Writer:
             return f'l{x.a[0]}{".a" if self.ch_g(f"W{x.a[0]}", 2) == 0 else ""}[0]'
         if x.k == 'slot':
             b = self.merged.get(x.a[0])
+            if b is not None and b in getattr(self, 'wlocals', {}):
+                return f'l{b}.w[{(x.a[0] - b) // 4}]'
+            if b is None and x.a[0] in getattr(self, 'wlocals', {}):
+                return f'l{x.a[0]}.w[0]'
+            if b is not None and b in self.lf.vzero:
+                es = self.lf.facts[('slot', b)]['w'] or 4
+                return f'l{b}[{(x.a[0] - b) // es}]'
             if b is not None and b != x.a[0]:
                 return f'l{b}.f_{x.a[0] - b}'
             if b is not None:
@@ -866,6 +1111,8 @@ class Writer:
         if x.k == 'glob':
             toc, off = x.a
             self.globals[toc][off] = self.ctype(('glob', toc, off))
+            if off == 0 and self.ch_g(f'P{toc}', 2):
+                return f'G{abs(toc)}'
             return f'g{-toc}' if False else f'G{abs(toc)}.f_{off}'
         if x.k == 'fld':
             p, off = x.a
@@ -928,11 +1175,18 @@ class Writer:
             if any(self.globals[x.a[0]].values()):
                 return f'&G{abs(x.a[0])}'
             return f'G{abs(x.a[0])}'
+        if k == 'call' and x.a[0] in self.lf.fpcalls:
+            name, args = x.a
+            fp = self.lf.fpcalls[name][0]
+            return f'{self.ex(fp)}({", ".join(self.arg(name, i, a) for i, a in enumerate(args))})'
         if k == 'call':
             name, args = x.a
             return f'{name}({", ".join(self.arg(name, i, a) for i, a in enumerate(args))})'
         if k == 'fcall':
             return self.ex(x.a[0])
+        if k == 'rot':
+            v, n = self.ex(x.a[0]), x.a[1].a[0]
+            return f'(({v} << {n}) | ({v} >> {32 - n}))'
         if k == 'post':
             return f'{self.lv(x.a[0])}{"++" if x.a[1] > 0 else "--"}'
         if k == 'bool':
@@ -950,11 +1204,20 @@ class Writer:
             return f'&{self.ex(p)}->f_{off}'
         if k == '+' and x.a[1].k == 'const' and x.a[0].k == 'addr':
             return f'((u8*){self.ex(x.a[0])} + {self.ex(x.a[1])})'
+        if k == '<<' and self.narrow_load(x.a[0]):
+            self.ai += 1
+            if self.ch(f'sh{self.ai}', 2):
+                return f'((u32){self.ex(x.a[0])} << {self.ex(x.a[1])})'
         if k in ('+', '-', '*', '&', '|', '^', '<<'):
             return f'({self.ex(x.a[0])} {k} {self.ex(x.a[1])})'
         if k in ('>>u', '>>s', '/u', '/s'):
             return f'({self.ex(x.a[0])} {k[0] if k[0] == "/" else ">>"} {self.ex(x.a[1])})'
         raise Fail(f'render {k}')
+
+    def narrow_load(self, e):
+        while e.k in ('prom', 'zext', 'sext'):
+            e = e.a[0]
+        return e.k == 'load' and e.a[1] in (1, 2)
 
     def is_ptrval(self, e):
         if e.k in ('addr', 'toc'):
@@ -974,17 +1237,27 @@ class Writer:
         return False
 
     def arg(self, name, i, a):
+        if i == 0:
+            self.ai += 1
+            self.callcast[name] = self.ch(f'c{self.ai}', 3)    # every argument cast
+        cc = self.callcast.get(name, 0)
         text = self.arg1(name, i, a)
         self.ai += 1
-        c = self.ch(f'a{self.ai}', 3)
+        c = self.ch(f'a{self.ai}', 4) or cc
+        if c == 3:
+            self.setsig(self.sigs[name], i, 'cp')
+            return f'(u8*)({text})'
         if c == 1:
+            self.setsig(self.sigs[name], i, 'cp')
             return f'(void*)({text})'
         if c == 2:
+            self.setsig(self.sigs[name], i, 'cu')
             return f'(u32)({text})'
         return text
 
     def arg1(self, name, i, a):
-        sig = self.lf.callees.setdefault(name, {})
+        self.lf.callees.setdefault(name, {})
+        sig = self.sigs.setdefault(name, {})
         if a.k == 'zext':
             inner = a.a[0]
             if inner.k == 'zext':
@@ -1003,13 +1276,16 @@ class Writer:
         if a.k == 'sext':
             self.setsig(sig, i, 's')
             return self.ex(a.a[0])
+        if a.k == 'toc':
+            self.setsig(sig, i, 'p')             # an address, already extended
+            return self.ex(a)
         if a.k == 'const':
             self.setsig(sig, i, 'c')
             return self.ex(a)
         self.setsig(sig, i, 'w')
         return self.ex(a)
 
-    RANK = {'p': 4, 'p2': 4, 'u': 3, 's': 3, 'w': 2, 'c': 1}
+    RANK = {'cp': 5, 'cu': 5, 'p': 4, 'p2': 4, 'u': 3, 's': 3, 'w': 2, 'c': 1}
 
     def setsig(self, sig, i, kind):
         if i not in sig or self.RANK[kind] > self.RANK[sig[i]]:
@@ -1029,7 +1305,7 @@ class Writer:
             members = [m for m in slots if m > o and all(not (o < st <= m) for st in stops)]
             tag = f'M{o}'
             self.points[tag] = 2
-            if self.choices.get(tag, 0) == 1 or not members:
+            if (self.choices.get(tag, 0) == 1 and o not in lf.vzero) or not members:
                 continue
             self.merged[o] = o
             for m in members:
@@ -1040,6 +1316,20 @@ class Writer:
         self.plan_locals()
         body = []
         posts = set()
+        # Copies whose pointer is declared as a pointer to a byte struct.
+        self.btypes = {}
+        self.bsizes = set()
+        self.wsizes = set()
+        self.wlocals = {}
+        for si, st in enumerate(lf.stmts):
+            if st[0] == 'copy':
+                self.si = si
+                c = self.choices.get(f'{si}.cpy', 0)
+                if c == 4 and st[1].k == 'addr' and st[1].a[0].k == 'slot':
+                    self.wlocals[st[1].a[0].a[0]] = st[3]
+                e = st[1] if c == 2 else st[2] if c == 3 else None
+                if e is not None and e.k == 'load':
+                    self.btypes[lf.facts.canon(lf.key(e.a[0]))] = st[3]
         for s in lf.stmts:
             if s[0] in ('assign',) and len(s) > 3:
                 continue
@@ -1064,7 +1354,10 @@ class Writer:
                 if y.k != 'const' and self.ch('swap', 2):
                     x, y = y, x
                     op = {'<': '>', '>': '<', '<=': '>=', '>=': '<='}.get(op, op)
-                body.append(f'    if ({self.ex(x)} {op} {self.ex(y)}) goto L_{s[2]:x};')
+                xt = self.ex(x)
+                if y.k == 'const' and op not in ('==', '!=') and self.ch('cc', 2):
+                    xt = f'({"int" if signed else "u32"}){xt}'
+                body.append(f'    if ({xt} {op} {self.ex(y)}) goto L_{s[2]:x};')
             elif s[0] == 'zero':
                 _, breg, start, end, lvs = s
                 for x in lvs:
@@ -1072,6 +1365,26 @@ class Writer:
                 p = breg.a[0]
                 dest = self.ex(p) if start == 0 else f'&{self.ex(p)}->f_{start}'
                 body.append(f'    __builtin_memset({dest}, 0, {end - start});')
+            elif s[0] == 'vzero':
+                _, so, n = s
+                body.append(f'    __builtin_memset(l{so}, 0, {n});')
+            elif s[0] == 'copy':
+                _, d, sx, n = s
+                c = self.ch('cpy', 5 if n % 4 == 0 else 4)
+                if c == 4:
+                    self.wsizes.add(n)
+                    if d.k == 'addr' and d.a[0].k == 'slot' and d.a[0].a[0] in self.wlocals:
+                        dt = f'l{d.a[0].a[0]}'
+                    else:
+                        dt = f'*(struct W{n}*){self.ex(d)}'
+                    body.append(f'    {dt} = *(struct W{n}*){self.ex(sx)};')
+                elif c == 0:
+                    body.append(f'    __builtin_memcpy({self.ex(d)}, {self.ex(sx)}, {n});')
+                else:
+                    self.bsizes.add(n)
+                    dt = f'*{self.ex(d)}' if c == 2 and self.btyped(d) else f'*(struct B{n}*){self.ex(d)}'
+                    st = f'*{self.ex(sx)}' if c == 3 and self.btyped(sx) else f'*(struct B{n}*){self.ex(sx)}'
+                    body.append(f'    {dt} = {st};')
             elif s[0] == 'switch':
                 _, v, cases, dflt = s
                 body.append(f'    switch ({self.ex(v)}) {{')
@@ -1109,15 +1422,36 @@ class Writer:
             if not fields:
                 out.append(f'extern char G{abs(toc)}[];')
                 continue
+            if self.choices.get(f'P{toc}') and list(fields) == [0]:
+                out.append(f'extern {fields[0]} G{abs(toc)};')
+                continue
             out.append(self.struct_text(f'SG{abs(toc)}', fields))
             out.append(f'extern struct SG{abs(toc)} G{abs(toc)};')
-        for name, sig in sorted(lf.callees.items()):
+        fntypes = {}
+        for name, (fp, key) in lf.fpcalls.items():
+            t = fntypes.setdefault(lf.facts.canon(key), [{}, None])
+            for i, kind in self.sigs.get(name, {}).items():
+                self.setsig(t[0], i, kind)
+            if ('ret', name) in lf.facts:
+                t[1] = self.ctype(('ret', name), 4)
+        fnt = []
+        for c, (sig, rt) in sorted(fntypes.items()):
+            n = max(sig) + 1 if sig else 0
+            ps = [{'cp': 'void*', 'cu': 'u32', 'p': 'void*', 'p2': 'void*', 'u': 'u32', 's': 'int', 'c': 'int',
+                   'w': 'u32'}[sig.get(i, 'w')] for i in range(n)]
+            fnt.append(f'typedef {rt or "void"} (*FN{c})({", ".join(ps) or "void"});')
+        out[2:2] = fnt + [f'struct B{n} {{ u8 b[{n}]; }};' for n in sorted(self.bsizes)] \
+            + [f'struct W{n} {{ u32 w[{n // 4}]; }};' for n in sorted(self.wsizes)]
+        for name in sorted(lf.callees):
+            if name in lf.fpcalls:
+                continue
+            sig = self.sigs.get(name, {})
             if name in ('memcpy', 'memset'):
                 out.append({'memcpy': 'void* memcpy(void*, const void*, unsigned int);',
                             'memset': 'void* memset(void*, int, unsigned int);'}[name])
                 continue
             n = max(sig) + 1 if sig else 0
-            ps = [{'p': 'void*', 'p2': 'void*', 'u': 'u32', 's': 'int', 'c': 'int', 'w': 'u32'}[sig.get(i, 'w')]
+            ps = [{'cp': 'void*', 'cu': 'u32', 'p': 'void*', 'p2': 'void*', 'u': 'u32', 's': 'int', 'c': 'int', 'w': 'u32'}[sig.get(i, 'w')]
                   for i in range(n)]
             rt = self.ctype(('ret', name), 4) if ('ret', name) in lf.facts else 'void'
             if name.startswith('stub_'):
@@ -1145,10 +1479,17 @@ class Writer:
                     fields[0] = 'u8'
                 text = self.struct_text(f'L{off}', fields, top - off)
                 decl = '    ' + text.replace('\n', ' ').replace('};', f'}} l{off};')
+                if off in self.wlocals:
+                    decl = f'    struct W{self.wlocals[off]} l{off};'
+                elif off in lf.vzero:
+                    es = f['w'] or 4
+                    decl = f'    {self.ctype(("slot", off))} l{off}[{(top - off) // es}];'
                 (inner if lf.ret_slot is not None and off > lf.ret_slot else outer).append(decl)
                 continue
             top = min(b for b in bounds if b > off)
-            if off in lf.larr:
+            if off in self.wlocals:
+                decl = f'    struct W{self.wlocals[off]} l{off};'
+            elif off in lf.larr:
                 t = self.ctype(('slot', off))
                 es = f['w']
                 n = max(1, (top - off) // es)
@@ -1232,7 +1573,7 @@ def lift_text(lf, choices=None):
     return w2.write(), w2.points
 
 
-def search(lfs, rounds=4):
+def search(lfs, rounds=6, pairs=True):
     """Greedy search over the writers' choice points: {address: (text, percent, exact)}."""
     import shutil
     cur = {a: {} for a in lfs}
@@ -1292,8 +1633,63 @@ def search(lfs, rounds=4):
         print(f'round {rnd}: {len(jobs)} variants, {len(top)} improved, '
               f'{sum(1 for b in best.values() if b[2])} match')
         if not improved:
-            break
+            if not pairs:
+                break
+            pairs = False
+            if not pair_round(lfs, cur, best):
+                break
     return best
+
+
+def pair_round(lfs, cur, best, floor=80, cap=4000):
+    """Pairs of choices for the near-misses the greedy search cannot improve
+    one choice at a time. True if any improved."""
+    import itertools
+    import shutil
+    vdir = OUT / 'var'
+    shutil.rmtree(vdir, ignore_errors=True)
+    jobs = []
+    for a in lfs:
+        if a not in best or best[a][2] or best[a][1] < floor:
+            continue
+        _, pts = lift_text(lfs[a], cur[a])
+        singles = [(tag, opt) for tag, n in sorted(pts.items()) for opt in range(n)
+                   if opt != cur[a].get(tag, 0)]
+        seen = set()
+        n = 0
+        for (t1, o1), (t2, o2) in itertools.combinations(singles, 2):
+            if t1 == t2:
+                continue
+            ch = dict(cur[a])
+            ch[t1] = o1
+            ch[t2] = o2
+            try:
+                t, _ = lift_text(lfs[a], ch)
+            except Fail:
+                continue
+            if t in seen:
+                continue
+            seen.add(t)
+            d = vdir / str(len(jobs))
+            d.mkdir(parents=True)
+            (d / f'fn_{a:08x}.c').write_text(t)
+            jobs.append((a, ch, d / f'fn_{a:08x}.c', t))
+            n += 1
+            if n >= cap:
+                break
+    if not jobs:
+        return False
+    res = measure_list([j[2] for j in jobs])
+    top = {}
+    for (a, ch, path, t), r in zip(jobs, res):
+        fz, ex, err = r
+        if fz > best[a][1] and (a not in top or fz > top[a][1]):
+            top[a] = (ch, fz, ex, t)
+    for a, (ch, fz, ex, t) in top.items():
+        cur[a] = ch
+        best[a] = (t, fz, ex)
+    print(f'pairs: {len(jobs)} variants, {len(top)} improved, {sum(1 for b in best.values() if b[2])} match')
+    return bool(top)
 
 
 def lift(address, functions):
