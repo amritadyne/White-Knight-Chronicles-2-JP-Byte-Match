@@ -25,6 +25,28 @@ tools.
 
 ## Current state
 
+- From a local session on 2026-12-13 (tools merged, output NOT regenerated:
+  run the cycle next). On the tree of 883194d (22,635) these lifter
+  changes gave 22,693 (+60, 2 lost: fn_0001c894 97.0%, fn_0023a748 98.4%;
+  diff those first):
+  - `tw` as a literal asm trap (94 of 140 functions that failed on it lift).
+  - `rldimi` stored back to its doubleword as a 64-bit bit field,
+    `((BF64<pos, width>*)&f)->b = x` (template in include/wkc2.h; 40 match
+    directly). `rldicr` as sldi / clrrdi.
+  - NEXT BATCH, measured but not cycled, in `tools/research/lift_next.py`.
+    It is based on the lifter before 81bd138, so merge its changes into
+    tools/lift.py, don't copy it over. It adds member-object virtual calls
+    and a per-load vtable guess (`vtable_loads()`, used on retry; 690 of
+    827 "vtable internals" failures lift, 66 match directly), divw/divwu
+    (69 of 105 lift), signed division by a constant (mulhw, `sdivisor()`;
+    30 of 45) and sld/srd/srad (15 of 38).
+    `tools/research/measure_fails.py` measures a lifter on the failures of
+    one reason (PAT=regex, TOOLS=dir; reads build/try/fails.txt from a
+    `lift.py --why` run).
+  - 162 functions were built at -O0 (frame pointer `mr r31,r1`, nearly all
+    at 0xa00000-0xad0674); fn_00a1809c matches at -O0. They need per-file
+    -O0 and a lifter mode that keeps stack slots as locals.
+
 - Research round, 2026-12-13 (cloud session, 4 cores; 22,508 -> 22,562 ->
   22,588 -> 22,635 -> 22,808, nothing lost):
   - `permute.hoist_args` (+54): a call argument read from memory, held in a

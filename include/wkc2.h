@@ -20,6 +20,11 @@ typedef vector float       vec;   /* 16 bytes, 16-byte aligned */
  * as the game's bool flags do. */
 #ifdef __cplusplus
 struct BF8 { bool b7 : 1; bool b6 : 1; bool b5 : 1; bool b4 : 1; bool b3 : 1; bool b2 : 1; bool b1 : 1; bool b0 : 1; };
+/* A W-bit field P bits from the top of a doubleword: GCC stores it with
+ * ld; rldimi; std (lift.py writes ((BF64<P, W>*)&field)->b = x). */
+template <int P, int W, int Q = 64 - P - W> struct BF64 { unsigned long long p : P; unsigned long long b : W; unsigned long long q : Q; };
+template <int W, int Q> struct BF64<0, W, Q> { unsigned long long b : W; unsigned long long q : Q; };
+template <int P, int W> struct BF64<P, W, 0> { unsigned long long p : P; unsigned long long b : W; };
 #endif
 
 /* A field at a byte offset, for code whose structures are not recovered yet. */

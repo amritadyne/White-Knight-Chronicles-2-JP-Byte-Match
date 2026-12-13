@@ -1705,6 +1705,9 @@ class Lifter:
                 self.stmts.append(f'__asm__ volatile ("1: mftb %0\\n\\tcmpwi 7, %0, 0\\n\\tbeq- 7, 1b" : "=r"({name}) : : "cr7");')
                 self.set(rt, Value(name, 'u64'))
                 return
+            if xo == 4:                                              # tw: a literal asm trap (breakpoint)
+                self.stmts.append(f'__asm__ volatile ("tw {rt},{ra},{rb}");')
+                return
             if xo == 202 and rb == 0:                                # addze after srawi: signed x / 2^n
                 s_ = getattr(self.reg(ra), 'sra_of', None)
                 if s_ is None:
@@ -1827,6 +1830,33 @@ class Lifter:
                 self.set(rt, Value(f'(int)({b.text}) - (int)({a.text})', 'int', 1))
                 return
             raise Fail(f'op 31/{xo}')
+        if op == 30 and (w >> 2) & 7 == 1:                           # rldicr: sldi / clrrdi
+            sh = ((w >> 11) & 31) | (((w >> 1) & 1) << 5)
+            me = ((w >> 6) & 31) | (((w >> 5) & 1) << 5)
+            x = self.reg(rt)
+            if me == 63 - sh and sh:
+                self.set(ra, Value(f'(unsigned long long)({x.text}) << {sh}', 'u64', 1))
+            elif sh == 0:
+                mask = (2**64 - 1) & ~((1 << (63 - me)) - 1)
+                self.set(ra, Value(f'(unsigned long long)({x.text}) & {mask:#x}ULL', 'u64', 1))
+            else:
+                raise Fail('rldicr')
+            if w & 1:
+                self.cr[0] = (self.gpr[ra], '0', 'signed')
+            return
+        if op == 30 and (w >> 2) & 7 == 3:                           # rldimi: a 64-bit bit field insert
+            sh = ((w >> 11) & 31) | (((w >> 1) & 1) << 5)
+            mb = ((w >> 6) & 31) | (((w >> 5) & 1) << 5)
+            me = 63 - sh
+            if me < mb or w & 1:
+                raise Fail('rldimi')
+            old, src = self.reg(ra), self.reg(rt)
+            mask = ((1 << (64 - mb)) - 1) & ~((1 << (63 - me)) - 1)
+            v = Value(f'((unsigned long long)({old.text}) & {~mask & (2**64 - 1):#x}ULL) | '
+                      f'(((unsigned long long)({src.text}) << {sh}) & {mask:#x}ULL)', 'u64', 1)
+            v.bf_insert = (old, src, mb, me - mb + 1)
+            self.set(ra, v)
+            return
         if op == 30 and (w >> 2) & 7 == 0:                           # rldicl
             sh = ((w >> 11) & 31) | (((w >> 1) & 1) << 5)
             mb = ((w >> 6) & 31) | (((w >> 5) & 1) << 5)
@@ -1929,6 +1959,12 @@ class Lifter:
         if base.ctype == 'toc':
             raise Fail('store into the TOC')
         value = self.freg(rt) if op in (52, 54) else self.reg(rt)
+        bfi = getattr(value, 'bf_insert', None)
+        if bfi is not None and op == 62:
+            target = self.field('u64', base, d)
+            if bfi[0].text == target.text:
+                self.stmts.append(f'((BF64<{bfi[2]}, {bfi[3]}>*)(&{target.text}))->b = {bfi[1].text};')
+                return
         bit = getattr(value, 'bit_op', None)
         if op == 38 and bit is not None and (bit[0][0] is base or bit[0][0].text == base.text) and bit[0][1] == d:
             self.stmts.append(f'FIELD(BF8, {paren(base)}, {d}).b{bit[1]} = {bit[2]};')
