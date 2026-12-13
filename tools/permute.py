@@ -1056,7 +1056,7 @@ def hoist_args_b(code, limit=6):
     return list(dict.fromkeys(out))[:limit]
 
 
-ZERO_STORE = re.compile(r'^(\s*)(\w+|\(&g_[0-9a-f]{8}_\d+\))->f_([0-9a-f]+) = \(u32\)\(0\);$', re.M)
+ZERO_STORE_B = re.compile(r'^(\s*)(\w+|\(&g_[0-9a-f]{8}_\d+\))->f_([0-9a-f]+) = \(u32\)\(0\);$', re.M)
 
 
 def float_zeros_b(decls, code, limit=4):
@@ -1071,7 +1071,7 @@ def float_zeros_b(decls, code, limit=4):
     for t, g in re.findall(r'^extern (\w+) (g_[0-9a-f]{8}_\d+);$', text, re.M):
         types[f'(&{g})'] = t
     fields = []                                          # [(struct type, base, field)]
-    for m in ZERO_STORE.finditer(code):
+    for m in ZERO_STORE_B.finditer(code):
         base, field = m.group(2), m.group(3)
         ty = types.get(base)
         if not ty or (ty, base, field) in fields:
@@ -1366,7 +1366,7 @@ def xor_compares(code):
     return [new] if new != code else []
 
 
-ZERO_TEST = re.compile(r'^( +)if \(\((int|u32)\)\(([^()]*(?:\([^()]*\))*[^()]*)\) ([!=]=) \((?:int|u32)\)\(0\)\) \{$', re.M)
+ZERO_TEST_B = re.compile(r'^( +)if \(\((int|u32)\)\(([^()]*(?:\([^()]*\))*[^()]*)\) ([!=]=) \((?:int|u32)\)\(0\)\) \{$', re.M)
 
 
 def hinted(words):
@@ -1385,7 +1385,7 @@ def expect_tests(code, limit=6):
     (__builtin_expect((int)(x) == 0, 0)), each alone and then all: the
     original's branch carries a static hint (beq-) that GCC gives only to
     such tests (fn_00a43dfc). [] if there is none."""
-    tests = list(ZERO_TEST.finditer(code))
+    tests = list(ZERO_TEST_B.finditer(code))
     if not tests:
         return []
 
@@ -1397,7 +1397,7 @@ def expect_tests(code, limit=6):
     for m in tests[:limit]:
         out.append(code[:m.start()] + mark(m) + code[m.end():])
     if len(tests) > 1:
-        out.append(ZERO_TEST.sub(mark, code))
+        out.append(ZERO_TEST_B.sub(mark, code))
     return out
 
 
