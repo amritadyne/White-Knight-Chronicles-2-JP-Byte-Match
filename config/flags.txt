@@ -276,3 +276,6 @@ src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_hkPs3Socket_0_00ca52d8.cpp -O
 src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_hkpSphereShape_6.cpp -O2 -fno-tree-dse -fno-strict-aliasing
 src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_hkpTriSampledHeightFieldCollection_2.cpp -O2 -fno-tree-dse -fno-strict-aliasing
 src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_TRADEITEM_TRGPOINT_2_0_0095cbf0.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+
+# Functions built at -O0 (frame pointer r31; tools/research/lift_o0.py writes them).
+src/game/o0/*  -O0

@@ -1,0 +1,959 @@
+"""Decompile functions built at -O0 (frame pointer `mr r31,r1`) into C.
+
+At -O0 GCC keeps every variable in its stack slot and expands each statement
+on its own, so the code is close to the source: a store is an assignment, a
+branch a goto. This writes one C file per function with a goto for every
+branch (GCC lays out -O0 code in source order, so the labels keep the
+original's block order), one variable per stack slot (declared in reverse
+offset order: GCC gives the first declared local the highest slot), and a
+struct per pointer whose members are read.
+
+    python tools/research/lift_o0.py ADDR [ADDR...]    # writes build/o0/fn_ADDR.c
+    python tools/research/lift_o0.py --all             # every -O0 function
+"""
+import re
+import struct
+import subprocess
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from common import COMPILER, ROOT, Original, load_functions
+
+OUT = ROOT / 'build' / 'o0'
+STUBS = {0xbc8580: 'memcpy', 0xbc80a0: 'memset'}
+
+
+class Fail(Exception):
+    pass
+
+
+def o0_functions(orig, functions):
+    out = []
+    for a, s in sorted(functions.items()):
+        words = [struct.unpack_from('>I', orig.read(a, s), i)[0] for i in range(0, min(s, 40), 4)]
+        if 0x7c3f0b78 in words:
+            out.append(a)
+    return out
+
+
+def disassemble(address, size):
+    text = subprocess.run([str(COMPILER / 'bin' / 'ppu-lv2-objdump'), '-d', str(ROOT / 'orig' / 'EBOOT.elf'),
+                           f'--start-address={address:#x}', f'--stop-address={address + size:#x}'],
+                          capture_output=True, text=True).stdout
+    out = []
+    for line in text.splitlines():
+        m = re.match(r'\s*([0-9a-f]+):\s+(?:[0-9a-f]{2} ){4}\s*(\S+)\s*([^#<]*)', line)
+        if m:
+            ops = [o.strip() for o in m.group(3).strip().split(',')] if m.group(3).strip() else []
+            out.append((int(m.group(1), 16), m.group(2), ops))
+    return out
+
+
+# --- expressions ---------------------------------------------------------------
+
+class X:
+    """An expression node. k: kind; a: operands."""
+    __slots__ = ('k', 'a')
+
+    def __init__(self, k, *a):
+        self.k, self.a = k, a
+
+    def __repr__(self):
+        return f'{self.k}{self.a}'
+
+
+def const(v):
+    return X('const', v)
+
+
+def reg_of(op):
+    if not re.fullmatch(r'r\d+', op):
+        raise Fail(f'operand {op}')
+    return int(op[1:])
+
+
+def mem_of(op):
+    m = re.fullmatch(r'(-?\d+)\((r\d+)\)', op)
+    if not m:
+        raise Fail(f'memory operand {op}')
+    return int(m.group(1)), int(m.group(2)[1:])
+
+
+LOADS = {'lwz': (4, 'u'), 'lbz': (1, 'u'), 'lhz': (2, 'u'), 'lha': (2, 's'), 'ld': (8, 'u'),
+         'lfs': (4, 'f'), 'lfd': (8, 'f')}
+STORES = {'stw': 4, 'stb': 1, 'sth': 2, 'std': 8, 'stfs': 4, 'stfd': 8}
+BRANCH = {'beq': '==', 'bne': '!=', 'blt': '<', 'bgt': '>', 'ble': '<=', 'bge': '>='}
+
+
+class Facts:
+    """Facts about storage (slots, parameters, members, globals, call results),
+    with storages that hold the same value unified (union-find over integer
+    nodes), so a member that is assigned a pointer gets that pointer's type.
+    A member's key is ('fld', node of the pointer's storage, offset)."""
+
+    def __init__(self):
+        self.ids = {}
+        self.parent = []
+        self.data = []
+
+    def find(self, n):
+        while self.parent[n] != n:
+            self.parent[n] = self.parent[self.parent[n]]
+            n = self.parent[n]
+        return n
+
+    def norm(self, k):
+        if k[0] == 'fld':
+            return ('fld', self.find(k[1]), k[2])
+        return k
+
+    def node(self, k):
+        if isinstance(k, int):
+            return self.find(k)
+        k = self.norm(k)
+        if k not in self.ids:
+            self.ids[k] = len(self.parent)
+            self.parent.append(len(self.parent))
+            self.data.append({'w': None, 'ptr': False, 'signed': 0, 'float': None, 'addr': False})
+        return self.find(self.ids[k])
+
+    canon = node
+
+    def __getitem__(self, k):
+        return self.data[self.node(k)]
+
+    def get(self, k):
+        k = self.norm(k)
+        return self.data[self.find(self.ids[k])] if k in self.ids else None
+
+    def __contains__(self, k):
+        return self.norm(k) in self.ids
+
+    def union(self, a, b):
+        a = self.find(a) if isinstance(a, int) else self.node(a)
+        b = self.find(b) if isinstance(b, int) else self.node(b)
+        if a == b:
+            return False
+        fa, fb = self.data[a], self.data[b]
+        if fa['w'] and fb['w'] and fa['w'] != fb['w']:
+            return False
+        self.parent[b] = a
+        fa['w'] = fa['w'] or fb['w']
+        fa['ptr'] = fa['ptr'] or fb['ptr']
+        fa['signed'] += fb['signed']
+        fa['float'] = fa['float'] or fb['float']
+        fa['addr'] = fa['addr'] or fb['addr']
+        fa['vptr'] = fa.get('vptr') or fb.get('vptr')
+        return True
+
+    def close(self):
+        """Members of unified structs are unified too."""
+        for _ in range(50):
+            changed = False
+            groups = defaultdict(list)
+            for k, n in list(self.ids.items()):
+                if k[0] == 'fld':
+                    groups[self.norm(k)].append(n)
+            for g, ns in groups.items():
+                for n in ns[1:]:
+                    if self.union(ns[0], n):
+                        changed = True
+                if g not in self.ids:
+                    self.ids[g] = self.find(ns[0])
+            if not changed:
+                return
+
+    @property
+    def raw(self):
+        return list(self.ids)
+
+
+class Lifter:
+    def __init__(self, address, insns, functions):
+        self.address = address
+        self.insns = insns
+        self.functions = functions
+        self.facts = Facts()
+        self.params = {}            # index: width
+        self.stmts = []
+        self.callees = {}           # name: [arg kinds], return kind
+        self.labels = set()
+        self.ret_kind = None
+
+    # -- storage keys ----------------------------------------------------------
+    def sid(self, e):
+        """The struct a pointer value points to, named after where the pointer is kept."""
+        if e.k == 'load':
+            return self.key(e.a[0])
+        if e.k == 'call':
+            return ('ret', e.a[0])
+        raise Fail(f'pointer of kind {e.k}')
+
+    def key(self, lv):
+        if lv.k == 'slot':
+            return ('slot', lv.a[0])
+        if lv.k == 'param':
+            return ('param', lv.a[0])
+        if lv.k == 'glob':
+            return ('glob', lv.a[0], lv.a[1])
+        if lv.k == 'fld':
+            return ('fld', self.facts.node(self.sid(lv.a[0])), lv.a[1])
+        raise Fail(f'lvalue {lv.k}')
+
+    def note(self, lv, width, kind):
+        f = self.facts[self.key(lv)]
+        if f['w'] not in (None, width):
+            raise Fail(f'{self.key(lv)} read as {f["w"]} and {width} bytes')
+        f['w'] = width
+        if kind == 'f':
+            f['float'] = width
+        elif kind == 's':
+            f['signed'] += 1
+
+    def mark_ptr(self, e):
+        """e is used as a pointer (dereferenced)."""
+        if e.k == 'load':
+            self.facts[self.key(e.a[0])]['ptr'] = True
+        elif e.k == 'call':
+            self.facts[('ret', e.a[0])]['ptr'] = True
+        else:
+            raise Fail(f'dereference of {e.k}')
+
+    def vote(self, e, signed):
+        while e.k in ('zext', 'sext'):
+            e = e.a[0]
+        if e.k == 'load':
+            self.facts[self.key(e.a[0])]['signed'] += 1 if signed else -1
+        elif e.k == 'call':
+            self.facts[('ret', e.a[0])]['signed'] += 1 if signed else -1
+
+    # -- memory ----------------------------------------------------------------
+    def lvalue(self, base, off):
+        """The lvalue of a memory operand off(base)."""
+        if base == 31:
+            if off >= self.frame + 48:
+                i = (off - self.frame - 48) // 8
+                return X('param', i)
+            return X('slot', off)
+        b = self.r.get(base)
+        if b is None:
+            raise Fail(f'r{base} unknown as a base')
+        if b.k == 'toc':
+            return X('glob', b.a[0], off)
+        if b.k == 'zext':
+            p = b.a[0]
+            self.mark_ptr(p)
+            return X('fld', p, off)
+        raise Fail(f'base of kind {b.k}')
+
+    # -- statements ------------------------------------------------------------
+    def flush_call(self):
+        if self.pending is not None:
+            c = self.pending
+            self.pending = None
+            if not getattr(c, 'used', False):
+                self.stmts.append(('expr', c))
+
+    def emit(self, s):
+        if self.pending is not None and any(isinstance(x, X) and self.uses_pending(x) for x in self.flat(s)):
+            self.pending = None
+        self.flush_call()
+        self.stmts.append(s)
+
+    def flat(self, s):
+        for x in s:
+            if isinstance(x, tuple):
+                yield from self.flat(x)
+            else:
+                yield x
+
+    def uses_pending(self, e):
+        if self.pending is None:
+            return False
+        stack = [e]
+        while stack:
+            x = stack.pop()
+            if x is self.pending:
+                return True
+            stack.extend(a for a in x.a if isinstance(a, X))
+        return False
+
+    def run(self):
+        ins = self.insns
+        # Prologue.
+        a, m, o = ins[0]
+        if m != 'stdu' or o[0] != 'r1':
+            raise Fail('prologue')
+        self.frame = -mem_of(o[1])[0]
+        i = 1
+        while ins[i][1] != 'mr' or ins[i][2] != ['r31', 'r1']:
+            if ins[i][1] not in ('mflr', 'std', 'stfd'):
+                raise Fail(f'prologue {ins[i][1]}')
+            if ins[i][1] == 'std' and ins[i][2][0] not in ('r31', 'r0'):
+                raise Fail('saves other registers')
+            i += 1
+        i += 1
+        # Epilogue: ld r11,0(r1) ... blr at the end.
+        e = next((j for j in range(len(ins) - 1, -1, -1) if ins[j][1] == 'ld' and ins[j][2] == ['r11', '0(r1)']), None)
+        if e is None or ins[-1][1] != 'blr':
+            raise Fail('epilogue')
+        if sum(1 for x in ins if x[1] == 'blr') != 1:
+            raise Fail('several returns')
+        self.end = ins[e][0]
+        targets = set()
+        for a, m, o in ins:
+            if m in BRANCH or m == 'b':
+                t = int(o[-1], 16)
+                targets.add(t)
+        self.labels = targets
+        self.r = {3 + k: X('arg', k) for k in range(8)}
+        self.fr = {1 + k: X('farg', k) for k in range(13)}
+        self.cr = None
+        self.r3_at, self.r3_set, self.f1_set = 0, False, False
+        self.pending = None
+        self.ret_slot = None
+        # Return-value slot: `lwz r0,R(r31); mr r3,r0` right before the epilogue,
+        # at a label.
+        if e >= 2 and ins[e - 1][1:] == ('mr', ['r3', 'r0']) and ins[e - 2][1] == 'lwz' \
+                and ins[e - 2][2][1].endswith('(r31)') and ins[e - 2][0] in targets:
+            self.ret_slot = mem_of(ins[e - 2][2][1])[0]
+        body_end = e
+        if self.ret_slot is not None:
+            body_end = e - 2
+        j = i
+        while j < body_end:
+            a, m, o = ins[j]
+            if a in targets:
+                self.emit(('label', a))
+                self.r = {}
+                self.fr = {}
+            self.step(a, m, o, ins, j)
+            j += 1
+        if self.ret_slot is not None:
+            self.emit(('label', ins[e - 2][0]))
+            self.ret_kind = 'u'
+        else:
+            if self.end in targets:
+                self.emit(('label', self.end))
+            # The value in r3 (or f1) is the return value, if any was set since the last statement.
+            v = self.r.get(3)
+            if v is not None and v.k not in ('arg',) and self.r3_at == len(self.stmts) and self.r3_set:
+                if v.k == 'zext':
+                    self.ret_kind = 'u'
+                    self.emit(('return', v.a[0]))
+                elif v.k == 'sext':
+                    self.ret_kind = 's'
+                    self.emit(('return', v.a[0]))
+                else:
+                    self.ret_kind = 'w'
+                    self.emit(('return', v))
+            elif self.fr.get(1) is not None and self.fr[1].k != 'farg' and self.f1_set:
+                self.ret_kind = 'f'
+                self.emit(('return', self.fr[1]))
+            else:
+                self.flush_call()
+        return self
+
+    def val(self, n):
+        v = self.r.get(n)
+        if v is None:
+            raise Fail(f'r{n} read before it is set')
+        if v.k == 'arg':
+            raise Fail(f'argument register r{n} read in the body')
+        return v
+
+    def fval(self, n):
+        v = self.fr.get(n)
+        if v is None or v.k == 'farg':
+            raise Fail(f'f{n} read before it is set')
+        return v
+
+    def step(self, a, m, o, ins, j):
+        n0 = len(self.stmts)
+        self.step1(a, m, o, ins, j)
+        if m != 'bl' and o and o[0] == 'r3':
+            self.r3_set = True
+        if len(self.stmts) != n0 or m == 'bl':
+            self.r3_set = m != 'bl' and o and o[0] == 'r3'
+        self.r3_at = len(self.stmts)
+        if m != 'bl' and o and o[0] == 'f1':
+            self.f1_set = True
+        elif len(self.stmts) != n0 or m == 'bl':
+            self.f1_set = False
+
+    def step1(self, a, m, o, ins, j):
+        r = self.r
+        if m == 'nop' or (m == 'ld' and o == ['r2', '40(r1)']):
+            return
+        if m == 'mr' and len(o) == 2:
+            d, s = reg_of(o[0]), reg_of(o[1])
+            if d == 31 or s == 1:
+                raise Fail('frame register')
+            v = r.get(s)
+            if v is None:
+                raise Fail(f'r{s} read before it is set')
+            if v.k == 'arg':
+                self.argmove = (d, v.a[0])
+            r[d] = v
+            return
+        if m in LOADS:
+            width, kind = LOADS[m]
+            d = o[0]
+            off, b = mem_of(o[1])
+            if b == 2 and m == 'lwz':
+                r[reg_of(d)] = X('toc', off)
+                return
+            lv = self.lvalue(b, off)
+            if lv.k == 'param':
+                self.params.setdefault(lv.a[0], (width, kind))
+            self.note(lv, width, kind)
+            v = X('load', lv, width, kind)
+            if kind == 'f':
+                self.fr[int(d[1:])] = v
+            else:
+                r[reg_of(d)] = v
+            return
+        if m in STORES:
+            width = STORES[m]
+            off, b = mem_of(o[1])
+            if m in ('stfs', 'stfd'):
+                v = self.fr.get(int(o[0][1:]))
+                if v is None:
+                    raise Fail('float register unknown')
+                kind = 'f'
+            else:
+                v = r.get(reg_of(o[0]))
+                if v is None:
+                    raise Fail(f'{o[0]} stored before it is set')
+                kind = 'u'
+            lv = self.lvalue(b, off)
+            if lv.k == 'param' and v.k in ('arg', 'farg'):
+                self.params[lv.a[0]] = (width, kind if m in ('stfs', 'stfd') else 'u')
+                self.note(lv, width, kind)
+                return
+            if v.k in ('arg', 'farg'):
+                raise Fail('argument register stored into a local')
+            if lv.k == 'slot' and lv.a[0] == self.ret_slot:
+                self.note(lv, width, kind)
+                self.emit(('return', v))
+                # A return jumps to the return label, or falls into it.
+                nxt = ins[j + 1] if j + 1 < len(ins) else None
+                if nxt and nxt[1] == 'b':
+                    self.skip_branch = nxt[0]
+                return
+            self.note(lv, width, kind)
+            if v.k in ('addr', 'toc'):
+                self.facts[self.key(lv)]['vptr'] = True
+            if v.k in ('load', 'call'):
+                vk = self.key(v.a[0]) if v.k == 'load' else ('ret', v.a[0])
+                fv = self.facts[vk]
+                if fv['w'] in (None, width):
+                    self.facts.union(self.key(lv), vk)
+            self.emit(('assign', lv, v))
+            return
+        if m == 'li':
+            r[reg_of(o[0])] = const(int(o[1], 0))
+            return
+        if m == 'lis':
+            r[reg_of(o[0])] = const((int(o[1], 0) << 16) & 0xffffffff)
+            return
+        if m == 'ori' and o[1] == o[0] and r.get(reg_of(o[1])) is not None and r[reg_of(o[1])].k == 'const':
+            r[reg_of(o[0])] = const(r[reg_of(o[1])].a[0] | int(o[2], 0))
+            return
+        if m == 'addi':
+            d, s, k = reg_of(o[0]), reg_of(o[1]), int(o[2], 0)
+            if s == 31:
+                lv = self.lvalue(31, k)
+                self.facts[self.key(lv)]['addr'] = True
+                r[d] = X('addr', lv)
+                return
+            v = self.val(s)
+            if v.k == 'toc':
+                r[d] = X('addr', X('glob', v.a[0], k))
+                return
+            if v.k == 'load' and not self.is_int_ctx(v):
+                pass
+            r[d] = X('+', v, const(k))
+            return
+        if m == 'clrldi' and o[2] == '32':
+            v = self.val(reg_of(o[1]))
+            r[reg_of(o[0])] = X('zext', v)
+            return
+        if m == 'extsw':
+            r[reg_of(o[0])] = X('sext', self.val(reg_of(o[1])))
+            return
+        if m in ('add', 'subf', 'mullw', 'and', 'or', 'xor', 'slw', 'srw', 'sraw', 'divw', 'divwu'):
+            x, y = self.val(reg_of(o[1])), self.val(reg_of(o[2]))
+            op = {'add': '+', 'mullw': '*', 'and': '&', 'or': '|', 'xor': '^', 'slw': '<<', 'srw': '>>u',
+                  'sraw': '>>s', 'divw': '/s', 'divwu': '/u'}.get(m)
+            if m == 'subf':
+                r[reg_of(o[0])] = X('-', y, x)
+            else:
+                r[reg_of(o[0])] = X(op, x, y)
+            return
+        if m == 'neg':
+            r[reg_of(o[0])] = X('neg', self.val(reg_of(o[1])))
+            return
+        if m == 'not':
+            r[reg_of(o[0])] = X('~', self.val(reg_of(o[1])))
+            return
+        if m in ('cmpwi', 'cmplwi', 'cmpw', 'cmplw'):
+            if o[0] != 'cr7':
+                raise Fail('compare into another field')
+            x = self.val(reg_of(o[1]))
+            y = const(int(o[2], 0)) if m.endswith('i') else self.val(reg_of(o[2]))
+            self.cr = (x, y, 'l' not in m[3:])
+            return
+        if m in BRANCH:
+            if o[0] != 'cr7' or self.cr is None:
+                raise Fail('branch without a compare')
+            x, y, signed = self.cr
+            op = BRANCH[m]
+            if op not in ('==', '!='):
+                self.vote(x, signed)
+                self.vote(y, signed)
+            self.emit(('if', (op, x, y, signed), int(o[1], 16)))
+            return
+        if m == 'b':
+            if getattr(self, 'skip_branch', None) == a:
+                self.skip_branch = None
+                return
+            self.emit(('goto', int(o[0], 16)))
+            return
+        if m == 'bl':
+            t = int(o[0], 16)
+            nxt = ins[j + 1]
+            ext = nxt[1] == 'ld' and nxt[2] == ['r2', '40(r1)']
+            name = STUBS.get(t, f'fn_{t:08x}')
+            if not ext and nxt[1] != 'nop':
+                name = f'stub_{t:08x}'          # defined in the same file: no nop after the call
+            # Arguments: r3.. as set since the last statement.
+            args = []
+            n = 3
+            while n <= 10 and n in self.r and self.r[n].k != 'arg':
+                args.append(self.r[n])
+                n += 1
+            self.flush_call()
+            self.callees.setdefault(name, {})
+            c = X('call', name, tuple(args))
+            self.pending = c
+            self.r = {3: c}
+            self.fr = {1: X('fcall', c)}
+            return
+        raise Fail(f'instruction {m}')
+
+    def slot_or_param(self, k):
+        return k
+
+    def is_int_ctx(self, v):
+        return False
+
+
+# --- rendering ----------------------------------------------------------------
+
+class Writer:
+    def __init__(self, lf, choices=None):
+        self.lf = lf
+        self.choices = choices or {}
+        self.points = {}                     # choice tag: number of options
+        self.si = 0                          # statement being rendered
+        self.ai = 0
+        self.structs = defaultdict(dict)     # sid: {off: ctype}
+        self.globals = defaultdict(dict)     # toc: {off: ctype}
+        self.decls = {}
+
+    def ch(self, tag, n):
+        """Option chosen at a choice point (0 = the default rendering)."""
+        tag = f'{self.si}.{tag}'
+        self.points[tag] = n
+        return self.choices.get(tag, 0)
+
+    def sname(self, sid):
+        return f'S{self.lf.facts.canon(sid)}'
+
+    def ctype(self, key, width=None):
+        f = self.lf.facts.get(key) or {'w': width, 'ptr': False, 'signed': 0, 'float': None}
+        if f['ptr']:
+            return f'struct {self.sname(key)}*'
+        if f.get('vptr'):
+            return 'void*'
+        w = f['w'] or width or 4
+        if f['float']:
+            return 'float' if f['float'] == 4 else 'double'
+        s = f['signed'] > 0
+        return {1: 's8' if s else 'u8', 2: 's16' if s else 'u16', 4: 'int' if s else 'u32',
+                8: 'long long' if s else 'u64'}[w]
+
+    def lv(self, x):
+        if x.k == 'slot':
+            return f'l{x.a[0]}'
+        if x.k == 'param':
+            return f'a{x.a[0]}'
+        if x.k == 'glob':
+            toc, off = x.a
+            self.globals[toc][off] = self.ctype(('glob', toc, off))
+            return f'g{-toc}' if False else f'G{abs(toc)}.f_{off}'
+        if x.k == 'fld':
+            p, off = x.a
+            sid = self.lf.facts.canon(self.lf.sid(p))
+            self.structs[sid][off] = self.ctype(('fld', sid, off))
+            return f'{self.ex(p)}->f_{off}'
+        raise Fail(f'render lvalue {x.k}')
+
+    def ex(self, x, ctx=None):
+        k = x.k
+        if k == 'const':
+            v = x.a[0]
+            if v >= 0x80000000:
+                return f'0x{v:x}'
+            return str(v)
+        if k == 'load':
+            return self.lv(x.a[0])
+        if k == 'zext' or k == 'sext':
+            return self.ex(x.a[0])
+        if k == 'addr':
+            return f'&{self.lv(x.a[0])}'
+        if k == 'toc':
+            self.globals[x.a[0]].setdefault(0, None)
+            if any(self.globals[x.a[0]].values()):
+                return f'&G{abs(x.a[0])}'
+            return f'G{abs(x.a[0])}'
+        if k == 'call':
+            name, args = x.a
+            return f'{name}({", ".join(self.arg(name, i, a) for i, a in enumerate(args))})'
+        if k == 'fcall':
+            return self.ex(x.a[0])
+        if k == 'neg':
+            return f'-({self.ex(x.a[0])})'
+        if k == '~':
+            return f'~({self.ex(x.a[0])})'
+        if k == '+' and x.a[1].k == 'const' and self.is_ptr(x.a[0]):
+            p, off = x.a[0], x.a[1].a[0]
+            sid = self.lf.facts.canon(self.lf.sid(p))
+            self.structs[sid].setdefault(off, 'u32')
+            return f'&{self.ex(p)}->f_{off}'
+        if k in ('+', '-', '*', '&', '|', '^', '<<'):
+            return f'({self.ex(x.a[0])} {k} {self.ex(x.a[1])})'
+        if k in ('>>u', '>>s', '/u', '/s'):
+            return f'({self.ex(x.a[0])} {k[0] if k[0] == "/" else ">>"} {self.ex(x.a[1])})'
+        raise Fail(f'render {k}')
+
+    def is_ptr(self, e):
+        if e.k == 'load':
+            return self.lf.facts[self.lf.key(e.a[0])]['ptr']
+        if e.k == 'call':
+            return self.lf.facts[('ret', e.a[0])]['ptr']
+        return False
+
+    def arg(self, name, i, a):
+        text = self.arg1(name, i, a)
+        self.ai += 1
+        c = self.ch(f'a{self.ai}', 3)
+        if c == 1:
+            return f'(void*)({text})'
+        if c == 2:
+            return f'(u32)({text})'
+        return text
+
+    def arg1(self, name, i, a):
+        sig = self.lf.callees.setdefault(name, {})
+        if a.k == 'zext':
+            inner = a.a[0]
+            if inner.k == 'zext':
+                kind = 'p2'
+                inner = inner.a[0]
+            elif inner.k == 'load' and self.lf.facts[self.lf.key(inner.a[0])]['ptr'] or inner.k == 'addr' \
+                    or inner.k == 'toc':
+                kind = 'p'
+            else:
+                kind = 'u'
+            sig[i] = kind
+            return self.ex(inner)
+        if a.k == 'sext':
+            sig[i] = 's'
+            return self.ex(a.a[0])
+        if a.k == 'const':
+            sig[i] = 'c'
+            return self.ex(a)
+        sig[i] = 'w'
+        return self.ex(a)
+
+    def write(self):
+        lf = self.lf
+        body = []
+        for si, s in enumerate(lf.stmts):
+            self.si = si
+            self.ai = 0
+            if s[0] == 'label':
+                body.append(f'L_{s[1]:x}:;')
+            elif s[0] == 'goto':
+                body.append(f'    goto L_{s[1]:x};')
+            elif s[0] == 'if':
+                op, x, y, signed = s[1]
+                if y.k != 'const' and self.ch('swap', 2):
+                    x, y = y, x
+                    op = {'<': '>', '>': '<', '<=': '>=', '>=': '<='}.get(op, op)
+                body.append(f'    if ({self.ex(x)} {op} {self.ex(y)}) goto L_{s[2]:x};')
+            elif s[0] == 'assign':
+                body.append(f'    {self.lv(s[1])} = {self.ex(s[2])};')
+            elif s[0] == 'expr':
+                body.append(f'    {self.ex(s[1])};')
+            elif s[0] == 'return':
+                v = s[1]
+                if lf.ret_slot is None and v.k in ('zext', 'sext'):
+                    v = v.a[0]
+                body.append(f'    return {self.ex(v)};')
+        # Drop labels nobody jumps to.
+        used = set(re.findall(r'goto (L_[0-9a-f]+);', '\n'.join(body)))
+        body = [b for b in body if not (b.startswith('L_') and b[:-2] not in used)]
+        out = ['typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;',
+               'typedef unsigned int u32; typedef unsigned long long u64;']
+        # Structs: members by offset, padding between.
+        order = sorted(self.structs, key=repr)
+        for sid in order:
+            out.append(f'struct {self.sname(sid)};')
+        for sid in order:
+            out.append(self.struct_text(self.sname(sid), self.structs[sid]))
+        for toc in sorted(self.globals):
+            fields = {o: t for o, t in self.globals[toc].items() if t}
+            if not fields:
+                out.append(f'extern char G{abs(toc)}[];')
+                continue
+            out.append(self.struct_text(f'SG{abs(toc)}', fields))
+            out.append(f'extern struct SG{abs(toc)} G{abs(toc)};')
+        for name, sig in sorted(lf.callees.items()):
+            if name in ('memcpy', 'memset'):
+                out.append({'memcpy': 'void* memcpy(void*, const void*, unsigned int);',
+                            'memset': 'void* memset(void*, int, unsigned int);'}[name])
+                continue
+            n = max(sig) + 1 if sig else 0
+            ps = [{'p': 'void*', 'p2': 'void*', 'u': 'u32', 's': 'int', 'c': 'int', 'w': 'u32'}[sig.get(i, 'w')]
+                  for i in range(n)]
+            rt = self.ctype(('ret', name), 4) if ('ret', name) in lf.facts else 'void'
+            if name.startswith('stub_'):
+                out.append(f'{rt} {name}({", ".join(f"{p} p{i}" for i, p in enumerate(ps)) or "void"}) {{ {"return 0; " if rt != "void" else ""}}}')
+            else:
+                out.append(f'{rt} {name}({", ".join(ps) or "void"});')
+        params = []
+        for i in range(max(lf.params) + 1 if lf.params else 0):
+            params.append(f'{self.ctype(("param", i), lf.params.get(i, (4,))[0])} a{i}')
+        rt = {'u': 'u32', 's': 'int', 'w': 'u32', 'f': 'float', None: 'void'}[lf.ret_kind]
+        out.append(f'{rt} fn_{lf.address:08x}({", ".join(params) or "void"})')
+        out.append('{')
+        slots = sorted({k[1] for k in lf.facts.raw if k[0] == 'slot' and k[1] != lf.ret_slot}, reverse=True)
+        top = lf.frame - 8
+        for off in slots:
+            f = lf.facts[('slot', off)]
+            if f['w'] is None:
+                size = max(8, (top - off) // 16 * 16)
+                out.append(f'    u64 l{off}[{max(size // 8, 1)}];')
+            else:
+                out.append(f'    {self.ctype(("slot", off))} l{off};')
+            top = off
+        out.extend(body)
+        out.append('}')
+        return '\n'.join(out) + '\n'
+
+    def struct_text(self, name, fields):
+        lines = [f'struct {name} {{']
+        pos = 0
+        sizes = {'u8': 1, 's8': 1, 'u16': 2, 's16': 2, 'u32': 4, 'int': 4, 'float': 4, 'u64': 8,
+                 'long long': 8, 'double': 8}
+        for off in sorted(fields):
+            t = fields[off]
+            if off < pos:
+                raise Fail(f'overlapping members in {name}')
+            if off > pos:
+                lines.append(f'    char _p{pos}[{off - pos}];')
+            lines.append(f'    {t} f_{off};')
+            pos = off + sizes.get(t, 4)
+        lines.append('};')
+        return '\n'.join(lines)
+
+
+def lift_text(lf, choices=None):
+    w = Writer(lf, choices)
+    w.write()
+    w2 = Writer(lf, choices)
+    return w2.write(), w2.points
+
+
+def search(lfs, rounds=4):
+    """Greedy search over the writers' choice points: {address: (text, percent, exact)}."""
+    import shutil
+    cur = {a: {} for a in lfs}
+    best = {}
+    texts = {}
+    for a, lf in lfs.items():
+        try:
+            texts[a] = lift_text(lf)
+        except Fail as e:
+            print(f'{a:08x} FAIL {e}')
+    base = OUT / 'v0'
+    shutil.rmtree(base, ignore_errors=True)
+    base.mkdir(parents=True)
+    paths = []
+    for a, (t, pts) in texts.items():
+        (base / f'fn_{a:08x}.c').write_text(t)
+        paths.append(base / f'fn_{a:08x}.c')
+    res = measure(paths)
+    for a in texts:
+        fz, ex, err = res.get(a, (-1, False, 'missing'))
+        best[a] = (texts[a][0], fz, ex)
+    for rnd in range(rounds):
+        vdir = OUT / 'var'
+        shutil.rmtree(vdir, ignore_errors=True)
+        jobs = []                            # (address, choices, path)
+        for a in texts:
+            if best[a][2] or best[a][1] < 0:
+                continue
+            _, pts = lift_text(lfs[a], cur[a])
+            for tag, n in pts.items():
+                for opt in range(n):
+                    if opt == cur[a].get(tag, 0):
+                        continue
+                    ch = dict(cur[a])
+                    ch[tag] = opt
+                    try:
+                        t, _ = lift_text(lfs[a], ch)
+                    except Fail:
+                        continue
+                    d = vdir / str(len(jobs))
+                    d.mkdir(parents=True)
+                    (d / f'fn_{a:08x}.c').write_text(t)
+                    jobs.append((a, ch, d / f'fn_{a:08x}.c', t))
+        if not jobs:
+            break
+        res = measure_list([j[2] for j in jobs])
+        improved = False
+        top = {}
+        for (a, ch, path, t), r in zip(jobs, res):
+            fz, ex, err = r
+            if fz > best[a][1] and (a not in top or fz > top[a][1]):
+                top[a] = (ch, fz, ex, t)
+        for a, (ch, fz, ex, t) in top.items():
+            cur[a] = ch
+            best[a] = (t, fz, ex)
+            improved = True
+        print(f'round {rnd}: {len(jobs)} variants, {len(top)} improved, '
+              f'{sum(1 for b in best.values() if b[2])} match')
+        if not improved:
+            break
+    return best
+
+
+def lift(address, functions):
+    insns = disassemble(address, functions[address])
+    lf = Lifter(address, insns, functions).run()
+    prepare(lf)
+    return lift_text(lf)[0]
+
+
+def prepare(lf):
+    for st in lf.stmts:
+        if st[0] != 'expr':
+            stack = [x for x in lf.flat(st) if isinstance(x, X)]
+            while stack:
+                x = stack.pop()
+                if x.k == 'call':
+                    lf.facts[('ret', x.a[0])]
+                    if lf.facts[('ret', x.a[0])]['w'] is None:
+                        lf.facts[('ret', x.a[0])]['w'] = 4
+                stack.extend(a for a in x.a if isinstance(a, X))
+                stack.extend(b for a in x.a if isinstance(a, tuple) for b in a if isinstance(b, X))
+    lf.facts.close()
+
+
+def measure_list(paths):
+    """[(percent, exact, error)] for files fn_<address>.c, in order."""
+    from check import compare, compile_all, reloc_masks
+    from common import Object
+    orig, functions = Original(), load_functions()
+    res = compile_all(paths, flags_of={p: ['-O0'] for p in paths}, remember=False)
+    out = []
+    for p in paths:
+        obj = res[p]
+        a = int(p.stem[3:], 16)
+        if isinstance(obj, str):
+            out.append((-1, False, obj))
+            continue
+        o = Object(obj)
+        r = (-1, False, 'no function')
+        for name, section, start, size in o.functions():
+            if name == f'.fn_{a:08x}':
+                ours = o.section_bytes(section)[start:start + size]
+                fz, ex = compare(ours, orig.read(a, functions[a]), reloc_masks(o, section, start, size))
+                r = (fz, ex, '')
+        out.append(r)
+    return out
+
+
+def measure(paths):
+    """{address: (percent, exact)} of the files compiled at -O0."""
+    import check
+    from check import compare, compile_all, reloc_masks
+    from common import Object
+    orig, functions = Original(), load_functions()
+    res = compile_all(paths, flags_of={p: ['-O0'] for p in paths}, remember=False)
+    out = {}
+    for p, obj in res.items():
+        a = int(p.stem[3:], 16)
+        if isinstance(obj, str):
+            out[a] = (-1, False, obj)
+            continue
+        o = Object(obj)
+        for name, section, start, size in o.functions():
+            if name == f'.fn_{a:08x}':
+                ours = o.section_bytes(section)[start:start + size]
+                fz, ex = compare(ours, orig.read(a, functions[a]), reloc_masks(o, section, start, size))
+                out[a] = (fz, ex, '')
+    return out
+
+
+def main():
+    orig, functions = Original(), load_functions()
+    args = sys.argv[1:]
+    if args and args[0] == '--search':
+        addrs = o0_functions(orig, functions) if args[1:] == ['--all'] else [int(a, 16) for a in args[1:]]
+        lfs = {}
+        for a in addrs:
+            try:
+                lf = Lifter(a, disassemble(a, functions[a]), functions).run()
+                prepare(lf)
+                lfs[a] = lf
+            except Fail as e:
+                print(f'{a:08x} FAIL {e}')
+        best = search(lfs)
+        done = OUT / 'best'
+        done.mkdir(parents=True, exist_ok=True)
+        for a, (t, fz, ex) in sorted(best.items()):
+            (done / f'fn_{a:08x}.c').write_text(t)
+            print(f'{a:08x} {fz:6.2f}% {"MATCH" if ex else ""}')
+        print(sum(1 for b in best.values() if b[2]), 'match of', len(best))
+        return
+    if args and args[0] == '--measure':
+        paths = sorted(OUT.glob('fn_*.c'))
+        res = measure(paths)
+        for a in sorted(res):
+            fz, ex, err = res[a]
+            print(f'{a:08x} {fz:6.2f}% {"MATCH" if ex else ""} {next((l for l in err.splitlines() if 'error' in l), '')[:150] if err else ''}')
+        print(sum(1 for v in res.values() if v[1]), 'match of', len(res))
+        return
+    addrs = o0_functions(orig, functions) if args == ['--all'] else [int(a, 16) for a in args]
+    OUT.mkdir(parents=True, exist_ok=True)
+    ok = 0
+    for a in addrs:
+        try:
+            text = lift(a, functions)
+        except Fail as e:
+            print(f'{a:08x} FAIL {e}')
+            continue
+        (OUT / f'fn_{a:08x}.c').write_text(text)
+        ok += 1
+    print(f'{ok} of {len(addrs)} lifted')
+
+
+if __name__ == '__main__':
+    main()
