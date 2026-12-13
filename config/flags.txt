@@ -225,3 +225,38 @@ src/game/flags/fn_00b776d4.cpp -O2 -fno-if-conversion
 src/game/flags/fn_00b82594.cpp -O2 -fno-tree-dominator-opts
 src/game/flags/fn_00bce42c.cpp -O2 -fno-tree-pre
 src/game/flags/fn_00df30ec.cpp -Os -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_auto_004a6df8_0_004a6df8.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_auto_00557840_0_00558310.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_auto_005b3128_0_005b3434.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_auto_005ef34c_0_005f2d80.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_auto_008aeb38_0_008af2c4.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_auto_00c8a30c.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_auto_00fd4644.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_auto_00fd55e4.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_btl_CBattleSharedMemory_2_0_00595a1c.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_CMenu_MainMenu_AccSelect_2.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_CMenu_MainMenu_NumSelect_4.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_hkBufferedStreamReader_0_00ca35c4.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_hkpCachingShapePhantom_2.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_hkpFirstPersonGun.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_hkpListAgent_0_00db278c.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_hkpProjectileGun_2.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_hkpRagdollLimitsData_0_00def364.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_hkpSimpleShapePhantom_0_00e03898.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_hkpSpringAction_3.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_hkpSpringAction_4.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_hkpVehicleInstance_2.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_meScnSpatialNode_2_0_00b695b8.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_schedule_insns_auto_000d0d9c_0_000d21cc.cpp -O2 -fno-schedule-insns
+src/game/flags/O2_fno_schedule_insns_auto_00980cfc_0_00981000.cpp -O2 -fno-schedule-insns
+src/game/flags/O2_fno_schedule_insns_auto_00b37c68_0_00b37f5c.cpp -O2 -fno-schedule-insns
+src/game/flags/O2_fno_schedule_insns_auto_00c2eb00_0_00c2f010.cpp -O2 -fno-schedule-insns
+src/game/flags/O2_fno_schedule_insns_CMenu_GeoNet_Mail_MakeMail_0_00718780.cpp -O2 -fno-schedule-insns
+src/game/flags/O2_fno_schedule_insns_CMenu_MainMenu_Help_2_0_006380dc.cpp -O2 -fno-schedule-insns
+src/game/flags/O2_fno_schedule_insns_CMenu_WKB_Slot_2_0_006978ec.cpp -O2 -fno-schedule-insns
+src/game/flags/O2_fno_schedule_insns_CShaderParameter_0_000c47e0.cpp -O2 -fno-schedule-insns
+src/game/flags/O2_fno_schedule_insns_hkaDeltaCompressedAnimation_2.cpp -O2 -fno-schedule-insns
+src/game/flags/Os_auto_0057b758_0_0057d658.cpp -Os
+src/game/flags/Os_auto_0059a610_0_0059aa40.cpp -Os
+src/game/flags/Os_meIRenIF_0_000cd07c.cpp -Os
+src/game/flags/O2_fno_tree_ter_auto_009ac348.cpp -O2 -fno-tree-ter
