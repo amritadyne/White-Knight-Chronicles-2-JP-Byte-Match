@@ -26,7 +26,7 @@ tools.
 ## Current state
 
 - Research round, 2026-12-13 (cloud session, 4 cores; 22,508 -> 22,562 ->
-  22,588 -> 22,635, nothing lost):
+  22,588 -> 22,635 -> 22,808, nothing lost):
   - `permute.hoist_args` (+54): a call argument read from memory, held in a
     variable set before the assignments just before the call. GCC's combine
     pass will not merge a pointer argument's zero extension into its load
@@ -48,6 +48,11 @@ tools.
     (`clrldi` by 1 or 2) still fail to lift: their result is 64-bit.
     Delta group 1. The cycle permuted with only hoist_args and float_zeros
     (WKC2_PERM_ONLY); newly lifted functions have not had the other forms.
+  - `permute.uint_params` (+173): `int_params` with the parameters taken
+    as `unsigned` instead of `int`. A virtual call through a parameter
+    that came from an unsigned integer zero-extends `this` once
+    (`clrldi r3,r3,32` before the vtable loads, fn_00f45ad8); as `int`
+    GCC gives other code (88%). 260,526 variants of 15,967 near-misses.
   - `WKC2_PERM_ONLY=<form>[,<form>]` restricts `permute.py` to the named
     forms and their reorders. A fresh checkout has no
     `build/perm_tried.txt`, so the full form set would recompile millions of
@@ -60,7 +65,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,635 of 51,929 functions** (6.83% of code, 813 of 4,662
+- Matched: **22,808 of 51,929 functions** (6.90% of code, 818 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

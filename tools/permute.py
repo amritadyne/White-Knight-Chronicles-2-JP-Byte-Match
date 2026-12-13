@@ -197,7 +197,14 @@ def tail_flips(code):
     return out
 
 
-def int_params(code):
+def uint_params(code):
+    """int_params with the parameters taken as unsigned: GCC then
+    zero-extends `this` once for a virtual call through it, where an int
+    gives other code (fn_00f45ad8, 88% as int)."""
+    return int_params(code, 'unsigned')
+
+
+def int_params(code, ty='int'):
     """The code with each pointer parameter taken as an int and cast on
     entry, one at a time and all together: the original then zero-extends
     it (clrldi rN,rN,32) before its first use as an address."""
@@ -210,7 +217,7 @@ def int_params(code):
         ps, casts = list(params), []
         for k in ks:
             ptype, name = re.fullmatch(r'([\w ]+\*+) ?(a\d+)', params[k]).groups()
-            ps[k] = f'int {name}_'
+            ps[k] = f'{ty} {name}_'
             casts.append(f'    {ptype} {name} = ({ptype}){name}_;')
         first, rest = code.split('\n', 1)
         return '\n'.join([m.group(1) + ', '.join(ps) + m.group(3)] + casts + [rest])
@@ -440,7 +447,7 @@ def cheap_variants(code):
     out = [struct_return(code), voided(code)] + pointer_tests(code)[-1:]
     # Whole-function source forms (cheap: one or two each): all pointer
     # parameters as int, ||-merged ifs, every early return as if/else.
-    out += int_params(code)[-1:] + merge_ors(code) + tail_flips(code)[-1:] + memsets(code) + inline_helpers(code)
+    out += int_params(code)[-1:] + uint_params(code)[-1:] + merge_ors(code) + tail_flips(code)[-1:] + memsets(code) + inline_helpers(code)
     out += hoist_args(code, 2)
     return [v for v in dict.fromkeys(out) if v]
 
@@ -874,7 +881,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + hoist_args(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + hoist_args(code) + uint_params(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
