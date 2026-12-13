@@ -25,6 +25,68 @@ tools.
 
 ## Current state
 
+- Cloud session, 2026-12-13/14 (overnight, -O0 decompiler), 25,087 ->
+  25,213 with the local session's merges (nothing lost): the functions
+  built at -O0 now have their own
+  decompiler, `tools/research/lift_o0.py`, and their sources are in
+  `src/game/o0/` (built `-O0` by the last line of config/flags.txt).
+  109 of the 174 frame-pointer functions match (42 KB of code).
+  - Use: `python tools/research/lift_o0.py --search --all` lifts every
+    function with `mr r31,r1` in its first 40 bytes, searches each one's
+    choice points (greedy rounds, then pairs of choices for the
+    near-misses at 80%+) and writes build/o0/best/fn_*.c; the log lists
+    MATCH lines. `sh tools/research/o0_install.sh <log>` copies the
+    matches into src/game/o0/. `--search <addr>...` does a few;
+    `WKC2_O0OUT=build/o0b` sends the output elsewhere (to run one while
+    a full search runs). About 10 minutes for all, 4 cores.
+  - About 50 of the 174 are not -O0 code: optimized functions that use
+    alloca (they save many registers, use floats, `stdux`); the lifter
+    rejects them in the prologue. The rest: 0xa17590-0xa2900c.
+  - How GCC 4.1 at -O0 lays out what the decompiler has to reproduce:
+    - every variable has a stack slot off r31; parameters are stored at
+      frame+48+8i; a pointer dereference is `lwz; clrldi`.
+    - slots: non-addressable locals lowest (roughly reverse declaration
+      order), then addressable ones in declaration order, then the inner
+      blocks', then the return-value slot (several `return`s), then the
+      switch temporary. Objects are wrapped in a struct of u32 or u8 to
+      keep 4-byte (not 16-byte) alignment; an array of 16 bytes or more
+      is 16-byte aligned (that is what `stvx` zeroing means).
+    - returns: several returns use a slot (`lwz r0,R; mr r3,r0`, signed
+      ones `lwz r9,R; extsw r0,r9; mr r3,r0`); a single return extends
+      (`clrldi`/`extsw`).
+    - a call `bl X; nop` is extern; `bl X` with no nop is in the same file
+      (a `stub_<addr>` definition, which check.py skips); indirect calls
+      go through a descriptor (`lwz r0,0(r9); mtctr; std r2,40(r1); lwz
+      r2,4(r9); bctrl`).
+    - evaluation order: the gimplifier evaluates operands that need a
+      conversion (a non-useless cast: int<->pointer, pointer to a pointer
+      of another pointee type, `(u8*)`) into temporaries before the
+      statement, the rest while expanding it. That decides the order of
+      argument loads (cast exactly the arguments the original loads
+      first) and of compare operands; fold also swaps a compare whose
+      first operand is a variable and second is not (so a global compared
+      with a parameter must be a plain `extern T g;`, not a struct
+      member).
+    - memcpy at -O0 copies bytewise (`lbz/stb` pairs) unless both sides
+      are known aligned: struct assignment of `struct {u8 b[n];}` gives
+      groups of four `lbz` then four `stb`, of `struct {u32 w[n];}` word
+      pairs; the side whose pointer is declared with the struct type is
+      loaded last.
+    - idioms: `x-- > 0` (`(x>>31)-x >>u 31`, the store before the test),
+      `x / c` (mulhw/addze), `t * 7` (`slwi; subf`), rotates
+      (`(x << k) | (x >> 32-k)`), a switch as a binary tree of compares
+      on a temporary, `p[i + 1]` folded to `(p + i) + 1`, an int index
+      added in 64 bits (`extsw; add`) means an array member of a struct.
+  - Not solved (near-misses after round 6): fn_00a22e40 (a 16-byte copy
+    whose source is loaded before a local array's address), fn_00a1e794
+    (an addressable struct holding an array: local layout), fn_00a19ab4
+    (a field's type must equal the callee's parameter type so no
+    conversion is evaluated early), fn_00a1b118 and fn_00a20eb0 (local
+    object sizes), fn_00a17604. The greedy search is path dependent: two
+    runs can match different sets (round 6 installed the union of two).
+  - Solved on the way: `(u8)(x & 1)` before a test is the condition of a
+    ternary (`c ? a : b`, converted to bool), its temporary in a slot of
+    its own (even below the locals area, 48(r31)).
 - Local session, 2026-12-13 (night, 16 threads), 25,014 -> 25,104 (+90,
   nothing lost):
   - permute.py with -fno-strict-aliasing on the 1,092 near-misses at
@@ -378,8 +440,8 @@ tools.
     one reason (PAT=regex, TOOLS=dir; reads build/try/fails.txt from a
     `lift.py --why` run).
   - 162 functions were built at -O0 (frame pointer `mr r31,r1`, nearly all
-    at 0xa00000-0xad0674); fn_00a1809c matches at -O0. They need per-file
-    -O0 and a lifter mode that keeps stack slots as locals.
+    at 0xa00000-0xad0674); fn_00a1809c matches at -O0. (Done since:
+    tools/research/lift_o0.py, see the top of this section.)
 
 - Research round, 2026-12-13 (cloud session, 4 cores; 22,508 -> 22,562 ->
   22,588 -> 22,635 -> 22,808 -> 22,821, nothing
