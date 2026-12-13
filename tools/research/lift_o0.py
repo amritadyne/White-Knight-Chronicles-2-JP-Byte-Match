@@ -220,6 +220,7 @@ class Lifter:
         self.ret_kind = None
         self.larr = set()       # slots holding local arrays
         self.fpcalls = {}       # name: (function pointer, its storage key)
+        self.temp_slots = set() # slots of temporaries folded into expressions
         self.vzero = set()      # slots of 16-byte-aligned arrays (zeroed with vector stores)
 
     # -- storage keys ----------------------------------------------------------
@@ -269,6 +270,8 @@ class Lifter:
         if e.k in ('load', 'prom', 'call'):
             return e, 1
         if e.k in ('+', '-') and e.a[1].k == 'const':
+            return e, 1
+        if e.k in ('^', '&', '|', '>>u', '>>s', '+', '-'):
             return e, 1
         return None
 
@@ -379,6 +382,11 @@ class Lifter:
                 return X('pun', inner, off)
             if p.k == 'addr' and p.a[0].k in ('slot', 'param', 'glob', 'fld'):
                 return X('pun', p.a[0], off)
+            if p.k == 'toc':
+                # A global read through a pointer of another type.
+                g = X('glob', p.a[0], 0)
+                self.facts[self.key(g)]
+                return X('pun', g, off)
             self.mark_ptr(p)
             return X('fld', p, off)
         raise Fail(f'base of kind {b.k}')
@@ -501,7 +509,108 @@ class Lifter:
                 self.emit(('return', self.fr[1]))
             else:
                 self.flush_call()
+        self.fold_switch_trees()
+        self.fold_ternaries()
         return self
+
+    def fold_ternaries(self):
+        """`if (c) goto A; T = x; goto B; A: T = y; B:` with T read once
+        afterwards: the temporary of `c ? y : x`."""
+        st = self.stmts
+        i = 0
+        while i + 5 < len(st):
+            a, b, c, d, e, f = st[i:i + 6]
+            if not (a[0] == 'if' and b[0] == 'assign' and c[0] == 'goto' and d == ('label', a[2])
+                    and e[0] == 'assign' and f == ('label', c[1]) and b[1].k == 'slot' and same(b[1], e[1])
+                    and len(b) == 3 and len(e) == 3):
+                i += 1
+                continue
+            lv = b[1]
+            uses = [k for k, t in enumerate(st) if k not in (i + 1, i + 4) and self.reads_slot(t, lv)]
+            refs = sum(1 for t in st if t[0] in ('goto', 'if') and t[-1] in (a[2], c[1]))
+            writes = sum(1 for t in st if t[0] == 'assign' and same(t[1], lv))
+            if len(uses) != 1 or uses[0] <= i + 5 or refs != 2 or writes != 2:
+                i += 1
+                continue
+            cond = X('tern', a[1], e[2], b[2])        # c ? y : x
+            k = uses[0]
+            st[k] = tuple(substitute(x, lv, cond) if isinstance(x, X) else
+                          (tuple(substitute(y, lv, cond) if isinstance(y, X) else y for y in x)
+                           if isinstance(x, tuple) else x) for x in st[k])
+            st[i:i + 6] = []
+            self.temp_slots.add(lv.a[0])
+
+    def reads_slot(self, t, lv):
+        stack = [x for x in self.flat(t) if isinstance(x, X)]
+        if t[0] == 'assign':
+            stack = [t[2]] + ([t[1]] if t[1].k != 'slot' else [])
+        while stack:
+            x = stack.pop()
+            if x.k == 'load' and same(x.a[0], lv):
+                return True
+            stack.extend(y for y in x.a if isinstance(y, X))
+        return False
+
+    def fold_switch_trees(self):
+        """`S = v` then a tree of compares of S with constants (GCC's binary
+        search over the cases): a switch on v."""
+        st = self.stmts
+
+        def is_s(x, so):
+            return x.k == 'load' and x.a[0].k == 'slot' and x.a[0].a[0] == so
+
+        i = 0
+        while i < len(st):
+            s0 = st[i]
+            if s0[0] != 'assign' or s0[1].k != 'slot' or len(s0) > 3:
+                i += 1
+                continue
+            so = s0[1].a[0]
+            j = i + 1
+            cases, internal, outs, ifs = [], set(), [], 0
+            while j < len(st) and st[j][0] in ('if', 'goto', 'label'):
+                t = st[j]
+                if t[0] == 'label':
+                    internal.add(t[1])
+                elif t[0] == 'goto':
+                    outs.append(t[1])
+                else:
+                    op, x, y, signed = t[1]
+                    if op == 'bool' or not is_s(x, so) or y.k != 'const':
+                        break
+                    ifs += 1
+                    if op == '==':
+                        cases.append((y.a[0], t[2]))
+                    else:
+                        outs.append(('tree', t[2]))
+                j += 1
+            while j > i + 1 and st[j - 1][0] == 'label':
+                j -= 1
+            if ifs < 3 or not st[j - 1][0] == 'goto':
+                i += 1
+                continue
+            # Tree branches go to labels inside; the rest go to one default.
+            region = st[i + 1:j]
+            labs = {t[1] for t in region if t[0] == 'label'}
+            dflt = {o for o in outs if not isinstance(o, tuple) and o not in labs}
+            tree_ok = all(o[1] in labs for o in outs if isinstance(o, tuple))
+            reads = 0
+            for t in st:
+                stack = [x for x in self.flat(t) if isinstance(x, X)]
+                while stack:
+                    x = stack.pop()
+                    if is_s(x, so):
+                        reads += 1
+                    stack.extend(a for a in x.a if isinstance(a, X))
+            outside = any(t[0] in ('goto', 'if') and t[-1] in labs and not (i < k < j)
+                          for k, t in enumerate(st))
+            if len(dflt) != 1 or not tree_ok or reads != ifs or outside or not cases \
+                    or any(c[1] in labs for c in cases):
+                i += 1
+                continue
+            st[i:j] = [('switch', s0[2], cases, dflt.pop())]
+            self.switch_slots = getattr(self, 'switch_slots', set()) | {so}
+            i += 1
 
     def wcopy_at(self, ins, j):
         """`lwz r0,a+k(rS); stw r0,b+k(rD)` for k = 0, 4, ..., with rS not
@@ -1090,6 +1199,9 @@ class Writer:
                 8: 'long long' if s else 'u64'}[w]
 
     def lv(self, x):
+        if x.k == 'slot' and x.a[0] in self.lf.larr and self.merged.get(x.a[0]) not in (None, x.a[0]):
+            b = self.merged[x.a[0]]
+            return f'l{b}.f_{x.a[0] - b}[0]'
         if x.k == 'slot' and x.a[0] in self.lf.larr:
             return f'l{x.a[0]}{".a" if self.ch_g(f"W{x.a[0]}", 2) == 0 else ""}[0]'
         if x.k == 'slot':
@@ -1123,6 +1235,9 @@ class Writer:
             so, i, scale = x.a
             if self.lf.facts[('slot', so)]['w'] != scale:
                 raise Fail('local array indexed with another stride')
+            b = self.merged.get(so)
+            if b not in (None, so):
+                return f'l{b}.f_{so - b}[{self.ex(i)}]'
             return f'l{so}{".a" if self.ch_g(f"W{so}", 2) == 0 else ""}[{self.ex(i)}]'
         if x.k == 'idx':
             p, i, scale, off = x.a
@@ -1187,6 +1302,17 @@ class Writer:
         if k == 'rot':
             v, n = self.ex(x.a[0]), x.a[1].a[0]
             return f'(({v} << {n}) | ({v} >> {32 - n}))'
+        if k == 'tern':
+            (op, a, b, signed), y, z = x.a
+            if op == 'bool':
+                c = self.ex(a)
+            elif b.k == 'const' and b.a[0] == 0 and op in ('==', '!=') and a.k == 'cast' and a.a[0] == 'u8':
+                c = self.ex(a.a[1])
+                if op == '==':
+                    y, z = z, y
+            else:
+                c = f'{self.ex(a)} {op} {self.ex(b)}'
+            return f'(({c}) ? {self.ex(y)} : {self.ex(z)})'
         if k == 'post':
             return f'{self.lv(x.a[0])}{"++" if x.a[1] > 0 else "--"}'
         if k == 'bool':
@@ -1202,6 +1328,16 @@ class Writer:
             sid = self.lf.facts.canon(self.lf.sid(p))
             self.structs[sid].setdefault(off, 'u8')
             return f'&{self.ex(p)}->f_{off}'
+        if k == '+' and x.a[1].k == 'const' and x.a[0].k in ('load', 'call') and self.is_ptrval(x.a[0]):
+            p, off = x.a[0], x.a[1].a[0]
+            key = self.lf.key(p.a[0]) if p.k == 'load' else ('ret', p.a[0])
+            f = self.lf.facts.get(key)
+            if f and f.get('idxd'):
+                et = self.ctype(('arr', self.lf.facts.canon(key), 0))
+                w = {'u8': 1, 's8': 1, 'u16': 2, 's16': 2, 'u64': 8, 'long long': 8, 'double': 8}.get(et, 4)
+                if off % w == 0:
+                    return f'({self.ex(p)} + {off // w})'
+            return f'((u8*){self.ex(p)} + {off})'
         if k == '+' and x.a[1].k == 'const' and x.a[0].k == 'addr':
             return f'((u8*){self.ex(x.a[0])} + {self.ex(x.a[1])})'
         if k == '<<' and self.narrow_load(x.a[0]):
@@ -1296,8 +1432,8 @@ class Writer:
         or the return-value slot, are members of one struct (a choice)."""
         lf = self.lf
         self.merged = {}
-        slots = sorted({k[1] for k in lf.facts.raw if k[0] == 'slot' and k[1] != lf.ret_slot})
-        stops = {o for o in slots if lf.facts[('slot', o)]['addr']}
+        slots = sorted({k[1] for k in lf.facts.raw if k[0] == 'slot' and k[1] != lf.ret_slot and k[1] not in getattr(lf, 'switch_slots', ()) and k[1] not in lf.temp_slots})
+        stops = {o for o in slots if lf.facts[('slot', o)]['addr'] and (o not in lf.larr or not self.ch_g(f'MA{o}', 2))}
         stops |= {lf.ret_slot} if lf.ret_slot is not None else set()
         for o in slots:
             if not lf.facts[('slot', o)]['addr'] or o in lf.larr:
@@ -1367,7 +1503,7 @@ class Writer:
                 body.append(f'    __builtin_memset({dest}, 0, {end - start});')
             elif s[0] == 'vzero':
                 _, so, n = s
-                body.append(f'    __builtin_memset(l{so}, 0, {n});')
+                body.append(f'    __builtin_memset(&l{so}, 0, {n});')
             elif s[0] == 'copy':
                 _, d, sx, n = s
                 c = self.ch('cpy', 5 if n % 4 == 0 else 4)
@@ -1464,7 +1600,7 @@ class Writer:
         rt = {'u': 'u32', 's': 'int', 'w': 'u32', 'f': 'float', None: 'void'}[lf.ret_kind]
         out.append(f'{rt} fn_{lf.address:08x}({", ".join(params) or "void"})')
         out.append('{')
-        slots = sorted({k[1] for k in lf.facts.raw if k[0] == 'slot' and k[1] != lf.ret_slot}, reverse=True)
+        slots = sorted({k[1] for k in lf.facts.raw if k[0] == 'slot' and k[1] != lf.ret_slot and k[1] not in getattr(lf, 'switch_slots', ()) and k[1] not in lf.temp_slots}, reverse=True)
         bounds = sorted(set(slots) | ({lf.ret_slot} if lf.ret_slot is not None else set()) | {lf.frame - 16})
         outer, inner = [], []
         for off in slots:
@@ -1473,11 +1609,11 @@ class Writer:
                 if self.merged[off] != off:
                     continue
                 top = min(b for b in bounds if b > max(m for m, b2 in self.merged.items() if b2 == off))
-                fields = {m - off: self.ctype(('slot', m)) for m, b2 in self.merged.items() if b2 == off
-                          and lf.facts[('slot', m)]['w']}
+                fields = {m - off: self.ctype(('slot', m)) + ('@' if m in lf.larr else '')
+                          for m, b2 in self.merged.items() if b2 == off and lf.facts[('slot', m)]['w']}
                 if 0 not in fields:
                     fields[0] = 'u8'
-                text = self.struct_text(f'L{off}', fields, top - off)
+                text = self.struct_text(f'L{off}', fields, None if self.ch_g(f'Z{off}', 2) else top - off)
                 decl = '    ' + text.replace('\n', ' ').replace('};', f'}} l{off};')
                 if off in self.wlocals:
                     decl = f'    struct W{self.wlocals[off]} l{off};'
@@ -1525,9 +1661,13 @@ class Writer:
             outer = outer[::-1]
         if len(outer) > 1:
             k = self.ch_g('F', len(outer))       # declare this one first
+            if k >= len(outer):
+                raise Fail('choice out of range')
             if k:
                 outer = [outer[k]] + outer[:k] + outer[k + 1:]
             k = self.ch_g('B', len(outer))       # or last
+            if k > len(outer):
+                raise Fail('choice out of range')
             if k:
                 outer = outer[:k - 1] + outer[k:] + [outer[k - 1]]
         out.extend(outer)
@@ -1573,7 +1713,7 @@ def lift_text(lf, choices=None):
     return w2.write(), w2.points
 
 
-def search(lfs, rounds=6, pairs=True):
+def search(lfs, rounds=10, pairs=True):
     """Greedy search over the writers' choice points: {address: (text, percent, exact)}."""
     import shutil
     cur = {a: {} for a in lfs}

@@ -1,0 +1,91 @@
+typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef short s16;
+typedef unsigned int u32; typedef unsigned long long u64;
+struct S19;
+struct S7;
+struct S19 {
+    struct S7* f_0;
+    char _p4[4];
+    u8 f_8;
+    char _p9[127];
+    u8 f_136;
+    char _p137[127];
+    u8 f_264;
+    char _p265[127];
+    u8 f_392;
+};
+struct S7 {
+    struct S7* f_0;
+    struct S7* f_4;
+    u32 f_8;
+    u32 f_12;
+    u32 f_16;
+    u32 f_20;
+    u32 f_24;
+    u32 f_28;
+    u32 f_32;
+    u32 f_36;
+    u32 f_40;
+    u32 f_44;
+    u32 f_48;
+};
+struct SG10724 {
+    struct S19* f_0;
+};
+extern struct SG10724 G10724;
+void fn_00a18a58(u32, void*);
+struct S7* fn_00a3eed0(u32);
+void fn_00a3fdbc(void*, int);
+u32 fn_00a18280(u32 a0, u32 a1)
+{
+    struct S7* l116;
+    struct S7* l112;
+    l112 = fn_00a3eed0(a0);
+    if (l112 == 0) goto L_a182d8;
+    return 0;
+L_a182d8:;
+    fn_00a3fdbc(&l116, 52);
+    l112 = l116;
+    __builtin_memset(l112, 0, 52);
+    if (l112 != 0) goto L_a18380;
+    return -1;
+L_a18380:;
+    l112->f_16 = a0;
+    l112->f_20 = a1;
+    l112->f_24 = 0;
+    if (G10724.f_0->f_0 == 0) goto L_a18408;
+    l112->f_0 = G10724.f_0->f_0->f_0;
+    l112->f_0->f_4 = l112;
+    goto L_a1841c;
+L_a18408:;
+    G10724.f_0->f_0 = l112;
+L_a1841c:;
+    G10724.f_0->f_0->f_0 = l112;
+    l112->f_4 = G10724.f_0->f_0;
+    switch ((a0 & 0xc0000000)) {
+    case 1073741824: goto L_a184b4;
+    case 0: goto L_a1852c;
+    case 2147483648: goto L_a184f0;
+    case 3221225472: goto L_a18568;
+    default: goto L_a185a4;
+    }
+L_a184b4:;
+    l112->f_28 = 1536;
+    fn_00a18a58(a0, &G10724.f_0->f_392);
+    goto L_a185b0;
+L_a184f0:;
+    l112->f_28 = 1;
+    fn_00a18a58(a0, &G10724.f_0->f_8);
+    goto L_a185b0;
+L_a1852c:;
+    l112->f_28 = 1536;
+    fn_00a18a58(a0, &G10724.f_0->f_136);
+    goto L_a185b0;
+L_a18568:;
+    l112->f_28 = 1536;
+    fn_00a18a58(a0, &G10724.f_0->f_264);
+    goto L_a185b0;
+L_a185a4:;
+    return -1;
+L_a185b0:;
+    return 0;
+}

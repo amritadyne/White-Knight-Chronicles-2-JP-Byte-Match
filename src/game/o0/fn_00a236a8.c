@@ -120,5 +120,5 @@ void fn_00a236a8(struct S0* a0, u32 a1)
     a0->f_4 = (a0->f_4 + l120);
     a0->f_8 = (a0->f_8 + l116);
     a0->f_12 = (a0->f_12 + l112);
-    __builtin_memset(l128, 0, 64);
+    __builtin_memset(&l128, 0, 64);
 }

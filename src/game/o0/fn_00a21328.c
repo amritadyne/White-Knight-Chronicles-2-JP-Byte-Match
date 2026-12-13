@@ -6,5 +6,5 @@ void* memcpy(void*, const void*, unsigned int);
 void fn_00a21328(void* a0)
 {
     memcpy(a0, G10628, 96);
-    fn_00a21ae4((a0 + 84));
+    fn_00a21ae4(((u8*)a0 + 84));
 }

@@ -48,7 +48,7 @@ u32 fn_00a3ee88(void*);
 struct S2* fn_00a3eed0(u32);
 void fn_00a3fdbc(void*, int);
 void* memcpy(void*, const void*, unsigned int);
-u32 fn_00a18a58(u32 a0, u32 a1)
+u32 fn_00a18a58(u32 a0, void* a1)
 {
     struct S2* l116;
     u32 l112;
@@ -58,7 +58,7 @@ u32 fn_00a18a58(u32 a0, u32 a1)
     return -1;
 L_a18ab8:;
     if (fn_00a3ee88(a1) != 0) goto L_a18afc;
-    if (fn_00a3ee88((a1 + 64)) == 0) goto L_a18c48;
+    if (fn_00a3ee88(((u8*)a1 + 64)) == 0) goto L_a18c48;
 L_a18afc:;
     if (l116->f_32 == 0) goto L_a18ba0;
     __builtin_memset(l116->f_32, 0, 64);
@@ -73,8 +73,8 @@ L_a18c78:;
     if (l116->f_36 != 0) goto L_a18ca8;
     fn_00a3fdbc(&l116->f_36, 64);
 L_a18ca8:;
-    memcpy(l116->f_32, a1, l112);
-    memcpy(l116->f_36, (a1 + 64), l112);
+    memcpy(l116->f_32, (u8*)(a1), l112);
+    memcpy(l116->f_36, ((u8*)a1 + 64), l112);
 L_a18d24:;
     return 0;
 }
