@@ -329,6 +329,10 @@ class Lifter:
                 self.emit(('label', a))
                 self.r = {}
                 self.fr = {}
+            sw = self.switch_at(ins, j)
+            if sw:
+                j = sw
+                continue
             self.step(a, m, o, ins, j)
             j += 1
         if self.ret_slot is not None:
@@ -355,6 +359,34 @@ class Lifter:
             else:
                 self.flush_call()
         return self
+
+    def switch_at(self, ins, j):
+        """`stw rV,S(r31)` then compares of S with constants and a branch to the
+        default: a switch, S being GCC's copy of the value. Returns the index
+        after it."""
+        a, m, o = ins[j]
+        if m != 'stw' or not o[1].endswith('(r31)'):
+            return None
+        slot = o[1]
+        k = j + 1
+        cases = []
+        while k + 2 < len(ins) and ins[k][1] == 'lwz' and ins[k][2][1] == slot and ins[k + 1][1] == 'cmpwi' \
+                and ins[k + 1][2][1] == ins[k][2][0] and ins[k + 2][1] == 'beq' and ins[k + 1][0] not in self.labels \
+                and ins[k][0] not in self.labels:
+            cases.append((int(ins[k + 1][2][2], 0), int(ins[k + 2][2][1], 16)))
+            k += 3
+        if len(cases) < 1 or k >= len(ins) or ins[k][1] != 'b' or ins[k][0] in self.labels:
+            return None
+        # S must not be read anywhere else.
+        reads = sum(1 for x in ins if x[1] in LOADS and len(x[2]) > 1 and x[2][1] == slot)
+        if reads != len(cases):
+            return None
+        v = self.r.get(reg_of(o[0]))
+        if v is None:
+            raise Fail('switch value unknown')
+        self.emit(('switch', v, cases, int(ins[k][2][0], 16)))
+        self.r = {}
+        return k + 1
 
     def val(self, n):
         v = self.r.get(n)
@@ -493,6 +525,59 @@ class Lifter:
             else:
                 r[reg_of(o[0])] = X(op, x, y)
             return
+        if m in ('rlwinm', 'clrlwi', 'slwi', 'srwi', 'rotlwi'):
+            d, v = reg_of(o[0]), self.val(reg_of(o[1]))
+            if m == 'clrlwi':
+                sh, mb, me = 0, int(o[2]), 31
+            elif m == 'slwi':
+                n = int(o[2]); sh, mb, me = n, 0, 31 - n
+            elif m == 'srwi':
+                n = int(o[2]); sh, mb, me = 32 - n, n, 31
+            elif m == 'rotlwi':
+                raise Fail('rotate')
+            else:
+                sh, mb, me = int(o[2]), int(o[3]), int(o[4])
+            if sh == 0 and me == 31 and mb in (24, 16) and self.narrow(v) == 32 - mb:
+                r[d] = X('prom', v)                  # u8/u16 promoted to int: implicit
+                return
+            if sh == 0 and me == 31 and mb in (24, 16):
+                r[d] = X('cast', 'u8' if mb == 24 else 'u16', v)
+                return
+            if mb <= me:
+                mask = ((1 << (32 - mb)) - 1) ^ ((1 << (31 - me)) - 1)
+            else:
+                raise Fail('rlwinm wrapping mask')
+            if sh == 0:
+                r[d] = X('&', v, const(mask))
+            elif mb == 0 and me == 31 - sh:
+                r[d] = X('<<', v, const(sh))
+            elif me == 31 and mb == 32 - sh:
+                r[d] = X('>>u', v, const(32 - sh))
+            elif me == 31 - sh:
+                r[d] = X('&', X('<<', v, const(sh)), const(mask))
+            else:
+                raise Fail('rlwinm rotate')
+            return
+        if m == 'srawi':
+            r[reg_of(o[0])] = X('>>s', self.val(reg_of(o[1])), const(int(o[2])))
+            return
+        if m == 'subfic':
+            r[reg_of(o[0])] = X('-', const(int(o[2], 0)), self.val(reg_of(o[1])))
+            return
+        if m in ('ori', 'oris', 'xori', 'xoris', 'andi.', 'andis.', 'addis'):
+            v = self.val(reg_of(o[1]))
+            k = int(o[2], 0)
+            if m.endswith('s') or m.endswith('s.'):
+                k = (k << 16) & 0xffffffff
+            op = {'o': '|', 'x': '^', 'a': '&'}[m[0]] if not m.startswith('addis') else '+'
+            if m == 'addis':
+                if v.k == 'toc':
+                    raise Fail('addis of the toc')
+            if v.k == 'const' and op == '|':
+                r[reg_of(o[0])] = const(v.a[0] | k)
+                return
+            r[reg_of(o[0])] = X(op, v, const(k))
+            return
         if m == 'neg':
             r[reg_of(o[0])] = X('neg', self.val(reg_of(o[1])))
             return
@@ -544,6 +629,12 @@ class Lifter:
             return
         raise Fail(f'instruction {m}')
 
+    def narrow(self, v):
+        """Bits of a value loaded from a byte or halfword."""
+        if v.k == 'load' and v.a[1] in (1, 2):
+            return 8 * v.a[1]
+        return 32
+
     def slot_or_param(self, k):
         return k
 
@@ -560,6 +651,7 @@ class Writer:
         self.points = {}                     # choice tag: number of options
         self.si = 0                          # statement being rendered
         self.ai = 0
+        self.merged = {}
         self.structs = defaultdict(dict)     # sid: {off: ctype}
         self.globals = defaultdict(dict)     # toc: {off: ctype}
         self.decls = {}
@@ -570,6 +662,11 @@ class Writer:
         self.points[tag] = n
         return self.choices.get(tag, 0)
 
+    def ch_g(self, tag, n):
+        """A choice point for the whole function."""
+        self.points[tag] = n
+        return self.choices.get(tag, 0)
+
     def sname(self, sid):
         return f'S{self.lf.facts.canon(sid)}'
 
@@ -577,17 +674,32 @@ class Writer:
         f = self.lf.facts.get(key) or {'w': width, 'ptr': False, 'signed': 0, 'float': None}
         if f['ptr']:
             return f'struct {self.sname(key)}*'
-        if f.get('vptr'):
-            return 'void*'
         w = f['w'] or width or 4
         if f['float']:
             return 'float' if f['float'] == 4 else 'double'
+        alt = 0
+        if key in self.lf.facts and key[0] != 'ret':
+            tag = f'T{self.lf.facts.canon(key)}'
+            self.points[tag] = 3 if w == 4 else 2
+            alt = self.choices.get(tag, 0)
+        vptr = bool(f.get('vptr'))
+        if w == 4 and alt == 1:
+            vptr = not vptr
+        if vptr:
+            return 'void*'
         s = f['signed'] > 0
+        if alt == (2 if w == 4 else 1):
+            s = not s
         return {1: 's8' if s else 'u8', 2: 's16' if s else 'u16', 4: 'int' if s else 'u32',
                 8: 'long long' if s else 'u64'}[w]
 
     def lv(self, x):
         if x.k == 'slot':
+            b = self.merged.get(x.a[0])
+            if b is not None and b != x.a[0]:
+                return f'l{b}.f_{x.a[0] - b}'
+            if b is not None:
+                return f'l{b}.f_0' if self.lf.facts[('slot', b)]['w'] else f'l{b}'
             return f'l{x.a[0]}'
         if x.k == 'param':
             return f'a{x.a[0]}'
@@ -611,9 +723,13 @@ class Writer:
             return str(v)
         if k == 'load':
             return self.lv(x.a[0])
-        if k == 'zext' or k == 'sext':
+        if k == 'zext' or k == 'sext' or k == 'prom':
             return self.ex(x.a[0])
+        if k == 'cast':
+            return f'({x.a[0]})({self.ex(x.a[1])})'
         if k == 'addr':
+            if x.a[0].k == 'slot' and self.merged.get(x.a[0].a[0]) == x.a[0].a[0]:
+                return f'&l{x.a[0].a[0]}'
             return f'&{self.lv(x.a[0])}'
         if k == 'toc':
             self.globals[x.a[0]].setdefault(0, None)
@@ -632,7 +748,7 @@ class Writer:
         if k == '+' and x.a[1].k == 'const' and self.is_ptr(x.a[0]):
             p, off = x.a[0], x.a[1].a[0]
             sid = self.lf.facts.canon(self.lf.sid(p))
-            self.structs[sid].setdefault(off, 'u32')
+            self.structs[sid].setdefault(off, 'u8')
             return f'&{self.ex(p)}->f_{off}'
         if k in ('+', '-', '*', '&', '|', '^', '<<'):
             return f'({self.ex(x.a[0])} {k} {self.ex(x.a[1])})'
@@ -664,6 +780,10 @@ class Writer:
             if inner.k == 'zext':
                 kind = 'p2'
                 inner = inner.a[0]
+                if name in ('memcpy', 'memset') and i < (2 if name == 'memcpy' else 1) and inner.k == 'load':
+                    f = self.lf.facts[self.lf.key(inner.a[0])]
+                    if not f['ptr']:
+                        f['vptr'] = True
             elif inner.k == 'load' and self.lf.facts[self.lf.key(inner.a[0])]['ptr'] or inner.k == 'addr' \
                     or inner.k == 'toc':
                 kind = 'p'
@@ -680,8 +800,29 @@ class Writer:
         sig[i] = 'w'
         return self.ex(a)
 
+    def plan_locals(self):
+        """Slots after an address-taken slot, up to the next address-taken slot
+        or the return-value slot, are members of one struct (a choice)."""
+        lf = self.lf
+        self.merged = {}
+        slots = sorted({k[1] for k in lf.facts.raw if k[0] == 'slot' and k[1] != lf.ret_slot})
+        stops = {o for o in slots if lf.facts[('slot', o)]['addr']}
+        stops |= {lf.ret_slot} if lf.ret_slot is not None else set()
+        for o in slots:
+            if not lf.facts[('slot', o)]['addr']:
+                continue
+            members = [m for m in slots if m > o and all(not (o < st <= m) for st in stops)]
+            tag = f'M{o}'
+            self.points[tag] = 2
+            if self.choices.get(tag, 0) == 1 or not members:
+                continue
+            self.merged[o] = o
+            for m in members:
+                self.merged[m] = o
+
     def write(self):
         lf = self.lf
+        self.plan_locals()
         body = []
         for si, s in enumerate(lf.stmts):
             self.si = si
@@ -696,6 +837,13 @@ class Writer:
                     x, y = y, x
                     op = {'<': '>', '>': '<', '<=': '>=', '>=': '<='}.get(op, op)
                 body.append(f'    if ({self.ex(x)} {op} {self.ex(y)}) goto L_{s[2]:x};')
+            elif s[0] == 'switch':
+                _, v, cases, dflt = s
+                body.append(f'    switch ({self.ex(v)}) {{')
+                for kv, t in cases:
+                    body.append(f'    case {kv}: goto L_{t:x};')
+                body.append(f'    default: goto L_{dflt:x};')
+                body.append('    }')
             elif s[0] == 'assign':
                 body.append(f'    {self.lv(s[1])} = {self.ex(s[2])};')
             elif s[0] == 'expr':
@@ -743,20 +891,52 @@ class Writer:
         out.append(f'{rt} fn_{lf.address:08x}({", ".join(params) or "void"})')
         out.append('{')
         slots = sorted({k[1] for k in lf.facts.raw if k[0] == 'slot' and k[1] != lf.ret_slot}, reverse=True)
-        top = lf.frame - 8
+        bounds = sorted(set(slots) | ({lf.ret_slot} if lf.ret_slot is not None else set()) | {lf.frame - 16})
+        outer, inner = [], []
         for off in slots:
             f = lf.facts[('slot', off)]
+            if off in self.merged:
+                if self.merged[off] != off:
+                    continue
+                top = min(b for b in bounds if b > max(m for m, b2 in self.merged.items() if b2 == off))
+                fields = {m - off: self.ctype(('slot', m)) for m, b2 in self.merged.items() if b2 == off
+                          and lf.facts[('slot', m)]['w']}
+                if 0 not in fields:
+                    fields[0] = 'u8'
+                text = self.struct_text(f'L{off}', fields, top - off)
+                decl = '    ' + text.replace('\n', ' ').replace('};', f'}} l{off};')
+                (inner if lf.ret_slot is not None and off > lf.ret_slot else outer).append(decl)
+                continue
+            top = min(b for b in bounds if b > off)
             if f['w'] is None:
-                size = max(8, (top - off) // 16 * 16)
-                out.append(f'    u64 l{off}[{max(size // 8, 1)}];')
+                size = max(4, top - off)
+                if top == lf.frame - 16:
+                    z = self.ch_g(f'Z{off}', 3)
+                    if z == 1:
+                        size = max(4, size // 16 * 16)
+                    elif z == 2:
+                        size = 1 << (size.bit_length() - 1)
+                decl = (f'    struct {{ u32 w[{size // 4}]; }} l{off};' if size % 4 == 0
+                        else f'    struct {{ u8 b[{size}]; }} l{off};')
             else:
-                out.append(f'    {self.ctype(("slot", off))} l{off};')
-            top = off
+                decl = f'    {self.ctype(("slot", off))} l{off};'
+            # Variables above the return-value slot were allocated after it:
+            # they are in a block of their own.
+            (inner if lf.ret_slot is not None and off > lf.ret_slot else outer).append(decl)
+        if self.ch_g('O', 2):
+            big = [d for d in outer if d.lstrip().startswith('struct')]
+            rest = [d for d in outer if not d.lstrip().startswith('struct')]
+            outer = big[::-1] + rest
+        out.extend(outer)
+        if inner:
+            out.append('  {')
+            out.extend(inner)
+            body.append('  }')
         out.extend(body)
         out.append('}')
         return '\n'.join(out) + '\n'
 
-    def struct_text(self, name, fields):
+    def struct_text(self, name, fields, size=None):
         lines = [f'struct {name} {{']
         pos = 0
         sizes = {'u8': 1, 's8': 1, 'u16': 2, 's16': 2, 'u32': 4, 'int': 4, 'float': 4, 'u64': 8,
@@ -769,6 +949,8 @@ class Writer:
                 lines.append(f'    char _p{pos}[{off - pos}];')
             lines.append(f'    {t} f_{off};')
             pos = off + sizes.get(t, 4)
+        if size and size > pos:
+            lines.append(f'    char _p{pos}[{size - pos}];')
         lines.append('};')
         return '\n'.join(lines)
 

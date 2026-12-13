@@ -3,7 +3,7 @@ typedef unsigned int u32; typedef unsigned long long u64;
 struct S2;
 struct S2 {
     u32 f_0;
-    u32 f_4;
+    u8 f_4;
 };
 void fn_00a26e70(struct S2* a0, u32 a1)
 {

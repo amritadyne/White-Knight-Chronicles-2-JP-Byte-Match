@@ -3,9 +3,9 @@ typedef unsigned int u32; typedef unsigned long long u64;
 struct S4;
 struct S4 {
     char _p0[20];
-    u32 f_20;
-    u32 f_24;
-    u32 f_28;
+    void* f_20;
+    void* f_24;
+    void* f_28;
 };
 u32 fn_00a3eed0(u32);
 void* memset(void*, int, unsigned int);

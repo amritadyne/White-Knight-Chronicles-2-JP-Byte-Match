@@ -5,7 +5,7 @@ void fn_00a213a4(void*, u32, u32);
 void fn_00a21830(void*, u32, u32);
 void fn_00a1817c(u32 a0, u32 a1, u32 a2, u32 a3, u32 a4, u32 a5)
 {
-    u64 l112[12];
+    struct { u32 w[24]; } l112;
     fn_00a21328(&l112);
     if (a0 == 0) goto L_a18210;
     if (a1 == 0) goto L_a18210;
