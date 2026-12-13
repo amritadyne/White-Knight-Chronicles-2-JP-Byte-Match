@@ -5,3 +5,223 @@
 # Ported from the USA project with its override: fn_004b32e8 there matched
 # first with -fno-ivopts and has no natural -O2 form yet.
 src/usa/game/CPostEffectManager.cpp -O2 -fno-ivopts
+
+# Functions that match only with other flags (flag sweep of 2026-12-13,
+# tools/research/flag_sweep.py): one file each. Scattered over 141 units, so
+# mostly other flags standing in for a source form not yet found at -O2.
+src/game/flags/fn_0002d14c.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_000340b4.cpp -Os
+src/game/flags/fn_0003f970.cpp -Os
+src/game/flags/fn_0008667c.cpp -O1
+src/game/flags/fn_00088a80.cpp -Os
+src/game/flags/fn_0009802c.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00098060.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_000a5ef8.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_000e80ec.cpp -Os
+src/game/flags/fn_000f9f98.cpp -O1
+src/game/flags/fn_0011c6c0.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00165288.cpp -O1
+src/game/flags/fn_0016529c.cpp -O1
+src/game/flags/fn_001c36dc.cpp -Os
+src/game/flags/fn_001c7fe4.cpp -Os
+src/game/flags/fn_001df784.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_001dfb94.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_002de540.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_002e23d0.cpp -Os
+src/game/flags/fn_00310350.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_003113b0.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_0033d3e8.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_003d0cc4.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_0041eb68.cpp -Os
+src/game/flags/fn_00431ca8.cpp -Os
+src/game/flags/fn_00433980.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00446de4.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_0045e348.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00469eec.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_0046ba64.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_0048b990.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_0048e008.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00498860.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00498880.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_004988a0.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00498dec.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00498e0c.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_004a09cc.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_004a5af4.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_004a8aa8.cpp -Os
+src/game/flags/fn_004b7ac0.cpp -O1
+src/game/flags/fn_004b7bbc.cpp -O1
+src/game/flags/fn_004d4560.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_004d4598.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00523d94.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_0052555c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00526b80.cpp -Os
+src/game/flags/fn_00526ba4.cpp -Os
+src/game/flags/fn_0056f184.cpp -Os
+src/game/flags/fn_0056f1c8.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_0056fcf4.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_0056fe6c.cpp -Os
+src/game/flags/fn_00593b48.cpp -Os
+src/game/flags/fn_00593ec4.cpp -Os
+src/game/flags/fn_005c616c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_005c6190.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_005ca3fc.cpp -O2 -fno-ivopts
+src/game/flags/fn_00629a5c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_006635a0.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_006866c8.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_006a01d4.cpp -Os
+src/game/flags/fn_007bf7d0.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_007e5678.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_008341e0.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_008c165c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_008c5664.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00903610.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00905d90.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00908b90.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00909e2c.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_0090b554.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00910c40.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_009131cc.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_0091878c.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_0091b590.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_0091de54.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00921748.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00923c18.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_0095e784.cpp -O1
+src/game/flags/fn_009b04d4.cpp -O1
+src/game/flags/fn_009b04f0.cpp -O1
+src/game/flags/fn_009b050c.cpp -O1
+src/game/flags/fn_00a13b7c.cpp -Os
+src/game/flags/fn_00a14130.cpp -Os
+src/game/flags/fn_00a14188.cpp -Os
+src/game/flags/fn_00a2b7f0.cpp -Os
+src/game/flags/fn_00a3f560.cpp -Os
+src/game/flags/fn_00a3f6c4.cpp -Os
+src/game/flags/fn_00a79d60.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00a79da0.cpp -Os
+src/game/flags/fn_00a79e00.cpp -Os
+src/game/flags/fn_00ae0928.cpp -Os
+src/game/flags/fn_00ae8130.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00aff560.cpp -O3
+src/game/flags/fn_00b0df38.cpp -O3
+src/game/flags/fn_00b308e0.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00b37fac.cpp -Os
+src/game/flags/fn_00b5adc0.cpp -Os
+src/game/flags/fn_00b5c7dc.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00b63210.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00b6323c.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00b76e6c.cpp -O1
+src/game/flags/fn_00b76e84.cpp -O1
+src/game/flags/fn_00b886d0.cpp -O3
+src/game/flags/fn_00bce53c.cpp -Os
+src/game/flags/fn_00bce694.cpp -Os
+src/game/flags/fn_00bdd87c.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00bdd8ac.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00c8a2b8.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00c9ba5c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00c9f288.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00ca21e8.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00ca4ec0.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00ca927c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00ca9968.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00ca9b08.cpp -O3
+src/game/flags/fn_00cba750.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00cd9094.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00cda604.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00cdb060.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00cf22fc.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00d11770.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00d12864.cpp -O2 -fno-gcse
+src/game/flags/fn_00d168c8.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00d88dc4.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00d8b1a0.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00d8be4c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00d8d100.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00d8d1c0.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00d8d230.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00daf3e4.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00db1ea4.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00db2238.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00db9cd4.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00dbc1f8.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00de2a30.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00de4af4.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00de7040.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00de8f0c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00de8f7c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00de8fbc.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00e05d60.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00e2070c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00e22470.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00e5ccbc.cpp -O1
+src/game/flags/fn_00e73fb0.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00e74008.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00e753c4.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00e7541c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00e79fcc.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00e7a024.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00f3f23c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00f47be0.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00f47c58.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00f546f8.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00f54748.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00f56898.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00f57600.cpp -Os
+src/game/flags/fn_00f76f58.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00f76ff8.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00f7eb08.cpp -Os
+src/game/flags/fn_00f92f20.cpp -Os
+src/game/flags/fn_00f982f0.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00fcc9c8.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00fcca10.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00fcd908.cpp -O3
+src/game/flags/fn_00fcd98c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00fce4d0.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00fdde38.cpp -O1
+src/game/flags/fn_00fe2b6c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_0003fedc.cpp -O2 -fno-tree-sra
+src/game/flags/fn_00127868.cpp -O2 -fno-optimize-sibling-calls
+src/game/flags/fn_00129d10.cpp -O2 -fno-cse-follow-jumps
+src/game/flags/fn_001cf14c.cpp -O2 -fno-tree-dominator-opts
+src/game/flags/fn_00286574.cpp -O2 -fno-tree-ter
+src/game/flags/fn_002df518.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_00389f64.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_003c6490.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_003d8938.cpp -O2 -fno-crossjumping
+src/game/flags/fn_003d92bc.cpp -O2 -fno-crossjumping
+src/game/flags/fn_003d9bd8.cpp -O2 -fno-crossjumping
+src/game/flags/fn_00421c84.cpp -O2 -fno-tree-ter
+src/game/flags/fn_00437f80.cpp -O2 -fno-tree-ter
+src/game/flags/fn_004ab9e0.cpp -O2 -fno-tree-ter
+src/game/flags/fn_00559628.cpp -O2 -fno-tree-dominator-opts
+src/game/flags/fn_0056f63c.cpp -O2 -fno-tree-dominator-opts
+src/game/flags/fn_0060fc78.cpp -O2 -fno-tree-ter
+src/game/flags/fn_00639e70.cpp -O2 -fno-tree-ter
+src/game/flags/fn_006e5aa8.cpp -O2 -fno-if-conversion
+src/game/flags/fn_00836f70.cpp -O2 -fno-tree-ter
+src/game/flags/fn_0086e074.cpp -O2 -fno-tree-ter
+src/game/flags/fn_008b4c58.cpp -O2 -fno-tree-ter
+src/game/flags/fn_008d8f34.cpp -O2 -fno-strict-aliasing -fno-schedule-insns
+src/game/flags/fn_008d8f80.cpp -O2 -fno-strict-aliasing -fno-schedule-insns
+src/game/flags/fn_00a0113c.cpp -O2 -fno-tree-copyrename
+src/game/flags/fn_00a01190.cpp -O2 -fno-tree-copyrename
+src/game/flags/fn_00a011e0.cpp -O2 -fno-tree-copyrename
+src/game/flags/fn_00a01234.cpp -O2 -fno-tree-copyrename
+src/game/flags/fn_00a02018.cpp -O2 -fno-tree-copyrename
+src/game/flags/fn_00a042c4.cpp -O2 -fno-tree-pre
+src/game/flags/fn_00a30170.cpp -O2 -fno-tree-dominator-opts
+src/game/flags/fn_00a3fca8.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_00a44060.cpp -O2 -fno-tree-dominator-opts
+src/game/flags/fn_00a44684.cpp -O2 -fno-tree-ter
+src/game/flags/fn_00a49304.cpp -O2 -fno-tree-dominator-opts
+src/game/flags/fn_00a4a724.cpp -O2 -fno-tree-pre
+src/game/flags/fn_00ada244.cpp -O2 -fno-tree-copyrename
+src/game/flags/fn_00ae08d8.cpp -O2 -fno-tree-pre
+src/game/flags/fn_00ae1970.cpp -O2 -fno-optimize-sibling-calls
+src/game/flags/fn_00b2d40c.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_00b5c824.cpp -O2 -fno-tree-ter
+src/game/flags/fn_00b60adc.cpp -O2 -fno-tree-ter
+src/game/flags/fn_00b776d4.cpp -O2 -fno-if-conversion
+src/game/flags/fn_00b82594.cpp -O2 -fno-tree-dominator-opts
+src/game/flags/fn_00bce42c.cpp -O2 -fno-tree-pre
+src/game/flags/fn_00df30ec.cpp -Os -fno-strict-aliasing

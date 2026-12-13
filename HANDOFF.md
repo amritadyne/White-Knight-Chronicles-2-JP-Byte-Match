@@ -37,7 +37,38 @@ tools.
   (apply one form to a list of addresses, compile, count matches; with
   `FULLDECLS=1` the form returns whole declaration lists) and
   `tools/research/fails.py` (why each unmatched function fails to lift,
-  as a census) are the measuring tools.
+  as a census) are the measuring tools. Merged with the local session's
+  flag sweep (below): lift_all, port_usa, check give 24,908, nothing of
+  either lost. Do not run the whole \`permute_all.sh\` after a lifter
+  change that rewrites many texts (as the may-throw stubs do): on 4 cores
+  it found 200 new variants per near-miss, hours for 16,824 of them.
+  Permute only the changed functions (\`WKC2_PERM_ADDRS\`) and the new
+  forms (\`WKC2_PERM_ONLY\`), as above.
+- Local session, 2026-12-13 (evening, 16 threads), 24,588 -> 24,806
+  (+218, nothing lost):
+  - Flag sweep (`tools/research/flag_sweep.py LOG OUTDIR`): every
+    near-miss of an unpruned lift compiled with 9 other flag sets. 170
+    match only with other flags (`-fno-strict-aliasing` 64,
+    `-fno-schedule-insns` 52, `-Os` 33, `-O1` 14, `-O3` 5, `-fno-ivopts`
+    1, `-fno-gcse` 1; `-O0` none, as the -O0 functions do not lift yet).
+    Each is its own file `src/game/flags/fn_<address>.cpp` with a line in
+    config/flags.txt. They are scattered (141 unit/flag pairs), so they
+    are most likely other flags standing in for an -O2 source form not
+    found yet: replace a file with an -O2 form when one is found, and the
+    `-fno-schedule-insns` and `-fno-strict-aliasing` groups are a lead on
+    what GCC 4.1 does differently (statement order before scheduling;
+    type-based alias analysis keeping a load or store in place).
+  - Second sweep (`FLAGSETS="...;..."`, `SKIP=build/check.log`), 22 single
+    `-fno-` passes: 46 more (`-fno-tree-ter` 12, `-fno-tree-dominator-opts`
+    7, `-fno-tree-copyrename` 6, `-fno-reorder-blocks` 5, `-fno-tree-pre`
+    4, `-fno-crossjumping` 3, others 1-2). `-fno-tree-ter` means GCC moved
+    an expression next to its single use; the -O2 form is likely a
+    temporary written where the original computes it.
+  - Deep permute: permute.py with its limits raised about 4x (MAX_WORDS
+    320, MAX_VARIANTS 5040, MAX_EXTRAS 600, MAX_COMPOSITES 160) on the
+    1,476 near-misses at 50%+: 278,273 new variants in 8 minutes, 2 match
+    (moved to src/game). The limits are not what holds the near-misses
+    back.
 - Cloud session, 2026-12-13 (late night): job 4 cycled. `tools/lift.py`
   is now the measured `tools/research/lift_job4.py` (by-value structs,
   while loops with called tests, float bits, function-pointer tables,
@@ -308,7 +339,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **24,692 of 51,929 functions** (8.22% of code, 873 of 4,662
+- Matched: **24,908 of 51,929 functions** (8.36% of code, 881 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
