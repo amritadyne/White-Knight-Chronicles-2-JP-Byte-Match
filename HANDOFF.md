@@ -48,7 +48,8 @@ tools.
     -O0 and a lifter mode that keeps stack slots as locals.
 
 - Research round, 2026-12-13 (cloud session, 4 cores; 22,508 -> 22,562 ->
-  22,588 -> 22,635 -> 22,808, nothing lost):
+  22,588 -> 22,635 -> 22,808 -> 22,821, nothing
+  lost):
   - `permute.hoist_args` (+54): a call argument read from memory, held in a
     variable set before the assignments just before the call. GCC's combine
     pass will not merge a pointer argument's zero extension into its load
@@ -75,6 +76,20 @@ tools.
     that came from an unsigned integer zero-extends `this` once
     (`clrldi r3,r3,32` before the vtable loads, fn_00f45ad8); as `int`
     GCC gives other code (88%). 260,526 variants of 15,967 near-misses.
+  - `permute.uint_composites` (+13): uint_params then one more
+    whole-function form; 274,544 variants with 4 reorders each
+    (`WKC2_PERM_ONLY_ORDERS=4`). Small: most uint_params functions needed
+    nothing else.
+  - Looked at, not solved: the 68-byte `fn_000fde80` callers that store
+    a parameter into the local before the call (`fn_0014383c`): hoisting
+    the argument gives the clrldi but loads into r0 (a0 still live in r3);
+    volatile fields and `&a0` do not reproduce it. `fn_00c4cf6c` (group
+    "lacks mr"): 86% with uint_params, only the prologue's `std r0` is
+    placed later. `fn_006accb4`: returns `&a0->f_3b70` unextended after a
+    vector store; void, u64, long long and reference returns do not match.
+    `fn_008f90e8` (group "extra mr"): fewer arguments to the library
+    trampoline give 57%; the argument setup is scheduled before mflr in the
+    original.
   - `WKC2_PERM_ONLY=<form>[,<form>]` restricts `permute.py` to the named
     forms and their reorders. A fresh checkout has no
     `build/perm_tried.txt`, so the full form set would recompile millions of
@@ -87,7 +102,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,808 of 51,929 functions** (6.90% of code, 818 of 4,662
+- Matched: **22,821 of 51,929 functions** (6.91% of code, 818 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

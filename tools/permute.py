@@ -37,6 +37,7 @@ MAX_VARIANTS = 720      # orders tried per function (every order of a run of 6)
 MAX_EXTRAS = 150        # other forms (and a few orders of each) per function
 CHUNK = 400             # functions whose variants are compiled together
 MAX_COMPOSITES = 40     # pairs of whole-function transforms per function
+ONLY_ORDERS = int(os.environ.get('WKC2_PERM_ONLY_ORDERS', '24'))   # reorders of each form with WKC2_PERM_ONLY
 DECL_FORMS = {'float_zeros'}                     # forms taking (decls, code), returning [(decls, code)]
 ONLY = [n for n in os.environ.get('WKC2_PERM_ONLY', '').split(',') if n]   # restrict to these forms
 ASSIGN = re.compile(r'^(\s+)(?!return\b)[^\s].* = .*;$')
@@ -202,6 +203,24 @@ def uint_params(code):
     zero-extends `this` once for a virtual call through it, where an int
     gives other code (fn_00f45ad8, 88% as int)."""
     return int_params(code, 'unsigned')
+
+
+def uint_composites(code, limit=16):
+    """uint_params followed by one other whole-function form (void,
+    struct return, merged ifs, flipped tail, pointer tests, flips, swaps,
+    hoisted loads and arguments, store flags, return types): uint_params
+    alone matched 173, and a function may need a second change too."""
+    others = [lambda c: [voided(c)], lambda c: [struct_return(c)], merge_ors, lambda c: tail_flips(c)[-1:],
+              lambda c: pointer_tests(c)[-1:], lambda c: flips(c)[:2], lambda c: swaps(c)[:2], hoist_loads,
+              lambda c: hoist_args(c, 2), store_flags, return_types, memsets, lambda c: inline_helpers(c)[-1:]]
+    out = []
+    for first in uint_params(code):
+        for g in others:
+            try:
+                out += [v for v in g(first) if v and v != first]
+            except (IndexError, AttributeError, ValueError):
+                continue
+    return list(dict.fromkeys(out))[:limit]
 
 
 def int_params(code, ty='int'):
@@ -855,7 +874,7 @@ def composites(code):
     """Two whole-function transforms one after the other (a void version
     with int parameters, merged ifs with a flipped tail, ...): the single
     transforms are tried already, but a function may need two."""
-    single = [lambda c: [voided(c)], lambda c: [struct_return(c)], lambda c: int_params(c)[-1:],
+    single = [lambda c: [voided(c)], lambda c: [struct_return(c)], lambda c: int_params(c)[-1:], lambda c: uint_params(c)[-1:],
               merge_ors, lambda c: tail_flips(c)[-1:], memsets, lambda c: pointer_tests(c)[-1:],
               lambda c: inline_helpers(c)[-1:], lambda c: flips(c)[:2], lambda c: swaps(c)[:2], hoist_loads, lambda c: hoist_args(c, 2),
               store_flags, switch_types, return_types, branch_returns, wide_ops, xor_compares]
@@ -881,7 +900,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + hoist_args(code) + uint_params(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + hoist_args(code) + uint_params(code) + uint_composites(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
@@ -1477,7 +1496,7 @@ def _forms(item):
         # src/perm like any other; a full run later tries the rest.
         firsts = [(decls, v) for name in ONLY if name not in DECL_FORMS for v in globals()[name](code)]
         firsts += [dv for name in ONLY if name in DECL_FORMS for dv in globals()[name](decls, code)]
-        forms = [(d, v, calls) for d, f in firsts for v in [f] + ([] if big else reorders(f)[:24])]
+        forms = [(d, v, calls) for d, f in firsts for v in [f] + ([] if big else reorders(f)[:ONLY_ORDERS])]
         return address, calls, forms
     forms = [(decls, v, calls) for v in (cheap_variants(code) if big else variants(code))]
     # Results nothing reads dropped and their callees void (unread_results),
