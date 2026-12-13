@@ -4,6 +4,28 @@
 
 extern "C" {
 
+void wkc2_may_throw(void);
+static void __attribute__((noinline)) stub_008c3f58(void* p0) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0)); }
+
+struct unk_008c4c34_a0 {
+    void* f_0;
+    char pad_4[32];
+    u32 f_24;
+    char pad_28[140];
+    u32 f_b4;
+};
+extern char g_008c4c34_0[];
+extern char g_008c4c34_1[];
+struct guard_008c4c34 { void* p; ~guard_008c4c34() { if (p) { FIELD(void*, p, 0) = (void*)(g_008c4c34_1); } } };
+void fn_008c4c34(unk_008c4c34_a0* a0) {
+    guard_008c4c34 _g;
+    _g.p = (void*)(a0);
+    a0->f_0 = (void*)(g_008c4c34_0);
+    a0->f_b4 = (u32)((u32)(a0->f_b4) & 0x7fffffff);
+    a0->f_24 = (u32)(0);
+    stub_008c3f58((void*)(a0));
+    _g.p = 0;
+}
 
 struct unk_008c4c8c_a0 {
     char pad_0[4];

@@ -4,11 +4,14 @@
 
 extern "C" {
 
+void wkc2_may_throw(void);
 void fn_002d7048(void*);
 void fn_00c1ba98(void*, void*, void*, void*);
 void fn_00c1bb74(void*, void*, void*, void*);
 void* fn_00c1bc50(void*);
 void* fn_00c1be84(void*);
+void fn_00c1c0a4(int);
+void fn_00c1c134(int);
 
 struct unk_00c1bd10_a0_10;
 struct unk_00c1bd10_a0_14;
@@ -82,6 +85,18 @@ void* fn_00c1bf3c(unk_00c1bf3c_a0* a0) {
     a0->f_1c = (u32)(a0->f_14->f_0->f_0);
     t0 = fn_00c1be84((void*)(a0));
     return (void*)(t0);
+}
+
+struct guard_00c1c108 { guard_00c1c108() {} ~guard_00c1c108() {} };
+void fn_00c1c108(int a0) {
+    guard_00c1c108 _g;
+    fn_00c1c0a4((int)(a0));
+}
+
+struct guard_00c1c198 { guard_00c1c198() {} ~guard_00c1c198() {} };
+void fn_00c1c198(int a0) {
+    guard_00c1c198 _g;
+    fn_00c1c134((int)(a0));
 }
 
 struct unk_00c1c1c4_a1_0;

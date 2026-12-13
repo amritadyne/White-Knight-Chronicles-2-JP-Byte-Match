@@ -4,8 +4,9 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_009a5828(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
-static void* __attribute__((noinline)) stub_009a5ce4(int p0, void* p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+void wkc2_may_throw(void);
+static void __attribute__((noinline)) stub_009a5828(void* p0) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0)); }
+static void* __attribute__((noinline)) stub_009a5ce4(int p0, void* p1) { wkc2_may_throw(); void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 void fn_00b568e0(int, int, int);
 void fn_00b56e60(int);
 void* fn_00bcd3a0(int, int, int, int);

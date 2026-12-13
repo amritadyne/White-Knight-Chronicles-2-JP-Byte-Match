@@ -29,6 +29,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lift
+lift.GUARDS = False   # landing pads stay out of the lifted text: constructors and destructors are written here
 from check import compare, compile_all, reloc_masks
 from common import BUILD, ROOT, UNWIND_RESUME, Object, Original, load_functions, load_units
 from lift import OPD, arity_finder, file_text, short_name

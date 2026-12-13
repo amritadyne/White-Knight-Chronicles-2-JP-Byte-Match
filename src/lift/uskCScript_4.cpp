@@ -4,6 +4,10 @@
 
 extern "C" {
 
+struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
+void wkc2_may_throw(void);
+void fn_0002b8ec(bv_u320_u324_u328_s12, void*, int);
+static void __attribute__((noinline)) stub_0008f474(int p0) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0)); }
 void* fn_00bdb0f4_2(int, int);
 
 int fn_00bdb0f4(int a0, int a1) {
@@ -14,6 +18,11 @@ void* fn_00bdb104(int a0, int a1, int a2) {
     void* t0;
     t0 = fn_00bdb0f4_2((int)((int)(a0) + (int)(a1)), (int)(a2));
     return (void*)(t0);
+}
+
+void fn_00bdb138(void* a0, bv_u320_u324_u328_s12 a1, int a3) throw() {
+    stub_0008f474((int)(a3));
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
 }
 
 }

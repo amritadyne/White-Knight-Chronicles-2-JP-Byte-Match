@@ -4,8 +4,10 @@
 
 extern "C" {
 
+void wkc2_may_throw(void);
 int fn_00396070(void*, int, int, int);
 int fn_00691e30(u32, void*);
+static void __attribute__((noinline)) stub_00697950(void* p0) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0)); }
 
 struct unk_006978a4_a0_a0;
 struct unk_006978a4_a0_a0 {
@@ -26,6 +28,26 @@ void fn_006978a4(unk_006978a4_a0* a0, void* a1) {
         a0->f_88 = (u16)(7);
         t0 = fn_00691e30((u32)(a0->f_a0->f_10c4), (void*)(a1));
     }
+}
+
+struct unk_00697c18_a0 {
+    void* f_0;
+    char pad_4[36];
+    u32 f_28;
+    char pad_2c[116];
+    u32 f_a0;
+};
+extern char g_00697c18_0[];
+extern char g_00697c18_1[];
+struct guard_00697c18 { void* p; ~guard_00697c18() { if (p) { FIELD(void*, p, 0) = (void*)(g_00697c18_1); } } };
+void fn_00697c18(unk_00697c18_a0* a0) {
+    guard_00697c18 _g;
+    _g.p = (void*)(a0);
+    a0->f_0 = (void*)(g_00697c18_0);
+    a0->f_a0 = (u32)(0);
+    a0->f_28 = (u32)((((u32)((((u32)(a0->f_28) << 12) | ((u32)(a0->f_28) >> 20)) & 0x7fffffff) << 20) | ((u32)((((u32)(a0->f_28) << 12) | ((u32)(a0->f_28) >> 20)) & 0x7fffffff) >> 12)) & 0xffffffff);
+    stub_00697950((void*)(a0));
+    _g.p = 0;
 }
 
 struct unk_00698108_a0_a0;

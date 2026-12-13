@@ -25,6 +25,19 @@ tools.
 
 ## Current state
 
+- Cloud session, 2026-12-13 (late night, later): job 5 cycled. Landing pads
+  as guard objects and six permuter forms (below, "Job 5"). Unpruned lift
+  24,618 (24,554 with the job 4 lifter); permute.py on the 450 near-misses
+  whose lifted text changed plus the throw() functions: 20; the six new
+  forms alone (`WKC2_PERM_ONLY=bf_narrow,pointer_tests,char_params,narrowed_returns,split_locals,varargs`)
+  over every near-miss: 46; classgen 845; final 24,588 -> 24,692 (+104).
+  One function lost to the may-throw stubs (fn_001c80cc: throw(), its
+  local callee is a leaf) is written by hand in
+  `src/game/smeResMdlMeshAry_3.cpp`. `tools/research/measure_form.py`
+  (apply one form to a list of addresses, compile, count matches; with
+  `FULLDECLS=1` the form returns whole declaration lists) and
+  `tools/research/fails.py` (why each unmatched function fails to lift,
+  as a census) are the measuring tools.
 - Cloud session, 2026-12-13 (late night): job 4 cycled. `tools/lift.py`
   is now the measured `tools/research/lift_job4.py` (by-value structs,
   while loops with called tests, float bits, function-pointer tables,
@@ -138,6 +151,59 @@ tools.
       g(s, ...)`, fn_000478e0; `S8 s; s.a = x; s.b = y; f(a0, s);` with a
       static callee matches fn_00526b10 by hand) are the next step of the
       same feature.
+  - Job 5 (measured on the failures and near-misses of each kind with
+    tools/research/measure_form.py, then cycled):
+    - Exception landing pads as guard objects (`Lifter.guard_stores`,
+      `cleanup_guard`). A pad that only resumes unwinding (`bl
+      _Unwind_Resume` right after a return or a branch, nothing else)
+      is an empty cleanup: a local object with an empty constructor and
+      destructor (`guard_X _g;`). It also keeps GCC from tail-calling the
+      last call (fn_008c56c8). A pad of `lwz rT,TOC; stw rT,off(rHome)`
+      (rHome a copy of a parameter) restores a base vtable when a
+      constructor throws: a guard whose destructor does the stores unless
+      it was dismissed, `_g.p = a0;` at the start, `_g.p = 0;` before every
+      return (fn_00808768; GCC drops the dismissed path's stores). For the
+      cleanup to stay, the callee must be able to throw: local stubs in a
+      file with a guard (or with a throw() function) call an external
+      `wkc2_may_throw()`, otherwise GCC knows the stub cannot throw.
+      `lift.GUARDS = False` in classgen.py (it writes these itself).
+      Directly: 34 more matches on the 3,300 unmatched functions with a pad,
+      4 more of the throw() functions with local calls.
+    - Not done: pads that call a base destructor (`mr rS,r3; mr r3,rH; bl
+      D; nop; mr r3,rS`, 297 functions, constructors with a base whose
+      destructor is out of line). A guard with `if (p) D(p)` keeps the
+      null test (GCC 4.1 does not fold it on the EH edge), an `int on` flag
+      too; a placement-new with a tag `operator delete(void*, void*, tag*)`
+      that calls D gives the right pad shape (EH-only cleanup) but one
+      `clrldi` and a register swap more (fn_004a1e64). Classgen's domain.
+    - permute.py forms: `bf_narrow` (64-bit bit field stores of up to 32
+      bits through a struct whose field is `unsigned int`: GCC computes
+      the value in 32 bits, rlwinm instead of rldicl; fn_00344fd0, 5 of
+      73); `pointer_tests` (`(int)(v3) != (int)(X)` of a void* variable as
+      `v3 != (void*)(X)`, fn_00b82594, 1 of 305); `char_params` (an int
+      parameter used as a FIELD base declared `char*`, `a0 + K`: no
+      clrldi before the add, fn_00714868; 23 of 321);
+      `narrowed_returns` (a returned call result from a callee declared
+      long long while the function stays int: extsw after a bl instead of
+      a tail call, fn_00ae1970; 1 of 790); `split_locals` (the lifter's
+      local block `l` as one variable per referenced offset,
+      fn_0004db50 `short l0, l1; f(&l0, &l1)`; 10 of 2,312);
+      `varargs` (`l.f_0 = (char*)&l + K` is va_start: `int f(int a0, int
+      a1, ...) { __builtin_va_list ap; __builtin_va_start(ap, a1); ...`,
+      fn_00aca940; 6 of 28).
+    - Search loops over a record array that GCC lays out step-first
+      (`addi; cmplw; blt body; b out; step: addi; cmplw; ble out; body:`)
+      come from `R* e = a0->r + N; for (R* p = a0->r; p < e; p++) {...}`
+      with a0 typed as the struct holding the array (`&a0->r[N]`, an int
+      or void* base, or `p < a0->r + N` give other code; fn_00956528,
+      fn_00140d9c with `if (..) continue;` twice). Only 3 unmatched
+      functions have exactly this shape; not taught.
+    - Typed global arrays: an indexed load from a global with no clrldi
+      (`lwzx r3,r9,r0`) needs `extern u32 g[]`, not `extern char g[]`
+      with a cast (fn_005c3e20 to 87%; the index's u8 truncation still
+      differs).
+    - Varargs functions (std r(n+1)..r10 above the frame): 57 unmatched,
+      most with other locals as well.
   - Near-miss group 1 of `deltas.py` (one `mr` too many, 248 functions,
     86 of 88 bytes): a call through a function pointer read from a global
     (`((f*)(g->f_38))(...)`) got the global's address, left in r9, as an
@@ -242,7 +308,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **24,588 of 51,929 functions** (8.17% of code, 865 of 4,662
+- Matched: **24,692 of 51,929 functions** (8.22% of code, 873 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

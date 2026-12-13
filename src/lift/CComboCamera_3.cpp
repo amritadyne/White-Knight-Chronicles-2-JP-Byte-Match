@@ -5,7 +5,10 @@
 extern "C" {
 
 struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
+void wkc2_may_throw(void);
+void fn_0002b8ec_2(bv_u320_u324_u328_s12, void*, int);
 void fn_0002b8ec(bv_u320_u324_u328_s12, int, u32);
+static void __attribute__((noinline)) stub_00542310(int p0) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0)); }
 
 void fn_00c2dda0(int a0, bv_u320_u324_u328_s12 a1, int a3, int a4) throw() {
     fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (int)(a0), (u32)((u32)(a4) << 2));
@@ -21,6 +24,11 @@ void fn_00c2de90(int a0, bv_u320_u324_u328_s12 a1, int a3, int a4) throw() {
 
 void fn_00c2df08(int a0, bv_u320_u324_u328_s12 a1, int a3, int a4) throw() {
     fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (int)(a0), (u32)((u32)(a4) << 3));
+}
+
+void fn_00c2df80(void* a0, bv_u320_u324_u328_s12 a1, int a3) throw() {
+    stub_00542310((int)(a3));
+    fn_0002b8ec_2((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
 }
 
 }

@@ -4,9 +4,29 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_008e5bd0(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+void wkc2_may_throw(void);
+static int __attribute__((noinline)) stub_008e5bd0(void* p0, void* p1) { wkc2_may_throw(); int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+void fn_00bc8090(void*);
 void fn_00bc8110(void*, u32, int, int, int);
 void fn_00bcb3e0(u32);
+
+struct unk_008e6204_a0 {
+    void* f_0;
+    char pad_4[36];
+    u32 f_28;
+    u8 f_2c;
+};
+extern char g_008e6204_0[];
+extern char g_008e6204_1[];
+struct guard_008e6204 { void* p; ~guard_008e6204() { if (p) { FIELD(void*, p, 0) = (void*)(g_008e6204_1); } } };
+void fn_008e6204(unk_008e6204_a0* a0) {
+    guard_008e6204 _g;
+    _g.p = (void*)(a0);
+    a0->f_0 = (void*)(g_008e6204_0);
+    a0->f_28 = (u32)(0);
+    fn_00bc8090((void*)((&a0->f_2c)));
+    _g.p = 0;
+}
 
 struct unk_008e73e4_gm598c;
 struct unk_008e73e4_gm598c_0;

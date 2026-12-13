@@ -4,7 +4,8 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_009aa4c8(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+void wkc2_may_throw(void);
+static void __attribute__((noinline)) stub_009aa4c8(void* p0) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0)); }
 void* fn_00bcd3a0(int, int, int, int);
 
 struct unk_009aa680_a0 {

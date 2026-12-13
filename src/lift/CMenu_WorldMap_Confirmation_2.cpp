@@ -4,10 +4,62 @@
 
 extern "C" {
 
+void wkc2_may_throw(void);
+void fn_00046278(void*);
 void fn_00814828(u32, void*);
 void fn_00823874(u32, void*);
 void fn_00bc6770(void*, int);
 void fn_00bc7f60(u32, void*);
+
+struct unk_00815e38_a0 {
+    void* f_0;
+    char pad_4[36];
+    u32 f_28;
+    u8 f_2c;
+    char pad_2d[71];
+    u8 f_74;
+};
+extern char g_00815e38_0[];
+extern char g_00815e38_1[];
+struct guard_00815e38 { void* p; ~guard_00815e38() { if (p) { FIELD(void*, p, 0) = (void*)(g_00815e38_1); } } };
+void fn_00815e38(unk_00815e38_a0* a0) {
+    guard_00815e38 _g;
+    _g.p = (void*)(a0);
+    int v0;
+    a0->f_0 = (void*)(g_00815e38_0);
+    a0->f_28 = (u32)(0);
+    fn_00046278((void*)((&a0->f_2c)));
+    a0->f_74 = (u8)(1);
+    for (v0 = 0; v0 < 16; v0++) {
+        FIELD(u32, (char*)a0 + (int)(v0) * 4, 120) = (u32)(0);
+    }
+    _g.p = 0;
+}
+
+struct unk_00815ec8_a0 {
+    void* f_0;
+    char pad_4[36];
+    u32 f_28;
+    u8 f_2c;
+    char pad_2d[71];
+    u8 f_74;
+};
+extern char g_00815ec8_0[];
+extern char g_00815ec8_1[];
+struct guard_00815ec8 { void* p; ~guard_00815ec8() { if (p) { FIELD(void*, p, 0) = (void*)(g_00815ec8_1); } } };
+void fn_00815ec8(unk_00815ec8_a0* a0) {
+    guard_00815ec8 _g;
+    _g.p = (void*)(a0);
+    int v0;
+    a0->f_0 = (void*)(g_00815ec8_0);
+    a0->f_28 = (u32)(0);
+    fn_00046278((void*)((&a0->f_2c)));
+    a0->f_74 = (u8)(1);
+    for (v0 = 0; v0 < 16; v0++) {
+        FIELD(u32, (char*)a0 + (int)(v0) * 4, 120) = (u32)(0);
+    }
+    _g.p = 0;
+}
 
 struct unk_00815fe8_a1 {
     virtual void vf0();

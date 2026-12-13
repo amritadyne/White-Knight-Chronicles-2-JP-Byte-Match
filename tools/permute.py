@@ -2220,6 +2220,240 @@ def counted_records(code):
     return out
 
 
+def bf_narrow(code):
+    """[(new declarations, code)]: 64-bit bit field stores of at most 32 bits
+    (((BF64<P, W>*)&f)->b = x) through a struct whose field is unsigned int
+    in a long long container. With an unsigned long long field GCC computes
+    the stored value in 64 bits (rldicl 33,63 for a sign bit, extsw for a
+    comparison), the original in 32 (rlwinm 1,31,31; fn_00344fd0)."""
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', code.split('\n', 1)[0])
+    if not m0 or 'BF64<' not in code:
+        return []
+    address = m0.group(1)
+    decls, new = [], code
+    for p, w in dict.fromkeys(re.findall(r'\bBF64<(\d+), (\d+)>', code)):
+        p, w = int(p), int(w)
+        if w > 32:
+            continue
+        name = f'bfn_{address}_{p}_{w}'
+        q = 64 - p - w
+        fields = ([f'unsigned long long p : {p};'] if p else []) + [f'unsigned int b : {w};'] \
+            + ([f'unsigned long long q : {q};'] if q else [])
+        decls.append(f'struct {name} {{ {" ".join(fields)} }};')
+        new = new.replace(f'BF64<{p}, {w}>', name)
+    return [(decls, new)] if decls else []
+
+
+def pointer_tests(code):
+    """[code]: equality tests of a void* variable against an int-cast value,
+    (int)(v3) != (int)(X), written as pointer tests, v3 != (void*)(X):
+    GCC then orders the compare's operands as the original (cmpw r31,r30
+    in a loop over a table of function pointers, fn_00b82594). All at once,
+    then loop conditions only."""
+    ptrs = set(re.findall(r'^    void\* (v\d+);$', code, re.M))
+    if not ptrs:
+        return []
+    pat = re.compile(r'\(int\)\((v\d+)\) ([!=]=) \(int\)\(')
+    def sub(text, only_loops):
+        out, pos = [], 0
+        for m in pat.finditer(text):
+            if m.group(1) not in ptrs:
+                continue
+            line_start = text.rfind('\n', 0, m.start()) + 1
+            line = text[line_start:text.find('\n', m.start())]
+            if only_loops and not re.match(r'\s*(\} )?while \(|\s*for \(', line):
+                continue
+            # the right operand: balanced parentheses from the cast's (
+            i, depth = m.end() - 1, 0
+            while i < len(text):
+                if text[i] == '(':
+                    depth += 1
+                elif text[i] == ')':
+                    depth -= 1
+                    if depth == 0:
+                        break
+                i += 1
+            out.append(text[pos:m.start()] + f'{m.group(1)} {m.group(2)} (void*)' + text[m.end() - 1:i + 1])
+            pos = i + 1
+        out.append(text[pos:])
+        return ''.join(out)
+    res = [sub(code, False), sub(code, True)]
+    return [v for v in dict.fromkeys(res) if v != code]
+
+
+def char_params(code):
+    """[code]: an int parameter used as the base of field accesses
+    (FIELD(T, (int)(a0) + K, D)) declared char* and added to directly,
+    a0 + K: the original adds the offset to the pointer as it came, where
+    an int base is zero-extended first (clrldi, fn_00714868). Each such
+    parameter alone, then all; with the bases in FIELD only and everywhere."""
+    first, body = code.split('\n', 1)
+    m = re.match(r'^(.*?\bfn_[0-9a-f]{8}\()(.*?)(\)(?: throw\(\))? \{)$', first)
+    if not m or not m.group(2) or m.group(2) == 'void':
+        return []
+    params = [s.strip() for s in m.group(2).split(',')]
+    cands = [p.split()[1] for p in params if re.fullmatch(r'int a\d+', p)
+             and re.search(rf'FIELD\(\w+\*?, \(int\)\({p.split()[1]}\) \+ ', body)]
+    if not cands:
+        return []
+    out = []
+    for chosen in [[c] for c in cands] + ([cands] if len(cands) > 1 else []):
+        for everywhere in (False, True):
+            new_params = [f'char* {p.split()[1]}' if p.split()[1] in chosen else p for p in params]
+            b = body
+            for a in chosen:
+                if everywhere:
+                    b = re.sub(rf'\(int\)\({a}\) \+ ', f'{a} + ', b)
+                else:
+                    b = re.sub(rf'(FIELD\(\w+\*?, )\(int\)\({a}\) \+ ', rf'\1{a} + ', b)
+            out.append(m.group(1) + ', '.join(new_params) + m.group(3) + '\n' + b)
+    return [v for v in dict.fromkeys(out) if v != code]
+
+
+def narrowed_returns(code, callees):
+    """[(code, callees)]: wide_returns with the function itself kept int: a
+    call result it returns comes from a callee declared long long and is
+    cast back, return (int)(t0). GCC then sign-extends it after the call
+    (extsw) instead of tail-calling, as the original does (fn_00ae1970)."""
+    first = code.split('\n', 1)[0]
+    m = re.match(r'^(int|u32) (fn_[0-9a-f]{8}\(.*)$', first)
+    if not m:
+        return []
+    out = []
+    for wcode, wcallees in wide_returns(code, callees):
+        wfirst, wbody = wcode.split('\n', 1)
+        wbody = re.sub(r'^( +)return \((.*)\);$', rf'\1return ({m.group(1)})(\2);', wbody, flags=re.M)
+        out.append((first + '\n' + wbody, wcallees))
+    return out
+
+
+_SPLIT_TYPES = {1: 'u8', 2: 'u16', 4: 'u32', 8: 'u64'}
+
+
+def split_locals(decls, code):
+    """[(decls, code)]: the local block l (a struct of the slots read or
+    written, or raw bytes) as separate variables, one for each offset whose
+    address is taken or that is accessed ((char*)&l + K, l.f_K), each as
+    large as the gap to the next: the original declares them apart, and
+    GCC's addresses and stack layout differ from a struct's (fn_0004db50:
+    short l0, l1; f(&l0, &l1)). Declared in offset order and reversed."""
+    first, body = code.split('\n', 1)
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', first)
+    if not m0:
+        return []
+    tag = f'unk_{m0.group(1)}_l'
+    fields, total = {}, None
+    md = re.search(r'^    (?:' + tag + r' l;|char l\[(\d+)\] __attribute__\(\(aligned\(8\)\)\);)$', body, re.M)
+    if not md:
+        return []
+    sdecl = next((d for d in decls if d.startswith(f'struct {tag} {{')), None)
+    if md.group(1):
+        total = int(md.group(1))
+    elif sdecl:
+        pos = 0
+        for line in sdecl.split('\n')[1:-1]:
+            mf = re.fullmatch(r'    (.+?) (\w+)(?:\[(\d+)\])?;', line)
+            if not mf:
+                return []
+            ty, name, n = mf.group(1), mf.group(2), int(mf.group(3) or 1)
+            size = 4 if ty.endswith('*') else SIZES.get(ty, 1 if ty == 'char' else None)
+            if size is None:
+                return []
+            if name.startswith('f_'):
+                fields[int(name[2:], 16)] = ty
+            pos += size * n
+        total = pos
+    else:
+        return []
+    offs = set()
+    text = body
+    if re.search(r'\bl\[', text):
+        return []
+    for k in re.findall(r'\(\(char\*\)&l \+ (\d+)\)', text):
+        offs.add(int(k))
+    if '(&l)' in text:
+        offs.add(0)
+    for k in re.findall(r'\bl\.f_([0-9a-f]+)\b', text):
+        offs.add(int(k, 16))
+    if not offs:
+        return []
+    order = sorted(offs)
+    results = []
+    lasts = [total - order[-1]] if total > order[-1] else \
+        list(dict.fromkeys(([order[-1] - order[-2]] if len(order) > 1 else []) + [4]))
+    for last in lasts:
+        results += _split_with(first, body, decls, tag, md, fields, order, order[-1] + last)
+    return results
+
+
+def _split_with(first, text, decls, tag, md, fields, order, end):
+    names, out_decl = {}, []
+    for i, k in enumerate(order):
+        gap = (order[i + 1] if i + 1 < len(order) else end) - k
+        ty = fields.get(k)
+        if ty is not None and (4 if ty.endswith('*') else SIZES.get(ty)) == gap:
+            out_decl.append((k, f'{ty} l{k};', f'l{k}', True))
+        elif ty is None and gap in _SPLIT_TYPES:
+            out_decl.append((k, f'{_SPLIT_TYPES[gap]} l{k};', f'l{k}', True))
+        else:
+            if gap <= 0:
+                return []
+            el = 'u32' if gap % 4 == 0 and k % 4 == 0 else ('u16' if gap % 2 == 0 and k % 2 == 0 else 'u8')
+            n = gap // SIZES[el]
+            out_decl.append((k, f'{el} l{k}[{n}];', f'l{k}', False))
+    new = text
+    for k, decl, name, scalar in out_decl:
+        addr = f'(&{name})' if scalar else f'({name})'
+        new = new.replace(f'((char*)&l + {k})', addr)
+        if k == 0:
+            new = new.replace('(&l)', addr)
+        if scalar:
+            new = re.sub(rf'\bl\.f_{k:x}\b', name, new)
+        elif re.search(rf'\bl\.f_{k:x}\b', new):
+            ty = fields.get(k, 'u32')
+            new = re.sub(rf'\bl\.f_{k:x}\b', f'(*({ty}*)({name}))', new)
+    if re.search(r'(?<![\w.])l\b(?!\d)', new.replace(md.group(0), '')):
+        return []                                        # l used some other way
+    out = []
+    for decl_order in (out_decl, out_decl[::-1]):
+        lines = '\n'.join(f'    {d}' for _, d, _, _ in decl_order)
+        v = first + '\n' + new.replace(md.group(0), lines, 1)
+        nd = [d for d in decls if not d.startswith(f'struct {tag} {{') and d != f'struct {tag};']
+        out.append((nd, v))
+    return out
+
+
+def varargs(decls, code):
+    """[(decls, code)]: a function that stores the address of the caller's
+    parameter area in its first local (l.f_0 = (char*)&l + K) as a varargs
+    function: the lifter's l is the va_list, set by va_start from the last
+    named parameter (GCC stores r(n+1)..r10 above the frame, fn_00aca940:
+    int f(int a0, int a1, ...) { va_list ap; va_start(ap, a1); return
+    vf(a0, a1, ap); })."""
+    first, body = code.split('\n', 1)
+    m = re.match(r'^(.*?\bfn_([0-9a-f]{8})\()(.*?)(\)(?: throw\(\))? \{)$', first)
+    if not m or not m.group(3) or m.group(3) == 'void':
+        return []
+    tag = f'unk_{m.group(2)}_l'
+    ms = re.search(r'^    l\.f_0 = \(void\*\)\(\(\(char\*\)&l \+ (\d+)\)\);$', body, re.M)
+    if not ms:
+        return []
+    k = ms.group(1)
+    new = body.replace(ms.group(0), '', 1)
+    new = new.replace(f'((char*)&l + {k})', 'ap')
+    new = re.sub(r'\(\(void\*\)\(ap\)\)', '(ap)', new)
+    ldecl = r'^    (?:' + tag + r' l;|char l\[\d+\] __attribute__\(\(aligned\(8\)\)\);)$'
+    keep = bool(re.search(r'(?<![\w.])l\b(?!\d)', re.sub(ldecl, '', new, flags=re.M)))
+    params = [p.strip() for p in m.group(3).split(',')]
+    last = params[-1].split()[-1]
+    new = re.sub(ldecl, lambda d: (d.group(0) + '\n' if keep else '') +
+                 f'    __builtin_va_list ap;\n    __builtin_va_start(ap, {last});', new, count=1, flags=re.M)
+    new = re.sub(r'\n\n+', '\n', new)
+    head = m.group(1) + m.group(3) + ', ...' + m.group(4)
+    nd = decls if keep else [d for d in decls if not d.startswith(f'struct {tag} {{') and d != f'struct {tag};']
+    return [(nd, head + '\n' + new)]
+
+
 def only_forms(decls, code, calls, address):
     """The forms named in WKC2_PERM_ONLY, as _forms makes them."""
     forms = []
@@ -2269,6 +2503,21 @@ def only_forms(decls, code, calls, address):
     if 'element_addresses' in ONLY:
         for extra, v in element_addresses(code):
             forms += [(decls + extra, v, calls)]
+    if 'bf_narrow' in ONLY:
+        for extra, v in bf_narrow(code):
+            forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    if 'pointer_tests' in ONLY:
+        for v in pointer_tests(code):
+            forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
+    if 'char_params' in ONLY:
+        for v in char_params(code):
+            forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + tail_flips(v)[:2] + reorders(v)[:4]]
+    if 'narrowed_returns' in ONLY:
+        forms += [(decls, c, k) for c, k in narrowed_returns(code, calls)]
+    if 'split_locals' in ONLY:
+        forms += [(d, x, calls) for d, v in split_locals(decls, code) for x in [v] + reorders(v)[:2]]
+    if 'varargs' in ONLY:
+        forms += [(d, x, calls) for d, v in varargs(decls, code) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     if 'counted_records' in ONLY:
         for extra, v in counted_records(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
@@ -2328,6 +2577,21 @@ def _forms(item):
     # A pointer stepped through a counted loop as an element address (counted_records).
     for extra, v in counted_records(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # 64-bit bit fields of up to 32 bits stored as unsigned int (bf_narrow).
+    for extra, v in bf_narrow(code):
+        forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    # Equality tests of void* variables as pointer tests (pointer_tests).
+    for v in pointer_tests(code):
+        forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
+    # int parameters used as bases declared char* (char_params).
+    for v in char_params(code):
+        forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + tail_flips(v)[:2] + reorders(v)[:4]]
+    # A returned call result from a callee declared long long (narrowed_returns).
+    forms += [(decls, c, k) for c, k in narrowed_returns(code, calls)]
+    # The local block as separate variables (split_locals).
+    forms += [(d, x, calls) for d, v in split_locals(decls, code) for x in [v] + reorders(v)[:2]]
+    # Varargs functions: va_list and va_start for the local block (varargs).
+    forms += [(d, x, calls) for d, v in varargs(decls, code) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     # Divisions by constants written as divisions (magic_divides).
     for v in magic_divides(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]

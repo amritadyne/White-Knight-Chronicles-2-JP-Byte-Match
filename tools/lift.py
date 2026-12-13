@@ -27,7 +27,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import JOBS
-from common import BUILD, CXA_CALL_UNEXPECTED, ROOT, Original, load_functions, load_units, OPD
+from common import BUILD, CXA_CALL_UNEXPECTED, UNWIND_RESUME, ROOT, Original, load_functions, load_units, OPD
 
 OUT = ROOT / 'src' / 'lift'
 LOADS = {32: 'u32', 34: 'u8', 40: 'u16', 42: 's16', 48: 'float', 50: 'double'}
@@ -2665,6 +2665,88 @@ class Lifter:
         self.ffresh = set()
         self.ctr = None
 
+    def guard_stores(self):
+        """The landing pads that only resume unwinding (bl _Unwind_Resume
+        reached from no other code: right after a return or a branch), as
+        [(base, offset, global name or constant)] for the stores before the
+        call, the same in every pad; None if there is no such pad or one is
+        another kind. An empty list: empty cleanups."""
+        ws, found = self.words, None
+        if not GUARDS:
+            return None
+        pads = [i for i, w in enumerate(ws) if w >> 26 == 18 and w & 3 == 1
+                and branch_target(self.address + 4 * i, w) in UNWIND_RESUME]
+        if not pads:
+            return None
+        homes = {}                              # saved register -> the parameter register copied into it
+        for w in ws[:16]:
+            if w >> 26 == 31 and (w >> 1) & 1023 == 444 and (w >> 21) & 31 == (w >> 11) & 31:   # mr ra,rs
+                ra, rs = (w >> 16) & 31, (w >> 21) & 31
+                if 14 <= ra <= 31 and 3 <= rs <= 10:
+                    homes[ra] = rs
+        for i in pads:
+            j = i - 1
+            while j >= 0 and not (ws[j] == 0x4E800020 or ws[j] >> 26 == 18 and ws[j] & 3 == 0):
+                j -= 1
+            if j < 0:
+                return None
+            if any(w >> 26 in (16, 18) and branch_target(self.address + 4 * k, w) == self.address + 4 * (j + 1)
+                   for k, w in enumerate(ws) if w >> 26 == 16 or w >> 26 == 18 and w & 3 == 0):
+                return None                     # reached by a branch: not a landing pad of this shape
+            regs, stores = {}, []
+            pad = list(ws[j + 1:i])
+            for w in pad:
+                op, rt, ra, d = w >> 26, (w >> 21) & 31, (w >> 16) & 31, w & 0xFFFF
+                if op == 32 and ra == 2:                                    # lwz rt,d(r2): a TOC word
+                    regs[rt] = ('g', d - 0x10000 if d & 0x8000 else d)
+                elif op == 14 and ra == 0:                                  # li
+                    regs[rt] = ('c', d - 0x10000 if d & 0x8000 else d)
+                elif op == 36 and rt in regs and ra in homes:               # stw rt,d(ra)
+                    stores.append((homes[ra], d - 0x10000 if d & 0x8000 else d, regs[rt]))
+                else:
+                    return None
+            if found is not None and found != stores:
+                return None
+            found = stores
+        for k, off, (kind, v) in found:
+            if k not in self.args:
+                return None
+        for k, off, (kind, v) in found:
+            if kind == 'g':
+                self.address_of_global(v)
+        return found
+
+    def cleanup_guard(self):
+        """(declaration, guarded parameter, stores) of the local object whose
+        destructor is the landing pad (see guard_stores), or None. With no
+        stores: empty constructor and destructor (an empty cleanup, which
+        also keeps GCC from making the last call a tail call, fn_008c56c8).
+        With stores: they run unless the object was dismissed (p = 0) on
+        the way out, so only the landing pad keeps them: a base class's
+        destructor restoring its vtable when a constructor throws
+        (fn_00808768)."""
+        stores = self._guard
+        if stores is None:
+            return None
+        name = f'guard_{self.address:08x}'
+        if not stores:
+            return f'struct {name} {{ {name}() {{}} ~{name}() {{}} }};', None, []
+        bases = {k for k, _, _ in stores}
+        if len(bases) != 1:
+            return None
+        k = bases.pop()
+        lines = []
+        for _, off, (kind, v) in stores:
+            if kind == 'g':
+                g = self.globals.get(v)
+                if g is None:
+                    return None
+                lines.append(f'FIELD(void*, p, {off}) = (void*)({g});')
+            else:
+                lines.append(f'FIELD(u32, p, {off}) = (u32)({v});')
+        decl = f'struct {name} {{ void* p; ~{name}() {{ if (p) {{ {" ".join(lines)} }} }} }};'
+        return decl, f'(void*)({self.args[k].text})', stores
+
     def render(self):
         # A function returns a value if any return path set r3 (or returns a
         # used call result); then every return returns r3's value.
@@ -2864,6 +2946,7 @@ class Lifter:
         params += [f'vector float {self.vargs[k].text}' for k in sorted(self.vargs)]
         for tag, slots in self.vclasses.items():           # objects that are not arguments
             structs.append(class_decl(tag, slots, {}))
+        self._guard = self.guard_stores()
         decls = structs + [f'extern {self.tag(("g", d))} {n};' if ('g', d) in self.layouts else f'extern char {n}[];'
                            for d, n in self.globals.items()]
         decls += [f'__thread {self.tag(("t", d))} {n};' if ('t', d) in self.layouts else f'__thread char {n}[4];'
@@ -2879,10 +2962,27 @@ class Lifter:
         if any(w >> 26 == 18 and w & 3 == 1 and branch_target(self.address + 4 * i, w) in CXA_CALL_UNEXPECTED
                for i, w in enumerate(self.words)):
             sig += ' throw()'
+        guard = self.cleanup_guard()
+        if guard is not None:
+            gdecl, gfirst, gstores = guard
+            decls = decls + [gdecl]
+            if gstores:
+                done = []
+                for line in body:
+                    m = re.match(r'( *)return\b', line)
+                    if m:
+                        done.append(f'{m.group(1)}_g.p = 0;')
+                    done.append(line)
+                body = [f'guard_{self.address:08x} _g;', f'_g.p = {gfirst};'] + done
+                if not re.match(r' *return\b', body[-1]):
+                    body.append('_g.p = 0;')
+            else:
+                body = [f'guard_{self.address:08x} _g;'] + body
         return decls, sig + ' {\n    ' + '\n    '.join(body) + '\n}', callees
 
 
 WHY = None   # set to a Counter by --why: failure reasons
+GUARDS = True  # landing pads as guard objects (Lifter.cleanup_guard); classgen turns them off
 LAST = None  # the Lifter of the last successful lift()
 
 
@@ -4031,6 +4131,9 @@ def file_text(header, callees, keep):
     if bv:
         keep = [(a, [d for d in decls if not d.startswith('struct bv_')], c) for a, decls, c in keep]
         text += bv
+    guarded = any(re.search(r'^    guard_[0-9a-f]{8} _g;$', code, re.M) or ') throw() {' in code.split('\n', 1)[0] for _, _, code in keep)
+    if guarded:
+        text.append('void wkc2_may_throw(void);')
     for target, (rtype, types, local) in sorted(callees.items(), key=lambda kv: (callee_address(kv[0]), str(kv[0]))):
         if not local:
             text.append(f'{rtype} {callee_name(target, False)}({", ".join(types) if types else "void"});')
@@ -4044,6 +4147,8 @@ def file_text(header, callees, keep):
             body = f'__asm__ volatile ("" : : {uses});' if types else '__asm__ volatile ("");'
         else:
             body = (f'{rtype} r; __asm__ volatile ("" : "=r"(r){" : " + uses if types else ""}); return r;')
+        if guarded:                       # may throw: the guard's cleanup stays (see Lifter.render)
+            body = 'wkc2_may_throw(); ' + body
         text.append(f'static {rtype} __attribute__((noinline)) {callee_name(target, True)}({params}) {{ {body} }}')
     text.append('')
     for address, decls, code in keep:

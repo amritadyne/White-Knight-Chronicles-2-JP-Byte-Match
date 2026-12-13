@@ -4,6 +4,7 @@
 
 extern "C" {
 
+void wkc2_may_throw(void);
 void fn_00badb1c(void*);
 
 struct unk_00bb6cc8_gm5bb4;

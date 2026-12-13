@@ -4,6 +4,7 @@
 
 extern "C" {
 
+void wkc2_may_throw(void);
 void fn_002d7048(void*);
 int fn_00bc2f30(void*, int, u32);
 void fn_00c17a50(void*, void*, void*, void*);
@@ -11,7 +12,9 @@ void* fn_00c17b2c(void*);
 void* fn_00c17d58(void*);
 void fn_00c17f78(void*, void*, void*, void*);
 void fn_00c18214(int);
+void fn_00c18280(int);
 void fn_00c18310(int);
+void fn_00c1837c(int);
 
 struct unk_00c1755c_a0 {
     char pad_0[8];
@@ -117,8 +120,20 @@ void fn_00c1825c(int a0) {
     fn_00c18214((int)(a0));
 }
 
+struct guard_00c182e4 { guard_00c182e4() {} ~guard_00c182e4() {} };
+void fn_00c182e4(int a0) {
+    guard_00c182e4 _g;
+    fn_00c18280((int)(a0));
+}
+
 void fn_00c18358(int a0) {
     fn_00c18310((int)(a0));
+}
+
+struct guard_00c183e0 { guard_00c183e0() {} ~guard_00c183e0() {} };
+void fn_00c183e0(int a0) {
+    guard_00c183e0 _g;
+    fn_00c1837c((int)(a0));
 }
 
 struct unk_00c1846c_a1_0;

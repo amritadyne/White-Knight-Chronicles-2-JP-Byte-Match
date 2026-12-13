@@ -4,7 +4,9 @@
 
 extern "C" {
 
-static int __attribute__((noinline)) stub_008e5070(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+void wkc2_may_throw(void);
+static int __attribute__((noinline)) stub_008e5070(void* p0, void* p1) { wkc2_may_throw(); int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+void fn_00bc8090(void*);
 void fn_00bc8110(void*, u32, int, int, int);
 
 struct unk_008e5498_a2 {
@@ -22,6 +24,24 @@ int fn_008e5498(void* a0, int a1, unk_008e5498_a2* a2) {
         v0 = (int)(1);
     }
     return (int)(v0);
+}
+
+struct unk_008e5a30_a0 {
+    void* f_0;
+    char pad_4[36];
+    u32 f_28;
+    u8 f_2c;
+};
+extern char g_008e5a30_0[];
+extern char g_008e5a30_1[];
+struct guard_008e5a30 { void* p; ~guard_008e5a30() { if (p) { FIELD(void*, p, 0) = (void*)(g_008e5a30_1); } } };
+void fn_008e5a30(unk_008e5a30_a0* a0) {
+    guard_008e5a30 _g;
+    _g.p = (void*)(a0);
+    a0->f_0 = (void*)(g_008e5a30_0);
+    a0->f_28 = (u32)(0);
+    fn_00bc8090((void*)((&a0->f_2c)));
+    _g.p = 0;
 }
 
 }

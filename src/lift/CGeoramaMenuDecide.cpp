@@ -4,6 +4,8 @@
 
 extern "C" {
 
+void wkc2_may_throw(void);
+void fn_00bc8090(void*);
 
 struct unk_008e210c_a0 {
     char pad_0[188];
@@ -18,6 +20,24 @@ int fn_008e210c(unk_008e210c_a0* a0, unk_008e210c_a1* a1) {
     }
     a1->f_0 = (u8)(1);
     return (int)(1);
+}
+
+struct unk_008e2388_a0 {
+    void* f_0;
+    char pad_4[36];
+    u32 f_28;
+    u8 f_2c;
+};
+extern char g_008e2388_0[];
+extern char g_008e2388_1[];
+struct guard_008e2388 { void* p; ~guard_008e2388() { if (p) { FIELD(void*, p, 0) = (void*)(g_008e2388_1); } } };
+void fn_008e2388(unk_008e2388_a0* a0) {
+    guard_008e2388 _g;
+    _g.p = (void*)(a0);
+    a0->f_0 = (void*)(g_008e2388_0);
+    a0->f_28 = (u32)(0);
+    fn_00bc8090((void*)((&a0->f_2c)));
+    _g.p = 0;
 }
 
 }

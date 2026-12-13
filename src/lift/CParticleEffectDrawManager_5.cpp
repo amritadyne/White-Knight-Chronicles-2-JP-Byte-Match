@@ -5,8 +5,9 @@
 extern "C" {
 
 struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
-static void __attribute__((noinline)) stub_00968444(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
-static void __attribute__((noinline)) stub_009693b4(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+void wkc2_may_throw(void);
+static void __attribute__((noinline)) stub_00968444(void* p0) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_009693b4(void* p0) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0)); }
 void fn_00bc80a0(void*, int, int);
 void fn_00c47d00(void*);
 void fn_00c47d24(void*);

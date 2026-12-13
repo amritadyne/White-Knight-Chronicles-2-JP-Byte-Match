@@ -4,6 +4,7 @@
 
 extern "C" {
 
+void wkc2_may_throw(void);
 void* fn_00bcd3a0(int, int, int, int);
 
 void* fn_009a4ac0(int a0, int a1) throw() {

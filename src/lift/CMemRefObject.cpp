@@ -4,7 +4,15 @@
 
 extern "C" {
 
+void wkc2_may_throw(void);
+static void* __attribute__((noinline)) stub_00032cc0(int p0, int p1) { wkc2_may_throw(); void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 void fn_01056574(void*);
+
+void* fn_00032e50(int a0, int a1) throw() {
+    void* t0;
+    t0 = stub_00032cc0((int)(a1), (int)(a0));
+    return (void*)(t0);
+}
 
 struct unk_00032fb4_a0 {
     void* f_0;
