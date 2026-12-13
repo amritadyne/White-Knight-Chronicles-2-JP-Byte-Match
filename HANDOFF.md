@@ -25,10 +25,17 @@ tools.
 
 ## Current state
 
-- From a local session on 2026-12-13 (tools merged, output NOT regenerated:
-  run the cycle next). On the tree of 883194d (22,635) these lifter
-  changes gave 22,693 (+60, 2 lost: fn_0001c894 97.0%, fn_0023a748 98.4%;
-  diff those first):
+- Cloud session, 2026-12-13 (afternoon, 4 cores): the two functions lost
+  with the tw/rldimi change (fn_0001c894, fn_0023a748) were lost to the
+  header, not the lifter: declaring the `BF64` templates in wkc2.h changed
+  the operand order GCC picks for a commutative add in both (`add
+  r0,r31,r30` for `add r0,r30,r31`). BF64 now lives in
+  include/wkc2_bf64.h, which `lift.file_text` includes only in files that
+  use it (23,757 -> 23,759, nothing lost). Lesson: anything added to
+  wkc2.h can move matches; measure header changes with a full check.
+- From a local session on 2026-12-13 (tools merged, output since
+  regenerated). On the tree of 883194d (22,635) these lifter
+  changes gave 22,693 (+60):
   - `tw` as a literal asm trap (94 of 140 functions that failed on it lift).
   - `rldimi` stored back to its doubleword as a 64-bit bit field,
     `((BF64<pos, width>*)&f)->b = x` (template in include/wkc2.h; 40 match
@@ -102,7 +109,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **23,757 of 51,929 functions** (7.44% of code, 825 of 4,662
+- Matched: **23,759 of 51,929 functions** (7.44% of code, 825 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

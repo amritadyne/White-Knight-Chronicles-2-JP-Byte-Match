@@ -3374,7 +3374,10 @@ def callee_address(key):
 def file_text(header, callees, keep):
     """A source file: header comment lines, callee declarations (static
     placeholder stubs for callees in the same file) and the functions."""
-    text = header + ['#include "wkc2.h"', '', 'extern "C" {', '']
+    text = header + ['#include "wkc2.h"']
+    if any('BF64<' in code for _, _, code in keep):
+        text.append('#include "wkc2_bf64.h"')     # only where used: see the header
+    text += ['', 'extern "C" {', '']
     for target, (rtype, types, local) in sorted(callees.items(), key=lambda kv: (callee_address(kv[0]), str(kv[0]))):
         if not local:
             text.append(f'{rtype} {callee_name(target, False)}({", ".join(types) if types else "void"});')
