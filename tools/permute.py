@@ -37,6 +37,7 @@ MAX_VARIANTS = 720      # orders tried per function (every order of a run of 6)
 MAX_EXTRAS = 150        # other forms (and a few orders of each) per function
 CHUNK = 400             # functions whose variants are compiled together
 MAX_COMPOSITES = 40     # pairs of whole-function transforms per function
+ONLY = [n for n in os.environ.get('WKC2_PERM_ONLY', '').split(',') if n]   # restrict to these forms
 ASSIGN = re.compile(r'^(\s+)(?!return\b)[^\s].* = .*;$')
 
 
@@ -439,6 +440,7 @@ def cheap_variants(code):
     # Whole-function source forms (cheap: one or two each): all pointer
     # parameters as int, ||-merged ifs, every early return as if/else.
     out += int_params(code)[-1:] + merge_ors(code) + tail_flips(code)[-1:] + memsets(code) + inline_helpers(code)
+    out += hoist_args(code, 2)
     return [v for v in dict.fromkeys(out) if v]
 
 
@@ -491,6 +493,76 @@ def hoist_loads(code):
         return []                                        # already at the start
     rest = [l for l in body[k:] if l not in moved]
     return ['\n'.join([lines[0]] + body[:k] + moved + rest + [lines[-1]])]
+
+
+CALL = re.compile(r'\b(?:fn|stub)_[0-9a-f]{8}\(')
+LOAD_ARG = re.compile(r'\((\w[\w ]*\**)\)\((.*)\)')
+
+
+def _call_args(line):
+    """(start, end, [(start, end)]) of the first call's argument list in
+    line and of each top-level argument, or None."""
+    m = CALL.search(line)
+    if not m:
+        return None
+    depth, args, start = 0, [], m.end()
+    for i in range(m.end(), len(line)):
+        c = line[i]
+        if c == '(':
+            depth += 1
+        elif c == ')':
+            if depth == 0:
+                args.append((start, i))
+                return m.end(), i, args
+            depth -= 1
+        elif c == ',' and depth == 0:
+            args.append((start, i))
+            start = i + 1
+    return None
+
+
+def hoist_args(code, limit=6):
+    """A call argument read from memory (`(T)(a1->f_194)`) held in a
+    variable set before the assignments just before the call: GCC's
+    combine pass will not merge the zero extension of a pointer argument
+    into its load across a store, so the original's `lwz; ...; stw;
+    clrldi; bl` comes from `p = g->f; l.f_0 = 0; f(p, &l)`
+    (fn_00143890). [] if no call has such an argument after assignments."""
+    lines = code.split('\n')
+    out = []
+    for i, line in enumerate(lines):
+        parsed = _call_args(line)
+        if not parsed or i == 0:
+            continue
+        ind = re.match(r'\s*', line).group(0)
+        j = i
+        while j > 1 and lines[j - 1].startswith(ind) and not lines[j - 1].startswith(ind + ' ') \
+                and ASSIGN.match(lines[j - 1]) and not CALL.search(lines[j - 1]):
+            j -= 1
+        if j == i:
+            continue
+        loads = []
+        for s, e in parsed[2]:
+            text = line[s:e].strip()
+            m = LOAD_ARG.fullmatch(text)
+            if m and '->' in m.group(2) and not CALL.search(m.group(2)) and not re.search(r'&(?!g_)', m.group(2)) \
+                    and _close(text, m.start(2) - 1) == len(text):
+                loads.append((s, e, m.group(1), line[s:e].strip()))
+        if not loads:
+            continue
+        def hoisted(chosen, at):
+            new_line, decls = line, []
+            for k, (s, e, ty, text) in sorted(enumerate(chosen), key=lambda x: -x[1][0]):
+                name = f'h{i}_{k}'
+                new_line = new_line[:s] + (' ' if line[s] == ' ' else '') + name + new_line[e:]
+                decls.insert(0, f'{ind}{ty} {name} = {text};')
+            return '\n'.join(lines[:at] + decls + lines[at:i] + [new_line] + lines[i + 1:])
+        for at in dict.fromkeys([j, i - 1]):
+            for ld in loads:
+                out.append(hoisted([ld], at))
+            if len(loads) > 1:
+                out.append(hoisted(loads, at))
+    return list(dict.fromkeys(out))[:limit]
 
 
 def switch_types(code):
@@ -734,7 +806,7 @@ def composites(code):
     transforms are tried already, but a function may need two."""
     single = [lambda c: [voided(c)], lambda c: [struct_return(c)], lambda c: int_params(c)[-1:],
               merge_ors, lambda c: tail_flips(c)[-1:], memsets, lambda c: pointer_tests(c)[-1:],
-              lambda c: inline_helpers(c)[-1:], lambda c: flips(c)[:2], lambda c: swaps(c)[:2], hoist_loads,
+              lambda c: inline_helpers(c)[-1:], lambda c: flips(c)[:2], lambda c: swaps(c)[:2], hoist_loads, lambda c: hoist_args(c, 2),
               store_flags, switch_types, return_types, branch_returns, wide_ops, xor_compares]
     firsts = []
     for f in single:
@@ -758,7 +830,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + hoist_args(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
@@ -1347,6 +1419,14 @@ def _forms(item):
     if result is None:
         return address, {}, []
     decls, code, calls = result
+    if ONLY:
+        # One form alone (WKC2_PERM_ONLY=hoist_args): a quick measure of a new
+        # form on a machine without build/perm_tried.txt, where the full set
+        # would recompile millions of variants. Its matches are added to
+        # src/perm like any other; a full run later tries the rest.
+        firsts = [v for name in ONLY for v in globals()[name](code)]
+        forms = [(decls, v, calls) for f in firsts for v in [f] + ([] if big else reorders(f)[:24])]
+        return address, calls, forms
     forms = [(decls, v, calls) for v in (cheap_variants(code) if big else variants(code))]
     # Results nothing reads dropped and their callees void (unread_results),
     # with the plain order and a few others.

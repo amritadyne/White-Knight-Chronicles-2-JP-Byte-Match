@@ -70,7 +70,7 @@ def main():
         if i == show:
             sizes = Counter(functions[a] for a in members[key])
             print(f'        sizes: {", ".join(f"{s} bytes x{n}" for s, n in sizes.most_common(8))}')
-            print('        ' + ' '.join(f'{a:08x}' for a in sorted(members[key])[:60]))
+            print('        ' + ' '.join(f'{a:08x}' for a in sorted(members[key])[:int(__import__("os").environ.get("DELTAS_MAX", "60"))]))
 
 
 if __name__ == '__main__':
