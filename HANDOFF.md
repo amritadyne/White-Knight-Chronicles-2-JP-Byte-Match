@@ -25,8 +25,8 @@ tools.
 
 ## Current state
 
-- Research round, 2026-12-13 (cloud session, 4 cores; 22,508 -> 22,562,
-  nothing lost):
+- Research round, 2026-12-13 (cloud session, 4 cores; 22,508 -> 22,562 ->
+  22,588, nothing lost):
   - `permute.hoist_args` (+54): a call argument read from memory, held in a
     variable set before the assignments just before the call. GCC's combine
     pass will not merge a pointer argument's zero extension into its load
@@ -34,6 +34,12 @@ tools.
     `p = g->f; l.f_0 = 0; f(p, &l)` (fn_00143890, fn_00654c10). It came from
     delta group 1 ("lacks rldicl", 294); the `fn_000fde80` callers (about
     40) are one shape of it.
+  - `permute.float_zeros` (+26): a u32 field only ever stored as zero,
+    declared float and stored `0.0f`. GCC reuses a register it knows is
+    zero for an integer store (ours `stw r0` right after testing r0), but
+    loads a fresh `li r0,0` for a float store, as the original does
+    (fn_008f08d0). Taken from delta group 4 ("lacks addi", 141). It
+    changes declarations, so it is in `DECL_FORMS` (called with decls).
   - `WKC2_PERM_ONLY=<form>[,<form>]` restricts `permute.py` to the named
     forms and their reorders. A fresh checkout has no
     `build/perm_tried.txt`, so the full form set would recompile millions of
@@ -46,7 +52,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,562 of 51,929 functions** (6.81% of code, 812 of 4,662
+- Matched: **22,588 of 51,929 functions** (6.82% of code, 813 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
