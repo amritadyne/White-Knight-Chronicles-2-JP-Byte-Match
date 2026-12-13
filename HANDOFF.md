@@ -275,6 +275,32 @@ tools.
     - Not solved: fn_00654e84-like store sequences whose order the
       original keeps exactly where GCC reschedules ours (the other
       session's `-fno-schedule-insns` group is likely the same thing).
+    - Constructors with dead base vtable stores (near-miss groups of
+      `deltas.py` after job 6: "lacks lwz,stw" 90, "lacks ld,lwz,std,stw"
+      79, "lacks lwzx2,rldicl,stwx2" 66) are classgen's: real C++ class
+      chains reproduce them. fn_00e50f88 (three vtable stores, the first
+      through a `clrldi` copy of this) is `struct B { virtual ~B(); u16
+      pad, x; B() { x = 1; } }; struct M : B { u32 y; M(int a) { y = a; } };
+      struct D : M { D(int a); }; D::D(int a) : M(a) {}`: the same
+      instructions, registers r11/r10 where the original has r9/r8 (a root
+      class or hidden levels do not change that). fn_0072ff34 (two stores,
+      then a call, and r28 saved but unused): the function after it,
+      fn_0072ffa4, is exactly the deleting destructor of a base with an
+      inline `virtual ~B() {}`, but no form tried keeps the base's store
+      (an empty base constructor's store is dead; with a throwing call a
+      landing pad appears that the original does not have). To try a
+      constructor by hand: compile with tools/check.py's compile_all and
+      compare the `._ZN1DC2Ei` symbol with the address (try.py only looks
+      at fn_ names).
+    - Not useful: `(int)(t1) != 0` of void* call results as pointer tests
+      (0 of 374), pointer_fields through member chains `(&g)->f_0->f_78`
+      (1 of 130).
+    - Near-miss group "addi,stw / stwu,mr" (61, fn_00dd3fe0): constructors
+      of classes with several vtables (stores of g+0x30, +0x44 ... into
+      one object) followed by the 0, 0x80000000, 0 member of fn_000981e8;
+      multiple inheritance in classgen would be the way.
+    - A flag sweep (tools/research/flag_sweep.py, 16 flag sets) of the 271
+      near-misses whose lifted text changed in job 5: none match.
   - Near-miss group 1 of `deltas.py` (one `mr` too many, 248 functions,
     86 of 88 bytes): a call through a function pointer read from a global
     (`((f*)(g->f_38))(...)`) got the global's address, left in r9, as an
