@@ -25,8 +25,8 @@ tools.
 
 ## Current state
 
-- Local session, 2026-12-13 (evening, 16 threads), 24,588 -> 24,760
-  (+172, nothing lost):
+- Local session, 2026-12-13 (evening, 16 threads), 24,588 -> 24,806
+  (+218, nothing lost):
   - Flag sweep (`tools/research/flag_sweep.py LOG OUTDIR`): every
     near-miss of an unpruned lift compiled with 9 other flag sets. 170
     match only with other flags (`-fno-strict-aliasing` 64,
@@ -39,6 +39,12 @@ tools.
     `-fno-schedule-insns` and `-fno-strict-aliasing` groups are a lead on
     what GCC 4.1 does differently (statement order before scheduling;
     type-based alias analysis keeping a load or store in place).
+  - Second sweep (`FLAGSETS="...;..."`, `SKIP=build/check.log`), 22 single
+    `-fno-` passes: 46 more (`-fno-tree-ter` 12, `-fno-tree-dominator-opts`
+    7, `-fno-tree-copyrename` 6, `-fno-reorder-blocks` 5, `-fno-tree-pre`
+    4, `-fno-crossjumping` 3, others 1-2). `-fno-tree-ter` means GCC moved
+    an expression next to its single use; the -O2 form is likely a
+    temporary written where the original computes it.
   - Deep permute: permute.py with its limits raised about 4x (MAX_WORDS
     320, MAX_VARIANTS 5040, MAX_EXTRAS 600, MAX_COMPOSITES 160) on the
     1,476 near-misses at 50%+: 278,273 new variants in 8 minutes, 2 match
@@ -261,7 +267,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **24,760 of 51,929 functions** (8.26% of code, 872 of 4,662
+- Matched: **24,806 of 51,929 functions** (8.30% of code, 873 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

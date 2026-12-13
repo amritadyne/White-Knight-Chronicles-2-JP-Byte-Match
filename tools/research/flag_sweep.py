@@ -16,6 +16,8 @@ FLAGSETS = [
     '-O2 -fno-schedule-insns2', '-O2 -fno-schedule-insns',
     '-O2 -fno-ivopts', '-O2 -fno-gcse', '-O2 -fno-strict-aliasing',
 ]
+if os.environ.get('FLAGSETS'):   # ';'-separated flag sets instead
+    FLAGSETS = os.environ['FLAGSETS'].split(';')
 W = {}
 
 
@@ -51,6 +53,9 @@ if __name__ == '__main__':
     out.mkdir(parents=True, exist_ok=True)
     misses = {int(m.group(1), 16): float(m.group(2))
               for m in re.finditer(r'^([0-9a-f]{8}) +([\d.]+)% (?!MATCH)', log, re.M)}
+    if os.environ.get('SKIP'):   # a check log: leave out what matches there
+        done = set(re.findall(r'^([0-9a-f]{8}) +100.00% MATCH', Path(os.environ['SKIP']).read_text(errors='replace'), re.M))
+        misses = {a: f for a, f in misses.items() if f'{a:08x}' not in done}
     with multiprocessing.Pool(JOBS, initializer=init) as pool:
         texts = {}
         for a, t in pool.imap(one, sorted(misses), chunksize=16):
