@@ -37,6 +37,7 @@ MAX_VARIANTS = 720      # orders tried per function (every order of a run of 6)
 MAX_EXTRAS = 150        # other forms (and a few orders of each) per function
 CHUNK = 400             # functions whose variants are compiled together
 MAX_COMPOSITES = 40     # pairs of whole-function transforms per function
+DECL_FORMS = {'float_zeros'}                     # forms taking (decls, code), returning [(decls, code)]
 ONLY = [n for n in os.environ.get('WKC2_PERM_ONLY', '').split(',') if n]   # restrict to these forms
 ASSIGN = re.compile(r'^(\s+)(?!return\b)[^\s].* = .*;$')
 
@@ -563,6 +564,49 @@ def hoist_args(code, limit=6):
             if len(loads) > 1:
                 out.append(hoisted(loads, at))
     return list(dict.fromkeys(out))[:limit]
+
+
+ZERO_STORE = re.compile(r'^(\s*)(\w+|\(&g_[0-9a-f]{8}_\d+\))->f_([0-9a-f]+) = \(u32\)\(0\);$', re.M)
+
+
+def float_zeros(decls, code, limit=4):
+    """[(decls, code)]: u32 fields written only as zero (`p->f_f4 =
+    (u32)(0)`) declared float and written `0.0f`. GCC reuses a register it
+    knows holds zero for an integer store, but loads a fresh 0 (li r0,0)
+    for a float one: the original's `li r0,0; stw r0` where ours stores a
+    register just compared with zero (fn_008f08d0). [] if there is none."""
+    first = code.split('\n', 1)[0]
+    types = dict((v, t) for t, v in re.findall(r'(\w+)\* (a\d+)\b', first))
+    text = '\n'.join(decls)
+    for t, g in re.findall(r'^extern (\w+) (g_[0-9a-f]{8}_\d+);$', text, re.M):
+        types[f'(&{g})'] = t
+    fields = []                                          # [(struct type, base, field)]
+    for m in ZERO_STORE.finditer(code):
+        base, field = m.group(2), m.group(3)
+        ty = types.get(base)
+        if not ty or (ty, base, field) in fields:
+            continue
+        uses = len(re.findall(re.escape(f'{base}->f_{field}') + r'\b', code))
+        stores = len(re.findall(r'^\s*' + re.escape(f'{base}->f_{field} = (u32)(0);') + '$', code, re.M))
+        if uses != stores or re.search(rf'\bf_{field}\b', code.replace(f'{base}->f_{field}', '')):
+            continue
+        if not re.search(rf'^struct {ty} \{{[^}}]*^    u32 f_{field};$', text, re.M):
+            continue
+        fields.append((ty, base, field))
+    if not fields:
+        return []
+
+    def apply(chosen):
+        new_text, new_code = text, code
+        for ty, base, field in chosen:
+            m = re.search(rf'^struct {ty} \{{[^}}]*?^    u32 f_{field};$', new_text, re.M)
+            if not m:
+                return None
+            new_text = new_text[:m.end() - len(f'u32 f_{field};')] + f'float f_{field};' + new_text[m.end():]
+            new_code = new_code.replace(f'{base}->f_{field} = (u32)(0);', f'{base}->f_{field} = 0.0f;')
+        return new_text.split('\n'), new_code
+    choices = [fields] + ([[f] for f in fields] if len(fields) > 1 else [])
+    return [r for r in (apply(c) for c in choices[:limit]) if r]
 
 
 def switch_types(code):
@@ -1424,8 +1468,9 @@ def _forms(item):
         # form on a machine without build/perm_tried.txt, where the full set
         # would recompile millions of variants. Its matches are added to
         # src/perm like any other; a full run later tries the rest.
-        firsts = [v for name in ONLY for v in globals()[name](code)]
-        forms = [(decls, v, calls) for f in firsts for v in [f] + ([] if big else reorders(f)[:24])]
+        firsts = [(decls, v) for name in ONLY if name not in DECL_FORMS for v in globals()[name](code)]
+        firsts += [dv for name in ONLY if name in DECL_FORMS for dv in globals()[name](decls, code)]
+        forms = [(d, v, calls) for d, f in firsts for v in [f] + ([] if big else reorders(f)[:24])]
         return address, calls, forms
     forms = [(decls, v, calls) for v in (cheap_variants(code) if big else variants(code))]
     # Results nothing reads dropped and their callees void (unread_results),
@@ -1443,6 +1488,9 @@ def _forms(item):
     # Globals defined in this file: GCC then reaches every member from the
     # one TOC slot of the object (section anchors), as the original does
     # for a file's own data; an extern member's address gets a slot of its own.
+    # Fields written only as zero, declared float (float_zeros).
+    forms += [(d, v, calls) for d, c in float_zeros(decls, code)
+              for v in [c] + ([] if big else flips(c)[:2] + reorders(c)[:8])]
     if hinted(struct.unpack(f'>{size // 4}I', _W['orig'].read(address, size))):
         forms += [(decls, v, calls) for v in expect_tests(code)]
     recs = record_indexes(decls, code, address)
