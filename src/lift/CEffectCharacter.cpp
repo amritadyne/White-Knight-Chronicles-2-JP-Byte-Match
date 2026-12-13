@@ -6,6 +6,7 @@ extern "C" {
 
 int fn_00156db0(void*);
 int fn_00157ff0(void*);
+int fn_001580c8(void*);
 
 struct unk_00177394_a0 {
     char pad_0[1344];
@@ -26,6 +27,25 @@ void fn_0017749c(unk_0017749c_a0* a0) {
     int t0;
     if ((int)((u32)(a0->f_540) & 0x1) != (int)(0)) {
         t0 = fn_00157ff0((void*)(a0));
+    }
+}
+
+struct unk_001775c4_a0 {
+    char pad_0[1008];
+    u64 f_3f0;
+    char pad_3f8[328];
+    u32 f_540;
+    char pad_544[4];
+    u64 f_548;
+};
+void fn_001775c4(unk_001775c4_a0* a0) {
+    int t0;
+    if ((int)((u32)(a0->f_540) & 0x1) != (int)(0)) {
+        if ((int)(a0->f_3f0 >> 63) != 0) {
+            if ((int)(a0->f_548 >> 63) == 0) {
+                t0 = fn_001580c8((void*)(a0));
+            }
+        }
     }
 }
 

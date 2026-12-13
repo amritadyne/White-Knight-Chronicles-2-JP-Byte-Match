@@ -1861,6 +1861,16 @@ class Lifter:
                     if w & 1:
                         self.cr[0] = (self.gpr[ra], '0', 'signed')
                     return
+            if v.ctype == 'u64' and width <= 32 and n + width > 32:  # bits of a doubleword (ld)
+                # A 64-bit value's own high bits: shifted in 64 bits, not
+                # cut to 32 first (rldicl r9,r0,1,63 after ld is the sign
+                # bit of the doubleword, fn_001a1620).
+                x = f'({v.text} >> {n})'
+                text = f'(int){x}' if n + width == 64 else f'(int)({x} & {(1 << width) - 1:#x})'
+                self.set(ra, Value(text, 'int', 1))
+                if w & 1:
+                    self.cr[0] = (self.gpr[ra], '0', 'signed')
+                return
             if sh == 1 and mb == 63:                                 # the sign bit (sign-extended value)
                 n, width = 31, 1
             if mb > 32 and n + width <= 32:
