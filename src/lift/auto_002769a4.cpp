@@ -61,7 +61,7 @@ int fn_002775a4(int a0) {
     int t1;
     char l[8] __attribute__((aligned(8)));
     fn_00bc6180((void*)((&l)), (int)(a0));
-    t1 = fn_00bc61d0((void*)((&l)), (u32)(((u32)((&g_002775a4_0)->f_0->f_7a98) >> 31)));
+    t1 = fn_00bc61d0((void*)((&l)), (u32)((u32)((&g_002775a4_0)->f_0->f_7a98) >> 31));
     return (int)(t1);
 }
 

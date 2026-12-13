@@ -23,9 +23,9 @@ extern unk_00146b40_gm625c g_00146b40_0;
 u8 fn_00146b40(int a0) {
     int t0;
     unk_00146b40_l l;
-    void* h4_0 = (void*)((&g_00146b40_0)->f_0->f_80);
+    __typeof__((&g_00146b40_0)->f_0->f_80) h0 = (&g_00146b40_0)->f_0->f_80;
     l.f_0 = (u32)(0);
-    t0 = fn_0010b1b4(h4_0, (int)(1), (int)(4098), (int)(4), (void*)((&l)), (int)(2), (int)(a0));
+    t0 = fn_0010b1b4((void*)(h0), (int)(1), (int)(4098), (int)(4), (void*)((&l)), (int)(2), (int)(a0));
     return (u8)((u8)t0);
 }
 
@@ -46,9 +46,9 @@ extern unk_00147138_gm625c g_00147138_0;
 u8 fn_00147138(int a0) {
     int t0;
     unk_00147138_l l;
-    void* h4_0 = (void*)((&g_00147138_0)->f_0->f_80);
+    __typeof__((&g_00147138_0)->f_0->f_80) h0 = (&g_00147138_0)->f_0->f_80;
     l.f_0 = (u32)(0);
-    t0 = fn_0010b1b4(h4_0, (int)(0), (int)(4097), (int)(4), (void*)((&l)), (int)(2), (int)(a0));
+    t0 = fn_0010b1b4((void*)(h0), (int)(0), (int)(4097), (int)(4), (void*)((&l)), (int)(2), (int)(a0));
     return (u8)((u8)t0);
 }
 

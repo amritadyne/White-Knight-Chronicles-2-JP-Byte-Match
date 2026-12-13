@@ -21,7 +21,7 @@ void* fn_00129340(unk_00129340_a0* a0, void* a1) {
     if ((int)(t0) != (int)(1)) {
         return (void*)(t0);
     }
-    return (void*)((u32)(((u32)(a0->f_13d8) >> 30) & 0x1) ^ 0x1);
+    return (void*)((u32)((u32)((a0->f_13d8 >> 30) & 0x1)) ^ 0x1);
 }
 
 struct unk_001293b4_a0 {

@@ -9,11 +9,10 @@ struct unk_0098077c_a1 {
     char pad_0[12];
     u32 f_c;
 };
-int fn_0098077c(int a0, unsigned a1_) {
-    unk_0098077c_a1* a1 = (unk_0098077c_a1*)a1_;
+int fn_0098077c(int a0, u32 a1) {
     int v0;
     if ((int)(a1) != (int)(0)) {
-        a1->f_c = (u32)((u32)(a1->f_c) | 0x8000000);
+        ((unk_0098077c_a1*)(a1))->f_c = (u32)((u32)(((unk_0098077c_a1*)(a1))->f_c) | 0x8000000);
         v0 = (int)(1);
     } else {
         v0 = (int)(0);

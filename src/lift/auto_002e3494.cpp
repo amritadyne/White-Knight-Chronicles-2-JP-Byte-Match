@@ -42,7 +42,7 @@ struct unk_002e39b0_a0 {
     u64 f_2c0;
 };
 u32 fn_002e39b0(unk_002e39b0_a0* a0) {
-    return (u32)(((u32)(a0->f_2c0) >> 30) & 0x1);
+    return (u32)((u32)((a0->f_2c0 >> 30) & 0x1));
 }
 
 struct unk_002e3c48_gm23bc;

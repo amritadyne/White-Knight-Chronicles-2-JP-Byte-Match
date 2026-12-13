@@ -14,11 +14,10 @@ struct unk_00b69660_a1 {
     char pad_0[96];
     u8 f_60;
 };
-void* fn_00b69660(unsigned a0_, unk_00b69660_a1* a1) {
-    unk_00b69660_a0* a0 = (unk_00b69660_a0*)a0_;
+void* fn_00b69660(u32 a0, unk_00b69660_a1* a1) {
     int t0;
-    a0->f_4 = (void*)(a1);
-    a0->f_0 = (void*)((&a1->f_60));
+    ((unk_00b69660_a0*)(a0))->f_4 = (void*)(a1);
+    ((unk_00b69660_a0*)(a0))->f_0 = (void*)((&a1->f_60));
     if ((int)(a1) != (int)(0)) {
         t0 = fn_00b2df78((void*)(a1));
     }

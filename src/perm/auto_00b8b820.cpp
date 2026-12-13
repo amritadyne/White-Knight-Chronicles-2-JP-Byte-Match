@@ -16,46 +16,14 @@ struct unk_00b8ba30_a1 {
 struct unk_00b8ba30_a2 {
     u32 f_0;
 };
-void fn_00b8ba30(unsigned a0_, unk_00b8ba30_a1* a1, unk_00b8ba30_a2* a2) {
-    unk_00b8ba30_a0* a0 = (unk_00b8ba30_a0*)a0_;
+void fn_00b8ba30(unk_00b8ba30_a0* a0, u32 a1, unk_00b8ba30_a2* a2) {
     if (a1 != 0) {
-        a1->f_0 = (void*)((char*)a0 + (int)(a0->f_1c));
+        ((unk_00b8ba30_a1*)(a1))->f_0 = (void*)((char*)a0 + (int)(a0->f_1c));
     }
     if ((int)(a2) == (int)(0)) {
         return;
     }
     a2->f_0 = (u32)(a0->f_18);
-}
-
-struct unk_00b8bb18_a0 {
-    char pad_0[12];
-    u32 f_c;
-    u32 f_10;
-};
-void* fn_00b8bb18(unsigned a0_) {
-    unk_00b8bb18_a0* a0 = (unk_00b8bb18_a0*)a0_;
-    if ((int)(a0) == (int)(0)) {
-        return (void*)(0);
-    }
-    if ((int)(a0->f_c) == (int)(0)) {
-        return (void*)(0);
-    }
-    return (void*)((char*)a0 + (int)(a0->f_10));
-}
-
-struct unk_00b8bd84_a0 {
-    u32 f_0;
-    char pad_4[16];
-    u32 f_14;
-};
-int fn_00b8bd84(unsigned a0_) {
-    unk_00b8bd84_a0* a0 = (unk_00b8bd84_a0*)a0_;
-    if ((int)(a0->f_0) != (int)(7003)) {
-        if ((int)(a0->f_0) != (int)(7005)) {
-            return (int)(0);
-        }
-    }
-    return (int)(FIELD(u16, (char*)a0 + (int)(a0->f_14), 14));
 }
 
 }

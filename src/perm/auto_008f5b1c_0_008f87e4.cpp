@@ -22,9 +22,9 @@ struct unk_008f87e4_a0 {
 };
 int fn_008f87e4(unk_008f87e4_a0* a0) {
     void* t0;
-    int h3_0 = (int)((int)a0->f_2190);
+    __typeof__((int)a0->f_2190) h0 = (int)a0->f_2190;
     a0->f_144->f_94 = (u32)(0);
-    t0 = fn_00bc8a10((void*)((&a0->f_158)), h3_0);
+    t0 = fn_00bc8a10((void*)((&a0->f_158)), (int)(h0));
     fn_00bc80e0((void*)((&a0->f_158)), (u32)(FIELD(u32, t0, 4)), (int)(4));
     return (int)(1);
 }
@@ -45,10 +45,10 @@ struct unk_008f884c_a0 {
 };
 int fn_008f884c(unk_008f884c_a0* a0, int a1) {
     void* t0;
-    int h4_0 = (int)((int)a0->f_2190);
+    __typeof__((int)a0->f_2190) h0 = (int)a0->f_2190;
     a0->f_144->f_90 = (u32)(a1);
     a0->f_144->f_94 = (u32)(0);
-    t0 = fn_00bc8a10((void*)((&a0->f_158)), h4_0);
+    t0 = fn_00bc8a10((void*)((&a0->f_158)), (int)(h0));
     fn_00bc80e0((void*)((&a0->f_158)), (u32)(FIELD(u32, t0, 4)), (int)(0));
     return (int)(1);
 }

@@ -18,12 +18,11 @@ struct unk_00de6fd8_a1 {
     vec f_20;
     vec f_30;
 };
-void fn_00de6fd8(unk_00de6fd8_a0* a0, unsigned a1_) {
-    unk_00de6fd8_a1* a1 = (unk_00de6fd8_a1*)a1_;
-    ((vec*)(&a0->f_30))[0] = a1->f_0;
-    FIELD(vec, (&a0->f_30), 16) = a1->f_10;
-    FIELD(vec, (&a0->f_30), 32) = a1->f_20;
-    FIELD(vec, (&a0->f_30), 48) = a1->f_30;
+void fn_00de6fd8(unk_00de6fd8_a0* a0, u32 a1) {
+    ((vec*)(&a0->f_30))[0] = ((unk_00de6fd8_a1*)(a1))->f_0;
+    FIELD(vec, (&a0->f_30), 16) = ((unk_00de6fd8_a1*)(a1))->f_10;
+    FIELD(vec, (&a0->f_30), 32) = ((unk_00de6fd8_a1*)(a1))->f_20;
+    FIELD(vec, (&a0->f_30), 48) = ((unk_00de6fd8_a1*)(a1))->f_30;
     fn_00c8ac04((void*)((&a0->f_20)), (void*)((&a0->f_30)));
 }
 

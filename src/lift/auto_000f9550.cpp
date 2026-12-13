@@ -56,9 +56,9 @@ struct unk_000f9f68_a0 {
 };
 int fn_000f9f68(unk_000f9f68_a0* a0, int a1) {
     if ((int)(a1) != (int)(0)) {
-        return (int)((int)(((u32)(a0->f_bd0f8) >> 23) & 0x1));
+        return (int)((int)((u32)((a0->f_bd0f8 >> 23) & 0x1)));
     }
-    return (int)((int)(((u32)(a0->f_bd0f8) >> 22) & 0x1));
+    return (int)((int)((u32)((a0->f_bd0f8 >> 22) & 0x1)));
 }
 
 int fn_000fa004(int a0) {

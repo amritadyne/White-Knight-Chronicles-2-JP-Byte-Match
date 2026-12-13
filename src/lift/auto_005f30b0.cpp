@@ -60,7 +60,7 @@ int fn_005f3cd4(unk_005f3cd4_a0* a0) {
         if ((int)(a0->f_1010->f_c0) != (int)(12)) {
             return (int)(0);
         }
-        return (int)((int)(((u32)(a0->f_11b0) >> 26) & 0x1));
+        return (int)((int)((u32)((a0->f_11b0 >> 26) & 0x1)));
     }
     return (int)(0);
 }
@@ -81,7 +81,7 @@ int fn_005f3d0c(unk_005f3d0c_a0* a0) {
         if ((int)(a0->f_1010->f_c0) != (int)(10)) {
             return (int)(0);
         }
-        return (int)((int)(((u32)(a0->f_11b0) >> 29) & 0x1));
+        return (int)((int)((u32)((a0->f_11b0 >> 29) & 0x1)));
     }
     return (int)(0);
 }
@@ -102,7 +102,7 @@ int fn_005f3f68(unk_005f3f68_a0* a0) {
         if ((int)(a0->f_1010->f_c0) != (int)(8)) {
             return (int)(0);
         }
-        return (int)((int)(((u32)(a0->f_11b0) >> 22) & 0x1));
+        return (int)((int)((u32)((a0->f_11b0 >> 22) & 0x1)));
     }
     return (int)(0);
 }
@@ -123,7 +123,7 @@ int fn_005f3fa0(unk_005f3fa0_a0* a0) {
         if ((int)(a0->f_1010->f_c0) != (int)(4)) {
             return (int)(0);
         }
-        return (int)((int)(((u32)(a0->f_11b0) >> 23) & 0x1));
+        return (int)((int)((u32)((a0->f_11b0 >> 23) & 0x1)));
     }
     return (int)(0);
 }

@@ -5,23 +5,11 @@
 extern "C" {
 
 
-struct unk_00d933a8_a0 {
-    char pad_0[16];
-    float f_10;
-};
-void* fn_00d933a8(unk_00d933a8_a0* a0, unsigned a1_) {
-    void* a1 = (void*)a1_;
-    FIELD(vec, a1, 0) = (vector float){0, 0, 0, 0};
-    FIELD(float, a1, 12) = a0->f_10;
-    return (void*)(a1);
-}
-
 struct unk_00d93964_a0 {
     virtual void vf0(void);
 };
-void fn_00d93964(unsigned a0_) {
-    unk_00d93964_a0* a0 = (unk_00d93964_a0*)a0_;
-    a0->vf0();
+void fn_00d93964(u32 a0) {
+    ((unk_00d93964_a0*)(a0))->vf0();
 }
 
 }

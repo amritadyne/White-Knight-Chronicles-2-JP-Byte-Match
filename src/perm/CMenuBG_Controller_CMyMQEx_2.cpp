@@ -14,7 +14,7 @@ struct unk_00834e68_a0 {
     u32 f_10ec;
 };
 int fn_00834e68(unk_00834e68_a0* a0) {
-    a0->f_10bc = 0.0f;
+    a0->f_10bc = (u32)(0);
     a0->f_10e4 = (u32)(0);
     a0->f_10ec = (u32)(0);
     return (int)(0);

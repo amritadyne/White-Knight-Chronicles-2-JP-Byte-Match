@@ -102,6 +102,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
+- Matched: **23,625 of 51,929 functions** (7.40% of code, 824 of 4,662
 - Matched: **22,821 of 51,929 functions** (6.91% of code, 818 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
@@ -116,6 +117,223 @@ tools.
     an interrupted permuter run);
   - `tools/port_usa.py`: 29 (`src/usa/`, `config/symbols_usa.txt`; it only
     adds what nothing else matched, so the number falls as the lifter gains).
+- Cloud session, 2026-12-13 (Linux, 4 cores, compiler native;
+  22,508 -> 22,607 -> 22,907 -> 23,044 -> 23,158 -> 23,195 -> 23,445 -> 23,601 -> 23,625, nothing lost; permute.py 913
+  more in eleven `WKC2_PERM_ONLY` cycles, 92 functions matched by hand in
+  `src/game/`):
+  - `permute.py` forms: `hoist_args` (a call argument that only reads
+    memory read into a variable one statement earlier or at the start of
+    the body: GCC then loads it before a preceding store to a local and
+    zero-extends it, fn_00143890; 42 direct of 12,374 near-misses);
+    `float_zeros` (u32 members only ever set to 0 declared float: GCC then
+    loads a fresh 0 for them instead of reusing a register known to hold
+    0, fn_008f08d0, fn_00280624; 28 direct with a few orders);
+    `builtin_calls` also takes callee shapes with an unsigned size and
+    converts every library call of a function at once (memset then
+    strcpy, fn_007abbb0). 99 matches in the cycle.
+  - `WKC2_PERM_ONLY=form,form`: the permuter generates only those forms.
+    For a machine without `build/perm_tried.txt` (a fresh cloud checkout):
+    the other forms failed in earlier runs, and recompiling the two
+    million or so variants takes hours on a few cores (400 functions per
+    10 minutes on 4). While the lifter output is unchanged the result is
+    the same as a full run.
+  - Concurrency: `check.compile_texts` writes `build/texts/N.cpp`; two
+    processes using it at once (a measuring script beside `permute.py`)
+    overwrite each other's files and permute.py crashes. `try.py`
+    (compile_all) is safe beside a pipeline; anything that calls
+    compile_texts is not.
+  - Hand matches (src/game/), shapes worth a form each:
+    - a loop over a u32 count compared unsigned (`beq` on entry where ours
+      has `ble`): `for (u32 i = 0; i < a0->n; i++)` or `(u32)i < n`
+      (fn_009a5cec, fn_00423560, fn_00961828, fn_00290f54);
+    - `&a0->r[i]` on a declared member array of records instead of
+      `(char*)a0 + i * S`: GCC adds the base last (fn_0056e2b0,
+      fn_002802a4, fn_00152388, fn_0003e1b4);
+    - GCC's `-abs(x) >> 31` (x != 0) done on the 64-bit register
+      (rldicl r,r,33,63 where ours has rlwinm): `(u64)(-abs(x)) >> 63`
+      (fn_00c7a760, fn_00b6a958); a sign bit of an int the same way
+      (fn_0041d6bc); a u64 field's top bit is `f >> 63` (fn_0083d880);
+    - a one-bit `bool` bitfield test gives rldicl where a mask gives
+      rlwinm (fn_008cff9c);
+    - a chain of loads read once into a local pointer, then integer adds
+      in the original's order (`(a1 * stride + (int)p->off) + (int)p`,
+      fn_002d8af0 and three like it);
+    - a decremented signed short counter: `if (--a0->f_6 == 0)` with the
+      member declared short (fn_00c9151c);
+    - a pointer argument the lifter passed as int (clrldi in the
+      original): declare it void* (fn_00e564c0, fn_00e5b7cc).
+  - Lifter bugs found (both give code with other semantics, not just other
+    registers):
+    - a do-while latch that compares the counter before stepping it
+      (`cmpwi r31,11; addi r31,r31,1; bne`) is lifted as a test of the
+      stepped value: the loop runs once less (fn_00412aa4,
+      fn_003343e4: `for (i = 4; i < 12; i++)` matches);
+    - `rldicl rD,rS,1,63` of a 64-bit value is lifted as `(u32)(x) >> 31`
+      (bit 31, not 63; fn_0083d880).
+  - Not solved: the 68-byte fn_000fde80 callers where only the clrldi of
+    the first argument is missing (fn_0014383c; about 100): no type of
+    the member, the parameter, the callee or a local, and no statement
+    order, gives the clrldi while the store to the local stays first.
+    120-byte functions whose prologue saves r28 before r0 (fn_00de7040,
+    fn_00d8d100, ...; member function form, locals, throw() tried).
+    fn_00bce53c, fn_000e81c8-like add/or operand orders where swapping the
+    source operands changes nothing (GCC canonicalizes; the pseudo order
+    decides).
+  - More `permute.py` forms, each found from a hand match:
+    - `bool_fields` / `bool_bytes`: u8 members (or `((u8*)p)[n]` bytes)
+      only ever set to 0 or 1 declared bool. GCC schedules a bool store
+      differently: the original restores saved registers before it, where
+      a u8 store keeps them for the epilogue (fn_009259e0 and nine like
+      it, fn_0090da0c);
+    - `shared_returns`: a top-level `if (c) return R;` whose R is also the
+      last return becomes `if (!c) { rest } return R;`: the original
+      reaches its one `return R` from both places (fn_00064c10);
+    - `unsigned_counts`, `wide_signs`, `multiplied_offsets`,
+      `record_pointers` (the hand-match shapes above). `record_pointers`
+      now also works inside any cast (`(void*)(...)`, fn_0045c824), and
+      its struct is named after the function: two functions of one file
+      with the same record size redefined a shared `rec_56`, the whole
+      file failed to compile, and every function in it was lost;
+    - `float_returns`: a void function ending in a call to a void callee
+      returns the call's result as float, double or long long. The
+      original restores the link register before popping the frame
+      (`mtlr; addi r1`, ours `addi r1; mtlr`) when f1 or r3 passes
+      through as the result (fn_00b56a18 returns a float getter's value);
+    - `fma_swaps`: `Z + X * Y` for the lifter's `X * Y + Z`. GCC loads the
+      operands in source order (fn_0049d298);
+    - `member_arrays` (129 matches in one cycle): a member of a record in
+      an array inside an object, lifted as
+      `FIELD(T, (int)(B) + (int)(S + C), D)` with S a scaled index, written
+      as a subscript of a member array at C + D,
+      `((marr*)(B))->arr[i].v`. GCC then computes the int index together
+      with the high part of the offset, sign-extends it and adds the base
+      as a 64-bit address (`addi; extsw; add`, the low four bits of the
+      offset left as the displacement: 252 = 240 + 12), where integer
+      arithmetic gives `add; clrldi` (fn_000737dc, fn_0056febc,
+      fn_0057064c, fn_004c6ec0). `tools/deltas.py` group "ours extra
+      rldicl, lacks addi,extsw" (228 near-misses) is mostly this;
+      a later cycle (110 more) also takes a `(char*)` base, a bare
+      member path (`a0->f_8.f_4`) and an `aN` parameter base, retyping
+      that parameter from `int` to `void*` (fn_007e537c, fn_000c4b8c);
+    - `magic_divides`: the high word of a multiply by a reciprocal,
+      `((unsigned long long)(u32)((u32)(X) >> s) * M) >> 32`, written as
+      the division it came from (the divisor is derived and checked on
+      sample values): lifted as a 64-bit multiply GCC emits `mulld` where
+      the original has `mulhwu` (fn_001bc3a8, a pointer difference / 56);
+    - `builtin_calls` (lift.py) parses call arguments with balanced
+      parentheses: a regular expression stopped at two levels and missed
+      `memset((void*)(((int)(a0) + 65536) + -26384), 0, 128)`
+      (fn_007564f4 and four like it);
+    - `lift.py`, 2026-12-13 (23,158 -> 23,195 with the hand matches
+      below): a do-loop test that compares the counter before its step
+      gets the constant moved by the step (fn_00412aa4); the top bit of a
+      u64 is `(u32)(v >> 63)` and bits of a u64 below bit 32 are the low
+      word shifted (fn_003343e4, fn_00336450); a parameter past the
+      eighth is read from the caller's parameter area above the frame
+      (`lwz r3,116(r1)` in a leaf is `a8`, not a local, and is not the
+      result just because it lands in r3: fn_00b78d00, fn_00b78c74,
+      fn_00021498);
+    - `typed_results` (241 matches in one cycle): a callee whose result
+      is only used as the object of virtual calls declared to return that
+      class (`struct unk_..._vc0* fn_002e4124(u32);`) instead of `void*`
+      cast at the call. With the cast GCC zero-extends the object pointer
+      later and sets up the arguments in another order (`clrldi r3` after
+      `clrldi r5`, fn_00317a44 and a family of about 50 in 0031xxxx and
+      0032xxxx);
+    - `u32_objects` (156): an object parameter declared `u32` and cast
+      at each use (`((unk_..._a0*)(a0))->vf0()`): the original
+      zero-extends it on entry (`clrldi r3,r3,32` before the call through
+      it, fn_00f45ad8; delta group "ours lacks rldicl"). The same idea
+      on members (a u32 member used as an object declared a class
+      pointer) and on virtual results matched nothing;
+    - `u32_voids` (14): the same for `void*` parameters;
+    - `element_addresses` (10): an element address of a member array,
+      base + scaled index + constant, written as `&((arr*)(a0))->e[i]`,
+      with the index parameter `u32` and the base `void*` (field reads
+      off the base then `(char*)(a0) + K`): a bounds-checked element of
+      48 bytes, `if (a1 < a0->n) return &a0->e[a1];` (fn_00212c78);
+    - `pointer_params` (8): a callee called twice whose parameter gets an
+      int parameter in one call and a pointer parameter in the other
+      declared `void*`, with the int parameters passed only there
+      (fn_000769b4 lookups, fn_004a4800);
+    - `abs_selects`: GCC's branch-free select
+      `((u32)((int)(-abs(E)) >> 31) & M) + C` written as
+      `E == 0 ? C : C + M` (fn_006ab668).
+  - Further hand-match shapes:
+    - a buffer writer: `u32 v = a1; if (p2) { *a0++ = p2; v = a1 | 1; }
+      *a0++ = v; return a0;` where the lifter wrote `&a0->f_4`
+      (fn_00b8fccc);
+    - a bool returned as u32: `xori; clrlwi 24; clrldi 56` (fn_00b8b6c8);
+    - pool push `a0->n++; r = a0->e + a0->n - 1;`: the array base plus
+      the count, then minus one (fn_0003dee8);
+    - nested table lookup through a sub-object pointer, record size 88
+      (fn_003206b0).
+    - a count of nonzero bytes as `if (x) n++;` three times: the first
+      test becomes 64-bit `neg; rldicl 1,63`, the sum of
+      `(u32)-(int)x >> 31` the lifter writes does not (fn_003c9b90);
+    - a bounds-checked subscript `if (a1 < 16) return &a0->e[a1];` of a
+      fixed-size member array: the add's operands come out as
+      `add r3,r0,r4`; `a0 + (a1 << 4)` gives `add r3,r4,r0`
+      (fn_0019ef48, fn_0019ef68);
+    - a `u16` index parameter: no zero extension on entry (the caller's
+      job), and the multiply's operands in the original order
+      (fn_003e4454);
+    - a 64-bit sign bit `(u64)(x - 1) >> 63` (fn_004240e8) and a `u64`
+      return where the lifter's u32 added `clrldi 32` (fn_0038abbc);
+    - two lookups through `fn_000769b4` (a string table) in one function:
+      the lifter declares the callee with the first call's types, so a
+      pointer parameter passed in the second call gets `extsw`; the
+      callee's parameter and both caller parameters are `void*`
+      (fn_0048699c and six like it);
+    - a `long long` parameter passed on to two virtual calls: `mr` where
+      int gives `extsw` (fn_0039efa8, fn_0039aea0, fn_00393eb8);
+    - a loop over six 48-byte records written as `a0->e[i].f_4` with a
+      fixed array, where the lifter's byte offset swaps an add
+      (fn_00064cb4); a counting loop with two nested ifs and the early
+      returns split (`if (a0 == 0) return 3; a0->f_0 = 0; if (a1 == 0)
+      return 3;`) to drop the `bdnz+` hint (fn_00a2e57c);
+    - `memset` as a builtin by an asm label when the lifter missed it
+      (`void* memset(void*, int, unsigned int) __asm__("fn_00bc2f30");`,
+      fn_003f3448).
+  - Not solved: fn_00c90e98 (aligned malloc: the store before the
+    restore of r29 stays after it whatever the store's type, volatile
+    included); fn_0046baf8 (the second `return 0` path: the original
+    duplicates the success return instead of jumping back; or/early
+    return/result variable tried); fn_00e79fcc and fn_00e73fb0 (two
+    argument `mr`s in the other order); fn_00b8ba30 (r9 against r11);
+    fn_002a3c1c (mtlr order with a u8 result: the float_returns idea
+    does not apply).
+    The fn_0036941c family (about ten 00368xxx/00369xxx functions: the
+    second call's zero-extended argument is set up before the load of
+    its first; int, u32, u64 and hoisted forms tried), fn_00a6d4b0 (li r5
+    before mr r3 in one of three like calls), fn_00a622e4 (clrldi on the
+    call argument but not the store base), fn_00b9c668, fn_002ceff0 and
+    fn_00140cfc (compare and add operand orders GCC canonicalizes).
+    The serializer family (about 60: fn_00a71a94 x27 of 128 bytes,
+    fn_00a738f4, fn_00a753ec, fn_00a487bc; calls into fn_00a41278 /
+    fn_00a4163c): in a three-argument call the original zero-extends the
+    address argument (`clrldi r4`) before `mr r3`; ours after. Tried:
+    u32/u8*/void* callee parameters, a typed or void* stream, array
+    members, the address in a local, u32 arithmetic. Also not solved:
+    constructors whose base vtable store survives through a
+    zero-extended `this` (delta groups "lacks lwz x2, rldicl, stw x2"
+    and "lacks lwz, rldicl, stw", 126, fn_00f45ac0, fn_00e50f88): every
+    C++ and helper form tried lets GCC drop the dead store.
+    Also tried without success: fn_00b37bcc (all 120 orders of the last
+    five stores), fn_006accb4 (vector store address form), fn_00f982f0
+    (float constant scheduling), fn_00430294 (register allocation),
+    fn_002db030 (GCC reassociates the adds), fn_008f90e8 (only prologue
+    scheduling left with six arguments; an 88-byte family),
+    fn_0055e964 (`rlwinm 24,27` kept where GCC narrows to `0,27`; int,
+    u8, u32 and nibble bitfield forms tried), fn_005526b4 and
+    fn_005aa798 (the `clrldi`/`mr` of the saved argument scheduled
+    before the first call in the original, after it in ours).
+- Why functions do not lift (2026-12-13, 10,183 unmatched functions
+  within the size limit): jump into a loop body 1,803; branch out of a
+  loop body 988; vtable internals used as a value 854; spill 762;
+  unknown opcode 668; stack load 545 (mostly 64-bit locals, not
+  parameters); too much duplicated code 443; register read before set
+  430; loop test with side effects 357.
 - Lifter research, 2026-12-11 (19,823 -> 20,493, nothing lost). Found with
   `tools/deltas.py` (near-misses grouped by instruction difference) and
   solved one example each with `tools/lift_try.py`:

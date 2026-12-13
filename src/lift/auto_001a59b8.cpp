@@ -18,7 +18,7 @@ int fn_001a7dac(unk_001a7dac_a0* a0, int a1, int a2) {
     int t2;
     int t3;
     t0 = stub_0019fd14((int)(a2));
-    if ((int)(FIELD(u64, t0, 0) >> 63) != 0) {
+    if ((u32)(FIELD(u64, t0, 0) >> 63) != 0) {
         return (int)(0);
     }
     t1 = fn_00041b4c((void*)(a0));

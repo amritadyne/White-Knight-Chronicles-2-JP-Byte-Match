@@ -20,8 +20,8 @@ struct unk_0062799c_a3 {
 };
 int fn_0062799c(unk_0062799c_a0* a0, int a1, int a2, unk_0062799c_a3* a3) {
     stub_00627758((void*)(a0), (int)(a2));
-    a0->f_a0 = 0.0f;
-    a0->f_a4 = 0.0f;
+    a0->f_a0 = (u32)(0);
+    a0->f_a4 = (u32)(0);
     fn_005f3d7c((u32)(a0->f_24), (u32)(a3->f_4), (int)(0));
     return (int)(1);
 }

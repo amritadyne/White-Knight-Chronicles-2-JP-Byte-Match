@@ -8,17 +8,15 @@ extern "C" {
 struct unk_00cb75f4_a0 {
     virtual void vf0(void);
 };
-void fn_00cb75f4(unsigned a0_) {
-    unk_00cb75f4_a0* a0 = (unk_00cb75f4_a0*)a0_;
-    a0->vf0();
+void fn_00cb75f4(u32 a0) {
+    ((unk_00cb75f4_a0*)(a0))->vf0();
 }
 
 struct unk_00cb7640_a0 {
     virtual void vf0(void);
 };
-void fn_00cb7640(unsigned a0_) {
-    unk_00cb7640_a0* a0 = (unk_00cb7640_a0*)a0_;
-    a0->vf0();
+void fn_00cb7640(u32 a0) {
+    ((unk_00cb7640_a0*)(a0))->vf0();
 }
 
 }

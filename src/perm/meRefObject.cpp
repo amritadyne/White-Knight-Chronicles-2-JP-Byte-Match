@@ -16,7 +16,7 @@ struct unk_00b2dde8_a0 {
 extern unk_00b2dde8_g280 g_00b2dde8_0;
 extern char g_00b2dde8_1[];
 void fn_00b2dde8(unk_00b2dde8_a0* a0) {
-    a0->f_4 = 0.0f;
+    a0->f_4 = (u32)(0);
     a0->f_0 = (void*)(g_00b2dde8_1);
     (&g_00b2dde8_0)->f_0 = (u32)((&g_00b2dde8_0)->f_0 + 1);
 }
@@ -32,7 +32,7 @@ struct unk_00b2e02c_a0 {
 extern unk_00b2e02c_g280 g_00b2e02c_0;
 extern char g_00b2e02c_1[];
 void fn_00b2e02c(unk_00b2e02c_a0* a0) {
-    a0->f_4 = 0.0f;
+    a0->f_4 = (u32)(0);
     a0->f_0 = (void*)(g_00b2e02c_1);
     (&g_00b2e02c_0)->f_0 = (u32)((&g_00b2e02c_0)->f_0 + 1);
 }

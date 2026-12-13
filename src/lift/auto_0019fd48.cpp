@@ -15,7 +15,7 @@ int fn_001a01f8(void* a0, int a1, int a2) {
     int v1;
     int v3;
     t0 = stub_0019fd14((int)(a2));
-    if ((int)(FIELD(u64, t0, 0) >> 63) == 0) {
+    if ((u32)(FIELD(u64, t0, 0) >> 63) == 0) {
         if ((int)(a1) > (int)(0)) {
             t1 = fn_00041b4c((void*)(a0));
             FIELD(u32, t0, 40) = (u32)(t1);
@@ -34,7 +34,7 @@ int fn_001a0388(void* a0, u32 a1, int a2) {
     void* t0;
     void* t1;
     t0 = stub_0019fd14((int)(a2));
-    if ((int)(FIELD(u64, t0, 0) >> 63) != 0) {
+    if ((u32)(FIELD(u64, t0, 0) >> 63) != 0) {
         return (int)(0);
     }
     t1 = stub_001a0274((void*)(a0), (int)((int)a1), (int)(a2));

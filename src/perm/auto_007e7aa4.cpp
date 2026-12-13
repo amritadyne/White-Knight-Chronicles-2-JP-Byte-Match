@@ -19,9 +19,9 @@ struct unk_007e85a4_a0 {
 };
 u8 fn_007e85a4(unk_007e85a4_a0* a0, int a1, int a2) {
     int t0;
-    int h3_0 = (int)((int)a0->f_1184);
+    __typeof__((int)a0->f_1184) h0 = (int)a0->f_1184;
     a0->f_1124->f_bc = (u32)(0);
-    t0 = stub_007e84cc((void*)(a0), h3_0, (int)(a1), (int)(a2));
+    t0 = stub_007e84cc((void*)(a0), (int)(h0), (int)(a1), (int)(a2));
     return (u8)((u8)t0);
 }
 

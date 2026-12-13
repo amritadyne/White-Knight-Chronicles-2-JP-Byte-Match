@@ -5,48 +5,26 @@
 extern "C" {
 
 
-struct unk_0089fa00_a0 {
-    char pad_0[6452];
-    u8 f_1934;
-    char pad_1935[3];
-    u8 f_1938;
-    char pad_1939[199];
-    u32 f_1a00;
+struct unk_0089fabc_a0 {
+    char pad_0[6402];
+    u16 f_1902;
 };
-void fn_0089fa00(unsigned a0_) {
-    unk_0089fa00_a0* a0 = (unk_0089fa00_a0*)a0_;
+struct marr_0089fabc_0 { char pad[16]; struct { u8 v; char rest[99]; } arr[1]; };
+int fn_0089fabc(unk_0089fabc_a0* a0, int a1) {
     int v0;
-    void* v2;
-    v2 = (void*)((&a0->f_1938));
-    for (v0 = 0; v0 < 8; v0++) {
-        FIELD(u32, v2, 0) = (u32)(0);
-        FIELD(u32, v2, 4) = (u32)(0);
-        v2 = (void*)((char*)v2 + 8);
+    int v4;
+    if ((int)(a0->f_1902) != (int)(0)) {
+        for (v0 = 0; v0 < 64; v0++) {
+            if ((int)(FIELD(u32, (char*)a0 + (int)(v0) * 100, 0)) == (int)(a1)) {
+                (((marr_0089fabc_0*)(a0))->arr[((int)(v0) * 1)].v) = (u8)(1);
+                return (int)((int)(v0) * 1);
+            }
+        }
+        v4 = (int)(-1);
+    } else {
+        v4 = (int)(0);
     }
-    a0->f_1a00 = (u32)(0);
-    a0->f_1934 = (u8)(0);
-}
-
-struct unk_0089fa30_a0 {
-    char pad_0[6452];
-    u8 f_1934;
-    char pad_1935[3];
-    u8 f_1938;
-    char pad_1939[199];
-    u32 f_1a00;
-};
-void fn_0089fa30(unsigned a0_) {
-    unk_0089fa30_a0* a0 = (unk_0089fa30_a0*)a0_;
-    int v0;
-    void* v2;
-    v2 = (void*)((&a0->f_1938));
-    for (v0 = 0; v0 < 8; v0++) {
-        FIELD(u32, v2, 0) = (u32)(0);
-        FIELD(u32, v2, 4) = (u32)(0);
-        v2 = (void*)((char*)v2 + 8);
-    }
-    a0->f_1a00 = (u32)(0);
-    a0->f_1934 = (u8)(0);
+    return (int)(v4);
 }
 
 }

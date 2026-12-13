@@ -15,9 +15,9 @@ struct unk_0028d3f8_a1 {
     u32 f_4;
 };
 void fn_0028d3f8(unk_0028d3f8_a0* a0, unk_0028d3f8_a1* a1) {
-    void* h2_0 = (void*)(a1->f_4 + 128);
+    __typeof__(a1->f_4 + 128) h0 = a1->f_4 + 128;
     a0->f_4 = (u32)(0);
-    fn_0028044c(h2_0);
+    fn_0028044c((void*)(h0));
 }
 
 }

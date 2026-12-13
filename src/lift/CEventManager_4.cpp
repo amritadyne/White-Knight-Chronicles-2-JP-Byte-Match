@@ -10,7 +10,7 @@ struct unk_00c2b87c_a0 {
     u64 f_5c8;
 };
 u32 fn_00c2b87c(unk_00c2b87c_a0* a0) {
-    return (u32)(((u32)(a0->f_5c8) >> 31));
+    return (u32)((u32)(a0->f_5c8) >> 31);
 }
 
 struct unk_00c2b888_a0 {
@@ -18,7 +18,7 @@ struct unk_00c2b888_a0 {
     u64 f_5c8;
 };
 u32 fn_00c2b888(unk_00c2b888_a0* a0) {
-    return (u32)(((u32)(a0->f_5c8) >> 30) & 0x1);
+    return (u32)((u32)((a0->f_5c8 >> 30) & 0x1));
 }
 
 struct unk_00c2b8b0_a0 {

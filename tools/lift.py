@@ -17,6 +17,7 @@ the ones that do not match.
 """
 import bisect
 import copy
+import itertools
 import re
 import struct
 import sys
@@ -370,7 +371,7 @@ class Lifter:
                 v = Value(f'a{j - 3}', self.preset.get(j, 'int'))
                 v.path = (j,)
                 self.args[j] = v
-                if self.gpr[j] is None:
+                if j <= 10 and self.gpr[j] is None:
                     self.gpr[j] = v
 
     def reg(self, r):
@@ -826,6 +827,10 @@ class Lifter:
         self.merge(states, join)
         return None if self.ended else join
 
+    def frame_size(self):
+        """The frame stdu r1,-N(r1) makes, or None without one."""
+        return next((-s16(w & 0xFFFC) for w in self.words[:6] if w >> 26 == 62 and w & 3 == 1 and (w >> 16) & 31 == 1), None)
+
     def locals_size(self):
         """The size of the original's locals: its frame (stdu r1,-N(r1)) less
         the 112-byte linkage and parameter area and the saved registers
@@ -1261,6 +1266,23 @@ class Lifter:
                 if (bi >> 2) not in self.cr:
                     raise Fail('loop condition field never set')
                 a, b_, kind = self.cr[bi >> 2]
+                # A loop variable compared before its step (cmpwi r31,11;
+                # addi r31,r31,1; bne): its name now holds the stepped
+                # value, so compare that with the constant plus the step
+                # (fn_00412aa4). A test that cannot be rewritten so fails.
+                stepped = {id(var): self.gpr[r] for r, var in carried.items()
+                           if self.gpr[r] is not None and self.gpr[r] is not var}
+                for side in (0, 1):
+                    x, other = (a, b_) if side == 0 else (b_, a)
+                    if not isinstance(x, Value) or id(x) not in stepped:
+                        continue
+                    now = stepped[id(x)]
+                    m = re.fullmatch(re.escape(paren(x)) + r' \+ (-?\d+)', now.text)
+                    if m is None or getattr(now, 'origin', None) is not x or isinstance(other, Value) \
+                            or not re.fullmatch(r'-?\d+', str(other)):
+                        raise Fail('loop test reads a variable before its step')
+                    k = str(int(other) + int(m.group(1)))
+                    a, b_ = (a, k) if side == 0 else (k, b_)
                 a = updates.get(id(a), a)
                 b_ = updates.get(id(b_), b_) if isinstance(b_, Value) else b_
                 self.cr[bi >> 2] = (a, b_, kind)
@@ -1572,6 +1594,18 @@ class Lifter:
             v.i2f = self.slots[d][1]
             self.fpr[rt] = v
             return
+        if op == 32 and ra == 1 and not self.fargs:
+            # A parameter past the eighth, in the caller's parameter area
+            # above this function's frame (lwz r3,116(r1) in a leaf is the
+            # ninth: fn_00b78d00). Read as a local, it lost the argument.
+            off = d - (self.frame_size() or 0) - LOCALS
+            if off >= 0 and off % 8 == 4:
+                j = 11 + off // 8
+                self.param(j)
+                self.read_args.add(j)
+                self.set(rt, self.args[j])
+                self.fresh.discard(rt)          # r3 as a base register, not a result
+                return
         if op == 32 and ra == 1 and self.slots.get(d, (None,))[0] == 'fctiw':       # lwz after fctiwz/stfiwx
             v = Value(f'(int)({self.slots[d][1].text})', 'int')
             v.conv = True
@@ -1705,9 +1739,6 @@ class Lifter:
                 self.stmts.append(f'__asm__ volatile ("1: mftb %0\\n\\tcmpwi 7, %0, 0\\n\\tbeq- 7, 1b" : "=r"({name}) : : "cr7");')
                 self.set(rt, Value(name, 'u64'))
                 return
-            if xo == 4:                                              # tw: a literal asm trap (breakpoint)
-                self.stmts.append(f'__asm__ volatile ("tw {rt},{ra},{rb}");')
-                return
             if xo == 202 and rb == 0:                                # addze after srawi: signed x / 2^n
                 s_ = getattr(self.reg(ra), 'sra_of', None)
                 if s_ is None:
@@ -1830,33 +1861,6 @@ class Lifter:
                 self.set(rt, Value(f'(int)({b.text}) - (int)({a.text})', 'int', 1))
                 return
             raise Fail(f'op 31/{xo}')
-        if op == 30 and (w >> 2) & 7 == 1:                           # rldicr: sldi / clrrdi
-            sh = ((w >> 11) & 31) | (((w >> 1) & 1) << 5)
-            me = ((w >> 6) & 31) | (((w >> 5) & 1) << 5)
-            x = self.reg(rt)
-            if me == 63 - sh and sh:
-                self.set(ra, Value(f'(unsigned long long)({x.text}) << {sh}', 'u64', 1))
-            elif sh == 0:
-                mask = (2**64 - 1) & ~((1 << (63 - me)) - 1)
-                self.set(ra, Value(f'(unsigned long long)({x.text}) & {mask:#x}ULL', 'u64', 1))
-            else:
-                raise Fail('rldicr')
-            if w & 1:
-                self.cr[0] = (self.gpr[ra], '0', 'signed')
-            return
-        if op == 30 and (w >> 2) & 7 == 3:                           # rldimi: a 64-bit bit field insert
-            sh = ((w >> 11) & 31) | (((w >> 1) & 1) << 5)
-            mb = ((w >> 6) & 31) | (((w >> 5) & 1) << 5)
-            me = 63 - sh
-            if me < mb or w & 1:
-                raise Fail('rldimi')
-            old, src = self.reg(ra), self.reg(rt)
-            mask = ((1 << (64 - mb)) - 1) & ~((1 << (63 - me)) - 1)
-            v = Value(f'((unsigned long long)({old.text}) & {~mask & (2**64 - 1):#x}ULL) | '
-                      f'(((unsigned long long)({src.text}) << {sh}) & {mask:#x}ULL)', 'u64', 1)
-            v.bf_insert = (old, src, mb, me - mb + 1)
-            self.set(ra, v)
-            return
         if op == 30 and (w >> 2) & 7 == 0:                           # rldicl
             sh = ((w >> 11) & 31) | (((w >> 1) & 1) << 5)
             mb = ((w >> 6) & 31) | (((w >> 5) & 1) << 5)
@@ -1891,18 +1895,22 @@ class Lifter:
                     if w & 1:
                         self.cr[0] = (self.gpr[ra], '0', 'signed')
                     return
-            if v.ctype == 'u64' and width <= 32 and n + width > 32:  # bits of a doubleword (ld)
-                # A 64-bit value's own high bits: shifted in 64 bits, not
-                # cut to 32 first (rldicl r9,r0,1,63 after ld is the sign
-                # bit of the doubleword, fn_001a1620).
-                x = f'({v.text} >> {n})'
-                text = f'(int){x}' if n + width == 64 else f'(int)({x} & {(1 << width) - 1:#x})'
-                self.set(ra, Value(text, 'int', 1))
+            if sh == 1 and mb == 63 and v.ctype == 'u64':            # the top bit of a 64-bit value
+                self.set(ra, Value(f'(u32)({paren(v)} >> 63)', 'u32', 1))
                 if w & 1:
                     self.cr[0] = (self.gpr[ra], '0', 'signed')
                 return
             if sh == 1 and mb == 63:                                 # the sign bit (sign-extended value)
                 n, width = 31, 1
+            if mb > 32 and n + width <= 32 and v.ctype == 'u64':    # bits of a 64-bit value: ld, rldicl
+                x = paren(v) if n == 0 else f'({paren(v)} >> {n})'
+                # A field ending at bit 31 is the low word shifted (fn_00336450).
+                text = f'(u32)({paren(v)}) >> {n}' if n + width == 32 and n else \
+                    f'(u32)({x})' if n + width == 32 else f'(u32)({x} & {(1 << width) - 1:#x})'
+                self.set(ra, Value(text, 'u32', 1))
+                if w & 1:
+                    self.cr[0] = (self.gpr[ra], '0', 'signed')
+                return
             if mb > 32 and n + width <= 32:
                 x = f'(u32)({v.text})' if n == 0 else f'((u32)({v.text}) >> {n})'
                 text = x if n + width == 32 else f'{x} & {(1 << width) - 1:#x}'
@@ -1959,12 +1967,6 @@ class Lifter:
         if base.ctype == 'toc':
             raise Fail('store into the TOC')
         value = self.freg(rt) if op in (52, 54) else self.reg(rt)
-        bfi = getattr(value, 'bf_insert', None)
-        if bfi is not None and op == 62:
-            target = self.field('u64', base, d)
-            if bfi[0].text == target.text:
-                self.stmts.append(f'((BF64<{bfi[2]}, {bfi[3]}>*)(&{target.text}))->b = {bfi[1].text};')
-                return
         bit = getattr(value, 'bit_op', None)
         if op == 38 and bit is not None and (bit[0][0] is base or bit[0][0].text == base.text) and bit[0][1] == d:
             self.stmts.append(f'FIELD(BF8, {paren(base)}, {d}).b{bit[1]} = {bit[2]};')
@@ -2931,6 +2933,133 @@ def wide_params(code, callees, limit=4):
         out.append(('\n'.join([m.group(1) + ', '.join(ps) + m.group(3), text]), new))
     return out[:limit]
 
+def pointer_params(code, callees):
+    """[(code, callees)] with a callee's int parameter declared void* when
+    the function passes it a pointer parameter in one call and an int
+    parameter in another, and the int parameters only passed on there
+    declared void* too: the lifter takes the first call's types, so the
+    pointer is passed with extsw where the original has clrldi
+    (fn_0048699c: two lookups through fn_000769b4)."""
+    m = re.match(r'^(.*?\w+\()(.*?)(\)(?: throw\(\))? \{)$', code.split('\n', 1)[0])
+    if not m or not m.group(2) or m.group(2) == 'void':
+        return []
+    params = [s.strip() for s in m.group(2).split(',')]
+    ptype = {}
+    for s in params:
+        pm = re.fullmatch(r'(.+?)\s*(a\d+)', s)
+        if pm:
+            ptype[pm.group(2)] = pm.group(1).strip()
+    first, body = code.split('\n', 1)
+    sel = []                                              # (key, position)
+    for key, (rtype, types, local) in callees.items():
+        spans = _call_spans(body, callee_name(key, local))
+        if len(spans) < 2:
+            continue
+        for i, ty in enumerate(types):
+            if ty != 'int':
+                continue
+            args = [a[i] for _, _, a in spans if len(a) > i]
+            names = [re.fullmatch(r'\(int\)\((a\d+)\)', a) for a in args]
+            if not all(names):
+                continue
+            kinds = {ptype.get(n.group(1), '').endswith('*') for n in names}
+            if kinds == {True, False}:
+                sel.append((key, i))
+    if not sel:
+        return []
+    new, text = dict(callees), body
+    for key, i in sel:
+        rtype, types, local = new[key]
+        t = list(types)
+        t[i] = 'void*'
+        new[key] = (rtype, tuple(t) if isinstance(types, tuple) else t, local)
+        for s, e, a in reversed(_call_spans(text, callee_name(key, local))):
+            if len(a) > i:
+                a = list(a)
+                a[i] = re.sub(r'^\(int\)', '(void*)', a[i])
+                text = text[:s] + f'{callee_name(key, local)}({", ".join(a)})' + text[e:]
+    ps = list(params)
+    for k, s in enumerate(params):
+        pm = re.fullmatch(r'int (a\d+)', s)
+        if not pm:
+            continue
+        n = pm.group(1)
+        if len(re.findall(rf'\b{n}\b', text)) == len(re.findall(rf'\(void\*\)\({n}\)', text)):
+            ps[k] = f'void* {n}'
+    return [('\n'.join([m.group(1) + ', '.join(ps) + m.group(3), text]), new)]
+
+def typed_results(code, callees):
+    """[(code, callees)] with a callee whose result is only used as an
+    object for virtual calls declared to return that class: cast from
+    void* the object pointer is extended later and GCC sets up the call's
+    arguments in another order (clrldi r3 after r5, fn_00317a44)."""
+    out = []
+    for key, (rtype, types, local) in callees.items():
+        if rtype not in ('void*', 'int', 'u32'):
+            continue
+        name = callee_name(key, local)
+        ms = list(re.finditer(rf'^(\s*)(t\d+) = {re.escape(name)}\(', code, re.M))
+        if len(ms) != 1 or len(_call_spans(code, name)) != 1:
+            continue
+        t = ms[0].group(2)
+        casts = set(re.findall(rf'\(\((unk_[0-9a-f]{{8}}_vc\d+)\*\)\({t}\)\)', code))
+        if len(casts) != 1:
+            continue
+        cls = casts.pop()
+        text = re.sub(rf'^(\s*)(?:void\*|int|u32) {t};$', rf'\1{cls}* {t};', code, count=1, flags=re.M)
+        if text == code:
+            continue
+        text = text.replace(f'(({cls}*)({t}))', t)
+        new = dict(callees)
+        new[key] = (f'struct {cls}*', types, local)
+        out.append((text, new))
+    return out
+
+def u32_objects(code, callees):
+    """[(code, callees)] with an object parameter declared u32 and cast at
+    each use: the original zero-extends it on entry (clrldi r3,r3,32
+    before a virtual call through it, fn_00f45ad8). Each such parameter
+    alone, then all of them."""
+    m = re.match(r'^(.*?\w+\()(.*?)(\)(?: throw\(\))? \{)$', code.split('\n', 1)[0])
+    if not m or not m.group(2) or m.group(2) == 'void':
+        return []
+    params = [s.strip() for s in m.group(2).split(',')]
+    first, body = code.split('\n', 1)
+    found = []
+    for k, s in enumerate(params):
+        pm = re.fullmatch(r'(unk_[0-9a-f]{8}_a\d+)\* (a\d+)', s)
+        if pm and re.search(rf'\b{pm.group(2)}->', body):
+            found.append(k)
+    sets = [[k] for k in found] + ([found] if len(found) > 1 else [])
+    out = []
+    for sel in sets:
+        ps, text = list(params), body
+        for k in sel:
+            ty, name = params[k].rsplit(' ', 1)
+            ps[k] = f'u32 {name}'
+            text = re.sub(rf'\b{name}->', f'(({ty})({name}))->', text)
+        out.append(('\n'.join([m.group(1) + ', '.join(ps) + m.group(3), text]), callees))
+    return out[:4]
+
+def u32_voids(code, callees):
+    """[(code, callees)] with void* parameters declared u32, each alone
+    then all: the original zero-extends the parameter on entry (as
+    u32_objects for struct pointers)."""
+    m = re.match(r'^(.*?\w+\()(.*?)(\)(?: throw\(\))? \{)$', code.split('\n', 1)[0])
+    if not m or not m.group(2) or m.group(2) == 'void':
+        return []
+    params = [s.strip() for s in m.group(2).split(',')]
+    first, body = code.split('\n', 1)
+    found = [k for k, s in enumerate(params) if re.fullmatch(r'void\* a\d+', s)]
+    sets = [[k] for k in found] + ([found] if len(found) > 1 else [])
+    out = []
+    for sel in sets:
+        ps = list(params)
+        for k in sel:
+            ps[k] = 'u32 ' + params[k].split()[1]
+        out.append(('\n'.join([m.group(1) + ', '.join(ps) + m.group(3), body]), callees))
+    return out[:4]
+
 def wide_returns(code, callees):
     """[(code, callees)] with an int function whose result comes from a
     call declared long long, together with the callee and the variables on
@@ -3026,9 +3155,11 @@ def builtin_calls(code, callees):
     trampoline at 0xbc0000-0xbd0000 of a fitting shape) and each builtin it
     could be, called by the builtin's own name with a block-scope asm label
     for the callee's symbol: GCC sets up a builtin's arguments in another
-    order (li r5 before mr r3 for memset, fn_001d12bc). [] if there is none."""
+    order (li r5 before mr r3 for memset, fn_001d12bc). Then every such call
+    converted at once, a few combinations of candidates (memset then strcpy,
+    fn_007abbb0). [] if there is none."""
     first, body = code.split('\n', 1)
-    out = []
+    per = []                                           # [(fname, rtype, [(name, ret, params)])]
     for key, (rtype, types, local) in callees.items():
         address = callee_address(key)
         if local or not 0xbc0000 <= address < 0xbd0000:
@@ -3036,32 +3167,52 @@ def builtin_calls(code, callees):
         fname = callee_name(key, False)
         if not re.search(rf'\b{fname}\(', body):
             continue
-        for name, ret, params in BUILTINS.get(tuple(types), []):
-            if rtype == 'void' or name in ('memset', 'memcpy', 'memmove', 'strcpy', 'strcat') or rtype in ('int', 'u32'):
-                pass
-            else:
-                continue
-
-            def call(m):
-                args = _split_args(m.group(1))
-                if args is None or len(args) != len(params):
-                    return m.group(0)
-                return f'{name}(' + ', '.join(f'({pt})({a})' for pt, a in zip(params, args)) + ')'
-            new = re.sub(rf'\b{fname}\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)', call, body)
-            if new == body:
-                continue
-            decl = f'    {ret} {name}({", ".join(params)}) __asm__("{fname}");'
-            lines = new.split('\n')
-            k = 0
-            while k < len(lines) and re.match(r'^    [\w* ]+ [\w\[\]]+;$', lines[k]):
-                k += 1
-            lines.insert(k, decl)
-            new = '\n'.join(lines)
-            if ret != 'void*' and ret not in ('int',):     # results kept as the lifted type
-                new = re.sub(rf'= {name}\(', f'= ({rtype if rtype != "void" else "void*"}){name}(', new)
-            out.append((f'{first}\n{new}', callees))
+        shape = tuple('int' if t == 'u32' else t for t in types)     # unsigned sizes too
+        cands = [c for c in BUILTINS.get(tuple(types), BUILTINS.get(shape, []))
+                 if rtype == 'void' or c[0] in ('memset', 'memcpy', 'memmove', 'strcpy', 'strcat')
+                 or rtype in ('int', 'u32')]
+        if cands:
+            per.append((fname, rtype, cands))
+    out = []
+    for fname, rtype, cands in per:
+        for cand in cands:
+            new = _builtin(body, fname, rtype, cand)
+            if new is not None:
+                out.append((f'{first}\n{new}', callees))
+    if len(per) > 1:
+        for combo in list(itertools.product(*[c for _, _, c in per]))[:8]:
+            new = body
+            for (fname, rtype, _), cand in zip(per, combo):
+                new = _builtin(new, fname, rtype, cand) or new
+            if new != body:
+                out.append((f'{first}\n{new}', callees))
     return out
 
+
+def _builtin(body, fname, rtype, cand):
+    """body with the calls of fname written as the builtin cand (name, return
+    type, parameter types) and its asm-labelled declaration; None if no call
+    has the builtin's arity."""
+    name, ret, params = cand
+    # Balanced parsing: an argument like (void*)(((int)(a0) + 65536) + -26384)
+    # nests deeper than a regular expression follows (fn_007564f4).
+    new = body
+    for start, end, args in reversed(_call_spans(body, fname)):
+        if len(args) != len(params):
+            continue
+        new = new[:start] + f'{name}(' + ', '.join(f'({pt})({a})' for pt, a in zip(params, args)) + ')' + new[end:]
+    if new == body:
+        return None
+    decl = f'    {ret} {name}({", ".join(params)}) __asm__("{fname}");'
+    lines = new.split('\n')
+    k = 0
+    while k < len(lines) and re.match(r'^    [\w* ]+ [\w\[\]]+;$', lines[k]):
+        k += 1
+    lines.insert(k, decl)
+    new = '\n'.join(lines)
+    if ret != 'void*' and ret not in ('int',):     # results kept as the lifted type
+        new = re.sub(rf'= {name}\(', f'= ({rtype if rtype != "void" else "void*"}){name}(', new)
+    return new
 
 def _split_args(text):
     """The top-level comma-separated arguments of a call. None if unbalanced."""

@@ -16,7 +16,7 @@ struct unk_008c2574_a0 {
     char pad_0[272];
     u8 f_110;
     char pad_111[4059];
-    u8 f_10ec;
+    bool f_10ec;
     char pad_10ed[1];
     u16 f_10ee;
     char pad_10f0[513];
@@ -29,10 +29,9 @@ int fn_008c2574(unk_008c2574_a0* a0) {
     u32 v0;
     int v1;
     if ((int)((&g_008c2574_0)->f_0) != (int)(0)) {
-        void* h7_0 = (void*)((&g_008c2574_0)->f_0);
         a0->f_10ec = (u8)(0);
         a0->f_10ee = (u16)(120);
-        fn_00bcaee0(h7_0, (int)(1));
+        fn_00bcaee0((void*)((&g_008c2574_0)->f_0), (int)(1));
         v0 = (u32)(((u32*)(&a0->f_110))[101]);
         fn_00bc8890((void*)((&a0->f_12f1)), (void*)(g_008c2574_1), (int)((int)(short)(a0->f_10ee)));
         t2 = fn_00bc8660((void*)((&a0->f_110)), (void*)(v0), (int)(219), (int)(0), (void*)((&a0->f_12f1)), (u32)(268436224));

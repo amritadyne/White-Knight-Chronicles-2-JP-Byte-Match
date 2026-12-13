@@ -19,9 +19,9 @@ struct unk_007ea004_a0 {
 };
 u8 fn_007ea004(unk_007ea004_a0* a0, int a1, int a2) {
     int t0;
-    int h3_0 = (int)((int)a0->f_1184);
+    __typeof__((int)a0->f_1184) h0 = (int)a0->f_1184;
     a0->f_1124->f_bc = (u32)(9);
-    t0 = stub_007e84cc((void*)(a0), h3_0, (int)(a1), (int)(a2));
+    t0 = stub_007e84cc((void*)(a0), (int)(h0), (int)(a1), (int)(a2));
     return (u8)((u8)t0);
 }
 
@@ -38,9 +38,9 @@ struct unk_007ea04c_a0 {
 };
 u8 fn_007ea04c(unk_007ea04c_a0* a0, int a1, int a2) {
     int t0;
-    int h3_0 = (int)((int)a0->f_1184);
+    __typeof__((int)a0->f_1184) h0 = (int)a0->f_1184;
     a0->f_1124->f_bc = (u32)(8);
-    t0 = stub_007e84cc((void*)(a0), h3_0, (int)(a1), (int)(a2));
+    t0 = stub_007e84cc((void*)(a0), (int)(h0), (int)(a1), (int)(a2));
     return (u8)((u8)t0);
 }
 
@@ -57,9 +57,9 @@ struct unk_007ea094_a0 {
 };
 u8 fn_007ea094(unk_007ea094_a0* a0, int a1, int a2) {
     int t0;
-    int h3_0 = (int)((int)a0->f_1184);
+    __typeof__((int)a0->f_1184) h0 = (int)a0->f_1184;
     a0->f_1124->f_bc = (u32)(7);
-    t0 = stub_007e84cc((void*)(a0), h3_0, (int)(a1), (int)(a2));
+    t0 = stub_007e84cc((void*)(a0), (int)(h0), (int)(a1), (int)(a2));
     return (u8)((u8)t0);
 }
 
@@ -76,9 +76,9 @@ struct unk_007ea0dc_a0 {
 };
 u8 fn_007ea0dc(unk_007ea0dc_a0* a0, int a1, int a2) {
     int t0;
-    int h3_0 = (int)((int)a0->f_1184);
+    __typeof__((int)a0->f_1184) h0 = (int)a0->f_1184;
     a0->f_1124->f_bc = (u32)(6);
-    t0 = stub_007e84cc((void*)(a0), h3_0, (int)(a1), (int)(a2));
+    t0 = stub_007e84cc((void*)(a0), (int)(h0), (int)(a1), (int)(a2));
     return (u8)((u8)t0);
 }
 
@@ -95,9 +95,9 @@ struct unk_007ea124_a0 {
 };
 u8 fn_007ea124(unk_007ea124_a0* a0, int a1, int a2) {
     int t0;
-    int h3_0 = (int)((int)a0->f_1184);
+    __typeof__((int)a0->f_1184) h0 = (int)a0->f_1184;
     a0->f_1124->f_bc = (u32)(5);
-    t0 = stub_007e84cc((void*)(a0), h3_0, (int)(a1), (int)(a2));
+    t0 = stub_007e84cc((void*)(a0), (int)(h0), (int)(a1), (int)(a2));
     return (u8)((u8)t0);
 }
 
@@ -114,9 +114,9 @@ struct unk_007ea16c_a0 {
 };
 u8 fn_007ea16c(unk_007ea16c_a0* a0, int a1, int a2) {
     int t0;
-    int h3_0 = (int)((int)a0->f_1184);
+    __typeof__((int)a0->f_1184) h0 = (int)a0->f_1184;
     a0->f_1124->f_bc = (u32)(4);
-    t0 = stub_007e84cc((void*)(a0), h3_0, (int)(a1), (int)(a2));
+    t0 = stub_007e84cc((void*)(a0), (int)(h0), (int)(a1), (int)(a2));
     return (u8)((u8)t0);
 }
 
@@ -133,9 +133,9 @@ struct unk_007ea1b4_a0 {
 };
 u8 fn_007ea1b4(unk_007ea1b4_a0* a0, int a1, int a2) {
     int t0;
-    int h3_0 = (int)((int)a0->f_1184);
+    __typeof__((int)a0->f_1184) h0 = (int)a0->f_1184;
     a0->f_1124->f_bc = (u32)(3);
-    t0 = stub_007e84cc((void*)(a0), h3_0, (int)(a1), (int)(a2));
+    t0 = stub_007e84cc((void*)(a0), (int)(h0), (int)(a1), (int)(a2));
     return (u8)((u8)t0);
 }
 
@@ -152,9 +152,9 @@ struct unk_007ea1fc_a0 {
 };
 u8 fn_007ea1fc(unk_007ea1fc_a0* a0, int a1, int a2) {
     int t0;
-    int h3_0 = (int)((int)a0->f_1184);
+    __typeof__((int)a0->f_1184) h0 = (int)a0->f_1184;
     a0->f_1124->f_bc = (u32)(2);
-    t0 = stub_007e84cc((void*)(a0), h3_0, (int)(a1), (int)(a2));
+    t0 = stub_007e84cc((void*)(a0), (int)(h0), (int)(a1), (int)(a2));
     return (u8)((u8)t0);
 }
 
@@ -171,9 +171,9 @@ struct unk_007ea244_a0 {
 };
 u8 fn_007ea244(unk_007ea244_a0* a0, int a1, int a2) {
     int t0;
-    int h3_0 = (int)((int)a0->f_1184);
+    __typeof__((int)a0->f_1184) h0 = (int)a0->f_1184;
     a0->f_1124->f_bc = (u32)(1);
-    t0 = stub_007e84cc((void*)(a0), h3_0, (int)(a1), (int)(a2));
+    t0 = stub_007e84cc((void*)(a0), (int)(h0), (int)(a1), (int)(a2));
     return (u8)((u8)t0);
 }
 

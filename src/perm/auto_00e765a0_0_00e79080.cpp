@@ -10,11 +10,10 @@ struct unk_00e79080_a2 {
     char pad_0[11];
     u8 f_b;
 };
-void* fn_00e79080(int a0, int a1, unsigned a2_) {
-    unk_00e79080_a2* a2 = (unk_00e79080_a2*)a2_;
+void* fn_00e79080(int a0, int a1, u32 a2) {
     void* t0;
     t0 = fn_00e87250((int)(a0), (int)(a1), (void*)(a2));
-    a2->f_b = (u8)((u32)((u32)(a2->f_b) | 0x20) & (u32)(191));
+    ((unk_00e79080_a2*)(a2))->f_b = (u8)((u32)((u32)(((unk_00e79080_a2*)(a2))->f_b) | 0x20) & (u32)(191));
     return (void*)(t0);
 }
 

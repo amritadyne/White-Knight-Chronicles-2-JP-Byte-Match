@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import JOBS
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_functions, load_units
-from lift import SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
+from lift import callee_name, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, u32_objects, u32_voids, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -37,9 +37,6 @@ MAX_VARIANTS = 720      # orders tried per function (every order of a run of 6)
 MAX_EXTRAS = 150        # other forms (and a few orders of each) per function
 CHUNK = 400             # functions whose variants are compiled together
 MAX_COMPOSITES = 40     # pairs of whole-function transforms per function
-ONLY_ORDERS = int(os.environ.get('WKC2_PERM_ONLY_ORDERS', '24'))   # reorders of each form with WKC2_PERM_ONLY
-DECL_FORMS = {'float_zeros'}                     # forms taking (decls, code), returning [(decls, code)]
-ONLY = [n for n in os.environ.get('WKC2_PERM_ONLY', '').split(',') if n]   # restrict to these forms
 ASSIGN = re.compile(r'^(\s+)(?!return\b)[^\s].* = .*;$')
 
 
@@ -197,33 +194,328 @@ def tail_flips(code):
         out.append('\n'.join(new))
     return out
 
-
-def uint_params(code):
-    """int_params with the parameters taken as unsigned: GCC then
-    zero-extends `this` once for a virtual call through it, where an int
-    gives other code (fn_00f45ad8, 88% as int)."""
-    return int_params(code, 'unsigned')
-
-
-def uint_composites(code, limit=16):
-    """uint_params followed by one other whole-function form (void,
-    struct return, merged ifs, flipped tail, pointer tests, flips, swaps,
-    hoisted loads and arguments, store flags, return types): uint_params
-    alone matched 173, and a function may need a second change too."""
-    others = [lambda c: [voided(c)], lambda c: [struct_return(c)], merge_ors, lambda c: tail_flips(c)[-1:],
-              lambda c: pointer_tests(c)[-1:], lambda c: flips(c)[:2], lambda c: swaps(c)[:2], hoist_loads,
-              lambda c: hoist_args(c, 2), store_flags, return_types, memsets, lambda c: inline_helpers(c)[-1:]]
+def shared_returns(code):
+    """The code with a top-level 'if (c) { return R; }' whose R is also the
+    function's last return turned into 'if (!(c)) { rest } return R;', each
+    such if alone. The original then reaches its one 'return R' from both
+    places (fn_00064c10: bne past the early li r3,-1, and the loop's exit
+    branches back to it)."""
+    lines = code.split('\n')
+    if len(lines) < 4 or lines[-1] != '}' or not re.fullmatch(r'    return [^;]+;', lines[-2]):
+        return []
+    final = lines[-2].strip()
     out = []
-    for first in uint_params(code):
-        for g in others:
-            try:
-                out += [v for v in g(first) if v and v != first]
-            except (IndexError, AttributeError, ValueError):
-                continue
-    return list(dict.fromkeys(out))[:limit]
+    for i in range(1, len(lines) - 4):
+        m = re.fullmatch(r'    if \((.*)\) \{', lines[i])
+        if not m or lines[i + 1].strip() != final or lines[i + 2] != '    }':
+            continue
+        rest = lines[i + 3:-2]
+        if not any(l.strip() for l in rest):
+            continue
+        nested = ['    ' + l if l.strip() else l for l in rest]
+        out.append('\n'.join(lines[:i] + [f'    if (!({m.group(1)})) {{'] + nested + ['    }'] + lines[-2:]))
+    return out[:4]
 
 
-def int_params(code, ty='int'):
+def float_returns(code, callees):
+    """[(code, callees)]: a void function whose last statement is a call to
+    a void callee made to return that call's result, as float, double and
+    long long, the callee declared the same. The lifter sees no result
+    when f1 or r3 passes through untouched, but the original then restores
+    the link register before popping the frame (mtlr; addi r1 where ours
+    has addi r1; mtlr: fn_00b56a18 returns a float getter's result)."""
+    lines = code.split('\n')
+    m = re.match(r'^void (fn_[0-9a-f]{8}\(.*)$', lines[0])
+    if not m or len(lines) < 3 or lines[-1] != '}':
+        return []
+    n = re.fullmatch(r'    ((?:fn|stub)_[0-9a-f]{8}(?:_\d+)?)\((.*)\);', lines[-2])
+    if not n:
+        return []
+    keys = [key for key, (_, _, local) in callees.items() if callee_name(key, local) == n.group(1)]
+    if len(keys) != 1 or callees[keys[0]][0] != 'void':
+        return []
+    out = []
+    for rtype in ('float', 'long long', 'double'):
+        new = dict(callees)
+        _, types, local = new[keys[0]]
+        new[keys[0]] = (rtype, types, local)
+        out.append(('\n'.join([f'{rtype} {m.group(1)}'] + lines[1:-2] + [f'    return {lines[-2].strip()}', '}']), new))
+    return out
+
+
+FMA = re.compile(r'(?:(?<=\()|(?<== ))([\w.>-]+ \* [\w.>-]+) \+ ([\w.>-]+)(?=[);]| [<>=!]=? )')
+
+
+def fma_swaps(code):
+    """The code with float multiply-adds written addend first, Z + X * Y
+    for the lifter's X * Y + Z, all at once: GCC loads the operands in
+    source order (fn_0049d298: lfs of f_c before f_1c)."""
+    new = FMA.sub(r'\2 + \1', code)
+    return [new] if new != code else []
+
+
+ABS_HEAD = '((u32)((int)(-__builtin_abs((int)('
+
+
+def abs_selects(code):
+    """The code with GCC's branch-free select, ((u32)((int)(-abs(E)) >> 31)
+    & M) + C, written as the conditional it came from, E == 0 ? C : C + M,
+    all at once (fn_006ab668: a1 == 12 ? 72 : 120)."""
+    out, i = code, 0
+    while True:
+        k = out.find(ABS_HEAD, i)
+        if k < 0:
+            break
+        i = k + 1
+        es = k + len(ABS_HEAD) - 1
+        ee = _balanced(out, es)
+        if ee is None:
+            continue
+        m = re.match(r'\)\) >> 31\) & (0x[0-9a-f]+|\d+)\) \+ (-?\d+)', out[ee:])
+        if not m:
+            continue
+        mask = int(m.group(1), 0)
+        mask = mask - (1 << 32) if mask >= 1 << 31 else mask
+        c = int(m.group(2))
+        new = f'(({out[es:ee]}) == 0 ? {c} : {c + mask})'
+        out = out[:k] + new + out[ee + m.end():]
+    return [out] if out != code else []
+
+
+DIV_HEAD = '((unsigned long long)(u32)('
+_DIV_TESTS = [0, 1, 2, 3, 7, 8, 55, 56, 57, 99, 100, 101, 65535, 65536, 0x7fffffff, 0x80000000,
+              0xfffffffe, 0xffffffff] + [(k * 2654435761) & 0xffffffff for k in range(1, 400)]
+
+
+def _divisor(magic, shift):
+    """d with ((x >> shift) * magic) >> 32 == x // d for every test value, or None."""
+    d = round((1 << (32 + shift)) / magic)
+    if d < 2:
+        return None
+    if all((((x >> shift) * magic) >> 32) == x // d for x in _DIV_TESTS):
+        return d
+    return None
+
+
+def magic_divides(code):
+    """The code with GCC's division by a constant, the high word of a
+    multiply by its reciprocal ((unsigned long long)(u32)((u32)(X) >> s)
+    * M) >> 32, written as the division (u32)(X) / d, all at once: lifted
+    as a 64-bit multiply GCC emits mulld and rldicl where the original has
+    mulhwu and rlwinm (fn_001bc3a8: an index, a pointer difference / 56)."""
+    out, i = code, 0
+    while True:
+        k = out.find(DIV_HEAD, i)
+        if k < 0:
+            break
+        i = k + 1
+        es = k + len(DIV_HEAD) - 1
+        ee = _balanced(out, es)
+        if ee is None:
+            continue
+        m = re.match(r' \* (\d+)u\) >> 32', out[ee:])
+        if not m:
+            continue
+        expr, shift = out[es:ee], 0
+        n = re.fullmatch(r'\(\(u32\)(\(.*\)) >> (\d+)\)', expr)
+        if n and _balanced(n.group(1), 0) == len(n.group(1)):
+            expr, shift = f'((u32){n.group(1)})', int(n.group(2))
+        else:
+            expr = f'((u32){expr})'
+        d = _divisor(int(m.group(1)), shift)
+        if d is None:
+            continue
+        out = out[:k] + f'({expr} / {d}u)' + out[ee + m.end():]
+    return [out] if out != code else []
+
+
+SIZEOF = {'u8': 1, 's8': 1, 'char': 1, 'bool': 1, 'u16': 2, 's16': 2, 'short': 2, 'u32': 4, 's32': 4,
+          'int': 4, 'float': 4, 'void*': 4, 'u64': 8, 's64': 8, 'double': 8}
+
+
+def _scaled_index(text):
+    """(index, element size) of a lifted scaled index, or None:
+    (u32)(I) << s, ((u32)(I) << s) & M, (int)((u32)(I) << a) +/- (int)((u32)(I) << b),
+    (int)(I) * K, or a plain variable or member (size 1)."""
+    t = text
+    while t.startswith('(') and _balanced(t, 0) == len(t):
+        t = t[1:-1]
+    m = re.fullmatch(r'\(u32\)(\(.*\)) << (\d+)(?:\) & (?:0x[0-9a-f]+|\d+))?', t)
+    if m and t.startswith('(u32)') and _balanced(m.group(1), 0) == len(m.group(1)):
+        return m.group(1), 1 << int(m.group(2))
+    m = re.fullmatch(r'\(\(u32\)(\(.*\)) << (\d+)\) & (?:0x[0-9a-f]+|\d+)', t)
+    if m and _balanced(m.group(1), 0) == len(m.group(1)):
+        return m.group(1), 1 << int(m.group(2))
+    m = re.fullmatch(r'\(int\)\(\(u32\)(\(.*\)) << (\d+)\) ([-+]) \(int\)\(\(u32\)(\(.*\)) << (\d+)\)', t)
+    if m and m.group(1) == m.group(4) and _balanced(m.group(1), 0) == len(m.group(1)):
+        a, b = 1 << int(m.group(2)), 1 << int(m.group(5))
+        return m.group(1), a + b if m.group(3) == '+' else a - b
+    m = re.fullmatch(r'\(int\)(\(.*\)) \* (\d+)', t)
+    if m and _balanced(m.group(1), 0) == len(m.group(1)):
+        return m.group(1), int(m.group(2))
+    if re.fullmatch(r'[\w.>-]+', t):
+        return t, 1
+    return None
+
+
+EA_HEAD = re.compile(r'\(int\)\((a\d+)\) \+ \(int\)\(')
+
+
+def _strip(t):
+    while t.startswith('(') and _balanced(t, 0) == len(t):
+        t = t[1:-1]
+    return t
+
+
+def _split_const(t):
+    """(rest, constant) of 'rest + C', C a top-level integer, else (t, 0)."""
+    t = _strip(t)
+    m = re.search(r' \+ (-?\d+)$', t)
+    if m:
+        rest = t[:m.start()]
+        depth = 0
+        for ch in rest:
+            depth += ch == '('
+            depth -= ch == ')'
+            if depth < 0:
+                break
+        if depth == 0:
+            return rest, int(m.group(1))
+    return t, 0
+
+
+def element_addresses(code):
+    """[(extra decls, code)] with element addresses of a member array,
+    base + scaled index + constant, written as &((arr*)base)->e[i]: GCC
+    then adds the base last (add r3,r8,r9 where ours folds it in first,
+    fn_00212c78, a bounds-checked element of 48 bytes). With the index
+    parameter declared u32 and without."""
+    m0 = re.match(r'^(.*?\w+\()(.*?)(\)(?: throw\(\))? \{)$', code.split('\n', 1)[0])
+    addr = re.search(r'fn_([0-9a-f]{8})', code).group(1)
+    spans = []
+    for m in EA_HEAD.finditer(code):
+        start = m.end() - 1
+        end = _balanced(code, start)
+        if end is None:
+            continue
+        inner = code[start + 1:end - 1]
+        total, rest = 0, inner
+        for _ in range(3):
+            rest, c = _split_const(rest)
+            total += c
+            if not c:
+                break
+        r = rest
+        if r.startswith('(int)(') and _balanced(r, 5) == len(r):
+            r = r[5:]
+        si = _scaled_index(r)
+        if si is None or si[1] < 2 or total < 0:
+            continue
+        idx, size = si
+        spans.append((m.start(), end, m.group(1), idx, size, total))
+    if not spans:
+        return []
+    extra, text, retype = [], code, set()
+    for n, (s, e, base, idx, size, off) in enumerate(reversed(spans)):
+        tag = f'earr_{addr}_{n}'
+        extra.append(f'struct {tag} {{ char pad[{off}]; struct {{ char d[{size}]; }} e[1]; }};' if off else
+                     f'struct {tag} {{ struct {{ char d[{size}]; }} e[1]; }};')
+        text = text[:s] + f'(int)(&(({tag}*)({base}))->e[{idx}])' + text[e:]
+        im = re.fullmatch(r'\(?(a\d+)\)?', idx)
+        if im:
+            retype.add(im.group(1))
+    bases = {b for _, _, b, _, _, _ in spans}
+    out = [(extra, text)]
+    if not m0:
+        return out
+    first, body = text.split('\n', 1)
+    ps = [p.strip() for p in m0.group(2).split(',')]
+
+    def retyped(idx_u32, base_ptr):
+        qs, b = [], body
+        for p in ps:
+            pm = re.fullmatch(r'int (a\d+)', p)
+            if pm and idx_u32 and pm.group(1) in retype:
+                p = f'u32 {pm.group(1)}'
+            elif pm and base_ptr and pm.group(1) in bases:
+                p = f'void* {pm.group(1)}'
+                b = re.sub(rf'FIELD\((\w+(?: \w+)?\*?), \(int\)\({pm.group(1)}\) \+ ', rf'FIELD(\1, (char*)({pm.group(1)}) + ', b)
+            qs.append(p)
+        return '\n'.join([m0.group(1) + ', '.join(qs) + m0.group(3), b])
+    for v in (retyped(True, False), retyped(True, True), retyped(False, True)):
+        if v != text and all(v != x for _, x in out):
+            out.append((extra, v))
+    return out
+
+
+def member_arrays(code):
+    """[(new declarations, code)]: a member of a record in an array inside an
+    object, FIELD(T, (int)(B) + (int)(S + C), D) with S an index scaled by
+    the record size k, written as a subscript of a member array at C + D,
+    ((marr*)(B))->arr[i].v: GCC then computes the int index with the high
+    part of the offset, sign-extends it and adds the base as a 64-bit
+    address (addi; extsw; add; and the low four bits of the offset left as
+    the displacement), where integer arithmetic gives add; clrldi
+    (fn_000737dc, fn_0056febc, fn_0057064c, fn_004c6ec0). All at once."""
+    header = code.split('\n', 1)[0]
+    address = re.search(r'\bfn_([0-9a-f]{8})\(', header).group(1)
+    out, i, decls, params = code, 0, [], set()
+    while True:
+        k = out.find('FIELD(', i)
+        if k < 0:
+            break
+        i = k + 1
+        end = _balanced(out, k + 5)
+        if end is None:
+            continue
+        m = re.match(r'FIELD\(([\w*]+), \((?:int|char\*)\)', out[k:end])
+        if not m or m.group(1) not in SIZEOF:
+            continue
+        bs = k + m.end()                                  # the '(' of (B), or a bare name
+        if out[bs] == '(':
+            be = _balanced(out, bs)
+            base = out[bs + 1:be - 1] if be else None
+        else:
+            n = re.match(r'\w+(?:->\w+|\.\w+)*', out[bs:])
+            be = bs + n.end() if n else None
+            base = n.group(0) if n else None
+        if be is None or not out.startswith(' + (int)(', be):
+            continue
+        xs = be + len(' + (int)')
+        xe = _balanced(out, xs)
+        if xe is None:
+            continue
+        tail = re.fullmatch(r', (-?\d+)\)', out[xe:end])
+        inner = re.fullmatch(r'\((.*) \+ (-?\d+)\)', out[xs:xe])
+        if not tail or not inner:
+            continue
+        scaled = _scaled_index(inner.group(1))
+        size = SIZEOF[m.group(1)]
+        off = int(inner.group(2)) + int(tail.group(1))
+        if scaled is None or scaled[1] < size or off < 0:
+            continue
+        index, stride = scaled
+        name = f'marr_{address}_{len(decls)}'
+        rest = f' char rest[{stride - size}];' if stride > size else ''
+        decls.append(f'struct {name} {{ char pad[{off}]; struct {{ {m.group(1)} v;{rest} }} arr[1]; }};'
+                     if off else f'struct {name} {{ struct {{ {m.group(1)} v;{rest} }} arr[1]; }};')
+        if re.fullmatch(r'a\d+', base):
+            params.add(base)
+        new = f'((({name}*)({base}))->arr[{index}].v)'
+        out = out[:k] + new + out[end:]
+        i = k + len(new)
+    if not decls:
+        return []
+    # An int parameter used as the base taken as a pointer: an int converted
+    # to one is zero-extended first (fn_000c4b8c).
+    first, body = out.split('\n', 1)
+    for a in params:
+        first = re.sub(rf'\bint {a}\b', f'void* {a}', first)
+    return [(decls, f'{first}\n{body}')]
+
+
+
+def int_params(code):
     """The code with each pointer parameter taken as an int and cast on
     entry, one at a time and all together: the original then zero-extends
     it (clrldi rN,rN,32) before its first use as an address."""
@@ -236,7 +528,7 @@ def int_params(code, ty='int'):
         ps, casts = list(params), []
         for k in ks:
             ptype, name = re.fullmatch(r'([\w ]+\*+) ?(a\d+)', params[k]).groups()
-            ps[k] = f'{ty} {name}_'
+            ps[k] = f'int {name}_'
             casts.append(f'    {ptype} {name} = ({ptype}){name}_;')
         first, rest = code.split('\n', 1)
         return '\n'.join([m.group(1) + ', '.join(ps) + m.group(3)] + casts + [rest])
@@ -466,8 +758,7 @@ def cheap_variants(code):
     out = [struct_return(code), voided(code)] + pointer_tests(code)[-1:]
     # Whole-function source forms (cheap: one or two each): all pointer
     # parameters as int, ||-merged ifs, every early return as if/else.
-    out += int_params(code)[-1:] + uint_params(code)[-1:] + merge_ors(code) + tail_flips(code)[-1:] + memsets(code) + inline_helpers(code)
-    out += hoist_args(code, 2)
+    out += int_params(code)[-1:] + merge_ors(code) + tail_flips(code)[-1:] + memsets(code) + inline_helpers(code)
     return [v for v in dict.fromkeys(out) if v]
 
 
@@ -523,116 +814,148 @@ def hoist_loads(code):
 
 
 CALL = re.compile(r'\b(?:fn|stub)_[0-9a-f]{8}\(')
-LOAD_ARG = re.compile(r'\((\w[\w ]*\**)\)\((.*)\)')
+DECL = re.compile(r'\s+[\w ]+\*? \w+;')
 
 
 def _call_args(line):
-    """(start, end, [(start, end)]) of the first call's argument list in
-    line and of each top-level argument, or None."""
+    """[(start, end)] of the top-level arguments of the first call in line."""
     m = CALL.search(line)
     if not m:
-        return None
-    depth, args, start = 0, [], m.end()
-    for i in range(m.end(), len(line)):
-        c = line[i]
-        if c == '(':
-            depth += 1
-        elif c == ')':
-            if depth == 0:
-                args.append((start, i))
-                return m.end(), i, args
-            depth -= 1
-        elif c == ',' and depth == 0:
-            args.append((start, i))
-            start = i + 1
-    return None
+        return []
+    close = _balanced(line, m.end() - 1)
+    if close is None:
+        return []
+    out, depth, start = [], 0, m.end()
+    for k in range(m.end(), close - 1):
+        depth += (line[k] == '(') - (line[k] == ')')
+        if line[k] == ',' and depth == 0:
+            out.append((start, k))
+            start = k + 1
+    out.append((start, close - 1))
+    return [(a + (line[a] == ' '), b) for a, b in out if b > a]
 
 
-def hoist_args(code, limit=6):
-    """A call argument read from memory (`(T)(a1->f_194)`) held in a
-    variable set before the assignments just before the call: GCC's
-    combine pass will not merge the zero extension of a pointer argument
-    into its load across a store, so the original's `lwz; ...; stw;
-    clrldi; bl` comes from `p = g->f; l.f_0 = 0; f(p, &l)`
-    (fn_00143890). [] if no call has such an argument after assignments."""
+def hoist_args(code):
+    """Call arguments that only read memory (a field or a global, no calls
+    and no locals) read into a variable before the call: one statement
+    earlier, and at the start of the body. GCC then schedules the load
+    before a preceding store to a local, as the original does
+    (fn_00143890: lwz r3 before stw r0 to the local, then clrldi)."""
     lines = code.split('\n')
-    out = []
-    for i, line in enumerate(lines):
-        parsed = _call_args(line)
-        if not parsed or i == 0:
+    k = 1
+    while k < len(lines) - 1 and DECL.fullmatch(lines[k]):
+        k += 1                                           # declarations stay first
+    out, n = [], 0
+    for i in range(k, len(lines) - 1):
+        line = lines[i]
+        args = []
+        for a, b in _call_args(line):
+            arg = line[a:b]
+            m = re.fullmatch(r'\(([\w ]+\*?)\)\((.*)\)', arg)
+            inner = m.group(2) if m and _balanced(arg, len(m.group(1)) + 2) == len(arg) else arg
+            if ('->' in inner or 'g_' in inner or 'FIELD(' in inner) and not CALL.search(inner) \
+                    and not re.search(r'\b(?:l|v\d+|t\d+)\b', inner) and not re.fullmatch(r'\(?&[^()]*\)?', inner):
+                args.append((a, b, m.group(1) if m and inner is not arg else None, inner))
+        if not args:
             continue
         ind = re.match(r'\s*', line).group(0)
-        j = i
-        while j > 1 and lines[j - 1].startswith(ind) and not lines[j - 1].startswith(ind + ' ') \
-                and ASSIGN.match(lines[j - 1]) and not CALL.search(lines[j - 1]):
-            j -= 1
-        if j == i:
-            continue
-        loads = []
-        for s, e in parsed[2]:
-            text = line[s:e].strip()
-            m = LOAD_ARG.fullmatch(text)
-            if m and '->' in m.group(2) and not CALL.search(m.group(2)) and not re.search(r'&(?!g_)', m.group(2)) \
-                    and _close(text, m.start(2) - 1) == len(text):
-                loads.append((s, e, m.group(1), line[s:e].strip()))
-        if not loads:
-            continue
-        def hoisted(chosen, at):
-            new_line, decls = line, []
-            for k, (s, e, ty, text) in sorted(enumerate(chosen), key=lambda x: -x[1][0]):
-                name = f'h{i}_{k}'
-                new_line = new_line[:s] + (' ' if line[s] == ' ' else '') + name + new_line[e:]
-                decls.insert(0, f'{ind}{ty} {name} = {text};')
-            return '\n'.join(lines[:at] + decls + lines[at:i] + [new_line] + lines[i + 1:])
-        for at in dict.fromkeys([j, i - 1]):
-            for ld in loads:
-                out.append(hoisted([ld], at))
-            if len(loads) > 1:
-                out.append(hoisted(loads, at))
-    return list(dict.fromkeys(out))[:limit]
+        new, decls = line, []
+        for a, b, cast, inner in reversed(args):
+            name = f'h{n}'
+            n += 1
+            decls.insert(0, f'{ind}__typeof__({inner}) {name} = {inner};')
+            new = new[:a] + (f'({cast})({name})' if cast else name) + new[b:]
+        prev = i - 1
+        if prev >= k and re.match(r'\s*', lines[prev]).group(0) == ind and lines[prev].endswith(';'):
+            out.append('\n'.join(lines[:prev] + decls + [lines[prev], new] + lines[i + 1:]))
+        if ind == '    ' and i > k:
+            out.append('\n'.join(lines[:k] + decls + lines[k:i] + [new] + lines[i + 1:]))
+        out.append('\n'.join(lines[:i] + decls + [new] + lines[i + 1:]))
+        if len(out) >= 12:
+            break
+    return [v for v in dict.fromkeys(out) if v != code]
 
 
-ZERO_STORE = re.compile(r'^(\s*)(\w+|\(&g_[0-9a-f]{8}_\d+\))->f_([0-9a-f]+) = \(u32\)\(0\);$', re.M)
+ZERO_STORE = re.compile(r'(\ba\d+|\(&g_[0-9a-f]{8}_\d+\))->(f_[0-9a-f]+) = \(u32\)\(0\);')
 
 
-def float_zeros(decls, code, limit=4):
-    """[(decls, code)]: u32 fields written only as zero (`p->f_f4 =
-    (u32)(0)`) declared float and written `0.0f`. GCC reuses a register it
-    knows holds zero for an integer store, but loads a fresh 0 (li r0,0)
-    for a float one: the original's `li r0,0; stw r0` where ours stores a
-    register just compared with zero (fn_008f08d0). [] if there is none."""
-    first = code.split('\n', 1)[0]
-    types = dict((v, t) for t, v in re.findall(r'(\w+)\* (a\d+)\b', first))
-    text = '\n'.join(decls)
-    for t, g in re.findall(r'^extern (\w+) (g_[0-9a-f]{8}_\d+);$', text, re.M):
-        types[f'(&{g})'] = t
-    fields = []                                          # [(struct type, base, field)]
-    for m in ZERO_STORE.finditer(code):
-        base, field = m.group(2), m.group(3)
-        ty = types.get(base)
-        if not ty or (ty, base, field) in fields:
-            continue
-        uses = len(re.findall(re.escape(f'{base}->f_{field}') + r'\b', code))
-        stores = len(re.findall(r'^\s*' + re.escape(f'{base}->f_{field} = (u32)(0);') + '$', code, re.M))
-        if uses != stores or re.search(rf'\bf_{field}\b', code.replace(f'{base}->f_{field}', '')):
-            continue
-        if not re.search(rf'^struct {ty} \{{[^}}]*^    u32 f_{field};$', text, re.M):
-            continue
-        fields.append((ty, base, field))
-    if not fields:
-        return []
-
-    def apply(chosen):
-        new_text, new_code = text, code
-        for ty, base, field in chosen:
-            m = re.search(rf'^struct {ty} \{{[^}}]*?^    u32 f_{field};$', new_text, re.M)
+def float_zeros(decls, code):
+    """[(decls, code)]: u32 members the code only ever sets to 0 declared
+    float, all of them and each alone. GCC then loads a fresh 0 for their
+    stores (li r0,0) instead of reusing a register it knows holds 0, as the
+    original does for floats set to 0.0f (fn_008f08d0, fn_00280624)."""
+    header = code.split('\n', 1)[0]
+    address = re.search(r'\bfn_([0-9a-f]{8})\(', header).group(1)
+    found = []
+    for base, field in dict.fromkeys(ZERO_STORE.findall(code)):
+        use = re.escape(base) + r'->' + field + r'\b'
+        if len(re.findall(use, code)) != len(re.findall(use + r' = \(u32\)\(0\);', code)):
+            continue                                     # read too, or stored another value
+        if base.startswith('a'):
+            tag = f'unk_{address}_{base}'
+        else:
+            g = re.search(r'g_[0-9a-f]{8}_\d+', base).group(0)
+            m = next((re.match(rf'extern (\w+) {g};', d) for d in decls if re.match(rf'extern \w+ {g};', d)), None)
             if not m:
-                return None
-            new_text = new_text[:m.end() - len(f'u32 f_{field};')] + f'float f_{field};' + new_text[m.end():]
-            new_code = new_code.replace(f'{base}->f_{field} = (u32)(0);', f'{base}->f_{field} = 0.0f;')
-        return new_text.split('\n'), new_code
-    choices = [fields] + ([[f] for f in fields] if len(fields) > 1 else [])
-    return [r for r in (apply(c) for c in choices[:limit]) if r]
+                continue
+            tag = m.group(1)
+        if any(d.startswith(f'struct {tag} {{') and f'\n    u32 {field};' in d for d in decls):
+            found.append((tag, field))
+    if not found:
+        return []
+    sets = [found] + ([[f] for f in found][:4] if len(found) > 1 else [])
+    out = []
+    for s in sets:
+        new = []
+        for d in decls:
+            for tag, field in s:
+                if d.startswith(f'struct {tag} {{'):
+                    d = d.replace(f'\n    u32 {field};', f'\n    float {field};')
+            new.append(d)
+        out.append(new)
+    return out
+
+
+BOOL_STORE = re.compile(r'->(f_[0-9a-f]+) = \(u8\)\(([01])\);')
+
+
+BYTE_STORE = re.compile(r'\(\(u8\*\)(\([^;]*?\))\)\[(\d+)\] = \(u8\)\(([01])\);')
+
+
+def bool_bytes(code):
+    """The code with byte stores of 0 or 1 through a cast, ((u8*)(X))[N],
+    made bool stores, all at once (fn_0090da0c), as bool_fields does for
+    members."""
+    new = BYTE_STORE.sub(r'((bool*)\1)[\2] = \3;', code)
+    return [new] if new != code else []
+
+
+def bool_fields(decls, code):
+    """[decls]: u8 members the code only ever sets to 0 or 1 declared bool,
+    all of them and each alone. A store to a bool member is scheduled
+    differently: the original restores saved registers before it, where a
+    u8 store keeps them for the epilogue (fn_009259e0 and nine like it)."""
+    found = []
+    for field in dict.fromkeys(f for f, _ in BOOL_STORE.findall(code)):
+        stores = re.findall(r'->' + field + r' = ([^;]+);', code)
+        if any(not re.fullmatch(r'\(u8\)\([01]\)', x) for x in stores):
+            continue
+        if any(f'\n    u8 {field};' in d for d in decls if d.startswith('struct ')):
+            found.append(field)
+    if not found:
+        return []
+    sets = [found] + ([[f] for f in found][:4] if len(found) > 1 else [])
+    out = []
+    for fs in sets:
+        new = []
+        for d in decls:
+            if d.startswith('struct '):
+                for f in fs:
+                    d = d.replace(f'\n    u8 {f};', f'\n    bool {f};')
+            new.append(d)
+        out.append(new)
+    return out
+
 
 
 def switch_types(code):
@@ -874,10 +1197,11 @@ def composites(code):
     """Two whole-function transforms one after the other (a void version
     with int parameters, merged ifs with a flipped tail, ...): the single
     transforms are tried already, but a function may need two."""
-    single = [lambda c: [voided(c)], lambda c: [struct_return(c)], lambda c: int_params(c)[-1:], lambda c: uint_params(c)[-1:],
+    single = [lambda c: [voided(c)], lambda c: [struct_return(c)], lambda c: int_params(c)[-1:],
               merge_ors, lambda c: tail_flips(c)[-1:], memsets, lambda c: pointer_tests(c)[-1:],
-              lambda c: inline_helpers(c)[-1:], lambda c: flips(c)[:2], lambda c: swaps(c)[:2], hoist_loads, lambda c: hoist_args(c, 2),
-              store_flags, switch_types, return_types, branch_returns, wide_ops, xor_compares]
+              lambda c: inline_helpers(c)[-1:], lambda c: flips(c)[:2], lambda c: swaps(c)[:2], hoist_loads,
+              store_flags, switch_types, return_types, branch_returns, wide_ops, xor_compares,
+              unsigned_counts, wide_signs]
     firsts = []
     for f in single:
         firsts += [(i, v) for i, v in [(single.index(f), v) for v in f(code)] if v and v != code]
@@ -900,7 +1224,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + hoist_args(code) + uint_params(code) + uint_composites(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in unsigned_counts(code) + wide_signs(code) + xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
@@ -1412,6 +1736,155 @@ STRUCT_BODY = re.compile(r'^struct (unk_\w+) \{\n(.*)\n\};$', re.S)
 FIELD_LINE = re.compile(r'^    (\S.*?) (f_[0-9a-f]+);$', re.M)
 
 
+COUNT_LOOP = re.compile(r'for \((v\d+) = 0; \1 < \(int\)\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\); \1\+\+\)')
+
+
+def unsigned_counts(code):
+    """Loops counting from 0 to a value written as signed compares made
+    unsigned, each alone and all together: the original tests the count
+    with an unsigned compare (beq on entry where ours has ble,
+    fn_009a5cec, fn_00423560, fn_00961828)."""
+    ms = list(COUNT_LOOP.finditer(code))
+    if not ms:
+        return []
+
+    def fix(m):
+        return f'for ({m.group(1)} = 0; (u32)({m.group(1)}) < (u32)({m.group(2)}); {m.group(1)}++)'
+    out = [COUNT_LOOP.sub(fix, code)]
+    if len(ms) > 1:
+        out += [code[:m.start()] + fix(m) + code[m.end():] for m in ms[:4]]
+    return out
+
+
+def wide_signs(code):
+    """GCC's x != 0 sign trick (-abs(x) >> 31) done on the 64-bit register:
+    the original extracts the bit with rldicl r,r,33,63 where ours has
+    rlwinm (fn_00c7a760). All occurrences, then each alone."""
+    marks = [m.start() for m in re.finditer(r'\(\(u32\)\(-__builtin_abs\(', code)]
+    if not marks:
+        return []
+
+    def widen(text, starts):
+        for s0 in sorted(starts, reverse=True):
+            inner = s0 + len('((u32)')
+            end = _balanced(text, inner)
+            if end is None or not text.startswith(' >> 31)', end):
+                continue
+            text = text[:s0] + '((u64)' + text[inner:end] + ' >> 63)' + text[end + len(' >> 31)'):]
+        return text
+    out = [widen(code, marks)]
+    if len(marks) > 1:
+        out += [widen(code, [m]) for m in marks[:4]]
+    return [v for v in dict.fromkeys(out) if v != code]
+
+
+MULT = re.compile(r'\(char\*\)(a\d+) \+ \(int\)\(\(int\)\(([avt]\d+)\) \* (\d+)\)')
+MULT_INT = re.compile(r'\(int\)\((a\d+)\) \+ \(int\)\(\(int\)\(([avt]\d+)\) \* (\d+)\)')
+
+
+def multiplied_offsets(decls, code, address):
+    """A parameter's address plus an index times a record size,
+    (char*)a0 + (int)((int)(i) * 368), as the address of an element of a
+    member array at offset 0, &a0->r_0[i]: GCC adds the base last, as the
+    original does (fn_00152388, fn_0056e2b0, fn_002802a4). A void*
+    parameter gets a struct of its own. (decls, code) or None."""
+    m2 = MULT_INT.search(code)
+    if MULT.search(code) is None and m2 is not None:
+        # The base an int parameter: a pointer to a struct of its own.
+        base = m2.group(1)
+        header = code.split('\n', 1)[0]
+        if not re.search(rf'\bint {base}\b', header):
+            return None
+        code = re.sub(rf'\bint {base}\b', f'void* {base}', header, count=1) + code[len(header):]
+        code = MULT_INT.sub(lambda x: f'(int)((char*){x.group(1)} + (int)((int)({x.group(2)}) * {x.group(3)}))'
+                            if x.group(1) == base else x.group(0), code)
+    m = MULT.search(code)
+    if not m:
+        return None
+    base, stride = m.group(1), int(m.group(3))
+    if stride < 2 or any(x.group(1) == base and int(x.group(3)) != stride for x in MULT.finditer(code)):
+        return None
+    header = code.split('\n', 1)[0]
+    if re.search(rf'\bvoid\* {base}\b', header):
+        tag = f'unk_{address:08x}_{base}'
+        if any(d.startswith(f'struct {tag} {{') for d in decls):
+            return None
+        new_header = re.sub(rf'\bvoid\* {base}\b', f'{tag}* {base}', header)
+        code = new_header + code[len(header):]
+        header = new_header
+        decls = decls + [f'struct {tag} {{\n}};']
+    tag = _base_tag(base, header, decls, code)
+    if tag is None:
+        return None
+    struct = next((d for d in decls if d.startswith(f'struct {tag} {{')), None)
+    if struct is None:
+        return None
+    offsets = [int(f.group(2)[2:], 16) for f in (STRUCT_LINE.match(l) for l in struct.split('\n')[1:-1])
+               if f and not f.group(2).startswith('pad_')]
+    first = min(offsets) if offsets else stride
+    count = max(1, first // stride)
+    if offsets and first < stride:
+        return None
+    text = MULT.sub(lambda x: f'(char*)(&{base}->r_0[{x.group(2)}])' if x.group(1) == base else x.group(0), code)
+    made = _array_struct(decls, header, base, 0, count, stride, {}, text, address)
+    if made is None:
+        return None
+    return made[0], made[1]
+
+
+REC_HEAD = '(int)((int)((u32)('                      # inside any cast: (int)(, (void*)( (fn_0045c824)
+
+
+def record_pointers(decls, code):
+    """An address computed as a scaled count plus a base,
+    (int)((int)((int)((u32)(X) << a) - (int)((u32)(X) << b)) + (int)(P)),
+    written as the address of a record in an array of records of that size,
+    (int)(&((rec_S*)(P))[X]): GCC then scales the count as the original
+    does (fn_0046c0b4, fn_0043cd80: lwz r0; rlwinm r29,r0,6 where ours keeps
+    the count in r29). (decls, code) or None."""
+    out, i, strides = code, 0, set()
+    # Named after the function: two functions of one file may use the same
+    # size (a shared rec_56 was redefined and the file did not compile).
+    fn = re.search(r'\bfn_([0-9a-f]{8})\(', code.split('\n', 1)[0]).group(1)
+    while True:
+        k = out.find(REC_HEAD, i)
+        if k < 0:
+            break
+        i = k + 1
+        if k == 0 or out[k - 1] != '(':
+            continue
+        xs = k + len(REC_HEAD) - 1                       # the '(' of (X)
+        xe = _balanced(out, xs)
+        if xe is None:
+            continue
+        x = out[xs:xe]
+        m = re.match(r' << (\d+)\) ([-+]) \(int\)\(\(u32\)', out[xe:])
+        if not m:
+            continue
+        ys = xe + m.end()
+        ye = _balanced(out, ys)
+        if ye is None or out[ys:ye] != x:
+            continue
+        m2 = re.match(r' << (\d+)\)\) \+ \(int\)', out[ye:])
+        if not m2:
+            continue
+        ps = ye + m2.end()
+        pe = _balanced(out, ps)
+        if pe is None or out[pe:pe + 1] != ')':
+            continue
+        a, b = int(m.group(1)), int(m2.group(1))
+        stride = (1 << a) - (1 << b) if m.group(2) == '-' else (1 << a) + (1 << b)
+        if stride <= 0:
+            continue
+        strides.add(stride)
+        new = f'(int)(&((rec_{fn}_{stride}*){out[ps:pe]})[{x}])'
+        out = out[:k] + new + out[pe:]                   # the enclosing cast and its ')' kept
+    if out == code:
+        return None
+    return decls + [f'struct rec_{fn}_{s} {{ char d[{s}]; }};' for s in sorted(strides)
+                    if not any(d.startswith(f'struct rec_{fn}_{s} ') for d in decls)], out
+
+
 def defined_slots(decls):
     """The TOC slots of the globals these declarations define in the file
     (a static array placed after padding counts as a slot of its own: two
@@ -1474,6 +1947,76 @@ def merge_slots(keep):
 _W = {}
 
 
+# WKC2_PERM_ONLY=hoist_args,float_zeros,builtin_calls: generate only these
+# forms. For a machine without build/perm_tried.txt: the other forms were
+# compiled in earlier runs (where that file is) and, while the lifter output
+# is the same, fail again; recompiling them all takes hours on a few cores.
+ONLY = {f for f in os.environ.get('WKC2_PERM_ONLY', '').split(',') if f}
+
+
+def only_forms(decls, code, calls, address):
+    """The forms named in WKC2_PERM_ONLY, as _forms makes them."""
+    forms = []
+    if 'hoist_args' in ONLY:
+        forms += [(decls, v, calls) for v in hoist_args(code)]
+    if 'float_zeros' in ONLY:
+        for fdecls in float_zeros(decls, code):
+            forms += [(fdecls, v, calls) for v in [code] + reorders(code)[:24]]
+    if 'shared_returns' in ONLY:
+        for v in shared_returns(code):
+            forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
+    if 'bool_fields' in ONLY:
+        for bdecls in bool_fields(decls, code):
+            forms += [(bdecls, v, calls) for v in [code] + reorders(code)[:8]]
+        for v in bool_bytes(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:8]]
+    for name in ('unsigned_counts', 'wide_signs'):
+        if name in ONLY:
+            for v in globals()[name](code):
+                forms += [(decls, x, calls) for x in [v] + reorders(v)[:24]]
+    if 'unsigned_counts' in ONLY:
+        for v in unsigned_counts(code):
+            forms += [(decls, x, calls) for x in swaps(v) + flips(v)[:4]]
+    if 'multiplied_offsets' in ONLY:
+        mult = multiplied_offsets(decls, code, address)
+        if mult is not None:
+            forms += [(mult[0], v, calls) for v in [mult[1]] + flips(mult[1])[:4] + tail_flips(mult[1])[-1:]
+                      + unsigned_counts(mult[1])]
+    if 'record_pointers' in ONLY:
+        recp = record_pointers(decls, code)
+        if recp is not None:
+            forms += [(recp[0], v, calls) for v in [recp[1]] + reorders(recp[1])[:8]]
+    if 'float_returns' in ONLY:
+        forms += [(decls, c, k) for c, k in float_returns(code, calls)]
+    if 'fma_swaps' in ONLY:
+        for v in fma_swaps(code):
+            forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + tail_flips(v)[:4] + reorders(v)[:4]]
+    if 'abs_selects' in ONLY:
+        for v in abs_selects(code):
+            forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
+    if 'magic_divides' in ONLY:
+        for v in magic_divides(code):
+            forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
+    if 'member_arrays' in ONLY:
+        for extra, v in member_arrays(code):
+            forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'element_addresses' in ONLY:
+        for extra, v in element_addresses(code):
+            forms += [(decls + extra, v, calls)]
+    if 'builtin_calls' in ONLY:
+        forms += [(decls, c, k) for c, k in builtin_calls(code, calls)]
+    if 'pointer_params' in ONLY:
+        forms += [(decls, c, k) for c, k in pointer_params(code, calls)]
+    if 'u32_objects' in ONLY:
+        forms += [(decls, c, k) for c, k in u32_objects(code, calls)]
+    if 'u32_voids' in ONLY:
+        forms += [(decls, c, k) for c, k in u32_voids(code, calls)]
+    if 'typed_results' in ONLY:
+        for c, k in typed_results(code, calls):
+            forms += [(decls, x, k) for x in [c] + flips(c)[:4] + reorders(c)[:4]]
+    return forms
+
+
 def _worker_init():
     """A pool worker's own copy of the executable and the lifter's tables."""
     _W['orig'] = Original()
@@ -1490,23 +2033,49 @@ def _forms(item):
         return address, {}, []
     decls, code, calls = result
     if ONLY:
-        # One form alone (WKC2_PERM_ONLY=hoist_args): a quick measure of a new
-        # form on a machine without build/perm_tried.txt, where the full set
-        # would recompile millions of variants. Its matches are added to
-        # src/perm like any other; a full run later tries the rest.
-        firsts = [(decls, v) for name in ONLY if name not in DECL_FORMS for v in globals()[name](code)]
-        firsts += [dv for name in ONLY if name in DECL_FORMS for dv in globals()[name](decls, code)]
-        forms = [(d, v, calls) for d, f in firsts for v in [f] + ([] if big else reorders(f)[:ONLY_ORDERS])]
-        return address, calls, forms
+        return address, calls, only_forms(decls, code, calls, address)
     forms = [(decls, v, calls) for v in (cheap_variants(code) if big else variants(code))]
     # Results nothing reads dropped and their callees void (unread_results),
     # with the plain order and a few others.
     passed = passed_results(code, calls)
     if passed is not None:
         forms.append((decls, passed[0], passed[1]))
+    # Call arguments read into variables first (hoist_args).
+    forms += [(decls, v, calls) for v in hoist_args(code)]
+    # u32 members only ever set to 0 declared float (float_zeros), with a
+    # few orders.
+    for fdecls in float_zeros(decls, code):
+        forms += [(fdecls, v, calls) for v in [code] + reorders(code)[:24]]
+    # An early return that is also the last one nested around the rest
+    # (shared_returns), with its branches flipped.
+    for v in shared_returns(code):
+        forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
+    # Records in member arrays written as subscripts (member_arrays).
+    for extra, v in member_arrays(code):
+        forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # Element addresses of member arrays as subscripts (element_addresses).
+    for extra, v in element_addresses(code):
+        forms += [(decls + extra, v, calls)]
+    # Divisions by constants written as divisions (magic_divides).
+    for v in magic_divides(code):
+        forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
+    # Branch-free selects written as conditionals (abs_selects).
+    for v in abs_selects(code):
+        forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
+    # Multiply-adds written addend first (fma_swaps).
+    for v in fma_swaps(code):
+        forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + tail_flips(v)[:4] + reorders(v)[:4]]
+    # u8 members only ever set to 0 or 1 declared bool (bool_fields).
+    for bdecls in bool_fields(decls, code):
+        forms += [(bdecls, v, calls) for v in [code] + reorders(code)[:8]]
+    for v in bool_bytes(code):
+        forms += [(decls, x, calls) for x in [v] + reorders(v)[:8]]
     forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls) + wide_params(code, calls)
-              + wide_returns(code, calls) + wide_tests(code, calls) + builtin_calls(code, calls)
-              + wide_passes(code, calls) + short_args(code, calls)]
+              + wide_returns(code, calls) + float_returns(code, calls) + wide_tests(code, calls) + builtin_calls(code, calls)
+              + wide_passes(code, calls) + short_args(code, calls) + pointer_params(code, calls) + u32_objects(code, calls)
+              + u32_voids(code, calls)]
+    for c, k in typed_results(code, calls):
+        forms += [(decls, x, k) for x in [c] + flips(c)[:4] + reorders(c)[:4]]
     unread = unread_results(code, calls)
     if unread is not None:
         forms += [(decls, v, unread[1]) for v in ([unread[0]] + (cheap_variants(unread[0])[:2] if big
@@ -1514,14 +2083,18 @@ def _forms(item):
     # Globals defined in this file: GCC then reaches every member from the
     # one TOC slot of the object (section anchors), as the original does
     # for a file's own data; an extern member's address gets a slot of its own.
-    # Fields written only as zero, declared float (float_zeros).
-    forms += [(d, v, calls) for d, c in float_zeros(decls, code)
-              for v in [c] + ([] if big else flips(c)[:2] + reorders(c)[:8])]
     if hinted(struct.unpack(f'>{size // 4}I', _W['orig'].read(address, size))):
         forms += [(decls, v, calls) for v in expect_tests(code)]
     recs = record_indexes(decls, code, address)
     if recs is not None:
         forms += [(recs[0], v, calls) for v in [recs[1]] + flips(recs[1])[:4] + reorders(recs[1])[:8]]
+    mult = multiplied_offsets(decls, code, address)
+    if mult is not None:
+        forms += [(mult[0], v, calls) for v in [mult[1]] + flips(mult[1])[:4] + tail_flips(mult[1])[-1:]
+                  + unsigned_counts(mult[1])]
+    recp = record_pointers(decls, code)
+    if recp is not None:
+        forms += [(recp[0], v, calls) for v in [recp[1]] + reorders(recp[1])[:8]]
     offs = indexed_offsets(decls, code, address)
     if offs is not None:
         forms += [(offs[0], v, calls) for v in [offs[1]] + flips(offs[1])[:4] + tail_flips(offs[1])[-1:]]

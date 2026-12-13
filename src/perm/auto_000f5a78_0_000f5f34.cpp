@@ -48,7 +48,7 @@ int fn_000f5f34(unk_000f5f34_a0* a0, unk_000f5f34_a1* a1) {
             if ((int)(t2) != (int)(0)) {
                 return (int)(0);
             }
-            a1->f_14 = 0.0f;
+            a1->f_14 = (u32)(0);
             a1->f_18 = (u16)((u32)(a1->f_18) | 0x40);
             return (int)(1);
         }

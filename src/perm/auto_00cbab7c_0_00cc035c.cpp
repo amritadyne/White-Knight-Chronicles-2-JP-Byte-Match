@@ -16,11 +16,10 @@ struct unk_00cc035c_a1 {
     vec f_10;
     vec f_20;
 };
-void fn_00cc035c(unsigned a0_, unk_00cc035c_a1* a1) {
-    unk_00cc035c_a0* a0 = (unk_00cc035c_a0*)a0_;
-    a0->f_0 = vec_add(a0->f_0, a1->f_0);
-    ((vec*)(&a0->f_10))[0] = vec_add(((vec*)(&a0->f_10))[0], a1->f_10);
-    ((vec*)(&a0->f_20))[0] = vec_add(((vec*)(&a0->f_20))[0], a1->f_20);
+void fn_00cc035c(u32 a0, unk_00cc035c_a1* a1) {
+    ((unk_00cc035c_a0*)(a0))->f_0 = vec_add(((unk_00cc035c_a0*)(a0))->f_0, a1->f_0);
+    ((vec*)(&((unk_00cc035c_a0*)(a0))->f_10))[0] = vec_add(((vec*)(&((unk_00cc035c_a0*)(a0))->f_10))[0], a1->f_10);
+    ((vec*)(&((unk_00cc035c_a0*)(a0))->f_20))[0] = vec_add(((vec*)(&((unk_00cc035c_a0*)(a0))->f_20))[0], a1->f_20);
 }
 
 struct unk_00cc03a0_a0 {
@@ -34,11 +33,10 @@ struct unk_00cc03a0_a1 {
     vec f_10;
     vec f_20;
 };
-void fn_00cc03a0(unsigned a0_, unk_00cc03a0_a1* a1) {
-    unk_00cc03a0_a0* a0 = (unk_00cc03a0_a0*)a0_;
-    a0->f_0 = vec_sub(a0->f_0, a1->f_0);
-    ((vec*)(&a0->f_10))[0] = vec_sub(((vec*)(&a0->f_10))[0], a1->f_10);
-    ((vec*)(&a0->f_20))[0] = vec_sub(((vec*)(&a0->f_20))[0], a1->f_20);
+void fn_00cc03a0(u32 a0, unk_00cc03a0_a1* a1) {
+    ((unk_00cc03a0_a0*)(a0))->f_0 = vec_sub(((unk_00cc03a0_a0*)(a0))->f_0, a1->f_0);
+    ((vec*)(&((unk_00cc03a0_a0*)(a0))->f_10))[0] = vec_sub(((vec*)(&((unk_00cc03a0_a0*)(a0))->f_10))[0], a1->f_10);
+    ((vec*)(&((unk_00cc03a0_a0*)(a0))->f_20))[0] = vec_sub(((vec*)(&((unk_00cc03a0_a0*)(a0))->f_20))[0], a1->f_20);
 }
 
 }

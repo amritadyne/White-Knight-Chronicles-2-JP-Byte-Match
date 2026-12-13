@@ -14,11 +14,10 @@ struct unk_00636ebc_a0 {
     u8 f_23;
 };
 extern char g_00636ebc_0[];
-int fn_00636ebc(unsigned a0_) {
-    unk_00636ebc_a0* a0 = (unk_00636ebc_a0*)a0_;
+int fn_00636ebc(u32 a0) {
     stub_00636b48((void*)(a0));
-    fn_00bc2f10((void*)((&a0->f_4)), (void*)(g_00636ebc_0), (int)(32));
-    a0->f_23 = (u8)(0);
+    fn_00bc2f10((void*)((&((unk_00636ebc_a0*)(a0))->f_4)), (void*)(g_00636ebc_0), (int)(32));
+    ((unk_00636ebc_a0*)(a0))->f_23 = (u8)(0);
     return (int)(1);
 }
 

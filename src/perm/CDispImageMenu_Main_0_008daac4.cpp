@@ -16,7 +16,7 @@ struct unk_008daac4_a0 {
     u32 f_80;
 };
 void fn_008daac4(unk_008daac4_a0* a0) {
-    a0->f_74 = 0.0f;
+    a0->f_74 = (u32)(0);
     fn_00bc8090((void*)((&a0->f_28)));
     a0->f_78 = (u32)(1);
     a0->f_80 = (u32)(0);

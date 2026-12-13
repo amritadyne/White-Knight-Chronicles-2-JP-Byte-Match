@@ -8,9 +8,8 @@ extern "C" {
 struct unk_00f050cc_a0 {
     virtual void vf0(void);
 };
-void fn_00f050cc(unsigned a0_) {
-    unk_00f050cc_a0* a0 = (unk_00f050cc_a0*)a0_;
-    a0->vf0();
+void fn_00f050cc(u32 a0) {
+    ((unk_00f050cc_a0*)(a0))->vf0();
 }
 
 }

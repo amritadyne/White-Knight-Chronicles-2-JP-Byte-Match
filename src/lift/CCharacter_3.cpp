@@ -48,7 +48,7 @@ struct unk_00157bb4_a0 {
 };
 void fn_00157bb4(unk_00157bb4_a0* a0) {
     int t0;
-    if ((int)(a0->f_3f0 >> 63) != 0) {
+    if ((u32)(a0->f_3f0 >> 63) != 0) {
         t0 = fn_001afd90((u32)(a0->f_34));
     }
 }

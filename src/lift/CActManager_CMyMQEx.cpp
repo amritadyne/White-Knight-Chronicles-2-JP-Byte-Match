@@ -21,7 +21,7 @@ struct unk_0023863c_a0 {
 int fn_0023863c(unk_0023863c_a0* a0) {
     int v0;
     if (a0 != 0) {
-        v0 = (int)((int)(a0->f_10 >> 63));
+        v0 = (int)((u32)(a0->f_10 >> 63));
     } else {
         v0 = (int)(0);
     }

@@ -32,12 +32,12 @@ int fn_00654c10(unk_00654c10_a0* a0, unk_00654c10_a1* a1) {
     unk_00654c10_l l;
     int v0;
     if ((int)(a1) != (int)(0)) {
-        void* h9_0 = (void*)(a1->f_194);
         l.f_0 = (u32)(1063);
         l.f_4 = (u32)(a0->f_dc);
         l.f_8 = (u32)((int)(short)(a0->f_66));
+        __typeof__(a1->f_194) h0 = a1->f_194;
         l.f_c = (u32)((int)(short)(a0->f_62));
-        t0 = fn_00044314((void*)(a1), h9_0, (void*)((&l)));
+        t0 = fn_00044314((void*)(a1), (void*)(h0), (void*)((&l)));
         a0->f_d4 = t0;
         v0 = (int)(1);
     } else {

@@ -14,7 +14,7 @@ struct unk_008acedc_a0 {
 void fn_008acedc(unk_008acedc_a0* a0) {
     a0->f_1140 = (u16)(1);
     a0->f_1142 = (u16)(0);
-    a0->f_1144 = 0.0f;
+    a0->f_1144 = (u32)(0);
 }
 
 }

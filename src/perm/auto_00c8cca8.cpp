@@ -16,9 +16,8 @@ struct unk_00c8dff4_a1 {
 struct unk_00c8dff4_a2 {
     vec f_0;
 };
-void fn_00c8dff4(unk_00c8dff4_a0* a0, unsigned a1_, unk_00c8dff4_a2* a2) {
-    unk_00c8dff4_a1* a1 = (unk_00c8dff4_a1*)a1_;
-    a0->f_0 = vec_madd(vec_splat(a2->f_0, 2), a1->f_20, vec_madd(vec_splat(a2->f_0, 1), a1->f_10, vec_madd(vec_splat(a2->f_0, 0), a1->f_0, (vector float){0, 0, 0, 0})));
+void fn_00c8dff4(unk_00c8dff4_a0* a0, u32 a1, unk_00c8dff4_a2* a2) {
+    a0->f_0 = vec_madd(vec_splat(a2->f_0, 2), ((unk_00c8dff4_a1*)(a1))->f_20, vec_madd(vec_splat(a2->f_0, 1), ((unk_00c8dff4_a1*)(a1))->f_10, vec_madd(vec_splat(a2->f_0, 0), ((unk_00c8dff4_a1*)(a1))->f_0, (vector float){0, 0, 0, 0})));
 }
 
 }

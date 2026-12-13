@@ -14,7 +14,7 @@ struct unk_008f08d0_a0 {
 void fn_008f08d0(unk_008f08d0_a0* a0, int a1) {
     if ((int)(a0->f_fc) == (int)(0)) {
         if ((int)(a1) != (int)(0)) {
-            a0->f_f4 = 0.0f;
+            a0->f_f4 = (u32)(0);
         }
     }
     a0->f_fc = (u8)(a1);

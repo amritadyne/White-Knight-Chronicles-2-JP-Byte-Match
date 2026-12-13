@@ -23,8 +23,8 @@ struct unk_00b82c40_a0 {
 extern unk_00b82c40_gff8 g_00b82c40_0;
 extern unk_00b82c40_gff0 g_00b82c40_1;
 void fn_00b82c40(unk_00b82c40_a0* a0) {
-    a0->f_8c = 0.0f;
-    a0->f_94 = 0.0f;
+    a0->f_8c = (u32)(0);
+    a0->f_94 = (u32)(0);
     (&g_00b82c40_1)->f_14 = (u32)((&g_00b82c40_0)->f_0);
 }
 

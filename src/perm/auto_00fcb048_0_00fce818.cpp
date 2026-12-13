@@ -27,25 +27,23 @@ struct unk_00fce818_a1 {
     char pad_21[15];
     u8 f_30;
 };
-void fn_00fce818(unsigned a0_, unsigned a1_) {
-    unk_00fce818_a0* a0 = (unk_00fce818_a0*)a0_;
-    unk_00fce818_a1* a1 = (unk_00fce818_a1*)a1_;
-    a0->f_0 = a1->f_0;
-    ((float*)(&a0->f_10))[1] = ((float*)(&a1->f_10))[1];
-    ((float*)(&a0->f_20))[2] = ((float*)(&a1->f_20))[2];
-    ((float*)(&a0->f_30))[3] = ((float*)(&a1->f_30))[3];
-    a0->f_4 = ((float*)(&a1->f_10))[0];
-    ((float*)(&a0->f_10))[0] = a1->f_4;
-    a0->f_8 = ((float*)(&a1->f_20))[0];
-    ((float*)(&a0->f_20))[0] = a1->f_8;
-    a0->f_c = ((float*)(&a1->f_30))[0];
-    ((float*)(&a0->f_30))[0] = a1->f_c;
-    ((float*)(&a0->f_10))[2] = ((float*)(&a1->f_20))[1];
-    ((float*)(&a0->f_20))[1] = ((float*)(&a1->f_10))[2];
-    ((float*)(&a0->f_10))[3] = ((float*)(&a1->f_30))[1];
-    ((float*)(&a0->f_30))[1] = ((float*)(&a1->f_10))[3];
-    ((float*)(&a0->f_20))[3] = ((float*)(&a1->f_30))[2];
-    ((float*)(&a0->f_30))[2] = ((float*)(&a1->f_20))[3];
+void fn_00fce818(u32 a0, u32 a1) {
+    ((unk_00fce818_a0*)(a0))->f_0 = ((unk_00fce818_a1*)(a1))->f_0;
+    ((float*)(&((unk_00fce818_a0*)(a0))->f_10))[1] = ((float*)(&((unk_00fce818_a1*)(a1))->f_10))[1];
+    ((float*)(&((unk_00fce818_a0*)(a0))->f_20))[2] = ((float*)(&((unk_00fce818_a1*)(a1))->f_20))[2];
+    ((float*)(&((unk_00fce818_a0*)(a0))->f_30))[3] = ((float*)(&((unk_00fce818_a1*)(a1))->f_30))[3];
+    ((unk_00fce818_a0*)(a0))->f_4 = ((float*)(&((unk_00fce818_a1*)(a1))->f_10))[0];
+    ((float*)(&((unk_00fce818_a0*)(a0))->f_10))[0] = ((unk_00fce818_a1*)(a1))->f_4;
+    ((unk_00fce818_a0*)(a0))->f_8 = ((float*)(&((unk_00fce818_a1*)(a1))->f_20))[0];
+    ((float*)(&((unk_00fce818_a0*)(a0))->f_20))[0] = ((unk_00fce818_a1*)(a1))->f_8;
+    ((unk_00fce818_a0*)(a0))->f_c = ((float*)(&((unk_00fce818_a1*)(a1))->f_30))[0];
+    ((float*)(&((unk_00fce818_a0*)(a0))->f_30))[0] = ((unk_00fce818_a1*)(a1))->f_c;
+    ((float*)(&((unk_00fce818_a0*)(a0))->f_10))[2] = ((float*)(&((unk_00fce818_a1*)(a1))->f_20))[1];
+    ((float*)(&((unk_00fce818_a0*)(a0))->f_20))[1] = ((float*)(&((unk_00fce818_a1*)(a1))->f_10))[2];
+    ((float*)(&((unk_00fce818_a0*)(a0))->f_10))[3] = ((float*)(&((unk_00fce818_a1*)(a1))->f_30))[1];
+    ((float*)(&((unk_00fce818_a0*)(a0))->f_30))[1] = ((float*)(&((unk_00fce818_a1*)(a1))->f_10))[3];
+    ((float*)(&((unk_00fce818_a0*)(a0))->f_20))[3] = ((float*)(&((unk_00fce818_a1*)(a1))->f_30))[2];
+    ((float*)(&((unk_00fce818_a0*)(a0))->f_30))[2] = ((float*)(&((unk_00fce818_a1*)(a1))->f_20))[3];
 }
 
 struct unk_00fce8fc_a0 {
@@ -62,12 +60,11 @@ struct unk_00fce8fc_a1 {
     vec f_20;
     vec f_30;
 };
-void fn_00fce8fc(unsigned a0_, unk_00fce8fc_a1* a1) {
-    unk_00fce8fc_a0* a0 = (unk_00fce8fc_a0*)a0_;
-    a0->f_0 = vec_sub(a0->f_0, a1->f_0);
-    ((vec*)(&a0->f_10))[0] = vec_sub(((vec*)(&a0->f_10))[0], a1->f_10);
-    ((vec*)(&a0->f_20))[0] = vec_sub(((vec*)(&a0->f_20))[0], a1->f_20);
-    ((vec*)(&a0->f_30))[0] = vec_sub(((vec*)(&a0->f_30))[0], a1->f_30);
+void fn_00fce8fc(u32 a0, unk_00fce8fc_a1* a1) {
+    ((unk_00fce8fc_a0*)(a0))->f_0 = vec_sub(((unk_00fce8fc_a0*)(a0))->f_0, a1->f_0);
+    ((vec*)(&((unk_00fce8fc_a0*)(a0))->f_10))[0] = vec_sub(((vec*)(&((unk_00fce8fc_a0*)(a0))->f_10))[0], a1->f_10);
+    ((vec*)(&((unk_00fce8fc_a0*)(a0))->f_20))[0] = vec_sub(((vec*)(&((unk_00fce8fc_a0*)(a0))->f_20))[0], a1->f_20);
+    ((vec*)(&((unk_00fce8fc_a0*)(a0))->f_30))[0] = vec_sub(((vec*)(&((unk_00fce8fc_a0*)(a0))->f_30))[0], a1->f_30);
 }
 
 struct unk_00fce958_a0 {
@@ -84,12 +81,11 @@ struct unk_00fce958_a1 {
     vec f_20;
     vec f_30;
 };
-void fn_00fce958(unsigned a0_, unk_00fce958_a1* a1) {
-    unk_00fce958_a0* a0 = (unk_00fce958_a0*)a0_;
-    a0->f_0 = vec_add(a0->f_0, a1->f_0);
-    ((vec*)(&a0->f_10))[0] = vec_add(((vec*)(&a0->f_10))[0], a1->f_10);
-    ((vec*)(&a0->f_20))[0] = vec_add(((vec*)(&a0->f_20))[0], a1->f_20);
-    ((vec*)(&a0->f_30))[0] = vec_add(((vec*)(&a0->f_30))[0], a1->f_30);
+void fn_00fce958(u32 a0, unk_00fce958_a1* a1) {
+    ((unk_00fce958_a0*)(a0))->f_0 = vec_add(((unk_00fce958_a0*)(a0))->f_0, a1->f_0);
+    ((vec*)(&((unk_00fce958_a0*)(a0))->f_10))[0] = vec_add(((vec*)(&((unk_00fce958_a0*)(a0))->f_10))[0], a1->f_10);
+    ((vec*)(&((unk_00fce958_a0*)(a0))->f_20))[0] = vec_add(((vec*)(&((unk_00fce958_a0*)(a0))->f_20))[0], a1->f_20);
+    ((vec*)(&((unk_00fce958_a0*)(a0))->f_30))[0] = vec_add(((vec*)(&((unk_00fce958_a0*)(a0))->f_30))[0], a1->f_30);
 }
 
 }

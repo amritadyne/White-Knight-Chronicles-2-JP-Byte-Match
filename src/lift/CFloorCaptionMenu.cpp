@@ -172,7 +172,7 @@ int fn_008c0aa8(unk_008c0aa8_a0* a0) {
                 if ((int)((&g_008c0aa8_0)->f_0->f_78->f_10e4) != (int)(1)) {
                     return (int)(0);
                 }
-                if ((int)((&g_008c0aa8_0)->f_0->f_78->f_17a0 >> 63) == 0) {
+                if ((u32)((&g_008c0aa8_0)->f_0->f_78->f_17a0 >> 63) == 0) {
                     return (int)(0);
                 }
                 t0 = stub_008c0a98((void*)(a0), (void*)(a0->f_1114));

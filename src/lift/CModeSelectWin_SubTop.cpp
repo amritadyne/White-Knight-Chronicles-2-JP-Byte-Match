@@ -24,7 +24,7 @@ struct unk_0092d808_a1 {
     u8 f_0;
 };
 int fn_0092d808(unk_0092d808_a0* a0, unk_0092d808_a1* a1) {
-    if ((int)(((u32)(a0->f_24->f_14f0) >> 29) & 0x1) != (int)(0)) {
+    if ((int)((u32)((a0->f_24->f_14f0 >> 29) & 0x1)) != (int)(0)) {
         if ((int)(a0->f_bc) == (int)(0)) {
             return (int)(1);
         }

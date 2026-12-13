@@ -15,7 +15,7 @@ int fn_001a2004(void* a0, int a1, int a2) {
     int v1;
     int v3;
     t0 = stub_0019fd14((int)(a2));
-    if ((int)(FIELD(u64, t0, 0) >> 63) == 0) {
+    if ((u32)(FIELD(u64, t0, 0) >> 63) == 0) {
         if ((int)(a1) > (int)(0)) {
             t1 = fn_00041bd0((void*)(a0));
             t2 = stub_001a05bc((void*)(t0), (void*)(t1));
