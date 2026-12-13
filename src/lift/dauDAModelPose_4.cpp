@@ -122,6 +122,32 @@ void* fn_0019fbe0(unk_0019fbe0_a0* a0, int a1) {
     return (void*)(v1);
 }
 
+struct unk_0019fc94_gm53c8;
+struct unk_0019fc94_gm53c8 {
+    u8 f_0;
+};
+struct unk_0019fc94_a0 {
+    u8 f_0;
+    char pad_1[31];
+    u64 f_20;
+};
+extern unk_0019fc94_gm53c8 g_0019fc94_0;
+int fn_0019fc94(unk_0019fc94_a0* a0) {
+    int v1;
+    int v3;
+    if ((int)((int)FIELD(BF8, a0, 0).b6) != (int)(0)) {
+        if ((int)((&g_0019fc94_0)->f_0) == (int)(0)) {
+            v1 = (int)((u32)((int)((a0->f_20 >> 55) & 0x1)) ^ 0x1);
+        } else {
+            v1 = (int)(0);
+        }
+        v3 = (int)(v1);
+    } else {
+        v3 = (int)(0);
+    }
+    return (int)(v3);
+}
+
 struct unk_0019fccc_a0 {
     char pad_0[608];
     u32 f_260;

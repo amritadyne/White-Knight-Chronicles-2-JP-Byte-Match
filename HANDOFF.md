@@ -102,8 +102,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **23,625 of 51,929 functions** (7.40% of code, 824 of 4,662
-- Matched: **22,821 of 51,929 functions** (6.91% of code, 818 of 4,662
+- Matched: **23,757 of 51,929 functions** (7.44% of code, 825 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

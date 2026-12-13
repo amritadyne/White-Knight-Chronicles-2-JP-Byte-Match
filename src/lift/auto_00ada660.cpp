@@ -59,6 +59,14 @@ void fn_00adbf60(unk_00adbf60_a0* a0) {
     fn_00ac91ec((void*)(a0));
 }
 
+struct unk_00ade7c4_a0 {
+    char pad_0[32];
+    u64 f_20;
+};
+void* fn_00ade7c4(unk_00ade7c4_a0* a0) {
+    return (void*)((u32)(a0->f_20) ^ (u32)((int)(a0->f_20 >> 32)));
+}
+
 int fn_00ade7d8(int a0, int a1) {
     return (int)((int)((u32)(__builtin_abs((int)((u32)(a0) ^ (u32)(a1))) + -1) >> 31));
 }

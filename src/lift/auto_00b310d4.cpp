@@ -5,8 +5,12 @@
 extern "C" {
 
 int fn_00b2e380(u32, u32);
+void fn_00b74fd0(u32);
 void fn_00bcdc40(int);
 void* fn_00bcdc60(int);
+void fn_010591e8(u32);
+int fn_01059308(u32);
+int fn_01059408(u32);
 void fn_0105af08(void*, int);
 void fn_0105af28(void*);
 
@@ -128,6 +132,28 @@ void fn_00b32c5c(unk_00b32c5c_a0* a0) {
     if ((int)(a0->f_10) != (int)(0)) {
         t0 = fn_00b2e380((u32)(a0->f_4), (u32)(a0->f_14));
     }
+}
+
+struct unk_00b32c94_a0 {
+    char pad_0[8];
+    u32 f_8;
+    char pad_c[4];
+    u32 f_10;
+    u32 f_14;
+};
+void fn_00b32c94(unk_00b32c94_a0* a0) {
+    int t1;
+    int t2;
+    fn_00b74fd0((u32)(a0->f_8));
+    t1 = fn_01059308((u32)(a0->f_14));
+    if ((int)(t1) != (int)(0)) {
+        __asm__ volatile ("tw 31,1,1");
+    }
+    t2 = fn_01059408((u32)(a0->f_14));
+    if ((int)(t2) != (int)(0)) {
+        __asm__ volatile ("tw 31,1,1");
+    }
+    fn_010591e8((u32)(a0->f_10));
 }
 
 }

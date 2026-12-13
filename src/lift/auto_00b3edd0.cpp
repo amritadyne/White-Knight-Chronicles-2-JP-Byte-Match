@@ -16,6 +16,11 @@ void* fn_00b3f300(unk_00b3f300_a0* a0, int a1) {
     return (void*)((int)((int)(a1) - (int)(a0->f_0)) + (int)(a0->f_4));
 }
 
+int fn_00b3f318(void) {
+    __asm__ volatile ("tw 31,1,1");
+    return (int)(0);
+}
+
 struct unk_00b3f324_a0_0;
 struct unk_00b3f324_a0_0 {
     u32 f_0;

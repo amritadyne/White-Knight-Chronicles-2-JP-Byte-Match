@@ -17,6 +17,16 @@ void* fn_00a00d78(int a0, unk_00a00d78_a1* a1) {
     return (void*)((&a1->f_2));
 }
 
+struct unk_00a00da8_a0 {
+    u32 f_0;
+};
+void fn_00a00da8(unk_00a00da8_a0* a0) {
+    if ((int)(a0->f_0) != (int)(0)) {
+        return;
+    }
+    __asm__ volatile ("tw 31,1,1");
+}
+
 struct unk_00a00e2c_a0 {
     u32 f_0;
 };

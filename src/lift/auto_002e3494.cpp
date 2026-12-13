@@ -37,6 +37,14 @@ void fn_002e3624(int a0) {
     stub_002e3494((int)(a0), (int)(310), (int)(0));
 }
 
+struct unk_002e39a0_a0 {
+    char pad_0[704];
+    u64 f_2c0;
+};
+void fn_002e39a0(unk_002e39a0_a0* a0, int a1) {
+    ((BF64<33, 1>*)(&a0->f_2c0))->b = a1;
+}
+
 struct unk_002e39b0_a0 {
     char pad_0[704];
     u64 f_2c0;

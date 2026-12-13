@@ -31,6 +31,22 @@ int fn_008f5668(void) {
     return (int)(v0);
 }
 
+struct unk_008f56d8_a0 {
+    char pad_0[10288];
+    u64 f_2830;
+};
+void fn_008f56d8(unk_008f56d8_a0* a0, int a1) {
+    ((BF64<38, 1>*)(&a0->f_2830))->b = a1;
+}
+
+struct unk_008f56e8_a0 {
+    char pad_0[10288];
+    u64 f_2830;
+};
+void fn_008f56e8(unk_008f56e8_a0* a0, int a1) {
+    ((BF64<39, 1>*)(&a0->f_2830))->b = a1;
+}
+
 struct unk_008f56f8_a0 {
     char pad_0[8620];
     u32 f_21ac;

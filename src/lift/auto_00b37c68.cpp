@@ -5,9 +5,61 @@
 extern "C" {
 
 static void __attribute__((noinline)) stub_00b3970c(void* p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+void fn_0105af08(void*, int);
+void fn_0105afa8(void*, int);
+void fn_0105b228(void*);
+void fn_0105b268(void*);
 
 u32 fn_00b38228(int a0) {
     return (u32)((u32)(a0) << 4);
+}
+
+struct unk_00b382a8_a0 {
+    u8 f_0;
+    char pad_1[3];
+    u8 f_4;
+};
+void fn_00b382a8(unk_00b382a8_a0* a0) {
+    if ((int)(a0->f_0) == (int)(0)) {
+        __asm__ volatile ("tw 31,1,1");
+    }
+    fn_0105afa8((void*)((&a0->f_4)), (int)(0));
+}
+
+struct unk_00b382ec_a0 {
+    u8 f_0;
+    char pad_1[3];
+    u8 f_4;
+};
+void fn_00b382ec(unk_00b382ec_a0* a0) {
+    if ((int)(a0->f_0) == (int)(0)) {
+        __asm__ volatile ("tw 31,1,1");
+    }
+    fn_0105b228((void*)((&a0->f_4)));
+}
+
+struct unk_00b3832c_a0 {
+    u8 f_0;
+    char pad_1[3];
+    u8 f_4;
+};
+void fn_00b3832c(unk_00b3832c_a0* a0) {
+    if ((int)(a0->f_0) == (int)(0)) {
+        __asm__ volatile ("tw 31,1,1");
+    }
+    fn_0105b268((void*)((&a0->f_4)));
+}
+
+struct unk_00b3844c_a0 {
+    char pad_0[24];
+    u8 f_18;
+};
+void fn_00b3844c(unk_00b3844c_a0* a0) {
+    if ((int)(a0->f_18) == (int)(0)) {
+        __asm__ volatile ("tw 31,1,1");
+        return;
+    }
+    fn_0105af08((void*)(a0), (int)(0));
 }
 
 struct unk_00b398f8_a1 {

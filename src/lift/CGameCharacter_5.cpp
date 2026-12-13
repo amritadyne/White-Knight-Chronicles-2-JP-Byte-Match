@@ -5,6 +5,14 @@
 extern "C" {
 
 
+struct unk_00be9688_a0 {
+    char pad_0[1248];
+    u64 f_4e0;
+};
+int fn_00be9688(unk_00be9688_a0* a0) {
+    return (int)((int)((a0->f_4e0 >> 57) & 0x1));
+}
+
 struct unk_00be9694_a0 {
     u32 f_0;
 };

@@ -204,12 +204,31 @@ int fn_0083d9e4(unk_0083d9e4_a0* a0) {
     return (int)(v1);
 }
 
+struct unk_0083daf8_a0 {
+    char pad_0[4520];
+    u64 f_11a8;
+};
+void fn_0083daf8(unk_0083daf8_a0* a0, int a1) {
+    if ((int)((int)((a0->f_11a8 >> 49) & 0x1)) == (int)(a1)) {
+        return;
+    }
+    ((BF64<14, 1>*)(&a0->f_11a8))->b = a1;
+}
+
 struct unk_0083db18_a0 {
     char pad_0[4428];
     u32 f_114c;
 };
 void* fn_0083db18(unk_0083db18_a0* a0) {
     return (void*)(a0->f_114c + 6655);
+}
+
+struct unk_0083db28_a0 {
+    char pad_0[4520];
+    u64 f_11a8;
+};
+int fn_0083db28(unk_0083db28_a0* a0) {
+    return (int)((int)((a0->f_11a8 >> 57) & 0x1));
 }
 
 struct unk_0083db34_a0 {
