@@ -28,6 +28,23 @@ u16 fn_003fa3e0(int a0, int a1) {
     return (u16)((u16)((int)((int)(t0) + (int)(t1)) + (int)(t2)));
 }
 
+struct unk_003fa668_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+int fn_003fa668(unk_003fa668_a0* a0, int a1) {
+    int v0;
+    int v3;
+    v3 = (int)(a0->f_4 + 28);
+    for (v0 = 0; v0 < 24; v0++) {
+        if ((int)(FIELD(u32, v3, 0)) == (int)(a1)) {
+            return (int)((int)(v0) * 1);
+        }
+        v3 = (int)((char*)v3 + 4);
+    }
+    return (int)(-1);
+}
+
 struct unk_003fa824_a0 {
     char pad_0[4];
     u32 f_4;

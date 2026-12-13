@@ -12,6 +12,16 @@ void fn_00bc2f30_2(void*, int, void*);
 void fn_00bc2f30_3(void*, int, int);
 void fn_00bc2f30(void*, int, u32);
 
+int fn_00c2eb00(void* a0) {
+    int v0;
+    for (v0 = 0; v0 < 37; v0++) {
+        if (!(FIELD(float, (char*)a0 + (int)(v0) * 4, 0) >= -1000000.0f)) {
+            return (int)(0);
+        }
+    }
+    return (int)(1);
+}
+
 void fn_00c2eb4c(void* a0) {
     int v0;
     for (v0 = 0; v0 < 27; v0++) {
@@ -19,11 +29,31 @@ void fn_00c2eb4c(void* a0) {
     }
 }
 
+int fn_00c2eb74(void* a0) {
+    int v0;
+    for (v0 = 0; v0 < 27; v0++) {
+        if (!(FIELD(float, (char*)a0 + (int)(v0) * 4, 0) >= -1000000.0f)) {
+            return (int)(0);
+        }
+    }
+    return (int)(1);
+}
+
 void fn_00c2ebc0(void* a0) {
     int v0;
     for (v0 = 0; v0 < 19; v0++) {
         FIELD(float, (char*)a0 + (int)(v0) * 4, 0) = -10000000.0f;
     }
+}
+
+int fn_00c2ebe8(void* a0) {
+    int v0;
+    for (v0 = 0; v0 < 19; v0++) {
+        if (!(FIELD(float, (char*)a0 + (int)(v0) * 4, 0) >= -1000000.0f)) {
+            return (int)(0);
+        }
+    }
+    return (int)(1);
 }
 
 void fn_00c2ec34(void* a0) {

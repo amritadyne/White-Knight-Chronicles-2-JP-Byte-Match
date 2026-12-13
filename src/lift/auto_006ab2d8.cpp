@@ -5,6 +5,40 @@
 extern "C" {
 
 
+struct unk_006ab384_a1 {
+    char pad_0[18];
+    u16 f_12;
+    char pad_14[26];
+    u16 f_2e;
+    char pad_30[24];
+    u8 f_48;
+};
+struct unk_006ab384_a2 {
+    char pad_0[6];
+    u16 f_6;
+    char pad_8[50];
+    u16 f_3a;
+    char pad_3c[2];
+    u16 f_3e;
+};
+void fn_006ab384(int a0, unk_006ab384_a1* a1, unk_006ab384_a2* a2) {
+    if ((int)(a1->f_48) == (int)(0)) {
+        return;
+    }
+    if ((int)((int)(short)(a1->f_2e)) <= (int)((int)(short)(a1->f_12))) {
+        if ((int)((int)(short)(a1->f_2e)) >= (int)((int)(short)(a1->f_12))) {
+            return;
+        }
+        a2->f_6 = (u16)(0);
+        return;
+    }
+    if ((int)((int)(short)(a2->f_3e)) < (int)((int)(short)(a2->f_3a))) {
+        a2->f_6 = (u16)(0);
+        return;
+    }
+    a2->f_6 = (u16)((int)(a2->f_3e) - (int)(a2->f_3a));
+}
+
 struct unk_006ab5d0_a0 {
     char pad_0[561];
     u8 f_231;

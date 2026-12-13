@@ -10,6 +10,15 @@ static void __attribute__((noinline)) stub_002ac090(void* p0) { __asm__ volatile
 static void __attribute__((noinline)) stub_002af674(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_002afa08(void) { __asm__ volatile (""); }
 static void __attribute__((noinline)) stub_002afae0(void) { __asm__ volatile (""); }
+int fn_003d8fbc(void*, void*);
+int fn_003d90c4(void*, void*);
+int fn_003d92bc(void*, void*);
+int fn_003d97d0(void*, void*);
+int fn_003d98d8(void*, void*);
+int fn_003d9bd8(void*, void*);
+int fn_003df738(void*, void*);
+int fn_003e122c(void*, void*);
+int fn_003e1494(void*, void*);
 void fn_00bc2f30(void*, int, int);
 int fn_00bc37a0(void*);
 void* fn_00c15b14(u32);
@@ -48,6 +57,60 @@ struct unk_002af010_a0 {
 };
 void fn_002af010(unk_002af010_a0* a0, int a1) {
     fn_00c15bcc((u32)(a0->f_4), (int)(a1));
+}
+
+extern char g_002af3cc_0[];
+void* fn_002af3cc(void* a0, int a1, void* a2) {
+    int t0;
+    int t1;
+    int t2;
+    int t3;
+    int t4;
+    int t5;
+    int t6;
+    int t7;
+    int t8;
+    switch (a1) {
+    case 1:
+        t0 = fn_003df738((void*)(a0), (void*)(a2));
+        return (void*)((u32)(t0) & 0xff);
+        break;
+    case 9:
+        t1 = fn_003d92bc((void*)(a0), (void*)(a2));
+        return (void*)((int)(short)(t1));
+        break;
+    case 8:
+        t2 = fn_003d9bd8((void*)(a0), (void*)(a2));
+        return (void*)((u32)(t2) & 0xff);
+        break;
+    case 7:
+        t3 = fn_003e122c((void*)(a0), (void*)(a2));
+        return (void*)((u32)(t3) & 0xff);
+        break;
+    case 6:
+        t4 = fn_003d8fbc((void*)(a0), (void*)(a2));
+        return (void*)((int)(short)(t4));
+        break;
+    case 5:
+        t5 = fn_003d98d8((void*)(a0), (void*)(a2));
+        return (void*)((u32)(t5) & 0xff);
+        break;
+    case 4:
+        t6 = fn_003e1494((void*)(a0), (void*)(a2));
+        return (void*)((u32)(t6) & 0xff);
+        break;
+    case 3:
+        t7 = fn_003d90c4((void*)(a0), (void*)(a2));
+        return (void*)((int)(short)(t7));
+        break;
+    case 2:
+        t8 = fn_003d97d0((void*)(a0), (void*)(a2));
+        return (void*)((u32)(t8) & 0xff);
+        break;
+    default:
+        return (void*)(0);
+        break;
+    }
 }
 
 struct unk_002af514_a0 {

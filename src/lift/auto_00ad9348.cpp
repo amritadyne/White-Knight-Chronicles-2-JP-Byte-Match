@@ -11,4 +11,75 @@ void fn_00ad9348(int a0) {
     stub_00ad90a8((int)(a0), (void*)(g_00ad9348_0));
 }
 
+extern char g_00ada0fc_0[];
+extern char g_00ada0fc_1[];
+extern char g_00ada0fc_2[];
+extern char g_00ada0fc_3[];
+extern char g_00ada0fc_4[];
+extern char g_00ada0fc_5[];
+extern char g_00ada0fc_6[];
+extern char g_00ada0fc_7[];
+extern char g_00ada0fc_8[];
+extern char g_00ada0fc_9[];
+extern char g_00ada0fc_10[];
+extern char g_00ada0fc_11[];
+extern char g_00ada0fc_12[];
+extern char g_00ada0fc_13[];
+extern char g_00ada0fc_14[];
+extern char g_00ada0fc_15[];
+void* fn_00ada0fc(int a0, int a1) {
+    int v0;
+    switch (a1) {
+    case 14:
+        v0 = (int)(g_00ada0fc_1);
+        break;
+    case 0:
+        return (void*)(g_00ada0fc_2);
+        break;
+    case 1:
+        return (void*)(g_00ada0fc_3);
+        break;
+    case 2:
+        return (void*)(g_00ada0fc_4);
+        break;
+    case 3:
+        return (void*)(g_00ada0fc_5);
+        break;
+    case 4:
+        return (void*)(g_00ada0fc_6);
+        break;
+    case 5:
+        return (void*)(g_00ada0fc_7);
+        break;
+    case 6:
+        return (void*)(g_00ada0fc_8);
+        break;
+    case 7:
+        return (void*)(g_00ada0fc_9);
+        break;
+    case 8:
+        return (void*)(g_00ada0fc_10);
+        break;
+    case 9:
+        return (void*)(g_00ada0fc_11);
+        break;
+    case 10:
+        return (void*)(g_00ada0fc_12);
+        break;
+    case 11:
+        return (void*)(g_00ada0fc_13);
+        break;
+    case 12:
+        return (void*)(g_00ada0fc_14);
+        break;
+    case 13:
+        return (void*)(g_00ada0fc_15);
+        break;
+    default:
+        v0 = (int)(0);
+        break;
+    }
+    return (void*)(v0);
+}
+
 }

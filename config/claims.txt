@@ -16,4 +16,3 @@
 # - Agents put "agent:" before the name of the person running them.
 #
 # unit or topic                       who                      claimed     note
-lift.py: tw/rldimi losses, lift_next merge   agent:amritadyne         2026-12-13  cloud session

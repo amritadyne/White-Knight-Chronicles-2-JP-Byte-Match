@@ -121,4 +121,14 @@ void* fn_002109dc(void) {
     return (void*)(v0);
 }
 
+int fn_00210a88(void* a0, int a1) {
+    int v0;
+    for (v0 = 0; v0 < 32; v0++) {
+        if ((int)(FIELD(u32, (char*)a0 + (int)(v0) * 144, 128)) == (int)(a1)) {
+            return (int)(1);
+        }
+    }
+    return (int)(0);
+}
+
 }

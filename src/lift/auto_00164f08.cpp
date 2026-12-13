@@ -5,9 +5,38 @@
 extern "C" {
 
 void fn_000c03cc(int);
+static void __attribute__((noinline)) stub_00165054(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 
 void fn_00165030(int a0) {
     fn_000c03cc((int)(a0));
+}
+
+struct unk_001650f4_a0 {
+    char pad_0[4260];
+    u32 f_10a4;
+};
+void fn_001650f4(unk_001650f4_a0* a0) {
+    u32 v2;
+    if ((int)(a0->f_10a4) == (int)(0)) {
+    } else {
+        v2 = (u32)(a0->f_10a4);
+        for (;;) {
+            if ((int)((u32)(FIELD(u16, v2, 32)) & 0x400) == (int)(0)) {
+                if ((int)(FIELD(u32, v2, 20)) != (int)(0)) {
+                    v2 = (u32)(FIELD(u32, v2, 20));
+                    continue;
+                }
+                v2 = (u32)(FIELD(u32, v2, 20));
+                break;
+            } else {
+                stub_00165054((void*)(a0), (void*)(v2));
+            }
+            v2 = (u32)(FIELD(u32, v2, 20));
+            if ((int)(v2) == (int)(0)) {
+                break;
+            }
+        }
+    }
 }
 
 }

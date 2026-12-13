@@ -40,6 +40,14 @@ int fn_00a97cc0(unk_00a97cc0_a0* a0) {
     return (int)((int)(a0->f_44) - (int)((int)(a0->f_48) - (int)(a0->f_40)));
 }
 
+struct unk_00a97dc8_a0 {
+    char pad_0[80];
+    float f_50;
+};
+int fn_00a97dc8(unk_00a97dc8_a0* a0, int a1, float f0) {
+    return (int)((int)(((float)(int)(a1) * a0->f_50) * f0));
+}
+
 struct unk_00a97dfc_a1 {
     char pad_0[8];
     u8 f_8;

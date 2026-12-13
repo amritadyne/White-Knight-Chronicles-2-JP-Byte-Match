@@ -19,6 +19,430 @@ static void* __attribute__((noinline)) stub_00468034(int p0, int p1, int p2) { v
 static void* __attribute__((noinline)) stub_004681e4(int p0, int p1, int p2) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 static void* __attribute__((noinline)) stub_004683e8(int p0, int p1, int p2) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 
+struct unk_0045e48c_a0 {
+    u32 f_0;
+    u32 f_4;
+    u32 f_8;
+    u32 f_c;
+    char pad_10[4];
+    u32 f_14;
+    u32 f_18;
+    u32 f_1c;
+    char pad_20[4];
+    u32 f_24;
+    u32 f_28;
+    u32 f_2c;
+    char pad_30[4];
+    u32 f_34;
+    u32 f_38;
+    u32 f_3c;
+    char pad_40[4];
+    u32 f_44;
+    u32 f_48;
+    u32 f_4c;
+    char pad_50[4];
+    u32 f_54;
+    u32 f_58;
+    u32 f_5c;
+    char pad_60[4];
+    u32 f_64;
+    u32 f_68;
+    u32 f_6c;
+    char pad_70[4];
+    u32 f_74;
+    u32 f_78;
+    u32 f_7c;
+    char pad_80[16];
+    u32 f_90;
+    u32 f_94;
+    u32 f_98;
+    char pad_9c[4];
+    u32 f_a0;
+    u32 f_a4;
+    u32 f_a8;
+    char pad_ac[4];
+    u32 f_b0;
+    u32 f_b4;
+    u32 f_b8;
+    char pad_bc[4];
+    u32 f_c0;
+    u32 f_c4;
+    u32 f_c8;
+    char pad_cc[4];
+    u32 f_d0;
+    u32 f_d4;
+    u32 f_d8;
+    char pad_dc[4];
+    u32 f_e0;
+    u32 f_e4;
+    u32 f_e8;
+    char pad_ec[4];
+    u32 f_f0;
+    u32 f_f4;
+    u32 f_f8;
+};
+extern char g_0045e48c_0[];
+int fn_0045e48c(unk_0045e48c_a0* a0) {
+    switch (a0->f_0) {
+    case 0:
+        if ((int)(a0->f_4) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_8) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_c)) + -1) >> 31) ^ 0x1));
+        break;
+    case 1:
+        if ((int)(a0->f_14) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_18) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_1c)) + -1) >> 31) ^ 0x1));
+        break;
+    case 2:
+        if ((int)(a0->f_24) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_28) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_2c)) + -1) >> 31) ^ 0x1));
+        break;
+    case 3:
+        if ((int)(a0->f_34) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_38) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_3c)) + -1) >> 31) ^ 0x1));
+        break;
+    case 4:
+        if ((int)(a0->f_44) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_48) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_4c)) + -1) >> 31) ^ 0x1));
+        break;
+    case 5:
+        if ((int)(a0->f_54) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_58) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_5c)) + -1) >> 31) ^ 0x1));
+        break;
+    case 6:
+        if ((int)(a0->f_64) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_68) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_6c)) + -1) >> 31) ^ 0x1));
+        break;
+    case 7:
+        if ((int)(a0->f_74) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_78) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_7c)) + -1) >> 31) ^ 0x1));
+        break;
+    case 8:
+        if ((int)(a0->f_90) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_94) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_98)) + -1) >> 31) ^ 0x1));
+        break;
+    case 9:
+        if ((int)(a0->f_a0) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_a4) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_a8)) + -1) >> 31) ^ 0x1));
+        break;
+    case 10:
+        if ((int)(a0->f_b0) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_b4) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_b8)) + -1) >> 31) ^ 0x1));
+        break;
+    case 11:
+        if ((int)(a0->f_c0) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_c4) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_c8)) + -1) >> 31) ^ 0x1));
+        break;
+    case 12:
+        if ((int)(a0->f_d0) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_d4) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_d8)) + -1) >> 31) ^ 0x1));
+        break;
+    case 13:
+        if ((int)(a0->f_e0) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_e4) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_e8)) + -1) >> 31) ^ 0x1));
+        break;
+    case 14:
+        if ((int)(a0->f_f0) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_f4) == (int)(0)) {
+            return (int)(0);
+        }
+        return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_f8)) + -1) >> 31) ^ 0x1));
+        break;
+    default:
+        return (int)(0);
+        break;
+    }
+}
+
+struct unk_0045ec6c_gma30;
+struct unk_0045ec6c_gma30 {
+    u32 f_0;
+};
+struct unk_0045ec6c_a0 {
+    u32 f_0;
+    u32 f_4;
+    u32 f_8;
+    char pad_c[4];
+    u32 f_10;
+    u32 f_14;
+    u32 f_18;
+    char pad_1c[4];
+    u32 f_20;
+    u32 f_24;
+    u32 f_28;
+    char pad_2c[4];
+    u32 f_30;
+    u32 f_34;
+    u32 f_38;
+    char pad_3c[4];
+    u32 f_40;
+    u32 f_44;
+    u32 f_48;
+    char pad_4c[4];
+    u32 f_50;
+    u32 f_54;
+    u32 f_58;
+    char pad_5c[4];
+    u32 f_60;
+    u32 f_64;
+    u32 f_68;
+    char pad_6c[4];
+    u32 f_70;
+    u32 f_74;
+    u32 f_78;
+    char pad_7c[4];
+    u32 f_80;
+    char pad_84[12];
+    u32 f_90;
+    u32 f_94;
+    char pad_98[4];
+    u32 f_9c;
+    u32 f_a0;
+    u32 f_a4;
+    char pad_a8[4];
+    u32 f_ac;
+    u32 f_b0;
+    u32 f_b4;
+    char pad_b8[4];
+    u32 f_bc;
+    u32 f_c0;
+    u32 f_c4;
+    char pad_c8[4];
+    u32 f_cc;
+    u32 f_d0;
+    u32 f_d4;
+    char pad_d8[4];
+    u32 f_dc;
+    u32 f_e0;
+    u32 f_e4;
+    char pad_e8[4];
+    u32 f_ec;
+    u32 f_f0;
+    u32 f_f4;
+    char pad_f8[4];
+    u32 f_fc;
+};
+extern unk_0045ec6c_gma30 g_0045ec6c_0;
+extern char g_0045ec6c_1[];
+int fn_0045ec6c(unk_0045ec6c_a0* a0) {
+    int t0;
+    t0 = stub_0045e48c((u32)((&g_0045ec6c_0)->f_0));
+    if ((int)((u32)(t0) & 0xff) != (int)(0)) {
+        switch (a0->f_0) {
+        case 0:
+            if ((int)(a0->f_4) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_8) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_10)) + -1) >> 31) ^ 0x1));
+            break;
+        case 14:
+            if ((int)(a0->f_f0) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_f4) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_fc)) + -1) >> 31) ^ 0x1));
+            break;
+        case 13:
+            if ((int)(a0->f_e0) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_e4) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_ec)) + -1) >> 31) ^ 0x1));
+            break;
+        case 12:
+            if ((int)(a0->f_d0) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_d4) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_dc)) + -1) >> 31) ^ 0x1));
+            break;
+        case 11:
+            if ((int)(a0->f_c0) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_c4) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_cc)) + -1) >> 31) ^ 0x1));
+            break;
+        case 10:
+            if ((int)(a0->f_b0) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_b4) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_bc)) + -1) >> 31) ^ 0x1));
+            break;
+        case 9:
+            if ((int)(a0->f_a0) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_a4) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_ac)) + -1) >> 31) ^ 0x1));
+            break;
+        case 8:
+            if ((int)(a0->f_90) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_94) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_9c)) + -1) >> 31) ^ 0x1));
+            break;
+        case 7:
+            if ((int)(a0->f_74) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_78) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_80)) + -1) >> 31) ^ 0x1));
+            break;
+        case 6:
+            if ((int)(a0->f_64) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_68) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_70)) + -1) >> 31) ^ 0x1));
+            break;
+        case 5:
+            if ((int)(a0->f_54) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_58) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_60)) + -1) >> 31) ^ 0x1));
+            break;
+        case 4:
+            if ((int)(a0->f_44) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_48) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_50)) + -1) >> 31) ^ 0x1));
+            break;
+        case 3:
+            if ((int)(a0->f_34) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_38) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_40)) + -1) >> 31) ^ 0x1));
+            break;
+        case 2:
+            if ((int)(a0->f_24) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_28) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_30)) + -1) >> 31) ^ 0x1));
+            break;
+        case 1:
+            if ((int)(a0->f_14) == (int)(0)) {
+                return (int)(0);
+            }
+            if ((int)(a0->f_18) == (int)(0)) {
+                return (int)(0);
+            }
+            return (int)((int)((u32)((u32)(__builtin_abs((int)(a0->f_20)) + -1) >> 31) ^ 0x1));
+            break;
+        default:
+            return (int)(0);
+            break;
+        }
+    }
+    return (int)(0);
+}
+
 struct unk_0045ef84_a0 {
     char pad_0[96];
     u32 f_60;

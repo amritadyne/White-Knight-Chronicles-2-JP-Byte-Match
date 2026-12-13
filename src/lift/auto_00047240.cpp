@@ -4,22 +4,52 @@
 
 extern "C" {
 
+static void __attribute__((noinline)) stub_00048778(float p0, float p1, float p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+static void __attribute__((noinline)) stub_000487b4(float p0, float p1, float p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+static void __attribute__((noinline)) stub_00048820(float p0, float p1, float p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+static void __attribute__((noinline)) stub_00048858(float p0, float p1, float p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+static void __attribute__((noinline)) stub_00048894(float p0, float p1, float p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+static void __attribute__((noinline)) stub_000488d4(float p0, float p1, float p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static void __attribute__((noinline)) stub_00048918(int p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 
 float fn_00048778(float f0, float f1, float f2) {
     return (float)((1.0f - f2) * f0 + (f2 * f1));
 }
 
+void fn_0004878c(int a0, int a1, float f0) {
+    stub_00048778((float)((float)(int)(a0)), (float)((float)(int)(a1)), (float)(f0));
+}
+
+void fn_000487f8(int a0, int a1, float f0) {
+    stub_000487b4((float)((float)(int)(a0)), (float)((float)(int)(a1)), (float)(f0));
+}
+
+void fn_00048830(int a0, int a1, float f0) {
+    stub_00048820((float)((float)(int)(a0)), (float)((float)(int)(a1)), (float)(f0));
+}
+
 float fn_00048858(float f0, float f1, float f2) {
     return (float)((f1 - f0) * ((f2 * f2) * (f2 * f2)) + f0);
+}
+
+void fn_0004886c(int a0, int a1, float f0) {
+    stub_00048858((float)((float)(int)(a0)), (float)((float)(int)(a1)), (float)(f0));
 }
 
 float fn_00048894(float f0, float f1, float f2) {
     return (float)((f0 - f1) * ((f2 - 1.0f) * (f2 - 1.0f)) + f1);
 }
 
+void fn_000488ac(int a0, int a1, float f0) {
+    stub_00048894((float)((float)(int)(a0)), (float)((float)(int)(a1)), (float)(f0));
+}
+
 float fn_000488d4(float f0, float f1, float f2) {
     return (float)((f0 - f1) * (((f2 - 1.0f) * (f2 - 1.0f)) * ((f2 - 1.0f) * (f2 - 1.0f))) + f1);
+}
+
+void fn_000488f0(int a0, int a1, float f0) {
+    stub_000488d4((float)((float)(int)(a0)), (float)((float)(int)(a1)), (float)(f0));
 }
 
 void fn_00048a54(int a0, int a1, int a2) {

@@ -5,6 +5,7 @@
 extern "C" {
 
 void fn_000340b4(void*, int);
+void fn_0037e658(u32);
 void fn_003c7760(u32);
 void fn_003f4be8(u32, int);
 void fn_003f4c24(u32, int);
@@ -97,6 +98,30 @@ u8 fn_005f2b90(int a0, int a1, int a2) {
     int t0;
     t0 = stub_005f2b14((int)(a0), (int)(39), (int)(a1), (int)(a2));
     return (u8)((u8)t0);
+}
+
+struct unk_005f2e04_g2344;
+struct unk_005f2e04_g2344_0;
+struct unk_005f2e04_g2344_0_6c;
+struct unk_005f2e04_g2344 {
+    unk_005f2e04_g2344_0* f_0;
+};
+struct unk_005f2e04_g2344_0 {
+    char pad_0[108];
+    unk_005f2e04_g2344_0_6c* f_6c;
+};
+struct unk_005f2e04_g2344_0_6c {
+    char pad_0[8];
+    u32 f_8;
+};
+struct unk_005f2e04_a0 {
+    char pad_0[4528];
+    u64 f_11b0;
+};
+extern unk_005f2e04_g2344 g_005f2e04_0;
+void fn_005f2e04(unk_005f2e04_a0* a0) {
+    fn_0037e658((u32)((&g_005f2e04_0)->f_0->f_6c->f_8));
+    a0->f_11b0 = (u64)(((((unsigned long long)(((((unsigned long long)(a0->f_11b0) << 42) | ((unsigned long long)(a0->f_11b0) >> 22)) & 0x3fffffffffffffffULL)) << 22) | ((unsigned long long)(((((unsigned long long)(a0->f_11b0) << 42) | ((unsigned long long)(a0->f_11b0) >> 22)) & 0x3fffffffffffffffULL)) >> 42)) & 0xffffffffffffffffULL));
 }
 
 struct unk_005f2e54_g2344;

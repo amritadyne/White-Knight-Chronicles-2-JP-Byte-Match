@@ -26,6 +26,31 @@ int fn_005cd588(unk_005cd588_a0* a0) {
     return (int)(1);
 }
 
+struct unk_005cd5b4_a0 {
+    char pad_0[304];
+    u16 f_130;
+    u16 f_132;
+    u16 f_134;
+    u16 f_136;
+    char pad_138[336];
+    u32 f_288;
+};
+struct unk_005cd5b4_a1 {
+    u16 f_0;
+};
+struct unk_005cd5b4_a2 {
+    u16 f_0;
+};
+void fn_005cd5b4(unk_005cd5b4_a0* a0, unk_005cd5b4_a1* a1, unk_005cd5b4_a2* a2) {
+    if ((int)((u32)(a0->f_288) & 0x10) != (int)(0)) {
+        a1->f_0 = (u16)(a0->f_130);
+        a2->f_0 = (u16)(a0->f_132);
+        return;
+    }
+    a1->f_0 = (u16)((int)(a0->f_130) + (int)(a0->f_134));
+    a2->f_0 = (u16)((int)(a0->f_132) + (int)(a0->f_136));
+}
+
 struct unk_005cd78c_a1 {
     float f_0;
 };

@@ -18,7 +18,8 @@ static void __attribute__((noinline)) stub_0003a0b4(int p0, u16 p1) { __asm__ vo
 static void __attribute__((noinline)) stub_0003a104(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_0003a14c_2(int p0, u32 p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_0003a14c(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-static void __attribute__((noinline)) stub_0003a198(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_0003a198_2(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_0003a198(float p0) { __asm__ volatile ("" : : "r"(p0)); }
 
 struct unk_0003928c_l;
 struct unk_0003928c_l {
@@ -377,12 +378,36 @@ void fn_0003a198(unk_0003a198_a0* a0, float f0) {
     a0->f_0 = (u8)(6);
 }
 
+void fn_0003a1a8(int a0, int a1) {
+    stub_0003a198((float)((float)(int)(a1)));
+}
+
+void fn_0003a1bc(int a0, int a1) {
+    stub_0003a198((float)((float)(int)(a1)));
+}
+
+void fn_0003a1d0(int a0, int a1) {
+    stub_0003a198((float)((float)(int)(a1)));
+}
+
+void fn_0003a1e4(int a0, int a1) {
+    stub_0003a198((float)((float)(int)(a1)));
+}
+
+void fn_0003a1f8(int a0, int a1) {
+    stub_0003a198((float)((float)(int)(a1)));
+}
+
+void fn_0003a20c(int a0, int a1) {
+    stub_0003a198((float)((float)(int)(a1)));
+}
+
 void fn_0003a220(int a0) {
-    stub_0003a198((int)(a0));
+    stub_0003a198_2((int)(a0));
 }
 
 void fn_0003a224(int a0) {
-    stub_0003a198((int)(a0));
+    stub_0003a198_2((int)(a0));
 }
 
 }

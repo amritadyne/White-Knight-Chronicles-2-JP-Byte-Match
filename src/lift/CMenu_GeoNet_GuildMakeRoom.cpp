@@ -21,6 +21,38 @@ void* fn_007bb700(unk_007bb700_a0* a0) {
     return (void*)((char*)((char*)a0 + (int)((int)(a0->f_cc) * 76)) + 52);
 }
 
+struct unk_007bb71c_g6bf8;
+struct unk_007bb71c_a0_24;
+struct unk_007bb71c_g6bf8_0;
+struct unk_007bb71c_g6bf8 {
+    unk_007bb71c_g6bf8_0* f_0;
+};
+struct unk_007bb71c_a0_24 {
+    char pad_0[15200];
+    u64 f_3b60;
+};
+struct unk_007bb71c_g6bf8_0 {
+    char pad_0[128];
+    u32 f_80;
+};
+struct unk_007bb71c_a0 {
+    char pad_0[36];
+    unk_007bb71c_a0_24* f_24;
+};
+extern unk_007bb71c_g6bf8 g_007bb71c_0;
+int fn_007bb71c(unk_007bb71c_a0* a0) {
+    int v0;
+    int v3;
+    v3 = (int)(((int)((&g_007bb71c_0)->f_0->f_80) + 655360) + -22640);
+    for (v0 = 0; v0 < 20; v0++) {
+        if (FIELD(u64, v3, 0) > a0->f_24->f_3b60) {
+            return (int)(1);
+        }
+        v3 = (int)((char*)v3 + 2688);
+    }
+    return (int)(0);
+}
+
 struct unk_007bb774_a0 {
     char pad_0[248];
     u8 f_f8;

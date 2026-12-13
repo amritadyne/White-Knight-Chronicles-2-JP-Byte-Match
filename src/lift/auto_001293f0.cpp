@@ -8,7 +8,31 @@ static void* __attribute__((noinline)) stub_0012a864_2(void* p0, int p1) { void*
 static void __attribute__((noinline)) stub_0012a864(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void* __attribute__((noinline)) stub_0012a900(int p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 int fn_01057ac8(int);
+int fn_01057d08(void*);
 int fn_01057e08(void*);
+
+struct unk_00129564_l;
+struct unk_00129564_l {
+    u64 f_0;
+};
+struct unk_00129564_a1 {
+    u64 f_0;
+};
+int fn_00129564(int a0, unk_00129564_a1* a1) {
+    int t0;
+    unk_00129564_l l;
+    int v1;
+    if (a1 != 0) {
+        t0 = fn_01057d08((void*)((&l)));
+        if ((int)(t0) >= (int)(0)) {
+            a1->f_0 = (u64)(l.f_0);
+        }
+        v1 = (int)(t0);
+    } else {
+        v1 = (int)(-1);
+    }
+    return (int)(v1);
+}
 
 struct unk_00129c1c_l;
 struct unk_00129c1c_l {

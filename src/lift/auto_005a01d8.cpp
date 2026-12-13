@@ -267,6 +267,27 @@ void fn_005a1b64(unk_005a1b64_a0* a0, float f0) {
     a0->f_0->f_12 = (u16)((int)(f0));
 }
 
+struct unk_005a265c_a0_0;
+struct unk_005a265c_a0_0 {
+    u8 f_0;
+    char pad_1[7];
+    u16 f_8;
+    u16 f_a;
+};
+struct unk_005a265c_a0 {
+    unk_005a265c_a0_0* f_0;
+};
+void fn_005a265c(unk_005a265c_a0* a0, int a1) {
+    if ((int)(a0->f_0->f_0) == (int)(0)) {
+        a0->f_0->f_a = (u16)(a1);
+        return;
+    }
+    if ((int)(a0->f_0->f_0) != (int)(2)) {
+        return;
+    }
+    a0->f_0->f_8 = (u16)(a1);
+}
+
 struct unk_005a26f4_a0_0;
 struct unk_005a26f4_a0_0 {
     char pad_0[4];
@@ -392,6 +413,41 @@ void* fn_005a2978(unk_005a2978_a0* a0) {
     return (void*)(v0);
 }
 
+extern char g_005a2990_0[];
+u32 fn_005a2990(int a0) {
+    switch (a0) {
+    case 1:
+    case 2:
+    case 3:
+        return (u32)((u32)(1) & 0x7);
+        break;
+    case 19:
+    case 26:
+        return (u32)((u32)(3) & 0x7);
+        break;
+    case 7:
+    case 23:
+        return (u32)((u32)(5) & 0x7);
+        break;
+    case 6:
+    case 18:
+    case 22:
+        return (u32)((u32)(2) & 0x7);
+        break;
+    case 5:
+    case 21:
+        return (u32)((u32)(4) & 0x7);
+        break;
+    case 4:
+    case 20:
+        return (u32)((u32)(6) & 0x7);
+        break;
+    default:
+        return (u32)((u32)(0) & 0x7);
+        break;
+    }
+}
+
 float fn_005a2a5c(void) {
     return (float)(0.0f);
 }
@@ -406,6 +462,10 @@ float fn_005a2b20(float f0) {
 
 int fn_005a2b2c(float f0) {
     return (int)((int)(f0 * 1000.0f));
+}
+
+float fn_005a2b4c(int a0) {
+    return (float)((float)(int)(a0) / 1000.0f);
 }
 
 }

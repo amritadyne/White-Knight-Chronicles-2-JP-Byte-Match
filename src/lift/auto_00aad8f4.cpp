@@ -15,12 +15,6 @@ u64 fn_00aae83c(unk_00aae83c_a0* a0) {
     return (u64)(v0);
 }
 
-u64 fn_00aae860(void) {
-    unsigned long long v0;
-    { register unsigned long long sc3 __asm__("3"); register unsigned long long sc4 __asm__("4") = (unsigned long long)(0); register unsigned long long sc11 __asm__("11") = 102; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : "r"(sc4) : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v0 = sc3; }
-    return (u64)(v0);
-}
-
 struct unk_00aae880_a0 {
     char pad_0[8];
     u32 f_8;

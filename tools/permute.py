@@ -2162,6 +2162,64 @@ _W = {}
 ONLY = {f for f in os.environ.get('WKC2_PERM_ONLY', '').split(',') if f}
 
 
+def counted_records(code):
+    """[(new declarations, code)]: a pointer stepped by a constant through a
+    counted loop, v = (int)(B + C) before for (i = 0; i < N; i++) and
+    v = (int)((char*)v + S) in the body, written as the address of element i
+    of a member array of S-byte records, v = &((marr*)(B))->e[i] at the top
+    of the body; a second form also returns that record type where the
+    function returned void* (fn_00043548, fn_0040c3d4: bdz search loops,
+    whose original keeps the element address in its own register)."""
+    lines = code.split('\n')
+    header = lines[0]
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', header)
+    if not m0:
+        return []
+    address = m0.group(1)
+    out = []
+    for i, line in enumerate(lines):
+        m = re.fullmatch(r'(\s*)for \((v\d+) = 0; \2 < .+; \2\+\+\) \{', line)
+        if not m:
+            continue
+        ind, idx = m.group(1), m.group(2)
+        end = next((j for j in range(i + 1, len(lines)) if lines[j] == ind + '}'), None)
+        if end is None:
+            continue
+        for j in range(i - 1, max(0, i - 4), -1):
+            mi = re.fullmatch(re.escape(ind) + r'(v\d+) = \(int\)\((.+)\);', lines[j])
+            if not mi:
+                continue
+            var, base = mi.group(1), mi.group(2)
+            if any(re.search(rf'\b{var}\b', lines[k]) for k in range(j + 1, i)):
+                continue
+            body = lines[i + 1:end]
+            steps = [k for k, b in enumerate(body)
+                     if re.fullmatch(rf'\s*{var} = \(int\)\(\(char\*\){var} \+ \d+\);', b)]
+            sizes = {int(re.search(r'\+ (\d+)\);', body[k]).group(1)) for k in steps}
+            if not steps or len(sizes) != 1:
+                continue
+            if any(re.search(rf'\b{var} = ', b) for k, b in enumerate(body) if k not in steps):
+                continue
+            if any(re.search(rf'\b{var}\b', l) for l in lines[end + 1:]) or re.search(rf'\b{idx}\b', base):
+                continue
+            size = sizes.pop()
+            mb = re.fullmatch(r'(.+) \+ (\d+)', base)
+            x, off = (mb.group(1), int(mb.group(2))) if mb and mb.group(1).count('(') == mb.group(1).count(')') else (base, 0)
+            rec, marr = f'rec_{address}_{size}', f'marr_{address}_{off}_{size}'
+            decls = [f'struct {rec} {{ char b[{size}]; }};',
+                     f'struct {marr} {{ char pad[{off}]; {rec} e[1]; }};' if off else f'struct {marr} {{ {rec} e[1]; }};']
+            new_body = [b for k, b in enumerate(body) if k not in steps]
+            new = lines[:j] + lines[j + 1:i + 1] + [f'{ind}    {var} = &(({marr}*)({x}))->e[{idx}];'] + new_body + lines[end:]
+            text = '\n'.join(new)
+            text = re.sub(rf'^(\s+)int {var};$', rf'\1{rec}* {var};', text, count=1, flags=re.M)
+            out.append((decls, text))
+            if header.startswith('void* ') and re.search(rf'return \(void\*\)\({var}\);', text):
+                t2 = text.replace('void* ', f'{rec}* ', 1).replace('return (void*)(', f'return ({rec}*)(')
+                out.append((decls, t2))
+            break
+    return out
+
+
 def only_forms(decls, code, calls, address):
     """The forms named in WKC2_PERM_ONLY, as _forms makes them."""
     forms = []
@@ -2211,6 +2269,9 @@ def only_forms(decls, code, calls, address):
     if 'element_addresses' in ONLY:
         for extra, v in element_addresses(code):
             forms += [(decls + extra, v, calls)]
+    if 'counted_records' in ONLY:
+        for extra, v in counted_records(code):
+            forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
     if 'builtin_calls' in ONLY:
         forms += [(decls, c, k) for c, k in builtin_calls(code, calls)]
     if 'pointer_params' in ONLY:
@@ -2264,6 +2325,9 @@ def _forms(item):
     # Element addresses of member arrays as subscripts (element_addresses).
     for extra, v in element_addresses(code):
         forms += [(decls + extra, v, calls)]
+    # A pointer stepped through a counted loop as an element address (counted_records).
+    for extra, v in counted_records(code):
+        forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
     # Divisions by constants written as divisions (magic_divides).
     for v in magic_divides(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]

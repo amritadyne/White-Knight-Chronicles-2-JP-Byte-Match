@@ -5,6 +5,141 @@
 extern "C" {
 
 
+extern char g_00b482c4_0[];
+u32 fn_00b482c4(int a0) {
+    switch (a0) {
+    case 1:
+        return (u32)((u32)(1) & 0x7);
+        break;
+    case 7:
+        return (u32)((u32)(7) & 0x7);
+        break;
+    case 5:
+        return (u32)((u32)(5) & 0x7);
+        break;
+    case 4:
+        return (u32)((u32)(4) & 0x7);
+        break;
+    case 3:
+        return (u32)((u32)(3) & 0x7);
+        break;
+    case 2:
+        return (u32)((u32)(2) & 0x7);
+        break;
+    default:
+        return (u32)((u32)(6) & 0x7);
+        break;
+    }
+}
+
+extern char g_00b48380_0[];
+u32 fn_00b48380(int a0) {
+    switch (a0) {
+    case 2:
+        return (u32)((u32)(2) & 0x7);
+        break;
+    case 7:
+        return (u32)((u32)(7) & 0x7);
+        break;
+    case 6:
+        return (u32)((u32)(6) & 0x7);
+        break;
+    case 5:
+        return (u32)((u32)(5) & 0x7);
+        break;
+    case 4:
+        return (u32)((u32)(4) & 0x7);
+        break;
+    case 3:
+        return (u32)((u32)(3) & 0x7);
+        break;
+    default:
+        return (u32)((u32)(1) & 0x7);
+        break;
+    }
+}
+
+extern char g_00b48400_0[];
+u32 fn_00b48400(int a0) {
+    switch (a0) {
+    case 1:
+        return (u32)((u32)(512) & (u32)(519));
+        break;
+    case 7:
+        return (u32)((u32)(518) & (u32)(519));
+        break;
+    case 6:
+        return (u32)((u32)(517) & (u32)(519));
+        break;
+    case 5:
+        return (u32)((u32)(516) & (u32)(519));
+        break;
+    case 4:
+        return (u32)((u32)(515) & (u32)(519));
+        break;
+    case 3:
+        return (u32)((u32)(514) & (u32)(519));
+        break;
+    case 2:
+        return (u32)((u32)(513) & (u32)(519));
+        break;
+    default:
+        return (u32)((u32)(519) & (u32)(519));
+        break;
+    }
+}
+
+extern char g_00b4850c_0[];
+u32 fn_00b4850c(int a0) {
+    switch (a0) {
+    case 2:
+        return (u32)((u32)(1) & (u32)(33551));
+        break;
+    case 3:
+        return (u32)((u32)(768) & (u32)(33551));
+        break;
+    case 4:
+        return (u32)((u32)(769) & (u32)(33551));
+        break;
+    case 5:
+        return (u32)((u32)(770) & (u32)(33551));
+        break;
+    case 6:
+        return (u32)((u32)(771) & (u32)(33551));
+        break;
+    case 7:
+        return (u32)((u32)(772) & (u32)(33551));
+        break;
+    case 8:
+        return (u32)((u32)(773) & (u32)(33551));
+        break;
+    case 9:
+        return (u32)((u32)(774) & (u32)(33551));
+        break;
+    case 10:
+        return (u32)((u32)(775) & (u32)(33551));
+        break;
+    case 11:
+        return (u32)((u32)(776) & (u32)(33551));
+        break;
+    case 12:
+        return (u32)((u32)(32769) & (u32)(33551));
+        break;
+    case 13:
+        return (u32)((u32)(32770) & (u32)(33551));
+        break;
+    case 14:
+        return (u32)((u32)(32771) & (u32)(33551));
+        break;
+    case 15:
+        return (u32)((u32)(32772) & (u32)(33551));
+        break;
+    default:
+        return (u32)((u32)(0) & (u32)(33551));
+        break;
+    }
+}
+
 u8 fn_00b48710(int a0) {
     return (u8)((u8)(a0 + -1));
 }

@@ -20,6 +20,33 @@ void fn_0054ba7c(void) {
     (&g_0054ba7c_0)->f_0 = (u32)(9);
 }
 
+extern char g_0054baa8_0[];
+extern char g_0054baa8_1[];
+extern char g_0054baa8_2[];
+extern char g_0054baa8_3[];
+extern char g_0054baa8_4[];
+void* fn_0054baa8(int a0) {
+    switch (a0) {
+    case 1:
+    case 2:
+    case 3:
+        return (void*)(g_0054baa8_1);
+        break;
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+        return (void*)(g_0054baa8_2);
+        break;
+    case 4:
+        return (void*)(g_0054baa8_3);
+        break;
+    default:
+        return (void*)(g_0054baa8_4);
+        break;
+    }
+}
+
 struct unk_0054bb2c_g1544;
 struct unk_0054bb2c_g1544_96c;
 struct unk_0054bb2c_g1544 {

@@ -14,4 +14,15 @@ void fn_00034718(void* a0, int a1, int a2) {
     stub_000331dc((void*)(a0), (void*)(t0), (u8)((u8)a2));
 }
 
+struct unk_00034a54_gm7cec;
+struct unk_00034a54_gm7cec {
+    u32 f_0;
+};
+extern unk_00034a54_gm7cec g_00034a54_0;
+int fn_00034a54(void) {
+    unsigned long long v0;
+    { register unsigned long long sc3 __asm__("3") = (unsigned long long)((&g_00034a54_0)->f_0);  register unsigned long long sc11 __asm__("11") = 301; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v0 = sc3; }
+    return (int)(((int)(v0) != 0 ? -1 : 0));
+}
+
 }

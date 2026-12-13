@@ -11,6 +11,42 @@ void fn_00c4854c(int);
 void fn_00c485e0(int);
 void fn_00c48674(int);
 
+struct unk_00c47c90_a2 {
+    char pad_0[388];
+    u8 f_184;
+    char pad_185[147];
+    u8 f_218;
+    char pad_219[147];
+    u8 f_2ac;
+    char pad_2ad[147];
+    u8 f_340;
+    char pad_341[147];
+    u8 f_3d4;
+};
+extern char g_00c47c90_0[];
+void* fn_00c47c90(int a0, int a1, unk_00c47c90_a2* a2) {
+    switch (a1) {
+    case 1:
+        return (void*)((&a2->f_184));
+        break;
+    case 5:
+        return (void*)((&a2->f_3d4));
+        break;
+    case 4:
+        return (void*)((&a2->f_340));
+        break;
+    case 3:
+        return (void*)((&a2->f_2ac));
+        break;
+    case 2:
+        return (void*)((&a2->f_218));
+        break;
+    default:
+        return (void*)(0);
+        break;
+    }
+}
+
 struct unk_00c47da8_a0 {
     char pad_0[8];
     u32 f_8;

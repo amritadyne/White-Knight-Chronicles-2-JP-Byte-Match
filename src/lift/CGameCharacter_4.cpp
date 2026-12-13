@@ -20,6 +20,24 @@ void* fn_00189e78(int a0) {
     return (void*)((int)((u32)(a0) << 3) + (int)((&g_00189e78_0)->f_0));
 }
 
+struct unk_00189e90_gm5780;
+struct unk_00189e90_gm5780 {
+    u32 f_0;
+};
+extern unk_00189e90_gm5780 g_00189e90_0;
+void* fn_00189e90(int a0) {
+    int v0;
+    u32 v2;
+    v2 = (u32)((&g_00189e90_0)->f_0);
+    for (v0 = 0; v0 < 40; v0++) {
+        if ((int)(FIELD(u32, v2, 0)) == (int)(a0)) {
+            return (void*)(v2);
+        }
+        v2 = (u32)((char*)v2 + 8);
+    }
+    return (void*)(0);
+}
+
 struct unk_00189ed4_gm5780;
 struct unk_00189ed4_gm5780 {
     u32 f_0;

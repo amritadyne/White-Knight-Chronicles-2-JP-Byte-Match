@@ -25,6 +25,128 @@ tools.
 
 ## Current state
 
+- Cloud session, 2026-12-13 (night): a lifter round on loops, parameters
+  and the stack (below, "Lifter round (job 3)"), plus `permute.counted_records`.
+  Unpruned lift 23,931; permute.py on the 1,777 functions whose lifted text
+  changed: 33 of 1,594; `WKC2_PERM_ONLY=counted_records` on all near-misses:
+  13; classgen 845; final 23,853 -> 23,984 (+131). Lost: fn_00aae860 (one
+  function; not investigated).
+  NEXT, measured but not cycled: `tools/research/lift_job4.py` is
+  tools/lift.py plus the changes under "Lifter round (job 4)" below. Install
+  it as tools/lift.py and run the full cycle (permute only the functions
+  whose lifted text changed: `build/difftexts.py`-style, then
+  `WKC2_PERM_ADDRS=file`). It changed no matching function's text. The
+  direct matches measured: about 600 (469 by-value structs, 97 of near-miss
+  group 1, 9 + 4 function pointers, 6 while tests, 3 float bits).
+  `tools/research/measure_job4.py PATTERN OUTDIR` measures a lifter copy (a
+  directory with tools/, and orig, config, include linked in) on the
+  failures of one reason (FAILS=a `lift.py --why`-style list).
+  - Lifter round (job 3), measured on the failures of each reason with
+    build/t2/measure.py (lift, compile with compile_all, compare):
+    - bdz loops (`for (i = 0; i < N; i++) { ...; if (!c) break; }`, GCC:
+      `mtctr; b body; top: bdz exit; body...; bc top`) and loops entered
+      by a jump into their body: `rotated_loops()` rewrites the words
+      (blocks reordered, branches retargeted, calls kept absolute) so the
+      body comes first and the latch is a conditional branch, and
+      `_bdz_latches()` turns `bdz X; addi...; b H` into `addi...; bdnz H;
+      b X` when the addi targets are dead at X. Tried only when the plain
+      lift fails and the reason is a jump into a loop body or an unknown BO,
+      or the function has a bdz. BO failures: 79 of 283 lift, 15 match
+      directly. Plain jump-into loops (search loops `for (p = b; p < e;
+      p++) if (...) return p;`): 173 of 1,803 lift, 2 match; GCC's layout
+      of these (step block first, entry jumping past it) came from no
+      source form tried (pointer, index, u8/short index, while, != end,
+      -fno-ivopts; fn_00956528).
+    - `permute.counted_records`: a pointer stepped through a counted loop
+      written as `&((marr*)(B))->e[i]` with the function returning the
+      record type instead of void* (fn_00043548, fn_0040c3d4: the typed
+      return is what makes it match; with `return (void*)(p)` it stays
+      at 53%). 10 of 37 bdz-loop near-misses.
+    - A parameter first read on another path (`rN read before it is set`,
+      fn_009abed4): the then-path materialized the parameter after the
+      else-path's state was saved. Each path now carries the registers
+      written or cleared on it (`pclob`, saved with the snapshot, union at
+      joins); a register not in it reads as the parameter. 319 of 478 lift,
+      10 match directly.
+    - `std rN` of an untouched parameter into a conversion slot (red zone
+      int to float before a tail call, fn_0003a1a8) and 64-bit locals
+      (`std` to a local whose address is taken or that is read back with
+      `ld`, then `ld` from it: `u64 l = 0; f(&l); return l;`, fn_0007bb20):
+      596 of 1,578 "stack load"/"spill" failures lift, 22 match. A
+      parameter stored to its home slot above the frame and read back
+      (`std r3,160(r1); lwz r3,160(r1)`) is a struct passed by value: it
+      fails ('parameter home slot'); so do structs built in the red zone
+      (`stw r5,-12(r1); stw r4,-16(r1); ld r4,-16(r1)`). Struct-by-value
+      parameters and returns (also virtual calls with r3 = result buffer,
+      r4 = this, 150 "not the object whose vtable was read") are the next
+      lifter feature here.
+    - `sradi`: of a word moved up (`rldicr 32`) by 32 + n is `(int)x >> n`;
+      GCC writes `r != 0 ? -1 : 0` as `-abs; rldicr 32; sradi 63`
+      (fn_00034a54). System call arguments are r3 up without gaps (r9 set
+      to a global's address is not an argument).
+    - Loop variable updates are a parallel assignment: they are now ordered
+      so an update that reads another loop variable comes before that
+      variable's update (`v3 = v2[1]; v2 = v2 + 1` for lbzu), with a copy
+      for cycles. Before, the lifter wrote them in register order and the
+      loop read the stepped value (wrong code, so never a match).
+    - Tried, nothing: a larger duplication budget (64x: 131 of 467 "too
+      much duplicated code" lift, none over 10%).
+    - Jump tables indexed with `rldic rI,x,2,30` (switch on an unsigned
+      value zero-extended in the shift): 104 lift, 18 match directly.
+      `rldic` otherwise is `(u64)(u32)x << sh`.
+    - `rldicl` of a 64-bit value with any rotate and mask: rotate and mask
+      in u64 (203 lift, 6 match).
+  - Lifter round (job 4), measured the same way:
+    - Structs passed by value (`std rN` of a parameter to its own home slot
+      above the frame, then reads of it other than an int's low word):
+      `byval_groups()` finds the registers, the parameter is declared as a
+      struct of the fields read (named by layout, `bv_u320_u324_u328_s12`,
+      hoisted to the file top so callee declarations can use it) and read
+      as `a1.f_4`. Member access is what matches: through `&a1` GCC
+      computes the address. A by-value struct passed on whole to a call
+      (GCC copies it to a temporary, `ld r3` + a built `r4`) is the
+      parameter again (`forward_byval`): 469 of 575 "parameter home slot"
+      failures match directly (a family of ~380 thunks in 0xbd0000-0xc4ffff
+      `void f(T* a0, S a1, X* a3) throw() { a3->vf0(); g(a1, a0, 0); }`).
+    - A while loop whose test calls a function (`while (f(x))`, entered at
+      the test): the test's statements become a comma expression in the
+      condition. 183 of 368 "loop test with side effects" lift, 6 match.
+    - Float bits read as a word through the red zone (`stfs; lwz`, and
+      `stw; lfs`): a union in a statement expression
+      (`({ union { float f; u32 u; } _u; _u.f = x; _u.u; })`; `*(u32*)&x`
+      is 75%). 3 match.
+    - An indirect call through a word of an object that is not `this`: a
+      table of function pointers (`((void (*)(...))(FIELD(void*,
+      FIELD(u32, g, 0), 4k)))(args)`): 116 lift, 9 match, 11 more at 96%
+      (a call result tested with cmpdi; the `wide_tests` form). With
+      `r4` = the object it is a virtual call returning a struct (r3 = the
+      result buffer, 113 functions): still fails. `R f(A* a) { return
+      a->f_8->vf4(); }` matches fn_00c9b9a8 by hand; the lifter needs
+      struct returns (its own and the callee's) for these.
+    - A global function pointer tested and called (`if (g_fp) g_fp();`):
+      word 0 of a global read in a function with an indirect call was taken
+      for a vtable pointer. 62 of 177 lift, 4 match.
+    - `ctr = max(n, 1)` clamp of counted loops (`mtctr n; blt T ... T: li
+      r0,1; mtctr r0; b back`): `unclamped()` drops the branch on a retry
+      (GCC puts it back from `for (i = 0; i < n; i++)`); 20 lift, none
+      match yet (signedness of the u16 count, return value guess).
+    - Callers that build a struct and pass it by value (`S s = make(28);
+      g(s, ...)`, fn_000478e0; `S8 s; s.a = x; s.b = y; f(a0, s);` with a
+      static callee matches fn_00526b10 by hand) are the next step of the
+      same feature.
+  - Near-miss group 1 of `deltas.py` (one `mr` too many, 248 functions,
+    86 of 88 bytes): a call through a function pointer read from a global
+    (`((f*)(g->f_38))(...)`) got the global's address, left in r9, as an
+    extra argument. lift_job4.py drops trailing arguments that are the
+    pointer's own base address (also for virtual calls): 97 of the 248 match.
+  - Not solved: near-miss group 11 (79, a 35-copy template at 0x453a68):
+    GCC lays out `if (p && f(p)) return x; return 0;` with the call path
+    falling through only under `__builtin_expect(p != 0, 1)` (96%, then a
+    branch hint bit differs); no plain source form tried gives it. Group 2
+    (186, one `mr` fewer): the original keeps a parameter in two registers
+    (an inlined helper's copy, fn_00c4cf6c). "branch out of a loop body"
+    (1,137): letting loop exits into shared return tails lift gave 58
+    lifts and no match (the tails need joins, fn_0096176c).
 - Cloud session, 2026-12-13 (evening): the batch measured in
   `tools/research/lift_next.py` is merged into tools/lift.py (member-object
   virtual calls, per-load vtable guess `vtable_loads()` on a retry,
@@ -116,7 +238,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **23,853 of 51,929 functions** (7.53% of code, 832 of 4,662
+- Matched: **23,984 of 51,929 functions** (7.61% of code, 834 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

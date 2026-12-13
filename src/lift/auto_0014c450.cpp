@@ -8,6 +8,7 @@ void* fn_000769b4(void*, int, int, int, int, int);
 static int __attribute__((noinline)) stub_0014c370(void* p0, u32 p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_0014c3e0(void* p0, u32 p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_0014c678(int p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void __attribute__((noinline)) stub_0014c860(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static int __attribute__((noinline)) stub_0014cb28_2(void* p0, u32 p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_0014cb28(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_0014cbd4(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
@@ -51,6 +52,17 @@ void* fn_0014c800(void* a0, int a1) {
         v0 = (int)(0);
     }
     return (void*)(v0);
+}
+
+struct unk_0014c8ac_a0 {
+    char pad_0[272];
+    u64 f_110;
+    u64 f_118;
+};
+void fn_0014c8ac(unk_0014c8ac_a0* a0) {
+    a0->f_118 = (u64)(0);
+    a0->f_110 = (u64)(((unsigned long long)(a0->f_110) & 0x3fffffffffffffffULL));
+    stub_0014c860((void*)(a0));
 }
 
 struct unk_0014cbd4_gm61f4;

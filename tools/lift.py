@@ -89,6 +89,19 @@ def branch_target(address, word):
     return address + off
 
 
+class _Regs(dict):
+    """The general registers; the Lifter (owner) remembers in pclob which
+    were written on the current path (anything but their parameter value,
+    or cleared by a call)."""
+    owner = None
+
+    def __setitem__(self, k, v):
+        o = self.owner
+        if o is not None and v is not o.args.get(k):
+            o.pclob.add(k)                     # written or cleared on this path
+        dict.__setitem__(self, k, v)
+
+
 class Value:
     def __init__(self, text, ctype='int', prec=0, call=None, origin=None, vt=None):
         if len(text) > 4000:                 # nested copies of an expression can grow without end
@@ -316,7 +329,10 @@ class Lifter:
         self.access = defaultdict(set)    # access path -> {(offset, type)} (first pass)
         self.addressed = defaultdict(set) # access path -> offsets whose address is taken
         self.static = {}                  # callees called without a TOC slot: static in this file
-        self.gpr = {r: None for r in range(32)}
+        self.pclob = set()
+        self.homes = set()                # parameter registers stored to their home slots
+        self.gpr = _Regs({r: None for r in range(32)})
+        self.gpr.owner = self
         self.fpr = {r: None for r in range(32)}
         self.args, self.fargs = {}, {}
         self.read_args = set()            # integer parameter registers the code reads
@@ -394,6 +410,11 @@ class Lifter:
                 self.param(r)
                 self.read_args.add(r)
                 return self.gpr[r]
+            if r in self.args and r not in self.pclob:
+                # A parameter first read on another path: this path's state
+                # was saved before it was (fn_009abed4).
+                self.read_args.add(r)
+                return self.args[r]
             if r == 2:
                 v = Value('TOC', 'toc')
                 v.toc_off = 0
@@ -576,6 +597,8 @@ class Lifter:
             off = d - LOCALS
             if off < 0:
                 raise Fail('frame access in the linkage area')
+            if self.homes and d >= (self.frame_size() or 0):
+                raise Fail('parameter home slot')                    # a struct passed by value
             self.local_refs += 1
             self.access[('l',)].add((off, ctype))
             t = self.layouts.get(('l',), {}).get(off)
@@ -850,6 +873,26 @@ class Lifter:
         self.merge(states, join)
         return None if self.ended else join
 
+    def local64(self):
+        """Offsets of 64-bit locals: std rX,d(r1) slots in the locals area
+        that are read back with ld, or lie in a local whose address is taken
+        (addi rY,r1,d): real variables, not conversion temporaries."""
+        if getattr(self, '_local64', None) is None:
+            frame = self.frame_size() or 0
+            taken = {s16(w & 0xFFFF) for w in self.words if w >> 26 == 14 and (w >> 16) & 31 == 1}
+            reads = {s16(w & 0xFFFC) for w in self.words if w >> 26 == 58 and w & 3 == 0 and (w >> 16) & 31 == 1
+                     and (w >> 21) & 31 not in (1, 2) and not 14 <= (w >> 21) & 31 <= 31}
+            stds = {s16(w & 0xFFFC) for w in self.words if w >> 26 == 62 and w & 3 == 0 and (w >> 16) & 31 == 1}
+            lfds = {s16(w & 0xFFFC) for w in self.words if w >> 26 == 50 and (w >> 16) & 31 == 1}
+            out = set()
+            for d in stds | reads:
+                if not LOCALS <= d < frame - 8 * 0 or d in lfds:
+                    continue                                 # a conversion temporary goes through lfd
+                if d in reads or any(t <= d < t + 8 for t in taken):
+                    out.add(d)
+            self._local64, self._lfds = out, lfds
+        return self._local64
+
     def frame_size(self):
         """The frame stdu r1,-N(r1) makes, or None without one."""
         return next((-s16(w & 0xFFFC) for w in self.words[:6] if w >> 26 == 62 and w & 3 == 1 and (w >> 16) & 31 == 1), None)
@@ -884,7 +927,9 @@ class Lifter:
         words, each the offset of a case block from the table's start."""
         w, n = self.words, len(self.words)
         shift = next((k for k in range(i - 1, max(i - 8, -1), -1)
-                      if w[k] >> 26 == 21 and (w[k] >> 11) & 31 == 2), None)
+                      if w[k] >> 26 == 21 and (w[k] >> 11) & 31 == 2
+                      or w[k] >> 26 == 30 and (w[k] >> 2) & 7 == 2 and (w[k] >> 11) & 31 == 2 and not w[k] & 2), None)
+                      # rlwinm rI,x,2 or rldic rI,x,2,30
         if shift is None:
             raise Fail('indirect branch')
         bound = next((k for k in range(shift - 1, max(shift - 12, -1), -1) if w[k] >> 26 == 10), None)
@@ -940,13 +985,15 @@ class Lifter:
 
     def snapshot(self):
         return (dict(self.gpr), dict(self.fpr), set(self.fresh), dict(self.cr), self.ended, set(self.ffresh),
-                dict(self.vr), set(self.vfresh))
+                dict(self.vr), set(self.vfresh), set(self.pclob))
 
     def restore(self, state):
-        self.gpr, self.fpr, self.fresh, self.cr, self.ended = (dict(state[0]), dict(state[1]), set(state[2]),
+        self.gpr, self.fpr, self.fresh, self.cr, self.ended = (_Regs(state[0]), dict(state[1]), set(state[2]),
                                                                dict(state[3]), state[4])
+        self.gpr.owner = self
         self.ffresh = set(state[5])
         self.vr, self.vfresh = dict(state[6]), set(state[7])
+        self.pclob = set(state[8])
 
     def condition(self, crf, bit, true):
         """The C condition for a bit of field crf (true: the bit set); bit may
@@ -1072,7 +1119,9 @@ class Lifter:
         # A comparison every path made the same way still holds after the join
         # (GCC reuses a condition field across it).
         cr = {f: c for f, c in a[3].items() if all(st[3].get(f) == c for st, _ in live[1:])}
-        self.gpr, self.fpr, self.fresh, self.cr, self.ended = merged, dict(a[1]), fresh, cr, False
+        self.gpr, self.fpr, self.fresh, self.cr, self.ended = _Regs(merged), dict(a[1]), fresh, cr, False
+        self.gpr.owner = self
+        self.pclob = set().union(*(st[8] for st, _ in live))
 
     def written_in(self, start, end):
         """Registers the instructions in [start, end) write (a call writes r0, r3-r12)."""
@@ -1102,11 +1151,30 @@ class Lifter:
 
     def loop_updates(self):
         """Assignments that give the loop variables their current values."""
+        return self.parallel([(var, self.gpr[r]) for r, var in self.loop_vars[-1].items()])
+
+    def parallel(self, pairs):
+        """Statements that give each loop variable var its new value now at
+        once: an update that reads a variable another update changes comes
+        before it (v3 = v2[1]; v2 = v2 + 1, not after: lbzu in a loop), a
+        cycle through a copy of the old value."""
+        todo = [(var, now.text) for var, now in pairs if now is not None and now is not var]
         out = []
-        for r, var in self.loop_vars[-1].items():
-            now = self.gpr[r]
-            if now is not None and now is not var:
-                out.append(f'{var.text} = ({self.declared(var)})({now.text});')
+        while todo:
+            for k, (var, text) in enumerate(todo):
+                pat = re.compile(rf'\b{re.escape(var.text)}\b')
+                if not any(pat.search(t) for j, (_, t) in enumerate(todo) if j != k):
+                    break
+            else:
+                var, text = todo[0]                   # a cycle: keep the old value in a copy
+                old = f'v{len(self.vars)}'
+                self.vars.append((self.declared(var), old))
+                out.append(f'{old} = ({self.declared(var)})({var.text});')
+                pat = re.compile(rf'\b{re.escape(var.text)}\b')
+                todo = [todo[0]] + [(v, pat.sub(old, t)) for v, t in todo[1:]]
+                k = 0
+            var, text = todo.pop(k)
+            out.append(f'{var.text} = ({self.declared(var)})({text});')
         return out
 
     def compare_trips(self, header, latch, ivs):
@@ -1200,13 +1268,15 @@ class Lifter:
             self.loop_exits.pop()
             if self.latch_cond is None:
                 raise Fail('counted loop body never reaches its latch')
+            pend = []
             for r, var in carried.items():
                 now = self.gpr[r]
                 if r in ivs:
                     if getattr(now, 'iv', None) != (index, ivs[r], 1):
                         raise Fail('induction variable not stepped once')
                 elif now is not None and now is not var:
-                    body.append(f'{var.text} = ({self.declared(var)})({now.text});')
+                    pend.append((var, now))
+            body += self.parallel(pend)
             self.loop_vars.pop()
             self.in_loop.pop()
             self.stmts = outer
@@ -1280,8 +1350,8 @@ class Lifter:
             for r, var in carried.items():
                 now = self.gpr[r]
                 if now is not None and now is not var:
-                    body.append(f'{var.text} = ({self.declared(var)})({now.text});')
                     updates[id(now)] = var
+            body += self.parallel([(var, self.gpr[r]) for r, var in carried.items()])
             if counted:
                 cond = f'--{counter} != 0'
             else:
@@ -1584,7 +1654,17 @@ class Lifter:
         if op == 62 and ra == 1:                                     # stdu r1 / std rX,d(r1)
             if w & 3 == 1 and rt == 1:
                 return
-            if w & 3 == 0 and (rt in (0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)) and self.gpr[rt] is not None                     and self.gpr[rt].ctype != 'lr':
+            if w & 3 == 0 and rt != 1 and d in self.local64() and (self.gpr[rt] is not None or 3 <= rt <= 10):
+                self.store(62, rt, Value('/*frame*/', 'frame'), d)  # a 64-bit local (read back, or its address taken)
+                return
+            frame = self.frame_size() or 0
+            self.local64()
+            if w & 3 == 0 and 3 <= rt <= 10 and d == frame + 48 + 8 * (rt - 3) and self.gpr[rt] is None:
+                self.homes.add(rt)                                   # a parameter stored to its home slot
+                return
+            if w & 3 == 0 and (rt in (0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)) and d < frame \
+                    and (self.gpr[rt] is not None or 3 <= rt <= 10 and d in self._lfds) \
+                    and (self.gpr[rt] is None or self.gpr[rt].ctype != 'lr'):     # (a parameter not read before)
                 self.slots[d] = ('int64', self.reg(rt))              # an integer on its way to fcfid
                 return
             if w & 3 == 0 and (rt == 0 or rt == 2 or rt >= 14):  # r2: TOC saved around an indirect call
@@ -1596,6 +1676,9 @@ class Lifter:
                 v = Value(f'(u32)({f.text})', 'u32')                 # fctidz + clrldi: float to unsigned
                 v.conv = True
                 self.set(rt, v)
+                return
+            if d in self.local64() and d not in self.slots and (rt == 0 or 3 <= rt <= 12):
+                self.set(rt, self.field('u64', Value('/*frame*/', 'frame'), d))   # a 64-bit local
                 return
             if rt == 0 or rt >= 14:
                 return
@@ -1622,9 +1705,9 @@ class Lifter:
             # A parameter past the eighth, in the caller's parameter area
             # above this function's frame (lwz r3,116(r1) in a leaf is the
             # ninth: fn_00b78d00). Read as a local, it lost the argument.
-            off = d - (self.frame_size() or 0) - LOCALS
-            if off >= 0 and off % 8 == 4:
-                j = 11 + off // 8
+            off = d - (self.frame_size() or 0) - 48
+            if off >= 0 and off % 8 == 4 and (off >= 64 or 3 + off // 8 in self.homes):
+                j = 3 + off // 8                                     # (or a parameter's own home slot)
                 self.param(j)
                 self.read_args.add(j)
                 self.set(rt, self.args[j])
@@ -1922,16 +2005,45 @@ class Lifter:
                     if ab is not None and ab[1] is t_:
                         text = f'__builtin_abs((int)({ab[0].text}))'
                         self.set(rt, Value(f'-{text}' if neg else text, 'int', 1 if neg else 0))
+                        if neg:
+                            self.gpr[rt].negabs_of = ab[0]
                         return
                 self.set(rt, Value(f'(int)({b.text}) - (int)({a.text})', 'int', 1))
                 return
+            if xo in (826, 827):                                     # sradi
+                n = ((w >> 11) & 31) | ((w >> 1) & 1) << 5
+                v = self.reg(rt)
+                inner = getattr(v, 'shl32_of', None)
+                if inner is not None and n >= 32:
+                    na = getattr(inner, 'negabs_of', None)
+                    if na is not None and n == 63:          # GCC's x != 0 ? -1 : 0 (fn_00034a54)
+                        text = f'((int)({na.text}) != 0 ? -1 : 0)'
+                    else:
+                        text = f'(int)({inner.text}) >> {n - 32}'
+                    self.set(ra, Value(text, 'int', 1))
+                else:
+                    self.set(ra, Value(f'(long long)({v.text}) >> {n}', 's64', 1))
+                if w & 1:
+                    self.cr[0] = (self.gpr[ra], '0', 'signed')
+                return
             raise Fail(f'op 31/{xo}')
+        if op == 30 and (w >> 2) & 7 == 2:                           # rldic: a zero-extended word shifted up
+            sh = ((w >> 11) & 31) | (((w >> 1) & 1) << 5)
+            mb = ((w >> 6) & 31) | (((w >> 5) & 1) << 5)
+            if mb != 32 - sh or not sh:
+                raise Fail('rldic')
+            self.set(ra, Value(f'(unsigned long long)(u32)({self.reg(rt).text}) << {sh}', 'u64', 1))
+            if w & 1:
+                self.cr[0] = (self.gpr[ra], '0', 'signed')
+            return
         if op == 30 and (w >> 2) & 7 == 1:                           # rldicr: sldi / clrrdi
             sh = ((w >> 11) & 31) | (((w >> 1) & 1) << 5)
             me = ((w >> 6) & 31) | (((w >> 5) & 1) << 5)
             x = self.reg(rt)
             if me == 63 - sh and sh:
                 self.set(ra, Value(f'(unsigned long long)({x.text}) << {sh}', 'u64', 1))
+                if sh == 32:
+                    self.gpr[ra].shl32_of = x                      # a word moved up: sradi takes its sign
             elif sh == 0:
                 mask = (2**64 - 1) & ~((1 << (63 - me)) - 1)
                 self.set(ra, Value(f'(unsigned long long)({x.text}) & {mask:#x}ULL', 'u64', 1))
@@ -2020,6 +2132,14 @@ class Lifter:
                 if w & 1:
                     self.cr[0] = (self.gpr[ra], '0', 'signed')
                 return
+            if v.ctype in ('u64', 's64'):                            # any other mask (and rotate) of a doubleword
+                sh = (64 - n) % 64
+                x = f'(unsigned long long)({v.text})'
+                rot = x if sh == 0 else f'(({x} << {sh}) | ({x} >> {64 - sh}))'
+                self.set(ra, Value(f'({rot} & {(1 << (64 - mb)) - 1:#x}ULL)', 'u64', 1))
+                if w & 1:
+                    self.cr[0] = (self.gpr[ra], '0', 'signed')
+                return
             raise Fail('rldicl')
         if w == 0x44000002:                                          # sc: an lv2 system call (SDK macros)
             num = self.gpr[11]
@@ -2027,9 +2147,10 @@ class Lifter:
                 raise Fail('sc without a number')
             own = self.arity(self.address)[0]
             ins = []
-            for r in range(3, 11):
-                if self.gpr[r] is not None or (r - 3 < own):
-                    ins.append(r)
+            for r in range(3, 11):                                   # arguments: r3 up, no gaps
+                if self.gpr[r] is None and r - 3 >= own:
+                    break
+                ins.append(r)
             for r in ins:
                 self.reg(r)
             name = f'v{len(self.vars)}'
@@ -2772,6 +2893,218 @@ def vtable_loads(words):
 
 
 def lift(address, words, arity):
+    """Lift; a function failing on a jump into a loop body is lifted again
+    with those loops rotated (rotated_loops)."""
+    global WHY
+    why = WHY
+    probe = Counter()
+    WHY = probe
+    try:
+        r = _lift_v(address, words, arity)
+    finally:
+        WHY = why
+    if r is None and (any(k.startswith(('jump into a loop body', 'BO ')) for k in probe)
+                      or any(x >> 26 == 16 and (x >> 21) & 0x16 == 0x12 for x in words)):   # a bdz
+        rw = rotated_loops(words)
+        if rw is not None:
+            return _lift_v(address, rw, arity)
+    if why is not None:
+        why.update(probe)
+    return r
+
+
+def _branch_t(i, x):
+    """The target index of a relative branch at i (bc or b without AA), else None."""
+    if x >> 26 == 16 and not x & 2:
+        return i + (s16(x & 0xFFFC) >> 2)
+    if x >> 26 == 18 and not x & 3:                   # b (not bl)
+        return i + (branch_target(0, x) >> 2)
+    return None
+
+
+def _falls_through(x):
+    if x >> 26 == 18:
+        return bool(x & 1)                             # bl returns; b does not
+    if x >> 26 == 16:
+        return (x >> 21) & 0x14 != 0x14
+    if x >> 26 == 19 and (x >> 1) & 0x3FF in (16, 528):   # bclr / bcctr
+        return (x >> 21) & 0x14 != 0x14
+    return True
+
+
+def _dead_at(words, reg, x):
+    """Whether register reg is written before it is read on the straight
+    path from index x (conservative: anything unclear is a read)."""
+    for k in range(x, min(x + 12, len(words))):
+        w = words[k]
+        op, rt, ra, rb = w >> 26, (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31
+        if op in (14, 15, 32, 34, 40, 42) and rt == reg and ra != reg:
+            return True                              # addi/addis/lwz/lbz/lhz/lha into reg
+        if w == 0x4E800020:
+            return reg != 3
+        if op in (16, 18, 19):
+            return False
+        if reg in (rt, ra, rb):
+            return False
+    return False
+
+
+def _bdz_latches(words):
+    """bdz X; S; b H (a loop latch, S a few addi on registers dead at X)
+    becomes S; bdnz H; b X: the counted loop's usual bdnz latch. Returns the
+    layout ([index or synthetic item]) and {old bdz index: its new target}."""
+    order, alias = list(range(len(words))), {}
+    targets = {}
+    for j, y in enumerate(words):
+        t = _branch_t(j, y)
+        if t is not None:
+            targets.setdefault(t, []).append(j)
+    for i, x in enumerate(words):
+        if not (x >> 26 == 16 and (x >> 21) & 0x16 == 0x12 and not x & 3):
+            continue                                 # bdz (no condition)
+        X = _branch_t(i, x)
+        k = i + 1
+        while k < len(words) and words[k] >> 26 in (14, 15) and k - i <= 3:
+            k += 1
+        if k >= len(words) or words[k] >> 26 != 18 or words[k] & 3:
+            continue
+        H = _branch_t(k, words[k])
+        if H > i or any(m in targets for m in range(i + 1, k + 1)):
+            continue
+        if not all(_dead_at(words, (words[m] >> 21) & 31, X) for m in range(i + 1, k)):
+            continue
+        p = order.index(i)
+        order[p:p + (k - i) + 1] = list(range(i + 1, k)) + [('flip', i, H), ('b', X)]
+        if k > i + 1:
+            alias[i] = i + 1
+    return order, alias
+
+
+def rotated_loops(words):
+    """The words with each loop that is entered by a jump into its body
+    (GCC's layout of a search loop: the step and test first, the body
+    after, entered past the test) rotated so the body comes first and the
+    step and test follow it: the jump becomes the way in at the header.
+    Branches are retargeted, fall-throughs that no longer hold get a b,
+    and calls keep their absolute targets. None if nothing was rotated."""
+    if any(x >> 26 == 19 and (x >> 1) & 0x3FF == 528 and x != 0x4E800421 for x in words):
+        return None                                  # switch tables: absolute addresses
+    order, alias = _bdz_latches(words)
+    glue = {order[k] for k in range(len(order) - 1) if isinstance(order[k], int) and isinstance(order[k + 1], tuple)}
+    changed = bool(alias) or any(isinstance(o, tuple) for o in order)
+    for _ in range(4):
+        pos = {o: k for k, o in enumerate(order) if isinstance(o, int)}
+        found = None
+        for k, o in enumerate(order):
+            if not isinstance(o, int):
+                continue
+            t = _branch_t(o, words[o])
+            if t is None or t > o or t not in pos:
+                continue
+            h, l = pos[t], k                         # a back edge in the current layout
+            ins = set()
+            for j in range(h):
+                oj = order[j]
+                tj = _branch_t(oj, words[oj]) if isinstance(oj, int) else (oj[-1] if oj else None)
+                if tj is not None and tj in pos and h < pos[tj] <= l:
+                    ins.add(pos[tj])
+            if len(ins) == 1:
+                found = (h, l, ins.pop())
+                break
+        if not found:
+            break
+        h, l, e = found
+        order = order[:h] + order[e:l + 1] + order[h:e] + order[l + 1:]
+        changed = True
+        # Fall-throughs: insert b where the next instruction changed.
+        fixed = []
+        for k, o in enumerate(order):
+            fixed.append(o)
+            src = o if isinstance(o, int) else None
+            if src is None or not _falls_through(words[src]):
+                continue
+            nxt = order[k + 1] if k + 1 < len(order) else None
+            if src in glue and isinstance(nxt, tuple) and nxt[0] == 'flip':
+                continue                                 # S; bdnz from _bdz_latches
+            if nxt != src + 1 and nxt != alias.get(src + 1) and src + 1 < len(words):
+                fixed.append(('b', alias.get(src + 1, src + 1)))
+        order = fixed
+    if not changed:
+        return None
+    # Latches now followed by their own target: invert them to branch to the
+    # old fall-through and drop the b after them.
+    pos = {o: k for k, o in enumerate(order) if isinstance(o, int)}
+    out_order = []
+    k = 0
+    flip = set()
+    while k < len(order):
+        o = order[k]
+        out_order.append(o)
+        if isinstance(o, int) and words[o] >> 26 == 16 and k + 1 < len(order) and \
+                isinstance(order[k + 1], tuple) and k + 2 < len(order) and \
+                order[k + 2] == _branch_t(o, words[o]) and (words[o] >> 21) & 0x14 in (0x04, 0x10):
+            flip.add(o)                              # bc T; b F; T:  ->  bc! F; T:
+            out_order[-1] = ('flip', o, order[k + 1][1])
+            k += 2
+            continue
+        if isinstance(o, int) and words[o] >> 26 == 16 and k + 1 < len(order) and \
+                isinstance(order[k + 1], tuple) and order[k + 1][0] == 'b' and \
+                order.index(order[k + 1][1]) < k and (words[o] >> 21) & 0x14 in (0x04, 0x10):
+            # bc X; b H (H the loop head, a back edge)  ->  bc! H; b X: the
+            # loop keeps a conditional latch, as the lifter's loops need.
+            out_order[-1] = ('flip', o, order[k + 1][1])
+            out_order.append(('b', _branch_t(o, words[o])))
+            k += 2
+            continue
+        k += 1
+    order = out_order
+    pos = {}
+    for k, o in enumerate(order):
+        if isinstance(o, int):
+            pos[o] = k
+        elif o[0] == 'flip':
+            pos[o[1]] = k
+    for i, j in alias.items():                       # a moved bdz: branches to it reach the step
+        if j in pos:
+            pos[i] = pos[j]
+    while order and isinstance(order[-1], tuple) and order[-1][0] == 'b' and order[-1][1] >= len(words):
+        order.pop()
+    out = []
+    for k, o in enumerate(order):
+        if isinstance(o, tuple) and o[0] == 'b':
+            out.append(0x48000000 | ((pos[o[1]] - k) * 4) & 0x03FFFFFC)
+            continue
+        if isinstance(o, tuple):                      # flipped conditional branch
+            _, src, target = o
+            x = words[src] & ~0x00200001              # drop the hint bit (y) and LK
+            bo = (x >> 21) & 31
+            bo ^= 0x08 if bo & 0x14 == 0x04 else 0x02  # branch on the other condition / ctr == 0
+            x = (x & ~(31 << 21)) | (bo << 21)
+            d = (pos[target] - k) * 4
+            if not -0x8000 <= d < 0x8000:
+                return None
+            out.append((x & ~0xFFFC) | (d & 0xFFFC))
+            continue
+        x = words[o]
+        t = _branch_t(o, x)
+        if t is not None:
+            if t not in pos:
+                return None
+            d = (pos[t] - k) * 4
+            if x >> 26 == 16:
+                if not -0x8000 <= d < 0x8000:
+                    return None
+                x = (x & ~0xFFFC) | (d & 0xFFFC)
+            else:
+                x = (x & ~0x03FFFFFC) | (d & 0x03FFFFFC)
+        elif x >> 26 == 18 and x & 1 and not x & 2:   # bl: same absolute target
+            d = branch_target(0, x) + (o - k) * 4
+            x = (x & ~0x03FFFFFC) | (d & 0x03FFFFFC)
+        out.append(x)
+    return tuple(out) if isinstance(words, tuple) else out
+
+
+def _lift_v(address, words, arity):
     """Lift; when word 0 of an object that is not a parameter was taken
     for a vtable but is used as data, again without that guess."""
     global NO_VPTR_GUESS

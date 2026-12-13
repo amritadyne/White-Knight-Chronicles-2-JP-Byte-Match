@@ -10,6 +10,8 @@ static int __attribute__((noinline)) stub_00043508(void* p0) { int r; __asm__ vo
 static int __attribute__((noinline)) stub_00043528(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static void* __attribute__((noinline)) stub_00043548(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void* __attribute__((noinline)) stub_00043620(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void __attribute__((noinline)) stub_00043a0c(float p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_00043ab8(float p0) { __asm__ volatile ("" : : "r"(p0)); }
 void fn_0004fa90(float, float, float, int, int, int, int, int);
 void fn_0004fb3c(float, float, float, int, int, int, int);
 
@@ -89,6 +91,14 @@ int fn_000438ec(int a0, int a1) {
         v1 = (int)(0);
     }
     return (int)(v1);
+}
+
+void fn_00043a90(int a0, int a1) {
+    stub_00043a0c((float)((float)(int)(a0) / (float)(int)(a1)));
+}
+
+void fn_00043b24(int a0, int a1) {
+    stub_00043ab8((float)((float)(int)(a0) / (float)(int)(a1)));
 }
 
 void fn_00043fd8(int a0, int a1, int a2, int a3, int a4, int a5) {

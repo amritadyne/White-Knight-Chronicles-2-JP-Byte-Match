@@ -15,6 +15,42 @@ u32 fn_00a4d86c(int a0) {
     return (u32)(((u32)(-__builtin_abs((int)(t0))) >> 31));
 }
 
+struct unk_00a4d8ec_a0_7c;
+struct unk_00a4d8ec_a0_80;
+struct unk_00a4d8ec_a0_7c_c;
+struct unk_00a4d8ec_a0_80_c;
+struct unk_00a4d8ec_a0_7c {
+    char pad_0[12];
+    unk_00a4d8ec_a0_7c_c* f_c;
+};
+struct unk_00a4d8ec_a0_80 {
+    char pad_0[12];
+    unk_00a4d8ec_a0_80_c* f_c;
+};
+struct unk_00a4d8ec_a0_7c_c {
+    char pad_0[52];
+    u32 f_34;
+};
+struct unk_00a4d8ec_a0_80_c {
+    char pad_0[52];
+    u32 f_34;
+};
+struct unk_00a4d8ec_a0 {
+    char pad_0[124];
+    unk_00a4d8ec_a0_7c* f_7c;
+    unk_00a4d8ec_a0_80* f_80;
+};
+int fn_00a4d8ec(unk_00a4d8ec_a0* a0, int a1) {
+    if ((int)(a0->f_7c) != (int)(0)) {
+        a0->f_7c->f_c->f_34 = (u32)(a1);
+    }
+    if ((int)(a0->f_80) == (int)(0)) {
+        return (int)(0);
+    }
+    a0->f_80->f_c->f_34 = (u32)(a1);
+    return (int)(0);
+}
+
 struct unk_00a4d928_a0_78;
 struct unk_00a4d928_a0_78_c;
 struct unk_00a4d928_a0_78 {

@@ -6,6 +6,7 @@ extern "C" {
 
 void fn_00bc8190(u32);
 int fn_0105af68(void*, void*, void*, int, u32, int, void*);
+int fn_0105b008(void*);
 
 struct unk_00b6a5b0_a0 {
     void* f_0;
@@ -15,6 +16,24 @@ extern char g_00b6a5b0_0[];
 void fn_00b6a5b0(unk_00b6a5b0_a0* a0) {
     a0->f_0 = (void*)(g_00b6a5b0_0);
     fn_00bc8190((u32)(a0->f_4));
+}
+
+struct unk_00b6a67c_l;
+struct unk_00b6a67c_l {
+    u32 f_0;
+    char pad_4[4];
+    u64 f_8;
+};
+int fn_00b6a67c(void) {
+    int t0;
+    unk_00b6a67c_l l;
+    unsigned long long v0;
+    l.f_0 = (u32)(1001);
+    t0 = fn_0105b008((void*)((&l.f_8)));
+    if ((int)(t0) == (int)(0)) {
+        { register unsigned long long sc3 __asm__("3") = (unsigned long long)(l.f_8); register unsigned long long sc4 __asm__("4") = (unsigned long long)((&l)); register unsigned long long sc11 __asm__("11") = 48; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : "r"(sc4) : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v0 = sc3; }
+    }
+    return (int)((int)l.f_0);
 }
 
 struct unk_00b6a6cc_a0 {

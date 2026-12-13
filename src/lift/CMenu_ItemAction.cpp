@@ -13,4 +13,20 @@ void* fn_0064690c(unk_0064690c_a0* a0) {
     return (void*)((char*)((char*)a0 + (int)((int)(a0->f_74) * 76)) + 40);
 }
 
+struct unk_00646938_a0 {
+    char pad_0[2268];
+    u8 f_8dc;
+};
+struct unk_00646938_a1 {
+    u8 f_0;
+};
+int fn_00646938(unk_00646938_a0* a0, unk_00646938_a1* a1) {
+    if ((int)(a0->f_8dc) != (int)(0)) {
+        a1->f_0 = (u8)(1);
+        return (int)(1);
+    }
+    a1->f_0 = (u8)(a0->f_8dc);
+    return (int)(1);
+}
+
 }

@@ -6,6 +6,27 @@ extern "C" {
 
 static void __attribute__((noinline)) stub_004da81c(u16 p0, void* p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 
+struct unk_004da7e4_g23c;
+struct unk_004da7e4_g23c_0;
+struct unk_004da7e4_g23c {
+    unk_004da7e4_g23c_0* f_0;
+};
+struct unk_004da7e4_g23c_0 {
+    float f_0;
+};
+struct unk_004da7e4_a0 {
+    char pad_0[132];
+    float f_84;
+};
+extern unk_004da7e4_g23c g_004da7e4_0;
+void fn_004da7e4(unk_004da7e4_a0* a0, float f0) {
+    if (f0 == 0.0f) {
+        a0->f_84 = -1.0f;
+        return;
+    }
+    a0->f_84 = -1.0f / (f0 * (&g_004da7e4_0)->f_0->f_0);
+}
+
 struct unk_004da874_a0 {
     char pad_0[156];
     u16 f_9c;
@@ -24,6 +45,29 @@ struct unk_004da888_a0 {
 };
 void fn_004da888(unk_004da888_a0* a0, int a1) {
     stub_004da81c((u16)(a0->f_10), (void*)((&a0->f_90)), (int)(a1));
+}
+
+struct unk_004da9d8_g23c;
+struct unk_004da9d8_g23c_0;
+struct unk_004da9d8_g23c {
+    unk_004da9d8_g23c_0* f_0;
+};
+struct unk_004da9d8_g23c_0 {
+    float f_0;
+};
+struct unk_004da9d8_a0 {
+    char pad_0[132];
+    float f_84;
+    float f_88;
+};
+extern unk_004da9d8_g23c g_004da9d8_0;
+void fn_004da9d8(unk_004da9d8_a0* a0, float f0) {
+    if (f0 == 0.0f) {
+        a0->f_84 = 1.0f;
+        return;
+    }
+    a0->f_88 = 0.0f;
+    a0->f_84 = 1.0f / (f0 * (&g_004da9d8_0)->f_0->f_0);
 }
 
 }

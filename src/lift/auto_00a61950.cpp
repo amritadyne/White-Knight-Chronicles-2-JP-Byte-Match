@@ -33,6 +33,78 @@ void* fn_00a61b44(unk_00a61b44_a0* a0) {
     return (void*)(v0);
 }
 
+extern char g_00a61fec_0[];
+u32 fn_00a61fec(int a0) {
+    switch (a0) {
+    case 1:
+        return (u32)((u32)(1) & 0xf);
+        break;
+    case 9:
+        return (u32)((u32)(9) & 0xf);
+        break;
+    case 8:
+        return (u32)((u32)(8) & 0xf);
+        break;
+    case 7:
+        return (u32)((u32)(7) & 0xf);
+        break;
+    case 6:
+        return (u32)((u32)(6) & 0xf);
+        break;
+    case 5:
+        return (u32)((u32)(5) & 0xf);
+        break;
+    case 4:
+        return (u32)((u32)(4) & 0xf);
+        break;
+    case 3:
+        return (u32)((u32)(3) & 0xf);
+        break;
+    case 2:
+        return (u32)((u32)(2) & 0xf);
+        break;
+    default:
+        return (u32)((u32)(0) & 0xf);
+        break;
+    }
+}
+
+extern char g_00a6208c_0[];
+u32 fn_00a6208c(int a0) {
+    switch (a0) {
+    case 1:
+        return (u32)((u32)(1) & 0xf);
+        break;
+    case 9:
+        return (u32)((u32)(9) & 0xf);
+        break;
+    case 8:
+        return (u32)((u32)(8) & 0xf);
+        break;
+    case 7:
+        return (u32)((u32)(7) & 0xf);
+        break;
+    case 6:
+        return (u32)((u32)(6) & 0xf);
+        break;
+    case 5:
+        return (u32)((u32)(5) & 0xf);
+        break;
+    case 4:
+        return (u32)((u32)(4) & 0xf);
+        break;
+    case 3:
+        return (u32)((u32)(3) & 0xf);
+        break;
+    case 2:
+        return (u32)((u32)(2) & 0xf);
+        break;
+    default:
+        return (u32)((u32)(0) & 0xf);
+        break;
+    }
+}
+
 struct unk_00a62134_a0_4;
 struct unk_00a62134_a0_4 {
     char pad_0[96];

@@ -85,4 +85,15 @@ void* fn_00139380(void) {
     return (void*)(v0);
 }
 
+extern char g_00139bf0_0[];
+int fn_00139bf0(int a0) {
+    int v0;
+    for (v0 = 0; v0 < 64; v0++) {
+        if ((int)((int)(signed char)(FIELD(u8, (char*)g_00139bf0_0 + (int)(v0) * 1, 0))) == (int)(a0)) {
+            return (int)((int)(v0) * 1);
+        }
+    }
+    return (int)(-1);
+}
+
 }

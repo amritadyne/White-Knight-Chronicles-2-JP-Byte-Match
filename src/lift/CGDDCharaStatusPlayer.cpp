@@ -1973,6 +1973,19 @@ int fn_0038ac98(unk_0038ac98_a0* a0) {
     return (int)((int)((u32)(__builtin_abs((int)(a0->f_18)) + -1) >> 31));
 }
 
+int fn_0038acd4(int a0, int a1, int a2) {
+    if ((int)(a1) != (int)(0)) {
+        if ((u32)(a2) > (u32)(11)) {
+            return (int)((int)((u32)((u32)(1) ^ 0x1) & 0xff));
+        }
+    } else {
+        if ((u32)(a2) > (u32)(10)) {
+            return (int)((int)((u32)((u32)(1) ^ 0x1) & 0xff));
+        }
+    }
+    return (int)((int)((u32)((u32)(0) ^ 0x1) & 0xff));
+}
+
 int fn_0038ad14(int a0, int a1) {
     return (int)((int)((u32)(__builtin_abs((int)((u32)(a1) ^ 0x1)) + -1) >> 31));
 }

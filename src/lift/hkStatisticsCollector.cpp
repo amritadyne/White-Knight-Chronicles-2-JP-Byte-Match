@@ -67,6 +67,36 @@ int fn_00cd9adc(int a0) {
     return (int)(t0);
 }
 
+extern char g_00cd9b2c_0[];
+extern char g_00cd9b2c_1[];
+extern char g_00cd9b2c_2[];
+extern char g_00cd9b2c_3[];
+extern char g_00cd9b2c_4[];
+extern char g_00cd9b2c_5[];
+extern char g_00cd9b2c_6[];
+void* fn_00cd9b2c(int a0) {
+    switch (a0) {
+    case 0:
+        return (void*)(g_00cd9b2c_1);
+        break;
+    case 4:
+        return (void*)(g_00cd9b2c_2);
+        break;
+    case 3:
+        return (void*)(g_00cd9b2c_3);
+        break;
+    case 2:
+        return (void*)(g_00cd9b2c_4);
+        break;
+    case 1:
+        return (void*)(g_00cd9b2c_5);
+        break;
+    default:
+        return (void*)(g_00cd9b2c_6);
+        break;
+    }
+}
+
 struct unk_00cd9c74_a0 {
     char pad_0[12];
     u32 f_c;

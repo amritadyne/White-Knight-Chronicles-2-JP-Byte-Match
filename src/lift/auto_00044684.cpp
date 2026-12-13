@@ -7,6 +7,7 @@ extern "C" {
 static void __attribute__((noinline)) stub_00044544(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static int __attribute__((noinline)) stub_000445ac(void* p0, void* p1, void* p2, void* p3, u32 p4, u8 p5) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); return r; }
 static void __attribute__((noinline)) stub_000446b8(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_00044c30(float p0, int p1, int p2, int p3, int p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
 void* fn_0004eb20(void);
 
 struct unk_00044684_gm7aa0;
@@ -33,6 +34,10 @@ void fn_0004478c(void) {
     void* t0;
     t0 = fn_0004eb20();
     stub_00044544((void*)(t0));
+}
+
+void fn_00044cfc(int a0, int a1, int a2, int a3, int a4, int a5) {
+    stub_00044c30((float)((float)(int)(a3) / (float)(int)(a4)), (int)(a1), (int)(a2), (int)(a3), (int)(a5));
 }
 
 }

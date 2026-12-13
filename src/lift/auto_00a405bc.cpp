@@ -6,6 +6,7 @@ extern "C" {
 
 void fn_00a4087c(int);
 void* fn_00a40f40(void);
+int fn_0105b008(void*);
 
 void fn_00a40690(int a0) {
     fn_00a4087c((int)(a0));
@@ -21,6 +22,27 @@ void* fn_00a40948(void) {
     void* t0;
     t0 = fn_00a40f40();
     return (void*)(t0);
+}
+
+struct unk_00a40f50_l;
+struct unk_00a40f50_l {
+    u64 f_0;
+};
+struct unk_00a40f50_a0 {
+    u32 f_0;
+};
+u32 fn_00a40f50(unk_00a40f50_a0* a0) {
+    int t0;
+    unk_00a40f50_l l;
+    int v2;
+    if (a0 != 0) {
+        t0 = fn_0105b008((void*)((&l)));
+        a0->f_0 = (u32)(l.f_0);
+        v2 = (int)(0);
+    } else {
+        v2 = (int)(2);
+    }
+    return (u32)((u32)(v2) & 0x2);
 }
 
 }

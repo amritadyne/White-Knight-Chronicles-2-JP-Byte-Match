@@ -43,6 +43,23 @@ int fn_0089f9a0(int a0, unk_0089f9a0_a1* a1) {
     return (int)(v1);
 }
 
+struct unk_0089fb7c_a0 {
+    char pad_0[17];
+    u8 f_11;
+};
+void* fn_0089fb7c(unk_0089fb7c_a0* a0, int a1) {
+    int v0;
+    void* v2;
+    v2 = (void*)((&a0->f_11));
+    for (v0 = 0; v0 < 64; v0++) {
+        if ((int)(FIELD(u32, (char*)a0 + (int)(v0) * 100, 0)) == (int)(a1)) {
+            return (void*)(v2);
+        }
+        v2 = (void*)((char*)v2 + 100);
+    }
+    return (void*)(0);
+}
+
 struct unk_0089fbc8_a0_2b08;
 struct unk_0089fbc8_a0_2b08 {
     char pad_0[1936];

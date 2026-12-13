@@ -114,6 +114,45 @@ void* fn_0040c388(unk_0040c388_a0* a0) {
     return (void*)(a0->f_4 + 6780);
 }
 
+struct unk_0040c398_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+void* fn_0040c398(unk_0040c398_a0* a0) {
+    int v0;
+    int v3;
+    v3 = (int)(a0->f_4 + 6780);
+    for (v0 = 0; v0 < 64; v0++) {
+        if ((int)(FIELD(u32, v3, 8)) == (int)(0)) {
+            v3 = (int)((char*)v3 + 16);
+            break;
+        }
+        v3 = (int)((char*)v3 + 16);
+    }
+    return (void*)((int)(v0) * 1);
+}
+
+struct unk_0040c410_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+int fn_0040c410(unk_0040c410_a0* a0, int a1) {
+    int v0;
+    int v2;
+    v2 = (int)(a0->f_4 + 7804);
+    for (v0 = 0; v0 < 256; v0++) {
+        if ((int)(FIELD(u32, v2, 0)) == (int)(a1)) {
+            return (int)(1);
+        }
+        if ((int)(FIELD(u32, v2, 0)) == (int)(0)) {
+            FIELD(u32, v2, 0) = (u32)(a1);
+            return (int)(1);
+        }
+        v2 = (int)((char*)v2 + 4);
+    }
+    return (int)(0);
+}
+
 struct unk_0040c46c_a0_4;
 struct unk_0040c46c_a0_4 {
     char pad_0[32];
@@ -137,12 +176,50 @@ int fn_0040c46c(unk_0040c46c_a0* a0) {
     return (int)(v1);
 }
 
+struct unk_0040c4b0_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+void* fn_0040c4b0(unk_0040c4b0_a0* a0) {
+    int v0;
+    int v3;
+    v3 = (int)(a0->f_4 + 7804);
+    for (v0 = 0; v0 < 256; v0++) {
+        if ((int)(FIELD(u32, v3, 0)) == (int)(0)) {
+            v3 = (int)((char*)v3 + 4);
+            break;
+        }
+        v3 = (int)((char*)v3 + 4);
+    }
+    return (void*)((int)(v0) * 1);
+}
+
 struct unk_0040c4ec_a0 {
     char pad_0[4];
     u32 f_4;
 };
 void* fn_0040c4ec(unk_0040c4ec_a0* a0) {
     return (void*)(a0->f_4 + 7804);
+}
+
+struct unk_0040c4fc_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+int fn_0040c4fc(unk_0040c4fc_a0* a0, int a1) {
+    int v0;
+    int v3;
+    v3 = (int)(a0->f_4 + 7804);
+    for (v0 = 0; v0 < 256; v0++) {
+        if ((int)(FIELD(u32, v3, 0)) == (int)(a1)) {
+            return (int)(1);
+        }
+        if ((int)(FIELD(u32, v3, 0)) == (int)(0)) {
+            return (int)(0);
+        }
+        v3 = (int)((char*)v3 + 4);
+    }
+    return (int)(0);
 }
 
 struct unk_0040c548_a0_4;

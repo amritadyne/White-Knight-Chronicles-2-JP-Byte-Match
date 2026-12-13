@@ -228,6 +228,22 @@ u16 fn_00572870(int a0, int a1) {
     return (u16)((u16)t1);
 }
 
+struct unk_005728f8_a0 {
+    u32 f_0;
+};
+void* fn_005728f8(unk_005728f8_a0* a0, int a1) {
+    int v0;
+    int v2;
+    v2 = (int)(a0->f_0 + 27352);
+    for (v0 = 0; v0 < 64; v0++) {
+        if ((int)(FIELD(u8, v2, 7)) == (int)(a1)) {
+            return (void*)(v2);
+        }
+        v2 = (int)((char*)v2 + 24);
+    }
+    return (void*)(0);
+}
+
 void fn_00572b14(int a0, int a1) {
     void* t0;
     t0 = stub_0057014c((int)(a0), (int)(a1));
