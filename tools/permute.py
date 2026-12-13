@@ -1291,7 +1291,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in unsigned_counts(code) + wide_signs(code) + xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + uint_params(code) + uint_composites(code) + vec_temps(code) + vec_struct_temps(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in unsigned_counts(code) + wide_signs(code) + xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + hoist_args_b(code) + uint_params(code) + uint_composites(code) + vec_temps(code) + vec_struct_temps(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
