@@ -3041,6 +3041,25 @@ def u32_objects(code, callees):
         out.append(('\n'.join([m.group(1) + ', '.join(ps) + m.group(3), text]), callees))
     return out[:4]
 
+def u32_voids(code, callees):
+    """[(code, callees)] with void* parameters declared u32, each alone
+    then all: the original zero-extends the parameter on entry (as
+    u32_objects for struct pointers)."""
+    m = re.match(r'^(.*?\w+\()(.*?)(\)(?: throw\(\))? \{)$', code.split('\n', 1)[0])
+    if not m or not m.group(2) or m.group(2) == 'void':
+        return []
+    params = [s.strip() for s in m.group(2).split(',')]
+    first, body = code.split('\n', 1)
+    found = [k for k, s in enumerate(params) if re.fullmatch(r'void\* a\d+', s)]
+    sets = [[k] for k in found] + ([found] if len(found) > 1 else [])
+    out = []
+    for sel in sets:
+        ps = list(params)
+        for k in sel:
+            ps[k] = 'u32 ' + params[k].split()[1]
+        out.append(('\n'.join([m.group(1) + ', '.join(ps) + m.group(3), body]), callees))
+    return out[:4]
+
 def wide_returns(code, callees):
     """[(code, callees)] with an int function whose result comes from a
     call declared long long, together with the callee and the variables on

@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import JOBS
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_functions, load_units
-from lift import callee_name, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, u32_objects, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
+from lift import callee_name, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, u32_objects, u32_voids, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -356,6 +356,96 @@ def _scaled_index(text):
     if re.fullmatch(r'[\w.>-]+', t):
         return t, 1
     return None
+
+
+EA_HEAD = re.compile(r'\(int\)\((a\d+)\) \+ \(int\)\(')
+
+
+def _strip(t):
+    while t.startswith('(') and _balanced(t, 0) == len(t):
+        t = t[1:-1]
+    return t
+
+
+def _split_const(t):
+    """(rest, constant) of 'rest + C', C a top-level integer, else (t, 0)."""
+    t = _strip(t)
+    m = re.search(r' \+ (-?\d+)$', t)
+    if m:
+        rest = t[:m.start()]
+        depth = 0
+        for ch in rest:
+            depth += ch == '('
+            depth -= ch == ')'
+            if depth < 0:
+                break
+        if depth == 0:
+            return rest, int(m.group(1))
+    return t, 0
+
+
+def element_addresses(code):
+    """[(extra decls, code)] with element addresses of a member array,
+    base + scaled index + constant, written as &((arr*)base)->e[i]: GCC
+    then adds the base last (add r3,r8,r9 where ours folds it in first,
+    fn_00212c78, a bounds-checked element of 48 bytes). With the index
+    parameter declared u32 and without."""
+    m0 = re.match(r'^(.*?\w+\()(.*?)(\)(?: throw\(\))? \{)$', code.split('\n', 1)[0])
+    addr = re.search(r'fn_([0-9a-f]{8})', code).group(1)
+    spans = []
+    for m in EA_HEAD.finditer(code):
+        start = m.end() - 1
+        end = _balanced(code, start)
+        if end is None:
+            continue
+        inner = code[start + 1:end - 1]
+        total, rest = 0, inner
+        for _ in range(3):
+            rest, c = _split_const(rest)
+            total += c
+            if not c:
+                break
+        r = rest
+        if r.startswith('(int)(') and _balanced(r, 5) == len(r):
+            r = r[5:]
+        si = _scaled_index(r)
+        if si is None or si[1] < 2 or total < 0:
+            continue
+        idx, size = si
+        spans.append((m.start(), end, m.group(1), idx, size, total))
+    if not spans:
+        return []
+    extra, text, retype = [], code, set()
+    for n, (s, e, base, idx, size, off) in enumerate(reversed(spans)):
+        tag = f'earr_{addr}_{n}'
+        extra.append(f'struct {tag} {{ char pad[{off}]; struct {{ char d[{size}]; }} e[1]; }};' if off else
+                     f'struct {tag} {{ struct {{ char d[{size}]; }} e[1]; }};')
+        text = text[:s] + f'(int)(&(({tag}*)({base}))->e[{idx}])' + text[e:]
+        im = re.fullmatch(r'\(?(a\d+)\)?', idx)
+        if im:
+            retype.add(im.group(1))
+    bases = {b for _, _, b, _, _, _ in spans}
+    out = [(extra, text)]
+    if not m0:
+        return out
+    first, body = text.split('\n', 1)
+    ps = [p.strip() for p in m0.group(2).split(',')]
+
+    def retyped(idx_u32, base_ptr):
+        qs, b = [], body
+        for p in ps:
+            pm = re.fullmatch(r'int (a\d+)', p)
+            if pm and idx_u32 and pm.group(1) in retype:
+                p = f'u32 {pm.group(1)}'
+            elif pm and base_ptr and pm.group(1) in bases:
+                p = f'void* {pm.group(1)}'
+                b = re.sub(rf'FIELD\((\w+(?: \w+)?\*?), \(int\)\({pm.group(1)}\) \+ ', rf'FIELD(\1, (char*)({pm.group(1)}) + ', b)
+            qs.append(p)
+        return '\n'.join([m0.group(1) + ', '.join(qs) + m0.group(3), b])
+    for v in (retyped(True, False), retyped(True, True), retyped(False, True)):
+        if v != text and all(v != x for _, x in out):
+            out.append((extra, v))
+    return out
 
 
 def member_arrays(code):
@@ -1910,12 +2000,17 @@ def only_forms(decls, code, calls, address):
     if 'member_arrays' in ONLY:
         for extra, v in member_arrays(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'element_addresses' in ONLY:
+        for extra, v in element_addresses(code):
+            forms += [(decls + extra, v, calls)]
     if 'builtin_calls' in ONLY:
         forms += [(decls, c, k) for c, k in builtin_calls(code, calls)]
     if 'pointer_params' in ONLY:
         forms += [(decls, c, k) for c, k in pointer_params(code, calls)]
     if 'u32_objects' in ONLY:
         forms += [(decls, c, k) for c, k in u32_objects(code, calls)]
+    if 'u32_voids' in ONLY:
+        forms += [(decls, c, k) for c, k in u32_voids(code, calls)]
     if 'typed_results' in ONLY:
         for c, k in typed_results(code, calls):
             forms += [(decls, x, k) for x in [c] + flips(c)[:4] + reorders(c)[:4]]
@@ -1958,6 +2053,9 @@ def _forms(item):
     # Records in member arrays written as subscripts (member_arrays).
     for extra, v in member_arrays(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # Element addresses of member arrays as subscripts (element_addresses).
+    for extra, v in element_addresses(code):
+        forms += [(decls + extra, v, calls)]
     # Divisions by constants written as divisions (magic_divides).
     for v in magic_divides(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
@@ -1974,7 +2072,8 @@ def _forms(item):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:8]]
     forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls) + wide_params(code, calls)
               + wide_returns(code, calls) + float_returns(code, calls) + wide_tests(code, calls) + builtin_calls(code, calls)
-              + wide_passes(code, calls) + short_args(code, calls) + pointer_params(code, calls) + u32_objects(code, calls)]
+              + wide_passes(code, calls) + short_args(code, calls) + pointer_params(code, calls) + u32_objects(code, calls)
+              + u32_voids(code, calls)]
     for c, k in typed_results(code, calls):
         forms += [(decls, x, k) for x in [c] + flips(c)[:4] + reorders(c)[:4]]
     unread = unread_results(code, calls)

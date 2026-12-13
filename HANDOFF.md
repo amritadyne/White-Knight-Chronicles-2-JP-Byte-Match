@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **23,601 of 51,929 functions** (7.38% of code, 824 of 4,662
+- Matched: **23,625 of 51,929 functions** (7.40% of code, 824 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -43,8 +43,8 @@ tools.
   - `tools/port_usa.py`: 29 (`src/usa/`, `config/symbols_usa.txt`; it only
     adds what nothing else matched, so the number falls as the lifter gains).
 - Cloud session, 2026-12-13 (Linux, 4 cores, compiler native;
-  22,508 -> 22,607 -> 22,907 -> 23,044 -> 23,158 -> 23,195 -> 23,445 -> 23,601, nothing lost; permute.py 889
-  more in nine `WKC2_PERM_ONLY` cycles, 92 functions matched by hand in
+  22,508 -> 22,607 -> 22,907 -> 23,044 -> 23,158 -> 23,195 -> 23,445 -> 23,601 -> 23,625, nothing lost; permute.py 913
+  more in eleven `WKC2_PERM_ONLY` cycles, 92 functions matched by hand in
   `src/game/`):
   - `permute.py` forms: `hoist_args` (a call argument that only reads
     memory read into a variable one statement earlier or at the start of
@@ -171,6 +171,12 @@ tools.
       it, fn_00f45ad8; delta group "ours lacks rldicl"). The same idea
       on members (a u32 member used as an object declared a class
       pointer) and on virtual results matched nothing;
+    - `u32_voids` (14): the same for `void*` parameters;
+    - `element_addresses` (10): an element address of a member array,
+      base + scaled index + constant, written as `&((arr*)(a0))->e[i]`,
+      with the index parameter `u32` and the base `void*` (field reads
+      off the base then `(char*)(a0) + K`): a bounds-checked element of
+      48 bytes, `if (a1 < a0->n) return &a0->e[a1];` (fn_00212c78);
     - `pointer_params` (8): a callee called twice whose parameter gets an
       int parameter in one call and a pointer parameter in the other
       declared `void*`, with the int parameters passed only there
@@ -237,6 +243,12 @@ tools.
     u8, u32 and nibble bitfield forms tried), fn_005526b4 and
     fn_005aa798 (the `clrldi`/`mr` of the saved argument scheduled
     before the first call in the original, after it in ours).
+- Why functions do not lift (2026-12-13, 10,183 unmatched functions
+  within the size limit): jump into a loop body 1,803; branch out of a
+  loop body 988; vtable internals used as a value 854; spill 762;
+  unknown opcode 668; stack load 545 (mostly 64-bit locals, not
+  parameters); too much duplicated code 443; register read before set
+  430; loop test with side effects 357.
 - Lifter research, 2026-12-11 (19,823 -> 20,493, nothing lost). Found with
   `tools/deltas.py` (near-misses grouped by instruction difference) and
   solved one example each with `tools/lift_try.py`:

@@ -37,11 +37,11 @@ redrawn from `progress/report.json` with every progress update.</sub>
   of v01.01's functions are unchanged in v01.15 apart from addresses.
 - **Code:** 51,929 functions in 17.0 MB of PowerPC code (not counting 3,232
   linker stubs), found by [`tools/find_functions.py`](tools/find_functions.py).
-  **23,601 match** (7.38% of the code; 824 units complete):
+  **23,625 match** (7.40% of the code; 824 units complete):
   - 8,678 small functions written by [`tools/gen_simple.py`](tools/gen_simple.py)
     from their instruction shape;
   - the rest lifted to C from their machine code by [`tools/lift.py`](tools/lift.py),
-    4,090 of them once [`tools/permute.py`](tools/permute.py) found the source
+    4,114 of them once [`tools/permute.py`](tools/permute.py) found the source
     form GCC wants (statement order, if/else layout, parameter types, `||`),
     and 89 constructors by [`tools/classgen.py`](tools/classgen.py);
   - 93 matched by hand (`src/game/`);
