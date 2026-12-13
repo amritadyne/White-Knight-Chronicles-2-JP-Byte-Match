@@ -635,6 +635,73 @@ def float_zeros(decls, code, limit=4):
     return [r for r in (apply(c) for c in choices[:limit]) if r]
 
 
+VEC_CALL = re.compile(r'\bvec_(\w+)\(')
+
+
+def _args_at(text, open_paren):
+    """[(start, end)] of the top-level arguments of the call whose '(' is
+    at text[open_paren], or None if unbalanced."""
+    depth, args, start = 0, [], open_paren + 1
+    for i in range(open_paren + 1, len(text)):
+        c = text[i]
+        if c in '({':
+            depth += 1
+        elif c in ')}':
+            if depth == 0:
+                args.append((start, i))
+                return args
+            depth -= 1
+        elif c == ',' and depth == 0:
+            args.append((start, i))
+            start = i + 1
+    return None
+
+
+def vec_temps(code, limit=8):
+    """Vector arithmetic with a nested multiply-add computed first into a
+    temporary: `r = vec_nmsub(a, b, vec_madd(c, d, z))` as
+    `vector float p = vec_madd(c, d, z); r = vec_nmsub(a, b, p);`. GCC
+    then allocates the shuffle masks' registers as the original does
+    (fn_000bc114, a cross product; with struct_return). Each nested
+    vec_madd/vec_nmsub/vec_add/vec_sub argument of a vector call is tried
+    alone, and all of them together. [] if there is none."""
+    lines = code.split('\n')
+    out = []
+    for i, line in enumerate(lines):
+        if 'vec_' not in line or i == 0:
+            continue
+        ind = re.match(r'\s*', line).group(0)
+        nested = []                                       # (start, end) of nested call arguments
+        for m in VEC_CALL.finditer(line):
+            args = _args_at(line, m.end() - 1)
+            if not args:
+                continue
+            for s, e in args:
+                a = line[s:e].strip()
+                if re.match(r'vec_(madd|nmsub|add|sub)\(', a) and _close(a, a.index('(')) == len(a):
+                    lead = len(line[s:e]) - len(line[s:e].lstrip())
+                    nested.append((s + lead, e))
+        nested = [n for n in nested if not any(o != n and o[0] <= n[0] and n[1] <= o[1] for o in nested)]
+        def hoisted(chosen):
+            new_line, decls = line, []
+            for k, (s, e) in sorted(enumerate(chosen), key=lambda x: -x[1][0]):
+                name = f'vt{i}_{k}'
+                decls.insert(0, f'{ind}vector float {name} = {line[s:e]};')
+                new_line = new_line[:s] + name + new_line[e:]
+            return '\n'.join(lines[:i] + decls + [new_line] + lines[i + 1:])
+        for n in nested[::-1]:
+            out.append(hoisted([n]))
+        if len(nested) > 1:
+            out.append(hoisted(nested))
+    return list(dict.fromkeys(out))[:limit]
+
+
+def vec_struct_temps(code):
+    """vec_temps on the struct-returned form (struct_return)."""
+    sret = struct_return(code)
+    return vec_temps(sret) if sret else []
+
+
 def switch_types(code):
     """The code with a parameter it switches on declared u8, then u16: the
     original indexes the jump table with the byte or halfword (rlwinm
@@ -900,7 +967,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + hoist_args(code) + uint_params(code) + uint_composites(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + hoist_args(code) + uint_params(code) + uint_composites(code) + vec_temps(code) + vec_struct_temps(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
