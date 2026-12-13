@@ -27,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import JOBS
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_functions, load_units
-from lift import callee_name, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
+from lift import callee_name, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -1912,6 +1912,11 @@ def only_forms(decls, code, calls, address):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
     if 'builtin_calls' in ONLY:
         forms += [(decls, c, k) for c, k in builtin_calls(code, calls)]
+    if 'pointer_params' in ONLY:
+        forms += [(decls, c, k) for c, k in pointer_params(code, calls)]
+    if 'typed_results' in ONLY:
+        for c, k in typed_results(code, calls):
+            forms += [(decls, x, k) for x in [c] + flips(c)[:4] + reorders(c)[:4]]
     return forms
 
 
@@ -1967,7 +1972,9 @@ def _forms(item):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:8]]
     forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls) + wide_params(code, calls)
               + wide_returns(code, calls) + float_returns(code, calls) + wide_tests(code, calls) + builtin_calls(code, calls)
-              + wide_passes(code, calls) + short_args(code, calls)]
+              + wide_passes(code, calls) + short_args(code, calls) + pointer_params(code, calls)]
+    for c, k in typed_results(code, calls):
+        forms += [(decls, x, k) for x in [c] + flips(c)[:4] + reorders(c)[:4]]
     unread = unread_results(code, calls)
     if unread is not None:
         forms += [(decls, v, unread[1]) for v in ([unread[0]] + (cheap_variants(unread[0])[:2] if big

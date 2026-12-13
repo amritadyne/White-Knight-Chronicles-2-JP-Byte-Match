@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **23,195 of 51,929 functions** (7.12% of code, 820 of 4,662
+- Matched: **23,445 of 51,929 functions** (7.31% of code, 820 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -43,8 +43,8 @@ tools.
   - `tools/port_usa.py`: 29 (`src/usa/`, `config/symbols_usa.txt`; it only
     adds what nothing else matched, so the number falls as the lifter gains).
 - Cloud session, 2026-12-13 (Linux, 4 cores, compiler native;
-  22,508 -> 22,607 -> 22,907 -> 23,044 -> 23,158 -> 23,195, nothing lost; permute.py 484
-  more in six `WKC2_PERM_ONLY` cycles, 91 functions matched by hand in
+  22,508 -> 22,607 -> 22,907 -> 23,044 -> 23,158 -> 23,195 -> 23,445, nothing lost; permute.py 733
+  more in eight `WKC2_PERM_ONLY` cycles, 92 functions matched by hand in
   `src/game/`):
   - `permute.py` forms: `hoist_args` (a call argument that only reads
     memory read into a variable one statement earlier or at the start of
@@ -158,6 +158,17 @@ tools.
       (`lwz r3,116(r1)` in a leaf is `a8`, not a local, and is not the
       result just because it lands in r3: fn_00b78d00, fn_00b78c74,
       fn_00021498);
+    - `typed_results` (241 matches in one cycle): a callee whose result
+      is only used as the object of virtual calls declared to return that
+      class (`struct unk_..._vc0* fn_002e4124(u32);`) instead of `void*`
+      cast at the call. With the cast GCC zero-extends the object pointer
+      later and sets up the arguments in another order (`clrldi r3` after
+      `clrldi r5`, fn_00317a44 and a family of about 50 in 0031xxxx and
+      0032xxxx);
+    - `pointer_params` (8): a callee called twice whose parameter gets an
+      int parameter in one call and a pointer parameter in the other
+      declared `void*`, with the int parameters passed only there
+      (fn_000769b4 lookups, fn_004a4800);
     - `abs_selects`: GCC's branch-free select
       `((u32)((int)(-abs(E)) >> 31) & M) + C` written as
       `E == 0 ? C : C + M` (fn_006ab668).

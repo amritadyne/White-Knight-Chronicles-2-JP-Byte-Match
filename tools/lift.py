@@ -2933,6 +2933,88 @@ def wide_params(code, callees, limit=4):
         out.append(('\n'.join([m.group(1) + ', '.join(ps) + m.group(3), text]), new))
     return out[:limit]
 
+def pointer_params(code, callees):
+    """[(code, callees)] with a callee's int parameter declared void* when
+    the function passes it a pointer parameter in one call and an int
+    parameter in another, and the int parameters only passed on there
+    declared void* too: the lifter takes the first call's types, so the
+    pointer is passed with extsw where the original has clrldi
+    (fn_0048699c: two lookups through fn_000769b4)."""
+    m = re.match(r'^(.*?\w+\()(.*?)(\)(?: throw\(\))? \{)$', code.split('\n', 1)[0])
+    if not m or not m.group(2) or m.group(2) == 'void':
+        return []
+    params = [s.strip() for s in m.group(2).split(',')]
+    ptype = {}
+    for s in params:
+        pm = re.fullmatch(r'(.+?)\s*(a\d+)', s)
+        if pm:
+            ptype[pm.group(2)] = pm.group(1).strip()
+    first, body = code.split('\n', 1)
+    sel = []                                              # (key, position)
+    for key, (rtype, types, local) in callees.items():
+        spans = _call_spans(body, callee_name(key, local))
+        if len(spans) < 2:
+            continue
+        for i, ty in enumerate(types):
+            if ty != 'int':
+                continue
+            args = [a[i] for _, _, a in spans if len(a) > i]
+            names = [re.fullmatch(r'\(int\)\((a\d+)\)', a) for a in args]
+            if not all(names):
+                continue
+            kinds = {ptype.get(n.group(1), '').endswith('*') for n in names}
+            if kinds == {True, False}:
+                sel.append((key, i))
+    if not sel:
+        return []
+    new, text = dict(callees), body
+    for key, i in sel:
+        rtype, types, local = new[key]
+        t = list(types)
+        t[i] = 'void*'
+        new[key] = (rtype, tuple(t) if isinstance(types, tuple) else t, local)
+        for s, e, a in reversed(_call_spans(text, callee_name(key, local))):
+            if len(a) > i:
+                a = list(a)
+                a[i] = re.sub(r'^\(int\)', '(void*)', a[i])
+                text = text[:s] + f'{callee_name(key, local)}({", ".join(a)})' + text[e:]
+    ps = list(params)
+    for k, s in enumerate(params):
+        pm = re.fullmatch(r'int (a\d+)', s)
+        if not pm:
+            continue
+        n = pm.group(1)
+        if len(re.findall(rf'\b{n}\b', text)) == len(re.findall(rf'\(void\*\)\({n}\)', text)):
+            ps[k] = f'void* {n}'
+    return [('\n'.join([m.group(1) + ', '.join(ps) + m.group(3), text]), new)]
+
+def typed_results(code, callees):
+    """[(code, callees)] with a callee whose result is only used as an
+    object for virtual calls declared to return that class: cast from
+    void* the object pointer is extended later and GCC sets up the call's
+    arguments in another order (clrldi r3 after r5, fn_00317a44)."""
+    out = []
+    for key, (rtype, types, local) in callees.items():
+        if rtype not in ('void*', 'int', 'u32'):
+            continue
+        name = callee_name(key, local)
+        ms = list(re.finditer(rf'^(\s*)(t\d+) = {re.escape(name)}\(', code, re.M))
+        if len(ms) != 1 or len(_call_spans(code, name)) != 1:
+            continue
+        t = ms[0].group(2)
+        casts = set(re.findall(rf'\(\((unk_[0-9a-f]{{8}}_vc\d+)\*\)\({t}\)\)', code))
+        if len(casts) != 1:
+            continue
+        cls = casts.pop()
+        text = re.sub(rf'^(\s*)(?:void\*|int|u32) {t};$', rf'\1{cls}* {t};', code, count=1, flags=re.M)
+        if text == code:
+            continue
+        text = text.replace(f'(({cls}*)({t}))', t)
+        new = dict(callees)
+        new[key] = (f'struct {cls}*', types, local)
+        out.append((text, new))
+    return out
+
 def wide_returns(code, callees):
     """[(code, callees)] with an int function whose result comes from a
     call declared long long, together with the callee and the variables on
