@@ -301,6 +301,9 @@ tools.
       multiple inheritance in classgen would be the way.
     - A flag sweep (tools/research/flag_sweep.py, 16 flag sets) of the 271
       near-misses whose lifted text changed in job 5: none match.
+    - Also not useful: int/u32 parameters tested against zero declared
+      char* (1 of 211), member_helpers with non-constant values passed to
+      the helper (1 of 65 that compiled).
   - Near-miss group 1 of `deltas.py` (one `mr` too many, 248 functions,
     86 of 88 bytes): a call through a function pointer read from a global
     (`((f*)(g->f_38))(...)`) got the global's address, left in r9, as an
