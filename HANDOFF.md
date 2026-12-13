@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,607 of 51,929 functions** (6.84% of code, 813 of 4,662
+- Matched: **22,907 of 51,929 functions** (7.02% of code, 819 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -43,7 +43,8 @@ tools.
   - `tools/port_usa.py`: 29 (`src/usa/`, `config/symbols_usa.txt`; it only
     adds what nothing else matched, so the number falls as the lifter gains).
 - Cloud session, 2026-12-13 (Linux, 4 cores, compiler native;
-  22,508 -> 22,607, nothing lost):
+  22,508 -> 22,607 -> 22,907, nothing lost; permute.py 240 more in three
+  `WKC2_PERM_ONLY` cycles, 68 functions matched by hand in `src/game/`):
   - `permute.py` forms: `hoist_args` (a call argument that only reads
     memory read into a variable one statement earlier or at the start of
     the body: GCC then loads it before a preceding store to a local and
@@ -65,6 +66,91 @@ tools.
     overwrite each other's files and permute.py crashes. `try.py`
     (compile_all) is safe beside a pipeline; anything that calls
     compile_texts is not.
+  - Hand matches (src/game/), shapes worth a form each:
+    - a loop over a u32 count compared unsigned (`beq` on entry where ours
+      has `ble`): `for (u32 i = 0; i < a0->n; i++)` or `(u32)i < n`
+      (fn_009a5cec, fn_00423560, fn_00961828, fn_00290f54);
+    - `&a0->r[i]` on a declared member array of records instead of
+      `(char*)a0 + i * S`: GCC adds the base last (fn_0056e2b0,
+      fn_002802a4, fn_00152388, fn_0003e1b4);
+    - GCC's `-abs(x) >> 31` (x != 0) done on the 64-bit register
+      (rldicl r,r,33,63 where ours has rlwinm): `(u64)(-abs(x)) >> 63`
+      (fn_00c7a760, fn_00b6a958); a sign bit of an int the same way
+      (fn_0041d6bc); a u64 field's top bit is `f >> 63` (fn_0083d880);
+    - a one-bit `bool` bitfield test gives rldicl where a mask gives
+      rlwinm (fn_008cff9c);
+    - a chain of loads read once into a local pointer, then integer adds
+      in the original's order (`(a1 * stride + (int)p->off) + (int)p`,
+      fn_002d8af0 and three like it);
+    - a decremented signed short counter: `if (--a0->f_6 == 0)` with the
+      member declared short (fn_00c9151c);
+    - a pointer argument the lifter passed as int (clrldi in the
+      original): declare it void* (fn_00e564c0, fn_00e5b7cc).
+  - Lifter bugs found (both give code with other semantics, not just other
+    registers):
+    - a do-while latch that compares the counter before stepping it
+      (`cmpwi r31,11; addi r31,r31,1; bne`) is lifted as a test of the
+      stepped value: the loop runs once less (fn_00412aa4,
+      fn_003343e4: `for (i = 4; i < 12; i++)` matches);
+    - `rldicl rD,rS,1,63` of a 64-bit value is lifted as `(u32)(x) >> 31`
+      (bit 31, not 63; fn_0083d880).
+  - Not solved: the 68-byte fn_000fde80 callers where only the clrldi of
+    the first argument is missing (fn_0014383c; about 100): no type of
+    the member, the parameter, the callee or a local, and no statement
+    order, gives the clrldi while the store to the local stays first.
+    120-byte functions whose prologue saves r28 before r0 (fn_00de7040,
+    fn_00d8d100, ...; member function form, locals, throw() tried).
+    fn_00bce53c, fn_000e81c8-like add/or operand orders where swapping the
+    source operands changes nothing (GCC canonicalizes; the pseudo order
+    decides).
+  - More `permute.py` forms, each found from a hand match:
+    - `bool_fields` / `bool_bytes`: u8 members (or `((u8*)p)[n]` bytes)
+      only ever set to 0 or 1 declared bool. GCC schedules a bool store
+      differently: the original restores saved registers before it, where
+      a u8 store keeps them for the epilogue (fn_009259e0 and nine like
+      it, fn_0090da0c);
+    - `shared_returns`: a top-level `if (c) return R;` whose R is also the
+      last return becomes `if (!c) { rest } return R;`: the original
+      reaches its one `return R` from both places (fn_00064c10);
+    - `unsigned_counts`, `wide_signs`, `multiplied_offsets`,
+      `record_pointers` (the hand-match shapes above). `record_pointers`
+      now also works inside any cast (`(void*)(...)`, fn_0045c824), and
+      its struct is named after the function: two functions of one file
+      with the same record size redefined a shared `rec_56`, the whole
+      file failed to compile, and every function in it was lost;
+    - `float_returns`: a void function ending in a call to a void callee
+      returns the call's result as float, double or long long. The
+      original restores the link register before popping the frame
+      (`mtlr; addi r1`, ours `addi r1; mtlr`) when f1 or r3 passes
+      through as the result (fn_00b56a18 returns a float getter's value);
+    - `fma_swaps`: `Z + X * Y` for the lifter's `X * Y + Z`. GCC loads the
+      operands in source order (fn_0049d298);
+    - `abs_selects`: GCC's branch-free select
+      `((u32)((int)(-abs(E)) >> 31) & M) + C` written as
+      `E == 0 ? C : C + M` (fn_006ab668).
+  - Further hand-match shapes:
+    - a buffer writer: `u32 v = a1; if (p2) { *a0++ = p2; v = a1 | 1; }
+      *a0++ = v; return a0;` where the lifter wrote `&a0->f_4`
+      (fn_00b8fccc);
+    - a bool returned as u32: `xori; clrlwi 24; clrldi 56` (fn_00b8b6c8);
+    - pool push `a0->n++; r = a0->e + a0->n - 1;`: the array base plus
+      the count, then minus one (fn_0003dee8);
+    - nested table lookup through a sub-object pointer, record size 88
+      (fn_003206b0).
+  - Not solved: fn_00c90e98 (aligned malloc: the store before the
+    restore of r29 stays after it whatever the store's type, volatile
+    included); fn_0046baf8 (the second `return 0` path: the original
+    duplicates the success return instead of jumping back; or/early
+    return/result variable tried); fn_00e79fcc and fn_00e73fb0 (two
+    argument `mr`s in the other order); fn_00b8ba30 (r9 against r11);
+    fn_002a3c1c (mtlr order with a u8 result: the float_returns idea
+    does not apply).
+    The fn_0036941c family (about ten 00368xxx/00369xxx functions: the
+    second call's zero-extended argument is set up before the load of
+    its first; int, u32, u64 and hoisted forms tried), fn_00a6d4b0 (li r5
+    before mr r3 in one of three like calls), fn_00a622e4 (clrldi on the
+    call argument but not the store base), fn_00b9c668, fn_002ceff0 and
+    fn_00140cfc (compare and add operand orders GCC canonicalizes).
 - Lifter research, 2026-12-11 (19,823 -> 20,493, nothing lost). Found with
   `tools/deltas.py` (near-misses grouped by instruction difference) and
   solved one example each with `tools/lift_try.py`:
