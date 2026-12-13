@@ -39,6 +39,27 @@ BLR, NOP, TOC_RESTORE = 0x4E800020, 0x60000000, 0xE8410028
 MAX_WORDS = 384
 
 
+def choose_multiplier(d, precision=32):
+    """GCC's multiplier and post-shift for unsigned division by d."""
+    lgup = (d - 1).bit_length()
+    sh = lgup
+    mlow = (1 << (32 + lgup)) // d
+    mhigh = ((1 << (32 + lgup)) + (1 << (32 + lgup - precision))) // d
+    while sh > 0 and (mlow >> 1) < (mhigh >> 1):
+        mlow, mhigh, sh = mlow >> 1, mhigh >> 1, sh - 1
+    return mhigh, sh
+
+
+def udivisor(m, shift):
+    """The divisor d whose unsigned division GCC writes as mulhwu by m then
+    a right shift by shift. None if there is none."""
+    approx = (1 << (32 + shift)) // m
+    for d in range(max(2, approx - 2), approx + 3):
+        if d & (d - 1) and choose_multiplier(d) == (m, shift):
+            return d
+    return None
+
+
 class Fail(Exception):
     pass
 
@@ -1678,6 +1699,33 @@ class Lifter:
                 v = self.gpr[rt] if self.gpr[rt] is not None else self.reg(rt)
                 self.set(ra, v)
                 return
+            if xo == 371 and w & 0x001FF800 == 0x000C4000:           # mftb (the SDK's __mftb() block)
+                name = f'v{len(self.vars)}'
+                self.vars.append(('unsigned long long', name))
+                self.stmts.append(f'__asm__ volatile ("1: mftb %0\\n\\tcmpwi 7, %0, 0\\n\\tbeq- 7, 1b" : "=r"({name}) : : "cr7");')
+                self.set(rt, Value(name, 'u64'))
+                return
+            if xo == 202 and rb == 0:                                # addze after srawi: signed x / 2^n
+                s_ = getattr(self.reg(ra), 'sra_of', None)
+                if s_ is None:
+                    raise Fail('addze')
+                self.set(rt, Value(f'(int)({s_[0].text}) / {1 << s_[1]}', 'int', 1))
+                if w & 1:
+                    self.cr[0] = (self.gpr[rt], '0', 'signed')
+                return
+            if xo == 11:                                             # mulhwu by a constant: x / d
+                a_, b_ = self.reg(ra), self.reg(rb)
+                if re.fullmatch(r'\d+', a_.text) and not re.fullmatch(r'\d+', b_.text):
+                    a_, b_ = b_, a_
+                if not re.fullmatch(r'\d+', b_.text):
+                    raise Fail('mulhwu')
+                m = int(b_.text) & 0xFFFFFFFF
+                d = udivisor(m, 0)
+                text = f'(u32)({a_.text}) / {d}u' if d else f'(u32)(((unsigned long long)(u32)({a_.text}) * {m}u) >> 32)'
+                v = Value(text, 'u32', 1)
+                v.mulhi = (a_, m)
+                self.set(rt, v)
+                return
             if xo in (922, 954):                                     # extsh / extsb
                 v = self.reg(rt)
                 t = 'short' if xo == 922 else 'signed char'
@@ -1689,6 +1737,7 @@ class Lifter:
                 n = rb
                 x = self.reg(rt)
                 self.set(ra, Value(f'(int)({x.text}) >> {n}', 'int', 1))
+                self.gpr[ra].sra_of = (x, n)                         # with addze after it: x / 2^n
                 if n == 31:
                     self.gpr[ra].sign_of = x                         # 0 or -1: the start of abs(x)
                 if w & 1:
@@ -1804,6 +1853,14 @@ class Lifter:
                 return
             # Bit fields of a 32-bit value: rotate right by 64 - sh, keep 64 - mb bits.
             n, width = (64 - sh) % 64, 64 - mb
+            mh = getattr(v, 'mulhi', None)
+            if mh is not None and mb > 32 and n + width <= 32 and n > 0:   # srwi of a high product
+                d = udivisor(mh[1], n)
+                if d:
+                    self.set(ra, Value(f'(u32)({mh[0].text}) / {d}u', 'u32', 1))
+                    if w & 1:
+                        self.cr[0] = (self.gpr[ra], '0', 'signed')
+                    return
             if sh == 1 and mb == 63:                                 # the sign bit (sign-extended value)
                 n, width = 31, 1
             if mb > 32 and n + width <= 32:
@@ -1814,6 +1871,33 @@ class Lifter:
                     self.cr[0] = (self.gpr[ra], '0', 'signed')
                 return
             raise Fail('rldicl')
+        if w == 0x44000002:                                          # sc: an lv2 system call (SDK macros)
+            num = self.gpr[11]
+            if num is None or not re.fullmatch(r'\d+', num.text):
+                raise Fail('sc without a number')
+            own = self.arity(self.address)[0]
+            ins = []
+            for r in range(3, 11):
+                if self.gpr[r] is not None or (r - 3 < own):
+                    ins.append(r)
+            for r in ins:
+                self.reg(r)
+            name = f'v{len(self.vars)}'
+            self.vars.append(('unsigned long long', name))
+            binds = ' '.join(f'register unsigned long long sc{r} __asm__("{r}") = (unsigned long long)({self.gpr[r].text});'
+                             for r in ins if r != 3)
+            first = f'register unsigned long long sc3 __asm__("3") = (unsigned long long)({self.gpr[3].text});' if 3 in ins \
+                else 'register unsigned long long sc3 __asm__("3");'
+            inputs = ', '.join(f'"r"(sc{r})' for r in ins if r != 3)
+            self.stmts.append('{ ' + first + ' ' + binds + f' register unsigned long long sc11 __asm__("11") = {num.text}; '
+                              f'__asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11){" : " + inputs if inputs else " :"} : '
+                              '"r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); '
+                              f'{name} = sc3; }}')
+            for r in list(range(0, 13)):
+                if r not in (1, 2):
+                    self.gpr[r] = None
+            self.set(3, Value(name, 'u64'))
+            return
         if op == 18 and w & 3 == 1:
             following = self.words[i + 1] if i + 1 < len(self.words) else BLR
             self.call(branch_target(self.address + 4 * i, w), local=following not in (NOP, TOC_RESTORE))
@@ -2073,6 +2157,14 @@ class Lifter:
             if w & 1:
                 self.cr[0] = (self.gpr[ra], '0', 'signed')
             return
+        mh = getattr(self.reg(rs), 'mulhi', None)
+        if mh is not None and me == 31 and sh != 0 and mb >= 32 - sh:   # srwi of a high product: division
+            d = udivisor(mh[1], 32 - sh)
+            if d:
+                self.set(ra, Value(f'(u32)({mh[0].text}) / {d}u', 'u32', 1))
+                if w & 1:
+                    self.cr[0] = (self.gpr[ra], '0', 'signed')
+                return
         x = f'(u32)({self.reg(rs).text})'
         if mb <= me:
             mask = ((1 << (32 - mb)) - 1) & ~((1 << (31 - me)) - 1) & 0xFFFFFFFF
@@ -2475,7 +2567,21 @@ def thunk_types(words, result):
                for k, (rtype, types, local) in callees.items()}
     return decls, code, callees
 
+def mftb_blocks(words):
+    """words with the SDK's __mftb() loop (mftb rT; cmpwi cr7,rT,0;
+    beq- cr7,.-4) reduced to its mftb: the loop is inside the asm."""
+    words = list(words)
+    for i in range(len(words) - 2):
+        w = words[i]
+        if w & 0xFC1FFFFF == 0x7C0C42E6:
+            rt = (w >> 21) & 31
+            if words[i + 1] == 0x2F800000 | rt << 16 and words[i + 2] == 0x41DEFFF8:
+                words[i + 1] = words[i + 2] = NOP
+    return tuple(words)
+
+
 def lift(address, words, arity):
+    words = mftb_blocks(words)
     try:
         first = Lifter(address, words, arity).run()
         preset = {k: v.ctype for k, v in first.args.items()}

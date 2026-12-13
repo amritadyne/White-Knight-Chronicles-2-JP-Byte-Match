@@ -16,6 +16,10 @@ int fn_00333818(void* a0) {
     return (int)(v2);
 }
 
+u32 fn_00333ae8(int a0) {
+    return (u32)((u32)(a0) / 1000000u);
+}
+
 struct unk_00333c4c_a0 {
     char pad_0[16948];
     u8 f_4234;

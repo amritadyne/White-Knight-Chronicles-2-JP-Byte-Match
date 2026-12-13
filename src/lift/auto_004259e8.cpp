@@ -243,6 +243,19 @@ int fn_00426ff8(int a0, int a1, int a2) {
     return (int)(a2);
 }
 
+struct unk_00427000_a0 {
+    char pad_0[2388];
+    u32 f_954;
+    char pad_958[2];
+    u16 f_95a;
+};
+int fn_00427000(unk_00427000_a0* a0, int a1) {
+    if ((int)(a0->f_95a) > (int)((u32)((int)(a1) - (int)(a0->f_954)) / 24u)) {
+        return (int)((int)((u32)((int)(a1) - (int)(a0->f_954)) / 24u));
+    }
+    return (int)(-1);
+}
+
 struct unk_00427038_a1 {
     u32 f_0;
 };

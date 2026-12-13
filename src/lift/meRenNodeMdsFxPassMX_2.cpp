@@ -26,6 +26,26 @@ u32 fn_00aea198(unk_00aea198_a0* a0, int a1) {
     return (u32)(FIELD(u32, (int)((u32)(a1) << 2) + (int)(a0->f_20), 0));
 }
 
+struct unk_00aec548_a0 {
+    char pad_0[32];
+    u32 f_20;
+};
+u64 fn_00aec548(unk_00aec548_a0* a0) {
+    unsigned long long v0;
+    { register unsigned long long sc3 __asm__("3") = (unsigned long long)(a0->f_20); register unsigned long long sc4 __asm__("4") = (unsigned long long)(0); register unsigned long long sc11 __asm__("11") = 102; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : "r"(sc4) : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v0 = sc3; }
+    return (u64)(v0);
+}
+
+struct unk_00aec56c_a0 {
+    char pad_0[32];
+    u32 f_20;
+};
+u64 fn_00aec56c(unk_00aec56c_a0* a0) {
+    unsigned long long v0;
+    { register unsigned long long sc3 __asm__("3") = (unsigned long long)(a0->f_20);  register unsigned long long sc11 __asm__("11") = 104; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v0 = sc3; }
+    return (u64)(v0);
+}
+
 struct unk_00aec64c_a0 {
     char pad_0[88];
     u32 f_58;

@@ -23,4 +23,10 @@ void fn_00aac288(void) {
     fn_00bc80a0((void*)((&g_00aac288_0)), (int)(0), (int)(9624));
 }
 
+u64 fn_00aac698(void) {
+    unsigned long long v0;
+    { register unsigned long long sc3 __asm__("3");  register unsigned long long sc11 __asm__("11") = 101; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v0 = sc3; }
+    return (u64)(v0);
+}
+
 }

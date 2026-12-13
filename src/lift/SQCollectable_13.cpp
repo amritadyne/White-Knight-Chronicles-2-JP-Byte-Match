@@ -11,12 +11,12 @@ static void __attribute__((noinline)) stub_00a43f34(int p0, int p1) { __asm__ vo
 static void* __attribute__((noinline)) stub_00a4412c(void* p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static void __attribute__((noinline)) stub_00a44230(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 void* fn_00a44354(void);
-void* fn_00a4435c(void);
+void* fn_00a4435c_2(void);
 void* fn_00a444c4(int);
 
 void* fn_00a43d84(void) {
     void* t0;
-    t0 = fn_00a4435c();
+    t0 = fn_00a4435c_2();
     return (void*)(t0);
 }
 
@@ -72,6 +72,12 @@ void fn_00a442b8(int a0) {
 
 void fn_00a442bc(void) {
     stub_00a43dd4();
+}
+
+int fn_00a4435c(void) {
+    unsigned long long v0;
+    { register unsigned long long sc3 __asm__("3");  register unsigned long long sc11 __asm__("11") = 141; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v0 = sc3; }
+    return (int)(0);
 }
 
 }

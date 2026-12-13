@@ -44,6 +44,12 @@ int fn_00069ef4(unk_00069ef4_a0* a0) {
     return (int)(0);
 }
 
+int fn_00069f04(void) {
+    unsigned long long v0;
+    { register unsigned long long sc3 __asm__("3") = (unsigned long long)(1);  register unsigned long long sc11 __asm__("11") = 141; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v0 = sc3; }
+    return (int)(0);
+}
+
 int fn_0006a158(void) {
     stub_0006a0a4((int)(5), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0));
     return (int)(0);

@@ -6,6 +6,22 @@ extern "C" {
 
 void fn_00c91590(int, int, void*);
 
+struct unk_00d91590_g35f4;
+struct unk_00d91590_g35f8;
+struct unk_00d91590_g35f4 {
+    float f_0;
+};
+struct unk_00d91590_g35f8 {
+    float f_0;
+};
+extern unk_00d91590_g35f4 g_00d91590_0;
+extern unk_00d91590_g35f8 g_00d91590_1;
+int fn_00d91590(int a0) {
+    (&g_00d91590_0)->f_0 = ((float)(int)((int)(a0) / 8) - 0.10000000149011612f) / 0.7070000171661377f;
+    (&g_00d91590_1)->f_0 = 1.0f / (((float)(int)((int)(a0) / 8) - 0.10000000149011612f) / 0.7070000171661377f);
+    return (int)((int)(a0) / 8);
+}
+
 extern char g_00d91600_0[];
 void fn_00d91600(int a0, int a1) {
     fn_00c91590((int)(a0), (int)(a1), (void*)(g_00d91600_0));

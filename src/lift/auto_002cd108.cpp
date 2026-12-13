@@ -4,7 +4,18 @@
 
 extern "C" {
 
+int fn_002d7068(u32);
 void fn_002d7340(u32);
+
+struct unk_002cd1d0_a0 {
+    char pad_0[40];
+    u32 f_28;
+};
+u32 fn_002cd1d0(unk_002cd1d0_a0* a0) {
+    int t0;
+    t0 = fn_002d7068((u32)(a0->f_28));
+    return (u32)((u32)(t0) / 24u);
+}
 
 struct unk_002cd2f8_a0 {
     char pad_0[12];

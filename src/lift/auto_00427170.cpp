@@ -8,6 +8,19 @@ static void __attribute__((noinline)) stub_0042721c(int p0, u32 p1) { __asm__ vo
 static void* __attribute__((noinline)) stub_0042725c(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_004272f8(int p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 
+struct unk_0042721c_a0 {
+    char pad_0[2916];
+    u32 f_b64;
+    char pad_b68[2];
+    u16 f_b6a;
+};
+int fn_0042721c(unk_0042721c_a0* a0, int a1) {
+    if ((int)(a0->f_b6a) > (int)((u32)((int)(a1) - (int)(a0->f_b64)) / 20u)) {
+        return (int)((int)((u32)((int)(a1) - (int)(a0->f_b64)) / 20u));
+    }
+    return (int)(-1);
+}
+
 struct unk_00427254_a1 {
     u32 f_0;
 };

@@ -5,6 +5,12 @@
 extern "C" {
 
 
+u64 fn_00a9013c(void) {
+    unsigned long long v0;
+    __asm__ volatile ("1: mftb %0\n\tcmpwi 7, %0, 0\n\tbeq- 7, 1b" : "=r"(v0) : : "cr7");
+    return (u64)(v0);
+}
+
 struct unk_00a90160_gm16c8;
 struct unk_00a90160_gm16c8 {
     u32 f_0;

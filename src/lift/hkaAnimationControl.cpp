@@ -20,6 +20,14 @@ void fn_00f9b1e0(int a0, int a1) {
     (&g_00f9b1e0_0)->f_0 = (u8)(0);
 }
 
+struct unk_00f9b218_a1 {
+    u8 f_0;
+    u8 f_1;
+};
+void* fn_00f9b218(int a0, unk_00f9b218_a1* a1) {
+    return (void*)((int)((u32)(a1->f_1) << 2) + (int)((int)(((int)(a1->f_0) * (int)((int)(a0) - (int)(a1->f_1))) + 7) / 8));
+}
+
 float fn_00f9b4a4(void) {
     return (float)(0.125f);
 }

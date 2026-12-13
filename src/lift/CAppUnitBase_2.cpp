@@ -10,6 +10,32 @@ void fn_00b07e74(u32);
 void fn_00b08bd8(u32);
 void fn_00b09bd4(u32);
 void fn_00b26b44(u32, u32);
+float fn_00b56a18(u32);
+void fn_01058da8(void);
+
+struct unk_009bd4a8_a0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void* vf3(void*);
+    char pad_4[12];
+    float f_10;
+    char pad_14[12];
+    u64 f_20;
+};
+extern char g_009bd4a8_0[];
+void* fn_009bd4a8(unk_009bd4a8_a0* a0, void* a1) {
+    float t0;
+    void* t2;
+    unsigned long long v0;
+    __asm__ volatile ("1: mftb %0\n\tcmpwi 7, %0, 0\n\tbeq- 7, 1b" : "=r"(v0) : : "cr7");
+    t0 = fn_00b56a18((u32)(FIELD(u32, g_009bd4a8_0, 0)));
+    a0->f_20 = (u64)(v0);
+    a0->f_10 = t0;
+    fn_01058da8();
+    t2 = a0->vf3((void*)(a1));
+    return (void*)(t2);
+}
 
 struct unk_009bd548_gm337c;
 struct unk_009bd548_gm337c {

@@ -64,4 +64,16 @@ void fn_00b6a7b8(unk_00b6a7b8_a0* a0) {
     fn_00bc8190((u32)(a0));
 }
 
+u64 fn_00b6a848(void) {
+    unsigned long long v0;
+    { register unsigned long long sc3 __asm__("3");  register unsigned long long sc11 __asm__("11") = 147; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v0 = sc3; }
+    return (u64)(v0);
+}
+
+u64 fn_00b6a864(void) {
+    unsigned long long v0;
+    __asm__ volatile ("1: mftb %0\n\tcmpwi 7, %0, 0\n\tbeq- 7, 1b" : "=r"(v0) : : "cr7");
+    return (u64)(v0);
+}
+
 }

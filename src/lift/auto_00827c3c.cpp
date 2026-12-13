@@ -10,6 +10,7 @@ static void* __attribute__((noinline)) stub_0082874c_2(void* p0, int p1) { void*
 static void* __attribute__((noinline)) stub_0082874c(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void __attribute__((noinline)) stub_00828b88(void* p0, void* p1, void* p2, void* p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
 static void* __attribute__((noinline)) stub_00828c38(int p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+void fn_00bc8370(int, int, int, int, u32, u32);
 void* fn_00bc8390(u32, int);
 void* fn_00bc83a0(void*, u16);
 void* fn_00bc8460(void*, u16);
@@ -40,6 +41,10 @@ int fn_00828844(void* a0, void* a1, int a2, void* a3, int a4) {
         }
     }
     return (int)(0);
+}
+
+void fn_008288fc(int a0, int a1, int a2, int a3, int a4) {
+    fn_00bc8370((int)(a0), (int)(a1), (int)(a2), (int)(a3), (u32)(((u32)((int)(a4) - (int)((u32)((int)(a4) / 8) << 3)) << 5) & 0xffe0), (u32)(((u32)((int)(a4) / 8) << 5) & 0xffe0));
 }
 
 struct unk_00828c38_gm7f98;

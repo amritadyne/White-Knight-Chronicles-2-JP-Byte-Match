@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,461 of 51,929 functions** (6.76% of code, 812 of 4,662
+- Matched: **22,508 of 51,929 functions** (6.78% of code, 812 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -347,6 +347,17 @@ tools.
     internals as values 827; spill 782; stack load 611; too much
     duplicated code 559; register read before set 430; indirect branch
     426.
+  - Lifter: instructions it used to reject (+47 in one cycle, 0 lost).
+    `mulhwu` by a constant then a right shift is unsigned `x / d`, where d
+    must give back the same magic number from GCC's choose_multiplier
+    (`udivisor()`; fn_00333ae8 is `a0 / 1000000`): 56 of 102 functions
+    now lift. `srawi` then `addze` is signed `x / 2^n`: 49 of 100. The
+    SDK's `__mftb()` block (mftb; cmpwi cr7; beq- back) becomes its asm
+    statement into a u64 (`mftb_blocks()`): 34 of 218. `sc` becomes the
+    SDK syscall macro's asm (number in r11, register variables for r3 and
+    the argument registers holding values, the SDK's clobber list, result
+    r3 as u64); the LR save around it comes from the "lr" clobber: 123 of
+    211 lift and 21 match directly.
   - `rldicr rX,rY,2,61` (sldi) then lwzx is `g[i]` with a narrow index
     parameter (s16, short, u16, u8 or signed char: already extended, so
     GCC shifts the whole register; fn_0022ebf4 matches as

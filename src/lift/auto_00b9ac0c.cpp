@@ -4,6 +4,7 @@
 
 extern "C" {
 
+void* fn_00b901c4(u64);
 void fn_00b97634(void*);
 void fn_00b976b0(void*);
 int fn_00ba619c(void*, void*, void*, void*);
@@ -16,6 +17,39 @@ int fn_00b9ac0c(void* a0, void* a1) {
     t1 = fn_00ba619c((void*)(g_00b9ac0c_1), (void*)(g_00b9ac0c_0), (void*)(a0), (void*)(a1));
     fn_00b97634((void*)(g_00b9ac0c_0));
     return (int)(t1);
+}
+
+int fn_00b9b310(u32 a0) {
+    void* t0;
+    void* t1;
+    unsigned long long v0;
+    if ((u32)(a0) > (u32)(2)) {
+        { register unsigned long long sc3 __asm__("3") = (unsigned long long)((int)a0);  register unsigned long long sc11 __asm__("11") = 820; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v0 = sc3; }
+        if ((int)(v0) == (int)(0)) {
+            return (int)(0);
+        }
+        t0 = fn_00b901c4((u64)(v0));
+        FIELD(u32, t0, 0) = (u32)(v0);
+        return (int)(-1);
+    }
+    t1 = fn_00b901c4((u64)((int)a0));
+    FIELD(u32, t1, 0) = (u32)(2147549226);
+    return (int)(-1);
+}
+
+int fn_00b9b514(u32 a0) {
+    void* t0;
+    unsigned long long v0;
+    if ((u32)(a0) > (u32)(2)) {
+        { register unsigned long long sc3 __asm__("3") = (unsigned long long)((int)a0);  register unsigned long long sc11 __asm__("11") = 804; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v0 = sc3; }
+        if ((int)(v0) == (int)(0)) {
+            return (int)(0);
+        }
+        t0 = fn_00b901c4((u64)(v0));
+        FIELD(u32, t0, 0) = (u32)(v0);
+        return (int)(-1);
+    }
+    return (int)(0);
 }
 
 }

@@ -26,6 +26,24 @@ void fn_00ae9794(void) {
     fn_0105b1c8();
 }
 
+struct unk_00ae98dc_a0 {
+    u32 f_0;
+};
+u64 fn_00ae98dc(unk_00ae98dc_a0* a0) {
+    unsigned long long v0;
+    { register unsigned long long sc3 __asm__("3") = (unsigned long long)(a0->f_0);  register unsigned long long sc11 __asm__("11") = 101; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v0 = sc3; }
+    return (u64)(v0);
+}
+
+struct unk_00ae98fc_a0 {
+    u32 f_0;
+};
+u64 fn_00ae98fc(unk_00ae98fc_a0* a0) {
+    unsigned long long v0;
+    { register unsigned long long sc3 __asm__("3") = (unsigned long long)(a0->f_0);  register unsigned long long sc11 __asm__("11") = 91; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v0 = sc3; }
+    return (u64)(v0);
+}
+
 struct unk_00ae991c_a0 {
     u32 f_0;
 };
