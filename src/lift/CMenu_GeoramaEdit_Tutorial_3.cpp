@@ -5,7 +5,6 @@
 extern "C" {
 
 static void* __attribute__((noinline)) stub_00927c24(void* p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
-static int __attribute__((noinline)) stub_00927c40(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 void fn_0092a758(u32);
 void fn_0092a904(u32, int);
 void fn_0092a9d8(u32, int, int);
@@ -42,22 +41,6 @@ struct unk_00927c40_a0 {
 };
 int fn_00927c40(unk_00927c40_a0* a0) {
     return (int)((int)((u32)(-__builtin_abs((int)(a0->f_10bc))) >> 31));
-}
-
-struct unk_00927c5c_a0 {
-    char pad_0[6048];
-    u64 f_17a0;
-};
-int fn_00927c5c(unk_00927c5c_a0* a0) {
-    int t0;
-    int v0;
-    t0 = stub_00927c40((void*)(a0));
-    if ((int)((u32)(t0) & 0xff) != (int)(0)) {
-        v0 = (int)((int)((a0->f_17a0 >> 55) & 0x1));
-    } else {
-        v0 = (int)(0);
-    }
-    return (int)(v0);
 }
 
 struct unk_00927cc0_a0 {

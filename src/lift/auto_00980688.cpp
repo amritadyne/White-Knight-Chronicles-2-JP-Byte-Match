@@ -37,28 +37,4 @@ void fn_009809b8(int a0, int a1) {
     stub_009809a0((int)(a0), (void*)(t0));
 }
 
-struct unk_00980a20_a1_0;
-struct unk_00980a20_a1_0 {
-    char pad_0[1352];
-    u64 f_548;
-};
-struct unk_00980a20_a1 {
-    unk_00980a20_a1_0* f_0;
-};
-int fn_00980a20(int a0, unk_00980a20_a1* a1) {
-    int v1;
-    int v2;
-    if (a1 != 0) {
-        if ((int)(a1->f_0) != (int)(0)) {
-            v1 = (int)((int)((a1->f_0->f_548 >> 60) & 0x1));
-        } else {
-            v1 = (int)(0);
-        }
-        v2 = (int)(v1);
-    } else {
-        v2 = (int)(0);
-    }
-    return (int)(v2);
-}
-
 }
