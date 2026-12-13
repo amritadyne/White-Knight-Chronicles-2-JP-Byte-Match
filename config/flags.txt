@@ -287,6 +287,10 @@ src/game/flags/O2_fno_strict_aliasing_b30_btl_CBattleSharedMemory_2_0_00595bd8.c
 src/game/flags/O2_fno_strict_aliasing_b30_hkpKeyframedRigidMotion_0_00dfe6dc.cpp -O2 -fno-strict-aliasing
 src/game/flags/O2_fno_strict_aliasing_b30_hkpStorageMeshShape.cpp -O2 -fno-strict-aliasing
 src/game/flags/O2_fno_strict_aliasing_b30_hkpWorldObject.cpp -O2 -fno-strict-aliasing
+src/game/flags/b30_O2_fno_schedule_insns_auto_00525e68_0_00526ac4.cpp -O2 -fno-schedule-insns
+src/game/flags/b30_O2_fno_schedule_insns_CEffectCharacter_0_00177618.cpp -O2 -fno-schedule-insns
+src/game/flags/b30_O2_fno_schedule_insns_CMenu_MainMenu_Equipment_Select_3_0_00609a48.cpp -O2 -fno-schedule-insns
+src/game/flags/b30_O2_fno_schedule_insns_CMenu_MainMenu_Statue_0_00674e9c.cpp -O2 -fno-schedule-insns
 
 # Functions built at -O0 (frame pointer r31; tools/research/lift_o0.py writes them).
 src/game/o0/*  -O0
