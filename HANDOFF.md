@@ -234,6 +234,16 @@ tools.
     before mr r3 in one of three like calls), fn_00a622e4 (clrldi on the
     call argument but not the store base), fn_00b9c668, fn_002ceff0 and
     fn_00140cfc (compare and add operand orders GCC canonicalizes).
+    The serializer family (about 60: fn_00a71a94 x27 of 128 bytes,
+    fn_00a738f4, fn_00a753ec, fn_00a487bc; calls into fn_00a41278 /
+    fn_00a4163c): in a three-argument call the original zero-extends the
+    address argument (`clrldi r4`) before `mr r3`; ours after. Tried:
+    u32/u8*/void* callee parameters, a typed or void* stream, array
+    members, the address in a local, u32 arithmetic. Also not solved:
+    constructors whose base vtable store survives through a
+    zero-extended `this` (delta groups "lacks lwz x2, rldicl, stw x2"
+    and "lacks lwz, rldicl, stw", 126, fn_00f45ac0, fn_00e50f88): every
+    C++ and helper form tried lets GCC drop the dead store.
     Also tried without success: fn_00b37bcc (all 120 orders of the last
     five stores), fn_006accb4 (vector store address form), fn_00f982f0
     (float constant scheduling), fn_00430294 (register allocation),
