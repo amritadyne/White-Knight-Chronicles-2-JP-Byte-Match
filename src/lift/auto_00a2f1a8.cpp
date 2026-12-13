@@ -4,7 +4,34 @@
 
 extern "C" {
 
+static int __attribute__((noinline)) stub_00a2e6f8(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static void* __attribute__((noinline)) stub_00a2f5f0(void* p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+
+struct unk_00a2f1a8_a0 {
+    char pad_0[1092];
+    u32 f_444;
+    u32 f_448;
+    u32 f_44c;
+};
+extern char g_00a2f1a8_0[];
+extern char g_00a2f1a8_1[];
+int fn_00a2f1a8(unk_00a2f1a8_a0* a0, void* a1) {
+    void* t0;
+    int t1;
+    void* t2;
+    int t3;
+    if (a0 != 0) {
+        if ((int)(a0->f_444) != (int)(2)) {
+            t0 = ((void* (*)(u32, void*))(FIELD(void*, FIELD(u32, g_00a2f1a8_0, 0), 84)))((u32)(a0->f_448), (void*)(a1));
+            t1 = stub_00a2e6f8((void*)(t0));
+            return (int)(t1);
+        }
+        t2 = ((void* (*)(u32, void*))(FIELD(void*, FIELD(u32, g_00a2f1a8_1, 0), 72)))((u32)(a0->f_44c), (void*)(a1));
+        t3 = stub_00a2e6f8((void*)(t2));
+        return (int)(t3);
+    }
+    return (int)(3);
+}
 
 struct unk_00a2f864_a2 {
     u32 f_0;

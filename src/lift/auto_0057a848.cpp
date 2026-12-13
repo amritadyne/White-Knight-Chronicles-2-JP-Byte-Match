@@ -24,4 +24,39 @@ void fn_0057ac94(unk_0057ac94_a0* a0) {
     fn_00bc2ee0((void*)(t0), (void*)(((int)(v0) + 131072) + 8392), (int)(224));
 }
 
+struct unk_0057b3a0_a0_0;
+struct unk_0057b3a0_a1_0;
+struct unk_0057b3a0_a0_0 {
+    char pad_0[4];
+    u32 f_4;
+    char pad_8[62];
+    u16 f_46;
+};
+struct unk_0057b3a0_a1_0 {
+    char pad_0[70];
+    u16 f_46;
+    char pad_48[20];
+    float f_5c;
+};
+struct unk_0057b3a0_a0 {
+    unk_0057b3a0_a0_0* f_0;
+};
+struct unk_0057b3a0_a1 {
+    unk_0057b3a0_a1_0* f_0;
+};
+void fn_0057b3a0(unk_0057b3a0_a0* a0, unk_0057b3a0_a1* a1) {
+    if ((int)(a0->f_0->f_4) != (int)(5)) {
+        if ((int)(a0->f_0->f_4) != (int)(6)) {
+            return;
+        }
+    }
+    if ((int)(a1->f_0->f_46) != (int)(a0->f_0->f_46)) {
+        return;
+    }
+    if (!(a1->f_0->f_5c > ({ union { u32 u; float f; } _u; _u.u = (0); _u.f; }))) {
+        return;
+    }
+    a1->f_0->f_5c = -3.0f;
+}
+
 }

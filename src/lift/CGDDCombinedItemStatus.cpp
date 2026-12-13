@@ -145,6 +145,24 @@ int fn_003c6eec(unk_003c6eec_a0* a0, int a1) {
     return (int)(v1);
 }
 
+struct unk_003c7008_a0 {
+    char pad_0[16];
+    u8 f_10;
+    char pad_11[103];
+    u32 f_78;
+};
+struct unk_003c7008_vc0 {
+    virtual void vf0(void*);
+};
+extern char g_003c7008_0[];
+void fn_003c7008(unk_003c7008_a0* a0) {
+    if ((int)(a0->f_78) != (int)(1)) {
+        return;
+    }
+    ((unk_003c7008_vc0*)(FIELD(u32, FIELD(u32, g_003c7008_0, 0), 172)))->vf0((void*)((&a0->f_10)));
+    a0->f_78 = (u32)(2);
+}
+
 struct unk_003c7094_a0_8;
 struct unk_003c7094_a0_8 {
     char pad_0[299];

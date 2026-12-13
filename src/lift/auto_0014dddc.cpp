@@ -5,6 +5,7 @@
 extern "C" {
 
 static void* __attribute__((noinline)) stub_0014d984(void* p0, void* p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_0014dd38(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_0014dea4_2(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static void __attribute__((noinline)) stub_0014dea4(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_0014df34(int p0) { __asm__ volatile ("" : : "r"(p0)); }
@@ -14,6 +15,17 @@ static int __attribute__((noinline)) stub_0014e3c8(int p0, void* p1, int p2, int
 static int __attribute__((noinline)) stub_0014eabc(void* p0, void* p1, void* p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 static int __attribute__((noinline)) stub_0014ecb4(void* p0, void* p1, void* p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 void fn_00bc3200(void*, void*);
+void fn_01058da8(void);
+
+int fn_0014dea4(int a0) {
+    int t0;
+    unsigned long long v11;
+    while ((t0 = stub_0014dd38((int)(a0)), (int)(t0) != (int)(0))) {
+        fn_01058da8();
+        { register unsigned long long sc3 __asm__("3") = (unsigned long long)(1000);  register unsigned long long sc11 __asm__("11") = 141; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v11 = sc3; }
+    }
+    return (int)(1);
+}
 
 struct unk_0014def8_a0 {
     char pad_0[3856];

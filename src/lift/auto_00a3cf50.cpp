@@ -8,6 +8,13 @@ static void __attribute__((noinline)) stub_00a3de68(u32 p0) { __asm__ volatile (
 void fn_00a3fc2c(u32);
 void fn_00bc80a0(void*, int, int);
 
+extern char g_00a3cf5c_0[];
+void* fn_00a3cf5c(int a0) {
+    void* t0;
+    t0 = ((void* (*)(void))(FIELD(void*, FIELD(u32, g_00a3cf5c_0, 0), 104)))();
+    return (void*)(t0);
+}
+
 struct unk_00a3de38_l;
 struct unk_00a3de38_l {
     u32 f_0;

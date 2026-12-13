@@ -4,6 +4,7 @@
 
 extern "C" {
 
+struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
 static void __attribute__((noinline)) stub_00968444(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_009693b4(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 void fn_00bc80a0(void*, int, int);
@@ -21,6 +22,7 @@ void fn_00c49678(void*);
 void fn_00c49744(void*);
 int fn_00c4989c(int);
 int fn_00c49a30(int);
+void fn_01056904(bv_u320_u324_u328_s12, void*, int);
 
 struct unk_00c49250_a0 {
     char pad_0[224];
@@ -196,6 +198,14 @@ int fn_00c49b10(int a0) {
     int t0;
     t0 = fn_00c49a30((int)(a0));
     return (int)(t0);
+}
+
+struct unk_00c49b38_a3 {
+    virtual void vf0(void);
+};
+void fn_00c49b38(void* a0, bv_u320_u324_u328_s12 a1, unk_00c49b38_a3* a3) throw() {
+    a3->vf0();
+    fn_01056904((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
 }
 
 }

@@ -4,6 +4,9 @@
 
 extern "C" {
 
+struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
+void fn_0002b8ec(bv_u320_u324_u328_s12, void*, int);
+void fn_0036190c(int);
 
 struct unk_00c1dcb8_a0 {
     char pad_0[184];
@@ -20,6 +23,11 @@ struct unk_00c1dcc4_a0 {
 };
 int fn_00c1dcc4(unk_00c1dcc4_a0* a0) {
     return (int)((int)(signed char)(a0->f_bc));
+}
+
+void fn_00c1dce8(void* a0, bv_u320_u324_u328_s12 a1, int a3) throw() {
+    fn_0036190c((int)(a3));
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
 }
 
 }

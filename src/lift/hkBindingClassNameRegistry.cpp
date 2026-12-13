@@ -5,6 +5,11 @@
 extern "C" {
 
 void* fn_01056a54(void*, int, int);
+void fn_01056a84(void*, void*, void*);
+void* fn_01056aa4(int);
+void* fn_01056ab4(int, void*);
+void fn_01056ad4(void*, int, void*);
+void* fn_01056b34(int, void*);
 
 struct unk_00d17088_a0 {
     char pad_0[44];
@@ -14,6 +19,30 @@ void* fn_00d17088(unk_00d17088_a0* a0, int a1) {
     void* t0;
     t0 = fn_01056a54((void*)((&a0->f_2c)), (int)(a1), (int)(a1));
     return (void*)(t0);
+}
+
+struct unk_00d17248_l;
+struct unk_00d17248_l {
+    u8 f_0;
+};
+struct unk_00d17248_a0 {
+    char pad_0[44];
+    u8 f_2c;
+    char pad_2d[15];
+    u8 f_3c;
+};
+void fn_00d17248(unk_00d17248_a0* a0, int a1) {
+    void* t0;
+    void* t2;
+    void* t3;
+    unk_00d17248_l l;
+    t0 = fn_01056aa4((int)(a1));
+    while ((fn_01056ad4((void*)((&l)), (int)(a1), (void*)(t0)), (int)(l.f_0) != (int)(0))) {
+        t2 = fn_01056b34((int)(a1), (void*)(t0));
+        t3 = fn_01056ab4((int)(a1), (void*)(t0));
+        fn_01056a84((void*)((&a0->f_2c)), (void*)(t2), (void*)(t3));
+        fn_01056a84((void*)((&a0->f_3c)), (void*)(t3), (void*)(t2));
+    }
 }
 
 }

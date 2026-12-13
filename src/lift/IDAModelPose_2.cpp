@@ -4,7 +4,12 @@
 
 extern "C" {
 
+struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
+void fn_0002b8ec(bv_u320_u324_u328_s12, void*, int);
 int fn_00032f00(u32);
+void fn_001b6b38(int);
+void fn_0020dddc(int);
+void fn_002ae48c(int);
 void fn_01056574(void*);
 
 struct unk_00be84a4_a0 {
@@ -14,6 +19,37 @@ extern char g_00be84a4_0[];
 void fn_00be84a4(unk_00be84a4_a0* a0) {
     a0->f_0 = (void*)(g_00be84a4_0);
     fn_01056574((void*)(a0));
+}
+
+struct unk_00be84e0_a3 {
+    virtual void vf0(void);
+};
+void fn_00be84e0(void* a0, bv_u320_u324_u328_s12 a1, unk_00be84e0_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00be85a0_a3 {
+    virtual void vf0(void);
+};
+void fn_00be85a0(void* a0, bv_u320_u324_u328_s12 a1, unk_00be85a0_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+void fn_00be86e4(void* a0, bv_u320_u324_u328_s12 a1, int a3) throw() {
+    fn_0020dddc((int)(a3));
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+void fn_00be878c(void* a0, bv_u320_u324_u328_s12 a1, int a3) throw() {
+    fn_002ae48c((int)(a3));
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+void fn_00be8834(void* a0, bv_u320_u324_u328_s12 a1, int a3) throw() {
+    fn_001b6b38((int)(a3));
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
 }
 
 struct unk_00be88dc_a0_0;

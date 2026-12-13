@@ -4,7 +4,15 @@
 
 extern "C" {
 
+struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
+void fn_0002b8ec(bv_u320_u324_u328_s12, void*, int);
 void fn_005f2230(int, int, int, int);
+void fn_005f4b40(int);
+
+void fn_00c3d514(void* a0, bv_u320_u324_u328_s12 a1, int a3) throw() {
+    fn_005f4b40((int)(a3));
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
 
 void fn_00c3d5bc(int a0, int a1, int a2) {
     fn_005f2230((int)(a0), (int)(a1), (int)(a2), (int)(0));

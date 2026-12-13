@@ -9,6 +9,19 @@ int fn_00a3ef44(int, int);
 void fn_00a40024(void*, int);
 static int __attribute__((noinline)) stub_00a4d800(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
+extern char g_00a4d800_0[];
+void* fn_00a4d800(int a0) {
+    int t0;
+    int v0;
+    if ((int)(FIELD(u32, g_00a4d800_0, 0)) != (int)(0)) {
+        t0 = ((int (*)(u32, u16, int, int))(FIELD(void*, FIELD(u32, g_00a4d800_0, 0), 60)))((u32)((u32)(a0) & 0x3fffffff), (u16)((u16)-1), (int)(0), (int)(0));
+        v0 = (int)(t0);
+    } else {
+        v0 = (int)(0);
+    }
+    return (void*)(v0);
+}
+
 u32 fn_00a4d86c(int a0) {
     int t0;
     t0 = stub_00a4d800((int)(a0));

@@ -4,6 +4,47 @@
 
 extern "C" {
 
+static void __attribute__((noinline)) stub_00969ba4(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_0096aa3c(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_0096aa7c(void* p0, u32 p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+void* fn_00bccc50(void*, int, int);
+void* fn_00bccc90(void*, void*);
+int fn_00bccca0(void*, void*);
+void fn_00bcccb0(void*, void*);
+
+struct unk_00969d90_a0 {
+    char pad_0[4];
+    u8 f_4;
+    char pad_5[1023];
+    u8 f_404;
+    char pad_405[67];
+    void* f_448;
+};
+extern char g_00969d90_0[];
+int fn_00969d90(unk_00969d90_a0* a0, void* a1) {
+    void* t1;
+    int t2;
+    void* t3;
+    int v11;
+    void* v12;
+    a0->f_448 = (void*)(a1);
+    if ((int)(a1) != (int)(0)) {
+        fn_00bcccb0((void*)((&a0->f_404)), (void*)(g_00969d90_0));
+        t1 = fn_00bccc90((void*)(a1), (void*)(-1));
+        t2 = fn_00bccca0((void*)((&a0->f_404)), (void*)(t1));
+        v11 = (int)(0);
+        v12 = (void*)((&a0->f_4));
+        while ((FIELD(u32, v12, 8) = (u32)(0), FIELD(void*, v12, 0) = (void*)((&a0->f_404)), t3 = fn_00bccc50((void*)((&a0->f_404)), (int)(32), (int)(3)), FIELD(u32, v12, 4) = (u32)(t3), (int)(t3) != (int)(0))) {
+            stub_00969ba4((void*)(t3));
+            if ((int)(v11) == (int)(63)) {
+                return (int)(1);
+            }
+            v11 = (int)(v11 + 1);
+            v12 = (void*)((char*)v12 + 16);
+        }
+    }
+    return (int)(0);
+}
 
 struct unk_0096a9d8_a0 {
     char pad_0[8];
@@ -12,6 +53,20 @@ struct unk_0096a9d8_a0 {
 int fn_0096a9d8(unk_0096a9d8_a0* a0, int a1) {
     a0->f_8 = (u32)(a1);
     return (int)(1);
+}
+
+struct unk_0096aad8_a0 {
+    char pad_0[12];
+    u32 f_c;
+};
+u32 fn_0096aad8(unk_0096aad8_a0* a0) {
+    int t0;
+    int t1;
+    t0 = stub_0096aa3c((void*)(a0));
+    while ((t1 = stub_0096aa7c((void*)(a0), (u32)(a0->f_c)), (int)((u32)(t1) & 0xff) == (int)(0))) {
+        stub_0096aa3c((void*)(a0));
+    }
+    return (u32)(a0->f_c);
 }
 
 }

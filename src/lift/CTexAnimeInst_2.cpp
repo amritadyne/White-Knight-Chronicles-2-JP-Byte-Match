@@ -4,8 +4,11 @@
 
 extern "C" {
 
+struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
+void fn_0002b8ec(bv_u320_u324_u328_s12, void*, int);
 int fn_00032f00(u32);
 void fn_00032ff0(void*);
+void fn_001c2300(int);
 void fn_01056574(void*);
 
 struct unk_00bebba0_a0 {
@@ -25,6 +28,11 @@ extern char g_00bebbe4_0[];
 void fn_00bebbe4(unk_00bebbe4_a0* a0) {
     a0->f_0 = (void*)(g_00bebbe4_0);
     fn_00032ff0((void*)(a0));
+}
+
+void fn_00bebc14(void* a0, bv_u320_u324_u328_s12 a1, int a3) throw() {
+    fn_001c2300((int)(a3));
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
 }
 
 struct unk_00bebcbc_a0_0;

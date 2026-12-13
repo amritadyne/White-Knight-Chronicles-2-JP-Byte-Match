@@ -4,6 +4,14 @@
 
 extern "C" {
 
+struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
+void fn_0002b8ec(bv_u320_u324_u328_s12, void*, int);
+void fn_001a4400(int);
+
+void fn_00beb800(void* a0, bv_u320_u324_u328_s12 a1, int a3) throw() {
+    fn_001a4400((int)(a3));
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
 
 struct unk_00beb8d8_a0 {
     u32 f_0;
@@ -52,6 +60,14 @@ struct unk_00beba4c_a0 {
 };
 int fn_00beba4c(unk_00beba4c_a0* a0) {
     return (int)((int)((u32)(__builtin_abs((int)(a0->f_0)) + -1) >> 31));
+}
+
+struct unk_00beba6c_a3 {
+    virtual void vf0(void);
+};
+void fn_00beba6c(void* a0, bv_u320_u324_u328_s12 a1, unk_00beba6c_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
 }
 
 }

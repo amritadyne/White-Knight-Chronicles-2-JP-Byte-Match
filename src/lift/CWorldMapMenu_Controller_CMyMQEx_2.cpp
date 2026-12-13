@@ -4,7 +4,76 @@
 
 extern "C" {
 
+struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
+void fn_0002b8ec_2(bv_u320_u324_u328_s12, int, int);
+void fn_0002b8ec(bv_u320_u324_u328_s12, void*, int);
+void fn_00820ed0(int);
 void fn_00c426b8(int, int);
+
+struct unk_00c41eec_a3 {
+    virtual void vf0(void);
+};
+void fn_00c41eec(void* a0, bv_u320_u324_u328_s12 a1, unk_00c41eec_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c41fac_a3 {
+    virtual void vf0(void);
+};
+void fn_00c41fac(void* a0, bv_u320_u324_u328_s12 a1, unk_00c41fac_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c4206c_a3 {
+    virtual void vf0(void);
+};
+void fn_00c4206c(void* a0, bv_u320_u324_u328_s12 a1, unk_00c4206c_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c4212c_a3 {
+    virtual void vf0(void);
+};
+void fn_00c4212c(void* a0, bv_u320_u324_u328_s12 a1, unk_00c4212c_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c421ec_a3 {
+    virtual void vf0(void);
+};
+void fn_00c421ec(void* a0, bv_u320_u324_u328_s12 a1, unk_00c421ec_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c422ac_a3 {
+    virtual void vf0(void);
+};
+void fn_00c422ac(void* a0, bv_u320_u324_u328_s12 a1, unk_00c422ac_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c4236c_a3 {
+    virtual void vf0(void);
+};
+void fn_00c4236c(void* a0, bv_u320_u324_u328_s12 a1, unk_00c4236c_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+void fn_00c4242c(void* a0, bv_u320_u324_u328_s12 a1, int a3) throw() {
+    fn_00820ed0((int)(a3));
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+void fn_00c42640(int a0, bv_u320_u324_u328_s12 a1) throw() {
+    fn_0002b8ec_2((bv_u320_u324_u328_s12)(a1), (int)(a0), (int)(0));
+}
 
 void fn_00c4272c(int a0) {
     fn_00c426b8((int)(a0), (int)(0));

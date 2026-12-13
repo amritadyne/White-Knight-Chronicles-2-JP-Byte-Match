@@ -4,7 +4,13 @@
 
 extern "C" {
 
+struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
+void fn_0002b8ec(bv_u320_u324_u328_s12, int, int);
 int fn_00032f00(u32);
+
+void fn_00bec780(int a0, bv_u320_u324_u328_s12 a1) throw() {
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (int)(a0), (int)(0));
+}
 
 struct unk_00bed130_a0_0;
 struct unk_00bed130_a0_0 {

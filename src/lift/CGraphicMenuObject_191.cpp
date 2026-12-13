@@ -4,6 +4,8 @@
 
 extern "C" {
 
+struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
+void fn_0002b8ec(bv_u320_u324_u328_s12, void*, int);
 void fn_01056574(void*);
 
 struct unk_00c3b53c_a0 {
@@ -13,6 +15,334 @@ extern char g_00c3b53c_0[];
 void fn_00c3b53c(unk_00c3b53c_a0* a0) {
     a0->f_0 = (void*)(g_00c3b53c_0);
     fn_01056574((void*)(a0));
+}
+
+struct unk_00c3b578_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3b578(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3b578_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3b638_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3b638(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3b638_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3b6f8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3b6f8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3b6f8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3b7b8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3b7b8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3b7b8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3b878_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3b878(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3b878_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3b938_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3b938(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3b938_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3b9f8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3b9f8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3b9f8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3bab8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3bab8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3bab8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3bb78_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3bb78(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3bb78_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3bc38_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3bc38(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3bc38_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3bcf8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3bcf8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3bcf8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3bdb8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3bdb8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3bdb8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3be78_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3be78(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3be78_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3bf38_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3bf38(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3bf38_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3bff8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3bff8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3bff8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3c0b8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3c0b8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3c0b8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3c178_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3c178(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3c178_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3c238_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3c238(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3c238_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3c2f8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3c2f8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3c2f8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3c3b8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3c3b8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3c3b8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3c478_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3c478(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3c478_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3c538_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3c538(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3c538_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3c5f8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3c5f8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3c5f8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3c6b8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3c6b8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3c6b8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3c778_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3c778(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3c778_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3c838_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3c838(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3c838_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3c8f8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3c8f8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3c8f8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3c9b8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3c9b8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3c9b8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3ca78_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3ca78(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3ca78_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3cb38_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3cb38(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3cb38_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3cbf8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3cbf8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3cbf8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3ccb8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3ccb8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3ccb8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3cd78_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3cd78(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3cd78_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3ce38_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3ce38(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3ce38_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3cef8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3cef8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3cef8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3cfb8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3cfb8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3cfb8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3d078_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3d078(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3d078_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3d138_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3d138(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3d138_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3d1f8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3d1f8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3d1f8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3d2b8_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3d2b8(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3d2b8_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00c3d378_a3 {
+    virtual void vf0(void);
+};
+void fn_00c3d378(void* a0, bv_u320_u324_u328_s12 a1, unk_00c3d378_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
 }
 
 }

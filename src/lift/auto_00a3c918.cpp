@@ -6,6 +6,34 @@ extern "C" {
 
 static int __attribute__((noinline)) stub_00a3ca28(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
+extern char g_00a3c918_0[];
+void* fn_00a3c918(int a0) {
+    void* t0;
+    t0 = ((void* (*)(void))(FIELD(void*, FIELD(u32, g_00a3c918_0, 0), 52)))();
+    return (void*)(t0);
+}
+
+extern char g_00a3c95c_0[];
+void* fn_00a3c95c(int a0) {
+    void* t0;
+    t0 = ((void* (*)(void))(FIELD(void*, FIELD(u32, g_00a3c95c_0, 0), 56)))();
+    return (void*)(t0);
+}
+
+extern char g_00a3c9a0_0[];
+void* fn_00a3c9a0(int a0) {
+    void* t0;
+    t0 = ((void* (*)(void))(FIELD(void*, FIELD(u32, g_00a3c9a0_0, 0), 60)))();
+    return (void*)(t0);
+}
+
+extern char g_00a3c9e4_0[];
+void* fn_00a3c9e4(int a0) {
+    void* t0;
+    t0 = ((void* (*)(void))(FIELD(void*, FIELD(u32, g_00a3c9e4_0, 0), 68)))();
+    return (void*)(t0);
+}
+
 struct unk_00a3cb30_a0 {
     char pad_0[28];
     u32 f_1c;
@@ -25,6 +53,11 @@ u32 fn_00a3cb30(unk_00a3cb30_a0* a0, unk_00a3cb30_a1* a1) {
         v0 = (int)(2);
     }
     return (u32)((u32)(v0) & 0x2);
+}
+
+extern char g_00a3cdec_0[];
+void fn_00a3cdec(int a0) {
+    ((void (*)(void))(FIELD(void*, FIELD(u32, g_00a3cdec_0, 0), 80)))();
 }
 
 }

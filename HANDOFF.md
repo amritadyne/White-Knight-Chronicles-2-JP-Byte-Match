@@ -25,19 +25,23 @@ tools.
 
 ## Current state
 
+- Cloud session, 2026-12-13 (late night): job 4 cycled. `tools/lift.py`
+  is now the measured `tools/research/lift_job4.py` (by-value structs,
+  while loops with called tests, float bits, function-pointer tables,
+  global function pointers, ctr clamps, trailing base-address arguments
+  dropped; the copy is removed). Unpruned lift 24,554; permute.py on the
+  695 near-misses whose lifted text changed (`WKC2_PERM_ADDRS`): 20;
+  classgen 845; final 23,984 -> 24,588 (+604), nothing lost.
+  `build/difftexts.py` is not in git: split two src/lift trees at
+  `\n}\n`, key each piece by its `fn_` definition, list the addresses
+  whose piece differs.
 - Cloud session, 2026-12-13 (night): a lifter round on loops, parameters
   and the stack (below, "Lifter round (job 3)"), plus `permute.counted_records`.
   Unpruned lift 23,931; permute.py on the 1,777 functions whose lifted text
   changed: 33 of 1,594; `WKC2_PERM_ONLY=counted_records` on all near-misses:
   13; classgen 845; final 23,853 -> 23,984 (+131). Lost: fn_00aae860 (one
   function; not investigated).
-  NEXT, measured but not cycled: `tools/research/lift_job4.py` is
-  tools/lift.py plus the changes under "Lifter round (job 4)" below. Install
-  it as tools/lift.py and run the full cycle (permute only the functions
-  whose lifted text changed: `build/difftexts.py`-style, then
-  `WKC2_PERM_ADDRS=file`). It changed no matching function's text. The
-  direct matches measured: about 600 (469 by-value structs, 97 of near-miss
-  group 1, 9 + 4 function pointers, 6 while tests, 3 float bits).
+  (Job 4, below, was cycled in the next session: +604.)
   `tools/research/measure_job4.py PATTERN OUTDIR` measures a lifter copy (a
   directory with tools/, and orig, config, include linked in) on the
   failures of one reason (FAILS=a `lift.py --why`-style list).
@@ -238,7 +242,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **23,984 of 51,929 functions** (7.61% of code, 834 of 4,662
+- Matched: **24,588 of 51,929 functions** (8.17% of code, 865 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

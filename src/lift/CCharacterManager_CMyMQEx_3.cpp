@@ -4,7 +4,31 @@
 
 extern "C" {
 
+struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
+void fn_0002b8ec(bv_u320_u324_u328_s12, void*, int);
 int fn_00032f00(u32);
+void fn_002aad98(int);
+
+struct unk_00be8b00_a3 {
+    virtual void vf0(void);
+};
+void fn_00be8b00(void* a0, bv_u320_u324_u328_s12 a1, unk_00be8b00_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+struct unk_00be8bc0_a3 {
+    virtual void vf0(void);
+};
+void fn_00be8bc0(void* a0, bv_u320_u324_u328_s12 a1, unk_00be8bc0_a3* a3) throw() {
+    a3->vf0();
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
+
+void fn_00be8c80(void* a0, bv_u320_u324_u328_s12 a1, int a3) throw() {
+    fn_002aad98((int)(a3));
+    fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (void*)(a0), (int)(0));
+}
 
 struct unk_00be8d28_a0_0;
 struct unk_00be8d28_a0_0 {

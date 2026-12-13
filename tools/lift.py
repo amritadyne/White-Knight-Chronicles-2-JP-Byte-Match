@@ -331,6 +331,9 @@ class Lifter:
         self.static = {}                  # callees called without a TOC slot: static in this file
         self.pclob = set()
         self.homes = set()                # parameter registers stored to their home slots
+        self.byval = byval_groups(words)  # first register -> registers of a struct passed by value
+        self.byval_of = {r: k for k, n in self.byval.items() for r in range(k, k + n)}
+        self.bv_fields = {}               # struct passed by value: first register -> {offset: type}
         self.gpr = _Regs({r: None for r in range(32)})
         self.gpr.owner = self
         self.fpr = {r: None for r in range(32)}
@@ -578,6 +581,8 @@ class Lifter:
         return v
 
     def field(self, ctype, base, d):
+        if base.ctype == 'redzone':
+            raise Fail('red zone access')
         # An access through a member's address is an access to the containing
         # object at the summed offset.
         if getattr(base, 'flat', None) is not None:
@@ -597,6 +602,18 @@ class Lifter:
             off = d - LOCALS
             if off < 0:
                 raise Fail('frame access in the linkage area')
+            if self.byval and d >= (self.frame_size() or 0) + 48:   # a struct passed by value
+                j = 3 + (d - (self.frame_size() or 0) - 48) // 8
+                k = self.byval_of.get(j)
+                if k is None:
+                    raise Fail('parameter home slot')
+                self.param(k + self.byval[k] - 1)
+                self.read_args.add(k)
+                off = d - (self.frame_size() or 0) - 48 - 8 * (k - 3)
+                fields = self.bv_fields.setdefault(k, {})
+                if fields.setdefault(off, ctype) != ctype:
+                    raise Fail('struct by value field with two types')
+                return Value(f'a{k - 3}.f_{off:x}', ctype)
             if self.homes and d >= (self.frame_size() or 0):
                 raise Fail('parameter home slot')                    # a struct passed by value
             self.local_refs += 1
@@ -1315,7 +1332,9 @@ class Lifter:
             self.stmts = []
             for i in range(test, latch):
                 self.step(self.words[i], i)
-            if self.stmts:
+            pre = self.stmts
+            if any(not isinstance(x, (str, dict)) or isinstance(x, str) and ('return' in x or '{' in x)
+                   for x in pre):
                 raise Fail('loop test with side effects')
             cond = self.branch_condition(last)
             self.stmts = body
@@ -1330,7 +1349,7 @@ class Lifter:
             self.loop_vars.pop()
             self.in_loop.pop()
             self.stmts = outer
-            self.stmts.append(['while', cond, body])
+            self.stmts.append(['while', cond, body] + ([pre] if pre else []))   # pre: the test's statements
             for r in written:
                 self.gpr[r] = carried.get(r)
             self.ended = False
@@ -1659,7 +1678,8 @@ class Lifter:
                 return
             frame = self.frame_size() or 0
             self.local64()
-            if w & 3 == 0 and 3 <= rt <= 10 and d == frame + 48 + 8 * (rt - 3) and self.gpr[rt] is None:
+            if w & 3 == 0 and 3 <= rt <= 10 and d == frame + 48 + 8 * (rt - 3) and (
+                    self.gpr[rt] is None or rt in self.byval_of and self.gpr[rt] is self.args.get(rt)):
                 self.homes.add(rt)                                   # a parameter stored to its home slot
                 return
             if w & 3 == 0 and (rt in (0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)) and d < frame \
@@ -1679,6 +1699,9 @@ class Lifter:
                 return
             if d in self.local64() and d not in self.slots and (rt == 0 or 3 <= rt <= 12):
                 self.set(rt, self.field('u64', Value('/*frame*/', 'frame'), d))   # a 64-bit local
+                return
+            if self.byval and (rt == 0 or 3 <= rt <= 12) and d >= (self.frame_size() or 0) + 48:
+                self.set(rt, self.field('u64', Value('/*frame*/', 'frame'), d))   # a struct passed by value
                 return
             if rt == 0 or rt >= 14:
                 return
@@ -1706,13 +1729,28 @@ class Lifter:
             # above this function's frame (lwz r3,116(r1) in a leaf is the
             # ninth: fn_00b78d00). Read as a local, it lost the argument.
             off = d - (self.frame_size() or 0) - 48
-            if off >= 0 and off % 8 == 4 and (off >= 64 or 3 + off // 8 in self.homes):
+            if off >= 0 and off % 8 == 4 and (off >= 64 or 3 + off // 8 in self.homes) \
+                    and 3 + off // 8 not in self.byval_of:
                 j = 3 + off // 8                                     # (or a parameter's own home slot)
                 self.param(j)
                 self.read_args.add(j)
                 self.set(rt, self.args[j])
                 self.fresh.discard(rt)          # r3 as a base register, not a result
                 return
+        # A float's bits read as a word, or a word's as a float, through the
+        # red zone (stfs; lwz / stw; lfs): a union (fn_0006e634).
+        if op == 52 and ra == 1 and d < 0 and (self.fpr.get(rt) is not None or 1 <= rt <= 13):
+            self.slots[d] = ('fbits', self.freg(rt))
+            return
+        if op == 36 and ra == 1 and d < 0 and d not in self.slots and (self.gpr[rt] is not None or 3 <= rt <= 10):
+            self.slots[d] = ('ibits', self.reg(rt))
+            return
+        if op == 32 and ra == 1 and d < 0 and self.slots.get(d, (None,))[0] == 'fbits':
+            self.set(rt, Value(f'({{ union {{ float f; u32 u; }} _u; _u.f = ({self.slots[d][1].text}); _u.u; }})', 'u32'))
+            return
+        if op == 48 and ra == 1 and d < 0 and self.slots.get(d, (None,))[0] == 'ibits':
+            self.fpr[rt] = Value(f'({{ union {{ u32 u; float f; }} _u; _u.u = ({self.slots[d][1].text}); _u.f; }})', 'float')
+            return
         if op == 32 and ra == 1 and self.slots.get(d, (None,))[0] == 'fctiw':       # lwz after fctiwz/stfiwx
             v = Value(f'(int)({self.slots[d][1].text})', 'int')
             v.conv = True
@@ -1779,6 +1817,9 @@ class Lifter:
             base = self.reg(ra)
             if base.vt is None and d == 4:
                 self.fp_desc = base                                  # a function pointer's descriptor
+                return
+            if base.vt is not None and base.vt[0] == 'vptr' and d == 4:
+                self.fp_desc = base          # a word 0 taken for a vtable pointer: a function pointer (fn_00bc2c78)
                 return
             v = self.field('u32', base, d)
             if v.vt is None or v.vt[0] != 'toc':
@@ -2397,10 +2438,62 @@ class Lifter:
                             bank[k] = held
         return held_of
 
+    def byval_type(self, k):
+        """The struct type of the by-value parameter in registers k...: its
+        fields as read; the name says the layout (callees declared with it
+        share it). Its size: the fields', at least past the last register's
+        first word."""
+        pos, members, name = 0, [], 'bv'
+        for off, t in sorted(self.bv_fields.get(k, {}).items()):
+            if off < pos or off % SIZES.get(t, 4):
+                raise Fail('struct by value layout')
+            if off > pos:
+                members.append(f'char pad_{pos:x}[{off - pos}];')
+            members.append(f'{CTYPES.get(t, t)} f_{off:x};')
+            name += f'_{t.replace("*", "p")}{off:x}'
+            pos = off + SIZES.get(t, 4)
+        size = max((pos + 3) // 4 * 4, 8 * (self.byval[k] - 1) + 4)
+        if pos < size:
+            members.append(f'char pad_{pos:x}[{size - pos}];')
+        name += f'_s{size}'
+        CTYPES.setdefault(name, name)
+        return name, f'struct {name} {{ {" ".join(members)} }};'
+
+    def forward_byval(self, args):
+        """A by-value struct parameter passed on whole: GCC copies its fields
+        to a temporary (stw), loads the first doubleword (ld) and builds the
+        rest; the lifter saw the copy as stores to a local. Replace those
+        arguments by the parameter and drop the copy."""
+        for i, v in enumerate(args):
+            m = re.fullmatch(r'FIELD\(u64, &l, (\d+)\)', v.text if v is not None else '')
+            if not m:
+                continue
+            base = int(m.group(1))
+            for k, n in self.byval.items():
+                fields = self.bv_fields.get(k, {})
+                if not fields:
+                    continue
+                want = {f'FIELD({CTYPES.get(t, t)}, &l, {base + off}) = ({CTYPES.get(t, t)})(a{k - 3}.f_{off:x});'
+                        for off, t in fields.items()}
+                want |= {f'FIELD(void*, &l, {base + off}) = (void*)(a{k - 3}.f_{off:x});'
+                         for off, t in fields.items() if t == 'u32'}
+                found = [st for st in self.stmts if isinstance(st, str) and st in want]
+                offs = {int(re.search(r'&l, (\d+)', st).group(1)) - base for st in found}
+                if offs != set(fields) or i + n > len(args):
+                    continue
+                self.stmts = [st for st in self.stmts if not (isinstance(st, str) and st in want)]
+                self.local_refs -= len(found) + 1
+                name, _ = self.byval_type(k)
+                args[i:i + n] = [Value(f'a{k - 3}', name)]
+                return args
+        return args
+
     def call(self, target, local=False):
         self.hold_loads()
         nargs, nfargs, complete = self.arity(target)
         args = self.gather_args(3, nargs, complete, nfargs)
+        if self.byval:
+            args = self.forward_byval(args)
         k = 2
         while k in self.vfresh:                                      # vector arguments: v2, v3, ...
             args.append(self.vr[k])
@@ -2515,9 +2608,16 @@ class Lifter:
     def vcall(self):
         c = self.ctr
         fp = getattr(self, 'fp_desc', None)
+        if c is not None and c.vt is not None and fp is not None and fp.vt is not None and fp.vt[0] == 'vptr' \
+                and c.vt[0] == 'slot' and c.vt[1] is fp.vt[1] and c.vt[2] == 0:
+            fp = Value(fp.text, 'ptr')
+            c = Value(c.text, c.ctype, vt=('vptr', fp))
         if c is not None and c.vt is not None and c.vt[0] == 'vptr' and fp is not None and c.vt[1] is fp:
             # A call through a function pointer: word 0 of its descriptor.
             args = self.gather_args(3)
+            while args and args[-1] is not None and len(args[-1].text) > 2 and args[-1].text in fp.text \
+                    and args[-1].ctype in ('addr', 'gaddr', 'ptr'):
+                args.pop()           # the address the pointer was read from, left in a register (fn_00a685a8)
             info = {'used': False, 'type': 'int', 'target': None, 'args': args, 'temp': f't{len(self.calls)}',
                     'local': False, 'fptr': fp}
             self.fp_desc = None
@@ -2526,11 +2626,23 @@ class Lifter:
                 raise Fail('indirect call that is not a virtual call')
             obj, slot = c.vt[1], c.vt[2]
             this = self.reg(3)
+            r4 = self.gpr[4]
+            if this is not obj and this.text != obj.text and r4 is not None and (r4 is obj or r4.text == obj.text):
+                raise Fail('this is not the object whose vtable was read')      # (a struct returned: sret)
             if this is not obj and this.text != obj.text:
-                raise Fail('this is not the object whose vtable was read')
-            args = [this] + self.gather_args(4)
-            info = {'used': False, 'type': 'int', 'target': None, 'args': args, 'temp': f't{len(self.calls)}',
-                    'local': False, 'virtual': (obj, slot)}
+                # Not a method: a table of function pointers reached through
+                # the object's first word (fn_00a3cdec).
+                fp = Value(f'FIELD(void*, FIELD(u32, {obj.text}, 0), {4 * slot})', 'ptr')
+                args = self.gather_args(3)
+                info = {'used': False, 'type': 'int', 'target': None, 'args': args, 'temp': f't{len(self.calls)}',
+                        'local': False, 'fptr': fp}
+            else:
+                args = [this] + self.gather_args(4)
+                while len(args) > 1 and args[-1] is not None and len(args[-1].text) > 2 \
+                        and args[-1].text in obj.text and args[-1].ctype in ('addr', 'gaddr', 'ptr'):
+                    args.pop()       # the address the object was read from, left in a register
+                info = {'used': False, 'type': 'int', 'target': None, 'args': args, 'temp': f't{len(self.calls)}',
+                        'local': False, 'virtual': (obj, slot)}
         held_of = self.hold_loads(keep=[info['virtual'][0]] if info.get('virtual') else [info['fptr']])
         info['args'] = [held_of.get(id(a), a) for a in info['args']]
         self.calls[len(self.calls)] = info
@@ -2665,7 +2777,10 @@ class Lifter:
                                       f'return {r["vvalue"].text};' if vvalued else
                                       f'return ({ret_type})({r["fvalue"].text});' if fvalued else 'return;'))
                 elif isinstance(st, list) and st[0] == 'while':
-                    out.append(pad + f'while ({st[1]}) {{')
+                    cond = st[1]
+                    if len(st) > 3:                      # while ((t0 = f(x)), t0 != 0)
+                        cond = '(' + ', '.join(x.strip().rstrip(';') for x in lines(st[3], 0)) + ', ' + cond + ')'
+                    out.append(pad + f'while ({cond}) {{')
                     out += lines(st[2], indent + 1)
                     out.append(pad + '}')
                 elif isinstance(st, list) and st[0] == 'switch':
@@ -2717,6 +2832,14 @@ class Lifter:
             structs.append(decl)
         for k in sorted(self.args):
             tag = f'unk_{self.address:08x}_{self.args[k].text}'
+            if k in self.byval_of:                  # a struct passed by value, read through its address
+                if k in self.byval:
+                    if (k,) in self.layouts:
+                        raise Fail('struct by value used as a pointer')
+                    name, decl = self.byval_type(k)
+                    structs.append(decl)
+                    params.append(f'{name} {self.args[k].text}')
+                continue
             if tag in self.vclasses:
                 decl = class_decl(tag, self.vclasses.pop(tag), self.layouts.get((k,), {}), self.pointer_fields((k,)))
                 if decl is None:
@@ -2784,7 +2907,7 @@ def drop_loop_guards(stmts):
         elif isinstance(st, list) and st[0] in ('for', 'do'):
             st = [st[0], drop_loop_guards(st[1])] + st[2:]
         elif isinstance(st, list) and st[0] == 'while':
-            st = ['while', st[1], drop_loop_guards(st[2])]
+            st = ['while', st[1], drop_loop_guards(st[2])] + st[3:]
         elif isinstance(st, list) and st[0] == 'switch':
             st = ['switch', st[1], [(c, drop_loop_guards(b)) for c, b in st[2]], drop_loop_guards(st[3])]
         out.append(st)
@@ -2908,9 +3031,81 @@ def lift(address, words, arity):
         rw = rotated_loops(words)
         if rw is not None:
             return _lift_v(address, rw, arity)
+    if r is None and any(k.startswith('counted loop without mtctr') for k in probe):
+        uw = unclamped(words)
+        if uw is not None:
+            probe2 = Counter()
+            WHY = probe2
+            try:
+                r = _lift_v(address, uw, arity)
+            finally:
+                WHY = why
+            if r is not None:
+                return r
     if why is not None:
         why.update(probe)
     return r
+
+
+def unclamped(words):
+    """GCC counts a loop of n trips with CTR = max(n, 1): mtctr n; blt
+    crN,T ... T: li rX,1; mtctr rX; b back. The source has no such branch
+    (for (i = 0; i < n; i++) after n > 0): drop it, and T with it."""
+    w = list(words)
+    done = False
+    for i, x in enumerate(w):
+        if x >> 26 != 16 or x & 3:
+            continue
+        t = i + (s16(x & 0xFFFC) >> 2)
+        if not (0 <= t and t + 2 < len(w)):
+            continue
+        a, b, c = w[t], w[t + 1], w[t + 2]
+        if a & 0xFC1FFFFF != 0x38000001 or b & 0xFC1FFFFF != 0x7C0903A6 or (a >> 21) & 31 != (b >> 21) & 31:
+            continue                                  # li rX,1; mtctr rX
+        if c >> 26 != 18 or c & 3 or t + 2 + (branch_target(0, c) >> 2) != i + 1:
+            continue                                  # b back to after the blt
+        if not any(y & 0xFC1FFFFF == 0x7C0903A6 for y in w[max(0, i - 4):i]):
+            continue                                  # mtctr n just before
+        if w[t - 1] != 0x4E800020:                    # T must follow a blr: it becomes three
+            continue
+        w[i] = NOP
+        w[t:t + 3] = [0x4E800020] * 3
+        done = True
+    return w if done else None
+
+
+def byval_groups(words):
+    """Structs passed by value: parameter registers stored to their home
+    slots (std rN,frame+48+8*(N-3)(r1)) where the code reads the slots other
+    than as an int's low word (lwz at +4). {first register: registers}."""
+    frame = next((-s16(w & 0xFFFC) for w in words[:6] if w >> 26 == 62 and w & 3 == 1 and (w >> 16) & 31 == 1), None)
+    if frame is None:
+        return {}
+    homes, reads = set(), []
+    for w in words:
+        op, rt, ra = w >> 26, (w >> 21) & 31, (w >> 16) & 31
+        if ra != 1:
+            continue
+        d = s16(w & 0xFFFF) if op != 58 and op != 62 else s16(w & 0xFFFC)
+        if d < frame + 48:
+            continue
+        if op == 62 and w & 3 == 0 and 3 <= rt <= 10 and d == frame + 48 + 8 * (rt - 3):
+            homes.add(rt)
+        elif op in (32, 34, 40, 42, 48, 50, 58) and (op != 58 or w & 3 == 0):
+            reads.append((op, d - frame - 48))
+    if not homes or all(op == 32 and off % 8 == 4 for op, off in reads):
+        return {}
+    if any(3 + off // 8 not in homes for op, off in reads):
+        return {}
+    groups, k = {}, None
+    for r in range(3, 11):
+        if r in homes and k is not None and r == prev + 1:
+            groups[k] += 1
+        elif r in homes:
+            k = r
+            groups[k] = 1
+        prev = r if r in homes else -9
+    return groups
 
 
 def _branch_t(i, x):
@@ -3830,6 +4025,12 @@ def file_text(header, callees, keep):
     if any('BF64<' in code for _, _, code in keep):
         text.append('#include "wkc2_bf64.h"')     # only where used: see the header
     text += ['', 'extern "C" {', '']
+    bv = []                                       # structs passed by value: before the callees that take them
+    for _, decls, _ in keep:
+        bv += [d for d in decls if d.startswith('struct bv_') and d not in bv]
+    if bv:
+        keep = [(a, [d for d in decls if not d.startswith('struct bv_')], c) for a, decls, c in keep]
+        text += bv
     for target, (rtype, types, local) in sorted(callees.items(), key=lambda kv: (callee_address(kv[0]), str(kv[0]))):
         if not local:
             text.append(f'{rtype} {callee_name(target, False)}({", ".join(types) if types else "void"});')

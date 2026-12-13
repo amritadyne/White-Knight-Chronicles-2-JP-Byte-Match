@@ -124,6 +124,10 @@ void fn_0018a1a8(int a0) {
     fn_00bc2f30((int)(a0), (int)(0), (int)(320));
 }
 
+int fn_0018a29c(float f0) {
+    return (int)((int)((u32)(-(int)((u32)((u32)(({ union { float f; u32 u; } _u; _u.f = (f0); _u.u; })) & 0x7fffffff) ^ 0x7fc00000)) >> 31));
+}
+
 float fn_0018a2bc(float f0, float f1, float f2, float f3, float f4, float f5) {
     return (float)((((f3 - f2) * f4 + f2) - ((f1 - f0) * f4 + f0)) * f5 + ((f1 - f0) * f4 + f0));
 }

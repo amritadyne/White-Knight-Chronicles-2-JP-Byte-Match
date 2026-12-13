@@ -30,6 +30,27 @@ int fn_00a491f4(unk_00a491f4_a0* a0) {
     return (int)(0);
 }
 
+struct unk_00a49254_a0 {
+    char pad_0[68];
+    u32 f_44;
+    char pad_48[16];
+    u32 f_58;
+};
+struct unk_00a49254_a2 {
+    u8 f_0;
+    u8 f_1;
+    u8 f_2;
+    u8 f_3;
+    u8 f_4;
+};
+int fn_00a49254(unk_00a49254_a0* a0, int a1, unk_00a49254_a2* a2, void* a3) {
+    int t0;
+    if ((int)(a0->f_58) != (int)(0)) {
+        t0 = ((int (*)(u32, u8, u8, u8, u8, void*, void*))(a0->f_58))((u32)(a0->f_44), (u8)(a2->f_0), (u8)(a2->f_1), (u8)(a2->f_2), (u8)(a2->f_3), (void*)((char*)a3 + -4), (void*)((&a2->f_4)));
+    }
+    return (int)(0);
+}
+
 struct unk_00a49414_gm2778;
 struct unk_00a49414_gm2778 {
     char pad_0[140];
