@@ -3015,6 +3015,32 @@ def typed_results(code, callees):
         out.append((text, new))
     return out
 
+def u32_objects(code, callees):
+    """[(code, callees)] with an object parameter declared u32 and cast at
+    each use: the original zero-extends it on entry (clrldi r3,r3,32
+    before a virtual call through it, fn_00f45ad8). Each such parameter
+    alone, then all of them."""
+    m = re.match(r'^(.*?\w+\()(.*?)(\)(?: throw\(\))? \{)$', code.split('\n', 1)[0])
+    if not m or not m.group(2) or m.group(2) == 'void':
+        return []
+    params = [s.strip() for s in m.group(2).split(',')]
+    first, body = code.split('\n', 1)
+    found = []
+    for k, s in enumerate(params):
+        pm = re.fullmatch(r'(unk_[0-9a-f]{8}_a\d+)\* (a\d+)', s)
+        if pm and re.search(rf'\b{pm.group(2)}->', body):
+            found.append(k)
+    sets = [[k] for k in found] + ([found] if len(found) > 1 else [])
+    out = []
+    for sel in sets:
+        ps, text = list(params), body
+        for k in sel:
+            ty, name = params[k].rsplit(' ', 1)
+            ps[k] = f'u32 {name}'
+            text = re.sub(rf'\b{name}->', f'(({ty})({name}))->', text)
+        out.append(('\n'.join([m.group(1) + ', '.join(ps) + m.group(3), text]), callees))
+    return out[:4]
+
 def wide_returns(code, callees):
     """[(code, callees)] with an int function whose result comes from a
     call declared long long, together with the callee and the variables on

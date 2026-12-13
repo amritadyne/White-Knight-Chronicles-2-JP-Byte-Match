@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **23,445 of 51,929 functions** (7.31% of code, 820 of 4,662
+- Matched: **23,601 of 51,929 functions** (7.38% of code, 824 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -43,8 +43,8 @@ tools.
   - `tools/port_usa.py`: 29 (`src/usa/`, `config/symbols_usa.txt`; it only
     adds what nothing else matched, so the number falls as the lifter gains).
 - Cloud session, 2026-12-13 (Linux, 4 cores, compiler native;
-  22,508 -> 22,607 -> 22,907 -> 23,044 -> 23,158 -> 23,195 -> 23,445, nothing lost; permute.py 733
-  more in eight `WKC2_PERM_ONLY` cycles, 92 functions matched by hand in
+  22,508 -> 22,607 -> 22,907 -> 23,044 -> 23,158 -> 23,195 -> 23,445 -> 23,601, nothing lost; permute.py 889
+  more in nine `WKC2_PERM_ONLY` cycles, 92 functions matched by hand in
   `src/game/`):
   - `permute.py` forms: `hoist_args` (a call argument that only reads
     memory read into a variable one statement earlier or at the start of
@@ -165,6 +165,12 @@ tools.
       later and sets up the arguments in another order (`clrldi r3` after
       `clrldi r5`, fn_00317a44 and a family of about 50 in 0031xxxx and
       0032xxxx);
+    - `u32_objects` (156): an object parameter declared `u32` and cast
+      at each use (`((unk_..._a0*)(a0))->vf0()`): the original
+      zero-extends it on entry (`clrldi r3,r3,32` before the call through
+      it, fn_00f45ad8; delta group "ours lacks rldicl"). The same idea
+      on members (a u32 member used as an object declared a class
+      pointer) and on virtual results matched nothing;
     - `pointer_params` (8): a callee called twice whose parameter gets an
       int parameter in one call and a pointer parameter in the other
       declared `void*`, with the int parameters passed only there
