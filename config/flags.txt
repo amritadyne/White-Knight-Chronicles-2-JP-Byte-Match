@@ -283,3 +283,7 @@ src/game/flags/fn_0040ddd0.cpp -O2 -fno-reorder-blocks -fno-tree-pre
 src/game/flags/fn_00606d9c.cpp -O2 -fno-tree-ter -fno-reorder-blocks
 src/game/flags/fn_00611bdc.cpp -O2 -fno-strict-aliasing -fno-tree-ter
 src/game/flags/fn_00a7b310.cpp -O2 -fno-schedule-insns -fno-reorder-blocks
+src/game/flags/O2_fno_strict_aliasing_b30_btl_CBattleSharedMemory_2_0_00595bd8.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_b30_hkpKeyframedRigidMotion_0_00dfe6dc.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_b30_hkpStorageMeshShape.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_b30_hkpWorldObject.cpp -O2 -fno-strict-aliasing
