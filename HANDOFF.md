@@ -25,6 +25,25 @@ tools.
 
 ## Current state
 
+- Local session, 2026-12-13 (evening, 16 threads), 24,588 -> 24,760
+  (+172, nothing lost):
+  - Flag sweep (`tools/research/flag_sweep.py LOG OUTDIR`): every
+    near-miss of an unpruned lift compiled with 9 other flag sets. 170
+    match only with other flags (`-fno-strict-aliasing` 64,
+    `-fno-schedule-insns` 52, `-Os` 33, `-O1` 14, `-O3` 5, `-fno-ivopts`
+    1, `-fno-gcse` 1; `-O0` none, as the -O0 functions do not lift yet).
+    Each is its own file `src/game/flags/fn_<address>.cpp` with a line in
+    config/flags.txt. They are scattered (141 unit/flag pairs), so they
+    are most likely other flags standing in for an -O2 source form not
+    found yet: replace a file with an -O2 form when one is found, and the
+    `-fno-schedule-insns` and `-fno-strict-aliasing` groups are a lead on
+    what GCC 4.1 does differently (statement order before scheduling;
+    type-based alias analysis keeping a load or store in place).
+  - Deep permute: permute.py with its limits raised about 4x (MAX_WORDS
+    320, MAX_VARIANTS 5040, MAX_EXTRAS 600, MAX_COMPOSITES 160) on the
+    1,476 near-misses at 50%+: 278,273 new variants in 8 minutes, 2 match
+    (moved to src/game). The limits are not what holds the near-misses
+    back.
 - Cloud session, 2026-12-13 (late night): job 4 cycled. `tools/lift.py`
   is now the measured `tools/research/lift_job4.py` (by-value structs,
   while loops with called tests, float bits, function-pointer tables,
@@ -242,7 +261,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **24,588 of 51,929 functions** (8.17% of code, 865 of 4,662
+- Matched: **24,760 of 51,929 functions** (8.26% of code, 872 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

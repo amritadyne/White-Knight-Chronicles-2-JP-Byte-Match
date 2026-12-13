@@ -1,0 +1,17 @@
+#include "wkc2.h"
+
+extern "C" {
+
+static int __attribute__((noinline)) stub_006866ac(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+
+struct unk_006866c8_a1 {
+    u8 f_0;
+};
+int fn_006866c8(int a0, unk_006866c8_a1* a1) {
+    int t0;
+    t0 = stub_006866ac((int)(a0));
+    a1->f_0 = (u8)(t0);
+    return (int)(1);
+}
+
+}
