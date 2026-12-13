@@ -493,6 +493,69 @@ def hoist_loads(code):
     return ['\n'.join([lines[0]] + body[:k] + moved + rest + [lines[-1]])]
 
 
+CALL = re.compile(r'\b(?:fn|stub)_[0-9a-f]{8}\(')
+DECL = re.compile(r'\s+[\w ]+\*? \w+;')
+
+
+def _call_args(line):
+    """[(start, end)] of the top-level arguments of the first call in line."""
+    m = CALL.search(line)
+    if not m:
+        return []
+    close = _balanced(line, m.end() - 1)
+    if close is None:
+        return []
+    out, depth, start = [], 0, m.end()
+    for k in range(m.end(), close - 1):
+        depth += (line[k] == '(') - (line[k] == ')')
+        if line[k] == ',' and depth == 0:
+            out.append((start, k))
+            start = k + 1
+    out.append((start, close - 1))
+    return [(a + (line[a] == ' '), b) for a, b in out if b > a]
+
+
+def hoist_args(code):
+    """Call arguments that only read memory (a field or a global, no calls
+    and no locals) read into a variable before the call: one statement
+    earlier, and at the start of the body. GCC then schedules the load
+    before a preceding store to a local, as the original does
+    (fn_00143890: lwz r3 before stw r0 to the local, then clrldi)."""
+    lines = code.split('\n')
+    k = 1
+    while k < len(lines) - 1 and DECL.fullmatch(lines[k]):
+        k += 1                                           # declarations stay first
+    out, n = [], 0
+    for i in range(k, len(lines) - 1):
+        line = lines[i]
+        args = []
+        for a, b in _call_args(line):
+            arg = line[a:b]
+            m = re.fullmatch(r'\(([\w ]+\*?)\)\((.*)\)', arg)
+            inner = m.group(2) if m and _balanced(arg, len(m.group(1)) + 2) == len(arg) else arg
+            if ('->' in inner or 'g_' in inner or 'FIELD(' in inner) and not CALL.search(inner) \
+                    and not re.search(r'\b(?:l|v\d+|t\d+)\b', inner) and not re.fullmatch(r'\(?&[^()]*\)?', inner):
+                args.append((a, b, m.group(1) if m and inner is not arg else None, inner))
+        if not args:
+            continue
+        ind = re.match(r'\s*', line).group(0)
+        new, decls = line, []
+        for a, b, cast, inner in reversed(args):
+            name = f'h{n}'
+            n += 1
+            decls.insert(0, f'{ind}__typeof__({inner}) {name} = {inner};')
+            new = new[:a] + (f'({cast})({name})' if cast else name) + new[b:]
+        prev = i - 1
+        if prev >= k and re.match(r'\s*', lines[prev]).group(0) == ind and lines[prev].endswith(';'):
+            out.append('\n'.join(lines[:prev] + decls + [lines[prev], new] + lines[i + 1:]))
+        if ind == '    ' and i > k:
+            out.append('\n'.join(lines[:k] + decls + lines[k:i] + [new] + lines[i + 1:]))
+        out.append('\n'.join(lines[:i] + decls + [new] + lines[i + 1:]))
+        if len(out) >= 12:
+            break
+    return [v for v in dict.fromkeys(out) if v != code]
+
+
 def switch_types(code):
     """The code with a parameter it switches on declared u8, then u16: the
     original indexes the jump table with the byte or halfword (rlwinm
@@ -1353,6 +1416,8 @@ def _forms(item):
     passed = passed_results(code, calls)
     if passed is not None:
         forms.append((decls, passed[0], passed[1]))
+    # Call arguments read into variables first (hoist_args).
+    forms += [(decls, v, calls) for v in hoist_args(code)]
     forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls) + wide_params(code, calls)
               + wide_returns(code, calls) + wide_tests(code, calls) + builtin_calls(code, calls)
               + wide_passes(code, calls) + short_args(code, calls)]
