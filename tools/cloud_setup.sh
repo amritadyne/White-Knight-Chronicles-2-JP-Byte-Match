@@ -8,6 +8,10 @@
 #
 # The private repository holds EBOOT.elf (JP v1.15, SHA-1 4c5d7751...) and
 # ppu-gcc.tar.gz (tools/ppu-gcc as built by tools/build_compiler.sh).
+#
+# In a Claude Code cloud session, attach the private repository to the
+# session first (its add_repo tool); the clone then goes through the
+# session's git proxy.
 set -e
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 REPO=${1:-amritadyne/wkc2-orig}
@@ -23,6 +27,9 @@ cp "$TMP/orig/EBOOT.elf" "$ROOT/orig/EBOOT.elf"
 if [ ! -x "$ROOT/tools/ppu-gcc/bin/ppu-lv2-g++" ]; then
     tar xzf "$TMP/orig/ppu-gcc.tar.gz" -C "$ROOT/tools"
 fi
+# Packed on Windows: no execute bits. Restore them on the executables.
+find "$ROOT/tools/ppu-gcc" -type f -exec sh -c 'head -c4 "$1" | grep -q ELF && chmod +x "$1"; true' _ {} \;
 echo "4c5d77516c2bfe14e9cf4936a5129f010bc2687a  $ROOT/orig/EBOOT.elf" | sha1sum -c -
-"$ROOT/tools/ppu-gcc/bin/ppu-lv2-g++" --version | head -1
+version=$("$ROOT/tools/ppu-gcc/bin/ppu-lv2-g++" --version) || { echo "the compiler does not run" >&2; exit 1; }
+echo "$version" | head -1
 echo "ready: run python3 tools/check.py -v > build/check.log for the baseline"
