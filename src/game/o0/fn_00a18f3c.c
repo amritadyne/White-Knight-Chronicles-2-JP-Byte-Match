@@ -8,7 +8,7 @@ struct S3 {
 struct S3* fn_00a3eed0(u32);
 void* memcpy(void*, const void*, unsigned int);
 void* memset(void*, int, unsigned int);
-u32 stub_00a179c4(u32 p0) { return 0; }
+u32 stub_00a179c4(void* p0) { return 0; }
 u32 fn_00a18f3c(u32 a0, u32 a1, void* a2)
 {
     struct S3* l116;
