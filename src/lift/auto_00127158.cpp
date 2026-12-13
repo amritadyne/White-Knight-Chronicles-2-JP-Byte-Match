@@ -92,6 +92,24 @@ u8 fn_001278c0(unk_001278c0_a0* a0) {
     return (u8)((u8)t0);
 }
 
+struct unk_001278ec_a0 {
+    char pad_0[5080];
+    u64 f_13d8;
+};
+struct unk_001278ec_a1 {
+    u8 f_0;
+};
+int fn_001278ec(unk_001278ec_a0* a0, unk_001278ec_a1* a1) {
+    int v0;
+    if ((int)((u32)((a0->f_13d8 >> 28) & 0x1)) != (int)(0)) {
+        a1->f_0 = (u8)((u32)((a0->f_13d8 >> 27) & 0x1));
+        v0 = (int)(1);
+    } else {
+        v0 = (int)(0);
+    }
+    return (int)(v0);
+}
+
 struct unk_00127a78_a0 {
     char pad_0[5088];
     u32 f_13e0;

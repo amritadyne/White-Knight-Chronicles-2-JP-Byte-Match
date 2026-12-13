@@ -14,4 +14,18 @@ int fn_00238514(int a0) {
     return (int)(1);
 }
 
+struct unk_0023863c_a0 {
+    char pad_0[16];
+    u64 f_10;
+};
+int fn_0023863c(unk_0023863c_a0* a0) {
+    int v0;
+    if (a0 != 0) {
+        v0 = (int)((u32)(a0->f_10 >> 63));
+    } else {
+        v0 = (int)(0);
+    }
+    return (int)(v0);
+}
+
 }

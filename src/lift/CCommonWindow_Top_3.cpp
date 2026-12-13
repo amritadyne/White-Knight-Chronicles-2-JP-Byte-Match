@@ -37,6 +37,16 @@ int fn_0092bf48(unk_0092bf48_a0* a0) {
     return (int)((int)((u32)(-__builtin_abs((int)(a0->f_10bc))) >> 31));
 }
 
+int fn_0092bf78(void* a0) {
+    int v1;
+    if ((int)((u32)((FIELD(u64, a0, 5360) >> 24) & 0x1)) != (int)(0)) {
+        v1 = (int)((int)(short)(FIELD(u16, a0, 5366)));
+    } else {
+        v1 = (int)(0);
+    }
+    return (int)(v1);
+}
+
 struct unk_0092c0ec_a0 {
     char pad_0[4292];
     u32 f_10c4;

@@ -71,7 +71,7 @@ struct unk_0041d6e0_a0 {
 int fn_0041d6e0(unk_0041d6e0_a0* a0) {
     int v1;
     if ((int)(a0->f_4) != (int)(0)) {
-        v1 = (int)(((u32)(a0->f_4->f_0) >> 30) & 0x1);
+        v1 = (int)((u32)((a0->f_4->f_0 >> 30) & 0x1));
     } else {
         v1 = (int)(0);
     }
@@ -89,7 +89,7 @@ struct unk_0041d704_a0 {
 int fn_0041d704(unk_0041d704_a0* a0) {
     int v1;
     if ((int)(a0->f_4) != (int)(0)) {
-        v1 = (int)(((u32)(a0->f_4->f_0) >> 29) & 0x1);
+        v1 = (int)((u32)((a0->f_4->f_0 >> 29) & 0x1));
     } else {
         v1 = (int)(0);
     }
@@ -107,7 +107,7 @@ struct unk_0041d728_a0 {
 int fn_0041d728(unk_0041d728_a0* a0) {
     int v1;
     if ((int)(a0->f_4) != (int)(0)) {
-        v1 = (int)(((u32)(a0->f_4->f_0) >> 28) & 0x1);
+        v1 = (int)((u32)((a0->f_4->f_0 >> 28) & 0x1));
     } else {
         v1 = (int)(0);
     }
@@ -125,7 +125,7 @@ struct unk_0041d74c_a0 {
 int fn_0041d74c(unk_0041d74c_a0* a0) {
     int v1;
     if ((int)(a0->f_4) != (int)(0)) {
-        v1 = (int)(((u32)(a0->f_4->f_0) >> 27) & 0x1);
+        v1 = (int)((u32)((a0->f_4->f_0 >> 27) & 0x1));
     } else {
         v1 = (int)(0);
     }
@@ -143,7 +143,7 @@ struct unk_0041d770_a0 {
 int fn_0041d770(unk_0041d770_a0* a0) {
     int v1;
     if ((int)(a0->f_4) != (int)(0)) {
-        v1 = (int)(((u32)(a0->f_4->f_0) >> 26) & 0x1);
+        v1 = (int)((u32)((a0->f_4->f_0 >> 26) & 0x1));
     } else {
         v1 = (int)(0);
     }
@@ -161,7 +161,25 @@ struct unk_0041d794_a0 {
 int fn_0041d794(unk_0041d794_a0* a0) {
     int v1;
     if ((int)(a0->f_4) != (int)(0)) {
-        v1 = (int)(((u32)(a0->f_4->f_0) >> 25) & 0x1);
+        v1 = (int)((u32)((a0->f_4->f_0 >> 25) & 0x1));
+    } else {
+        v1 = (int)(0);
+    }
+    return (int)(v1);
+}
+
+struct unk_0041d7b8_a0_4;
+struct unk_0041d7b8_a0_4 {
+    u64 f_0;
+};
+struct unk_0041d7b8_a0 {
+    char pad_0[4];
+    unk_0041d7b8_a0_4* f_4;
+};
+int fn_0041d7b8(unk_0041d7b8_a0* a0) {
+    int v1;
+    if ((int)(a0->f_4) != (int)(0)) {
+        v1 = (int)((u32)((a0->f_4->f_0 >> 24) & 0x1));
     } else {
         v1 = (int)(0);
     }
@@ -179,7 +197,7 @@ struct unk_0041d7dc_a0 {
 int fn_0041d7dc(unk_0041d7dc_a0* a0) {
     int v1;
     if ((int)(a0->f_4) != (int)(0)) {
-        v1 = (int)(((u32)(a0->f_4->f_0) >> 23) & 0x1);
+        v1 = (int)((u32)((a0->f_4->f_0 >> 23) & 0x1));
     } else {
         v1 = (int)(0);
     }
@@ -197,7 +215,7 @@ struct unk_0041d800_a0 {
 int fn_0041d800(unk_0041d800_a0* a0) {
     int v1;
     if ((int)(a0->f_4) != (int)(0)) {
-        v1 = (int)(((u32)(a0->f_4->f_0) >> 22) & 0x1);
+        v1 = (int)((u32)((a0->f_4->f_0 >> 22) & 0x1));
     } else {
         v1 = (int)(0);
     }
@@ -215,7 +233,7 @@ struct unk_0041d824_a0 {
 int fn_0041d824(unk_0041d824_a0* a0) {
     int v1;
     if ((int)(a0->f_4) != (int)(0)) {
-        v1 = (int)(((u32)(a0->f_4->f_0) >> 21) & 0x1);
+        v1 = (int)((u32)((a0->f_4->f_0 >> 21) & 0x1));
     } else {
         v1 = (int)(0);
     }
@@ -233,7 +251,7 @@ struct unk_0041d848_a0 {
 int fn_0041d848(unk_0041d848_a0* a0) {
     int v1;
     if ((int)(a0->f_4) != (int)(0)) {
-        v1 = (int)(((u32)(a0->f_4->f_0) >> 20) & 0x1);
+        v1 = (int)((u32)((a0->f_4->f_0 >> 20) & 0x1));
     } else {
         v1 = (int)(0);
     }
@@ -251,7 +269,7 @@ struct unk_0041d86c_a0 {
 int fn_0041d86c(unk_0041d86c_a0* a0) {
     int v1;
     if ((int)(a0->f_4) != (int)(0)) {
-        v1 = (int)(((u32)(a0->f_4->f_0) >> 19) & 0x1);
+        v1 = (int)((u32)((a0->f_4->f_0 >> 19) & 0x1));
     } else {
         v1 = (int)(0);
     }

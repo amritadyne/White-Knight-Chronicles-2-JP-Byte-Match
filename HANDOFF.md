@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **23,158 of 51,929 functions** (7.09% of code, 820 of 4,662
+- Matched: **23,195 of 51,929 functions** (7.12% of code, 820 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -43,8 +43,8 @@ tools.
   - `tools/port_usa.py`: 29 (`src/usa/`, `config/symbols_usa.txt`; it only
     adds what nothing else matched, so the number falls as the lifter gains).
 - Cloud session, 2026-12-13 (Linux, 4 cores, compiler native;
-  22,508 -> 22,607 -> 22,907 -> 23,044 -> 23,158, nothing lost; permute.py 484
-  more in six `WKC2_PERM_ONLY` cycles, 74 functions matched by hand in
+  22,508 -> 22,607 -> 22,907 -> 23,044 -> 23,158 -> 23,195, nothing lost; permute.py 484
+  more in six `WKC2_PERM_ONLY` cycles, 91 functions matched by hand in
   `src/game/`):
   - `permute.py` forms: `hoist_args` (a call argument that only reads
     memory read into a variable one statement earlier or at the start of
@@ -149,6 +149,15 @@ tools.
       parentheses: a regular expression stopped at two levels and missed
       `memset((void*)(((int)(a0) + 65536) + -26384), 0, 128)`
       (fn_007564f4 and four like it);
+    - `lift.py`, 2026-12-13 (23,158 -> 23,195 with the hand matches
+      below): a do-loop test that compares the counter before its step
+      gets the constant moved by the step (fn_00412aa4); the top bit of a
+      u64 is `(u32)(v >> 63)` and bits of a u64 below bit 32 are the low
+      word shifted (fn_003343e4, fn_00336450); a parameter past the
+      eighth is read from the caller's parameter area above the frame
+      (`lwz r3,116(r1)` in a leaf is `a8`, not a local, and is not the
+      result just because it lands in r3: fn_00b78d00, fn_00b78c74,
+      fn_00021498);
     - `abs_selects`: GCC's branch-free select
       `((u32)((int)(-abs(E)) >> 31) & M) + C` written as
       `E == 0 ? C : C + M` (fn_006ab668).
@@ -173,6 +182,18 @@ tools.
       (fn_003e4454);
     - a 64-bit sign bit `(u64)(x - 1) >> 63` (fn_004240e8) and a `u64`
       return where the lifter's u32 added `clrldi 32` (fn_0038abbc);
+    - two lookups through `fn_000769b4` (a string table) in one function:
+      the lifter declares the callee with the first call's types, so a
+      pointer parameter passed in the second call gets `extsw`; the
+      callee's parameter and both caller parameters are `void*`
+      (fn_0048699c and six like it);
+    - a `long long` parameter passed on to two virtual calls: `mr` where
+      int gives `extsw` (fn_0039efa8, fn_0039aea0, fn_00393eb8);
+    - a loop over six 48-byte records written as `a0->e[i].f_4` with a
+      fixed array, where the lifter's byte offset swaps an add
+      (fn_00064cb4); a counting loop with two nested ifs and the early
+      returns split (`if (a0 == 0) return 3; a0->f_0 = 0; if (a1 == 0)
+      return 3;`) to drop the `bdnz+` hint (fn_00a2e57c);
     - `memset` as a builtin by an asm label when the lifter missed it
       (`void* memset(void*, int, unsigned int) __asm__("fn_00bc2f30");`,
       fn_003f3448).

@@ -49,6 +49,60 @@ void fn_00b78c60(unk_00b78c60_a0* a0, int a1) {
     a0->f_5c->f_5c = (u32)(1);
 }
 
+struct unk_00b78c74_a0_5c;
+struct unk_00b78c74_a0_5c {
+    char pad_0[24];
+    u16 f_18;
+    u16 f_1a;
+    u16 f_1c;
+    u16 f_1e;
+    float f_20;
+    float f_24;
+    float f_28;
+    float f_2c;
+    float f_30;
+    float f_34;
+    float f_38;
+    float f_3c;
+    float f_40;
+    float f_44;
+    char pad_48[24];
+    u32 f_60;
+};
+struct unk_00b78c74_a0 {
+    char pad_0[92];
+    unk_00b78c74_a0_5c* f_5c;
+};
+struct unk_00b78c74_a7 {
+    float f_0;
+    float f_4;
+    float f_8;
+    float f_c;
+};
+struct unk_00b78c74_a8 {
+    float f_0;
+    float f_4;
+    float f_8;
+    float f_c;
+};
+void fn_00b78c74(unk_00b78c74_a0* a0, int a1, int a2, int a3, int a4, float f0, float f1, unk_00b78c74_a7* a7, unk_00b78c74_a8* a8) {
+    a0->f_5c->f_20 = f0;
+    a0->f_5c->f_24 = f1;
+    a0->f_5c->f_28 = a7->f_0;
+    a0->f_5c->f_2c = a7->f_4;
+    a0->f_5c->f_30 = a7->f_8;
+    a0->f_5c->f_34 = a7->f_c;
+    a0->f_5c->f_38 = a8->f_0;
+    a0->f_5c->f_3c = a8->f_4;
+    a0->f_5c->f_40 = a8->f_8;
+    a0->f_5c->f_60 = (u32)(1);
+    a0->f_5c->f_18 = (u16)(a1);
+    a0->f_5c->f_1a = (u16)(a2);
+    a0->f_5c->f_1c = (u16)(a3);
+    a0->f_5c->f_1e = (u16)(a4);
+    a0->f_5c->f_44 = a8->f_c;
+}
+
 struct unk_00b78dec_a0_5c;
 struct unk_00b78dec_a0_5c {
     char pad_0[72];

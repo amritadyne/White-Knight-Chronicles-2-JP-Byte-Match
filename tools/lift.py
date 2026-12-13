@@ -371,7 +371,7 @@ class Lifter:
                 v = Value(f'a{j - 3}', self.preset.get(j, 'int'))
                 v.path = (j,)
                 self.args[j] = v
-                if self.gpr[j] is None:
+                if j <= 10 and self.gpr[j] is None:
                     self.gpr[j] = v
 
     def reg(self, r):
@@ -827,6 +827,10 @@ class Lifter:
         self.merge(states, join)
         return None if self.ended else join
 
+    def frame_size(self):
+        """The frame stdu r1,-N(r1) makes, or None without one."""
+        return next((-s16(w & 0xFFFC) for w in self.words[:6] if w >> 26 == 62 and w & 3 == 1 and (w >> 16) & 31 == 1), None)
+
     def locals_size(self):
         """The size of the original's locals: its frame (stdu r1,-N(r1)) less
         the 112-byte linkage and parameter area and the saved registers
@@ -1262,6 +1266,23 @@ class Lifter:
                 if (bi >> 2) not in self.cr:
                     raise Fail('loop condition field never set')
                 a, b_, kind = self.cr[bi >> 2]
+                # A loop variable compared before its step (cmpwi r31,11;
+                # addi r31,r31,1; bne): its name now holds the stepped
+                # value, so compare that with the constant plus the step
+                # (fn_00412aa4). A test that cannot be rewritten so fails.
+                stepped = {id(var): self.gpr[r] for r, var in carried.items()
+                           if self.gpr[r] is not None and self.gpr[r] is not var}
+                for side in (0, 1):
+                    x, other = (a, b_) if side == 0 else (b_, a)
+                    if not isinstance(x, Value) or id(x) not in stepped:
+                        continue
+                    now = stepped[id(x)]
+                    m = re.fullmatch(re.escape(paren(x)) + r' \+ (-?\d+)', now.text)
+                    if m is None or getattr(now, 'origin', None) is not x or isinstance(other, Value) \
+                            or not re.fullmatch(r'-?\d+', str(other)):
+                        raise Fail('loop test reads a variable before its step')
+                    k = str(int(other) + int(m.group(1)))
+                    a, b_ = (a, k) if side == 0 else (k, b_)
                 a = updates.get(id(a), a)
                 b_ = updates.get(id(b_), b_) if isinstance(b_, Value) else b_
                 self.cr[bi >> 2] = (a, b_, kind)
@@ -1573,6 +1594,18 @@ class Lifter:
             v.i2f = self.slots[d][1]
             self.fpr[rt] = v
             return
+        if op == 32 and ra == 1 and not self.fargs:
+            # A parameter past the eighth, in the caller's parameter area
+            # above this function's frame (lwz r3,116(r1) in a leaf is the
+            # ninth: fn_00b78d00). Read as a local, it lost the argument.
+            off = d - (self.frame_size() or 0) - LOCALS
+            if off >= 0 and off % 8 == 4:
+                j = 11 + off // 8
+                self.param(j)
+                self.read_args.add(j)
+                self.set(rt, self.args[j])
+                self.fresh.discard(rt)          # r3 as a base register, not a result
+                return
         if op == 32 and ra == 1 and self.slots.get(d, (None,))[0] == 'fctiw':       # lwz after fctiwz/stfiwx
             v = Value(f'(int)({self.slots[d][1].text})', 'int')
             v.conv = True
@@ -1862,8 +1895,22 @@ class Lifter:
                     if w & 1:
                         self.cr[0] = (self.gpr[ra], '0', 'signed')
                     return
+            if sh == 1 and mb == 63 and v.ctype == 'u64':            # the top bit of a 64-bit value
+                self.set(ra, Value(f'(u32)({paren(v)} >> 63)', 'u32', 1))
+                if w & 1:
+                    self.cr[0] = (self.gpr[ra], '0', 'signed')
+                return
             if sh == 1 and mb == 63:                                 # the sign bit (sign-extended value)
                 n, width = 31, 1
+            if mb > 32 and n + width <= 32 and v.ctype == 'u64':    # bits of a 64-bit value: ld, rldicl
+                x = paren(v) if n == 0 else f'({paren(v)} >> {n})'
+                # A field ending at bit 31 is the low word shifted (fn_00336450).
+                text = f'(u32)({paren(v)}) >> {n}' if n + width == 32 and n else \
+                    f'(u32)({x})' if n + width == 32 else f'(u32)({x} & {(1 << width) - 1:#x})'
+                self.set(ra, Value(text, 'u32', 1))
+                if w & 1:
+                    self.cr[0] = (self.gpr[ra], '0', 'signed')
+                return
             if mb > 32 and n + width <= 32:
                 x = f'(u32)({v.text})' if n == 0 else f'((u32)({v.text}) >> {n})'
                 text = x if n + width == 32 else f'{x} & {(1 << width) - 1:#x}'
