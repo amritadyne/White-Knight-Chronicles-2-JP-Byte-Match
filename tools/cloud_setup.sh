@@ -19,8 +19,12 @@ TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
     gh repo clone "$REPO" "$TMP/orig" -- -q --depth 1
-else
-    git clone -q --depth 1 "https://github.com/$REPO.git" "$TMP/orig"
+elif ! git clone -q --depth 1 "https://github.com/$REPO.git" "$TMP/orig"; then
+    echo "cloud_setup.sh: cannot clone the private repository $REPO." >&2
+    echo "  In a Claude Code cloud session, attach $REPO to the session with" >&2
+    echo "  the add_repo tool first (gh auth does not work there), then rerun." >&2
+    echo "  Elsewhere, log in with 'gh auth login' or give git a credential." >&2
+    exit 1
 fi
 mkdir -p "$ROOT/orig"
 cp "$TMP/orig/EBOOT.elf" "$ROOT/orig/EBOOT.elf"

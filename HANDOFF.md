@@ -3,7 +3,7 @@
 Read this first if you are an AI or a new contributor picking up this
 repository. It is kept current with every progress commit.
 
-_Last updated: 2026-12-11._
+_Last updated: 2026-12-13._
 
 ## What this is
 
@@ -514,6 +514,15 @@ tools.
 - **On Windows** the tools run the Linux compiler through Docker
   automatically. Docker was not on this machine's PATH on 2026-12-11; install
   Docker Desktop before building.
+- **Linux cloud sessions:** `sh tools/cloud_setup.sh` fetches
+  `orig/EBOOT.elf` and the built `tools/ppu-gcc` from the private repository
+  `amritadyne/wkc2-orig` (the compiler runs natively, no Docker or apt
+  packages). In a Claude Code cloud session, attach that repository with the
+  session's `add_repo` tool first; the plain git clone then works without a
+  token (`gh auth status` fails there). `ppu-gcc.tar.gz` was packed on
+  Windows, so the script restores the execute bit on the 25 ELF files and
+  exits non-zero if the compiler does not start. Tested 2026-12-13: then
+  `python3 tools/check.py -v` gives 22,508 with 0 compile failures (37 s).
 - **Python 3**, standard library only.
 
 ## Workflow

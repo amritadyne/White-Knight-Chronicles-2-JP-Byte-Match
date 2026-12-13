@@ -14,6 +14,14 @@ work for hours without supervision and without breaking things.
 2. Check the setup: `orig/EBOOT.elf` exists (the tools verify its SHA-1),
    the compiler is built (`tools/ppu-gcc/`), and Docker is running. If any is
    missing, ask the human: the agent cannot get the game files itself.
+   **In a fresh Linux cloud session** (Claude Code on the web and the like)
+   the human can instead give you read access to the private repository
+   `amritadyne/wkc2-orig`, which holds `EBOOT.elf` and the built compiler.
+   Attach it to the session first with the session's `add_repo` tool
+   (`gh auth` does not work there, and a plain clone fails with "could not
+   read Username" until it is attached), then run `sh tools/cloud_setup.sh`.
+   It must print the GCC 4.1.1 version line; on Linux no Docker is needed.
+   Never print, copy or commit anything from `orig/` or that repository.
 3. **Respect claims.** `git pull`, then read
    [config/claims.txt](config/claims.txt). Don't work on a unit or tool
    topic claimed there unless the claim is expired (older than 14 days, no
