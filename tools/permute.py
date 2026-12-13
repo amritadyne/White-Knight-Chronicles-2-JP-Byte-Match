@@ -556,6 +556,47 @@ def hoist_args(code):
     return [v for v in dict.fromkeys(out) if v != code]
 
 
+ZERO_STORE = re.compile(r'(\ba\d+|\(&g_[0-9a-f]{8}_\d+\))->(f_[0-9a-f]+) = \(u32\)\(0\);')
+
+
+def float_zeros(decls, code):
+    """[(decls, code)]: u32 members the code only ever sets to 0 declared
+    float, all of them and each alone. GCC then loads a fresh 0 for their
+    stores (li r0,0) instead of reusing a register it knows holds 0, as the
+    original does for floats set to 0.0f (fn_008f08d0, fn_00280624)."""
+    header = code.split('\n', 1)[0]
+    address = re.search(r'\bfn_([0-9a-f]{8})\(', header).group(1)
+    found = []
+    for base, field in dict.fromkeys(ZERO_STORE.findall(code)):
+        use = re.escape(base) + r'->' + field + r'\b'
+        if len(re.findall(use, code)) != len(re.findall(use + r' = \(u32\)\(0\);', code)):
+            continue                                     # read too, or stored another value
+        if base.startswith('a'):
+            tag = f'unk_{address}_{base}'
+        else:
+            g = re.search(r'g_[0-9a-f]{8}_\d+', base).group(0)
+            m = next((re.match(rf'extern (\w+) {g};', d) for d in decls if re.match(rf'extern \w+ {g};', d)), None)
+            if not m:
+                continue
+            tag = m.group(1)
+        if any(d.startswith(f'struct {tag} {{') and f'\n    u32 {field};' in d for d in decls):
+            found.append((tag, field))
+    if not found:
+        return []
+    sets = [found] + ([[f] for f in found][:4] if len(found) > 1 else [])
+    out = []
+    for s in sets:
+        new = []
+        for d in decls:
+            for tag, field in s:
+                if d.startswith(f'struct {tag} {{'):
+                    d = d.replace(f'\n    u32 {field};', f'\n    float {field};')
+            new.append(d)
+        out.append(new)
+    return out
+
+
+
 def switch_types(code):
     """The code with a parameter it switches on declared u8, then u16: the
     original indexes the jump table with the byte or halfword (rlwinm
@@ -1395,6 +1436,26 @@ def merge_slots(keep):
 _W = {}
 
 
+# WKC2_PERM_ONLY=hoist_args,float_zeros,builtin_calls: generate only these
+# forms. For a machine without build/perm_tried.txt: the other forms were
+# compiled in earlier runs (where that file is) and, while the lifter output
+# is the same, fail again; recompiling them all takes hours on a few cores.
+ONLY = {f for f in os.environ.get('WKC2_PERM_ONLY', '').split(',') if f}
+
+
+def only_forms(decls, code, calls):
+    """The forms named in WKC2_PERM_ONLY, as _forms makes them."""
+    forms = []
+    if 'hoist_args' in ONLY:
+        forms += [(decls, v, calls) for v in hoist_args(code)]
+    if 'float_zeros' in ONLY:
+        for fdecls in float_zeros(decls, code):
+            forms += [(fdecls, v, calls) for v in [code] + reorders(code)[:24]]
+    if 'builtin_calls' in ONLY:
+        forms += [(decls, c, k) for c, k in builtin_calls(code, calls)]
+    return forms
+
+
 def _worker_init():
     """A pool worker's own copy of the executable and the lifter's tables."""
     _W['orig'] = Original()
@@ -1410,6 +1471,8 @@ def _forms(item):
     if result is None:
         return address, {}, []
     decls, code, calls = result
+    if ONLY:
+        return address, calls, only_forms(decls, code, calls)
     forms = [(decls, v, calls) for v in (cheap_variants(code) if big else variants(code))]
     # Results nothing reads dropped and their callees void (unread_results),
     # with the plain order and a few others.
@@ -1418,6 +1481,10 @@ def _forms(item):
         forms.append((decls, passed[0], passed[1]))
     # Call arguments read into variables first (hoist_args).
     forms += [(decls, v, calls) for v in hoist_args(code)]
+    # u32 members only ever set to 0 declared float (float_zeros), with a
+    # few orders.
+    for fdecls in float_zeros(decls, code):
+        forms += [(fdecls, v, calls) for v in [code] + reorders(code)[:24]]
     forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls) + wide_params(code, calls)
               + wide_returns(code, calls) + wide_tests(code, calls) + builtin_calls(code, calls)
               + wide_passes(code, calls) + short_args(code, calls)]

@@ -3,7 +3,7 @@
 Read this first if you are an AI or a new contributor picking up this
 repository. It is kept current with every progress commit.
 
-_Last updated: 2026-12-11._
+_Last updated: 2026-12-13._
 
 ## What this is
 
@@ -28,7 +28,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,508 of 51,929 functions** (6.78% of code, 812 of 4,662
+- Matched: **22,607 of 51,929 functions** (6.84% of code, 813 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
@@ -42,6 +42,29 @@ tools.
     an interrupted permuter run);
   - `tools/port_usa.py`: 29 (`src/usa/`, `config/symbols_usa.txt`; it only
     adds what nothing else matched, so the number falls as the lifter gains).
+- Cloud session, 2026-12-13 (Linux, 4 cores, compiler native;
+  22,508 -> 22,607, nothing lost):
+  - `permute.py` forms: `hoist_args` (a call argument that only reads
+    memory read into a variable one statement earlier or at the start of
+    the body: GCC then loads it before a preceding store to a local and
+    zero-extends it, fn_00143890; 42 direct of 12,374 near-misses);
+    `float_zeros` (u32 members only ever set to 0 declared float: GCC then
+    loads a fresh 0 for them instead of reusing a register known to hold
+    0, fn_008f08d0, fn_00280624; 28 direct with a few orders);
+    `builtin_calls` also takes callee shapes with an unsigned size and
+    converts every library call of a function at once (memset then
+    strcpy, fn_007abbb0). 99 matches in the cycle.
+  - `WKC2_PERM_ONLY=form,form`: the permuter generates only those forms.
+    For a machine without `build/perm_tried.txt` (a fresh cloud checkout):
+    the other forms failed in earlier runs, and recompiling the two
+    million or so variants takes hours on a few cores (400 functions per
+    10 minutes on 4). While the lifter output is unchanged the result is
+    the same as a full run.
+  - Concurrency: `check.compile_texts` writes `build/texts/N.cpp`; two
+    processes using it at once (a measuring script beside `permute.py`)
+    overwrite each other's files and permute.py crashes. `try.py`
+    (compile_all) is safe beside a pipeline; anything that calls
+    compile_texts is not.
 - Lifter research, 2026-12-11 (19,823 -> 20,493, nothing lost). Found with
   `tools/deltas.py` (near-misses grouped by instruction difference) and
   solved one example each with `tools/lift_try.py`:

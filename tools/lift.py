@@ -17,6 +17,7 @@ the ones that do not match.
 """
 import bisect
 import copy
+import itertools
 import re
 import struct
 import sys
@@ -2980,9 +2981,11 @@ def builtin_calls(code, callees):
     trampoline at 0xbc0000-0xbd0000 of a fitting shape) and each builtin it
     could be, called by the builtin's own name with a block-scope asm label
     for the callee's symbol: GCC sets up a builtin's arguments in another
-    order (li r5 before mr r3 for memset, fn_001d12bc). [] if there is none."""
+    order (li r5 before mr r3 for memset, fn_001d12bc). Then every such call
+    converted at once, a few combinations of candidates (memset then strcpy,
+    fn_007abbb0). [] if there is none."""
     first, body = code.split('\n', 1)
-    out = []
+    per = []                                           # [(fname, rtype, [(name, ret, params)])]
     for key, (rtype, types, local) in callees.items():
         address = callee_address(key)
         if local or not 0xbc0000 <= address < 0xbd0000:
@@ -2990,32 +2993,52 @@ def builtin_calls(code, callees):
         fname = callee_name(key, False)
         if not re.search(rf'\b{fname}\(', body):
             continue
-        for name, ret, params in BUILTINS.get(tuple(types), []):
-            if rtype == 'void' or name in ('memset', 'memcpy', 'memmove', 'strcpy', 'strcat') or rtype in ('int', 'u32'):
-                pass
-            else:
-                continue
-
-            def call(m):
-                args = _split_args(m.group(1))
-                if args is None or len(args) != len(params):
-                    return m.group(0)
-                return f'{name}(' + ', '.join(f'({pt})({a})' for pt, a in zip(params, args)) + ')'
-            new = re.sub(rf'\b{fname}\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)', call, body)
-            if new == body:
-                continue
-            decl = f'    {ret} {name}({", ".join(params)}) __asm__("{fname}");'
-            lines = new.split('\n')
-            k = 0
-            while k < len(lines) and re.match(r'^    [\w* ]+ [\w\[\]]+;$', lines[k]):
-                k += 1
-            lines.insert(k, decl)
-            new = '\n'.join(lines)
-            if ret != 'void*' and ret not in ('int',):     # results kept as the lifted type
-                new = re.sub(rf'= {name}\(', f'= ({rtype if rtype != "void" else "void*"}){name}(', new)
-            out.append((f'{first}\n{new}', callees))
+        shape = tuple('int' if t == 'u32' else t for t in types)     # unsigned sizes too
+        cands = [c for c in BUILTINS.get(tuple(types), BUILTINS.get(shape, []))
+                 if rtype == 'void' or c[0] in ('memset', 'memcpy', 'memmove', 'strcpy', 'strcat')
+                 or rtype in ('int', 'u32')]
+        if cands:
+            per.append((fname, rtype, cands))
+    out = []
+    for fname, rtype, cands in per:
+        for cand in cands:
+            new = _builtin(body, fname, rtype, cand)
+            if new is not None:
+                out.append((f'{first}\n{new}', callees))
+    if len(per) > 1:
+        for combo in list(itertools.product(*[c for _, _, c in per]))[:8]:
+            new = body
+            for (fname, rtype, _), cand in zip(per, combo):
+                new = _builtin(new, fname, rtype, cand) or new
+            if new != body:
+                out.append((f'{first}\n{new}', callees))
     return out
 
+
+def _builtin(body, fname, rtype, cand):
+    """body with the calls of fname written as the builtin cand (name, return
+    type, parameter types) and its asm-labelled declaration; None if no call
+    has the builtin's arity."""
+    name, ret, params = cand
+
+    def call(m):
+        args = _split_args(m.group(1))
+        if args is None or len(args) != len(params):
+            return m.group(0)
+        return f'{name}(' + ', '.join(f'({pt})({a})' for pt, a in zip(params, args)) + ')'
+    new = re.sub(rf'\b{fname}\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)', call, body)
+    if new == body:
+        return None
+    decl = f'    {ret} {name}({", ".join(params)}) __asm__("{fname}");'
+    lines = new.split('\n')
+    k = 0
+    while k < len(lines) and re.match(r'^    [\w* ]+ [\w\[\]]+;$', lines[k]):
+        k += 1
+    lines.insert(k, decl)
+    new = '\n'.join(lines)
+    if ret != 'void*' and ret not in ('int',):     # results kept as the lifted type
+        new = re.sub(rf'= {name}\(', f'= ({rtype if rtype != "void" else "void*"}){name}(', new)
+    return new
 
 def _split_args(text):
     """The top-level comma-separated arguments of a call. None if unbalanced."""
