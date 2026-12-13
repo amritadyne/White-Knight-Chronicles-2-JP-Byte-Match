@@ -260,3 +260,19 @@ src/game/flags/Os_auto_0057b758_0_0057d658.cpp -Os
 src/game/flags/Os_auto_0059a610_0_0059aa40.cpp -Os
 src/game/flags/Os_meIRenIF_0_000cd07c.cpp -Os
 src/game/flags/O2_fno_tree_ter_auto_009ac348.cpp -O2 -fno-tree-ter
+src/game/flags/O2_fno_tree_dse_auto_00a437ac_0_00a43bac.cpp -O2 -fno-tree-dse
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_auto_00963344_0_00963aa4.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_auto_00cbab7c_0_00cc01d8.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_auto_00cd83c8_0_00cd8980.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_auto_010249f0.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_auto_01027f48.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_CGDDCombinedItemStatus_0_003c73a8.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_CMenu_GeoNet_Mail_Approval_4_0_00438ba0.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_CMenu_MainMenu_CharaSelect_4.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_hkpBroadPhaseBorder.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_hkpBvTreeStreamAgent_0_00daf314.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_hkpProjectileGun.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_hkPs3Socket_0_00ca52d8.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_hkpSphereShape_6.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_hkpTriSampledHeightFieldCollection_2.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_TRADEITEM_TRGPOINT_2_0_0095cbf0.cpp -O2 -fno-tree-dse -fno-strict-aliasing

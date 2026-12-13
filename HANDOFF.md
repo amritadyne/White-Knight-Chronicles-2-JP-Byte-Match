@@ -25,6 +25,26 @@ tools.
 
 ## Current state
 
+- Local session, 2026-12-13 (night, 16 threads), 25,014 -> 25,087 (+73,
+  nothing lost):
+  - permute.py under other flags (`WKC2_CFLAGS`, scratch copy, on the
+    1,347 unmatched near-misses at 50%+ restricted with
+    `WKC2_PERM_ADDRS`): -fno-strict-aliasing 30, -fno-schedule-insns 18,
+    -Os 3, -fno-tree-ter 1 (25,064).
+  - Dead stores: the lifter writes every store the binary has, and GCC's
+    tree DSE deletes a store the next statement overwrites (the constructor
+    "two vtable stores" group). `-O2 -fno-tree-dse` brings 1,410 near-misses
+    closer (fn_00a43bac 5.6% -> 94.4%, fn_00daf314 44% -> 96%, the rest of
+    that one register allocation only), but as a global default it loses 6
+    (constructors at 0x6133f8-0x6139d0 that are not emitted) and gains
+    nothing directly; permuted, -fno-tree-dse alone matched 1 of 1,342 and
+    with -fno-strict-aliasing 46 (23 new; Havok units are frequent). So
+    the original compiler does run DSE on most code: the vtable-store
+    constructors need another explanation. -fno-strict-aliasing as a
+    global default loses 2,209 (it is per unit).
+  - A full permute_all after the cloud's job 5 has 16,667 functions with
+    new text (stale variants): 2,400 of them in 25 minutes, 0 matches, so
+    it was stopped. Restrict permute.py to changed functions instead.
 - Cloud session, 2026-12-13 (late night, last): job 6, two permuter forms
   (below, "Job 6"): `pointer_fields` (u32 members tested against zero
   declared char*, so GCC predicts them non-null as the original does) and
@@ -409,7 +429,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **25,014 of 51,929 functions** (8.43% of code, 884 of 4,662
+- Matched: **25,087 of 51,929 functions** (8.48% of code, 887 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
