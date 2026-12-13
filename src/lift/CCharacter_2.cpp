@@ -9,6 +9,7 @@ void fn_0019f608(void*);
 void* fn_001abb38(u32, u16);
 void* fn_001ac2dc(u32, u16);
 int fn_001acf94(u32, int);
+int fn_001afe8c(u32);
 int fn_001ff31c(void*);
 int fn_0020cb44(void*, void*);
 int fn_0020d2bc(void*, void*);
@@ -83,6 +84,19 @@ u16 fn_00157804(unk_00157804_a0* a0, int a1) {
     int t0;
     t0 = fn_001acf94((u32)(a0->f_34), (int)(a1));
     return (u16)((u16)t0);
+}
+
+struct unk_00157830_a0 {
+    char pad_0[52];
+    u32 f_34;
+    char pad_38[952];
+    u64 f_3f0;
+};
+void fn_00157830(unk_00157830_a0* a0) {
+    int t0;
+    if ((int)(a0->f_3f0 >> 63) != 0) {
+        t0 = fn_001afe8c((u32)(a0->f_34));
+    }
 }
 
 struct unk_001578fc_a0_38;

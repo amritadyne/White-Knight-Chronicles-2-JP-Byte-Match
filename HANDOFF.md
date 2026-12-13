@@ -26,7 +26,7 @@ tools.
 ## Current state
 
 - Research round, 2026-12-13 (cloud session, 4 cores; 22,508 -> 22,562 ->
-  22,588, nothing lost):
+  22,588 -> 22,635, nothing lost):
   - `permute.hoist_args` (+54): a call argument read from memory, held in a
     variable set before the assignments just before the call. GCC's combine
     pass will not merge a pointer argument's zero extension into its load
@@ -40,6 +40,14 @@ tools.
     loads a fresh `li r0,0` for a float store, as the original does
     (fn_008f08d0). Taken from delta group 4 ("lacks addi", 141). It
     changes declarations, so it is in `DECL_FORMS` (called with decls).
+  - `lift.py` (+47): `rldicl` on a doubleword loaded with `ld`, taking at
+    most 32 bits that reach past bit 31, is `(int)((x >> n) & mask)` on the
+    u64. The sign-bit case (`rldicl r9,r0,1,63`) was lifted as bit 31 of
+    the low word (`(u32)(x) >> 31`), which is wrong for a doubleword
+    (fn_001a1620: `(int)(FIELD(u64, t0, 0) >> 63) == 0`). Wider masks
+    (`clrldi` by 1 or 2) still fail to lift: their result is 64-bit.
+    Delta group 1. The cycle permuted with only hoist_args and float_zeros
+    (WKC2_PERM_ONLY); newly lifted functions have not had the other forms.
   - `WKC2_PERM_ONLY=<form>[,<form>]` restricts `permute.py` to the named
     forms and their reorders. A fresh checkout has no
     `build/perm_tried.txt`, so the full form set would recompile millions of
@@ -52,7 +60,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **22,588 of 51,929 functions** (6.82% of code, 813 of 4,662
+- Matched: **22,635 of 51,929 functions** (6.83% of code, 813 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
