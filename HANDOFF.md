@@ -25,8 +25,10 @@ tools.
 
 ## Current state
 
-- Local session, 2026-12-13 (night, 16 threads), 25,014 -> 25,087 (+73,
+- Local session, 2026-12-13 (night, 16 threads), 25,014 -> 25,094 (+80,
   nothing lost):
+  - 24 pairs of the useful -fno- flags swept: 7 match, one per pair (the
+    pairs add little over single flags).
   - permute.py under other flags (`WKC2_CFLAGS`, scratch copy, on the
     1,347 unmatched near-misses at 50%+ restricted with
     `WKC2_PERM_ADDRS`): -fno-strict-aliasing 30, -fno-schedule-insns 18,
@@ -429,7 +431,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **25,087 of 51,929 functions** (8.48% of code, 887 of 4,662
+- Matched: **25,094 of 51,929 functions** (8.48% of code, 887 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

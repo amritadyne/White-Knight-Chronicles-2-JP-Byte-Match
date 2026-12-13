@@ -276,3 +276,10 @@ src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_hkPs3Socket_0_00ca52d8.cpp -O
 src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_hkpSphereShape_6.cpp -O2 -fno-tree-dse -fno-strict-aliasing
 src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_hkpTriSampledHeightFieldCollection_2.cpp -O2 -fno-tree-dse -fno-strict-aliasing
 src/game/flags/O2_fno_tree_dse_fno_strict_aliasing_TRADEITEM_TRGPOINT_2_0_0095cbf0.cpp -O2 -fno-tree-dse -fno-strict-aliasing
+src/game/flags/fn_0005dd00.cpp -O2 -fno-tree-ter -fno-tree-dominator-opts
+src/game/flags/fn_001d1bb8.cpp -O2 -fno-schedule-insns -fno-tree-pre
+src/game/flags/fn_002b2b14.cpp -O2 -fno-tree-dominator-opts -fno-reorder-blocks
+src/game/flags/fn_0040ddd0.cpp -O2 -fno-reorder-blocks -fno-tree-pre
+src/game/flags/fn_00606d9c.cpp -O2 -fno-tree-ter -fno-reorder-blocks
+src/game/flags/fn_00611bdc.cpp -O2 -fno-strict-aliasing -fno-tree-ter
+src/game/flags/fn_00a7b310.cpp -O2 -fno-schedule-insns -fno-reorder-blocks
