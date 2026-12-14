@@ -30,7 +30,11 @@ work for hours without supervision and without breaking things.
    hand-match or the tool pattern you will research) is optional, and it
    does not need to be pushed first. Include it in your commits if the work
    will take a while.
-4. Find the baseline: `tail -1 build/check.log`, or run
+4. **Check the job queue.** [config/jobs.txt](config/jobs.txt) lists jobs the
+   maintainer's coordinating session wants done next. Read it now and again
+   (after `git pull`) before choosing each new job; an open job there comes
+   before your own choice. Mark it taken, then done, in your commits.
+5. Find the baseline: `tail -1 build/check.log`, or run
    `python tools/check.py -v > build/check.log` (a few minutes). Every claim
    of progress is measured against this number.
 
