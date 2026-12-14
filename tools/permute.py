@@ -867,6 +867,23 @@ def ctor_copies(decls, code):
 STORE_TO = re.compile(r'^(\s+)(\(&\w+\)|a\d+|\w+)->f_([0-9a-f]+) = (.*);$')
 
 
+def store_swaps(code, limit=40):
+    """The code with two member stores of one run (STORE_TO lines in a row)
+    exchanged, each pair once: orders one step from the lifted one."""
+    lines = code.split('\n')
+    out, i = [], 0
+    while i < len(lines):
+        j = i
+        while j < len(lines) and STORE_TO.match(lines[j]) and 'fn_' not in lines[j]:
+            j += 1
+        for a, b in itertools.combinations(range(i, j), 2):
+            new = lines[:]
+            new[a], new[b] = new[b], new[a]
+            out.append('\n'.join(new))
+        i = max(j, i + 1)
+    return out[:limit]
+
+
 def sorted_stores(code):
     """[code]: each run of stores to one object's members put in offset
     order, as an inlined constructor writes them (the Havok static
@@ -940,6 +957,9 @@ ZERO_WORD = re.compile(r'^(\s*)\(\(u32\*\)(?P<b>.+)\)\[(?P<i>\d+)\] = \(u32\)\(0
 ZERO_FIELD = re.compile(r'^(\s*)(?P<b>a\d+|\(&\w+\)|v\d+)->f_(?P<o>[0-9a-f]+) = \(u32\)\(0\);$')
 
 
+ZERO_FIELD_MACRO = re.compile(r'^(\s*)FIELD\(u32, (?P<b>.+), (?P<o>\d+)\) = \(u32\)\(0\);$')
+
+
 def _zero_word(line):
     """(indent, base text, word index, member form) of a word store of 0."""
     m = ZERO_WORD.match(line)
@@ -948,6 +968,9 @@ def _zero_word(line):
     m = ZERO_FIELD.match(line)
     if m and int(m.group('o'), 16) % 4 == 0:
         return m.group(1), m.group('b'), int(m.group('o'), 16) // 4, True
+    m = ZERO_FIELD_MACRO.match(line)
+    if m and int(m.group('o')) % 4 == 0:
+        return m.group(1), m.group('b'), int(m.group('o')) // 4, True
     return None
 
 
@@ -1075,6 +1098,44 @@ def hoist_args(code):
 ZERO_STORE = re.compile(r'(\ba\d+|\(&g_[0-9a-f]{8}_\d+\))->(f_[0-9a-f]+) = \(u32\)\(0\);')
 
 
+def zero_store_groups(address):
+    """[{offset}]: the word stores of the original at `address` grouped by
+    the `li rX,0` that set the stored register, when there are two or more
+    such zeros: GCC loads a zero of its own for float members set to 0.0f
+    (stored through an integer register), so one group is the floats."""
+    if 'orig' not in _W or 'functions' not in _W:
+        return []
+    a = int(address, 16)
+    size = _W['functions'].get(a)
+    if not size:
+        return []
+    words = struct.unpack(f'>{size // 4}I', _W['orig'].read(a, size))
+    zero, groups, n = {}, defaultdict(set), 0
+    for w in words:
+        op, rs, ra = w >> 26, (w >> 21) & 31, (w >> 16) & 31
+        if op == 14 and ra == 0 and w & 0xFFFF == 0:          # li rD,0
+            n += 1
+            zero[rs] = n
+        elif op in (36, 38, 44, 54, 37):                     # stores read rS
+            if op == 36 and rs in zero:
+                d = w & 0xFFFF
+                groups[zero[rs]].add(d - ((d & 0x8000) << 1))
+        elif op == 31 and (w >> 1) & 1023 == 444 and rs == (w >> 11) & 31:   # mr rA,rS
+            if rs in zero:
+                zero[ra] = zero[rs]
+            else:
+                zero.pop(ra, None)
+        elif op == 18 and w & 1:                             # a call clobbers r0, r3-r12
+            for r in [0] + list(range(3, 13)):
+                zero.pop(r, None)
+        elif op == 31 or op in (21, 24, 25, 26, 27, 28, 29, 30):   # rA results
+            zero.pop(ra if op != 31 or (w >> 1) & 1023 in (444, 28, 60, 124, 476, 284, 316, 412, 24, 536, 792, 824, 26, 922, 954, 986) else rs, None)
+        else:
+            zero.pop(rs, None)
+    out = [g for g in groups.values() if g]
+    return out if len(out) >= 2 else []
+
+
 def float_zeros(decls, code):
     """[(decls, code)]: u32 members the code only ever sets to 0 declared
     float, all of them and each alone. GCC then loads a fresh 0 for their
@@ -1100,6 +1161,12 @@ def float_zeros(decls, code):
     if not found:
         return []
     sets = [found] + ([[f] for f in found][:4] if len(found) > 1 else [])
+    # The fields each zero register of the original stores (the floats are
+    # one of these groups): fn_0049b1b8.
+    for g in zero_store_groups(address):
+        s = [(tag, f) for tag, f in found if int(f[2:], 16) in g]
+        if s and s not in sets:
+            sets.insert(1, s)
     out = []
     for s in sets:
         new = []
@@ -1143,6 +1210,12 @@ def bool_fields(decls, code):
     if not found:
         return []
     sets = [found] + ([[f] for f in found][:4] if len(found) > 1 else [])
+    # The fields each zero register of the original stores (the floats are
+    # one of these groups): fn_0049b1b8.
+    for g in zero_store_groups(address):
+        s = [(tag, f) for tag, f in found if int(f[2:], 16) in g]
+        if s and s not in sets:
+            sets.insert(1, s)
     out = []
     for fs in sets:
         new = []
@@ -2696,6 +2769,12 @@ def pointer_fields(decls, code):
     if not found:
         return []
     sets = [found] + ([[f] for f in found][:4] if len(found) > 1 else [])
+    # The fields each zero register of the original stores (the floats are
+    # one of these groups): fn_0049b1b8.
+    for g in zero_store_groups(address):
+        s = [(tag, f) for tag, f in found if int(f[2:], 16) in g]
+        if s and s not in sets:
+            sets.insert(1, s)
     out = []
     for fs in sets:
         nd = []
@@ -2832,6 +2911,12 @@ def only_forms(decls, code, calls, address):
     if 'inline_copies' in ONLY:
         for d, v in inline_copies(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'float_orders' in ONLY:
+        # Float members (the original's zero groups, float_zeros) with the
+        # lifted order or member order, and orders near them (fn_0018aa40).
+        for fdecls in float_zeros(decls, code)[:6]:
+            for v in [code] + sorted_stores(code):
+                forms += [(fdecls, x, calls) for x in dict.fromkeys([v] + store_swaps(v) + reorders(v)[:8])]
     if 'sorted_stores' in ONLY:
         for v in sorted_stores(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]

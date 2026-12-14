@@ -28,8 +28,8 @@ tools.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
-  26,085 -> 26,087 -> 26,110 -> 26,114 (8.73% -> 9.77% of code, 931 units
-  complete),
+  26,085 -> 26,087 -> 26,110 -> 26,114 -> 26,121 (8.73% -> 9.77% of code,
+  932 units complete),
   nothing lost at any step:
   - Bytes columns: `deltas.py --bytes`, `nearmiss.py --bytes`, `lift.py
     --why` and `tools/research/fails.py` (lines `address size reason`)
@@ -256,6 +256,21 @@ tools.
       lacking addi (bitfield store order, fn_00654e84), 89 constructors
       (fn_006ef808), 88 prologue rldicl (fn_00776f7c), 87 early returns
       with branch hints (fn_005ee1ac).
+    - **The 124 near-misses one addi short** (deltas group 1, e.g.
+      fn_00654e84): the missing instruction is a second `li rX,0`. The
+      original stores some zero-only u32 members from a zero register of
+      their own: they are floats set to 0.0f (float_zeros). permute.py
+      now reads which members each `li rX,0` of the original stores
+      (`zero_store_groups`) and tries each group as the floats, and the
+      new ONLY form `float_orders` combines those with the lifted order,
+      member order (sorted_stores) and one-swap orders (`store_swaps`).
+      fn_0018aa40 matched so (floats f_8/f_c, member order with f_0/f_4
+      swapped). Over the group: 7 match (+7). word_memsets also takes
+      `FIELD(u32, base, off) = 0` runs now (fn_000bf6c8 18% -> 93% with
+      the array of 64-byte rows written as a struct array; no match yet).
+      Remaining in the group: byte and halfword zero stores from their
+      own register (fn_0049b1b8, not read by zero_store_groups), memsets
+      next to floats (fn_00654e84), bitfield updates (fn_003102e0).
     - Tried, no gain (reverted): holding a word read at offset 0 (taken
       for a vtable pointer) across a call like other loads
       (`hold_loads` skips `v.vt` values). fn_00e754bc 34% -> 93% (reads
@@ -762,7 +777,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,114 of 51,929 functions** (9.77% of code, 931 of 4,662
+- Matched: **26,121 of 51,929 functions** (9.77% of code, 932 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
