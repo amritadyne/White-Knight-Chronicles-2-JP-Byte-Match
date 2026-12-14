@@ -31,10 +31,12 @@ struct unk_002b757c_a0 : unk_002b757c_a0_base {
 extern unk_002b757c_gm2a78 g_002b757c_1;
 extern char g_002b757c_2[];
 unk_002b757c_a0::unk_002b757c_a0(int a1) {
+    unk_002b757c_gm2a78_0_94* v1;
     this->f_10c = (u32)(a1);
     fn_002deaa0((void*)(((int)(a1) + 131072) + -31960));
     fn_002dcd3c((void*)((char*)((int)(a1) + 131072) + -31952));
-    (&g_002b757c_1)->f_0->f_94->f_10 = (void*)(g_002b757c_2);
+    v1 = (unk_002b757c_gm2a78_0_94*)((&g_002b757c_1)->f_0->f_94);
+    v1->f_10 = (void*)(g_002b757c_2);
 }
 
 struct unk_002b7be4_gm2a78;
@@ -61,10 +63,12 @@ struct unk_002b7be4_a0 : unk_002b7be4_a0_base {
 extern unk_002b7be4_gm2a78 g_002b7be4_1;
 extern char g_002b7be4_2[];
 unk_002b7be4_a0::unk_002b7be4_a0(int a1) {
+    unk_002b7be4_gm2a78_0_94* v1;
     this->f_10c = (u32)(a1);
     fn_002deaa0((void*)(((int)(a1) + 131072) + -31960));
     fn_002dcd3c((void*)((char*)((int)(a1) + 131072) + -31952));
-    (&g_002b7be4_1)->f_0->f_94->f_10 = (void*)(g_002b7be4_2);
+    v1 = (unk_002b7be4_gm2a78_0_94*)((&g_002b7be4_1)->f_0->f_94);
+    v1->f_10 = (void*)(g_002b7be4_2);
 }
 
 }

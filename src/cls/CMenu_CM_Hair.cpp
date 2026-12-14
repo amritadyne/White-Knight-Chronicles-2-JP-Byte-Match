@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void fn_007da3fc(void*);
+int fn_007da3fc(void*);
 
 struct unk_007f5b3c_a0_base { unk_007f5b3c_a0_base(); virtual ~unk_007f5b3c_a0_base(); };
 struct unk_007f5b3c_a0 : unk_007f5b3c_a0_base {
