@@ -1,5 +1,8 @@
 """Classify lifted functions that compile but do not match: the first
-differing instruction (original vs ours) and the size difference."""
+differing instruction (original vs ours) and the size difference, with the
+original's code bytes behind each group. `--bytes` ranks groups by bytes.
+
+    python tools/nearmiss.py LOG [LIMIT] [--bytes]"""
 import re
 import sys
 from collections import Counter
@@ -10,7 +13,9 @@ from check import reloc_masks
 from common import ROOT, Object, Original, load_functions
 
 NOP, TOC_RESTORE = 0x60000000, 0xE8410028
-LIMIT = int(sys.argv[2]) if len(sys.argv) > 2 else 10**9
+BY_BYTES = '--bytes' in sys.argv
+_ARGS = [a for a in sys.argv[1:] if a != '--bytes']
+LIMIT = int(_ARGS[1]) if len(_ARGS) > 1 else 10**9
 
 
 def kind(x):
@@ -35,11 +40,11 @@ def name(k):
 
 
 def main():
-    log = Path(sys.argv[1]).read_text(encoding='utf-8', errors='replace')
+    log = Path(_ARGS[0]).read_text(encoding='utf-8', errors='replace')
     miss = {int(m.group(1), 16): float(m.group(2))
             for m in re.finditer(r'^([0-9a-f]{8}) +([\d.]+)% (?!MATCH)', log, re.M)}
     orig, functions = Original(), load_functions()
-    pairs, sizes, examples = Counter(), Counter(), {}
+    pairs, sizes, examples, nbytes, sbytes = Counter(), Counter(), {}, Counter(), Counter()
     for obj_path in (ROOT / 'build' / 'obj' / 'src' / 'lift').glob('*.o'):
         obj = Object(obj_path)
         for fname, section, start, size in obj.functions():
@@ -63,13 +68,17 @@ def main():
                 first = (name(kind(x)), name(kind(y)))
                 break
             d = (len(ours) - len(theirs)) // 4
-            sizes['same size' if d == 0 else ('ours longer' if d > 0 else 'ours shorter')] += 1
+            sk = 'same size' if d == 0 else ('ours longer' if d > 0 else 'ours shorter')
+            sizes[sk] += 1
+            sbytes[sk] += functions[a]
             key = first or ('(prefix equal)', 'length differs')
             pairs[key] += 1
+            nbytes[key] += functions[a]
             examples.setdefault(key, a)
-    print(sizes)
-    for k, c in pairs.most_common(40):
-        print(f'{c:6d}  {k[0]:>10} -> {k[1]:<10} e.g. {examples[k]:08x}')
+    print(', '.join(f'{k}: {n} ({sbytes[k]} bytes)' for k, n in sizes.most_common()))
+    print(' count    bytes  original -> ours')
+    for k, _ in (nbytes if BY_BYTES else pairs).most_common(40):
+        print(f'{pairs[k]:6d} {nbytes[k]:8d}  {k[0]:>10} -> {k[1]:<10} e.g. {examples[k]:08x}')
 
 
 if __name__ == '__main__':

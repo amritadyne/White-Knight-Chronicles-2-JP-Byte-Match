@@ -1,4 +1,5 @@
-# fails.py MATCHFILE OUT: for every unmatched function, lift it and record why it fails (or 'ok').
+# fails.py MATCHFILE OUT [--bytes]: for every unmatched function, lift it and record why it fails (or 'ok'):
+# OUT has lines `address size reason`; the census gives count and code bytes per reason.
 import sys, struct, multiprocessing, os, re
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # tools/
 from collections import Counter
@@ -20,7 +21,9 @@ if __name__ == '__main__':
     F = load_functions()
     todo = [a for a in sorted(F) if a not in matched and F[a]//4 <= lift.MAX_WORDS]
     with multiprocessing.Pool(int(os.environ.get('J','2')), initializer=init) as pool, open(sys.argv[2],'w') as out:
-        c = Counter()
+        c, b = Counter(), Counter()
         for a, w in pool.imap(one, todo, chunksize=16):
-            out.write(f'{a:08x} {w}\n'); c[w]+=1
-    for w,n in c.most_common(40): print(n, w)
+            out.write(f'{a:08x} {F[a]} {w}\n'); c[w]+=1; b[w]+=F[a]
+    by = b if '--bytes' in sys.argv else c
+    print(' count    bytes  reason')
+    for w,_ in by.most_common(40): print(f'{c[w]:6d} {b[w]:8d}  {w}')

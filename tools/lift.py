@@ -4186,6 +4186,7 @@ def main():
         # Only report why functions with loops fail to lift; write nothing.
         from collections import Counter
         WHY = Counter()
+        why_bytes = Counter()
         orig, functions = Original(), load_functions()
         arity = arity_finder(orig, functions)
         for address, size in sorted(functions.items()):
@@ -4193,9 +4194,13 @@ def main():
                 continue
             words = struct.unpack(f'>{size // 4}I', orig.read(address, size))
             if any(w >> 26 == 16 and s16(w & 0xFFFC) <= 0 for w in words):
+                before = Counter(WHY)
                 lift(address, words, arity)
+                for reason in WHY - before:
+                    why_bytes[reason] += size
+        print(' count    bytes  reason')
         for reason, n in WHY.most_common(25):
-            print(f'{n:6d}  {reason}')
+            print(f'{n:6d} {why_bytes[reason]:8d}  {reason}')
         return
     if '--one' in sys.argv:
         # Print one function's lifted source (for experiments); write nothing.

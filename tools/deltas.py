@@ -10,6 +10,7 @@ Needs objects of unpruned lifter output and a check log of them:
     python tools/check.py -v > build/nearmiss_check.log
     python tools/deltas.py build/nearmiss_check.log            # the groups
     python tools/deltas.py build/nearmiss_check.log 3          # functions of group 3, with sizes
+    python tools/deltas.py build/nearmiss_check.log --bytes    # groups ranked by code bytes
     git checkout -- src config progress; git clean -fd src/lift  # restore the committed output
 
 Do not run it while a pipeline runs: the first two commands rewrite src/lift.
@@ -44,9 +45,11 @@ def main():
         sys.exit(__doc__)
     log = Path(sys.argv[1]).read_text(encoding='utf-8', errors='replace')
     misses = {int(m.group(1), 16) for m in re.finditer(r'^([0-9a-f]{8}) +[\d.]+% (?!MATCH)', log, re.M)}
-    show = int(sys.argv[2]) if len(sys.argv) > 2 else None
+    by_bytes = '--bytes' in sys.argv
+    args = [a for a in sys.argv[2:] if a != '--bytes']
+    show = int(args[0]) if args else None
     orig, functions = Original(), load_functions()
-    groups, members, same = Counter(), {}, 0
+    groups, members, same, nbytes, same_bytes = Counter(), {}, 0, Counter(), 0
     for path in (ROOT / 'build' / 'obj' / 'src' / 'lift').glob('*.o'):
         obj = Object(path)
         for fname, section, start, size in obj.functions():
@@ -58,15 +61,18 @@ def main():
             ours = kinds(obj.section_bytes(section)[start:start + size])
             if theirs == ours:
                 same += 1
+                same_bytes += functions[address]
                 continue
             key = (label(ours - theirs), label(theirs - ours))
             groups[key] += 1
+            nbytes[key] += functions[address]
             members.setdefault(key, []).append(address)
-    print(f'{same} near-misses have the same instructions (order or registers differ); '
-          f'{sum(groups.values())} differ in which instructions:')
-    print('   #  count  ours extra                    ours lacks                    e.g.')
-    for i, (key, count) in enumerate(groups.most_common(40), 1):
-        print(f'{i:4d}  {count:5d}  {key[0]:<28.28}  {key[1]:<28.28}  {members[key][0]:08x}')
+    print(f'{same} near-misses ({same_bytes} bytes) have the same instructions (order or registers differ); '
+          f'{sum(groups.values())} ({sum(nbytes.values())} bytes) differ in which instructions:')
+    print('   #  count   bytes  ours extra                    ours lacks                    e.g.')
+    ranked = nbytes.most_common(40) if by_bytes else groups.most_common(40)
+    for i, (key, _) in enumerate(ranked, 1):
+        print(f'{i:4d}  {groups[key]:5d}  {nbytes[key]:6d}  {key[0]:<28.28}  {key[1]:<28.28}  {members[key][0]:08x}')
         if i == show:
             sizes = Counter(functions[a] for a in members[key])
             print(f'        sizes: {", ".join(f"{s} bytes x{n}" for s, n in sizes.most_common(8))}')
