@@ -7,6 +7,6 @@
 # A job here comes before the worker's own choice of lead. Add nothing but
 # status marks; new ideas go in HANDOFF.md.
 
-[ ] Add a total-bytes column to tools/deltas.py and tools/nearmiss.py (and
+[x] 3f1cd1bd Add a total-bytes column to tools/deltas.py and tools/nearmiss.py (and
     the lifter's failure-reason counts), so leads are chosen by code bytes
     unlocked rather than by function count.
