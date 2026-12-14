@@ -780,6 +780,48 @@ def inline_helpers(code):
     return variants[:6]
 
 
+def inline_copies(decls, code):
+    """[(decls, code)]: inline_helpers with the helper's parameter of a copy
+    of the object's struct under another tag, used directly (not cast back):
+    the converted pointer is a second pseudo of the same value live across
+    the call, which gets a callee-saved register of its own; postreload then
+    reads everything through the first and the second is left saved but
+    unused (fn_008b6634: strncpy(&this->name, s, 32); name[31] = 0; then a
+    store through this; r28 and r29 saved, only r28 used)."""
+    lines = code.split('\n')
+    m = re.match(r'^\S.*? fn_[0-9a-f]{8}\((unk_\w+_a0)\* a0\b', lines[0])
+    if not m:
+        return []
+    tag = m.group(1)
+    body = next((d for d in decls if d.startswith(f'struct {tag} {{')), None)
+    if body is None:
+        return []
+    copy = f'{tag}_c'
+    cdecl = body.replace(f'struct {tag} {{', f'struct {copy} {{', 1)
+    runs = []
+    i = 1
+    while i < len(lines) - 1:
+        c = CALL_ON.match(lines[i])
+        if c:
+            j = i + 1
+            while j < len(lines) - 1 and lines[j].startswith('    ') and not lines[j].startswith('     ') \
+                    and 'a0' in lines[j] and not re.search(r'\b(if|for|while|return)\b', lines[j]):
+                j += 1
+            if not any(re.search(r'\bt\d+\b', l) for l in lines[i:j]):
+                runs += [(i, k) for k in range(i + 1, j + 1)][:4]
+            i = j
+        else:
+            i += 1
+    out = []
+    for n, (i, j) in enumerate(runs[:6]):
+        name = f'{tag}_i{n}'
+        head = f'static inline void {name}({copy}* a0) {{\n' + '\n'.join(lines[i:j]) + '\n}'
+        new = list(lines)
+        new[i:j] = [f'    {name}(({copy}*)a0);']
+        out.append((decls + [cdecl], head + '\n' + '\n'.join(new)))
+    return out
+
+
 def cheap_variants(code):
     """The few whole-function forms worth a compile for larger functions:
     a struct returned by value, the void version and pointer tests."""
@@ -2696,6 +2738,9 @@ def only_forms(decls, code, calls, address):
         if name in ONLY:
             for v in globals()[name](code):
                 forms += [(decls, x, calls) for x in [v] + reorders(v)[:24]]
+    if 'inline_copies' in ONLY:
+        for d, v in inline_copies(decls, code):
+            forms += [(d, x, calls) for x in [v] + reorders(v)[:4]]
     if 'word_memsets' in ONLY:
         for v in word_memsets(code):
             for fdecls in float_zeros(decls, v):
@@ -2794,6 +2839,10 @@ def _forms(item):
     # few orders.
     for fdecls in float_zeros(decls, code):
         forms += [(fdecls, v, calls) for v in [code] + reorders(code)[:24]]
+    # Runs on the object in inline helpers taking a copy of its struct
+    # (inline_copies).
+    for d, v in inline_copies(decls, code):
+        forms += [(d, x, calls) for x in [v] + reorders(v)[:4]]
     # ... and with a run of word zeros as a memset (word_memsets).
     for v in word_memsets(code):
         for fdecls in float_zeros(decls, v):
