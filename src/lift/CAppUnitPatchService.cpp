@@ -8,6 +8,9 @@ void fn_009bcf74(void*, int);
 void fn_009bcff8(void*);
 void* fn_009bd314(int, int);
 void fn_009bd8a8(void*, int, void*);
+int fn_00bcd8f0(void);
+int fn_00bcd900(int, int, int, int, int, int);
+int fn_00bcd910(int, int);
 
 void* fn_009bf3bc(int a0, int a1) {
     void* t0;
@@ -61,6 +64,13 @@ extern char g_009bf4cc_1[];
 void fn_009bf4cc(unk_009bf4cc_a0* a0) {
     fn_009bd8a8((void*)(a0), (int)(4), (void*)(g_009bf4cc_0));
     a0->f_0 = (void*)(g_009bf4cc_1);
+}
+
+int fn_009bf790(void) {
+    fn_00bcd8f0();
+    fn_00bcd900((int)(1), (int)(1), (int)(0), (int)(0), (int)(0), (int)(0));
+    fn_00bcd910((int)(1), (int)(1));
+    return (int)(1);
 }
 
 }

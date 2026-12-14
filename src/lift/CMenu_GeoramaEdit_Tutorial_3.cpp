@@ -10,8 +10,8 @@ static int __attribute__((noinline)) stub_00927c40(void* p0) { int r; __asm__ vo
 void fn_0092a758(u32);
 void fn_0092a904(u32, int);
 void fn_0092a9d8(u32, int, int);
-void fn_00bc8c50(void*, int);
-void fn_00bc93f0(u32, int, int);
+int fn_00bc8c50(void*, int);
+int fn_00bc93f0(u32, int, int);
 void fn_00bc9400(u32, int, void*, int, int);
 
 struct unk_00927bf8_a0 {

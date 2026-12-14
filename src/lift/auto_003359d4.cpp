@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void fn_0003f9e4(int);
+int fn_0003f9e4(int);
 void fn_0003fab4(int, u32);
 
 struct unk_00336450_gm1b80;

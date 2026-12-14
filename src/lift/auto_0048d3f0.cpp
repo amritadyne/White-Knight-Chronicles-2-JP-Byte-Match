@@ -4,7 +4,17 @@
 
 extern "C" {
 
+int fn_00038f84(void*);
+int fn_00038fc0(void*, void*, int);
+int fn_0003928c(void*, void*);
+int fn_000394a4(void*, void*);
+int fn_00039a08(void*);
 void* fn_000769b4(void*, int, int, int, int, int);
+int fn_0037a360(void*);
+void* fn_0037a3c4(void*, int);
+static void __attribute__((noinline)) stub_0048bb54(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_0048bb8c(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_0048bba8(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_0048c9e4(void* p0, void* p1, u8 p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static void __attribute__((noinline)) stub_0048caac(void* p0, void* p1, u8 p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static void __attribute__((noinline)) stub_0048cb74(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
@@ -44,6 +54,113 @@ void fn_0048d6b4(void* a0, int a1, int a2) {
     void* t0;
     t0 = fn_000769b4((void*)(g_0048d6b4_0), (int)(a1), (int)(0), (int)(-1), (int)(0), (int)(0));
     stub_0048ce0c((void*)(a0), (void*)(t0), (u8)((u8)a2));
+}
+
+struct unk_0048d884_a0 {
+    void* f_0;
+};
+extern char g_0048d884_0[];
+extern char g_0048d884_1[];
+int fn_0048d884(unk_0048d884_a0* a0, void* a1, void* a2, u32 a3) {
+    int t0;
+    void* t6;
+    char l[2096] __attribute__((aligned(8)));
+    if ((int)(a1) != (int)(0)) {
+        if ((int)(a2) != (int)(0)) {
+            if ((int)(a3) == (int)(0)) {
+                return (int)(0);
+            }
+            t0 = fn_0037a360((void*)(a1));
+            if ((int)((u32)(t0) & 0xff) == (int)(0)) {
+                return (int)(0);
+            }
+            stub_0048bb54((void*)(a0));
+            a0->f_0 = (void*)(a1);
+            FIELD(void*, g_0048d884_0, 0) = (void*)(a0);
+            fn_00038f84((void*)((&l)));
+            fn_00038f84((void*)((&l)));
+            fn_000394a4((void*)((&l)), (void*)(g_0048d884_1));
+            fn_00038fc0((void*)((&l)), (void*)(a2), (int)((int)a3));
+            t6 = fn_0037a3c4((void*)(a1), (int)(1));
+            fn_0003928c((void*)((&l)), (void*)(t6));
+            fn_00039a08((void*)((&l)));
+            FIELD(u32, g_0048d884_0, 0) = (u32)(0);
+            return (int)(1);
+        }
+    }
+    return (int)(0);
+}
+
+struct unk_0048db60_a0 {
+    char pad_0[48];
+    void* f_30;
+};
+extern char g_0048db60_0[];
+extern char g_0048db60_1[];
+int fn_0048db60(unk_0048db60_a0* a0, void* a1, void* a2, u32 a3) {
+    int t0;
+    void* t6;
+    char l[2096] __attribute__((aligned(8)));
+    if ((int)(a1) != (int)(0)) {
+        if ((int)(a2) != (int)(0)) {
+            if ((int)(a3) == (int)(0)) {
+                return (int)(0);
+            }
+            t0 = fn_0037a360((void*)(a1));
+            if ((int)((u32)(t0) & 0xff) == (int)(0)) {
+                return (int)(0);
+            }
+            stub_0048bba8((void*)(a0));
+            a0->f_30 = (void*)(a1);
+            FIELD(void*, g_0048db60_0, 0) = (void*)(a0);
+            fn_00038f84((void*)((&l)));
+            fn_00038f84((void*)((&l)));
+            fn_000394a4((void*)((&l)), (void*)(g_0048db60_1));
+            fn_00038fc0((void*)((&l)), (void*)(a2), (int)((int)a3));
+            t6 = fn_0037a3c4((void*)(a1), (int)(1));
+            fn_0003928c((void*)((&l)), (void*)(t6));
+            fn_00039a08((void*)((&l)));
+            FIELD(u32, g_0048db60_0, 0) = (u32)(0);
+            return (int)(1);
+        }
+    }
+    return (int)(0);
+}
+
+struct unk_0048dcc0_a0 {
+    char pad_0[32];
+    void* f_20;
+};
+extern char g_0048dcc0_0[];
+extern char g_0048dcc0_1[];
+int fn_0048dcc0(unk_0048dcc0_a0* a0, void* a1, void* a2, u32 a3) {
+    int t0;
+    void* t6;
+    char l[2096] __attribute__((aligned(8)));
+    if ((int)(a1) != (int)(0)) {
+        if ((int)(a2) != (int)(0)) {
+            if ((int)(a3) == (int)(0)) {
+                return (int)(0);
+            }
+            t0 = fn_0037a360((void*)(a1));
+            if ((int)((u32)(t0) & 0xff) == (int)(0)) {
+                return (int)(0);
+            }
+            stub_0048bb8c((void*)(a0));
+            a0->f_20 = (void*)(a1);
+            FIELD(void*, g_0048dcc0_0, 0) = (void*)(a0);
+            fn_00038f84((void*)((&l)));
+            fn_00038f84((void*)((&l)));
+            fn_000394a4((void*)((&l)), (void*)(g_0048dcc0_1));
+            fn_00038fc0((void*)((&l)), (void*)(a2), (int)((int)a3));
+            t6 = fn_0037a3c4((void*)(a1), (int)(1));
+            fn_0003928c((void*)((&l)), (void*)(t6));
+            fn_00039a08((void*)((&l)));
+            FIELD(u32, g_0048dcc0_0, 0) = (u32)(0);
+            return (int)(1);
+        }
+    }
+    return (int)(0);
 }
 
 }

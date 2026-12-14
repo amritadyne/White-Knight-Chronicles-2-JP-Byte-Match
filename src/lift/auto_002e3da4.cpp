@@ -14,10 +14,10 @@ void fn_0001c77c(u32, int);
 void fn_0001f858_2(u32, int, int, float, float);
 void fn_0001f858(u32, int, int);
 void fn_000201c0(u32, int);
-void fn_00028400(u32, int);
+int fn_00028400(u32, int);
 void fn_00029054(u32, int);
 void fn_000e1eec(float);
-void fn_00143b00(void);
+int fn_00143b00(void);
 void fn_001528a8(u32, int);
 void fn_002171d4(u32, int, int);
 void fn_00217854(u32);
@@ -63,8 +63,9 @@ int fn_003205dc(void*);
 int fn_003240e0(void*);
 void fn_00509a2c(u32, int);
 int fn_00509ef8(void*, int);
-void fn_00bc3920(u32, int, int);
+int fn_00bc3920(u32, int, int);
 int fn_00bc3e60(void*, void*, void*, int);
+int fn_00bc6720(u32, int, int, int);
 
 extern char g_002e3da4_0[];
 extern char g_002e3da4_1[];
@@ -1286,6 +1287,73 @@ void fn_002eb31c(int a0) {
     v0 = (u32)((&g_002eb31c_0)->f_0->f_40);
     fn_00bc3920((u32)(v0), (int)(6205), (int)(a0));
     fn_00bc3920((u32)(v0), (int)(6207), (int)(a0));
+}
+
+struct unk_002eb950_gm23bc;
+struct unk_002eb950_gm23bc_0;
+struct unk_002eb950_gm23bc {
+    unk_002eb950_gm23bc_0* f_0;
+};
+struct unk_002eb950_gm23bc_0 {
+    char pad_0[64];
+    u32 f_40;
+};
+extern unk_002eb950_gm23bc g_002eb950_0;
+void fn_002eb950(int a0) {
+    u32 v0;
+    v0 = (u32)((&g_002eb950_0)->f_0->f_40);
+    fn_00bc3920((u32)(v0), (int)(6208), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(6213), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(6175), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(4110), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(6181), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(6166), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(6152), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(4111), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(4112), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(4116), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(4124), (int)(a0));
+    fn_00bc6720((u32)(v0), (int)(6163), (int)(a0), (int)(6160));
+    fn_00bc6720((u32)(v0), (int)(6150), (int)(a0), (int)(6147));
+    fn_00bc6720((u32)(v0), (int)(6261), (int)(a0), (int)(6249));
+    fn_00bc6720((u32)(v0), (int)(6180), (int)(a0), (int)(6177));
+    fn_00bc6720((u32)(v0), (int)(6151), (int)(a0), (int)(6147));
+    fn_00bc6720((u32)(v0), (int)(6164), (int)(a0), (int)(6160));
+    fn_00bc3920((u32)(v0), (int)(6212), (int)(a0));
+    fn_00bc6720((u32)(v0), (int)(6165), (int)(a0), (int)(6160));
+    fn_00bc6720((u32)(v0), (int)(6153), (int)(a0), (int)(6147));
+    fn_00bc6720((u32)(v0), (int)(6189), (int)(a0), (int)(6184));
+    fn_00bc6720((u32)(v0), (int)(6190), (int)(a0), (int)(6184));
+    fn_00bc6720((u32)(v0), (int)(6191), (int)(a0), (int)(6184));
+    fn_00bc6720((u32)(v0), (int)(6192), (int)(a0), (int)(6184));
+    fn_00bc6720((u32)(v0), (int)(6193), (int)(a0), (int)(6184));
+    fn_00bc6720((u32)(v0), (int)(6195), (int)(a0), (int)(6184));
+    fn_00bc6720((u32)(v0), (int)(6188), (int)(a0), (int)(6184));
+    fn_00bc3920((u32)(v0), (int)(6176), (int)(a0));
+    fn_00bc6720((u32)(v0), (int)(6254), (int)(a0), (int)(6251));
+    fn_00bc6720((u32)(v0), (int)(6198), (int)(a0), (int)(6196));
+    fn_00bc6720((u32)(v0), (int)(6267), (int)(a0), (int)(6264));
+    fn_00bc6720((u32)(v0), (int)(6268), (int)(a0), (int)(6264));
+    fn_00bc6720((u32)(v0), (int)(6269), (int)(a0), (int)(6264));
+    fn_00bc6720((u32)(v0), (int)(6240), (int)(a0), (int)(6237));
+    fn_00bc6720((u32)(v0), (int)(6241), (int)(a0), (int)(6237));
+    fn_00bc6720((u32)(v0), (int)(6211), (int)(a0), (int)(6209));
+    fn_00bc6720((u32)(v0), (int)(6272), (int)(a0), (int)(6270));
+    fn_00bc6720((u32)(v0), (int)(6235), (int)(a0), (int)(6233));
+    fn_00bc6720((u32)(v0), (int)(6204), (int)(a0), (int)(6202));
+    fn_00bc6720((u32)(v0), (int)(6174), (int)(a0), (int)(6172));
+    fn_00bc6720((u32)(v0), (int)(6245), (int)(a0), (int)(6242));
+    fn_00bc6720((u32)(v0), (int)(6225), (int)(a0), (int)(6223));
+    fn_00bc6720((u32)(v0), (int)(6273), (int)(a0), (int)(6273));
+    fn_00bc6720((u32)(v0), (int)(6228), (int)(a0), (int)(6226));
+    fn_00bc6720((u32)(v0), (int)(6331), (int)(a0), (int)(6330));
+    fn_00bc3920((u32)(v0), (int)(6167), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(6168), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(6218), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(6219), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(6320), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(6343), (int)(a0));
+    fn_00bc3920((u32)(v0), (int)(6348), (int)(a0));
 }
 
 struct unk_002ecb40_gm23d0;

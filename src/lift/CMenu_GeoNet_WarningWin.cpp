@@ -7,7 +7,7 @@ extern "C" {
 void fn_00046278(void*);
 int fn_006abce0(u32);
 void fn_00bc2f30(void*, int, int);
-void fn_00bc31f0(void*, void*);
+int fn_00bc31f0(void*, void*);
 
 struct unk_00730a00_a0 {
     char pad_0[116];

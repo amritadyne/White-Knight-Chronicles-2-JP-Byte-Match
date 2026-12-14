@@ -30,7 +30,7 @@ void fn_007c2410(u32, void*);
 void fn_007c5eb0(u32, void*);
 void fn_007c8388(u32, void*);
 void fn_007ccd80(u32, void*);
-void fn_00bc31f0(void*, int);
+int fn_00bc31f0(void*, int);
 
 struct unk_006b02ec_g41f4;
 struct unk_006b02ec_g41f4_0;

@@ -6,11 +6,11 @@ extern "C" {
 
 int fn_00041b4c(int);
 void* fn_00043620(void*, int);
-void fn_00045f7c(void*, int);
+int fn_00045f7c(void*, int);
 int fn_001d0500(void*, u16);
 void* fn_001d1c78(void*);
 int fn_001d3898(void*, void*, void*, u16);
-void fn_007da52c(void*);
+int fn_007da52c(void*);
 static int __attribute__((noinline)) stub_007e84cc(void* p0, int p1, int p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
 int fn_007faab0(void*, void*, int);
 int fn_007facb8(void*, void*, int);

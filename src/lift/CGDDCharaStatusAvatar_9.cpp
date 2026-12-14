@@ -5,7 +5,7 @@
 extern "C" {
 
 void* fn_00238b28(void*, void*);
-void fn_00bc2f10(void*, int, int);
+int fn_00bc2f10(void*, int, int);
 
 struct unk_003aa3fc_a0 {
     virtual void vf0();

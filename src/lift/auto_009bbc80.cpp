@@ -5,6 +5,16 @@
 extern "C" {
 
 void* fn_009bbb60(void*, int);
+int fn_00bcd8f0(void);
+int fn_00bcd900(int, int, int, int, int, int);
+int fn_00bcd910(int, int);
+
+int fn_009bc2f0(void) {
+    fn_00bcd8f0();
+    fn_00bcd900((int)(1), (int)(1), (int)(0), (int)(0), (int)(0), (int)(0));
+    fn_00bcd910((int)(1), (int)(1));
+    return (int)(1);
+}
 
 extern char g_009bc348_0[];
 void* fn_009bc348(int a0) {

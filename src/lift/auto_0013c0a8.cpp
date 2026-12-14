@@ -5,23 +5,23 @@
 extern "C" {
 
 void fn_000fa5bc(u32, int);
-void fn_000fb1a0(u32, u32);
-void fn_000fd864(u32, u32, u32, u32);
+int fn_000fb1a0(u32, u32);
+int fn_000fd864(u32, u32, u32, u32);
 void fn_000fd89c(u32, u32, u32, u32);
 void fn_000fed60(u32, void*, u16);
 void fn_00102810(u32, u32);
 void fn_0011adec(u32, int, u32, u32);
-void fn_00143d64(u32, int);
-void fn_0014532c(u32, u32);
-void fn_001462b0(int);
+int fn_00143d64(u32, int);
+int fn_0014532c(u32, u32);
+int fn_001462b0(int);
 void* fn_002e4124(u32);
-void fn_002e6700_2(u32, void*, int, int, int);
-void fn_002e6700_3(u32, u32, int, int, int);
-void fn_002e6700(u32, int, int, int, int);
+int fn_002e6700_2(u32, void*, int, int, int);
+int fn_002e6700_3(u32, u32, int, int, int);
+int fn_002e6700(u32, int, int, int, int);
 void fn_00323620(void*, int, int);
 void fn_0054d500(u8);
 void fn_005503bc(void*, u32);
-void fn_00bc5340(u32);
+int fn_00bc5340(u32);
 void fn_00bc53f0(int);
 
 struct unk_0013c0a8_gm6308;

@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void fn_0001bc64(u32, int, int);
+int fn_0001bc64(u32, int, int);
 void fn_0001c2cc(u32, int, float, float);
 void fn_0001c420(u32, int, int);
 void fn_0001c77c(u32, int);
@@ -12,8 +12,8 @@ void fn_0001d6f4(u32);
 void fn_0001d798(u32);
 void fn_0001f858(u32, int, int);
 void* fn_000769b4(void*, int, int, int, int, int);
-void fn_000bf4c8_2(void*, void*);
-void fn_000bf4c8(void*, int);
+int fn_000bf4c8_2(void*, void*);
+int fn_000bf4c8(void*, int);
 void fn_001690f4(u32);
 void fn_0022696c(u32, int);
 static void __attribute__((noinline)) stub_002e3494(void* p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }

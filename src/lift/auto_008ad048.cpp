@@ -5,7 +5,7 @@
 extern "C" {
 
 int fn_008b7a58(u32, int);
-void fn_008b7c30(u32, void*, int);
+int fn_008b7c30(u32, void*, int);
 void* fn_008b8068(u32, int);
 int fn_008b8d50(u32, void*, u8);
 int fn_008b8ee0(u32, void*, int, int);

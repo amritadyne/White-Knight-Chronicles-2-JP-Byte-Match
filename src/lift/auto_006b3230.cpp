@@ -16,15 +16,15 @@ void fn_0012cdc0(void*);
 void fn_0012f600(void*);
 void fn_0012f700(void*);
 void fn_00133390(u32, int);
-void fn_003dd14c(u32, void*, int);
+int fn_003dd14c(u32, void*, int);
 int fn_003df148(u32, int);
 int fn_003df774(u32, void*);
-void fn_003e08b0(u32, int, int);
+int fn_003e08b0(u32, int, int);
 void fn_003f4b60(u32, int);
 void fn_003f4b80(u32, int);
 int fn_003f4b90(u32);
-void fn_003f8694(u32, int, int, int, int, int);
-void fn_003f8980(u32, int);
+int fn_003f8694(u32, int, int, int, int, int);
+int fn_003f8980(u32, int);
 void fn_003f916c(u32, int);
 void fn_003f9400(u32, int);
 void* fn_0045c230(u32, int);
@@ -36,7 +36,7 @@ static void __attribute__((noinline)) stub_006ad5c8(void* p0, void* p1, u32 p2, 
 static void __attribute__((noinline)) stub_006ad640(void* p0, void* p1, u32 p2, int p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
 static int __attribute__((noinline)) stub_006ae724(void* p0, u32 p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 void fn_00bc2f30(void*, int, int);
-void fn_00bc31f0(void*, void*);
+int fn_00bc31f0(void*, void*);
 
 struct unk_006b32b8_g4218;
 struct unk_006b32b8_g4218 {

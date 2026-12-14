@@ -10,6 +10,9 @@ void fn_009bcff8(void*);
 void* fn_009bd314(int, int);
 void fn_009bd484(void*, void*);
 void fn_009bd8a8(void*, int, void*);
+int fn_00bcd8f0(void);
+int fn_00bcd900(int, int, int, int, int, int);
+int fn_00bcd910(int, int);
 void fn_00bcd920(u32);
 void fn_00bcd9a0(u32, void*);
 void fn_00bcd9b0(u32, void*);
@@ -17,11 +20,12 @@ void fn_00bcd9c0(u32, void*);
 void fn_00bcd9d0(u32);
 void fn_00bcd9e0(u32);
 void fn_00bcd9f0(void);
-void fn_00bcda00(u32);
+int fn_00bcda00(u32);
 void fn_00bcda50(u32);
 void fn_00bcda60(u32, void*);
-void fn_00bcda70(u32, int);
+int fn_00bcda70(u32, int);
 void fn_00bcda80(u32);
+int fn_00bcdb10(int, int, int, int, int, int);
 
 extern char g_009be2c4_0[];
 void* fn_009be2c4(int a0) {
@@ -122,6 +126,14 @@ void fn_009be444(void* a0, void* a1) {
     fn_00bcda00((u32)((&g_009be444_0)->f_0->f_70));
     fn_00bcd920((u32)((&g_009be444_0)->f_0->f_48));
     fn_009bd484((void*)(a0), (void*)(a1));
+}
+
+int fn_009be90c(void) {
+    fn_00bcd8f0();
+    fn_00bcd900((int)(1), (int)(1), (int)(0), (int)(0), (int)(0), (int)(0));
+    fn_00bcdb10((int)(2), (int)(1), (int)(0), (int)(0), (int)(0), (int)(0));
+    fn_00bcd910((int)(8), (int)(2));
+    return (int)(1);
 }
 
 }

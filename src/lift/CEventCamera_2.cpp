@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void fn_00bc31f0(void*, int);
+int fn_00bc31f0(void*, int);
 
 struct unk_00512c08_a0 {
     char pad_0[320];

@@ -4,9 +4,16 @@
 
 extern "C" {
 
+void* fn_0083f810(void*, void*);
 void fn_00bc8190(void*);
+int fn_00bc8660(void*, u32, int, int, void*, u32);
+void fn_00bc8680(void*, u32, int, float);
+void* fn_00bc86f0(void*, void*, int, int, int, int);
 void fn_00bc9940(void*);
 void fn_00bc9950(void*);
+void fn_00bc9980(void*);
+void fn_00bc9990(void*, void*);
+void fn_00bc99a0(void*, void*);
 
 struct unk_008621cc_a0 {
     void* f_0;
@@ -58,6 +65,87 @@ void fn_008622b0(unk_008622b0_a0* a0) {
     fn_00bc9950((void*)(a0));
     a0->f_0 = (void*)(g_008622b0_0);
     a0->f_d4 = (u32)(0);
+}
+
+struct unk_00862470_l;
+struct unk_00862470_l {
+    u16 f_0;
+    u16 f_2;
+    u16 f_4;
+    u16 f_6;
+    u16 f_8;
+    u16 f_a;
+    u16 f_c;
+    u16 f_e;
+    u16 f_10;
+};
+struct unk_00862470_a0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void vf21();
+    virtual void vf22();
+    virtual void vf23();
+    virtual int vf24(void*, int);
+    char pad_4[204];
+    u32 f_d0;
+    u32 f_d4;
+};
+struct unk_00862470_a2 {
+    char pad_0[404];
+    u32 f_194;
+};
+extern char g_00862470_0[];
+extern char g_00862470_1[];
+int fn_00862470(unk_00862470_a0* a0, int a1, unk_00862470_a2* a2) {
+    void* t3;
+    void* t4;
+    int t8;
+    unk_00862470_l l;
+    u32 v0;
+    u32 v1;
+    if ((int)(a2) != (int)(0)) {
+        v0 = (u32)(a2->f_194);
+        fn_00bc9980((void*)(a0));
+        a0->f_d0 = (u32)(1);
+        l.f_0 = (u16)(949);
+        l.f_2 = (u16)(145);
+        l.f_4 = (u16)(960);
+        l.f_6 = (u16)(963);
+        l.f_8 = (u16)(961);
+        l.f_a = (u16)(962);
+        l.f_c = (u16)(964);
+        l.f_e = (u16)(967);
+        l.f_10 = (u16)(76);
+        fn_00bc9990((void*)(a0), (void*)((&l)));
+        fn_00bc99a0((void*)(a0), (void*)(a2));
+        v1 = (u32)(a0->f_d4);
+        t3 = fn_00bc86f0((void*)(g_00862470_1), (void*)(g_00862470_0), (int)(0), (int)(-1), (int)(0), (int)(0));
+        t4 = fn_0083f810((void*)(v1), (void*)(t3));
+        fn_00bc8660((void*)(a2), (u32)(v0), (int)(958), (int)(0), (void*)(t4), (u32)(268435968));
+        fn_00bc8680((void*)(a2), (u32)(v0), (int)(953), (float)(1.0f));
+        fn_00bc8680((void*)(a2), (u32)(v0), (int)(954), (float)(1.0f));
+        t8 = a0->vf24((void*)(a2), (int)(0));
+    }
+    return (int)(1);
 }
 
 void* fn_00862774(int a0) {

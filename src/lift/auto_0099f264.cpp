@@ -12,7 +12,7 @@ static void __attribute__((noinline)) stub_0099dde8(int p0) { wkc2_may_throw(); 
 static void __attribute__((noinline)) stub_0099dee8(int p0) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_0099f354(int p0) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0)); }
 void* fn_00bc9020(void*);
-void fn_00bcd390(int, int, int);
+int fn_00bcd390(int, int, int);
 void* fn_00bcd3a0(int, int, int, int);
 
 struct unk_0099f264_vc0 {

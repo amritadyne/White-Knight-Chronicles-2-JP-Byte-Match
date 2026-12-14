@@ -5,8 +5,42 @@
 extern "C" {
 
 static void* __attribute__((noinline)) stub_00282d60(void* p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+int fn_00bc60e0(int);
+void* fn_00bc6100(int);
+int fn_00bc6110(int, int);
+void fn_00bc6120(void*, void*, int);
+int fn_00bc6130(void*, int);
+int fn_00bc6140(void*, int, void*);
+int fn_00bc6150(void*, int);
 void fn_00bc6180(void*, int);
 int fn_00bc62a0(void*, int);
+
+struct unk_00282d60_l;
+struct unk_00282d60_l {
+    u32 f_0;
+};
+extern char g_00282d60_0[];
+void* fn_00282d60(int a0) {
+    int t0;
+    void* t1;
+    int t2;
+    int t6;
+    unk_00282d60_l l;
+    int v0;
+    t0 = fn_00bc60e0((int)(a0));
+    if ((int)(t0) > (int)(0)) {
+        t1 = fn_00bc6100((int)(a0));
+        t2 = fn_00bc6110((int)(a0), (int)(0));
+        fn_00bc6120((void*)(t1), (void*)(g_00282d60_0), (int)(-1));
+        fn_00bc6130((void*)(t1), (int)(t2));
+        fn_00bc6140((void*)(t1), (int)(-1), (void*)((&l)));
+        t6 = fn_00bc6150((void*)(t1), (int)(1));
+        v0 = (int)(l.f_0);
+    } else {
+        v0 = (int)(0);
+    }
+    return (void*)(v0);
+}
 
 int fn_00282e1c(int a0) {
     void* t1;

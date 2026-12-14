@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void fn_002dbb80(void*, void*);
+int fn_002dbb80(void*, void*);
 void fn_00c1a350(void*, void*, void*);
 
 struct unk_002ce050_l;

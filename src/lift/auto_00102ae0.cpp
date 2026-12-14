@@ -11,7 +11,7 @@ void fn_0012bde4(void*);
 void fn_0012fb9c(void*);
 void fn_0012fbc0(void*);
 void fn_0013142c(void*);
-void fn_0014229c(void*, int, u32);
+int fn_0014229c(void*, int, u32);
 void* fn_003f4c58(u32);
 int fn_00bc3880(void);
 int fn_00bc3890(void);

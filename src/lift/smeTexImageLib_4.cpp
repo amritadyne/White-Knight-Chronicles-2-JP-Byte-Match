@@ -5,13 +5,13 @@
 extern "C" {
 
 void* fn_000769b4(void*, int, int, int, int, int);
-void fn_00c0018c(void*, void*, void*);
-void fn_00c0102c(void*, void*, void*);
-void fn_00c02670(void*, void*, void*);
-void fn_00c03730_2(void*, int, int);
-void fn_00c03730(void*, void*, void*);
-void fn_00c0463c_2(void*, int, int);
-void fn_00c0463c(void*, void*, void*);
+int fn_00c0018c(void*, void*, void*);
+int fn_00c0102c(void*, void*, void*);
+int fn_00c02670(void*, void*, void*);
+int fn_00c03730_2(void*, int, int);
+int fn_00c03730(void*, void*, void*);
+int fn_00c0463c_2(void*, int, int);
+int fn_00c0463c(void*, void*, void*);
 
 struct unk_001f8cdc_a0 {
     char pad_0[92];

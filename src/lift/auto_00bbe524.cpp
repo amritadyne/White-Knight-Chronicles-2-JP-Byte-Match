@@ -8,7 +8,7 @@ int fn_00b94680(int, void*);
 int fn_00b94fbc(int, void*, int, int);
 void fn_00b97634(int);
 void fn_00b976b0(int);
-void fn_00bc0764(void*, int, void*, int, void*);
+int fn_00bc0764(void*, int, void*, int, void*);
 
 extern char g_00bbe524_0[];
 extern char g_00bbe524_1[];

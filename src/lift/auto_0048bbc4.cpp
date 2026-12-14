@@ -4,9 +4,15 @@
 
 extern "C" {
 
+int fn_00038f84(void*);
+int fn_00038fc0(void*, void*, int);
+int fn_0003928c(void*, void*);
+int fn_000394a4(void*, void*);
+int fn_00039a08(void*);
 void* fn_00041bd0(int);
 void* fn_000769b4(void*, int, int, int, int, int);
 int fn_0037a360(void*);
+void* fn_0037a3c4(void*, int);
 static void __attribute__((noinline)) stub_0048bb54(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_0048bb70(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_0048bb8c(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
@@ -268,6 +274,42 @@ void* fn_0048d1b4(unk_0048d1b4_a0* a0) {
         return (void*)(0);
     }
     return (void*)(a0->f_4);
+}
+
+struct unk_0048d234_a0 {
+    char pad_0[16];
+    void* f_10;
+};
+extern char g_0048d234_0[];
+extern char g_0048d234_1[];
+int fn_0048d234(unk_0048d234_a0* a0, void* a1, void* a2, u32 a3) {
+    int t0;
+    void* t6;
+    char l[2096] __attribute__((aligned(8)));
+    if ((int)(a1) != (int)(0)) {
+        if ((int)(a2) != (int)(0)) {
+            if ((int)(a3) == (int)(0)) {
+                return (int)(0);
+            }
+            t0 = fn_0037a360((void*)(a1));
+            if ((int)((u32)(t0) & 0xff) == (int)(0)) {
+                return (int)(0);
+            }
+            stub_0048bb70((void*)(a0));
+            a0->f_10 = (void*)(a1);
+            FIELD(void*, g_0048d234_0, 0) = (void*)(a0);
+            fn_00038f84((void*)((&l)));
+            fn_00038f84((void*)((&l)));
+            fn_000394a4((void*)((&l)), (void*)(g_0048d234_1));
+            fn_00038fc0((void*)((&l)), (void*)(a2), (int)((int)a3));
+            t6 = fn_0037a3c4((void*)(a1), (int)(1));
+            fn_0003928c((void*)((&l)), (void*)(t6));
+            fn_00039a08((void*)((&l)));
+            FIELD(u32, g_0048d234_0, 0) = (u32)(0);
+            return (int)(1);
+        }
+    }
+    return (int)(0);
 }
 
 extern char g_0048d394_0[];

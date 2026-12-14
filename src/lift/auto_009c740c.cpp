@@ -5,7 +5,7 @@
 extern "C" {
 
 void* fn_009ef0c0(int, int);
-void fn_009fdf54(int, void*, void*, void*);
+int fn_009fdf54(int, void*, void*, void*);
 
 struct unk_009c7b78_l;
 struct unk_009c7b78_l {

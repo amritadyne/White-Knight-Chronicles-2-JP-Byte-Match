@@ -6,7 +6,7 @@ extern "C" {
 
 void fn_00046278(void*);
 int fn_000dbcac(u32, float, float, float, float, float, float);
-void fn_00bc2f10(void*, void*, int);
+int fn_00bc2f10(void*, void*, int);
 int fn_00bc7cb0(void);
 
 struct unk_00606c5c_g288c;

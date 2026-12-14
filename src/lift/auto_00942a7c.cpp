@@ -7,7 +7,7 @@ extern "C" {
 void* fn_0094f5ec(void);
 void* fn_0094f5f4(void);
 void* fn_0094f5fc(void);
-void fn_00bca3f0(void*, void*, void*, void*, void*, int);
+int fn_00bca3f0(void*, void*, void*, void*, void*, int);
 void fn_00bcabe0(u32, u32, int);
 
 struct unk_00942cd4_l;

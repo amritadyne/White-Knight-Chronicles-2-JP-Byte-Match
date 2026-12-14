@@ -5,8 +5,8 @@
 extern "C" {
 
 int fn_00bc8710(int, int, int);
-void fn_00bc87a0_2(void*, int);
-void fn_00bc87a0(int, int);
+int fn_00bc87a0_2(void*, int);
+int fn_00bc87a0(int, int);
 void* fn_00bc9350(int, int);
 int fn_00bc97a0(int, int);
 int fn_00bcb570(int, int, int);

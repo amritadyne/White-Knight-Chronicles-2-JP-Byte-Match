@@ -17,7 +17,7 @@ void* fn_00a173e0(int, int, int, int);
 void* fn_00a174a4(int, int);
 void* fn_00a174f4(int, int);
 void* fn_00a17544(void);
-void fn_00bc8af0(int, void*, int);
+int fn_00bc8af0(int, void*, int);
 
 void* fn_00a15294(void) {
     void* t0;

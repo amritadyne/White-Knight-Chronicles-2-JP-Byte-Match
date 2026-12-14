@@ -5,14 +5,14 @@
 extern "C" {
 
 void fn_000e9344(void*);
-void fn_000e97e0(int);
-void fn_000e9858(int, int);
-void fn_000e98e4_2(int);
+int fn_000e97e0(int);
+int fn_000e9858(int, int);
+int fn_000e98e4_2(int);
 int fn_000e98e4(void*);
-void fn_000e9958_2(int, int);
+int fn_000e9958_2(int, int);
 int fn_000e9958(void*, int);
-void fn_000e9f08(void*);
-void fn_000ea020(void*);
+int fn_000e9f08(void*);
+int fn_000ea020(void*);
 static void __attribute__((noinline)) stub_000ea5c8(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static int __attribute__((noinline)) stub_000ec450_2(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void __attribute__((noinline)) stub_000ec450(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }

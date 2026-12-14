@@ -14,7 +14,7 @@ void fn_009dde98(int, int);
 void* fn_009ddee8(int, int, int);
 void* fn_009ddfcc(int);
 void fn_009ef560(void*, void*);
-void fn_00bc8af0(void*, int, int);
+int fn_00bc8af0(void*, int, int);
 
 extern char g_009bf7e8_0[];
 void* fn_009bf7e8(int a0) {

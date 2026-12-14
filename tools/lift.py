@@ -317,6 +317,73 @@ def reads_before_writes(words):
     return (max(used) - 2 if used else 0), (max(fused) if fused else 0), complete
 
 
+def returns_this(words, x):
+    """Whether x (writing r3 before a return) is `mr r3,rS` of a register that
+    only ever holds the incoming r3 (`mr rS,r3`; the epilogue's restore
+    aside): a function returning its first argument, which callers that ignore
+    the result see as void (fn_0042d104)."""
+    if x >> 26 != 31 or (x >> 1) & 0x3FF != 444 or (x >> 21) & 31 != (x >> 11) & 31:
+        return False
+    rs = (x >> 21) & 31
+    copies = 0
+    for w in words:
+        if w >> 26 == 31 and (w >> 1) & 0x3FF == 444 and (w >> 16) & 31 == rs:
+            if (w >> 21) & 31 == 3 and (w >> 11) & 31 == 3:
+                copies += 1
+                continue
+            return False
+        if w & 0xFC00FFFF == 0x78000020 and (w >> 16) & 31 == rs and (w >> 21) & 31 == 3:
+            copies += 1                                    # clrldi rS,r3,32: a pointer argument
+            continue
+        if w >> 26 == 58 and (w >> 16) & 31 == 1:          # ld rS,off(r1): a restore
+            continue
+        use = register_use(w)
+        if use is not None and rs in (use[1], use[4]):
+            return False
+    return copies > 0
+
+
+def returns_value(words):
+    """Whether a function returns an integer: on some return path r3 is
+    written (and not read again) after the last call or branch before the
+    blr. A void function leaves r3 alone there."""
+    for b, w in enumerate(words):
+        if w != BLR:
+            continue
+        i, read = b - 1, False
+        while i >= 0:
+            x = words[i]
+            if x >> 26 in (16, 18) or x >> 26 == 19:
+                break
+            use = register_use(x)
+            if use is None:
+                break
+            srcs, dst, _, _, extra = use
+            if 3 in (dst, extra):
+                if not read and not returns_this(words, x):
+                    return True
+                break
+            if 3 in srcs:
+                read = True
+            i -= 1
+    return False
+
+
+VALUED_CALLEES = True
+HOLD_ADDRESSES = True
+
+
+def loaded_address(v):
+    """Whether v is a member address off a pointer read from memory
+    (&a1->f_0->f_18): the original keeps it in a saved register across a call
+    rather than reading the pointer again."""
+    if v.ctype != 'addr' and not address_text(v.text):
+        return False
+    m = re.fullmatch(r'\(&\(?(.*?)\)?->f_\w+\)', v.text)
+    return bool(m) and re.search(r'->|FIELD\(|\[', m.group(1)) is not None
+RETURNS = None      # target -> whether the callee returns an integer (set by arity_finder)
+
+
 class Lifter:
     def __init__(self, address, words, arity, preset=None, layouts=None, poly=None):
         self.address, self.words, self.arity = address, words, arity
@@ -2443,9 +2510,11 @@ class Lifter:
         for regs, lo in ((self.gpr, 14), (self.fpr, 14)):
             for r in range(lo, 32):
                 v = regs[r]
-                if v is None or v.call is not None or v.vt is not None or any(v is x for x in keep) \
-                        or v.ctype in ('addr', 'gaddr', 'toc', 'frame', 'tls', 'vec') \
-                        or address_text(v.text) or not re.search(r'->|FIELD\(|\bl\.f_', v.text):
+                if v is None or v.call is not None or v.vt is not None or any(v is x for x in keep):
+                    continue
+                if (v.ctype in ('addr', 'gaddr', 'toc', 'frame', 'tls', 'vec') or address_text(v.text)) \
+                        and not (HOLD_ADDRESSES and loaded_address(v)) \
+                        or not re.search(r'->|FIELD\(|\bl\.f_', v.text):
                     continue
                 name = f'v{len(self.vars)}'
                 vtype = getattr(v, 'cast', None) or CTYPES.get(v.ctype, 'int')
@@ -2815,7 +2884,7 @@ class Lifter:
                 ends += [off + 1 for off in self.addressed.get(('l',), ())]
                 size = max(ends + [8])
                 if (self.locals_size() or 0) - size >= 64:     # an untouched buffer: the original's size
-                    size = self.locals_size()
+                    size = self.locals_size() // 16 * 16      # GCC rounds the locals area to 16 bytes
                 top.append(f'char l[{(size + 7) // 8 * 8}] __attribute__((aligned(8)));')
         top += [f'{t} {n};' for t, n in self.vars]
         def lines(stmts, indent):
@@ -2851,6 +2920,9 @@ class Lifter:
                 if isinstance(st, dict):
                     types = [CTYPES.get(a.ctype, 'int') for a in st['args']]
                     rtype = st['type'] if st['used'] else 'void'
+                    if not st['used'] and not st['local'] and VALUED_CALLEES and RETURNS \
+                            and RETURNS.get(st['target']):
+                        rtype = 'int'       # GCC schedules around a call that sets r3 otherwise
                     key = (rtype, types, st['local'])
                     name_key = st['target']
                     prev = callees.get(name_key)
@@ -3531,6 +3603,9 @@ def arity_finder(orig, functions):
         return f'{float(value)!r}f' if size == 4 else repr(float(value))
     CONSTANTS = constant
     cache = {}
+    rcache = {}
+    global RETURNS
+    RETURNS = rcache
     def arity(target):
         if target not in cache:
             size = functions.get(target)
@@ -3545,6 +3620,7 @@ def arity_finder(orig, functions):
                 known = bool(size)
                 words = struct.unpack(f'>{size // 4}I', orig.read(real, size)) if size else ()
             result = reads_before_writes(words) if words else (None, None, False)
+            rcache[target] = bool(words) and known and returns_value(words)
             if not known and words:
                 # Outside the game's code (a system library's import stub):
                 # its words say nothing about the real function's arguments.

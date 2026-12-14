@@ -8,8 +8,8 @@ void fn_008ec148(void*);
 static void __attribute__((noinline)) stub_008ec384(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static int __attribute__((noinline)) stub_008ee1e0(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_008ee2a0(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
-void fn_00bc8610(u32, int, int);
-void fn_00bc8620(u32, int, int);
+int fn_00bc8610(u32, int, int);
+int fn_00bc8620(u32, int, int);
 
 struct unk_008ec6b8_gm57f8;
 struct unk_008ec6b8_gm57f8_0;

@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void fn_000c0304(void*);
+int fn_000c0304(void*);
 static void __attribute__((noinline)) stub_003119f0(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 
 struct unk_00311a9c_a0 {

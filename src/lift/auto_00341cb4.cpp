@@ -11,7 +11,7 @@ int fn_0003fab4_2(void*, int);
 void fn_0003fab4(void*, int);
 int fn_0022696c(u32, u32);
 int fn_0041b050(void*, void*, void*);
-void fn_00bc5340(void*);
+int fn_00bc5340(void*);
 
 struct unk_00341cb4_gm1ae0;
 struct unk_00341cb4_gm1ae4;

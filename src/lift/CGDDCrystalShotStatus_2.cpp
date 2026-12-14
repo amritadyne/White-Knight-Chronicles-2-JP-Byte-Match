@@ -10,7 +10,7 @@ int fn_00074fc0(int, int);
 static void __attribute__((noinline)) stub_003c7864(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static int __attribute__((noinline)) stub_003c9ca0(int p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void* __attribute__((noinline)) stub_003ca358(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-void fn_00bc31f0(void*, int);
+int fn_00bc31f0(void*, int);
 
 struct unk_003c7804_a0_8;
 struct unk_003c7804_a0_8 {

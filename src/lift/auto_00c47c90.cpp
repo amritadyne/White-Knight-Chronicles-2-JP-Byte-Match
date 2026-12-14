@@ -7,9 +7,9 @@ extern "C" {
 void fn_00bc80a0(u32, int, int);
 int fn_00bccc50_2(void*, u32, int);
 int fn_00bccc50(void*, int, int);
-void fn_00c4854c(int);
-void fn_00c485e0(int);
-void fn_00c48674(int);
+int fn_00c4854c(int);
+int fn_00c485e0(int);
+int fn_00c48674(int);
 
 struct unk_00c47c90_a2 {
     char pad_0[388];

@@ -6,7 +6,7 @@ extern "C" {
 
 void fn_0082cac4(void*, u32, int, int, int, int);
 void* fn_008f5b1c(u32, u32);
-void fn_008f7b28(u32, int);
+int fn_008f7b28(u32, int);
 void fn_008f85f0(u32, void*);
 static void __attribute__((noinline)) stub_00912c68(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_00912c90(int p0) { __asm__ volatile ("" : : "r"(p0)); }

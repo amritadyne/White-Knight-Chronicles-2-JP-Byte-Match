@@ -4,10 +4,10 @@
 
 extern "C" {
 
-void fn_00a413ac(int, int);
-void fn_00a4163c(int, void*);
-void fn_00a4176c(int, void*);
-void fn_00a4189c(int, void*);
+int fn_00a413ac(int, int);
+int fn_00a4163c(int, void*);
+int fn_00a4176c(int, void*);
+int fn_00a4189c(int, void*);
 static void __attribute__((noinline)) stub_00a41ac4(int p0, int p1, int p2, int p3, int p4, int p5) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); }
 
 struct unk_00a41ab0_gm27b8;

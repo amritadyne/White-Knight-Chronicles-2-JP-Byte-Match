@@ -4,9 +4,9 @@
 
 extern "C" {
 
-void fn_00653adc(u32, int);
+int fn_00653adc(u32, int);
 static int __attribute__((noinline)) stub_0069e8a8(void* p0, int p1, int p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
-void fn_00bc3920(u32, int, int);
+int fn_00bc3920(u32, int, int);
 
 struct unk_0069e980_a0 {
     char pad_0[4364];

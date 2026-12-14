@@ -9,7 +9,7 @@ float fn_00041b94(int);
 void* fn_00041bd0_2(int);
 void* fn_00041bd0(void*);
 int fn_000769b4(void*, void*, int, int, int, int);
-void fn_00bc2f10(void*, void*, int);
+int fn_00bc2f10(void*, void*, int);
 int fn_00bc31f0(void*, void*);
 int fn_00bc37b0(void*);
 

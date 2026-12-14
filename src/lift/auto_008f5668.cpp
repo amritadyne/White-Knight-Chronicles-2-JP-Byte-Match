@@ -5,7 +5,7 @@
 
 extern "C" {
 
-void fn_00bc9720(void*, int, int);
+int fn_00bc9720(void*, int, int);
 
 struct unk_008f5668_gm55bc;
 struct unk_008f5668_gm55bc_0;

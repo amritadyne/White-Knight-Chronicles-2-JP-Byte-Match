@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void fn_000c3e50(u32, int, u32);
+int fn_000c3e50(u32, int, u32);
 void fn_000c3fb0(u32);
 void fn_000df660(u32, int);
 void fn_000e0360(u32, int);
@@ -42,15 +42,15 @@ void fn_0051c920(u32, int);
 void fn_0051d07c(u32, int);
 void fn_0051df6c(u32, int);
 void fn_005501f4(float);
-void fn_0068b5b8(u32);
-void fn_0068bd98(u32, int);
+int fn_0068b5b8(u32);
+int fn_0068bd98(u32, int);
 void fn_0068e580(u32);
-void fn_00bc7540(u32, int);
+int fn_00bc7540(u32, int);
 void fn_00bc7550(u32);
 void fn_00bc7560(u32);
-void fn_00bc7570(u32);
-void fn_00bc7780(u32);
-void fn_00bc7790(u32, int);
+int fn_00bc7570(u32);
+int fn_00bc7780(u32);
+int fn_00bc7790(u32, int);
 
 struct unk_004bcbf0_gm3fc;
 struct unk_004bcbf0_gm3fc_0;

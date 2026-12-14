@@ -8,7 +8,7 @@ int fn_00fcd690_2(int, void*);
 void fn_00fcd73c(void*, int, void*);
 int fn_00fcd760(int, void*);
 void* fn_00fcdc58(int, int);
-void fn_00fcddf8_2(int, int, void*);
+int fn_00fcddf8_2(int, int, void*);
 void fn_01057624(u32, int);
 void* fn_01057634(u32, int, int);
 void fn_01057654(int, int);

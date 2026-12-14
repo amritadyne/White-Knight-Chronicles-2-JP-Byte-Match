@@ -4,12 +4,12 @@
 
 extern "C" {
 
-void fn_008df8b8(u32, u32, int);
-void fn_00bc80c0(u32, u32);
+int fn_008df8b8(u32, u32, int);
+int fn_00bc80c0(u32, u32);
 int fn_00bc8680(void*, u32, void*, float);
-void fn_00bcb2b0(u32);
-void fn_00bcb430(u32, int, float, float, float);
-void fn_00bcb440(u32);
+int fn_00bcb2b0(u32);
+int fn_00bcb430(u32, int, float, float, float);
+int fn_00bcb440(u32);
 void fn_00bcb480(u32, float);
 void fn_00bcb490(u32, float, float);
 

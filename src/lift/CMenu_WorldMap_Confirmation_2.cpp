@@ -8,7 +8,7 @@ void wkc2_may_throw(void);
 void fn_00046278(void*);
 void fn_00814828(u32, void*);
 void fn_00823874(u32, void*);
-void fn_00bc6770(void*, int);
+int fn_00bc6770(void*, int);
 void fn_00bc7f60(u32, void*);
 
 struct unk_00815e38_a0 {

@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void fn_0007a2cc(int, int, void*, int, int, int, int, int);
+int fn_0007a2cc(int, int, void*, int, int, int, int, int);
 
 struct unk_006684d4_l;
 struct unk_006684d4_l {

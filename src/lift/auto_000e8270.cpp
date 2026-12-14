@@ -10,7 +10,7 @@ static void __attribute__((noinline)) stub_000e89f8(int p0) { __asm__ volatile (
 int fn_000e94b0_2(void*);
 void fn_000e9538_2(void*);
 void fn_000e956c_2(void*, int);
-void fn_000e95a0_2(void*);
+int fn_000e95a0_2(void*);
 int fn_000e97e0(void*);
 int fn_000e9858(void*, u32);
 int fn_000e98e4(void*);

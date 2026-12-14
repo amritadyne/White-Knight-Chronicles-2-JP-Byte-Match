@@ -12,8 +12,8 @@ void fn_00042d9c(void*);
 void fn_00042dd8(void*, void*, int);
 void fn_000430e4(void*);
 void fn_00bc3240(void);
-void fn_00bc3250(int);
-void fn_00bc3260(int);
+int fn_00bc3250(int);
+int fn_00bc3260(int);
 
 struct unk_0001e9c4_a3 {
     char pad_0[8];

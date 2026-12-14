@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void fn_00033c28(void*, int, int);
+int fn_00033c28(void*, int, int);
 int fn_000343e0(void*, void*, int, int, int);
 static void* __attribute__((noinline)) stub_00212cb0(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void* __attribute__((noinline)) stub_002132c0(int p0, void* p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }

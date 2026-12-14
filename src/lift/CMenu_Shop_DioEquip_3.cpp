@@ -4,11 +4,11 @@
 
 extern "C" {
 
-void fn_0083fda0(u32, void*, int, int, int);
+int fn_0083fda0(u32, void*, int, int, int);
 void* fn_00841910(u32, void*);
 static void __attribute__((noinline)) stub_0084c72c(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_0084d22c(void* p0, u32 p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-void fn_00bc80c0(u32, u32);
+int fn_00bc80c0(u32, u32);
 void fn_00bc8110_2(u32, void*, void*, int, u32);
 void fn_00bc8110(u32, u32, int, int, int);
 void* fn_00bc86f0(void*, void*, int, int, int, int);

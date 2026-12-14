@@ -12,7 +12,7 @@ int fn_009c08f0(u32, int, int, int);
 void fn_009c2198(u32, void*, int);
 void fn_009c2788(u32, void*, int);
 int fn_009c6f90(u32, int);
-void fn_009c79dc(u32, int, int);
+int fn_009c79dc(u32, int, int);
 void fn_009c870c(u32, int);
 static void __attribute__((noinline)) stub_00a00da8(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_00a010e4(void* p0, u32 p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }

@@ -13,7 +13,6 @@ void fn_0003fab4(void*, int);
 int fn_000769b4_2(void*, void*, int, int, int, int);
 void* fn_000769b4(void*, void*, int, int, int, int);
 void* fn_000be218(u32, int);
-void fn_000be528_2(u32, int, void*, int, int, int, int);
 int fn_000be528(u32, int, void*, int, int, int, int);
 void* fn_002aeebc(u32);
 void* fn_002bde9c(void*);
@@ -136,7 +135,7 @@ int fn_0034d398(void) {
     u32 v0;
     v0 = (u32)((&g_0034d398_0)->f_0->f_48);
     t0 = fn_000be218((u32)(v0), (int)(2));
-    fn_000be528_2((u32)(v0), (int)(0), (void*)(t0), (int)(200), (int)(0), (int)(0), (int)(5));
+    fn_000be528((u32)(v0), (int)(0), (void*)(t0), (int)(200), (int)(0), (int)(0), (int)(5));
     return (int)(1);
 }
 

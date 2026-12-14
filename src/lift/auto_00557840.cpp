@@ -27,7 +27,7 @@ void fn_00576ed4(u32, void*, int);
 void* fn_005a5e48(int, int);
 int fn_005affe4(void*);
 void fn_00bc2ee0(void*, void*, int);
-void fn_00bc2ef0(void*, void*, int);
+int fn_00bc2ef0(void*, void*, int);
 
 struct unk_005578e4_a0 {
     char pad_0[4];

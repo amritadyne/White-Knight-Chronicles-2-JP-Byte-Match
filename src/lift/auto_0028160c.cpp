@@ -8,7 +8,7 @@ void fn_00bc6120(int, void*, int);
 void fn_00bc6180(void*, int);
 int fn_00bc6190(void*);
 void fn_00bc6200(int, float);
-void fn_00bc6210(int, int, int);
+int fn_00bc6210(int, int, int);
 void fn_00bc62f0(int);
 
 struct unk_0028160c_a1 {

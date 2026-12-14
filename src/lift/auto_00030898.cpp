@@ -7,8 +7,8 @@ extern "C" {
 static void __attribute__((noinline)) stub_0002f4ac(int p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static int __attribute__((noinline)) stub_00031c3c_2(void* p0, void* p1, int p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
 static void __attribute__((noinline)) stub_00031c3c(int p0, int p1, int p2, int p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
-void fn_00bc2f10(void*, int, void*);
-void fn_00bc31f0(int, int);
+int fn_00bc2f10(void*, int, void*);
+int fn_00bc31f0(int, int);
 
 void fn_00030960(int a0, int a1) {
     stub_0002f4ac((int)(a1), (int)(a0), (int)(0));

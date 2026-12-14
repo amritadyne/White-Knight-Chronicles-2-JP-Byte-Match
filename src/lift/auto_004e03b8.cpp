@@ -4,15 +4,14 @@
 
 extern "C" {
 
-void fn_0003f9e4_2(int);
-void fn_0003f9e4_3(void*);
+int fn_0003f9e4_2(void*);
 int fn_0003f9e4(int);
 float fn_0003fa18_2(void*);
 float fn_0003fa18(int);
-void fn_0003faac(int);
+int fn_0003faac(int);
 void fn_0003fab4_2(void*, int);
 void fn_0003fab4(int, int);
-void fn_00074fc0(int, u32);
+int fn_00074fc0(int, u32);
 int fn_00075014(int);
 static void* __attribute__((noinline)) stub_004e11c4(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
 
@@ -72,7 +71,7 @@ int fn_004e0d50(int a0) {
 }
 
 int fn_004e0df0(int a0) {
-    fn_0003f9e4_2((int)(a0));
+    fn_0003f9e4((int)(a0));
     return (int)(1);
 }
 
@@ -81,7 +80,7 @@ struct unk_004e0ed0_a0 {
     u8 f_8;
 };
 int fn_004e0ed0(unk_004e0ed0_a0* a0) {
-    fn_0003f9e4_3((void*)((&a0->f_8)));
+    fn_0003f9e4_2((void*)((&a0->f_8)));
     return (int)(1);
 }
 

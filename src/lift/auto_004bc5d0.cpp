@@ -4,16 +4,16 @@
 
 extern "C" {
 
-void fn_00047e08(void);
-void fn_00074fc0(int, int);
+int fn_00047e08(void);
+int fn_00074fc0(int, int);
 void fn_000e37e0(void);
 void fn_00211fbc(u32, int);
 void fn_003103b4(u32);
 void fn_0068c598(u32, int);
 void fn_0068f890(u32, int);
 void* fn_00bc3950(void*, int);
-void fn_00bc7250(u32, int);
-void fn_00bc7270(u32, int);
+int fn_00bc7250(u32, int);
+int fn_00bc7270(u32, int);
 
 extern char g_004bc5d0_0[];
 void* fn_004bc5d0(int a0) {

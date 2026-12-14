@@ -4,11 +4,17 @@
 
 extern "C" {
 
-void fn_0002f4ac(int, void*, int);
+int fn_0002f4ac(int, void*, int);
+int fn_00030b10(void*, void*, int, int, int);
 int fn_00031c3c(int, void*, int, int);
+int fn_000325bc(void*, void*);
+int fn_0003273c(void*);
 static int __attribute__((noinline)) stub_00142238(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_00142264(int p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_001423a0(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+int fn_00bc31f0(void*, void*);
 void fn_0105af28(void*);
+int fn_0105afe8(void*, void*);
 
 struct unk_00142238_a0 {
     char pad_0[160];
@@ -49,6 +55,38 @@ int fn_0014230c(int a0, unk_0014230c_a1* a1, void* a2, int a3) {
         v0 = (int)((u32)(-__builtin_abs((int)(a1->f_0))) >> 31);
     } else {
         v0 = (int)(0);
+    }
+    return (int)(v0);
+}
+
+struct unk_00142494_l;
+struct unk_00142494_l {
+    u32 f_0;
+    u32 f_4;
+    u8 f_8;
+};
+struct unk_00142494_a0 {
+    char pad_0[160];
+    u8 f_a0;
+};
+int fn_00142494(unk_00142494_a0* a0, void* a1, void* a2, u32 a3, void* a4) {
+    int t4;
+    int t5;
+    unk_00142494_l l;
+    int v0;
+    fn_0003273c((void*)(a0));
+    fn_000325bc((void*)(a0), (void*)(a1));
+    fn_00030b10((void*)(a0), (void*)(a2), (int)((int)a3), (int)(1), (int)(0));
+    l.f_8 = (u8)(0);
+    l.f_0 = (u32)(1);
+    l.f_4 = (u32)(32);
+    fn_00bc31f0((void*)((&l.f_8)), (void*)(a4));
+    t4 = fn_0105afe8((void*)((&a0->f_a0)), (void*)((&l)));
+    if ((int)(t4) != (int)(0)) {
+        t5 = stub_001423a0((void*)(a0));
+        v0 = (int)(0);
+    } else {
+        v0 = (int)(1);
     }
     return (int)(v0);
 }

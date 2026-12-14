@@ -16,15 +16,15 @@ static void __attribute__((noinline)) stub_001f2984(void* p0, void* p1, void* p2
 static void __attribute__((noinline)) stub_001f2b9c(void* p0, void* p1, void* p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static void __attribute__((noinline)) stub_001f2db4(void* p0, void* p1, void* p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static void __attribute__((noinline)) stub_001f2fcc(void* p0, void* p1, void* p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
-void fn_00bf5754(void*, void*, void*);
-void fn_00bf63b0(void*, int, int);
-void fn_00bf700c(void*, int, int);
-void fn_00bf7c54(void*, void*, void*);
-void fn_00bf92e0(void*, int, int);
-void fn_00bf9f3c(void*, int, int);
-void fn_00bfb5c8(void*, int, int);
-void fn_00bfc224(void*, void*, void*);
-void fn_00bfce6c(void*, void*, void*);
+int fn_00bf5754(void*, void*, void*);
+int fn_00bf63b0(void*, int, int);
+int fn_00bf700c(void*, int, int);
+int fn_00bf7c54(void*, void*, void*);
+int fn_00bf92e0(void*, int, int);
+int fn_00bf9f3c(void*, int, int);
+int fn_00bfb5c8(void*, int, int);
+int fn_00bfc224(void*, void*, void*);
+int fn_00bfce6c(void*, void*, void*);
 
 extern char g_001f3728_0[];
 void* fn_001f3728(void* a0, void* a1, int a2) {

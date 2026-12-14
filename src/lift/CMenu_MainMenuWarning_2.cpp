@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void fn_000210fc(u32, u32);
+int fn_000210fc(u32, u32);
 void fn_00046278(void*);
 void* fn_00048e64_2(void*, int, int);
 void* fn_00048e64(int, int, int);
@@ -14,7 +14,7 @@ void fn_0004f698(int, int, int, int, void*, void*);
 int fn_0004f718(int, int, int, int);
 int fn_0004f778(int, int, int, int);
 int fn_00053060(void*, void*, void*);
-void fn_005f29e8(u32, void*, int);
+int fn_005f29e8(u32, void*, int);
 static void __attribute__((noinline)) stub_0068914c(void* p0, int p1, int p2, u16 p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
 static void __attribute__((noinline)) stub_006891bc(int p0, int p1, int p2, int p3, int p4, int p5) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); }
 static void __attribute__((noinline)) stub_00689388(void* p0, int p1, int p2, u16 p3, u16 p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }

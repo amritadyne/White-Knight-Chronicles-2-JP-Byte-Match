@@ -15,7 +15,7 @@ static void __attribute__((noinline)) stub_008d6d6c_2(int p0, int p1, int p2) { 
 static void __attribute__((noinline)) stub_008d6d6c_3(int p0, u32 p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static void __attribute__((noinline)) stub_008d6d6c(void* p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static void __attribute__((noinline)) stub_008d6e04(int p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
-void fn_00bc87a0(void*, int);
+int fn_00bc87a0(void*, int);
 void fn_00bc88e0(void*, void*);
 void fn_01058da8(void);
 void fn_01058f08(void);

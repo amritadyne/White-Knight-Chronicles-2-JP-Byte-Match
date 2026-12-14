@@ -14,7 +14,7 @@ void fn_00a91ba8(int);
 void fn_00a92270_2(int, int, int, int);
 void fn_00a92270(int, int, void*, int);
 void fn_00a92424(int, void*, int, int, int, int, int);
-void fn_00aa4c58(int);
+int fn_00aa4c58(int);
 
 struct unk_00a88860_l;
 struct unk_00a88860_l {

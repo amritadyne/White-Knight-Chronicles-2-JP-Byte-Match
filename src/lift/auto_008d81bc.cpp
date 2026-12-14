@@ -7,11 +7,11 @@ extern "C" {
 int fn_008d66fc(void*);
 void fn_008d683c(void*, void*, int);
 static void __attribute__((noinline)) stub_008d8bb4(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-void fn_00bc8a70(void*, void*);
+int fn_00bc8a70(void*, void*);
 int fn_00bc8a80(u32, void*);
-void fn_00bc8b20(void*);
+int fn_00bc8b20(void*);
 void fn_00bc8b90(int);
-void fn_00bc8c50(void*, int);
+int fn_00bc8c50(void*, int);
 
 struct unk_008d81bc_a0 {
     char pad_0[16];

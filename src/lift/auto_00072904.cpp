@@ -11,7 +11,7 @@ static void __attribute__((noinline)) stub_00072ec4(int p0) { __asm__ volatile (
 static void __attribute__((noinline)) stub_00073a88(void) { __asm__ volatile (""); }
 void* fn_0008a37c(u32, int);
 void fn_00bc2ee0(int, void*, int);
-void fn_00bc2f10(void*, void*, int);
+int fn_00bc2f10(void*, void*, int);
 int fn_00bc2fc0(void*, void*);
 void fn_00bc38f0(int);
 

@@ -6,7 +6,7 @@ extern "C" {
 
 int fn_0061050c(void*, void*);
 int fn_00612960(void*, void*);
-void fn_00681ebc(u32, void*, int);
+int fn_00681ebc(u32, void*, int);
 int fn_006846e8(void*, void*);
 int fn_00bc7b50(int, int, int, int);
 

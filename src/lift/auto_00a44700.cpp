@@ -4,7 +4,8 @@
 
 extern "C" {
 
-void fn_00a4163c(int, void*);
+int fn_00a41278(int, void*, int);
+int fn_00a4163c(int, void*);
 void* fn_00a442b8_2(void*);
 void* fn_00a442b8(void);
 void fn_00a442bc(void*);
@@ -62,6 +63,19 @@ struct unk_00a46304_a1 {
 int fn_00a46304(int a0, unk_00a46304_a1* a1) {
     fn_00a4163c((int)(a0), (void*)(a1));
     fn_00a4163c((int)(a0), (void*)((&a1->f_4)));
+    return (int)(0);
+}
+
+struct unk_00a4635c_a1 {
+    char pad_0[4];
+    u8 f_4;
+    char pad_5[7];
+    u8 f_c;
+};
+int fn_00a4635c(int a0, unk_00a4635c_a1* a1) {
+    fn_00a4163c((int)(a0), (void*)(a1));
+    fn_00a41278((int)(a0), (void*)((&a1->f_4)), (int)(8));
+    fn_00a4163c((int)(a0), (void*)((&a1->f_c)));
     return (int)(0);
 }
 

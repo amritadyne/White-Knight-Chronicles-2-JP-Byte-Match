@@ -4,8 +4,8 @@
 
 extern "C" {
 
-void fn_00ac7a50_2(u32, u32, u16);
-void fn_00ac7a50(void*, int, int);
+int fn_00ac7a50_2(u32, u32, u16);
+int fn_00ac7a50(void*, int, int);
 void fn_00adec30(void*);
 void fn_00adecdc(void*);
 

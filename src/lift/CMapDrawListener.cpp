@@ -7,6 +7,97 @@ extern "C" {
 struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
 void wkc2_may_throw(void);
 void fn_0002b8ec(bv_u320_u324_u328_s12, int, u32);
+void fn_00bc6120(int, void*, int);
+int fn_00bc6150(int, int);
+int fn_00bc61c0(int, int, void*);
+int fn_00bc6310(int, int);
+
+struct unk_00c13150_l;
+struct unk_00c13150_l {
+    float f_0;
+};
+struct unk_00c13150_a0 {
+    float f_0;
+    float f_4;
+    float f_8;
+    float f_c;
+    float f_10;
+    float f_14;
+    float f_18;
+};
+extern char g_00c13150_0[];
+extern char g_00c13150_1[];
+extern char g_00c13150_2[];
+extern char g_00c13150_3[];
+extern char g_00c13150_4[];
+extern char g_00c13150_5[];
+extern char g_00c13150_6[];
+void fn_00c13150(unk_00c13150_a0* a0, int a1) {
+    int t1;
+    int t3;
+    int t5;
+    int t7;
+    int t9;
+    int t11;
+    int t13;
+    int t15;
+    int t17;
+    int t19;
+    int t21;
+    int t23;
+    int t25;
+    int t27;
+    unk_00c13150_l l;
+    fn_00bc6120((int)(a1), (void*)(g_00c13150_0), (int)(-1));
+    t1 = fn_00bc6310((int)(a1), (int)(-2));
+    if ((int)(t1) >= (int)(0)) {
+        fn_00bc61c0((int)(a1), (int)(-1), (void*)((&l)));
+        a0->f_8 = l.f_0;
+        t3 = fn_00bc6150((int)(a1), (int)(1));
+    }
+    fn_00bc6120((int)(a1), (void*)(g_00c13150_1), (int)(-1));
+    t5 = fn_00bc6310((int)(a1), (int)(-2));
+    if ((int)(t5) >= (int)(0)) {
+        fn_00bc61c0((int)(a1), (int)(-1), (void*)((&l)));
+        a0->f_0 = l.f_0;
+        t7 = fn_00bc6150((int)(a1), (int)(1));
+    }
+    fn_00bc6120((int)(a1), (void*)(g_00c13150_2), (int)(-1));
+    t9 = fn_00bc6310((int)(a1), (int)(-2));
+    if ((int)(t9) >= (int)(0)) {
+        fn_00bc61c0((int)(a1), (int)(-1), (void*)((&l)));
+        a0->f_4 = l.f_0;
+        t11 = fn_00bc6150((int)(a1), (int)(1));
+    }
+    fn_00bc6120((int)(a1), (void*)(g_00c13150_3), (int)(-1));
+    t13 = fn_00bc6310((int)(a1), (int)(-2));
+    if ((int)(t13) >= (int)(0)) {
+        fn_00bc61c0((int)(a1), (int)(-1), (void*)((&l)));
+        a0->f_c = l.f_0;
+        t15 = fn_00bc6150((int)(a1), (int)(1));
+    }
+    fn_00bc6120((int)(a1), (void*)(g_00c13150_4), (int)(-1));
+    t17 = fn_00bc6310((int)(a1), (int)(-2));
+    if ((int)(t17) >= (int)(0)) {
+        fn_00bc61c0((int)(a1), (int)(-1), (void*)((&l)));
+        a0->f_10 = l.f_0;
+        t19 = fn_00bc6150((int)(a1), (int)(1));
+    }
+    fn_00bc6120((int)(a1), (void*)(g_00c13150_5), (int)(-1));
+    t21 = fn_00bc6310((int)(a1), (int)(-2));
+    if ((int)(t21) >= (int)(0)) {
+        fn_00bc61c0((int)(a1), (int)(-1), (void*)((&l)));
+        a0->f_14 = l.f_0;
+        t23 = fn_00bc6150((int)(a1), (int)(1));
+    }
+    fn_00bc6120((int)(a1), (void*)(g_00c13150_6), (int)(-1));
+    t25 = fn_00bc6310((int)(a1), (int)(-2));
+    if ((int)(t25) >= (int)(0)) {
+        fn_00bc61c0((int)(a1), (int)(-1), (void*)((&l)));
+        a0->f_18 = l.f_0;
+        t27 = fn_00bc6150((int)(a1), (int)(1));
+    }
+}
 
 void fn_00c1581c(int a0, bv_u320_u324_u328_s12 a1, int a3, int a4) throw() {
     fn_0002b8ec((bv_u320_u324_u328_s12)(a1), (int)(a0), (u32)((u32)(a4) << 3));

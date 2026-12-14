@@ -4,8 +4,8 @@
 
 extern "C" {
 
-void fn_009c50cc(u32, int, void*);
-void fn_009c5218(u32, int, void*);
+int fn_009c50cc(u32, int, void*);
+int fn_009c5218(u32, int, void*);
 int fn_009c86a0(u32, int);
 static int __attribute__((noinline)) stub_00a00d5c(int p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_00a00d78(int p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }

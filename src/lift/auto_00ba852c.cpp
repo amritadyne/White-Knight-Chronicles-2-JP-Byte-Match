@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void fn_00bad270(void*, void*);
+int fn_00bad270(void*, void*);
 
 extern char g_00bab5f4_0[];
 extern char g_00bab5f4_1[];

@@ -7,10 +7,10 @@ extern "C" {
 void fn_00bc6120_2(u32, int, int);
 void fn_00bc6120(u32, void*, int);
 void fn_00bc6200(u32, float);
-void fn_00bc6210(u32, int, int);
-void fn_00bc6220(u32, int);
+int fn_00bc6210(u32, int, int);
+int fn_00bc6220(u32, int);
 void fn_00bc6250(u32, int);
-void fn_00bc6260(u32, int);
+int fn_00bc6260(u32, int);
 
 struct unk_00277744_a0 {
     float f_0;

@@ -9,7 +9,7 @@ void fn_0004daa4(void*, u32, int, void*, void*);
 void fn_0004e14c(void*, u32, void*, int, void*, void*);
 void fn_0004e4d4(void*, u32, u32, int, int);
 void fn_000506a0(void*, u32, u32, int, int, float, int);
-void fn_00077d04(void*, void*, int);
+int fn_00077d04(void*, void*, int);
 int fn_006abce0(u32);
 void fn_00bc2f30(void*, int, int);
 

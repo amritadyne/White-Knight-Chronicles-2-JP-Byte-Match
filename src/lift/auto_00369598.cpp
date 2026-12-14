@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void fn_000c09dc(u32, int, int, int, int, int);
+int fn_000c09dc(u32, int, int, int, int, int);
 void fn_0036223c(void*, int);
 void fn_00362df0(void*, int, int);
 int fn_0037a3fc(u32, void*);

@@ -14,7 +14,7 @@ void* fn_0040ba84(u32);
 void fn_0040bb24(u32, int, void*);
 int fn_00415e20(u32, void*);
 int fn_00415e58(u32);
-void fn_0041b050(void*, void*, void*);
+int fn_0041b050(void*, void*, void*);
 void* fn_0047ff58(u32, u16);
 void* fn_004865cc(u32, void*);
 

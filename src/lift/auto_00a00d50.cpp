@@ -5,7 +5,7 @@
 extern "C" {
 
 void wkc2_may_throw(void);
-void fn_009c0540(u32, void*);
+int fn_009c0540(u32, void*);
 static void __attribute__((noinline)) stub_00a00dd8(int p0, int p1) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_00a00e2c(int p0, int p1) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_00a00ee4(int p0) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0)); }

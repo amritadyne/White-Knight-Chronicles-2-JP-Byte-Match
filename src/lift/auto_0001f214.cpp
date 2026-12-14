@@ -7,12 +7,12 @@ extern "C" {
 static void* __attribute__((noinline)) stub_000194e4(int p0, u32 p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void* __attribute__((noinline)) stub_00019bd0(void* p0, u32 p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void __attribute__((noinline)) stub_0001a1b8(int p0, u32 p1, u32 p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
-void fn_00bc3250(void*);
-void fn_00bc3260(void*);
-void fn_00bc3270(void*);
+int fn_00bc3250(void*);
+int fn_00bc3260(void*);
+int fn_00bc3270(void*);
 void* fn_00bc3280(void);
-void fn_00bc3290(void*);
-void fn_00bc32a0(void*);
+int fn_00bc3290(void*);
+int fn_00bc32a0(void*);
 
 extern char g_0001f214_0[];
 extern char g_0001f214_1[];

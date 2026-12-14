@@ -4,8 +4,16 @@
 
 extern "C" {
 
+int fn_00038f84(void*);
+int fn_00038fc0(void*, void*, int);
+int fn_0003928c(void*, void*);
+int fn_000394a4(void*, void*);
+int fn_00039a08(void*);
 int fn_00041b4c(void*);
+int fn_0037a360(void*);
+void* fn_0037a3c4(void*, int);
 static int __attribute__((noinline)) stub_00421d20(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static void __attribute__((noinline)) stub_00421df0(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_0042351c(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 void* fn_00c231cc(void*, u32, int, u32, int);
 void* fn_00c23264(void*, u32, int, u32, int);
@@ -73,6 +81,40 @@ void* fn_00421f18(unk_00421f18_a0* a0, int a1, int a2) {
     void* t0;
     t0 = fn_00c232fc((void*)(a0), (u32)(a0->f_20), (int)(a1), (u32)(a0->f_28), (int)(a2));
     return (void*)(t0);
+}
+
+struct unk_0042214c_a0 {
+    void* f_0;
+};
+extern char g_0042214c_0[];
+extern char g_0042214c_1[];
+int fn_0042214c(unk_0042214c_a0* a0, void* a1, void* a2, u32 a3) {
+    int t0;
+    void* t5;
+    char l[2096] __attribute__((aligned(8)));
+    if ((int)(a1) != (int)(0)) {
+        if ((int)(a2) != (int)(0)) {
+            if ((int)(a3) == (int)(0)) {
+                return (int)(0);
+            }
+            t0 = fn_0037a360((void*)(a1));
+            if ((int)((u32)(t0) & 0xff) == (int)(0)) {
+                return (int)(0);
+            }
+            stub_00421df0((void*)(a0));
+            a0->f_0 = (void*)(a1);
+            FIELD(void*, g_0042214c_0, 0) = (void*)(a0);
+            fn_00038f84((void*)((&l)));
+            fn_000394a4((void*)((&l)), (void*)(g_0042214c_1));
+            fn_00038fc0((void*)((&l)), (void*)(a2), (int)((int)a3));
+            t5 = fn_0037a3c4((void*)(a1), (int)(1));
+            fn_0003928c((void*)((&l)), (void*)(t5));
+            fn_00039a08((void*)((&l)));
+            FIELD(u32, g_0042214c_0, 0) = (u32)(0);
+            return (int)(1);
+        }
+    }
+    return (int)(0);
 }
 
 struct unk_004222a0_gmc74;

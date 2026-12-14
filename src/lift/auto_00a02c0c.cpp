@@ -5,18 +5,24 @@
 extern "C" {
 
 int fn_009c01d4(int);
+int fn_009c0368(int);
+void fn_009c03e4(int, int);
 int fn_009c0498(int);
 int fn_009c04f4(void);
 int fn_009c08f0(int, int, int, int);
+int fn_009c1574(int, int, u32);
 void fn_009c1f80(int, int);
 void fn_009c2094(int, int);
+void fn_009c2198(int, void*, int);
+void fn_009c2788(int, u32, int);
 int fn_009c3a20(int, int);
+int fn_009c3bd8(int, int, void*);
 void fn_009c41e4(int);
 void fn_009c430c(int);
 int fn_009c45ec(int, int);
 int fn_009c4768(int, int);
 int fn_009c4b90(int, int, int);
-void fn_009c5218(void*, int, void*);
+int fn_009c5218(void*, int, void*);
 int fn_009c5488(int, int);
 int fn_009c5adc(int, int, int);
 int fn_009c5cd4(int, int);
@@ -25,6 +31,7 @@ int fn_009c615c(int, int);
 int fn_009c637c(int, int);
 int fn_009c6b30(int, int);
 int fn_009c740c(int, int);
+int fn_009c79dc(int, int, int);
 void fn_009c8528_2(void*, int);
 void fn_009c8528(int, int);
 int fn_009c89e8(int, int);
@@ -187,6 +194,50 @@ int fn_00a03460(int a0) {
     int t0;
     t0 = fn_009c740c((int)(a0), (int)(-3));
     return (int)(t0);
+}
+
+struct unk_00a0364c_gm2d60;
+struct unk_00a0364c_gm2d60 {
+    u32 f_0;
+};
+extern unk_00a0364c_gm2d60 g_00a0364c_0;
+extern char g_00a0364c_1[];
+extern char g_00a0364c_2[];
+extern char g_00a0364c_3[];
+extern char g_00a0364c_4[];
+extern char g_00a0364c_5[];
+extern char g_00a0364c_6[];
+void fn_00a0364c(int a0) {
+    int t0;
+    u32 v7;
+    void* v13;
+    t0 = fn_009c0368((int)(a0));
+    if ((int)((&g_00a0364c_0)->f_0) != (int)(0)) {
+        v7 = (u32)((&g_00a0364c_0)->f_0);
+        v13 = (void*)(g_00a0364c_1);
+        do {
+            fn_009c2198((int)(a0), (void*)(v7), (int)(-1));
+            fn_009c2788((int)(a0), (u32)(FIELD(u32, v13, 0)), (int)(0));
+            fn_009c3bd8((int)(a0), (int)(-1), (void*)(v7));
+            fn_009c1574((int)(a0), (int)((int)FIELD(u32, v13, 4)), (u32)(FIELD(u32, v13, 8)));
+            fn_009c79dc((int)(a0), (int)(-3), (int)(0));
+            v7 = (u32)(FIELD(u32, v13, 12));
+            v13 = (void*)((char*)v13 + 16);
+        } while ((int)(v7) != (int)(0));
+    }
+    fn_009c2198((int)(a0), (void*)(g_00a0364c_2), (int)(-1));
+    fn_009c2198((int)(a0), (void*)(g_00a0364c_3), (int)(-1));
+    fn_009c79dc((int)(a0), (int)(-3), (int)(0));
+    fn_009c2198((int)(a0), (void*)(g_00a0364c_4), (int)(-1));
+    fn_009c2094((int)(a0), (int)(1));
+    fn_009c79dc((int)(a0), (int)(-3), (int)(0));
+    fn_009c2198((int)(a0), (void*)(g_00a0364c_5), (int)(-1));
+    fn_009c2094((int)(a0), (int)(4));
+    fn_009c79dc((int)(a0), (int)(-3), (int)(0));
+    fn_009c2198((int)(a0), (void*)(g_00a0364c_6), (int)(-1));
+    fn_009c2094((int)(a0), (int)(4));
+    fn_009c79dc((int)(a0), (int)(-3), (int)(0));
+    fn_009c03e4((int)(a0), (int)(1));
 }
 
 int fn_00a0381c(int a0) {

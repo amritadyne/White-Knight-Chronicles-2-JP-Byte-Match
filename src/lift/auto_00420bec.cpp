@@ -4,13 +4,21 @@
 
 extern "C" {
 
+int fn_00038f84(void*);
+int fn_00038fc0(void*, void*, int);
+int fn_0003928c(void*, void*);
+int fn_000394a4(void*, void*);
+int fn_00039a08(void*);
 void fn_0003dd04(void*);
 int fn_0003dda0(void*, int);
-void fn_0003f364(void*, u32, void*);
+int fn_0003f364(void*, u32, void*);
 int fn_0003f3ec(void*, void*);
 void* fn_00041bd0(void*);
 void* fn_000769b4(void*, int, int, int, int, int);
+int fn_0037a360(void*);
+void* fn_0037a3c4(void*, int);
 static int __attribute__((noinline)) stub_00420a80(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void __attribute__((noinline)) stub_00420b50(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_004213cc(void* p0, void* p1, u8 p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static int __attribute__((noinline)) stub_0042174c(void* p0, u32 p1, u32 p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 static void __attribute__((noinline)) stub_00421df0(int p0) { __asm__ volatile ("" : : "r"(p0)); }
@@ -91,6 +99,39 @@ int fn_00420d68(void* a0) {
         v1 = (int)(0);
     }
     return (int)(v1);
+}
+
+struct unk_004214c4_a0 {
+    char pad_0[8];
+    void* f_8;
+};
+extern char g_004214c4_0[];
+extern char g_004214c4_1[];
+int fn_004214c4(unk_004214c4_a0* a0, void* a1, void* a2, u32 a3) {
+    int t0;
+    void* t5;
+    char l[2096] __attribute__((aligned(8)));
+    if ((int)(a1) != (int)(0)) {
+        t0 = fn_0037a360((void*)(a1));
+        if ((int)((u32)(t0) & 0xff) != (int)(0)) {
+            if ((int)(a2) != (int)(0)) {
+                if ((int)(a3) != (int)(0)) {
+                    stub_00420b50((void*)(a0));
+                    a0->f_8 = (void*)(a1);
+                    FIELD(void*, g_004214c4_0, 0) = (void*)(a0);
+                    fn_00038f84((void*)((&l)));
+                    fn_000394a4((void*)((&l)), (void*)(g_004214c4_1));
+                    fn_00038fc0((void*)((&l)), (void*)(a2), (int)((int)a3));
+                    t5 = fn_0037a3c4((void*)(a1), (int)(1));
+                    fn_0003928c((void*)((&l)), (void*)(t5));
+                    fn_00039a08((void*)((&l)));
+                    FIELD(u32, g_004214c4_0, 0) = (u32)(0);
+                    return (int)(1);
+                }
+            }
+        }
+    }
+    return (int)(0);
 }
 
 struct unk_00421aa0_gmc88;

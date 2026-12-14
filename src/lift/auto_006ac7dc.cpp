@@ -31,9 +31,9 @@ void fn_007bbf74(u32, int);
 void fn_007bbfa4(u32, int);
 void fn_00bc2f30_2(void*, int, int);
 void fn_00bc2f30(u32, int, int);
-void fn_00bc31f0_2(void*, int);
-void fn_00bc31f0_3(void*, void*);
-void fn_00bc31f0(u32, void*);
+int fn_00bc31f0_2(void*, int);
+int fn_00bc31f0_3(void*, void*);
+int fn_00bc31f0(u32, void*);
 
 struct unk_006ac944_a0 {
     char pad_0[628];

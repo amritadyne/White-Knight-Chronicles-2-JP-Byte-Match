@@ -4,9 +4,9 @@
 
 extern "C" {
 
-void fn_00045f7c(void*, int);
+int fn_00045f7c(void*, int);
 int fn_0041da3c(void*);
-void fn_008101c8(void*);
+int fn_008101c8(void*);
 
 struct unk_0080dac8_a0_10c;
 struct unk_0080dac8_a0_10c {

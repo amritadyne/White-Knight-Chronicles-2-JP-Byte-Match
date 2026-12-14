@@ -4,20 +4,20 @@
 
 extern "C" {
 
-void fn_00014354(u32, int, int);
-void fn_000148f4(u32, int, int);
+int fn_00014354(u32, int, int);
+int fn_000148f4(u32, int, int);
 void fn_000157d4(u32, int, int, int, int);
 int fn_00066af4_2(void*, int);
-void fn_00066af4(u32);
-void fn_00111aa8(u32, u32);
+int fn_00066af4(u32);
+int fn_00111aa8(u32, u32);
 void* fn_0040b90c(u32);
 void fn_0040de98(void*, u32, u32);
 static int __attribute__((noinline)) stub_0081603c(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static void* __attribute__((noinline)) stub_00816570(int p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
-void fn_0082048c(u32, float);
+int fn_0082048c(u32, float);
 int fn_008205f4(void*, int);
-void fn_008208f8(u32, float);
-void fn_00820bfc(u32, float);
+int fn_008208f8(u32, float);
+int fn_00820bfc(u32, float);
 int fn_008216ec(void*, void*, void*);
 int fn_00821890(void*, void*, void*, void*);
 int fn_00822cd8(void*);

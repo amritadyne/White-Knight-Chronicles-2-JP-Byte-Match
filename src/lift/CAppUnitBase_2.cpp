@@ -11,6 +11,9 @@ void fn_00b08bd8(u32);
 void fn_00b09bd4(u32);
 void fn_00b26b44(u32, u32);
 float fn_00b56a18(u32);
+int fn_00bcd8f0(void);
+int fn_00bcd900(int, int, int, int, int, int);
+int fn_00bcd910(int, int);
 void fn_01058da8(void);
 
 struct unk_009bd4a8_a0 {
@@ -127,6 +130,13 @@ extern unk_009bd998_gm3388 g_009bd998_0;
 extern unk_009bd998_gm3380 g_009bd998_1;
 void fn_009bd998(void) {
     fn_00b26b44((u32)((&g_009bd998_1)->f_0), (u32)((&g_009bd998_0)->f_4));
+}
+
+int fn_009be26c(void) {
+    fn_00bcd8f0();
+    fn_00bcd900((int)(1), (int)(1), (int)(1), (int)(1), (int)(1), (int)(0));
+    fn_00bcd910((int)(1), (int)(1));
+    return (int)(1);
 }
 
 }

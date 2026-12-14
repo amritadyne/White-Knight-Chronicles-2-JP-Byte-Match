@@ -5,7 +5,7 @@
 extern "C" {
 
 void* fn_00c61740(void*, void*);
-void fn_00c6b7a8(void*);
+int fn_00c6b7a8(void*);
 
 extern char g_00b87680_0[];
 extern char g_00b87680_1[];

@@ -6,7 +6,7 @@ extern "C" {
 
 void wkc2_may_throw(void);
 void fn_00bc8090(void*);
-void fn_00bc8af0(void*, void*, int);
+int fn_00bc8af0(void*, void*, int);
 
 struct unk_008da508_a0 {
     char pad_0[4];

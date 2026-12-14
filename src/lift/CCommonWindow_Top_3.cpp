@@ -12,7 +12,7 @@ void fn_0092f570(u32, int, int);
 void fn_00bc8110(void*, u32, int, int, int);
 void fn_00bc8160(void*, u32, int, float);
 void fn_00bc8680(void*, u32, int, float);
-void fn_00bc8c50(void*, int);
+int fn_00bc8c50(void*, int);
 
 struct unk_0092bf1c_a0 {
     char pad_0[4280];

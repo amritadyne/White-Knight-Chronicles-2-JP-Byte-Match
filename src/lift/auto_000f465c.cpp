@@ -5,7 +5,6 @@
 extern "C" {
 
 static void __attribute__((noinline)) stub_000f465c(u32 p0, int p1, int p2, int p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
-void fn_00bc50a0_2(void);
 int fn_00bc50a0(void);
 int fn_0105af08(u32, int);
 int fn_0105af28(u32);
@@ -47,7 +46,7 @@ void fn_000f4acc(unk_000f4acc_a0* a0) {
     int t2;
     t0 = fn_0105af08((u32)(a0->f_51bc), (int)(0));
     if ((int)(t0) == (int)(0)) {
-        fn_00bc50a0_2();
+        fn_00bc50a0();
         t2 = fn_0105af28((u32)(a0->f_51bc));
     }
 }

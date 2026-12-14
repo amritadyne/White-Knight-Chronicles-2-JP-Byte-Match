@@ -8,7 +8,7 @@ void* fn_00096b70(void);
 void fn_00bc3a20(void*);
 int fn_00bc3a40(void*);
 void fn_00bc41b0(void*, int);
-void fn_00bc4310(u32);
+int fn_00bc4310(u32);
 
 struct unk_000acc1c_a0 {
     char pad_0[32];

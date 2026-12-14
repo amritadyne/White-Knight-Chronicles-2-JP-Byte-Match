@@ -7,7 +7,7 @@ extern "C" {
 void fn_0004e860(void*, u32, void*, void*, void*);
 int fn_006abce0(u32);
 void fn_00bc2f30(void*, int, int);
-void fn_00bc31f0(void*, void*);
+int fn_00bc31f0(void*, void*);
 
 int fn_00702794(int a0, int a1, int a2) {
     return (int)(((u32)(-__builtin_abs((int)(a2))) >> 31) + 2);

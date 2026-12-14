@@ -9,8 +9,8 @@ static void __attribute__((noinline)) stub_008dc2ec(void* p0) { __asm__ volatile
 static void __attribute__((noinline)) stub_008dc3f8(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_008dc424(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_008dcb70(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-void fn_00bc8a40(void*);
-void fn_00bc8b20(void*);
+int fn_00bc8a40(void*);
+int fn_00bc8b20(void*);
 
 struct unk_008dc3bc_a0 {
     char pad_0[368];

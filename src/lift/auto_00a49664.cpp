@@ -5,8 +5,10 @@
 extern "C" {
 
 int fn_00a3fc2c(void*);
-void fn_00a402dc(void*, void*);
+int fn_00a402dc(void*, void*);
 int fn_00a40bac(void*, int);
+int fn_00a44870(void*, u32);
+int fn_00a44a18(void*);
 void fn_00bc8580(u32, void*, void*);
 
 struct unk_00a4a1a8_l;
@@ -65,6 +67,27 @@ void* fn_00a4a400(void) {
         v1 = (int)(5);
     }
     return (void*)(v1);
+}
+
+struct unk_00a4c774_l;
+struct unk_00a4c774_l {
+    u32 f_0;
+    u32 f_4;
+    u32 f_8;
+};
+struct unk_00a4c774_a2 {
+    char pad_0[4];
+    u8 f_4;
+};
+int fn_00a4c774(int a0, int a1, unk_00a4c774_a2* a2) {
+    unk_00a4c774_l l;
+    int v0;
+    fn_00a402dc((void*)(a2), (void*)((&l.f_4)));
+    fn_00a44a18((void*)((&l)));
+    v0 = (int)((int)(l.f_0) - (int)(l.f_4));
+    fn_00a402dc((void*)((&a2->f_4)), (void*)((&l.f_8)));
+    fn_00a44870((void*)(v0), (u32)(l.f_8));
+    return (int)(0);
 }
 
 }

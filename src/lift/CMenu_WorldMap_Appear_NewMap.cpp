@@ -4,11 +4,11 @@
 
 extern "C" {
 
-void fn_000210fc(u32, u32);
-void fn_0004369c(void*, u32, int);
+int fn_000210fc(u32, u32);
+int fn_0004369c(void*, u32, int);
 void fn_00046278(void*);
 static void __attribute__((noinline)) stub_008118f8(int p0) { __asm__ volatile ("" : : "r"(p0)); }
-void fn_00bc5340(void*);
+int fn_00bc5340(void*);
 
 struct unk_008118f8_a0 {
     char pad_0[40];

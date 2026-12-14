@@ -10,11 +10,11 @@ void fn_002ea828(int);
 void fn_002ea8e0(int);
 void fn_002eb380(int);
 void fn_00334ab0(u32, int, int, int, int);
-void fn_003e0b1c(u32, void*, int);
+int fn_003e0b1c(u32, void*, int);
 void fn_00509a2c(u32, int);
 void fn_0050a0c0(u32, u32);
-void fn_0068b6a4(u32);
-void fn_00bc5710(u32);
+int fn_0068b6a4(u32);
+int fn_00bc5710(u32);
 
 struct unk_0013dfd8_gm6308;
 struct unk_0013dfd8_gm6308_0;
