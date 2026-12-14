@@ -9,7 +9,7 @@ void* fn_00034814(void*, int, void*, int);
 void fn_0004fa90(int, int, int, float, float, float, int, int);
 void fn_0004fb48(int, int, int, float, float, float, int);
 void fn_0004fe48(int, int, int);
-static void __attribute__((noinline)) stub_006ae4f0(int p0, u32 p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static int __attribute__((noinline)) stub_006ae4f0(int p0, u32 p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 void fn_006e71d8(u32, void*);
 void fn_006e80c0(u32, void*);
 void fn_00796994(u32, void*);

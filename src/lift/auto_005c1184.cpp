@@ -6,7 +6,7 @@ extern "C" {
 
 float fn_005a9630(float);
 static int __attribute__((noinline)) stub_005c168c(void* p0, u32 p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
-static void __attribute__((noinline)) stub_005c1abc(u32 p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_005c1abc(u32 p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
 struct unk_005c1770_a0_0;
 struct unk_005c1770_a0_0 {

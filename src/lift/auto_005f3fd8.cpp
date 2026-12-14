@@ -17,9 +17,9 @@ int fn_003df344(u32, void*);
 void* fn_003f4bbc(u32);
 int fn_0040bbd0(void*);
 int fn_0040bc08(void*);
-static void __attribute__((noinline)) stub_005efa08(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_005efa08(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static void __attribute__((noinline)) stub_005f7ac0(void* p0, void* p1, int p2, int p3, void* p4, int p5, void* p6) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5), "r"(p6)); }
-static void __attribute__((noinline)) stub_005fa854(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_005fa854(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
 struct unk_005f4b40_a0 {
     char pad_0[8];

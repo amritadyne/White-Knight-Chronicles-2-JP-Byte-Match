@@ -16,7 +16,7 @@ void* fn_0037a3c4_2(void*, int);
 int fn_0037a3c4(u32, int);
 static void __attribute__((noinline)) stub_0043644c(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static int __attribute__((noinline)) stub_00436534(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-static void __attribute__((noinline)) stub_00436618(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_00436618(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
 void fn_004364d0(int a0) {
     stub_0043644c((int)(a0));

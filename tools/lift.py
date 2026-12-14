@@ -2920,7 +2920,7 @@ class Lifter:
                 if isinstance(st, dict):
                     types = [CTYPES.get(a.ctype, 'int') for a in st['args']]
                     rtype = st['type'] if st['used'] else 'void'
-                    if not st['used'] and not st['local'] and VALUED_CALLEES and RETURNS \
+                    if not st['used'] and VALUED_CALLEES and RETURNS \
                             and RETURNS.get(st['target']):
                         rtype = 'int'       # GCC schedules around a call that sets r3 otherwise
                     key = (rtype, types, st['local'])

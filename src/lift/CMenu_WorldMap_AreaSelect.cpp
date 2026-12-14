@@ -8,7 +8,7 @@ void fn_00046278(void*);
 int fn_00048e64(void*, u32, int);
 void fn_0004e14c(void*, u32, void*, int, void*, void*);
 void fn_0004e4d4(void*, u32, u32, int, int);
-static void __attribute__((noinline)) stub_008125c8(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_008125c8(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
 struct unk_0081246c_a0 {
     char pad_0[36];

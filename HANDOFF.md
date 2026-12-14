@@ -3,7 +3,7 @@
 Read this first if you are an AI or a new contributor picking up this
 repository. It is kept current with every progress commit.
 
-_Last updated: 2026-12-13._
+_Last updated: 2026-12-14._
 
 ## What this is
 
@@ -25,6 +25,76 @@ tools.
 
 ## Current state
 
+- Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
+  25,213 -> 25,576 (8.73% -> 9.24% of code, 894 units complete),
+  nothing lost:
+  - Bytes columns: `deltas.py --bytes`, `nearmiss.py --bytes`, `lift.py
+    --why` and `tools/research/fails.py` (lines `address size reason`)
+    count the original's code bytes per group. Census of the unmatched
+    functions within the size limit (main at 25,213): 18,362 lift (5.1 MB),
+    of which 6,609 (1.9 MB) sit in files that fail to compile in an
+    unpruned lift (the prune-errors rounds of permute_all.sh fix that; run
+    them before deltas.py). Failure reasons by bytes: branch out of a loop
+    body 827 KB, too much duplicated code 491 KB, return path loops back on
+    itself 297 KB, jump into a loop body 223 KB, BO 172 KB, vector op 152 KB,
+    red zone 141 KB.
+  - **Callees that return a value (+298).** GCC's second scheduler orders
+    the argument moves before a call by their dependence on the last
+    scheduled instruction. After a call that sets r3 (an int/bool/pointer
+    callee, even when nothing reads the result) `mr r3,rX` goes after the
+    loads of r4/r5; after a void call it goes first. This was the "argument
+    order" in the not-solved lists (the serializer family fn_00a71a94, the
+    fn_0036941c family; not the fn_000fde80 callers). `lift.returns_value()`
+    reads the callee's code (some return path writes r3 after its last call
+    or branch, not read again) and unread results of such callees are
+    declared int (`VALUED_CALLEES`), local stubs included (+10). Callees that return their first
+    argument unchanged (`mr r3,rS` of `mr/clrldi rS,r3`; operator= style)
+    stay void: their callers were compiled seeing them void (fn_0042d104).
+    Found on the 59-copy template fn_0042214c (by bytes the largest family
+    of near-identical unmatched code): sched2's `-fsched-verbose=4` dump
+    shows the tie and the class rule in rank_for_schedule.
+  - Also in lift.py: member addresses off a loaded pointer
+    (`&a1->f_0->f_18`) held across calls like other loads
+    (`HOLD_ADDRESSES`, fn_00a67334, 34 copies); a local buffer sized from
+    the frame rounded down to 16 (GCC rounds the locals area; fn_0042214c
+    got a frame 16 bytes too big); loads through another pointer whose type
+    may alias a store held before the store (`ALIAS_HOLD`, +13,
+    fn_0096176c: an unlink that loads prev and next first).
+  - `src/game/refarray_push.cpp` (+27, 11 KB): a 412-byte template copied
+    27 times at 0xc5f7fc-0xc84c88, a push onto a growable array of
+    reference-counted pointers. The element is made by placement new: the
+    inline `operator new(size_t, void*) throw()` explains the null test on
+    the address, and a throwing copy constructor calls the placement
+    `operator delete(void*, void*)` (fn_00bcc290) in the landing pad. Both
+    constructions must read `&a->data[a->size]` so that GCC shares one pad.
+  - Families of identical unmatched code (call targets and immediates
+    masked, `tools/research/families.py --loose`): 59 x 340 (fn_0042214c,
+    solved), 6 x 1916 (0xbf5754), 7 x 1248, 7 x 1216, 22 x 316
+    (fn_006b34a0: a local table of 6 records of 32 bytes zeroed with stvx
+    record by record, fields +16, +24, +28 stored as explicit zeros, the
+    rest left zero; an aggregate initializer `T e[6] = {...}` calls memset
+    instead; not solved), 12 x 480 (0xe37830), 29 x 188 twice (0x453b48,
+    0x453c04), 26 x 184 (0xc8bc8c), 44 x 88 (0xc9a028), 37 x 104
+    (0xa548bc), 26 x 144 (0x3678a4).
+  - Then permute.py (`WKC2_PERM_ADDRS`) on the 230 near-misses at 50%+
+    whose lifted text changed: 15 more.
+  - `tools/research/families.py LOG [N] [--loose]`: unmatched functions
+    with the same code (targets, with --loose also immediates, masked),
+    ranked by bytes.
+  - Measuring a lifter change: lift every lifted function with the repo's
+    lift.py and with a modified copy, compile only the ones whose text
+    changed, one function per file, old and new text both: that gives
+    gains and losses in minutes without touching src/
+    (`tools/research/measure_diff.py`). Unused results of
+    virtual calls declared int: 1 more, 5 fewer alone (not kept).
+  - Tried, not kept: letting loop exits into return tails that branch back
+    to shared returns lift (the 'branch out of a loop body' case where the
+    target's path has a backward conditional branch to a return tail): 65
+    more lift, none above 48%.
+  - Near-miss prologues after this session (unpruned): 9,796 near-misses
+    (1.98 MB) have the original's prologue; ours saves more GPRs in 3,720
+    (1.50 MB), fewer in 2,386 (0.85 MB); the frame alone differs in 1,002
+    (264 KB; +16 bytes 374, -16 249, +112 101).
 - Cloud session, 2026-12-13/14 (overnight, -O0 decompiler), 25,087 ->
   25,213 with the local session's merges (nothing lost): the functions
   built at -O0 now have their own
@@ -498,7 +568,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **25,159 of 51,929 functions** (8.56% of code, 889 of 4,662
+- Matched: **25,576 of 51,929 functions** (9.24% of code, 894 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

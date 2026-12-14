@@ -10,7 +10,7 @@ void* fn_00549bb0(int, int);
 int fn_0054bb74(void);
 void* fn_00559768(int);
 static int __attribute__((noinline)) stub_005a388c(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
-static void __attribute__((noinline)) stub_005a39f4(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_005a39f4(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
 void* fn_005a35f0(int a0) {
     void* t0;

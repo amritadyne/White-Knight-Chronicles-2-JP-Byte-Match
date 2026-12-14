@@ -5,8 +5,9 @@
 extern "C" {
 
 static int __attribute__((noinline)) stub_0037cbb0(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
-static void __attribute__((noinline)) stub_0037cd04(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
-static void __attribute__((noinline)) stub_0037cd44(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_0037cbf8(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_0037cd04(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_0037cd44(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_0037e4d8(int p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 void* fn_0040b90c(u32);
 int fn_0048193c(u32, u32, u32);
@@ -27,6 +28,37 @@ int fn_0037c278(unk_0037c278_a0* a0) {
         t1 = fn_0048193c((u32)(a0->f_24), (u32)(FIELD(u32, t0, 68)), (u32)(FIELD(u32, t0, 104)));
     }
     a0->f_d88 = (u32)(10);
+    return (int)(1);
+}
+
+struct unk_0037cc94_a0 {
+    char pad_0[336];
+    u32 f_150;
+    u32 f_154;
+    u32 f_158;
+    u32 f_15c;
+    u32 f_160;
+    u32 f_164;
+    u32 f_168;
+    u32 f_16c;
+    u32 f_170;
+    char pad_174[12];
+    u8 f_180;
+    char pad_181[3079];
+    u32 f_d88;
+};
+int fn_0037cc94(unk_0037cc94_a0* a0) {
+    a0->f_150 = (u32)(0);
+    a0->f_154 = (u32)(0);
+    a0->f_158 = (u32)(0);
+    a0->f_15c = (u32)(0);
+    a0->f_168 = (u32)(0);
+    a0->f_16c = (u32)(0);
+    a0->f_160 = (u32)(0);
+    a0->f_164 = (u32)(0);
+    a0->f_170 = (u32)(0);
+    stub_0037cbf8((void*)((&a0->f_180)), (int)(0));
+    a0->f_d88 = (u32)(0);
     return (int)(1);
 }
 

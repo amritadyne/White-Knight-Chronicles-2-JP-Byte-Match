@@ -8,7 +8,7 @@ void fn_00b97634_2(void*);
 void fn_00b97634(int);
 void fn_00b976b0_2(void*);
 void fn_00b976b0(int);
-static void __attribute__((noinline)) stub_00b97bdc(void* p0, u16 p1, void* p2, void* p3, void* p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
+static int __attribute__((noinline)) stub_00b97bdc(void* p0, u16 p1, void* p2, void* p3, void* p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
 int fn_00b99124_2(void*, void*, void*, void*);
 int fn_00b99124_3(void*, void*, int, int);
 int fn_00b99124(void*, int, void*, void*);

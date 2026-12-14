@@ -4,8 +4,8 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_00a0b4e4(void) { __asm__ volatile (""); }
-static void __attribute__((noinline)) stub_00a0b588(void) { __asm__ volatile (""); }
+static int __attribute__((noinline)) stub_00a0b4e4(void) { int r; __asm__ volatile ("" : "=r"(r)); return r; }
+static int __attribute__((noinline)) stub_00a0b588(void) { int r; __asm__ volatile ("" : "=r"(r)); return r; }
 
 struct unk_00a0b494_gm2c40;
 struct unk_00a0b494_gm2c40_0;

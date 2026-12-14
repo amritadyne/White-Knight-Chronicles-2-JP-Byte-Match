@@ -20,7 +20,7 @@ static void __attribute__((noinline)) stub_006891bc(int p0, int p1, int p2, int 
 static void __attribute__((noinline)) stub_00689388(void* p0, int p1, int p2, u16 p3, u16 p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
 static void __attribute__((noinline)) stub_006894d8(void* p0, int p1, int p2, u16 p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
 static void __attribute__((noinline)) stub_00689548(void* p0, int p1, int p2, u16 p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
-static void __attribute__((noinline)) stub_006897c8(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_006897c8(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
 void fn_006892d8(int a0, int a1, int a2) {
     stub_006891bc((int)(a0), (int)(a1), (int)(a2), (int)(640), (int)(360), (int)(1));

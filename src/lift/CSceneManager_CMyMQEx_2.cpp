@@ -11,20 +11,28 @@ void fn_0001c77c(u32, int);
 void fn_0001d6f4(u32);
 void fn_0001d798(u32);
 void fn_0001f858(u32, int, int);
+int fn_00074fc0(int, int);
 void* fn_000769b4(void*, int, int, int, int, int);
 int fn_000bf4c8_2(void*, void*);
 int fn_000bf4c8(void*, int);
 void fn_001690f4(u32);
 void fn_0022696c(u32, int);
-static void __attribute__((noinline)) stub_002e3494(void* p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+static void __attribute__((noinline)) stub_002e2744(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static int __attribute__((noinline)) stub_002e2804(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_002e2a30(void* p0, int p1, float p2, float p3, float p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
+static int __attribute__((noinline)) stub_002e2dc4(void* p0, int p1, float p2, float p3, float p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
+static int __attribute__((noinline)) stub_002e3494(void* p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 static int __attribute__((noinline)) stub_002e377c(void* p0, u16 p1, void* p2, void* p3, void* p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
-static void __attribute__((noinline)) stub_002e4814(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_002e4814(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static void __attribute__((noinline)) stub_002e829c(int p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static int __attribute__((noinline)) stub_002ee1b0(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_002eefb0(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_002effac(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static void __attribute__((noinline)) stub_00302d3c_2(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_00302d3c(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_003030cc(int p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
-static void __attribute__((noinline)) stub_00307650(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_00307650(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+int fn_004172ec(void*);
 
 struct unk_002f22c8_a1 {
     char pad_0[4];
@@ -479,6 +487,40 @@ struct unk_002f5060_gm232c {
 extern unk_002f5060_gm232c g_002f5060_0;
 void fn_002f5060(void) {
     fn_0022696c((u32)((&g_002f5060_0)->f_0), (int)(0));
+}
+
+struct unk_002f9d20_gm2304;
+struct unk_002f9d20_gm232c;
+struct unk_002f9d20_gm2304 {
+    u32 f_0;
+};
+struct unk_002f9d20_gm232c {
+    u32 f_0;
+};
+struct unk_002f9d20_a0 {
+    char pad_0[328];
+    u8 f_148;
+};
+extern unk_002f9d20_gm2304 g_002f9d20_0;
+extern unk_002f9d20_gm232c g_002f9d20_1;
+void fn_002f9d20(unk_002f9d20_a0* a0) {
+    int t1;
+    int v1;
+    fn_00074fc0((int)(6199), (int)(3));
+    if ((int)((&g_002f9d20_0)->f_0) != (int)(0)) {
+        t1 = fn_004172ec((void*)((&g_002f9d20_0)->f_0));
+        v1 = (int)((u32)(t1) & 0xffff);
+    } else {
+        v1 = (int)(1);
+    }
+    stub_002e2744((void*)(a0), (int)(4));
+    stub_002eefb0((void*)(a0));
+    stub_002e2804((void*)(a0));
+    stub_002e2dc4((void*)(a0), (int)(-1), (float)(-1.0f), (float)(-1.0f), (float)(-1.0f));
+    stub_002e2a30((void*)(a0), (int)(v1), (float)(0.0f), (float)(0.0f), (float)(0.0f));
+    stub_002effac((void*)(a0));
+    a0->f_148 = (u8)(0);
+    fn_0022696c((u32)((&g_002f9d20_1)->f_0), (int)(0));
 }
 
 extern char g_002fc10c_0[];

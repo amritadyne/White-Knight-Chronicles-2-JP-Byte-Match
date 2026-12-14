@@ -12,7 +12,7 @@ void fn_009e0288(void*, u32);
 int fn_009eefe4(void*, void*);
 void* fn_009ef0ac(void*, int);
 int fn_009ef560(void*, void*);
-static void __attribute__((noinline)) stub_00a042c4(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static int __attribute__((noinline)) stub_00a042c4(int p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 
 struct unk_00a03ffc_a0 {
     char pad_0[52];

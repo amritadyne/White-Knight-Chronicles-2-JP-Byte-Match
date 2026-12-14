@@ -4,10 +4,14 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_000325bc(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
-static void __attribute__((noinline)) stub_0003273c(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_000325bc_2(int p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_000325bc(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static int __attribute__((noinline)) stub_0003267c(int p0, int p1, void* p2, void* p3, void* p4, int p5, int p6, void* p7) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5), "r"(p6), "r"(p7)); return r; }
+static int __attribute__((noinline)) stub_0003273c(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_00032818(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
-static void __attribute__((noinline)) stub_00032870(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+static int __attribute__((noinline)) stub_00032870(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static void* __attribute__((noinline)) stub_00032980(void* p0, void* p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void __attribute__((noinline)) stub_000329b4(int p0, int p1, void* p2, void* p3, void* p4, void* p5) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); }
 void fn_00bc33c0(int);
 void* fn_00bc34a0(int, int);
 
@@ -120,6 +124,20 @@ void* fn_00032980(int a0, int a1) {
     void* t0;
     t0 = fn_00bc34a0((int)(a1), (int)(a0));
     return (void*)(t0);
+}
+
+void fn_000329b4(int a0, int a1, void* a2, int a3, void* a4, void* a5) {
+    void* t1;
+    stub_000325bc_2((int)(a0), (int)(a1));
+    t1 = stub_00032980((void*)(a4), (void*)(a5));
+    stub_0003267c((int)(a0), (int)(a1), (void*)(a2), (void*)(t1), (void*)(a4), (int)(0), (int)(0), (void*)(a5));
+}
+
+void fn_00032a3c(int a0, int a1, void* a2, void* a3, void* a4) {
+    void* t1;
+    stub_000325bc_2((int)(a0), (int)(a1));
+    t1 = stub_00032980((void*)(a3), (void*)(a4));
+    stub_000329b4((int)(a0), (int)(a1), (void*)(a2), (void*)(t1), (void*)(a3), (void*)(a4));
 }
 
 }
