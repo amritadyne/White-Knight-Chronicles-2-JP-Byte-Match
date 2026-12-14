@@ -295,6 +295,18 @@ tools.
       the group (40 at -O2, 49 Havok under the flag): 0 match, reverted.
       Helpers nested two deep (base, then derived) gave no better order
       on the example.
+    - The 88 near-misses with an extra rldicl (deltas group 4,
+      fn_00776f7c) are a source shape, not flags. In the example the
+      lifter holds a halfword load in a variable (`v1 = a0->f_233b8`)
+      that only the next call reads. Folded into the call, GCC drops the
+      second zero-extension: 12.6% -> 71.6%. What is left is the order of
+      the argument copies before each call (`mr r3,r30; mr r4,r31` in the
+      original, the other way round in ours) and the first call reading
+      a2 from r5 before a2 is copied to r30. Retyping the arguments
+      (int/void* for v0, int for a2, a2 through a void* parameter) does
+      not change that order. A permuter form folding every single-use
+      held vN into its use (all at once, and each alone, with 8 orders)
+      applied to few of the 88 (192 variants): 0 match, reverted.
     - Tried, no gain (reverted): holding a word read at offset 0 (taken
       for a vtable pointer) across a call like other loads
       (`hold_loads` skips `v.vt` values). fn_00e754bc 34% -> 93% (reads
