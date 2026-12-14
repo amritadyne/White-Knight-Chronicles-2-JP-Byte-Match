@@ -145,3 +145,10 @@ HANDOFF.md, rather than looping.
   produced them.
 - Don't push unless the human said pushing is fine. Pull requests from
   outside contributors leave `progress/` out (see CONTRIBUTING.md).
+- **Report in your final message.** End each job with your report as the
+  last message of your turn: the numbers before and after, the commits
+  pushed, what you tried that didn't work, and anything the coordinator
+  should do next. The coordinating session reads that message once your
+  turn ends. Don't try to send it with a messaging tool: a cloud session
+  can't reach sessions on the maintainer's computer, and the attempt only
+  wastes turns.
