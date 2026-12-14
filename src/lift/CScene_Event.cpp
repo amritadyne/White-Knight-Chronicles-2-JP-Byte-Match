@@ -8,6 +8,7 @@ int fn_000769b4(void*, int, int, int, int, int);
 void* fn_002e4124(u32);
 int fn_0032066c(void*);
 int fn_00320678(void*);
+int fn_00bc2f10(void*, void*, int);
 
 struct unk_00318620_a0 {
     virtual void vf0();
@@ -526,6 +527,102 @@ void* fn_00319b70(unk_00319b70_a0* a0) {
         v0 = (int)(0);
     }
     return (void*)(v0);
+}
+
+struct unk_00319bb8_a0 {
+    char pad_0[892];
+    u8 f_37c;
+    char pad_37d[126];
+    u8 f_3fb;
+};
+int fn_00319bb8(unk_00319bb8_a0* a0, void* a1) {
+    if ((int)(a1) != (int)(0)) {
+        fn_00bc2f10((void*)((&a0->f_37c)), (void*)(a1), (int)(127));
+        a0->f_3fb = (u8)(0);
+        return (int)(1);
+    }
+    a0->f_37c = (u8)(int)(a1);
+    return (int)(1);
+}
+
+struct unk_00319c2c_a0 {
+    char pad_0[764];
+    u8 f_2fc;
+    char pad_2fd[126];
+    u8 f_37b;
+};
+int fn_00319c2c(unk_00319c2c_a0* a0, void* a1) {
+    if ((int)(a1) != (int)(0)) {
+        fn_00bc2f10((void*)((&a0->f_2fc)), (void*)(a1), (int)(127));
+        a0->f_37b = (u8)(0);
+        return (int)(1);
+    }
+    a0->f_2fc = (u8)(int)(a1);
+    return (int)(1);
+}
+
+struct unk_00319ca0_a0 {
+    char pad_0[636];
+    u8 f_27c;
+    char pad_27d[126];
+    u8 f_2fb;
+};
+int fn_00319ca0(unk_00319ca0_a0* a0, void* a1) {
+    if ((int)(a1) != (int)(0)) {
+        fn_00bc2f10((void*)((&a0->f_27c)), (void*)(a1), (int)(127));
+        a0->f_2fb = (u8)(0);
+        return (int)(1);
+    }
+    a0->f_27c = (u8)(int)(a1);
+    return (int)(1);
+}
+
+struct unk_00319d14_a0 {
+    char pad_0[508];
+    u8 f_1fc;
+    char pad_1fd[126];
+    u8 f_27b;
+};
+int fn_00319d14(unk_00319d14_a0* a0, void* a1) {
+    if ((int)(a1) != (int)(0)) {
+        fn_00bc2f10((void*)((&a0->f_1fc)), (void*)(a1), (int)(127));
+        a0->f_27b = (u8)(0);
+        return (int)(1);
+    }
+    a0->f_1fc = (u8)(int)(a1);
+    return (int)(1);
+}
+
+struct unk_00319d88_a0 {
+    char pad_0[380];
+    u8 f_17c;
+    char pad_17d[126];
+    u8 f_1fb;
+};
+int fn_00319d88(unk_00319d88_a0* a0, void* a1) {
+    if ((int)(a1) != (int)(0)) {
+        fn_00bc2f10((void*)((&a0->f_17c)), (void*)(a1), (int)(127));
+        a0->f_1fb = (u8)(0);
+        return (int)(1);
+    }
+    a0->f_17c = (u8)(int)(a1);
+    return (int)(1);
+}
+
+struct unk_00319dfc_a0 {
+    char pad_0[252];
+    u8 f_fc;
+    char pad_fd[126];
+    u8 f_17b;
+};
+int fn_00319dfc(unk_00319dfc_a0* a0, void* a1) {
+    if ((int)(a1) != (int)(0)) {
+        fn_00bc2f10((void*)((&a0->f_fc)), (void*)(a1), (int)(127));
+        a0->f_17b = (u8)(0);
+        return (int)(1);
+    }
+    a0->f_fc = (u8)(int)(a1);
+    return (int)(1);
 }
 
 struct unk_0031c09c_a0 {

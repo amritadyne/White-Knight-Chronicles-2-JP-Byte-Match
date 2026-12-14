@@ -8,6 +8,25 @@ void fn_00bc2f30_2(int, int, int);
 void fn_00bc2f30(void*, int, int);
 int fn_00be8990(void*);
 
+struct unk_002389a0_a0 {
+    char pad_0[29440];
+    u8 f_7300;
+    char pad_7301[1950];
+    u8 f_7a9f;
+};
+void* fn_002389a0(unk_002389a0_a0* a0, int a1) {
+    int v0;
+    char* v2;
+    v2 = (char*)((&a0->f_7300));
+    for (v0 = 0; (u32)v0 < (u32)(a0->f_7a9f); v0++) {
+        if ((int)(FIELD(u32, v2, 0)) == (int)(a1)) {
+            return (void*)(v2);
+        }
+        v2 = (char*)((char*)v2 + 12);
+    }
+    return (void*)(0);
+}
+
 struct unk_00238b6c_a0 {
     char pad_0[297];
     u8 f_129;

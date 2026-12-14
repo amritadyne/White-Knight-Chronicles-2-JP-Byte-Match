@@ -575,6 +575,7 @@ class Lifter:
         self.compared = set()             # argument registers last read by a compare (not arguments)
         self.cr = {}                      # condition field -> (lhs, rhs, 'signed'|'unsigned'|'pointer')
         self.ctr = None                   # value moved to CTR (mtctr)
+        self.bdz_counters = []            # counters of enclosing loops left by a bdz
         self.ffresh = set()               # float argument registers written since the last call
         self.loops = {}                   # loop header index -> latch index (the last back edge)
         self.in_loop = []                 # headers of the loops being lifted
@@ -1296,6 +1297,10 @@ class Lifter:
         bo, bi = (word >> 21) & 31, (word >> 16) & 31
         if bo & 0x16 == 0x10:                           # bdnz: decrement CTR, loop while non-zero
             return 'BDNZ'
+        if bo & 0x16 == 0x12:                           # bdz: decrement CTR, branch when it reaches zero
+            if not self.bdz_counters:
+                raise Fail('bdz outside a loop with a counter')
+            return f'--{self.bdz_counters[-1]} == 0'
 
         if bo & 0x1E in (12, 14):
             true = True
@@ -1428,6 +1433,13 @@ class Lifter:
         out.discard(2)
         return out
 
+    def loop_ctype(self, ctype):
+        """The C type of a loop variable. In a loop search_loops rewrote,
+        a pointer is char*: stepped as void*, GCC zero-extends it again
+        before each load (fn_002389a0)."""
+        t = CTYPES.get(ctype, 'int')
+        return 'char*' if t == 'void*' and SEARCH_LOOP else t
+
     def declared(self, var):
         """The C type a merge or loop variable was declared with (its value's
         ctype can change later, when it turns out to be a pointer)."""
@@ -1537,9 +1549,9 @@ class Lifter:
                 v = self.gpr[r]
                 ctype = 'int' if v is None or v.ctype == 'call' else v.ctype
                 name = f'v{len(self.vars)}'
-                self.vars.append((CTYPES.get(ctype, 'int'), name))
+                self.vars.append((self.loop_ctype(ctype), name))
                 if v is not None:
-                    self.stmts.append(f'{name} = ({CTYPES.get(ctype, "int")})({v.text});')
+                    self.stmts.append(f'{name} = ({self.loop_ctype(ctype)})({v.text});')
                     if v.call is not None:
                         v.call['used'] = True
                 carried[r] = Value(name, ctype)
@@ -1578,9 +1590,9 @@ class Lifter:
             v = self.gpr[r]
             ctype = 'int' if v is None or v.ctype == 'call' else v.ctype
             name = f'v{len(self.vars)}'
-            self.vars.append((CTYPES.get(ctype, 'int'), name))
+            self.vars.append((self.loop_ctype(ctype), name))
             if v is not None:
-                self.stmts.append(f'{name} = ({CTYPES.get(ctype, "int")})({v.text});')
+                self.stmts.append(f'{name} = ({self.loop_ctype(ctype)})({v.text});')
                 if v.call is not None:
                     v.call['used'] = True
             carried[r] = Value(name, ctype)
@@ -1592,6 +1604,18 @@ class Lifter:
             counter = f'v{len(self.vars)}'
             self.vars.append(('u32', counter))
             self.stmts.append(f'{counter} = (u32)({self.ctr.text});')
+            self.ctr = None
+        # A search loop with a trip limit: the count's exit is a bdz inside
+        # the body (fn_0001e5ec), the latch an ordinary test. The count
+        # becomes a variable: if (--vN == 0) leaves like the bdz.
+        bdz = None
+        if not counted and test is None and self.ctr is not None and any(
+                x >> 26 == 16 and (x >> 21) & 0x16 == 0x12 and not x & 3
+                and not header <= k + (s16(x & 0xFFFC) >> 2) <= latch
+                for k, x in enumerate(self.words[header:latch + 1], header)):
+            bdz = f'v{len(self.vars)}'
+            self.vars.append(('u32', bdz))
+            self.stmts.append(f'{bdz} = (u32)({self.ctr.text});')
             self.ctr = None
         outer, body = self.stmts, []
         if test is not None:
@@ -1629,7 +1653,13 @@ class Lifter:
         self.loop_vars.append(carried)
         self.loop_exits.append(0)
         self.latch_cond = None
-        self.region(header, exit_)
+        if bdz is not None:
+            self.bdz_counters.append(bdz)
+        try:
+            self.region(header, exit_)
+        finally:
+            if bdz is not None:
+                self.bdz_counters.pop()
         jumps = self.loop_exits.pop()           # breaks, continues and returns inside the body
         reached_latch = self.latch_cond is not None
         cond = None
@@ -3144,7 +3174,7 @@ class Lifter:
         # A call result a statement names (tN) is used, even if no read
         # marked it: a loop variable updated from it at the latch. Lines
         # drop_dead_vars will remove do not count.
-        texts = []
+        texts, seen_calls = [], []
 
         def walk(x, seen=set()):
             if isinstance(x, str):
@@ -3153,20 +3183,25 @@ class Lifter:
                 if id(x) in seen:
                     return
                 seen.add(id(x))
+                if 'temp' in x and 'used' in x:
+                    seen_calls.append(x)
                 for k, y in x.items():
                     if k != 'temp':
                         walk(y)
             elif isinstance(x, (list, tuple)):
                 for y in x:
                     walk(y)
+            elif isinstance(getattr(x, 'text', None), str):
+                texts.append(x.text)                # a call's argument: a read
         walk(self.stmts, set())
         named = set()
+        infos = list(self.calls.values()) + seen_calls
         if any(not info['used'] and re.search(rf'\b{info["temp"]}\b', t)
-               for info in self.calls.values() for t in texts):
+               for info in infos for t in texts):
             alive = drop_dead_vars(texts, {n for _, n in self.vars}, tidy=False)
             for t in alive:
                 named.update(re.findall(r'\bt\d+\b', t))
-        for info in self.calls.values():
+        for info in infos:
             if not info['used'] and info['temp'] in named:
                 info['used'] = True
         callees, top = {}, []
@@ -3270,7 +3305,10 @@ class Lifter:
                     out.append(pad + '}')
                 elif isinstance(st, list) and st[0] == 'cfor':
                     n = st[2] if re.fullmatch(r'\d+', st[2]) else f'(int)({st[2]})'
-                    out.append(pad + f'for ({st[1]} = 0; {st[1]} < {n}; {st[1]}++) {{')
+                    if len(st) > 4:
+                        out.append(pad + f'for ({st[1]} = 0; (u32){st[1]} < (u32)({st[2]}); {st[1]}++) {{')
+                    else:
+                        out.append(pad + f'for ({st[1]} = 0; {st[1]} < {n}; {st[1]}++) {{')
                     out += lines(st[3], indent + 1)
                     out.append(pad + '}')
                 elif isinstance(st, list) and st[0] == 'for':
@@ -3358,6 +3396,12 @@ class Lifter:
             decls.append(f'{"static " if local else ""}{rtype} {name}({", ".join(types) or "void"}) __attribute__((noreturn));')
         if any('/*vtable slot' in l or '/*virtual*/' in l for l in body):
             raise Fail('vtable internals used as an ordinary value')
+        # A void* narrowed to a byte or halfword does not compile: through int.
+        ptrs = [m.group(1) for l in body for m in [re.fullmatch(r'\s*(?:void|char)\* ([tv]\d+);', l)] if m]
+        ptrs += [m.group(1) for p_ in params for m in [re.fullmatch(r'void\* (a\d+)', p_)] if m]
+        if ptrs:
+            pat = re.compile(r'\((u8|u16|s8|s16|char|short)\)\((' + '|'.join(ptrs) + r')\)')
+            body = [pat.sub(r'(\1)(int)(\2)', l) for l in body]
         sig = f'{ret_type} fn_{self.address:08x}({", ".join(params) if params else "void"})'
         # Its landing pad calls __cxa_call_unexpected: declared throw().
         if any(w >> 26 == 18 and w & 3 == 1 and branch_target(self.address + 4 * i, w) in CXA_CALL_UNEXPECTED
@@ -3418,10 +3462,14 @@ def drop_loop_guards(stmts):
             if (len(loops) == 1 and loops[0][0] == 'cfor' and not re.fullmatch(r'\d+', loops[0][2])
                     and loops[0][2] in st[1] and re.search(r'(>|!=) \(\w+\)\(0\)$', st[1])
                     and merges(other) and merges(s for s in then if s is not loops[0])):
+                if re.search(r'!= \(\w+\)\(0\)$', st[1]):
+                    # The guard was count != 0 (beq): GCC compares the
+                    # count unsigned; with a signed one it tests > 0 (ble).
+                    then = [s + ['u'] if s is loops[0] and len(s) == 4 else s for s in then]
                 out += then
                 continue
         elif isinstance(st, list) and st[0] == 'cfor':
-            st = ['cfor', st[1], st[2], drop_loop_guards(st[3])]
+            st = ['cfor', st[1], st[2], drop_loop_guards(st[3])] + st[4:]
         elif isinstance(st, list) and st[0] in ('for', 'do'):
             st = [st[0], drop_loop_guards(st[1])] + st[2:]
         elif isinstance(st, list) and st[0] == 'while':
@@ -3543,7 +3591,16 @@ def lift(address, words, arity):
     probe = Counter()
     WHY = probe
     try:
-        r = _lift_v(address, words, arity)
+        r = None
+        sw = search_loops(words) if any(x >> 26 == 16 and (x >> 21) & 0x16 == 0x12 for x in words) else None
+        if sw is not None:
+            globals()['SEARCH_LOOP'] = True
+            try:
+                r = _lift_v(address, sw, arity)
+            finally:
+                globals()['SEARCH_LOOP'] = False
+        if r is None:
+            r = _lift_v(address, words, arity)
     finally:
         WHY = why
     if r is None and (any(k.startswith(('jump into a loop body', 'BO ')) for k in probe)
@@ -3693,6 +3750,299 @@ def _bdz_latches(words):
         if k > i + 1:
             alias[i] = i + 1
     return order, alias
+
+
+SEARCH_LOOP = False                 # lifting words search_loops rewrote
+
+
+_UPDATE_OPS = {33, 35, 41, 43, 49, 51, 37, 39, 45, 53, 55}    # lwzu lbzu lhzu lhau lfsu lfdu stwu stbu sthu stfsu stfdu
+
+
+def _is_update(x):
+    return x >> 26 in _UPDATE_OPS or (x >> 26 in (58, 62) and x & 3 == 1)
+
+
+def _disp(x):
+    return s16(x & 0xFFFC) if x >> 26 in (58, 62) else s16(x & 0xFFFF)
+
+
+def _mentions(x):
+    """Registers an instruction may read or write (conservative)."""
+    op, rt, ra, rb = x >> 26, (x >> 21) & 31, (x >> 16) & 31, (x >> 11) & 31
+    if op == 31 and (x >> 1) & 0x3FF in (467, 339):  # mtspr / mfspr: one GPR
+        return {rt}
+    if op in (14, 15, 24, 25, 26, 27, 28, 29, 30, 21, 20) or 32 <= op <= 55 or op in (58, 62):
+        return {rt, ra}
+    return {rt, ra, rb}
+
+
+def _writes(x):
+    op, rt, ra = x >> 26, (x >> 21) & 31, (x >> 16) & 31
+    if op in (10, 11) or (op == 31 and (x >> 1) & 0x3FF in (0, 32)):
+        return {'cr'}
+    if op == 31 and (x >> 1) & 0x3FF == 467:
+        return {'ctr'}
+    out = set()
+    if _is_update(x) or op == 14 and False:
+        out.add(ra)
+    if op in (24, 25, 26, 27, 28, 29, 30, 21, 20) or op == 31 and (x >> 1) & 0x3FF not in (151, 215, 407, 150, 183, 662, 918):
+        out.add(ra if op != 31 or (x >> 1) & 0x3FF in (26, 28, 60, 124, 284, 316, 412, 444, 476, 24, 536, 792, 824, 954, 922, 986, 27, 539, 794, 58) else rt)
+    elif not (37 <= op <= 55 and op not in (40, 41, 42, 43, 48, 49, 50, 51)) and op not in (62,):
+        out.add(rt)
+    return out
+
+
+def _reads(x):
+    """Registers an instruction reads (conservative: unknown forms read
+    every register they name)."""
+    op, rt, ra, rb = x >> 26, (x >> 21) & 31, (x >> 16) & 31, (x >> 11) & 31
+    base = {ra} if ra else set()
+    if op in (14, 15, 32, 33, 34, 35, 40, 41, 42, 43, 48, 49, 50, 51, 58, 10, 11, 7, 8, 12, 13):
+        return {ra} if op in (33, 35, 41, 43, 49, 51) or op not in (14, 15, 32, 34, 40, 42, 48, 50, 58) else base
+    if op in (36, 37, 38, 39, 44, 45, 62):
+        return {rt} | base
+    if op in (52, 53, 54, 55):
+        return base
+    if op in (24, 25, 26, 27, 28, 29, 21):
+        return {rt}
+    if op in (20, 30):
+        return {rt, ra}
+    if op == 31:
+        xo = (x >> 1) & 0x3FF
+        if xo in (266, 40, 235, 10, 8, 138, 136, 491, 459):
+            return {ra, rb}
+        if xo == 104:
+            return {ra}
+        if xo in (444, 28, 60, 316, 24, 536, 792, 412, 124, 27, 539, 794):
+            return {rt, rb}
+        if xo in (824, 954, 922, 986, 26, 58, 413):
+            return {rt}
+        if xo == 467:
+            return {rt}
+    return {rt, ra, rb}
+
+
+def _dead_from(words, reg, x, depth=3, steps=40):
+    """Whether reg is written before it is read on every path from x,
+    following branches (conservative: anything unclear is a read)."""
+    k = x
+    seen = set()                                     # registers written on the way
+    while 0 <= k < len(words) and steps > 0:
+        steps -= 1
+        w = words[k]
+        op = w >> 26
+        if w == 0x4E800020:
+            return reg != 3
+        if op == 18 and w & 3 == 1:                  # bl: reads the arguments set before it,
+            args = [r for r in range(3, 11) if r in seen]      # clobbers r0 and r3-r12
+            if not args or reg in range(3, max(args) + 1):
+                return False
+            if reg == 0 or 3 <= reg <= 12:
+                return True
+            k += 1
+            continue
+        if op == 18 and not w & 3:
+            k = _branch_t(k, w)
+            continue
+        if op == 16 and not w & 3:
+            if depth == 0 or not _dead_from(words, reg, _branch_t(k, w), depth - 1, steps):
+                return False
+            k += 1
+            continue
+        if op in (17, 18, 19):
+            return False
+        if reg in _reads(w):
+            return False
+        wr = _writes(w)
+        if reg in wr:
+            return True
+        seen |= {r for r in wr if isinstance(r, int)}
+        k += 1
+    return False
+
+
+def search_loops(words):
+    """GCC's layout of a counted search loop (for (i = 0; i < n; i++, p++)
+    if (p->k == key) ...; fn_002389a0): the first element's test before the
+    loop, then H: bdz X; T; bc H, T the test of the next element. Rewritten
+    as the plain counted loop H': T; bc! F; bdnz H'; b X, the test before
+    the loop removed (its update-form loads become addi, so the pointer
+    starts one step back). None if there is no such loop."""
+    if any(x >> 26 == 19 and (x >> 1) & 0x3FF == 528 and x != 0x4E800421 for x in words):
+        return None
+    n = len(words)
+    targets = {}
+    for j, y in enumerate(words):
+        t = _branch_t(j, y)
+        if t is not None:
+            targets.setdefault(t, []).append(j)
+    for L, x in enumerate(words):
+        if x >> 26 != 16 or x & 3 or (x >> 21) & 0x14 != 0x04:
+            continue                                 # the latch: a plain conditional branch back
+        H0 = _branch_t(L, x)
+        if H0 is None or H0 >= L or H0 < 2 or targets.get(H0) != [L]:
+            continue
+        bz = [k for k in range(H0, L) if words[k] >> 26 == 16 and not words[k] & 3
+              and (words[k] >> 21) & 0x16 == 0x12]
+        if len(bz) != 1:
+            continue
+        H = bz[0]                                    # S = [H0, H): steps before the bdz
+        z = words[H]
+        X, F = _branch_t(H, z), L + 1
+        if X is None or H0 <= X <= L or F >= n:
+            continue
+        S = list(range(H0, H))
+        T = list(range(H + 1, L))
+        if not T or any(words[k] >> 26 in (16, 17, 18, 19) or k in targets for k in S + T if k != H0):
+            continue
+        if any(not isinstance(r, int) or not _dead_from(words, r, X) for k in S for r in _writes(words[k])):
+            continue                                 # S runs once more before X in the new loop
+        if S and any(_is_update(words[k]) for k in T):
+            continue
+        y = words[H0 - 1]
+        Fp = _branch_t(H0 - 1, y)
+        if y >> 26 != 16 or y & 3 or Fp is None or not F <= Fp <= F + 3 or (y >> 16) & 31 != (x >> 16) & 31 \
+                or ((y >> 21) & 0x1C) ^ ((x >> 21) & 0x1C) != 0x08 or H0 - 1 in targets:
+            continue                                 # before it: the same test, branching to F
+        p0 = H0 - 2
+        while p0 >= 0 and words[p0] >> 26 not in (16, 17, 18, 19) and p0 + 1 not in targets:
+            p0 -= 1
+        p0 += 1                                      # the pre-block: [p0, H - 1)
+        P = list(range(p0, H0 - 1))
+        # The test before the loop may skip the first instructions at F
+        # when the pre-block computed the same already (add r8,r31,r10;
+        # fn_0001e5ec): then reaching F from the first test is the same.
+        ok = True
+        for k in range(F, Fp):
+            q = next((q for q in reversed(P) if words[q] == words[k]), None)
+            regs = {r for r in _reads(words[k]) | _writes(words[k]) if isinstance(r, int)}
+            if q is None or words[k] >> 26 in (16, 17, 18, 19) or any(
+                    regs & {r for r in _writes(words[u]) if isinstance(r, int)} for u in P if u > q):
+                ok = False
+        if not ok:
+            continue
+        match, j = {}, 0
+        for t in T:
+            w = words[t]
+            while j < len(P):
+                v = words[P[j]]
+                if v == w:
+                    match[P[j]] = None
+                    break
+                if v >> 26 == w >> 26 and (v >> 16) & 0x3FF == (w >> 16) & 0x3FF and (
+                        _is_update(w) or w >> 26 == 14 and (w >> 21) & 31 == (w >> 16) & 31):
+                    if (w >> 26 in (58, 62)) == (w >> 26 in (58, 62)) and _is_update(v) == _is_update(w):
+                        match[P[j]] = _disp(v) - _disp(w)
+                        break
+                j += 1
+            else:
+                break
+            j += 1
+        if len(match) != len(T):
+            continue
+        # A removed instruction m runs again as the loop's first T, after
+        # every kept instruction: one after m must not read what m wrote
+        # or write what m reads or writes.
+        ok = True
+        for m in match:
+            wm = _writes(words[m]) | ({(words[m] >> 16) & 31} if _is_update(words[m]) else set())
+            rm = _reads(words[m])
+            for u in P:
+                if u > m and u not in match and (_reads(words[u]) & wm or _writes(words[u]) & (rm | wm)):
+                    ok = False
+        if not ok:
+            continue
+        # Update-form loads in T whose register nothing else in T reads
+        # before them and the exits do not read: a plain load at 0 and the
+        # step after the exit test (p->k == key; p++), as GCC was given them.
+        late = {}
+        for t in T:
+            w = words[t]
+            if not _is_update(w) or w >> 26 in (58, 62):
+                continue
+            R = (w >> 16) & 31
+            if any(R in _mentions(words[u]) or R in _writes(words[u]) for u in T if u != t) \
+                    or R in late or not _dead_at(words, R, X):
+                continue
+            late[R] = (t, _disp(w))
+        late_t = {t: R for R, (t, _) in late.items()}
+        # Lay out the new words.
+        items = []
+        for k in range(n):
+            if k in late_t:
+                w = words[k]
+                items.append(('w', ((w >> 26) - 1) << 26 | (w & 0x03FF0000), k))   # lwzu rT,d(rA) -> lwz rT,0(rA)
+                continue
+            if k in match and k < H0 - 1 and (words[k] >> 16) & 31 in late and _is_update(words[k]):
+                ra = (words[k] >> 16) & 31
+                d = _disp(words[k])
+                items.append(('w', 0x38000000 | ra << 21 | ra << 16 | (d & 0xFFFF)))   # the first element
+                continue
+            if k in match:
+                d = match[k]
+                if d:
+                    ra = (words[k] >> 16) & 31
+                    if not -0x8000 <= d < 0x8000:
+                        ok = False
+                    items.append(('w', 0x38000000 | ra << 21 | ra << 16 | (d & 0xFFFF)))
+                continue
+            if k in (H0 - 1, H) or k in S:
+                continue
+            if k == L:
+                items.append(('bc', (x & ~0x00200001 & ~(31 << 21)) | ((((x >> 21) & 31) ^ 0x08) & ~1) << 21, F))
+                for R, (_, d) in sorted(late.items()):
+                    items.append(('w', 0x38000000 | R << 21 | R << 16 | (d & 0xFFFF)))
+                for k2 in S:
+                    items.append(('w', words[k2]))
+                items.append(('bdnz', H + 1))
+                items.append(('b', X))
+                continue
+            items.append(('o', k))
+        if not ok:
+            continue
+        pos = {}
+        for q, it in enumerate(items):
+            if it[0] == 'o' or it[0] == 'w' and len(it) > 2:
+                pos[it[-1] if it[0] == 'w' else it[1]] = q
+        out = []
+        for q, it in enumerate(items):
+            if it[0] == 'w':
+                out.append(it[1])
+                continue
+            if it[0] in ('bc', 'bdnz', 'b'):
+                t = it[-1]
+                if t not in pos:
+                    return None
+                d = (pos[t] - q) * 4
+                if it[0] == 'b':
+                    out.append(0x48000000 | (d & 0x03FFFFFC))
+                    continue
+                if not -0x8000 <= d < 0x8000:
+                    return None
+                base = it[1] if it[0] == 'bc' else 0x42000000
+                out.append((base & ~0xFFFC) | (d & 0xFFFC))
+                continue
+            k = it[1]
+            v = words[k]
+            t = _branch_t(k, v)
+            if t is not None:
+                if t not in pos:
+                    return None
+                d = (pos[t] - q) * 4
+                if v >> 26 == 16:
+                    if not -0x8000 <= d < 0x8000:
+                        return None
+                    v = (v & ~0xFFFC) | (d & 0xFFFC)
+                else:
+                    v = (v & ~0x03FFFFFC) | (d & 0x03FFFFFC)
+            elif v >> 26 == 18 and v & 1 and not v & 2:   # bl: same absolute target
+                d = branch_target(0, v) + (k - q) * 4
+                v = (v & ~0x03FFFFFC) | (d & 0x03FFFFFC)
+            out.append(v)
+        rest = search_loops(out)                     # more such loops
+        out = rest if rest is not None else out
+        return tuple(out) if isinstance(words, tuple) else out
+    return None
 
 
 def rotated_loops(words):
