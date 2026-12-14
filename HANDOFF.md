@@ -26,8 +26,9 @@ tools.
 ## Current state
 
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
-  25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 (8.73% -> 9.53%
-  of code, 911 units complete), nothing lost at any step:
+  25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
+  25,887 -> 25,890 -> 25,891 (8.73% -> 9.56% of code, 912 units complete),
+  nothing lost at any step:
   - Bytes columns: `deltas.py --bytes`, `nearmiss.py --bytes`, `lift.py
     --why` and `tools/research/fails.py` (lines `address size reason`)
     count the original's code bytes per group. Census of the unmatched
@@ -174,6 +175,50 @@ tools.
       near-miss, hours on 4 cores. Use `WKC2_PERM_ADDRS` (the functions a
       lifter change touched, from measure_diff's f_*.cpp) plus
       `WKC2_PERM_ONLY=<new forms>`.
+  - Third stretch (Ember, after 25,849):
+    - **Leaf functions that return their first argument** (`RETURN_FIRST`
+      in lift.py): a leaf that copies r3 (`mr rS,r3`) and never touches r3
+      again returns that argument (an operator= returning *this); keeping
+      r3 live is what makes GCC work on the copy (fn_005c5460).
+    - permute: the bool_fields + u32_objects composite also drops unread
+      call results (fn_006ee7b8: u32 object, bool flag, callee void).
+    - **Loads before an if** (`HOLD_LOADS_BEFORE_IF`, +31): a value read
+      in the block before an if's test and used only inside it was read
+      before the if in the source (`v0 = a3->f_194; if (a0->f) f(a3, v0);`,
+      fn_0070d168). A clrldi/extsw of a loaded value still counts as the
+      load.
+    - **Varargs calls** (`VARARGS_CALLS`): a callee whose prologue stores
+      rK..r10 to their home slots is varargs; its callers pass the named
+      arguments plus the registers set from r3 on without a gap, not all
+      eight (fn_008f90e8, fn_00655494: r9 holding a TOC address or a stvx
+      offset is scratch). The remaining differences of those callers are
+      statement order and prologue scheduling.
+    - **Word-zero runs as memset** (permute `word_memsets`, also with
+      `WKC2_PERM_ONLY`): GCC expands `__builtin_memset` of a word-aligned
+      array as word stores, the last word first ([8], then [0]..[7],
+      fn_00ae4638). The pointer must be a `char*` sum
+      (`(u32*)((char*)a0 + 0x18)`): through a byte member's address GCC
+      calls memset. Combined with float_zeros (a u32 field set only to 0,
+      stored from its own `li rX,0`, is a float set to 0.0f; fn_00654e84
+      77% -> 87%, the rest is a two-bit bitfield's store order).
+    - Indirect calls through a global function pointer (fn_00c90f40): the
+      call passes a0 (r3 left unchanged) and the pointer must be read as
+      `void*` like the vtable store before it (a u32 read is moved above
+      the store by type-based aliasing). Matched by hand, not taught.
+    - Constructors with several vtable stores (groups 9/10/12, ~180
+      functions): placement new reproduces the original's `clrldi r4,r3`
+      and `mr r11,r3` (fn_00dd310c) but GCC still deletes the base vtable
+      stores; real C++ classes with inline constructors and virtual
+      destructors add a landing pad and still delete them; casts through
+      u32/int, volatile and asm barriers don't give the registers. Not
+      solved.
+    - "Separate zero register" stores (`li r11,0` for one member while r0
+      holds 0 for the others): a float member set to 0.0f (see above), or
+      a byte member stored before the others (fn_00ae4638: `a0->f_d = 0`
+      first).
+    - fn_007c8db4 family (18): an int parameter passed on to an int
+      parameter without extsw: declaring it s64 gives 75%; the rest is
+      prologue scheduling.
 - Cloud session, 2026-12-13/14 (overnight, -O0 decompiler), 25,087 ->
   25,213 with the local session's merges (nothing lost): the functions
   built at -O0 now have their own
@@ -647,7 +692,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **25,849 of 51,929 functions** (9.53% of code, 911 of 4,662
+- Matched: **25,891 of 51,929 functions** (9.56% of code, 912 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

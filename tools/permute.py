@@ -2696,6 +2696,10 @@ def only_forms(decls, code, calls, address):
         if name in ONLY:
             for v in globals()[name](code):
                 forms += [(decls, x, calls) for x in [v] + reorders(v)[:24]]
+    if 'word_memsets' in ONLY:
+        for v in word_memsets(code):
+            for fdecls in float_zeros(decls, v):
+                forms += [(fdecls, x, calls) for x in [v] + reorders(v)[:24]]
     if 'unsigned_counts' in ONLY:
         for v in unsigned_counts(code):
             forms += [(decls, x, calls) for x in swaps(v) + flips(v)[:4]]
@@ -2790,6 +2794,10 @@ def _forms(item):
     # few orders.
     for fdecls in float_zeros(decls, code):
         forms += [(fdecls, v, calls) for v in [code] + reorders(code)[:24]]
+    # ... and with a run of word zeros as a memset (word_memsets).
+    for v in word_memsets(code):
+        for fdecls in float_zeros(decls, v):
+            forms += [(fdecls, x, calls) for x in [v] + reorders(v)[:8]]
     # An early return that is also the last one nested around the rest
     # (shared_returns), with its branches flipped.
     for v in shared_returns(code):
