@@ -69,6 +69,13 @@ u64 fn_00cb7dc0(unk_00cb7dc0_a0* a0, int a1) {
     return (u64)(FIELD(u64, (int)((u32)(a1) << 4) + (int)(a0->f_0), 8));
 }
 
+struct unk_00cb7dd8_a0 {
+    u32 f_0;
+};
+void fn_00cb7dd8(unk_00cb7dd8_a0* a0, int a1, int a2) {
+    FIELD(u64, (int)((u32)(a1) << 4) + (int)(a0->f_0), 8) = (u64)(a2);
+}
+
 struct unk_00cb7e14_a0 {
     char pad_0[4];
     u32 f_4;
@@ -175,6 +182,42 @@ void fn_00cb83c0(unk_00cb83c0_a0* a0, int a1, int a2) {
     }
     for (v0 = 0; v0 < (int)((u32)(a2) >> 3); v0++) {
         FIELD(u32, (int)((u32)((int)(v0) * 1) << 3) + (int)(a0->f_0), 0) = (u32)(-1);
+    }
+}
+
+struct unk_00cb8410_a0 {
+    u32 f_0;
+    u32 f_4;
+    u32 f_8;
+};
+void fn_00cb8410(unk_00cb8410_a0* a0, int a1, int a2) {
+    int v0;
+    a0->f_0 = (u32)(a1);
+    a0->f_4 = (u32)(-2147483648);
+    a0->f_8 = (u32)(((u32)(a2) >> 4) + -1);
+    if ((int)((u32)(a2) >> 4) <= (int)(0)) {
+        return;
+    }
+    for (v0 = 0; v0 < (int)((u32)(a2) >> 4); v0++) {
+        FIELD(u64, (int)((u32)((int)(v0) * 1) << 4) + (int)(a0->f_0), 0) = (u64)(-1);
+    }
+}
+
+struct unk_00cb8460_a0 {
+    u32 f_0;
+    u32 f_4;
+    u32 f_8;
+};
+void fn_00cb8460(unk_00cb8460_a0* a0, int a1, int a2) {
+    int v0;
+    a0->f_0 = (u32)(a1);
+    a0->f_4 = (u32)(-2147483648);
+    a0->f_8 = (u32)(((u32)(a2) >> 4) + -1);
+    if ((int)((u32)(a2) >> 4) <= (int)(0)) {
+        return;
+    }
+    for (v0 = 0; v0 < (int)((u32)(a2) >> 4); v0++) {
+        FIELD(u64, (int)((u32)((int)(v0) * 1) << 4) + (int)(a0->f_0), 0) = (u64)(-1);
     }
 }
 

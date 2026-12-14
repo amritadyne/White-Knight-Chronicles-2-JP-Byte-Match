@@ -4,8 +4,38 @@
 
 extern "C" {
 
+int fn_00e3ac80(void*, void*);
 void fn_00e3ae60(int, int);
+void fn_00e3b438(void*);
 void fn_00e3b900(int, int);
+
+struct unk_00e3f37c_a0 {
+    char pad_0[64];
+    u32 f_40;
+};
+struct unk_00e3f37c_a1 {
+    char pad_0[34];
+    u16 f_22;
+};
+void fn_00e3f37c(unk_00e3f37c_a0* a0, unk_00e3f37c_a1* a1) {
+    if ((int)(a1->f_22) == (int)(65535)) {
+        return;
+    }
+    FIELD(u32, (int)((u32)(a1->f_22) << 2) + (int)(a0->f_40), 0) = (u32)(0);
+    a1->f_22 = (u16)(-1);
+}
+
+struct unk_00e3f518_a0 {
+    char pad_0[312];
+    u32 f_138;
+};
+void fn_00e3f518(unk_00e3f518_a0* a0, void* a1) {
+    int t0;
+    if ((int)(a0->f_138) != (int)(0)) {
+        t0 = fn_00e3ac80((void*)(a0), (void*)(a1));
+    }
+    fn_00e3b438((void*)(a1));
+}
 
 void fn_00e3f568(int a0, int a1) {
     fn_00e3b900((int)(a0), (int)(a1));

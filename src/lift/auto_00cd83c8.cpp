@@ -5,19 +5,6 @@
 extern "C" {
 
 
-struct unk_00cd86a0_a0 {
-    u32 f_0;
-    void* f_4;
-};
-struct unk_00cd86a0_a2 {
-    char pad_0[18];
-    u16 f_12;
-};
-void fn_00cd86a0(unk_00cd86a0_a0* a0, int a1, unk_00cd86a0_a2* a2) {
-    a0->f_4 = (void*)(a2);
-    a0->f_0 = (u32)((int)(a2->f_12) + (int)(a1));
-}
-
 struct unk_00cd86e8_a0 {
     u32 f_0;
 };
@@ -175,32 +162,6 @@ struct unk_00cd88e0_a1 {
 void fn_00cd88e0(unk_00cd88e0_a0* a0, unk_00cd88e0_a1* a1) {
     a0->f_0 = (u32)(a1->f_0);
     a0->f_4 = (u32)(a1->f_4);
-}
-
-struct unk_00cd8958_a0 {
-    u32 f_0;
-    void* f_4;
-};
-struct unk_00cd8958_a2 {
-    char pad_0[18];
-    u16 f_12;
-};
-void fn_00cd8958(unk_00cd8958_a0* a0, int a1, unk_00cd8958_a2* a2) {
-    a0->f_4 = (void*)(a2);
-    a0->f_0 = (u32)((int)(a2->f_12) + (int)(a1));
-}
-
-struct unk_00cd896c_a0 {
-    u32 f_0;
-    void* f_4;
-};
-struct unk_00cd896c_a2 {
-    char pad_0[18];
-    u16 f_12;
-};
-void fn_00cd896c(unk_00cd896c_a0* a0, int a1, unk_00cd896c_a2* a2) {
-    a0->f_4 = (void*)(a2);
-    a0->f_0 = (u32)((int)(a2->f_12) + (int)(a1));
 }
 
 }

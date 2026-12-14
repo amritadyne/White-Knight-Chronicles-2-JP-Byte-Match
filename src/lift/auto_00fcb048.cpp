@@ -13,6 +13,27 @@ void fn_01057624(u32, int);
 void* fn_01057634(u32, int, int);
 void fn_01057654(int, int);
 
+struct unk_00fcc8e0_a0_0;
+struct unk_00fcc8e0_a0_0 {
+    u32 f_0;
+};
+struct unk_00fcc8e0_a0 {
+    unk_00fcc8e0_a0_0* f_0;
+};
+void fn_00fcc8e0(unk_00fcc8e0_a0* a0, int a1, int a2) {
+    u32 v0;
+    u32 v1;
+    v0 = (u32)(FIELD(u32, (int)(a0->f_0->f_0) + (int)((u32)(a1) << 2), 0));
+    v1 = (u32)(FIELD(u32, (int)(a0->f_0->f_0) + (int)((u32)(a2) << 2), 0));
+    if ((int)(a1) < (int)(a2)) {
+        FIELD(u32, (int)(a0->f_0->f_0) + (int)((u32)(a1) << 2), 0) = (u32)((int)(v0) + (int)(v1));
+        FIELD(u32, (int)((u32)(a2) << 2) + (int)(a0->f_0->f_0), 0) = (u32)(a1);
+        return;
+    }
+    FIELD(u32, (int)(a0->f_0->f_0) + (int)((u32)(a2) << 2), 0) = (u32)((int)(v0) + (int)(v1));
+    FIELD(u32, (int)((u32)(a1) << 2) + (int)(a0->f_0->f_0), 0) = (u32)(a2);
+}
+
 int fn_00fcd5f8(int a0, int a1) {
     return (int)(a1);
 }

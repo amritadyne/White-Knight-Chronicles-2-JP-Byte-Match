@@ -5,7 +5,6 @@
 extern "C" {
 
 void fn_00bc80a0(u32, int, int);
-int fn_00bccc50_2(void*, u32, int);
 int fn_00bccc50(void*, int, int);
 int fn_00c4854c(int);
 int fn_00c485e0(int);
@@ -119,72 +118,6 @@ int fn_00c47f58(unk_00c47f58_a0* a0) {
     return (int)(0);
 }
 
-struct unk_00c4808c_a0 {
-    u32 f_0;
-    u32 f_4;
-    u32 f_8;
-};
-int fn_00c4808c(unk_00c4808c_a0* a0, int a1) {
-    int t0;
-    if ((int)(a0->f_0) != (int)(0)) {
-        if ((int)(a0->f_4) != (int)(0)) {
-            return (int)(0);
-        }
-        t0 = fn_00bccc50_2((void*)(a0->f_0), (u32)((u32)((int)(a1) * 1288) & 0xfffffff8), (int)(1));
-        a0->f_4 = (u32)(t0);
-        if ((int)(t0) == (int)(0)) {
-            return (int)(0);
-        }
-        a0->f_8 = (u32)(a1);
-        return (int)(1);
-    }
-    return (int)(0);
-}
-
-struct unk_00c48128_a0 {
-    u32 f_0;
-    u32 f_4;
-    u32 f_8;
-};
-int fn_00c48128(unk_00c48128_a0* a0, int a1) {
-    int t0;
-    if ((int)(a0->f_0) != (int)(0)) {
-        if ((int)(a0->f_4) != (int)(0)) {
-            return (int)(0);
-        }
-        t0 = fn_00bccc50_2((void*)(a0->f_0), (u32)((u32)((int)(a1) * 1224) & 0xfffffff8), (int)(1));
-        a0->f_4 = (u32)(t0);
-        if ((int)(t0) == (int)(0)) {
-            return (int)(0);
-        }
-        a0->f_8 = (u32)(a1);
-        return (int)(1);
-    }
-    return (int)(0);
-}
-
-struct unk_00c481c4_a0 {
-    u32 f_0;
-    u32 f_4;
-    u32 f_8;
-};
-int fn_00c481c4(unk_00c481c4_a0* a0, int a1) {
-    int t0;
-    if ((int)(a0->f_0) != (int)(0)) {
-        if ((int)(a0->f_4) != (int)(0)) {
-            return (int)(0);
-        }
-        t0 = fn_00bccc50_2((void*)(a0->f_0), (u32)((u32)(a1) << 5), (int)(1));
-        a0->f_4 = (u32)(t0);
-        if ((int)(t0) == (int)(0)) {
-            return (int)(0);
-        }
-        a0->f_8 = (u32)(a1);
-        return (int)(1);
-    }
-    return (int)(0);
-}
-
 struct unk_00c4825c_a0 {
     char pad_0[8];
     u32 f_8;
@@ -217,28 +150,6 @@ int fn_00c482ec(unk_00c482ec_a0* a0) {
         t0 = fn_00bccc50((void*)(a0->f_c), (int)(96), (int)(1));
         a0->f_8 = (u32)(t0);
         return (int)((int)((u32)((u32)(__builtin_abs((int)(t0)) + -1) >> 31) ^ 0x1));
-    }
-    return (int)(0);
-}
-
-struct unk_00c4837c_a0 {
-    u32 f_0;
-    u32 f_4;
-    u32 f_8;
-};
-int fn_00c4837c(unk_00c4837c_a0* a0, int a1) {
-    int t0;
-    if ((int)(a0->f_0) != (int)(0)) {
-        if ((int)(a0->f_4) != (int)(0)) {
-            return (int)(0);
-        }
-        t0 = fn_00bccc50_2((void*)(a0->f_0), (u32)((u32)(a1) << 5), (int)(1));
-        a0->f_4 = (u32)(t0);
-        if ((int)(t0) == (int)(0)) {
-            return (int)(0);
-        }
-        a0->f_8 = (u32)(a1);
-        return (int)(1);
     }
     return (int)(0);
 }
