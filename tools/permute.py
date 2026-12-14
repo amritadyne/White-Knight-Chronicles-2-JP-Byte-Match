@@ -1110,16 +1110,18 @@ def zero_store_groups(address):
     if not size:
         return []
     words = struct.unpack(f'>{size // 4}I', _W['orig'].read(a, size))
-    zero, groups, n = {}, defaultdict(set), 0
+    zero, groups, n, bytewise = {}, defaultdict(set), 0, set()
     for w in words:
         op, rs, ra = w >> 26, (w >> 21) & 31, (w >> 16) & 31
         if op == 14 and ra == 0 and w & 0xFFFF == 0:          # li rD,0
             n += 1
             zero[rs] = n
         elif op in (36, 38, 44, 54, 37):                     # stores read rS
-            if op == 36 and rs in zero:
+            if op in (36, 38, 44) and rs in zero:
                 d = w & 0xFFFF
                 groups[zero[rs]].add(d - ((d & 0x8000) << 1))
+                if op != 36:
+                    bytewise.add(zero[rs])
         elif op == 31 and (w >> 1) & 1023 == 444 and rs == (w >> 11) & 31:   # mr rA,rS
             if rs in zero:
                 zero[ra] = zero[rs]
@@ -1132,8 +1134,15 @@ def zero_store_groups(address):
             zero.pop(ra if op != 31 or (w >> 1) & 1023 in (444, 28, 60, 124, 476, 284, 316, 412, 24, 536, 792, 824, 26, 922, 954, 986) else rs, None)
         else:
             zero.pop(rs, None)
-    out = [g for g in groups.values() if g]
-    return out if len(out) >= 2 else []
+    # A zero also stored by stb/sth is an integer's: the floats are the
+    # members of the other groups (fn_0049b1b8's byte has its own zero).
+    if len(groups) < 2:
+        return []
+    out = [g for k, g in groups.items() if k not in bytewise]
+    ints = set().union(*(g for k, g in groups.items() if k in bytewise)) if bytewise else set()
+    if bytewise and out:
+        out.append(set().union(*out) - ints)
+    return [g for g in out if g]
 
 
 def float_zeros(decls, code):
@@ -2915,7 +2924,9 @@ def only_forms(decls, code, calls, address):
         # Float members (the original's zero groups, float_zeros) with the
         # lifted order or member order, and orders near them (fn_0018aa40).
         for fdecls in float_zeros(decls, code)[:6]:
-            for v in [code] + sorted_stores(code):
+            # ... and with word-zero runs as a memset (fn_00654e84).
+            for v in [code] + sorted_stores(code) + word_memsets(code) \
+                    + [s for w in word_memsets(code) for s in sorted_stores(w)]:
                 forms += [(fdecls, x, calls) for x in dict.fromkeys([v] + store_swaps(v) + reorders(v)[:8])]
     if 'sorted_stores' in ONLY:
         for v in sorted_stores(code):

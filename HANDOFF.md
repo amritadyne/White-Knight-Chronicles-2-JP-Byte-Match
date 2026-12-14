@@ -28,8 +28,8 @@ tools.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
-  26,085 -> 26,087 -> 26,110 -> 26,114 -> 26,121 (8.73% -> 9.77% of code,
-  932 units complete),
+  26,085 -> 26,087 -> 26,110 -> 26,114 -> 26,121 -> 26,122 (8.73% -> 9.77%
+  of code, 932 units complete),
   nothing lost at any step:
   - Bytes columns: `deltas.py --bytes`, `nearmiss.py --bytes`, `lift.py
     --why` and `tools/research/fails.py` (lines `address size reason`)
@@ -271,6 +271,17 @@ tools.
       Remaining in the group: byte and halfword zero stores from their
       own register (fn_0049b1b8, not read by zero_store_groups), memsets
       next to floats (fn_00654e84), bitfield updates (fn_003102e0).
+    - zero_store_groups also reads stb/sth (+1): a zero register that
+      stores a byte or halfword is an integer's, so its words are not
+      float candidates, and the members of the other groups are tried
+      together. float_orders also tries the code with word-zero runs as
+      memsets. fn_00654e84 reaches 95.8% (memset, f_d4 float, stores
+      reordered; only the f_bc update and the f_d8 halfword store are
+      swapped). The f_bc update clears bits 29-30, so it is likely a 2-bit
+      bitfield, but declaring one changes registers (85-92% in 700
+      orders). fn_0049b1b8: only its byte store has a zero of its own,
+      and the halfword shares the words' zero. bool, signed char, a
+      bitfield and float words all fail. Unsolved.
     - Tried, no gain (reverted): holding a word read at offset 0 (taken
       for a vtable pointer) across a call like other loads
       (`hold_loads` skips `v.vt` values). fn_00e754bc 34% -> 93% (reads
@@ -777,7 +788,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,121 of 51,929 functions** (9.77% of code, 932 of 4,662
+- Matched: **26,122 of 51,929 functions** (9.77% of code, 932 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
