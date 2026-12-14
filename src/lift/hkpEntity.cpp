@@ -4,6 +4,20 @@
 
 extern "C" {
 
+void fn_00c92cd0(void*, void*, void*, int, int, int, int, int, int, int, int, int, int, int);
+
+extern char g_00df2a68_0[];
+extern char g_00df2a68_1[];
+extern char g_00df2a68_2[];
+void fn_00df2a68(int a0, int a1) {
+    if ((int)(a0) != (int)(1)) {
+        return;
+    }
+    if ((int)(a1) != (int)(65535)) {
+        return;
+    }
+    fn_00c92cd0((void*)(g_00df2a68_1), (void*)(g_00df2a68_2), (void*)(g_00df2a68_0), (int)(8), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0));
+}
 
 struct unk_00df2bac_a0 {
     char pad_0[172];

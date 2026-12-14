@@ -10,6 +10,7 @@ int fn_0003928c(void*, void*);
 int fn_000394a4(void*, void*);
 int fn_00039a08(void*);
 int fn_00041b4c(void*);
+float fn_00041b94(void*);
 void* fn_000769b4(void*, int, int, int, int, int);
 int fn_0037a360(void*);
 void* fn_0037a3c4(void*, int);
@@ -79,6 +80,44 @@ int fn_004486ec(unk_004486ec_a0* a0) {
         FIELD(u8, v0, 112) = (u8)(t0);
         t1 = fn_00041b4c((void*)(v1));
         FIELD(u32, v0, 84) = (u32)(t1);
+        v3 = (int)(1);
+    } else {
+        v3 = (int)(0);
+    }
+    return (int)(v3);
+}
+
+struct unk_00448818_gmac8;
+struct unk_00448818_gmac8_0;
+struct unk_00448818_gmac8 {
+    unk_00448818_gmac8_0* f_0;
+};
+struct unk_00448818_gmac8_0 {
+    char pad_0[64];
+    u32 f_40;
+    u32 f_44;
+};
+struct unk_00448818_a0 {
+    char pad_0[8];
+    u8 f_8;
+};
+extern unk_00448818_gmac8 g_00448818_0;
+int fn_00448818(unk_00448818_a0* a0) {
+    int t0;
+    int t1;
+    float t2;
+    void* v0;
+    int v1;
+    int v3;
+    v0 = (void*)((&a0->f_8));
+    if ((int)((&g_00448818_0)->f_0->f_44) != (int)(0)) {
+        v1 = (int)((int)((&g_00448818_0)->f_0->f_44) + (int)((int)((&g_00448818_0)->f_0->f_40) * 116));
+        t0 = fn_00041b4c((void*)(a0));
+        FIELD(u8, v1, 80) = (u8)(t0);
+        t1 = fn_00041b4c((void*)(v0));
+        FIELD(u32, v1, 72) = (u32)(t1);
+        t2 = fn_00041b94((void*)((char*)v0 + 8));
+        FIELD(float, v1, 76) = t2;
         v3 = (int)(1);
     } else {
         v3 = (int)(0);

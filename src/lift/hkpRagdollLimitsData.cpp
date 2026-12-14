@@ -4,6 +4,7 @@
 
 extern "C" {
 
+void fn_00c92cd0(void*, void*, void*, int, int, int, void*, int, void*, int, int, int, int, int);
 void fn_00e61850(int, int);
 void fn_00e62020(int, int);
 void fn_00e643c8(int, int);
@@ -23,6 +24,32 @@ void fn_00def45c(int a0, int a1) {
 
 void fn_00def7c8(int a0, int a1) {
     fn_00e65888((int)(a0), (int)(a1));
+}
+
+struct unk_00def7ec_g5128;
+struct unk_00def7ec_g512c;
+struct unk_00def7ec_g5128 {
+    char pad_0[8];
+    u32 f_8;
+};
+struct unk_00def7ec_g512c {
+    u32 f_0;
+};
+extern unk_00def7ec_g512c g_00def7ec_0;
+extern unk_00def7ec_g5128 g_00def7ec_1;
+extern char g_00def7ec_2[];
+extern char g_00def7ec_3[];
+extern char g_00def7ec_4[];
+extern char g_00def7ec_5[];
+void fn_00def7ec(int a0, int a1) {
+    if ((int)(a0) != (int)(1)) {
+        return;
+    }
+    if ((int)(a1) != (int)(65535)) {
+        return;
+    }
+    (&g_00def7ec_1)->f_8 = (u32)((&g_00def7ec_0)->f_0);
+    fn_00c92cd0((void*)(g_00def7ec_2), (void*)(g_00def7ec_3), (void*)(g_00def7ec_4), (int)(12), (int)(0), (int)(0), (void*)(g_00def7ec_5), (int)(1), (void*)((&g_00def7ec_1)), (int)(1), (int)(0), (int)(0), (int)(0), (int)(0));
 }
 
 }

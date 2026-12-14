@@ -4,6 +4,33 @@
 
 extern "C" {
 
+void fn_00c92cd0(void*, void*, void*, int, int, int, void*, int, void*, int, int, int, int, int);
+
+struct unk_00dfd3a8_g5484;
+struct unk_00dfd3a8_g5488;
+struct unk_00dfd3a8_g5484 {
+    char pad_0[8];
+    u32 f_8;
+};
+struct unk_00dfd3a8_g5488 {
+    u32 f_0;
+};
+extern unk_00dfd3a8_g5488 g_00dfd3a8_0;
+extern unk_00dfd3a8_g5484 g_00dfd3a8_1;
+extern char g_00dfd3a8_2[];
+extern char g_00dfd3a8_3[];
+extern char g_00dfd3a8_4[];
+extern char g_00dfd3a8_5[];
+void fn_00dfd3a8(int a0, int a1) {
+    if ((int)(a0) != (int)(1)) {
+        return;
+    }
+    if ((int)(a1) != (int)(65535)) {
+        return;
+    }
+    (&g_00dfd3a8_1)->f_8 = (u32)((&g_00dfd3a8_0)->f_0);
+    fn_00c92cd0((void*)(g_00dfd3a8_2), (void*)(g_00dfd3a8_3), (void*)(g_00dfd3a8_4), (int)(288), (int)(0), (int)(0), (void*)(g_00dfd3a8_5), (int)(1), (void*)((&g_00dfd3a8_1)), (int)(12), (int)(0), (int)(0), (int)(0), (int)(3));
+}
 
 struct unk_00dfd474_a0 {
     virtual void vf0();

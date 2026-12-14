@@ -278,10 +278,11 @@ def register_use(w):
     return srcs, dst, fsrcs, fdst, extra
 
 
-def live_gprs(words, i):
+def live_gprs(words, i, through_calls=False):
     """GPRs the straight-line code from word i reads before writing,
-    following unconditional branches, up to the first conditional branch,
-    call or return (a call reads the argument registers r3-r10)."""
+    following unconditional branches and calls (a call reads the argument
+    registers r3-r10 and clobbers the volatile ones), up to the first
+    conditional branch or return."""
     live, written, seen = set(), set(), set()
     n = len(words)
     while 0 <= i < n and i not in seen:
@@ -290,7 +291,11 @@ def live_gprs(words, i):
         op = w >> 26
         if op == 18 and w & 1:
             live |= set(range(3, 11)) - written
-            break
+            if not through_calls:
+                break
+            written |= {0} | set(range(3, 13))         # a call clobbers these; r14-r31 live on
+            i += 1
+            continue
         if op == 18:
             i += branch_target(0, w) >> 2
             continue
@@ -304,6 +309,30 @@ def live_gprs(words, i):
             break
         i += 1
     return live
+
+
+def stack_args(words):
+    """Integer arguments past the eighth that a function reads from its
+    caller's frame (loads at its own frame size + 112 and up), 0 if none."""
+    frame = next((-s16(w & 0xFFFC) for w in words[:6] if w >> 26 == 62 and w & 3 == 1 and (w >> 16) & 31 == 1), 0)
+    if not frame and any(w >> 26 in (37, 62) and (w >> 21) & 31 == 1 and (w >> 16) & 31 == 1 for w in words):
+        return 0                                          # a frame made later or otherwise: not understood
+    top = -1
+    for w in words:
+        op = w >> 26
+        if (w >> 16) & 31 != 1:
+            continue
+        if op in (36, 38, 44, 62, 52, 54) and s16(w & 0xFFFC) >= frame + 112:
+            return 0                                      # written: a local of a frame not understood
+        if op in (32, 34, 40, 42):
+            d = s16(w & 0xFFFF)
+        elif op == 58:
+            d = s16(w & 0xFFFC)
+        else:
+            continue
+        if d >= frame + 112:
+            top = max(top, (d - frame - 112) // 8)
+    return top + 1
 
 
 def reads_before_writes(words):
@@ -409,6 +438,14 @@ HOLD_BEFORE_RETURN = True
 # source read it before (fn_00b59db8, fn_006d695c).
 HOLD_BEFORE_LOOPS = True
 CR_STORED = True
+# Calls with more than eight integer arguments: the ninth on are stored to
+# the outgoing area at 112(r1), 120(r1), ... and the locals start after it
+# (static initializers, fn_00f5c1ec).
+STACK_ARGS = True
+# The same for a member's address computed before a branch, and for any
+# if (not only an early return): `T* p = &a0->m; if (g) { f(p); g(p + 8); }`
+# (fn_00063038 and its group: a copy of a0 in r11, the address after it).
+HOLD_ADDRESSES_BEFORE_BRANCH = True
 
 
 def loaded_address(v):
@@ -425,6 +462,7 @@ RETURNS = None      # target -> whether the callee returns an integer (set by ar
 class Lifter:
     def __init__(self, address, words, arity, preset=None, layouts=None, poly=None):
         self.address, self.words, self.arity = address, words, arity
+        self.stackvals = {}               # outgoing stack arguments: frame offset -> value
         self.preset = preset or {}
         self.layouts = layouts or {}      # access path -> {offset: type} (second pass)
         self.poly = poly or set()         # argument registers known (earlier pass) to be polymorphic
@@ -694,7 +732,7 @@ class Lifter:
             parent, off = base.flat
             return self.field(ctype, parent, off + d)
         if getattr(base, 'local_off', None) and base.local_off > 0:
-            return self.field(ctype, Value('/*frame*/', 'frame'), LOCALS + base.local_off + d)
+            return self.field(ctype, Value('/*frame*/', 'frame'), self.locals_base + base.local_off + d)
         if base.ctype == 'frame' and d < 0:                          # red zone: part of a conversion
             for k, t in ((0, 'int'), (2, 'u16'), (3, 'u8')):
                 slot = self.slots.get(d - k)
@@ -704,7 +742,7 @@ class Lifter:
                     return v
             raise Fail('red zone access')
         if base.ctype == 'frame':                                    # a local variable
-            off = d - LOCALS
+            off = d - self.locals_base
             if off < 0:
                 raise Fail('frame access in the linkage area')
             if self.byval and d >= (self.frame_size() or 0) + 48:   # a struct passed by value
@@ -1008,12 +1046,35 @@ class Lifter:
             lfds = {s16(w & 0xFFFC) for w in self.words if w >> 26 == 50 and (w >> 16) & 31 == 1}
             out = set()
             for d in stds | reads:
-                if not LOCALS <= d < frame - 8 * 0 or d in lfds:
+                if not self.locals_base <= d < frame - 8 * 0 or d in lfds:
                     continue                                 # a conversion temporary goes through lfd
                 if d in reads or any(t <= d < t + 8 for t in taken):
                     out.add(d)
             self._local64, self._lfds = out, lfds
         return self._local64
+
+    @property
+    def locals_base(self):
+        """Where the locals start: after the linkage and parameter areas
+        (112), and after the outgoing stack arguments of calls that pass
+        more than eight."""
+        if getattr(self, '_locals_base', None) is None:
+            k = 0
+            if STACK_ARGS:
+                for i, w in enumerate(self.words):
+                    if w >> 26 == 18 and w & 3 == 1:
+                        try:
+                            n = self.arity(branch_target(self.address + 4 * i, w))[0]
+                        except Fail:
+                            continue
+                        k = max(k, (n or 0) - 8)
+                # Only a function that stores the arguments: a thunk passes
+                # its own stack arguments on untouched.
+                stored = {s16(w & 0xFFFC) for w in self.words if w >> 26 == 62 and w & 3 == 0 and (w >> 16) & 31 == 1}
+                if not any(LOCALS + 8 * j in stored for j in range(k)):
+                    k = 0
+            self._locals_base = LOCALS + 8 * k
+        return self._locals_base
 
     def frame_size(self):
         """The frame stdu r1,-N(r1) makes, or None without one."""
@@ -1028,7 +1089,7 @@ class Lifter:
             return None
         saved = sum(1 for w in self.words[:40]
                     if (w >> 16) & 31 == 1 and (w >> 21) & 31 >= 14 and (w >> 26 == 62 and w & 3 == 0 or w >> 26 == 54))
-        return frame - LOCALS - 8 * saved
+        return frame - self.locals_base - 8 * saved
 
     def pad_locals(self, decl, layout):
         """Grow the locals struct to the original's size, so the frame matches
@@ -1187,13 +1248,19 @@ class Lifter:
         """Execute block b up to its terminator; return (kind, data)."""
         end = self.block_end(b)
         self.block_loads = set()                  # registers whose last write in the block is a load
+        self.block_addrs = set()                  # ... a member address (addi), after the block's last call
         for i in range(b, end):
-            use = register_use(self.words[i])
+            w = self.words[i]
+            use = register_use(w)
+            if w >> 26 == 18 and w & 1:
+                self.block_addrs = set()
             if use and use[1] is not None:
-                if self.words[i] >> 26 in (32, 34, 40, 42, 58):
-                    self.block_loads.add(use[1])
-                else:
-                    self.block_loads.discard(use[1])
+                for group, hit in ((self.block_loads, w >> 26 in (32, 34, 40, 42, 58)),
+                                   (self.block_addrs, w >> 26 == 14 and (w >> 16) & 31 not in (0, 1, 2) and w & 0xFFFF)):
+                    if hit:
+                        group.add(use[1])
+                    else:
+                        group.discard(use[1])
         for i in range(b, end - 1):
             self.step(self.words[i], i)
         last = end - 1
@@ -1652,6 +1719,8 @@ class Lifter:
                 join = None
             if join is None and not self.in_loop:
                 self.hold_live_loads(taken, cond)
+            elif HOLD_ADDRESSES_BEFORE_BRANCH and not self.in_loop:
+                self.hold_live_loads(fall, cond, addresses_only=True)
             start = self.snapshot()
             outer = self.stmts
             then_body = []
@@ -1791,6 +1860,9 @@ class Lifter:
         if op == 62 and ra == 1:                                     # stdu r1 / std rX,d(r1)
             if w & 3 == 1 and rt == 1:
                 return
+            if STACK_ARGS and w & 3 == 0 and LOCALS <= d < self.locals_base and d % 8 == 0 and rt not in (1, 2):
+                self.stackvals[d] = self.reg(rt)                    # an outgoing stack argument
+                return
             if w & 3 == 0 and rt != 1 and d in self.local64() and (self.gpr[rt] is not None or 3 <= rt <= 10):
                 self.store(62, rt, Value('/*frame*/', 'frame'), d)  # a 64-bit local (read back, or its address taken)
                 return
@@ -1887,7 +1959,7 @@ class Lifter:
             self.set(rt, v)
             return
         if op == 14 and ra == 1:
-            self.set(rt, self.local_address(d - LOCALS))
+            self.set(rt, self.local_address(d - self.locals_base))
             return
         if op == 14:
             if ra == 0:
@@ -2087,7 +2159,7 @@ class Lifter:
                 base = self.sum(self.reg(ra), self.reg(rb)) if ra else self.reg(rb)
                 if getattr(base, 'local_off', None) is not None:
                     self.local_refs -= 1                             # only the conversion's slot
-                    self.slots[LOCALS + base.local_off] = f
+                    self.slots[self.locals_base + base.local_off] = f
                     return
                 if getattr(base, 'redzone', None) is not None:
                     self.slots[base.redzone] = f
@@ -2349,6 +2421,11 @@ class Lifter:
         if base.ctype == 'toc':
             raise Fail('store into the TOC')
         value = self.freg(rt) if op in (52, 54) else self.reg(rt)
+        if STACK_ARGS and base.ctype == 'frame' and LOCALS <= d < self.locals_base:
+            if op not in (62, 36) or (op == 62) != (d % 8 == 0):
+                raise Fail('stack argument store')
+            self.stackvals[d // 8 * 8] = value                # an outgoing argument
+            return
         bfi = getattr(value, 'bf_insert', None)
         if bfi is not None and op == 62:
             target = self.field('u64', base, d)
@@ -2565,17 +2642,18 @@ class Lifter:
             raise Fail('float argument never set')
         return args + floats
 
-    def hold_live_loads(self, at, cond):
+    def hold_live_loads(self, at, cond, addresses_only=False):
         """HOLD_BEFORE_RETURN: before an early return's test, hold the
         values read from memory that the path going on at word `at` reads,
         but not those the test reads (they were read for the test)."""
         if HOLD_BEFORE_RETURN:
-            regs = {r for r in live_gprs(self.words, at)
+            regs = {r for r in live_gprs(self.words, at, addresses_only)
                     if self.gpr[r] is not None and self.gpr[r].text not in str(cond)
-                    and r in getattr(self, 'block_loads', ())}
-            self.hold_loads(regs=regs)
+                    and (r in self.block_addrs and self.gpr[r].ctype == 'addr' and r >= 14 if addresses_only
+                         else r in self.block_loads)}
+            self.hold_loads(regs=regs, addresses=HOLD_ADDRESSES_BEFORE_BRANCH)
 
-    def hold_loads(self, keep=(), regs=None):
+    def hold_loads(self, keep=(), regs=None, addresses=False):
         """Before a call: a value read from memory that a callee-saved
         register (r14-r31, f14-f31) carries across the call was read before
         it (the call may change memory), so it becomes a variable set here.
@@ -2591,8 +2669,9 @@ class Lifter:
                 v = regbank[r]
                 if v is None or v.call is not None or v.vt is not None or any(v is x for x in keep):
                     continue
+                member = addresses and v.ctype == 'addr' and re.fullmatch(r'\(&\w+->f_\w+\)', v.text)
                 if (v.ctype in ('addr', 'gaddr', 'toc', 'frame', 'tls', 'vec') or address_text(v.text)) \
-                        and not (HOLD_ADDRESSES and loaded_address(v)) \
+                        and not (HOLD_ADDRESSES and loaded_address(v)) and not member \
                         or not re.search(r'->|FIELD\(|\bl\.f_', v.text):
                     continue
                 name = f'v{len(self.vars)}'
@@ -2661,7 +2740,19 @@ class Lifter:
     def call(self, target, local=False):
         self.hold_loads()
         nargs, nfargs, complete = self.arity(target)
-        args = self.gather_args(3, nargs, complete, nfargs)
+        if nargs > 8 and self.locals_base == LOCALS:
+            nargs = 8                                  # passed on from the caller's own stack arguments
+        if nargs > 8:
+            args = self.gather_args(3, 8, complete, nfargs)
+            if len(args) != 8:
+                raise Fail('stack arguments')
+            for j in range(nargs - 8):
+                v = self.stackvals.pop(LOCALS + 8 * j, None)
+                if v is None:
+                    raise Fail('stack arguments')
+                args.append(v)
+        else:
+            args = self.gather_args(3, nargs, complete, nfargs)
         if self.byval:
             args = self.forward_byval(args)
         k = 2
@@ -3700,6 +3791,10 @@ def arity_finder(orig, functions):
                 words = struct.unpack(f'>{size // 4}I', orig.read(real, size)) if size else ()
             result = reads_before_writes(words) if words else (None, None, False)
             rcache[target] = bool(words) and known and returns_value(words)
+            if STACK_ARGS and known and words and result[0] is not None and not result[1]:
+                extra = stack_args(words)
+                if extra:
+                    result = (8 + extra, 0, result[2])
             if not known and words:
                 # Outside the game's code (a system library's import stub):
                 # its words say nothing about the real function's arguments.

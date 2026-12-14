@@ -26,8 +26,8 @@ tools.
 ## Current state
 
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
-  25,213 -> 25,576 (8.73% -> 9.24% of code, 894 units complete),
-  nothing lost:
+  25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 (8.73% -> 9.53%
+  of code, 911 units complete), nothing lost at any step:
   - Bytes columns: `deltas.py --bytes`, `nearmiss.py --bytes`, `lift.py
     --why` and `tools/research/fails.py` (lines `address size reason`)
     count the original's code bytes per group. Census of the unmatched
@@ -95,6 +95,85 @@ tools.
     (1.98 MB) have the original's prologue; ours saves more GPRs in 3,720
     (1.50 MB), fewer in 2,386 (0.85 MB); the frame alone differs in 1,002
     (264 KB; +16 bytes 374, -16 249, +112 101).
+  - Second stretch (Ember, after 25,576):
+    - `src/game/id_lookup.cpp` (+29): a search loop over 12-byte records
+      copied 29 times (0x453b48-0x457ce8), written
+      `while (n--) { if (p->id == a1) return p; p++; }` with real members.
+    - permute `bool_fields` also for members of the local struct `l`
+      (a flag passed by address, fn_003678a4, 26 copies; +32).
+    - **Loads before an early return** (`HOLD_BEFORE_RETURN` in lift.py):
+      GCC does not move a load above a branch at -O2, so a value loaded in
+      the branch's own block, not read by the test, and read by the path
+      that goes on, was read before the `if` in the source: it is held in
+      a variable there (fn_00921164, fn_006eea48: `v = a1->f_194;
+      if (a0->flag) return;`). Without the same-block and not-in-the-test
+      limits it lost 290 functions alone (values loaded for earlier tests).
+    - That family (the 38-function "lacks mr" group, all `a1->f_194`
+      users) also needs the object parameter taken as u32 and cast at
+      each use (`u32_objects`: passed on to callees without clrldi) and the
+      flag declared bool: permute's bool_fields now also tries
+      bool + u32_objects together.
+    - **Calls nested in the next call** (permute `nested_calls`): a call
+      result that only the next statement reads, written inside it.
+      For a virtual call the function pointer is then loaded before the
+      inner call (fn_003c546c, `a0->vf313(fn_000769b4(...), a2)`; 38
+      near-misses at 0x3bf218-0x3c5a84).
+    - **Loads before a loop that calls** (`HOLD_BEFORE_LOOPS`): a value
+      read from memory in a callee-saved register at loop entry, not
+      written in the loop, is held before it (the call may change memory,
+      so GCC could not have hoisted it; fn_00b59db8, fn_006d695c).
+    - **Fix**: a comparison of a stored value made before the store
+      (`lwz; addi; cmpwi; stw`) was lifted as `p->f = p->f + 1;
+      if (p->f + 1 > 16)` (wrong code). The condition now reads the field
+      (`CR_STORED`).
+    - Constructors with two vtable stores in a row (groups "lacks lwz,stw"
+      55, "lacks ld,lwz,std,stw" 35, "lwzx2,rldicl,stwx2" 42): the first
+      store is deleted by the tree pass dse1 when both go through the same
+      pointer; through another struct type it survives the tree passes but
+      flow's dead-store elimination (life1) deletes it. The unused saved
+      register of these constructors suggests the original had the base
+      part stored through a second pseudo that postreload later replaced;
+      not reproduced (volatile keeps the store but not the registers).
+    - Static initializers calling with more than 8 arguments
+      (fn_00f5c1ec, fn_00c8bc8c; 26 copies each): the lifter does not
+      see stack arguments (`std r0,120(r1)`). Not done.
+    - **Stack arguments** (`STACK_ARGS`): a callee that reads its frame
+      size + 112 and up (and writes nothing there) takes 8 + k integer
+      arguments; the caller's `std rX,112+8j(r1)` before the call are those
+      arguments and its locals start after them (`Lifter.locals_base`
+      instead of LOCALS). A thunk that stores none passes its own on
+      (8 arguments as before). Static initializers registering classes
+      (14 arguments, fn_01057184 -> fn_00c92cd0), 0xd7xxxx-0xf7xxxx.
+    - **Member addresses before a branch** (`HOLD_ADDRESSES_BEFORE_BRANCH`):
+      `T* p = &a0->m; if (g) { f(p); h(p + 8); }`: the original computes
+      the address into a callee-saved register before the test, from a
+      copy of a0 (`mr r11,r3; ...; addi r31,r11,8`); held in a variable
+      before any if when no call comes between it and the branch
+      (fn_00063038 and 17 like it at 0x5efe8-0x639b8; +21, -5 alone).
+      Into a scratch register (r3-r12) it is GCC's own hoisting: not held.
+    - Tried, not kept: ALIAS_HOLD treating a store through a member's
+      address (a0 + 0x20000 for members past 64 KB) as through a0, so a
+      read of a0->f before it is not held (fn_00776f7c 13% -> 72%): 20
+      closer, none matching alone, 2 lost. The rest of fn_00776f7c is
+      statement order; worth retrying with a permute run.
+    - Group "extra addi" (158, fn_00655494): a 64-byte local buffer zeroed
+      by four stvx then passed to an snprintf-like callee; not looked into
+      further.
+    - The saved-but-unused callee-saved register is common beyond the
+      constructors (group "lacks ld,std", 62, fn_008b6634: strncpy into a
+      member, then two byte stores, r28 and r29 saved, only r28 used). A
+      pointer to the member kept across the call (`u8* p = &a0->f_4;
+      f(p, s, 32); p[31] = 0;`) gives the original's frame and saves but
+      uses r29 (54%). Hypothesis: the original had two pseudos with equal
+      values (a0 and an inlined function's copy of it) live across the
+      call; global allocation gave both registers, then postreload's
+      reload_cse replaced uses of one by the other and flow2 deleted its
+      copy, leaving the save. Not reproduced.
+    - Permuting: a whole `permute.py` run never happened in this
+      container (no perm_tried.txt from one): it makes ~400 variants per
+      near-miss, hours on 4 cores. Use `WKC2_PERM_ADDRS` (the functions a
+      lifter change touched, from measure_diff's f_*.cpp) plus
+      `WKC2_PERM_ONLY=<new forms>`.
 - Cloud session, 2026-12-13/14 (overnight, -O0 decompiler), 25,087 ->
   25,213 with the local session's merges (nothing lost): the functions
   built at -O0 now have their own
@@ -568,7 +647,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **25,576 of 51,929 functions** (9.24% of code, 894 of 4,662
+- Matched: **25,849 of 51,929 functions** (9.53% of code, 911 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

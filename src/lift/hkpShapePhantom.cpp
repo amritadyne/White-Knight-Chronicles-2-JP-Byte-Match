@@ -4,8 +4,23 @@
 
 extern "C" {
 
+void fn_00c92cd0(void*, void*, void*, int, int, int, int, int, void*, int, int, int, int, int);
 void fn_00e01cd0(int);
 void fn_00e029c0(void*);
+
+extern char g_00e02d80_0[];
+extern char g_00e02d80_1[];
+extern char g_00e02d80_2[];
+extern char g_00e02d80_3[];
+void fn_00e02d80(int a0, int a1) {
+    if ((int)(a0) != (int)(1)) {
+        return;
+    }
+    if ((int)(a1) != (int)(65535)) {
+        return;
+    }
+    fn_00c92cd0((void*)(g_00e02d80_1), (void*)(g_00e02d80_2), (void*)(g_00e02d80_3), (int)(160), (int)(0), (int)(0), (int)(0), (int)(0), (void*)(g_00e02d80_0), (int)(2), (int)(0), (int)(0), (int)(0), (int)(0));
+}
 
 struct unk_00e02e2c_a0 {
     void* f_0;

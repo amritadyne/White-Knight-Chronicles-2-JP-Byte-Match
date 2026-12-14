@@ -5,6 +5,26 @@
 extern "C" {
 
 void fn_00c91590(int, int, void*);
+void fn_00c92cd0(void*, void*, void*, int, int, int, void*, int, void*, int, int, int, int, int);
+
+extern char g_00d8a52c_0[];
+extern char g_00d8a52c_1[];
+extern char g_00d8a52c_2[];
+extern char g_00d8a52c_3[];
+extern char g_00d8a52c_4[];
+extern char g_00d8a52c_5[];
+extern char g_00d8a52c_6[];
+extern char g_00d8a52c_7[];
+void fn_00d8a52c(int a0, int a1) {
+    if ((int)(a0) != (int)(1)) {
+        return;
+    }
+    if ((int)(a1) != (int)(65535)) {
+        return;
+    }
+    fn_00c92cd0((void*)(g_00d8a52c_0), (void*)(g_00d8a52c_2), (void*)(g_00d8a52c_3), (int)(20), (int)(0), (int)(0), (void*)(g_00d8a52c_4), (int)(1), (void*)(g_00d8a52c_1), (int)(1), (int)(0), (int)(0), (int)(0), (int)(0));
+    fn_00c92cd0((void*)(g_00d8a52c_6), (void*)(g_00d8a52c_7), (void*)(g_00d8a52c_0), (int)(32), (int)(0), (int)(0), (void*)(0), (int)(0), (void*)(g_00d8a52c_5), (int)(2), (int)(0), (int)(0), (int)(0), (int)(0));
+}
 
 extern char g_00d8a6c8_0[];
 void fn_00d8a6c8(int a0, int a1) {

@@ -4,9 +4,25 @@
 
 extern "C" {
 
+void fn_00c92cd0(void*, void*, void*, int, int, int, void*, int, void*, int, int, int, int, int);
 int fn_00e3f708(u32, void*, int);
 void fn_00e51ae8(void*, u32);
 void fn_00e520d8(void*, u32);
+
+extern char g_00de9a3c_0[];
+extern char g_00de9a3c_1[];
+extern char g_00de9a3c_2[];
+extern char g_00de9a3c_3[];
+extern char g_00de9a3c_4[];
+void fn_00de9a3c(int a0, int a1) {
+    if ((int)(a0) != (int)(1)) {
+        return;
+    }
+    if ((int)(a1) != (int)(65535)) {
+        return;
+    }
+    fn_00c92cd0((void*)(g_00de9a3c_1), (void*)(g_00de9a3c_2), (void*)(g_00de9a3c_3), (int)(12), (int)(0), (int)(0), (void*)(g_00de9a3c_4), (int)(1), (void*)(g_00de9a3c_0), (int)(1), (int)(0), (int)(0), (int)(0), (int)(0));
+}
 
 struct unk_00de9b7c_a0 {
     char pad_0[8];

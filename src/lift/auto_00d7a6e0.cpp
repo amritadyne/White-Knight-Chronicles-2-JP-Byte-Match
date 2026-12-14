@@ -4,6 +4,9 @@
 
 extern "C" {
 
+void fn_00c92cd0_2(void*, void*, void*, int, int, int, void*, int, void*, int, int, int, int, int);
+void fn_00c92cd0_3(void*, void*, void*, int, int, int, void*, int, int, int, int, int, int, int);
+void fn_00c92cd0(void*, void*, int, int, int, int, int, int, int, int, int, int, int, int);
 
 struct unk_00d7cd3c_a1 {
     u32 f_0;
@@ -129,6 +132,70 @@ struct unk_00d7cf44_vc0 {
 };
 void fn_00d7cf44(int a0, unk_00d7cf44_a1* a1, int a2, int a3) {
     ((unk_00d7cf44_vc0*)(FIELD(u32, a1, 0)))->vf8((int)(a3));
+}
+
+extern char g_00d7d1d0_0[];
+extern char g_00d7d1d0_1[];
+void fn_00d7d1d0(int a0, int a1) {
+    if ((int)(a0) != (int)(1)) {
+        return;
+    }
+    if ((int)(a1) != (int)(65535)) {
+        return;
+    }
+    fn_00c92cd0((void*)(g_00d7d1d0_1), (void*)(g_00d7d1d0_0), (int)(0), (int)(4), (int)(0), (int)(1), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0));
+}
+
+struct unk_00d7d268_g2d7c;
+struct unk_00d7d268_g2d80;
+struct unk_00d7d268_g2d7c {
+    char pad_0[32];
+    u32 f_20;
+};
+struct unk_00d7d268_g2d80 {
+    u32 f_0;
+};
+extern unk_00d7d268_g2d80 g_00d7d268_0;
+extern unk_00d7d268_g2d7c g_00d7d268_1;
+extern char g_00d7d268_2[];
+extern char g_00d7d268_3[];
+extern char g_00d7d268_4[];
+extern char g_00d7d268_5[];
+void fn_00d7d268(int a0, int a1) {
+    if ((int)(a0) != (int)(1)) {
+        return;
+    }
+    if ((int)(a1) != (int)(65535)) {
+        return;
+    }
+    (&g_00d7d268_1)->f_20 = (u32)((&g_00d7d268_0)->f_0);
+    fn_00c92cd0_2((void*)(g_00d7d268_2), (void*)(g_00d7d268_3), (void*)(g_00d7d268_4), (int)(48), (int)(0), (int)(4), (void*)(g_00d7d268_5), (int)(1), (void*)((&g_00d7d268_1)), (int)(3), (int)(0), (int)(0), (int)(0), (int)(0));
+}
+
+extern char g_00d7d330_0[];
+extern char g_00d7d330_1[];
+extern char g_00d7d330_2[];
+extern char g_00d7d330_3[];
+void fn_00d7d330(int a0, int a1) {
+    if ((int)(a0) != (int)(1)) {
+        return;
+    }
+    if ((int)(a1) != (int)(65535)) {
+        return;
+    }
+    fn_00c92cd0_3((void*)(g_00d7d330_1), (void*)(g_00d7d330_2), (void*)(g_00d7d330_3), (int)(8), (int)(0), (int)(0), (void*)(g_00d7d330_0), (int)(1), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0));
+}
+
+extern char g_00d7d3c8_0[];
+extern char g_00d7d3c8_1[];
+void fn_00d7d3c8(int a0, int a1) {
+    if ((int)(a0) != (int)(1)) {
+        return;
+    }
+    if ((int)(a1) != (int)(65535)) {
+        return;
+    }
+    fn_00c92cd0((void*)(g_00d7d3c8_1), (void*)(g_00d7d3c8_0), (int)(0), (int)(4), (int)(0), (int)(1), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0));
 }
 
 }

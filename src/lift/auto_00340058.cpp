@@ -14,11 +14,13 @@ void fn_0003fab4(void*, int);
 void fn_0003facc(void*);
 void fn_003d45a4(void*);
 int fn_003d487c(void*);
+int fn_003e0b1c(u32, void*, int);
 void* fn_003f4c58(void*);
 int fn_0041b1f8(u32, void*, void*);
 int fn_0041b444(u32, void*);
 int fn_0041b498(u32, void*);
 void fn_00bc36f0(float, int);
+void fn_00bc5e80(void*, void*, void*, int, int, int, int, int, int);
 int fn_00bc6390(u32);
 int fn_00bc69b0(u32);
 
@@ -227,6 +229,70 @@ int fn_003415fc(void* a0) {
     t0 = fn_00bc6390((u32)((&g_003415fc_0)->f_0->f_74));
     fn_0003fab4_2((void*)(a0), (u8)((u8)t0));
     return (int)(1);
+}
+
+struct unk_0034164c_gm1b78;
+struct unk_0034164c_gm1b80;
+struct unk_0034164c_gm1b78_0;
+struct unk_0034164c_gm1b80_0;
+struct unk_0034164c_gm1b78_0_6c;
+struct unk_0034164c_gm1b78_0_6c_8;
+struct unk_0034164c_gm1b78 {
+    unk_0034164c_gm1b78_0* f_0;
+};
+struct unk_0034164c_gm1b80 {
+    unk_0034164c_gm1b80_0* f_0;
+};
+struct unk_0034164c_gm1b78_0 {
+    char pad_0[108];
+    unk_0034164c_gm1b78_0_6c* f_6c;
+};
+struct unk_0034164c_gm1b80_0 {
+    char pad_0[116];
+    u32 f_74;
+};
+struct unk_0034164c_gm1b78_0_6c {
+    char pad_0[8];
+    unk_0034164c_gm1b78_0_6c_8* f_8;
+};
+struct unk_0034164c_gm1b78_0_6c_8 {
+    char pad_0[264];
+    u32 f_108;
+};
+struct unk_0034164c_a0 {
+    char pad_0[8];
+    u8 f_8;
+};
+extern unk_0034164c_gm1b80 g_0034164c_0;
+extern unk_0034164c_gm1b78 g_0034164c_1;
+extern char g_0034164c_2[];
+int fn_0034164c(unk_0034164c_a0* a0, int a1) {
+    void* t0;
+    void* t1;
+    int t2;
+    int t4;
+    void* v0;
+    u32 v1;
+    int v3;
+    int v4;
+    v0 = (void*)((&a0->f_8));
+    if ((int)(a1) > (int)(1)) {
+        v1 = (u32)((&g_0034164c_0)->f_0->f_74);
+        t0 = fn_0003faac_2((void*)(a0));
+        t1 = fn_0003faac_2((void*)(v0));
+        if ((int)(a1) != (int)(2)) {
+            t2 = fn_0003f9e4_2((void*)((char*)v0 + 8));
+            v3 = (int)(t2);
+        } else {
+            v3 = (int)(0);
+        }
+        fn_00bc5e80((void*)(v1), (void*)(t0), (void*)(t1), (int)(0), (int)(0), (int)(0), (int)(v3), (int)(1), (int)(1));
+        t4 = fn_003e0b1c((u32)((&g_0034164c_1)->f_0->f_6c->f_8->f_108), (void*)(g_0034164c_2), (int)(1));
+        v4 = (int)(1);
+    } else {
+        v4 = (int)(0);
+    }
+    return (int)(v4);
 }
 
 struct unk_00341ae0_gm1b78;

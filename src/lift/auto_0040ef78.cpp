@@ -21,6 +21,7 @@ static int __attribute__((noinline)) stub_0040cbb8(void* p0, void* p1) { int r; 
 static int __attribute__((noinline)) stub_0040cc78(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_0040cd50(void* p0, void* p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 static int __attribute__((noinline)) stub_0040cf58(void* p0, int p1, void* p2, u8 p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+static int __attribute__((noinline)) stub_0040d028(void* p0, int p1, int p2, int p3, void* p4, int p5, int p6, int p7, int p8, int p9) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5), "r"(p6), "r"(p7), "r"(p8), "r"(p9)); return r; }
 
 extern char g_0040f070_0[];
 void fn_0040f070(void* a0, int a1) {
@@ -160,6 +161,15 @@ u8 fn_0040fa00(void* a0, int a1) {
     int t1;
     t0 = fn_000769b4((void*)(g_0040fa00_0), (int)(a1), (int)(0), (int)(-1), (int)(0), (int)(0));
     t1 = stub_0040c250((void*)(a0), (void*)(t0));
+    return (u8)((u8)t1);
+}
+
+extern char g_0040fa54_0[];
+u8 fn_0040fa54(void* a0, int a1) {
+    void* t0;
+    int t1;
+    t0 = fn_000769b4((void*)(g_0040fa54_0), (int)(a1), (int)(0), (int)(-1), (int)(0), (int)(0));
+    t1 = stub_0040d028((void*)(a0), (int)(0), (int)(0), (int)(a1), (void*)(t0), (int)(1), (int)(0), (int)(0), (int)(0), (int)(0));
     return (u8)((u8)t1);
 }
 

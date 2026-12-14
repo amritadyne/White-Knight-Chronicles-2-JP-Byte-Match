@@ -4,6 +4,7 @@
 
 extern "C" {
 
+void fn_00c92cd0(void*, void*, void*, int, int, int, int, int, int, int, int, int, int, int);
 void fn_00d96118(int, int);
 void fn_00ddd9b8(int);
 void fn_00ddd9c8(int, int);
@@ -18,6 +19,32 @@ void fn_00d96fd0(int a0, int a1) {
 
 void fn_00d97188(int a0) {
     fn_00ddd9b8((int)(a0));
+}
+
+extern char g_00d971ac_0[];
+extern char g_00d971ac_1[];
+extern char g_00d971ac_2[];
+void fn_00d971ac(int a0, int a1) {
+    if ((int)(a0) != (int)(1)) {
+        return;
+    }
+    if ((int)(a1) != (int)(65535)) {
+        return;
+    }
+    fn_00c92cd0((void*)(g_00d971ac_1), (void*)(g_00d971ac_2), (void*)(g_00d971ac_0), (int)(16), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0));
+}
+
+extern char g_00d97244_0[];
+extern char g_00d97244_1[];
+extern char g_00d97244_2[];
+void fn_00d97244(int a0, int a1) {
+    if ((int)(a0) != (int)(1)) {
+        return;
+    }
+    if ((int)(a1) != (int)(65535)) {
+        return;
+    }
+    fn_00c92cd0((void*)(g_00d97244_1), (void*)(g_00d97244_2), (void*)(g_00d97244_0), (int)(16), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0), (int)(0));
 }
 
 }
