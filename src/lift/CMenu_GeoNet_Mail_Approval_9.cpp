@@ -89,18 +89,20 @@ int fn_0046dd30(void) {
     void* t0;
     void* t1;
     int t2;
-    int v1;
+    unk_0046dd30_gm9dc_0* v0;
+    int v2;
     t0 = fn_0037a39c((u32)((&g_0046dd30_0)->f_0->f_0), (int)(0));
     t1 = fn_00031c3c((void*)(t0), (int)(1152), (int)(16), (int)(0));
     if ((int)(t1) != (int)(0)) {
         t2 = fn_00bc2f30((void*)(t1), (int)(0), (int)(1152));
         (&g_0046dd30_0)->f_18 = (u32)(0);
-        (&g_0046dd30_0)->f_0->f_10 = (void*)(t1);
-        v1 = (int)(1);
+        v0 = (unk_0046dd30_gm9dc_0*)((&g_0046dd30_0)->f_0);
+        v0->f_10 = (void*)(t1);
+        v2 = (int)(1);
     } else {
-        v1 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v1);
+    return (int)(v2);
 }
 
 struct unk_0046ddc8_gm9dc;
@@ -120,18 +122,20 @@ int fn_0046ddc8(void) {
     void* t0;
     void* t1;
     int t2;
-    int v1;
+    unk_0046ddc8_gm9dc_0* v0;
+    int v2;
     t0 = fn_0037a39c((u32)((&g_0046ddc8_0)->f_0->f_0), (int)(0));
     t1 = fn_00031c3c((void*)(t0), (int)(256), (int)(16), (int)(0));
     if ((int)(t1) != (int)(0)) {
         t2 = fn_00bc2f30((void*)(t1), (int)(0), (int)(256));
         (&g_0046ddc8_0)->f_10 = (u32)(0);
-        (&g_0046ddc8_0)->f_0->f_c = (void*)(t1);
-        v1 = (int)(1);
+        v0 = (unk_0046ddc8_gm9dc_0*)((&g_0046ddc8_0)->f_0);
+        v0->f_c = (void*)(t1);
+        v2 = (int)(1);
     } else {
-        v1 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v1);
+    return (int)(v2);
 }
 
 struct unk_0046de60_gm9dc;
@@ -151,18 +155,20 @@ int fn_0046de60(void) {
     void* t0;
     void* t1;
     int t2;
-    int v1;
+    unk_0046de60_gm9dc_0* v0;
+    int v2;
     t0 = fn_0037a39c((u32)((&g_0046de60_0)->f_0->f_0), (int)(0));
     t1 = fn_00031c3c((void*)(t0), (int)(3456), (int)(16), (int)(0));
     if ((int)(t1) != (int)(0)) {
         t2 = fn_00bc2f30((void*)(t1), (int)(0), (int)(3456));
         (&g_0046de60_0)->f_8 = (u32)(0);
-        (&g_0046de60_0)->f_0->f_8 = (void*)(t1);
-        v1 = (int)(1);
+        v0 = (unk_0046de60_gm9dc_0*)((&g_0046de60_0)->f_0);
+        v0->f_8 = (void*)(t1);
+        v2 = (int)(1);
     } else {
-        v1 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v1);
+    return (int)(v2);
 }
 
 struct unk_0046def8_gm9dc;
@@ -180,18 +186,20 @@ int fn_0046def8(void) {
     void* t0;
     void* t1;
     int t2;
-    int v1;
+    unk_0046def8_gm9dc_0* v0;
+    int v2;
     t0 = fn_0037a39c((u32)((&g_0046def8_0)->f_0->f_0), (int)(0));
     t1 = fn_00031c3c((void*)(t0), (int)(640), (int)(16), (int)(0));
     if ((int)(t1) != (int)(0)) {
         t2 = fn_00bc2f30((void*)(t1), (int)(0), (int)(640));
         (&g_0046def8_0)->f_4 = (u32)(0);
-        (&g_0046def8_0)->f_0->f_4 = (void*)(t1);
-        v1 = (int)(1);
+        v0 = (unk_0046def8_gm9dc_0*)((&g_0046def8_0)->f_0);
+        v0->f_4 = (void*)(t1);
+        v2 = (int)(1);
     } else {
-        v1 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v1);
+    return (int)(v2);
 }
 
 }

@@ -24,7 +24,9 @@ struct unk_00b6b634_a0 {
     unk_00b6b634_a0_c* f_c;
 };
 void* fn_00b6b634(unk_00b6b634_a0* a0) {
-    a0->f_c->f_10 = (void*)(a0->f_8);
+    unk_00b6b634_a0_c* v0;
+    v0 = (unk_00b6b634_a0_c*)(a0->f_c);
+    v0->f_10 = (void*)(a0->f_8);
     return (void*)(a0->f_8);
 }
 

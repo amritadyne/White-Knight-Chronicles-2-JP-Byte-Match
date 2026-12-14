@@ -192,8 +192,10 @@ struct unk_00427eec_gmc40_0 {
 extern unk_00427eec_gmc40 g_00427eec_0;
 int fn_00427eec(int a0) {
     int t0;
+    void* v1;
     t0 = fn_00041b4c((int)(a0));
-    FIELD(u8, (int)((u32)((&g_00427eec_0)->f_0->f_b82) << 4) + (int)((&g_00427eec_0)->f_0->f_b7c), 14) = (u8)(t0);
+    v1 = (void*)((int)((u32)((&g_00427eec_0)->f_0->f_b82) << 4) + (int)((&g_00427eec_0)->f_0->f_b7c));
+    FIELD(u8, v1, 14) = (u8)(t0);
     return (int)(1);
 }
 

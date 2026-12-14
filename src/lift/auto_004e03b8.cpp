@@ -85,6 +85,29 @@ int fn_004e0ed0(unk_004e0ed0_a0* a0) {
     return (int)(1);
 }
 
+struct unk_004e0f00_g400;
+struct unk_004e0f00_g400_4;
+struct unk_004e0f00_g400 {
+    char pad_0[4];
+    unk_004e0f00_g400_4* f_4;
+};
+struct unk_004e0f00_g400_4 {
+    char pad_0[4];
+    u8 f_4;
+    char pad_5[3];
+    u32 f_8;
+};
+extern unk_004e0f00_g400 g_004e0f00_0;
+int fn_004e0f00(int a0) {
+    int t0;
+    unk_004e0f00_g400_4* v0;
+    t0 = fn_0003f9e4((int)(a0));
+    v0 = (unk_004e0f00_g400_4*)((&g_004e0f00_0)->f_4);
+    v0->f_4 = (u8)(1);
+    v0->f_8 = (u32)(t0);
+    return (int)(1);
+}
+
 struct unk_004e0f3c_g400;
 struct unk_004e0f3c_g404;
 struct unk_004e0f3c_g400_8;

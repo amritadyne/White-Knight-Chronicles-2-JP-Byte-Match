@@ -82,10 +82,12 @@ struct unk_00e056b8_a0 {
     unk_00e056b8_a0_58* f_58;
 };
 void fn_00e056b8(unk_00e056b8_a0* a0) {
+    unk_00e056b8_a0_58* v0;
     if ((int)(a0->f_58) == (int)(0)) {
         return;
     }
-    a0->f_58->f_18 = (u8)(1);
+    v0 = (unk_00e056b8_a0_58*)(a0->f_58);
+    v0->f_18 = (u8)(1);
 }
 
 struct unk_00e056d4_a0 {

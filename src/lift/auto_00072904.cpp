@@ -225,9 +225,11 @@ struct unk_00072e0c_gm7858_0 {
 extern unk_00072e0c_gm7858 g_00072e0c_0;
 int fn_00072e0c(int a0) {
     void* t0;
+    unk_00072e0c_gm7858_0* v0;
     t0 = fn_00041bd0((int)(a0));
     fn_00bc2f10((void*)((&g_00072e0c_0)->f_0), (void*)(t0), (int)(63));
-    (&g_00072e0c_0)->f_0->f_3f = (u8)(0);
+    v0 = (unk_00072e0c_gm7858_0*)((&g_00072e0c_0)->f_0);
+    v0->f_3f = (u8)(0);
     return (int)(1);
 }
 
@@ -245,10 +247,12 @@ extern unk_00072e60_gm7858 g_00072e60_0;
 int fn_00072e60(int a0) {
     void* t0;
     unk_00072e60_gm7858_4* v0;
+    unk_00072e60_gm7858_4* v1;
     v0 = (unk_00072e60_gm7858_4*)((&g_00072e60_0)->f_4);
     t0 = fn_00041bd0((int)(a0));
     fn_00bc2f10((void*)((char*)v0 + 356), (void*)(t0), (int)(250));
-    (&g_00072e60_0)->f_4->f_25d = (u8)(0);
+    v1 = (unk_00072e60_gm7858_4*)((&g_00072e60_0)->f_4);
+    v1->f_25d = (u8)(0);
     return (int)(1);
 }
 

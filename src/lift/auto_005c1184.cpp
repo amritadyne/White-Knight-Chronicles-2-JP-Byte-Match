@@ -25,16 +25,16 @@ struct unk_005c1770_a2 {
 };
 int fn_005c1770(unk_005c1770_a0* a0, int a1, unk_005c1770_a2* a2) {
     int t0;
-    int v0;
+    int v3;
     t0 = stub_005c168c((void*)(a0), (u32)(528768369), (int)(a1));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         a2->f_0 = (u32)((u32)(a0->f_0->f_c) | (u32)((u32)(a0->f_0->f_e) << 16));
         a2->f_4 = (u8)(a0->f_0->f_18);
-        v0 = (int)(1);
+        v3 = (int)(1);
     } else {
-        v0 = (int)(0);
+        v3 = (int)(0);
     }
-    return (int)(v0);
+    return (int)(v3);
 }
 
 struct unk_005c1abc_a0 {

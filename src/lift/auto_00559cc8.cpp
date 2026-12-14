@@ -39,7 +39,7 @@ void fn_0055a154(unk_0055a154_a0* a0, unk_0055a154_a1* a1, void* a2) {
     int t1;
     unk_0055a154_l l;
     int v0;
-    u32 v4;
+    u32 v5;
     fn_00c2e420((void*)((&l)));
     l.f_0 = (u16)(a1->f_8);
     l.f_2 = (u16)(a1->f_a);
@@ -50,9 +50,9 @@ void fn_0055a154(unk_0055a154_a0* a0, unk_0055a154_a1* a1, void* a2) {
     for (v0 = 0; v0 < 8; v0++) {
         FIELD(u32, (char*)(&l) + (int)(v0) * 4, 8) = (u32)(FIELD(u32, (char*)a2 + (int)(v0) * 4, 0));
     }
-    v4 = (u32)(a0->f_0);
+    v5 = (u32)(a0->f_0);
     t1 = stub_00559934((void*)(a0));
-    fn_00565708((void*)(v4), (u16)((u16)t1), (void*)((&l)), (int)(1));
+    fn_00565708((void*)(v5), (u16)((u16)t1), (void*)((&l)), (int)(1));
 }
 
 void fn_0055a44c(int a0, void* a1) {

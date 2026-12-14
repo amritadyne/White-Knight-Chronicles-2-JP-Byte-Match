@@ -15,6 +15,21 @@ static void __attribute__((noinline)) stub_00594d40(void* p0, void* p1) { __asm_
 static void __attribute__((noinline)) stub_00594eb8(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 void fn_00c2ea10(void*);
 
+struct unk_00593b04_a0 {
+    u8 f_0;
+    u8 f_1;
+};
+struct unk_00593b04_a1 {
+    u8 f_0;
+    u8 f_1;
+};
+void fn_00593b04(unk_00593b04_a0* a0, unk_00593b04_a1* a1) {
+    u8 v0;
+    v0 = (u8)(a1->f_0);
+    a0->f_1 = (u8)(a1->f_1);
+    a0->f_0 = (u8)(v0);
+}
+
 void fn_00593b18(void* a0, void* a1) {
     int v0;
     for (v0 = 0; v0 < 104; v0++) {

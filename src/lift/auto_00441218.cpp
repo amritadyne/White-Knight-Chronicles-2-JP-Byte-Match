@@ -49,17 +49,19 @@ int fn_00441a5c(void) {
     int t0;
     int t1;
     unk_00441a5c_gmaf8_0* v0;
-    int v3;
+    unk_00441a5c_gmaf8_0* v1;
+    int v4;
     v0 = (unk_00441a5c_gmaf8_0*)((&g_00441a5c_0)->f_0);
     t0 = stub_00441100((void*)(v0));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         t1 = stub_004418cc((void*)(v0), (u32)(v0->f_1c), (u32)(v0->f_18));
-        (&g_00441a5c_0)->f_0->f_31 = (u8)(1);
-        v3 = (int)(1);
+        v1 = (unk_00441a5c_gmaf8_0*)((&g_00441a5c_0)->f_0);
+        v1->f_31 = (u8)(1);
+        v4 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v4 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v4);
 }
 
 }

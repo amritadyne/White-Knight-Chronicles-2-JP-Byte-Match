@@ -25,15 +25,15 @@ struct unk_00a88514_a0 {
 };
 void* fn_00a88514(unk_00a88514_a0* a0, int a1, int a2, int a3) {
     int v0;
-    int v1;
+    int v3;
     v0 = (int)((int)(a0->f_8) + (int)(a0->f_0));
     a0->f_8 = (u32)(a0->f_8 + 4);
     FIELD(u8, v0, 1) = (u8)(a3);
     FIELD(u8, v0, 0) = (u8)(a1);
-    v1 = (int)((int)(a0->f_8) + (int)(a0->f_0));
+    v3 = (int)((int)(a0->f_8) + (int)(a0->f_0));
     a0->f_8 = (u32)((int)(a3) + (int)(a0->f_8));
     FIELD(u16, v0, 2) = (u16)(a2);
-    return (void*)(v1);
+    return (void*)(v3);
 }
 
 struct unk_00a88558_gm1910;

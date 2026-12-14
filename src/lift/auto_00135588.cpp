@@ -24,7 +24,7 @@ extern char g_00136240_1[];
 int fn_00136240(unk_00136240_a0* a0, unk_00136240_a1* a1, void* a2) {
     int t1;
     int t2;
-    int v0;
+    int v1;
     fn_0013ab18((void*)(a1));
     a1->f_18 = (void*)(g_00136240_0);
     a1->f_1c = (void*)(g_00136240_1);
@@ -32,11 +32,11 @@ int fn_00136240(unk_00136240_a0* a0, unk_00136240_a1* a1, void* a2) {
     if ((int)((u32)(t1) & 0xff) == (int)(0)) {
         a0->f_15130 = (u32)((int)(a0->f_15130) + (int)(a1->f_10));
         t2 = fn_0013b2f0((void*)(a1));
-        v0 = (int)(0);
+        v1 = (int)(0);
     } else {
-        v0 = (int)(1);
+        v1 = (int)(1);
     }
-    return (int)(v0);
+    return (int)(v1);
 }
 
 }

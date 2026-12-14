@@ -6,6 +6,19 @@ extern "C" {
 
 void fn_00e54c78(void*, u16, int);
 
+struct unk_00e61aa4_a0 {
+    char pad_0[32];
+    u32 f_20;
+};
+struct unk_00e61aa4_a2 {
+    u32 f_0;
+    u32 f_4;
+};
+void fn_00e61aa4(unk_00e61aa4_a0* a0, int a1, unk_00e61aa4_a2* a2) {
+    a2->f_4 = (u32)(a0->f_20);
+    a2->f_0 = (u32)((u32)(a2->f_4) << 3);
+}
+
 struct unk_00e61acc_a0 {
     char pad_0[40];
     u32 f_28;

@@ -670,8 +670,10 @@ struct unk_008f8df0_a0 {
 };
 u8 fn_008f8df0(unk_008f8df0_a0* a0, int a1, int a2, int a3, int a4) {
     int t0;
+    unk_008f8df0_a0_140* v0;
     a0->f_140->f_80 = (u32)(a1);
-    a0->f_140->f_8c = (u8)(a4);
+    v0 = (unk_008f8df0_a0_140*)(a0->f_140);
+    v0->f_8c = (u8)(a4);
     t0 = stub_008f8d70_2((void*)(a0), (int)(11));
     return (u8)((u8)t0);
 }
@@ -689,8 +691,10 @@ struct unk_008f8e28_a0 {
 };
 u8 fn_008f8e28(unk_008f8e28_a0* a0, int a1, int a2, int a3, int a4) {
     int t0;
+    unk_008f8e28_a0_13c* v0;
     a0->f_13c->f_80 = (u32)(a1);
-    a0->f_13c->f_8c = (u8)(a4);
+    v0 = (unk_008f8e28_a0_13c*)(a0->f_13c);
+    v0->f_8c = (u8)(a4);
     t0 = stub_008f8d70_2((void*)(a0), (int)(10));
     return (u8)((u8)t0);
 }
@@ -722,8 +726,10 @@ struct unk_008f8e80_a0 {
 };
 u8 fn_008f8e80(unk_008f8e80_a0* a0, int a1, int a2, int a3, int a4) {
     int t0;
+    unk_008f8e80_a0_138* v0;
     a0->f_138->f_80 = (u32)(a1);
-    a0->f_138->f_8c = (u8)(a4);
+    v0 = (unk_008f8e80_a0_138*)(a0->f_138);
+    v0->f_8c = (u8)(a4);
     t0 = stub_008f8d70_2((void*)(a0), (int)(9));
     return (u8)((u8)t0);
 }
@@ -886,8 +892,10 @@ struct unk_008f907c_a0 {
 };
 u8 fn_008f907c(unk_008f907c_a0* a0, int a1, int a2, int a3, int a4) {
     int t0;
+    unk_008f907c_a0_114* v0;
     a0->f_114->f_1c0 = (u32)(a1);
-    a0->f_114->f_3e2 = (u8)(a4);
+    v0 = (unk_008f907c_a0_114*)(a0->f_114);
+    v0->f_3e2 = (u8)(a4);
     t0 = stub_008f8d70_2((void*)(a0), (int)(1));
     return (u8)((u8)t0);
 }

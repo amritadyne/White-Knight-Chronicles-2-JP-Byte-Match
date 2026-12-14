@@ -17,7 +17,9 @@ struct unk_00c5ff8c_a0 {
     unk_00c5ff8c_a0_4* f_4;
 };
 void fn_00c5ff8c(unk_00c5ff8c_a0* a0) {
-    a0->f_4->f_2c = (u8)(1);
+    unk_00c5ff8c_a0_4* v0;
+    v0 = (unk_00c5ff8c_a0_4*)(a0->f_4);
+    v0->f_2c = (u8)(1);
 }
 
 struct unk_00c5ff9c_a0 {

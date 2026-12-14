@@ -180,11 +180,13 @@ int fn_005212d4(unk_005212d4_a0* a0, int a1, unk_005212d4_a2* a2) {
     int t0;
     int t1;
     unk_005212d4_a2_0* v0;
+    void* v1;
     v0 = (unk_005212d4_a2_0*)(a2->f_0);
     t0 = fn_00041b4c_2((void*)(a0));
+    v1 = (void*)((&a0->f_8));
     v0->f_b0 = (u8)((u32)(-__builtin_abs((int)(t0))) >> 31);
     if ((int)(a1) > (int)(1)) {
-        t1 = fn_00041b4c_2((void*)((&a0->f_8)));
+        t1 = fn_00041b4c_2((void*)(v1));
         v0->f_b1 = (u8)((u32)(-__builtin_abs((int)(t1))) >> 31);
     }
     return (int)(0);

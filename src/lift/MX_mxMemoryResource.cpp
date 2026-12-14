@@ -17,6 +17,26 @@ void fn_0105af08(void*, int);
 void fn_0105af28(void*);
 void fn_0105b1c8(void);
 
+struct unk_00b78c14_gd7c;
+struct unk_00b78c14_gd7c {
+    char pad_0[24];
+    u64 f_18;
+    u8 f_20;
+};
+struct unk_00b78c14_a1 {
+    u64 f_0;
+};
+struct unk_00b78c14_a2 {
+    u8 f_0;
+};
+extern unk_00b78c14_gd7c g_00b78c14_0;
+void fn_00b78c14(int a0, unk_00b78c14_a1* a1, unk_00b78c14_a2* a2) {
+    u64 v0;
+    v0 = (u64)((&g_00b78c14_0)->f_18);
+    a2->f_0 = (u8)((&g_00b78c14_0)->f_20);
+    a1->f_0 = (u64)(v0);
+}
+
 struct unk_00b78c4c_a0_5c;
 struct unk_00b78c4c_a0_5c {
     char pad_0[80];

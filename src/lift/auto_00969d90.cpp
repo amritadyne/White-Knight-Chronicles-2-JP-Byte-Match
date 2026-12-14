@@ -27,6 +27,7 @@ int fn_00969d90(unk_00969d90_a0* a0, void* a1) {
     void* t3;
     int v11;
     void* v12;
+    void* v13;
     a0->f_448 = (void*)(a1);
     if ((int)(a1) != (int)(0)) {
         fn_00bcccb0((void*)((&a0->f_404)), (void*)(g_00969d90_0));
@@ -34,7 +35,7 @@ int fn_00969d90(unk_00969d90_a0* a0, void* a1) {
         t2 = fn_00bccca0((void*)((&a0->f_404)), (void*)(t1));
         v11 = (int)(0);
         v12 = (void*)((&a0->f_4));
-        while ((FIELD(u32, v12, 8) = (u32)(0), FIELD(void*, v12, 0) = (void*)((&a0->f_404)), t3 = fn_00bccc50((void*)((&a0->f_404)), (int)(32), (int)(3)), FIELD(u32, v12, 4) = (u32)(t3), (int)(t3) != (int)(0))) {
+        while ((FIELD(u32, v12, 8) = (u32)(0), v13 = (void*)((&a0->f_404)), FIELD(void*, v12, 0) = (void*)((&a0->f_404)), t3 = fn_00bccc50((void*)(v13), (int)(32), (int)(3)), FIELD(u32, v12, 4) = (u32)(t3), (int)(t3) != (int)(0))) {
             stub_00969ba4((void*)(t3));
             if ((int)(v11) == (int)(63)) {
                 return (int)(1);

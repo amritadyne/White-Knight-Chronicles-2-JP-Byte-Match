@@ -85,6 +85,41 @@ void fn_006b08e4(int a0, unk_006b08e4_a1* a1, int a2) {
     stub_006ad3d8((int)(a0));
 }
 
+struct unk_006b0b3c_a0_270;
+struct unk_006b0b3c_a0_270 {
+    char pad_0[136];
+    u32 f_88;
+    char pad_8c[14];
+    u8 f_9a;
+    u8 f_9b;
+};
+struct unk_006b0b3c_a0 {
+    char pad_0[624];
+    unk_006b0b3c_a0_270* f_270;
+    char pad_274[372];
+    u8 f_3e8;
+    char pad_3e9[13527];
+    u32 f_38c0;
+    char pad_38c4[184];
+    u32 f_397c;
+};
+int fn_006b0b3c(unk_006b0b3c_a0* a0, int a1, void* a2, int a3, int a4) {
+    void* t0;
+    u32 v0;
+    void* v1;
+    unk_006b0b3c_a0_270* v2;
+    v0 = (u32)(a0->f_38c0);
+    a0->f_270->f_88 = (u32)(a1);
+    v1 = (void*)((&a0->f_3e8));
+    v2 = (unk_006b0b3c_a0_270*)(a0->f_270);
+    v2->f_9b = (u8)(a3);
+    a0->f_397c = (u32)(14);
+    v2->f_9a = (u8)(a4);
+    t0 = fn_00043548((void*)(v1), (int)((int)v0));
+    stub_006b05fc((void*)(a0), (void*)(t0), (void*)(a2), (int)(0));
+    return (int)(1);
+}
+
 struct unk_006b0c34_a0 {
     char pad_0[1000];
     u8 f_3e8;

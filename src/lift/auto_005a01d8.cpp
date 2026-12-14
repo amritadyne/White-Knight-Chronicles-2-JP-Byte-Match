@@ -245,10 +245,12 @@ struct unk_005a1b4c_a0 {
     unk_005a1b4c_a0_0* f_0;
 };
 void fn_005a1b4c(unk_005a1b4c_a0* a0, int a1) {
+    unk_005a1b4c_a0_0* v0;
     if ((int)(a0->f_0->f_0) != (int)(0)) {
         return;
     }
-    a0->f_0->f_14 = (u8)(a1);
+    v0 = (unk_005a1b4c_a0_0*)(a0->f_0);
+    v0->f_14 = (u8)(a1);
 }
 
 struct unk_005a1b64_a0_0;

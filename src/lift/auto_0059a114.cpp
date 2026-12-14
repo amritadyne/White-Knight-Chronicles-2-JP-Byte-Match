@@ -83,10 +83,12 @@ struct unk_0059a1f4_a0 {
     unk_0059a1f4_a0_0* f_0;
 };
 void fn_0059a1f4(unk_0059a1f4_a0* a0, int a1) {
+    unk_0059a1f4_a0_0* v0;
     if ((int)(a0->f_0->f_0) != (int)(0)) {
         return;
     }
-    a0->f_0->f_15 = (u8)(a1);
+    v0 = (unk_0059a1f4_a0_0*)(a0->f_0);
+    v0->f_15 = (u8)(a1);
 }
 
 struct unk_0059a314_l;

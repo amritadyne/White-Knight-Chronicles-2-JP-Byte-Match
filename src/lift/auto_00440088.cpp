@@ -123,17 +123,19 @@ int fn_00440a20(void) {
     int t0;
     int t1;
     unk_00440a20_gmb00_4* v0;
-    int v3;
+    unk_00440a20_gmb00_4* v1;
+    int v4;
     v0 = (unk_00440a20_gmb00_4*)((&g_00440a20_0)->f_4);
     t0 = stub_0043ffbc((void*)(v0));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         t1 = stub_004405c0((void*)(v0), (u32)(v0->f_c), (u32)(v0->f_8));
-        (&g_00440a20_0)->f_4->f_28 = (u8)(1);
-        v3 = (int)(1);
+        v1 = (unk_00440a20_gmb00_4*)((&g_00440a20_0)->f_4);
+        v1->f_28 = (u8)(1);
+        v4 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v4 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v4);
 }
 
 struct unk_00441100_a0 {

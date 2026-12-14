@@ -158,10 +158,12 @@ struct unk_003d60a0_a0 {
     unk_003d60a0_a0_8* f_8;
 };
 void fn_003d60a0(unk_003d60a0_a0* a0, int a1) {
+    unk_003d60a0_a0_8* v0;
     if ((int)(a0->f_8) == (int)(0)) {
         return;
     }
-    a0->f_8->f_1a3e = (u8)(a1);
+    v0 = (unk_003d60a0_a0_8*)(a0->f_8);
+    v0->f_1a3e = (u8)(a1);
 }
 
 struct unk_003d60b8_a0_8;

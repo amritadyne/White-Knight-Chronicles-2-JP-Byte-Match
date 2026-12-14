@@ -51,10 +51,12 @@ struct unk_008400c0_a0 {
 };
 u8 fn_008400c0(unk_008400c0_a0* a0, void* a1, u32 a2, int a3) {
     int t0;
+    unk_008400c0_a0_1150* v1;
     a0->f_12a8 = (u32)(a0->f_12a4);
     a0->f_12a4 = (u32)(7);
     if ((int)((int)(signed char)(a3)) >= (int)(0)) {
-        a0->f_1150->f_5c0 = (u8)(a3);
+        v1 = (unk_008400c0_a0_1150*)(a0->f_1150);
+        v1->f_5c0 = (u8)(a3);
     }
     t0 = stub_0083feb8((void*)(a0), (int)((int)a0->f_10f4), (void*)(a1), (int)((int)a2));
     return (u8)((u8)t0);

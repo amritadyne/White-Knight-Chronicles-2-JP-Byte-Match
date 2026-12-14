@@ -368,7 +368,9 @@ struct unk_006ac460_a0 {
     u32 f_298;
 };
 void fn_006ac460(unk_006ac460_a0* a0, int a1) {
-    FIELD(u8, (int)(a0->f_298) + 65536, -25744) = (u8)(a1);
+    void* v0;
+    v0 = (void*)((int)(a0->f_298) + 65536);
+    FIELD(u8, v0, -25744) = (u8)(a1);
 }
 
 struct unk_006ac520_a0 {
@@ -376,7 +378,9 @@ struct unk_006ac520_a0 {
     u32 f_290;
 };
 void fn_006ac520(unk_006ac520_a0* a0, int a1) {
-    FIELD(u8, (int)(a0->f_290) + 65536, -22226) = (u8)(a1);
+    void* v0;
+    v0 = (void*)((int)(a0->f_290) + 65536);
+    FIELD(u8, v0, -22226) = (u8)(a1);
 }
 
 struct unk_006ac530_a0 {
@@ -392,7 +396,9 @@ struct unk_006ac540_a0 {
     u32 f_290;
 };
 void fn_006ac540(unk_006ac540_a0* a0, int a1) {
-    FIELD(u8, (int)(a0->f_290) + 65536, -22225) = (u8)(a1);
+    void* v0;
+    v0 = (void*)((int)(a0->f_290) + 65536);
+    FIELD(u8, v0, -22225) = (u8)(a1);
 }
 
 struct unk_006ac550_a0 {
@@ -408,7 +414,9 @@ struct unk_006ac560_a0 {
     u32 f_290;
 };
 void fn_006ac560(unk_006ac560_a0* a0, int a1) {
-    FIELD(u8, (int)(a0->f_290) + 65536, -22224) = (u8)(a1);
+    void* v0;
+    v0 = (void*)((int)(a0->f_290) + 65536);
+    FIELD(u8, v0, -22224) = (u8)(a1);
 }
 
 struct unk_006ac570_a0 {
@@ -424,7 +432,9 @@ struct unk_006ac580_a0 {
     u32 f_290;
 };
 void fn_006ac580(unk_006ac580_a0* a0, int a1) {
-    FIELD(u8, (int)(a0->f_290) + 65536, -19662) = (u8)(a1);
+    void* v0;
+    v0 = (void*)((int)(a0->f_290) + 65536);
+    FIELD(u8, v0, -19662) = (u8)(a1);
 }
 
 struct unk_006ac590_a0 {
@@ -432,7 +442,9 @@ struct unk_006ac590_a0 {
     u32 f_290;
 };
 void fn_006ac590(unk_006ac590_a0* a0, int a1) {
-    FIELD(u8, (int)(a0->f_290) + 65536, -19658) = (u8)(a1);
+    void* v0;
+    v0 = (void*)((int)(a0->f_290) + 65536);
+    FIELD(u8, v0, -19658) = (u8)(a1);
 }
 
 struct unk_006ac6d8_a0 {
@@ -440,7 +452,9 @@ struct unk_006ac6d8_a0 {
     u32 f_290;
 };
 void fn_006ac6d8(unk_006ac6d8_a0* a0, int a1) {
-    FIELD(u8, (int)(a0->f_290) + 65536, -19661) = (u8)(a1);
+    void* v0;
+    v0 = (void*)((int)(a0->f_290) + 65536);
+    FIELD(u8, v0, -19661) = (u8)(a1);
 }
 
 struct unk_006ac6e8_a0 {

@@ -57,17 +57,19 @@ int fn_0049de58(void) {
     int t0;
     int t1;
     unk_0049de58_gm6a0_0* v0;
-    int v3;
+    unk_0049de58_gm6a0_0* v1;
+    int v4;
     v0 = (unk_0049de58_gm6a0_0*)((&g_0049de58_0)->f_0);
     t0 = stub_0049d30c((void*)(v0));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         t1 = stub_0049d530((void*)(v0));
-        (&g_0049de58_0)->f_0->f_1041 = (u8)(0);
-        v3 = (int)(1);
+        v1 = (unk_0049de58_gm6a0_0*)((&g_0049de58_0)->f_0);
+        v1->f_1041 = (u8)(0);
+        v4 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v4 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v4);
 }
 
 struct unk_0049ded8_gm6a0;
@@ -127,32 +129,32 @@ struct unk_0049df98_gm6a0_0 {
 };
 extern unk_0049df98_gm6a0 g_0049df98_0;
 int fn_0049df98(void) {
-    int v1;
-    int v3;
-    int v6;
-    int v10;
+    int v2;
+    int v5;
+    int v9;
+    int v13;
     if ((int)((&g_0049df98_0)->f_0->f_1040) != (int)(0)) {
         if ((int)((&g_0049df98_0)->f_0->f_60) != (int)(0)) {
             if ((int)((&g_0049df98_0)->f_0->f_64) != (int)(0)) {
                 if ((u32)((&g_0049df98_0)->f_0->f_64) > (u32)(FIELD(u32, (&(&g_0049df98_0)->f_0->f_68), 0))) {
                     FIELD(u32, (&(&g_0049df98_0)->f_0->f_68), 0) = (u32)(FIELD(u32, (&(&g_0049df98_0)->f_0->f_68), 0) + 1);
-                    v1 = (int)(1);
+                    v2 = (int)(1);
                 } else {
-                    v1 = (int)(0);
+                    v2 = (int)(0);
                 }
-                v3 = (int)(v1);
+                v5 = (int)(v2);
             } else {
-                v3 = (int)(0);
+                v5 = (int)(0);
             }
-            v6 = (int)(v3);
+            v9 = (int)(v5);
         } else {
-            v6 = (int)(0);
+            v9 = (int)(0);
         }
-        v10 = (int)(v6);
+        v13 = (int)(v9);
     } else {
-        v10 = (int)(0);
+        v13 = (int)(0);
     }
-    return (int)(v10);
+    return (int)(v13);
 }
 
 struct unk_0049e290_a0 {
@@ -390,15 +392,17 @@ struct unk_004a11c0_gm6a0_0 {
 extern unk_004a11c0_gm6a0 g_004a11c0_0;
 int fn_004a11c0(void) {
     int t0;
-    int v3;
+    unk_004a11c0_gm6a0_0* v0;
+    int v4;
     if ((int)((&g_004a11c0_0)->f_0->f_50) != (int)(0)) {
         t0 = stub_004a0e3c((void*)((&g_004a11c0_0)->f_0), (u32)((&g_004a11c0_0)->f_0->f_5c), (u32)((&g_004a11c0_0)->f_0->f_58));
-        (&g_004a11c0_0)->f_0->f_103a = (u8)(0);
-        v3 = (int)(1);
+        v0 = (unk_004a11c0_gm6a0_0*)((&g_004a11c0_0)->f_0);
+        v0->f_103a = (u8)(0);
+        v4 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v4 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v4);
 }
 
 struct unk_004a1220_gm6a0;
@@ -418,15 +422,17 @@ struct unk_004a1220_gm6a0_0 {
 extern unk_004a1220_gm6a0 g_004a1220_0;
 int fn_004a1220(void) {
     int t0;
-    int v3;
+    unk_004a1220_gm6a0_0* v0;
+    int v4;
     if ((int)((&g_004a1220_0)->f_0->f_40) != (int)(0)) {
         t0 = stub_004a0e3c((void*)((&g_004a1220_0)->f_0), (u32)((&g_004a1220_0)->f_0->f_4c), (u32)((&g_004a1220_0)->f_0->f_48));
-        (&g_004a1220_0)->f_0->f_103a = (u8)(0);
-        v3 = (int)(1);
+        v0 = (unk_004a1220_gm6a0_0*)((&g_004a1220_0)->f_0);
+        v0->f_103a = (u8)(0);
+        v4 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v4 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v4);
 }
 
 struct unk_004a14ac_gm6a0;
@@ -446,15 +452,17 @@ struct unk_004a14ac_gm6a0_0 {
 extern unk_004a14ac_gm6a0 g_004a14ac_0;
 int fn_004a14ac(void) {
     int t0;
-    int v3;
+    unk_004a14ac_gm6a0_0* v0;
+    int v4;
     if ((int)((&g_004a14ac_0)->f_0->f_30) != (int)(0)) {
         t0 = stub_004a1280((void*)((&g_004a14ac_0)->f_0), (u32)((&g_004a14ac_0)->f_0->f_3c), (u32)((&g_004a14ac_0)->f_0->f_38));
-        (&g_004a14ac_0)->f_0->f_103a = (u8)(0);
-        v3 = (int)(1);
+        v0 = (unk_004a14ac_gm6a0_0*)((&g_004a14ac_0)->f_0);
+        v0->f_103a = (u8)(0);
+        v4 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v4 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v4);
 }
 
 struct unk_004a150c_gm6a0;
@@ -474,15 +482,17 @@ struct unk_004a150c_gm6a0_0 {
 extern unk_004a150c_gm6a0 g_004a150c_0;
 int fn_004a150c(void) {
     int t0;
-    int v3;
+    unk_004a150c_gm6a0_0* v0;
+    int v4;
     if ((int)((&g_004a150c_0)->f_0->f_20) != (int)(0)) {
         t0 = stub_004a1280((void*)((&g_004a150c_0)->f_0), (u32)((&g_004a150c_0)->f_0->f_2c), (u32)((&g_004a150c_0)->f_0->f_28));
-        (&g_004a150c_0)->f_0->f_103a = (u8)(0);
-        v3 = (int)(1);
+        v0 = (unk_004a150c_gm6a0_0*)((&g_004a150c_0)->f_0);
+        v0->f_103a = (u8)(0);
+        v4 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v4 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v4);
 }
 
 struct unk_004a1840_gm6a0;
@@ -502,17 +512,19 @@ int fn_004a1840(void) {
     int t0;
     int t1;
     unk_004a1840_gm6a0_0* v0;
-    int v3;
+    unk_004a1840_gm6a0_0* v1;
+    int v4;
     v0 = (unk_004a1840_gm6a0_0*)((&g_004a1840_0)->f_0);
     t0 = stub_0049d30c((void*)(v0));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         t1 = stub_004a156c((void*)(v0), (u32)(v0->f_1c), (u32)(v0->f_18));
-        (&g_004a1840_0)->f_0->f_103a = (u8)(0);
-        v3 = (int)(1);
+        v1 = (unk_004a1840_gm6a0_0*)((&g_004a1840_0)->f_0);
+        v1->f_103a = (u8)(0);
+        v4 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v4 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v4);
 }
 
 struct unk_004a18b0_gm6a0;
@@ -532,17 +544,19 @@ int fn_004a18b0(void) {
     int t0;
     int t1;
     unk_004a18b0_gm6a0_0* v0;
-    int v3;
+    unk_004a18b0_gm6a0_0* v1;
+    int v4;
     v0 = (unk_004a18b0_gm6a0_0*)((&g_004a18b0_0)->f_0);
     t0 = stub_0049d30c((void*)(v0));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         t1 = stub_004a156c((void*)(v0), (u32)(v0->f_c), (u32)(v0->f_8));
-        (&g_004a18b0_0)->f_0->f_103a = (u8)(0);
-        v3 = (int)(1);
+        v1 = (unk_004a18b0_gm6a0_0*)((&g_004a18b0_0)->f_0);
+        v1->f_103a = (u8)(0);
+        v4 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v4 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v4);
 }
 
 }

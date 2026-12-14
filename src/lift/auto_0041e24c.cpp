@@ -15,10 +15,12 @@ struct unk_0041e478_a0 {
     unk_0041e478_a0_4* f_4;
 };
 void fn_0041e478(unk_0041e478_a0* a0, int a1) {
+    unk_0041e478_a0_4* v0;
     if ((int)(a0->f_4) == (int)(0)) {
         return;
     }
-    a0->f_4->f_24 = (u8)(a1);
+    v0 = (unk_0041e478_a0_4*)(a0->f_4);
+    v0->f_24 = (u8)(a1);
 }
 
 struct unk_0041e490_a0_4;
@@ -31,10 +33,12 @@ struct unk_0041e490_a0 {
     unk_0041e490_a0_4* f_4;
 };
 void fn_0041e490(unk_0041e490_a0* a0, int a1) {
+    unk_0041e490_a0_4* v0;
     if ((int)(a0->f_4) == (int)(0)) {
         return;
     }
-    a0->f_4->f_25 = (u8)(a1);
+    v0 = (unk_0041e490_a0_4*)(a0->f_4);
+    v0->f_25 = (u8)(a1);
 }
 
 struct unk_0041e4a8_a0_4;
@@ -47,10 +51,12 @@ struct unk_0041e4a8_a0 {
     unk_0041e4a8_a0_4* f_4;
 };
 void fn_0041e4a8(unk_0041e4a8_a0* a0, int a1) {
+    unk_0041e4a8_a0_4* v0;
     if ((int)(a0->f_4) == (int)(0)) {
         return;
     }
-    a0->f_4->f_21 = (u8)(a1);
+    v0 = (unk_0041e4a8_a0_4*)(a0->f_4);
+    v0->f_21 = (u8)(a1);
 }
 
 struct unk_0041e4c0_a0_4;
@@ -63,10 +69,12 @@ struct unk_0041e4c0_a0 {
     unk_0041e4c0_a0_4* f_4;
 };
 void fn_0041e4c0(unk_0041e4c0_a0* a0, int a1) {
+    unk_0041e4c0_a0_4* v0;
     if ((int)(a0->f_4) == (int)(0)) {
         return;
     }
-    a0->f_4->f_22 = (u8)(a1);
+    v0 = (unk_0041e4c0_a0_4*)(a0->f_4);
+    v0->f_22 = (u8)(a1);
 }
 
 struct unk_0041e4d8_a0_4;
@@ -79,10 +87,12 @@ struct unk_0041e4d8_a0 {
     unk_0041e4d8_a0_4* f_4;
 };
 void fn_0041e4d8(unk_0041e4d8_a0* a0, int a1) {
+    unk_0041e4d8_a0_4* v0;
     if ((int)(a0->f_4) == (int)(0)) {
         return;
     }
-    a0->f_4->f_23 = (u8)(a1);
+    v0 = (unk_0041e4d8_a0_4*)(a0->f_4);
+    v0->f_23 = (u8)(a1);
 }
 
 struct unk_0041e5d0_a0_4;
@@ -95,10 +105,12 @@ struct unk_0041e5d0_a0 {
     unk_0041e5d0_a0_4* f_4;
 };
 void fn_0041e5d0(unk_0041e5d0_a0* a0, int a1) {
+    unk_0041e5d0_a0_4* v0;
     if ((int)(a0->f_4) == (int)(0)) {
         return;
     }
-    a0->f_4->f_46 = (u8)(a1);
+    v0 = (unk_0041e5d0_a0_4*)(a0->f_4);
+    v0->f_46 = (u8)(a1);
 }
 
 struct unk_0041e5e8_a0_4;
@@ -111,10 +123,12 @@ struct unk_0041e5e8_a0 {
     unk_0041e5e8_a0_4* f_4;
 };
 void fn_0041e5e8(unk_0041e5e8_a0* a0, int a1) {
+    unk_0041e5e8_a0_4* v0;
     if ((int)(a0->f_4) == (int)(0)) {
         return;
     }
-    a0->f_4->f_47 = (u8)((u32)(10 - (int)(a1)) & (u32)((int)(~((u32)((int)(signed char)(10 - (int)(a1))) | (u32)((int)(signed char)(10 - (int)(a1))))) >> 31));
+    v0 = (unk_0041e5e8_a0_4*)(a0->f_4);
+    v0->f_47 = (u8)((u32)(10 - (int)(a1)) & (u32)((int)(~((u32)((int)(signed char)(10 - (int)(a1))) | (u32)((int)(signed char)(10 - (int)(a1))))) >> 31));
 }
 
 }

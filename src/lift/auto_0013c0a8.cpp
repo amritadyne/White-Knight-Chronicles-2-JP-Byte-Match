@@ -146,7 +146,9 @@ struct unk_0013c53c_gm6324_0 {
 };
 extern unk_0013c53c_gm6324 g_0013c53c_0;
 void fn_0013c53c(void) {
-    FIELD(u8, (int)((&g_0013c53c_0)->f_0->f_80) + 851968, -420) = (u8)(1);
+    void* v0;
+    v0 = (void*)((int)((&g_0013c53c_0)->f_0->f_80) + 851968);
+    FIELD(u8, v0, -420) = (u8)(1);
 }
 
 struct unk_0013c558_gm6324;

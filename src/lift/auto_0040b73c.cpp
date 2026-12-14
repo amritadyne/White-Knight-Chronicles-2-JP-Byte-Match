@@ -189,10 +189,12 @@ struct unk_0040bb80_a0 {
     unk_0040bb80_a0_4* f_4;
 };
 void fn_0040bb80(unk_0040bb80_a0* a0, int a1) {
+    unk_0040bb80_a0_4* v0;
     if ((int)(a0->f_4) == (int)(0)) {
         return;
     }
-    a0->f_4->f_a30 = (u8)(a1);
+    v0 = (unk_0040bb80_a0_4*)(a0->f_4);
+    v0->f_a30 = (u8)(a1);
 }
 
 struct unk_0040bb98_a0_4;

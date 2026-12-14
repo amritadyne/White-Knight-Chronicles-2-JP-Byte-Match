@@ -52,10 +52,12 @@ struct unk_0041fed0_a0 {
     unk_0041fed0_a0_8* f_8;
 };
 void fn_0041fed0(unk_0041fed0_a0* a0, int a1) {
+    unk_0041fed0_a0_8* v0;
     if ((int)(a0->f_8) == (int)(0)) {
         return;
     }
-    a0->f_8->f_14 = (u8)(a1);
+    v0 = (unk_0041fed0_a0_8*)(a0->f_8);
+    v0->f_14 = (u8)(a1);
 }
 
 struct unk_0041fee8_a0_8;

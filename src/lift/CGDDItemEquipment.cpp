@@ -16,7 +16,9 @@ struct unk_003e2e44_a0 {
     u32 f_8;
 };
 int fn_003e2e44(unk_003e2e44_a0* a0) {
-    a0->f_4->f_0 = (u8)(0);
+    unk_003e2e44_a0_4* v0;
+    v0 = (unk_003e2e44_a0_4*)(a0->f_4);
+    v0->f_0 = (u8)(0);
     fn_00bc2f30((u32)(a0->f_8), (int)(0), (int)(96));
     return (int)(1);
 }

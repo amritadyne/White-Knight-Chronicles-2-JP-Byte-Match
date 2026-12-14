@@ -37,9 +37,9 @@ extern unk_0048f6f4_gm770 g_0048f6f4_0;
 int fn_0048f6f4(void* a0) {
     int t0;
     int v0;
-    int v3;
-    int v6;
-    int v9;
+    int v5;
+    int v8;
+    int v11;
     if ((int)((&g_0048f6f4_0)->f_0->f_60) != (int)(0)) {
         if ((int)((&g_0048f6f4_0)->f_0->f_58) != (int)(0)) {
             if ((int)((&g_0048f6f4_0)->f_0->f_48) != (int)(0)) {
@@ -47,19 +47,19 @@ int fn_0048f6f4(void* a0) {
                 v0 = (int)((int)((u32)((&g_0048f6f4_0)->f_0->f_5c) << 3) + (int)((&g_0048f6f4_0)->f_0->f_60));
                 (&g_0048f6f4_0)->f_0->f_5c = (u32)((&g_0048f6f4_0)->f_0->f_5c + 1);
                 FIELD(u32, v0, 0) = (u32)(t0);
-                v3 = (int)(1);
+                v5 = (int)(1);
             } else {
-                v3 = (int)(0);
+                v5 = (int)(0);
             }
-            v6 = (int)(v3);
+            v8 = (int)(v5);
         } else {
-            v6 = (int)(0);
+            v8 = (int)(0);
         }
-        v9 = (int)(v6);
+        v11 = (int)(v8);
     } else {
-        v9 = (int)(0);
+        v11 = (int)(0);
     }
-    return (int)(v9);
+    return (int)(v11);
 }
 
 struct unk_0048f99c_gm770;
@@ -78,9 +78,9 @@ extern unk_0048f99c_gm770 g_0048f99c_0;
 int fn_0048f99c(void* a0) {
     int t0;
     int v0;
-    int v3;
-    int v6;
-    int v9;
+    int v5;
+    int v8;
+    int v11;
     if ((int)((&g_0048f99c_0)->f_0->f_54) != (int)(0)) {
         if ((int)((&g_0048f99c_0)->f_0->f_4c) != (int)(0)) {
             if ((int)((&g_0048f99c_0)->f_0->f_48) != (int)(0)) {
@@ -88,19 +88,19 @@ int fn_0048f99c(void* a0) {
                 v0 = (int)((int)((u32)((&g_0048f99c_0)->f_0->f_50) << 2) + (int)((&g_0048f99c_0)->f_0->f_54));
                 (&g_0048f99c_0)->f_0->f_50 = (u32)((&g_0048f99c_0)->f_0->f_50 + 1);
                 FIELD(u32, v0, 0) = (u32)(t0);
-                v3 = (int)(1);
+                v5 = (int)(1);
             } else {
-                v3 = (int)(0);
+                v5 = (int)(0);
             }
-            v6 = (int)(v3);
+            v8 = (int)(v5);
         } else {
-            v6 = (int)(0);
+            v8 = (int)(0);
         }
-        v9 = (int)(v6);
+        v11 = (int)(v8);
     } else {
-        v9 = (int)(0);
+        v11 = (int)(0);
     }
-    return (int)(v9);
+    return (int)(v11);
 }
 
 struct unk_00490fd0_a0 {
@@ -213,26 +213,28 @@ struct unk_00491bb0_gm770_0 {
 };
 extern unk_00491bb0_gm770 g_00491bb0_0;
 int fn_00491bb0(void) {
-    int v1;
-    int v3;
+    unk_00491bb0_gm770_0* v0;
+    int v2;
     int v5;
+    int v8;
     if ((int)((&g_00491bb0_0)->f_0->f_14) != (int)(0)) {
         if ((int)((&g_00491bb0_0)->f_0->f_c) != (int)(0)) {
             if ((int)((&g_00491bb0_0)->f_0->f_8) != (int)(0)) {
-                (&g_00491bb0_0)->f_0->f_4 = (u8)(1);
-                v1 = (int)(1);
+                v0 = (unk_00491bb0_gm770_0*)((&g_00491bb0_0)->f_0);
+                v0->f_4 = (u8)(1);
+                v2 = (int)(1);
             } else {
-                v1 = (int)(0);
+                v2 = (int)(0);
             }
-            v3 = (int)(v1);
+            v5 = (int)(v2);
         } else {
-            v3 = (int)(0);
+            v5 = (int)(0);
         }
-        v5 = (int)(v3);
+        v8 = (int)(v5);
     } else {
-        v5 = (int)(0);
+        v8 = (int)(0);
     }
-    return (int)(v5);
+    return (int)(v8);
 }
 
 }

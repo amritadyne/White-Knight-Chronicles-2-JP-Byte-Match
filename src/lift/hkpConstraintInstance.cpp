@@ -75,11 +75,13 @@ struct unk_00dea300_a0 {
     unk_00dea300_a0_30* f_30;
 };
 void fn_00dea300(unk_00dea300_a0* a0, int a1) {
+    unk_00dea300_a0_30* v0;
     a0->f_1c = (u8)(a1);
     if ((int)(a0->f_30) == (int)(0)) {
         return;
     }
-    a0->f_30->f_13 = (u8)(a1);
+    v0 = (unk_00dea300_a0_30*)(a0->f_30);
+    v0->f_13 = (u8)(a1);
 }
 
 struct unk_00dea4c8_a0 {

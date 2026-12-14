@@ -410,4 +410,21 @@ void fn_0003a224(int a0) {
     stub_0003a198_2((int)(a0));
 }
 
+struct unk_0003a618_a0 {
+    u8 f_0;
+    char pad_1[3];
+    u32 f_4;
+};
+struct unk_0003a618_a1 {
+    u8 f_0;
+    char pad_1[3];
+    u32 f_4;
+};
+void fn_0003a618(unk_0003a618_a0* a0, unk_0003a618_a1* a1) {
+    u8 v0;
+    v0 = (u8)(a1->f_0);
+    a0->f_4 = (u32)(a1->f_4);
+    a0->f_0 = (u8)(v0);
+}
+
 }

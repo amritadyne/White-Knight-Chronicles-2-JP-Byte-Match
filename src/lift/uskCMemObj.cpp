@@ -29,10 +29,12 @@ struct unk_00081f1c_a0 {
     unk_00081f1c_a0_4* f_4;
 };
 void fn_00081f1c(unk_00081f1c_a0* a0) {
+    unk_00081f1c_a0_4* v0;
     if ((int)(a0->f_4) == (int)(0)) {
         return;
     }
-    a0->f_4->f_0 = (void*)(a0);
+    v0 = (unk_00081f1c_a0_4*)(a0->f_4);
+    v0->f_0 = (void*)(a0);
 }
 
 void fn_00081f40(int a0) {

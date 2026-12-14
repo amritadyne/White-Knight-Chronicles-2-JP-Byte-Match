@@ -19,8 +19,12 @@ struct unk_00389cfc_a0 {
     unk_00389cfc_a0_8* f_8;
 };
 int fn_00389cfc(unk_00389cfc_a0* a0) {
-    a0->f_4->f_0 = (u8)(0);
-    a0->f_8->f_0 = (u8)(0);
+    unk_00389cfc_a0_4* v0;
+    unk_00389cfc_a0_8* v1;
+    v0 = (unk_00389cfc_a0_4*)(a0->f_4);
+    v0->f_0 = (u8)(0);
+    v1 = (unk_00389cfc_a0_8*)(a0->f_8);
+    v1->f_0 = (u8)(0);
     return (int)(1);
 }
 

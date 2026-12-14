@@ -61,10 +61,12 @@ struct unk_0080dbbc_a0 {
     unk_0080dbbc_a0_1168* f_1168;
 };
 void fn_0080dbbc(unk_0080dbbc_a0* a0, int a1) {
+    unk_0080dbbc_a0_1168* v0;
     if ((int)(a0->f_1168) == (int)(0)) {
         return;
     }
-    a0->f_1168->f_1926 = (u8)(a1);
+    v0 = (unk_0080dbbc_a0_1168*)(a0->f_1168);
+    v0->f_1926 = (u8)(a1);
 }
 
 struct unk_0080dbf4_a0_1168;

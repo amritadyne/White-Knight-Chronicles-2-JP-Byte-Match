@@ -32,8 +32,10 @@ struct unk_002303d0_gm427c_0_2c_0 {
 extern unk_002303d0_gm427c g_002303d0_0;
 int fn_002303d0(int a0) {
     int t0;
+    unk_002303d0_gm427c_0_2c_0* v1;
     t0 = fn_00041b4c((int)(a0));
-    (&g_002303d0_0)->f_0->f_2c->f_0->f_63 = (u8)(t0);
+    v1 = (unk_002303d0_gm427c_0_2c_0*)((&g_002303d0_0)->f_0->f_2c->f_0);
+    v1->f_63 = (u8)(t0);
     return (int)(0);
 }
 
@@ -258,13 +260,15 @@ extern unk_002307a8_gm427c g_002307a8_0;
 int fn_002307a8(void* a0, int a1) {
     int t0;
     int v0;
+    unk_002307a8_gm427c_0_2c_0* v3;
     if ((int)(a1) > (int)(0)) {
         t0 = fn_00041b4c_2((void*)(a0));
         v0 = (int)((u32)(-__builtin_abs((int)(t0))) >> 31);
     } else {
         v0 = (int)(1);
     }
-    (&g_002307a8_0)->f_0->f_2c->f_0->f_45 = (u8)(v0);
+    v3 = (unk_002307a8_gm427c_0_2c_0*)((&g_002307a8_0)->f_0->f_2c->f_0);
+    v3->f_45 = (u8)(v0);
     return (int)(0);
 }
 

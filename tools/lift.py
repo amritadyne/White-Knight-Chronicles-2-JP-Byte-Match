@@ -2256,6 +2256,26 @@ class Lifter:
         stale = [] if address_text(target.text) else \
             [(bank, k) for bank in (self.gpr, self.fpr) for k in range(32)
              if bank[k] is not None and reads.search(bank[k].text)]
+        if ALIAS_HOLD and not address_text(target.text) and not target.text.startswith('l.') \
+                and base.ctype != 'frame':
+            # A live value read through another pointer may read the same
+            # memory (C's aliasing rules): GCC reloads it after the store, the
+            # original read it before. Hold it in a variable first; values
+            # read through the same base at other offsets cannot overlap.
+            same = re.compile(r'FIELD\(\w[\w ]*\*?, ' + re.escape(base.text) + r', |'
+                              + re.escape(paren(base)) + r'->')
+            seen = {id(bank[k]) for bank, k in stale}
+            for bank in (self.gpr, self.fpr):
+                for k in range(32):
+                    v = bank[k]
+                    if v is None or id(v) in seen or v is value:
+                        continue
+                    if not re.search(r'->|FIELD\(', v.text) or same.search(v.text):
+                        continue
+                    if not may_alias(ctype, v):
+                        continue
+                    seen.add(id(v))
+                    stale.append((bank, k))
         heldmap = {}
         for bank, k in stale:
             v = bank[k]
@@ -2306,6 +2326,8 @@ class Lifter:
                     parts[n] = heldmap[id(x)]
                 if parts != list(entry):
                     self.cr[crf] = tuple(parts)
+        if id(base) in heldmap:                           # the base itself was read through another pointer
+            target = self.field(ctype, heldmap[id(base)], d)
         self.stmts.append(f'{target.text} = {text};')
         if any(bank[k] is value for bank, k in stale):
             now = copy.copy(value)
@@ -2981,6 +3003,23 @@ class Lifter:
         return decls, sig + ' {\n    ' + '\n    '.join(body) + '\n}', callees
 
 
+ALIAS_HOLD = True
+
+
+def alias_class(t):
+    return {'u32': 'w', 'int': 'w', 'void*': 'p', 'ptr': 'p', 'u16': 'h', 's16': 'h',
+            'float': 'f', 'double': 'd', 'u64': 'q'}.get(t, t)
+
+
+def may_alias(store_type, v):
+    """Whether a store of store_type may change what value v read (GCC's
+    type-based alias analysis): char accesses alias anything, otherwise the
+    types must agree (signedness aside)."""
+    m = re.match(r'\(*FIELD\((\w[\w ]*\**), ', v.text)
+    t = m.group(1) if m else v.ctype
+    if store_type == 'u8' or t in ('u8', 'char'):
+        return True
+    return alias_class(store_type) == alias_class(t)
 WHY = None   # set to a Counter by --why: failure reasons
 GUARDS = True  # landing pads as guard objects (Lifter.cleanup_guard); classgen turns them off
 LAST = None  # the Lifter of the last successful lift()

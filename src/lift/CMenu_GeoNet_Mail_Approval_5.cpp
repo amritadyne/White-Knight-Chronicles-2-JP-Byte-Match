@@ -28,17 +28,19 @@ int fn_004448a4(void) {
     int t0;
     int t1;
     unk_004448a4_gmaec_0* v0;
-    int v3;
+    unk_004448a4_gmaec_0* v1;
+    int v4;
     v0 = (unk_004448a4_gmaec_0*)((&g_004448a4_0)->f_0);
     t0 = stub_00442f2c((void*)(v0));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         t1 = stub_00444330((void*)(v0), (u32)(v0->f_c), (u32)(v0->f_8));
-        (&g_004448a4_0)->f_0->f_4c = (u8)(1);
-        v3 = (int)(1);
+        v1 = (unk_004448a4_gmaec_0*)((&g_004448a4_0)->f_0);
+        v1->f_4c = (u8)(1);
+        v4 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v4 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v4);
 }
 
 struct unk_00444914_gmaec;
@@ -85,17 +87,19 @@ int fn_00444bf0(void) {
     int t0;
     int t1;
     unk_00444bf0_gmaec_0* v0;
-    int v3;
+    unk_00444bf0_gmaec_0* v1;
+    int v4;
     v0 = (unk_00444bf0_gmaec_0*)((&g_00444bf0_0)->f_0);
     t0 = stub_00442f2c((void*)(v0));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         t1 = stub_00443fe0((void*)(v0), (u32)(v0->f_38), (u32)(v0->f_34));
-        (&g_00444bf0_0)->f_0->f_4e = (u8)(1);
-        v3 = (int)(1);
+        v1 = (unk_00444bf0_gmaec_0*)((&g_00444bf0_0)->f_0);
+        v1->f_4e = (u8)(1);
+        v4 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v4 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v4);
 }
 
 struct unk_00444ff0_gmaec;
@@ -146,17 +150,19 @@ int fn_00445084(void) {
     int t0;
     int t1;
     unk_00445084_gmaec_0* v0;
-    int v3;
+    unk_00445084_gmaec_0* v1;
+    int v4;
     v0 = (unk_00445084_gmaec_0*)((&g_00445084_0)->f_0);
     t0 = stub_00442f2c((void*)(v0));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
         t1 = stub_00444198((void*)(v0), (u32)(v0->f_1c), (u32)(v0->f_18));
-        (&g_00445084_0)->f_0->f_4d = (u8)(1);
-        v3 = (int)(1);
+        v1 = (unk_00445084_gmaec_0*)((&g_00445084_0)->f_0);
+        v1->f_4d = (u8)(1);
+        v4 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v4 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v4);
 }
 
 }

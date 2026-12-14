@@ -16,8 +16,10 @@ struct unk_008f442c_a0 {
     unk_008f442c_a0_28* f_28;
 };
 int fn_008f442c(unk_008f442c_a0* a0, int a1, int a2) {
+    unk_008f442c_a0_28* v0;
     if ((int)(a2) != (int)(0)) {
-        a0->f_28->f_10fc = (u8)(1);
+        v0 = (unk_008f442c_a0_28*)(a0->f_28);
+        v0->f_10fc = (u8)(1);
     }
     return (int)(1);
 }

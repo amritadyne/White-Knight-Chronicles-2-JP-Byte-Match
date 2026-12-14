@@ -60,18 +60,20 @@ int fn_004486ec(unk_004486ec_a0* a0) {
     int t0;
     int t1;
     int v0;
-    int v2;
+    void* v1;
+    int v3;
     if ((int)((&g_004486ec_0)->f_0->f_44) != (int)(0)) {
         v0 = (int)((int)((&g_004486ec_0)->f_0->f_44) + (int)((int)((&g_004486ec_0)->f_0->f_40) * 116));
         t0 = fn_00041b4c((void*)(a0));
+        v1 = (void*)((&a0->f_8));
         FIELD(u8, v0, 112) = (u8)(t0);
-        t1 = fn_00041b4c((void*)((&a0->f_8)));
+        t1 = fn_00041b4c((void*)(v1));
         FIELD(u32, v0, 84) = (u32)(t1);
-        v2 = (int)(1);
+        v3 = (int)(1);
     } else {
-        v2 = (int)(0);
+        v3 = (int)(0);
     }
-    return (int)(v2);
+    return (int)(v3);
 }
 
 struct unk_00448acc_gmac8;

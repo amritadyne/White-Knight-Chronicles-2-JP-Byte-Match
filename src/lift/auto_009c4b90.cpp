@@ -42,7 +42,7 @@ struct unk_009c512c_a3 {
 int fn_009c512c(int a0, int a1, unk_009c512c_a2* a2, unk_009c512c_a3* a3) {
     int t0;
     unk_009c512c_l l;
-    int v1;
+    int v2;
     l.f_0 = (u32)(0);
     t0 = stub_009c4434_2((int)(a0), (int)(a1), (u32)(167772288), (void*)((&l)));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
@@ -50,11 +50,11 @@ int fn_009c512c(int a0, int a1, unk_009c512c_a2* a2, unk_009c512c_a3* a3) {
         if ((int)(a3) != (int)(0)) {
             a3->f_0 = (u32)(FIELD(u32, FIELD(u32, l.f_0, 4), 36));
         }
-        v1 = (int)(0);
+        v2 = (int)(0);
     } else {
-        v1 = (int)(-1);
+        v2 = (int)(-1);
     }
-    return (int)(v1);
+    return (int)(v2);
 }
 
 struct unk_009c51b4_l;

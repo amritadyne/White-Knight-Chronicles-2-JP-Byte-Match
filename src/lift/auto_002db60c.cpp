@@ -139,6 +139,25 @@ void fn_002db938(unk_002db938_a0* a0, unk_002db938_a1* a1) {
     FIELD(float, (int)(a0->f_4) + (int)(a0->f_0->f_0->f_0), 32) = a1->f_28;
 }
 
+struct unk_002db9e4_a0_0;
+struct unk_002db9e4_a0_0_0;
+struct unk_002db9e4_a0_0 {
+    unk_002db9e4_a0_0_0* f_0;
+};
+struct unk_002db9e4_a0_0_0 {
+    u32 f_0;
+};
+struct unk_002db9e4_a0 {
+    unk_002db9e4_a0_0* f_0;
+    char pad_4[4];
+    u32 f_8;
+};
+void fn_002db9e4(unk_002db9e4_a0* a0, int a1) {
+    void* v1;
+    v1 = (void*)((int)(a0->f_8) + (int)(a0->f_0->f_0->f_0));
+    FIELD(u8, v1, 28) = (u8)((u32)((u32)(FIELD(u8, (int)(a0->f_8) + (int)(a0->f_0->f_0->f_0), 28)) & (u32)(253)) | (u32)((u32)(a1) << 1));
+}
+
 struct unk_002dba18_a0_0;
 struct unk_002dba18_a0_0_0;
 struct unk_002dba18_a0_0 {

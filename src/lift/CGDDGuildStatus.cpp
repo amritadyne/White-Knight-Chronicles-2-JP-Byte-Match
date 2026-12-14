@@ -175,10 +175,12 @@ struct unk_003e299c_a0 {
     unk_003e299c_a0_8* f_8;
 };
 void fn_003e299c(unk_003e299c_a0* a0, int a1) {
+    unk_003e299c_a0_8* v0;
     if ((int)(a0->f_8) == (int)(0)) {
         return;
     }
-    a0->f_8->f_0 = (u8)(a1);
+    v0 = (unk_003e299c_a0_8*)(a0->f_8);
+    v0->f_0 = (u8)(a1);
 }
 
 struct unk_003e29b4_a0_8;
@@ -363,10 +365,12 @@ struct unk_003e2b58_a0 {
     unk_003e2b58_a0_8* f_8;
 };
 void fn_003e2b58(unk_003e2b58_a0* a0, int a1) {
+    unk_003e2b58_a0_8* v0;
     if ((int)(a0->f_8) == (int)(0)) {
         return;
     }
-    a0->f_8->f_1 = (u8)(a1);
+    v0 = (unk_003e2b58_a0_8*)(a0->f_8);
+    v0->f_1 = (u8)(a1);
 }
 
 struct unk_003e2b70_a0_8;

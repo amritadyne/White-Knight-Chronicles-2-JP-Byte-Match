@@ -4,7 +4,8 @@
 
 extern "C" {
 
-int fn_00041b4c(int);
+int fn_00041b4c_2(int);
+int fn_00041b4c(void*);
 int fn_0037a360(void*);
 static void __attribute__((noinline)) stub_00449d54(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static int __attribute__((noinline)) stub_0044a264(int p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
@@ -270,6 +271,35 @@ void fn_0044b214(void) {
     stub_0044aed4();
 }
 
+struct unk_0044be94_gmab0;
+struct unk_0044be94_gmab0_0;
+struct unk_0044be94_gmab0 {
+    unk_0044be94_gmab0_0* f_0;
+};
+struct unk_0044be94_gmab0_0 {
+    char pad_0[4];
+    u16 f_4;
+    char pad_6[1310];
+    u32 f_524;
+    u32 f_528;
+};
+struct unk_0044be94_a0 {
+    char pad_0[8];
+    u8 f_8;
+};
+extern unk_0044be94_gmab0 g_0044be94_0;
+int fn_0044be94(unk_0044be94_a0* a0) {
+    int t0;
+    int t1;
+    void* v1;
+    t0 = fn_00041b4c((void*)(a0));
+    t1 = fn_00041b4c((void*)((&a0->f_8)));
+    v1 = (void*)((int)((int)((u32)((&g_0044be94_0)->f_0->f_4) << 2) + (int)((u32)((&g_0044be94_0)->f_0->f_4) << 6)) + (int)(FIELD(u32, (int)((int)((&g_0044be94_0)->f_0->f_524) * 44) + (int)((&g_0044be94_0)->f_0->f_528), 32)));
+    FIELD(u8, v1, 32) = (u8)(t1);
+    FIELD(u8, v1, 0) = (u8)(t0);
+    return (int)(1);
+}
+
 struct unk_0044bf28_gmab0;
 struct unk_0044bf28_gmab0_0;
 struct unk_0044bf28_gmab0 {
@@ -283,8 +313,10 @@ struct unk_0044bf28_gmab0_0 {
 extern unk_0044bf28_gmab0 g_0044bf28_0;
 int fn_0044bf28(int a0) {
     int t0;
-    t0 = fn_00041b4c((int)(a0));
-    FIELD(u8, (int)((int)((&g_0044bf28_0)->f_0->f_524) * 44) + (int)((&g_0044bf28_0)->f_0->f_528), 22) = (u8)(t0);
+    void* v1;
+    t0 = fn_00041b4c_2((int)(a0));
+    v1 = (void*)((int)((int)((&g_0044bf28_0)->f_0->f_524) * 44) + (int)((&g_0044bf28_0)->f_0->f_528));
+    FIELD(u8, v1, 22) = (u8)(t0);
     return (int)(1);
 }
 
@@ -301,7 +333,7 @@ struct unk_0044bf70_gmab0_0 {
 extern unk_0044bf70_gmab0 g_0044bf70_0;
 int fn_0044bf70(int a0) {
     int t0;
-    t0 = fn_00041b4c((int)(a0));
+    t0 = fn_00041b4c_2((int)(a0));
     FIELD(u32, (int)((int)((&g_0044bf70_0)->f_0->f_524) * 44) + (int)((&g_0044bf70_0)->f_0->f_528), 4) = (u32)(t0);
     return (int)(1);
 }
@@ -319,7 +351,7 @@ struct unk_0044c08c_gmab0_0 {
 extern unk_0044c08c_gmab0 g_0044c08c_0;
 int fn_0044c08c(int a0) {
     int t0;
-    t0 = fn_00041b4c((int)(a0));
+    t0 = fn_00041b4c_2((int)(a0));
     FIELD(u16, (int)((int)((&g_0044c08c_0)->f_0->f_524) * 44) + (int)((&g_0044c08c_0)->f_0->f_528), 20) = (u16)((int)((u32)(t0) << 1) + (int)((u32)(t0) << 3));
     return (int)(1);
 }

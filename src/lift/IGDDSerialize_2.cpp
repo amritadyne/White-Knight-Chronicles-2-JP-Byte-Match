@@ -116,8 +116,12 @@ struct unk_0041f9bc_a0 {
     unk_0041f9bc_a0_8* f_8;
 };
 int fn_0041f9bc(unk_0041f9bc_a0* a0) {
-    a0->f_4->f_0 = (u8)(0);
-    a0->f_8->f_0 = (u8)(0);
+    unk_0041f9bc_a0_4* v0;
+    unk_0041f9bc_a0_8* v1;
+    v0 = (unk_0041f9bc_a0_4*)(a0->f_4);
+    v0->f_0 = (u8)(0);
+    v1 = (unk_0041f9bc_a0_8*)(a0->f_8);
+    v1->f_0 = (u8)(0);
     stub_0041ee3c_2((void*)(a0));
     return (int)(1);
 }

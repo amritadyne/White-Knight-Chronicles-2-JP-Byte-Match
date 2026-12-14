@@ -347,7 +347,9 @@ struct unk_006bc8f8_g41f4_0 {
 };
 extern unk_006bc8f8_g41f4 g_006bc8f8_0;
 void fn_006bc8f8(int a0, int a1) {
-    FIELD(u8, (int)((&g_006bc8f8_0)->f_0->f_80) + 851968, 4465) = (u8)(a1);
+    void* v0;
+    v0 = (void*)((int)((&g_006bc8f8_0)->f_0->f_80) + 851968);
+    FIELD(u8, v0, 4465) = (u8)(a1);
 }
 
 struct unk_006bc910_g41f4;
@@ -361,7 +363,9 @@ struct unk_006bc910_g41f4_0 {
 };
 extern unk_006bc910_g41f4 g_006bc910_0;
 void fn_006bc910(int a0, int a1) {
-    FIELD(u8, (int)((&g_006bc910_0)->f_0->f_80) + 851968, 4464) = (u8)(a1);
+    void* v0;
+    v0 = (void*)((int)((&g_006bc910_0)->f_0->f_80) + 851968);
+    FIELD(u8, v0, 4464) = (u8)(a1);
 }
 
 struct unk_006bc928_g41f4;

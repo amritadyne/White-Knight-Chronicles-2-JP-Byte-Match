@@ -278,7 +278,9 @@ struct unk_003f4b40_a0 {
     u32 f_4;
 };
 void fn_003f4b40(unk_003f4b40_a0* a0, int a1) {
-    FIELD(u8, (int)(a0->f_4) + 65536, -6328) = (u8)(a1);
+    void* v0;
+    v0 = (void*)((int)(a0->f_4) + 65536);
+    FIELD(u8, v0, -6328) = (u8)(a1);
 }
 
 struct unk_003f4b50_a0 {
@@ -294,7 +296,9 @@ struct unk_003f4b60_a0 {
     u32 f_4;
 };
 void fn_003f4b60(unk_003f4b60_a0* a0, int a1) {
-    FIELD(u8, (int)(a0->f_4) + 65536, -6327) = (u8)(a1);
+    void* v0;
+    v0 = (void*)((int)(a0->f_4) + 65536);
+    FIELD(u8, v0, -6327) = (u8)(a1);
 }
 
 struct unk_003f4b70_a0 {
@@ -310,7 +314,9 @@ struct unk_003f4b80_a0 {
     u32 f_4;
 };
 void fn_003f4b80(unk_003f4b80_a0* a0, int a1) {
-    FIELD(u8, (int)(a0->f_4) + 65536, -6326) = (u8)(a1);
+    void* v0;
+    v0 = (void*)((int)(a0->f_4) + 65536);
+    FIELD(u8, v0, -6326) = (u8)(a1);
 }
 
 struct unk_003f4b90_a0 {
@@ -402,10 +408,12 @@ struct unk_003f4c24_a0 {
     unk_003f4c24_a0_8* f_8;
 };
 void fn_003f4c24(unk_003f4c24_a0* a0, int a1) {
+    unk_003f4c24_a0_8* v0;
     if ((int)(a0->f_8) == (int)(0)) {
         return;
     }
-    a0->f_8->f_2a7e = (u8)(a1);
+    v0 = (unk_003f4c24_a0_8*)(a0->f_8);
+    v0->f_2a7e = (u8)(a1);
 }
 
 struct unk_003f4c3c_a0 {

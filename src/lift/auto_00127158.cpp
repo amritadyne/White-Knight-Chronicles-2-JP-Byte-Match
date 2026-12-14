@@ -58,6 +58,44 @@ void* fn_00127564(int a0, void* a1) {
     return (void*)(v0);
 }
 
+struct unk_001275b0_a1 {
+    char pad_0[36];
+    u32 f_24;
+    u32 f_28;
+    u32 f_2c;
+    u64 f_30;
+    u64 f_38;
+};
+struct unk_001275b0_a2 {
+    u32 f_0;
+    u32 f_4;
+    u64 f_8;
+    u64 f_10;
+    u8 f_18;
+};
+int fn_001275b0(int a0, unk_001275b0_a1* a1, unk_001275b0_a2* a2) {
+    u32 v0;
+    int v4;
+    int v5;
+    if (a1 != 0) {
+        if ((int)(a2) != (int)(0)) {
+            v0 = (u32)((u32)(a1->f_24) ^ 0x1);
+            a2->f_0 = (u32)(a1->f_28);
+            a2->f_8 = (u64)(a1->f_30);
+            a2->f_10 = (u64)(a1->f_38);
+            a2->f_4 = (u32)(a1->f_2c);
+            a2->f_18 = (u8)((u32)(__builtin_abs((int)(v0)) + -1) >> 31);
+            v4 = (int)(1);
+        } else {
+            v4 = (int)(0);
+        }
+        v5 = (int)(v4);
+    } else {
+        v5 = (int)(0);
+    }
+    return (int)(v5);
+}
+
 u8 fn_00127714(int a0, int a1, void* a2) {
     void* t0;
     int t1;
@@ -100,14 +138,14 @@ struct unk_001278ec_a1 {
     u8 f_0;
 };
 int fn_001278ec(unk_001278ec_a0* a0, unk_001278ec_a1* a1) {
-    int v0;
+    int v2;
     if ((int)((u32)((a0->f_13d8 >> 28) & 0x1)) != (int)(0)) {
         a1->f_0 = (u8)((u32)((a0->f_13d8 >> 27) & 0x1));
-        v0 = (int)(1);
+        v2 = (int)(1);
     } else {
-        v0 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v0);
+    return (int)(v2);
 }
 
 struct unk_00127a78_a0 {
