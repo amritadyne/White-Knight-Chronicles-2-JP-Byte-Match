@@ -282,6 +282,19 @@ tools.
       orders). fn_0049b1b8: only its byte store has a zero of its own,
       and the halfword shares the words' zero. bool, signed char, a
       bitfield and float words all fail. Unsolved.
+    - The 89 constructors one lwz/stw short (deltas group 3,
+      fn_006ef808: two vtable stores, two member constructor calls, a
+      32-byte memcpy into f_4, byte stores, `g->f_b8 = this`). ctor_copies
+      gives 56%. Two changes help: the lifter's held `v0 = &a0->f_4`
+      (computed before the calls) must sit inside the helper, and the
+      helper must reach past the memcpy and the f_23 store. With both,
+      82.9%. Left: the two vtable addresses are loaded into each other's
+      registers, and the final `g->f_b8` store is scheduled after `ld r0`
+      in the original. A ctor_copies variant that folds single-use vN
+      variables into their use and keeps 12 helper spans was tried over
+      the group (40 at -O2, 49 Havok under the flag): 0 match, reverted.
+      Helpers nested two deep (base, then derived) gave no better order
+      on the example.
     - Tried, no gain (reverted): holding a word read at offset 0 (taken
       for a vtable pointer) across a call like other loads
       (`hold_loads` skips `v.vt` values). fn_00e754bc 34% -> 93% (reads
