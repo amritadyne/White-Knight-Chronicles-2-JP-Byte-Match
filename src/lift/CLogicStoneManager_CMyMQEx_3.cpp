@@ -5,6 +5,28 @@
 extern "C" {
 
 void fn_00bc2f30(int, int, int);
+void fn_00c2ee04(void*);
+
+struct unk_00c35570_a0 {
+    char pad_0[4];
+    u32 f_4;
+    u32 f_8;
+};
+void fn_00c35570(unk_00c35570_a0* a0) {
+    u32 v0;
+    u32 v1;
+    u32 v13;
+    if ((int)(a0->f_4) != (int)(a0->f_8)) {
+        v0 = (u32)(a0->f_4);
+        v1 = (u32)(a0->f_8);
+        v13 = (u32)(v0);
+        do {
+            fn_00c2ee04((void*)(v13 + 12));
+            v13 = (u32)(v13 + 28);
+        } while ((int)(v1) != (int)(v13));
+        a0->f_8 = (u32)(v0);
+    }
+}
 
 void fn_00c3a990(int a0) {
     fn_00bc2f30((int)(a0), (int)(0), (int)(76));

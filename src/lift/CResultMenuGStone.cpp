@@ -7,6 +7,8 @@ extern "C" {
 void wkc2_may_throw(void);
 static void __attribute__((noinline)) stub_008c3f58(void* p0) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0)); }
 void fn_00bc8090(void*);
+int fn_00bc80c0(void*, u32);
+int fn_00bc80e0(void*, u32, int);
 
 struct unk_008c3f14_a0 {
     char pad_0[40];
@@ -49,6 +51,53 @@ void fn_008c4008(unk_008c4008_a0* a0) {
     a0->f_24 = (u32)(0);
     stub_008c3f58((void*)(a0));
     _g.p = 0;
+}
+
+struct unk_008c4128_gm610c;
+struct unk_008c4128_gm6110;
+struct unk_008c4128_gm6114;
+struct unk_008c4128_gm6114_0;
+struct unk_008c4128_gm610c {
+    u32 f_0;
+};
+struct unk_008c4128_gm6110 {
+    u32 f_0;
+};
+struct unk_008c4128_gm6114 {
+    unk_008c4128_gm6114_0* f_0;
+};
+struct unk_008c4128_gm6114_0 {
+    char pad_0[120];
+    u32 f_78;
+};
+struct unk_008c4128_a3 {
+    char pad_0[4];
+    u32 f_4;
+};
+struct unk_008c4128_a4 {
+    char pad_0[4];
+    u32 f_4;
+};
+extern unk_008c4128_gm6114 g_008c4128_0;
+extern unk_008c4128_gm610c g_008c4128_1;
+extern unk_008c4128_gm6110 g_008c4128_2;
+int fn_008c4128(int a0, int a1, void* a2, unk_008c4128_a3* a3, unk_008c4128_a4* a4) {
+    u32 v0;
+    if ((int)(a2) != (int)(0)) {
+        v0 = (u32)((&g_008c4128_0)->f_0->f_78);
+        if ((int)((u32)(a4->f_4) & 0x2) == (int)(0)) {
+            if ((int)((u32)(a4->f_4) & 0x4) == (int)(0)) {
+                return (int)(1);
+            }
+            fn_00bc80c0((void*)(v0), (u32)((&g_008c4128_1)->f_0));
+            fn_00bc80e0((void*)(a2), (u32)(a3->f_4), (int)(4));
+            return (int)(1);
+        }
+        fn_00bc80c0((void*)(v0), (u32)((&g_008c4128_2)->f_0));
+        fn_00bc80e0((void*)(a2), (u32)(a3->f_4), (int)(4));
+        return (int)(1);
+    }
+    return (int)(1);
 }
 
 }

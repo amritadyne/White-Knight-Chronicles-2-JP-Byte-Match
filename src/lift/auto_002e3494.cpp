@@ -38,6 +38,22 @@ void fn_002e3624(int a0) {
     stub_002e3494((int)(a0), (int)(310), (int)(0));
 }
 
+struct unk_002e3954_a0 {
+    char pad_0[696];
+    float f_2b8;
+};
+struct unk_002e3954_a1 {
+    char pad_0[12];
+    float f_c;
+};
+void fn_002e3954(unk_002e3954_a0* a0, unk_002e3954_a1* a1) {
+    a0->f_2b8 = a0->f_2b8 - a1->f_c;
+    if (!(a0->f_2b8 <= 0.0f)) {
+        return;
+    }
+    a0->f_2b8 = 0.0f;
+}
+
 struct unk_002e39a0_a0 {
     char pad_0[704];
     u64 f_2c0;

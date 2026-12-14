@@ -192,4 +192,103 @@ int fn_005212d4(unk_005212d4_a0* a0, int a1, unk_005212d4_a2* a2) {
     return (int)(0);
 }
 
+struct unk_00522578_l;
+struct unk_00522578_a2_0;
+struct unk_00522578_l {
+    float f_0;
+    float f_4;
+    float f_8;
+    union { float v_float; u32 v_u32; } f_c;
+    union { float v_float; u32 v_u32; } f_10;
+    union { float v_float; u32 v_u32; } f_14;
+    union { float v_float; u32 v_u32; } f_18;
+};
+struct unk_00522578_a2_0 {
+    char pad_0[4004];
+    u32 f_fa4;
+    u32 f_fa8;
+    u32 f_fac;
+    u32 f_fb0;
+};
+struct unk_00522578_a2 {
+    unk_00522578_a2_0* f_0;
+};
+int fn_00522578(int a0, int a1, unk_00522578_a2* a2) {
+    int t0;
+    unk_00522578_l l;
+    unk_00522578_a2_0* v0;
+    int v1;
+    int v13;
+    v0 = (unk_00522578_a2_0*)(a2->f_0);
+    v13 = (int)(a0);
+    for (v1 = 0; v1 < 3; v1++) {
+        t0 = fn_00041b4c_2((void*)(v13));
+        FIELD(float, (char*)(&l) + (int)(v1) * 4, 0) = (float)(int)(t0) / 255.0f;
+        v13 = (int)((char*)v13 + 8);
+    }
+    l.f_c.v_float = l.f_0;
+    l.f_10.v_float = l.f_4;
+    l.f_14.v_float = l.f_8;
+    l.f_18.v_float = 1.0f;
+    v0->f_fa4 = (u32)(l.f_c.v_u32);
+    v0->f_fa8 = (u32)(l.f_10.v_u32);
+    v0->f_fac = (u32)(l.f_14.v_u32);
+    v0->f_fb0 = (u32)(l.f_18.v_u32);
+    return (int)(0);
+}
+
+struct unk_00522774_a2 {
+    u32 f_0;
+};
+int fn_00522774(int a0, int a1, unk_00522774_a2* a2) {
+    int t0;
+    u32 v0;
+    int v1;
+    int v13;
+    v0 = (u32)(a2->f_0);
+    v13 = (int)(a0);
+    for (v1 = 0; v1 < 3; v1++) {
+        t0 = fn_00041b4c_2((void*)(v13));
+        FIELD(float, (char*)v0 + (int)(v1) * 4, 32) = (float)(int)(t0) / 255.0f;
+        v13 = (int)((char*)v13 + 8);
+    }
+    return (int)(0);
+}
+
+struct unk_00522804_a2 {
+    u32 f_0;
+};
+int fn_00522804(int a0, int a1, unk_00522804_a2* a2) {
+    int t0;
+    u32 v0;
+    int v1;
+    int v13;
+    v0 = (u32)(a2->f_0);
+    v13 = (int)(a0);
+    for (v1 = 0; v1 < 3; v1++) {
+        t0 = fn_00041b4c_2((void*)(v13));
+        FIELD(float, (char*)v0 + (int)(v1) * 4, 48) = (float)(int)(t0) / 255.0f;
+        v13 = (int)((char*)v13 + 8);
+    }
+    return (int)(0);
+}
+
+struct unk_00522e88_a2 {
+    u32 f_0;
+};
+int fn_00522e88(int a0, int a1, unk_00522e88_a2* a2) {
+    int t0;
+    u32 v0;
+    int v1;
+    int v13;
+    v0 = (u32)(a2->f_0);
+    v13 = (int)(a0);
+    for (v1 = 0; v1 < 4; v1++) {
+        t0 = fn_00041b4c_2((void*)(v13));
+        FIELD(float, (char*)v0 + (int)(v1) * 4, 5156) = (float)(int)(t0) / 255.0f;
+        v13 = (int)((char*)v13 + 8);
+    }
+    return (int)(0);
+}
+
 }

@@ -6,6 +6,7 @@ extern "C" {
 
 int fn_000a8b64(void*);
 void fn_0020d150(u32, int, int);
+void* fn_00bc5830(void*, void*);
 
 struct unk_001778a0_a0 {
     virtual void vf0();
@@ -21,6 +22,41 @@ struct unk_001778a0_a0 {
 void fn_001778a0(unk_001778a0_a0* a0, int a1) {
     fn_0020d150((u32)(a0->f_38), (int)(a1), (int)(0));
     a0->vf6((float)(0.0f));
+}
+
+struct unk_00177f64_gm5c1c;
+struct unk_00177f64_gm5c1c_0;
+struct unk_00177f64_gm5c1c {
+    unk_00177f64_gm5c1c_0* f_0;
+};
+struct unk_00177f64_gm5c1c_0 {
+    char pad_0[20];
+    u32 f_14;
+};
+struct unk_00177f64_a0 {
+    char pad_0[1332];
+    u32 f_534;
+    u32 f_538;
+};
+extern unk_00177f64_gm5c1c g_00177f64_0;
+u32 fn_00177f64(unk_00177f64_a0* a0) {
+    void* t0;
+    u32 v0;
+    if ((int)(a0->f_538) != (int)(0)) {
+        v0 = (u32)((&g_00177f64_0)->f_0->f_14);
+        if ((int)((u32)(a0->f_534) & 0x20) == (int)(0)) {
+            return (u32)((u32)(1) & 0x1);
+        }
+        t0 = fn_00bc5830((void*)(v0), (void*)(a0->f_538));
+        if ((int)(t0) == (int)(0)) {
+            return (u32)((u32)(0) & 0x1);
+        }
+        if ((int)(FIELD(u32, t0, 0)) == (int)(0)) {
+            return (u32)((u32)(0) & 0x1);
+        }
+        return (u32)((u32)((u32)(FIELD(u32, FIELD(u32, t0, 0), 1344)) & 0x1) & 0x1);
+    }
+    return (u32)((u32)(1) & 0x1);
 }
 
 struct unk_00177ff8_a0 {

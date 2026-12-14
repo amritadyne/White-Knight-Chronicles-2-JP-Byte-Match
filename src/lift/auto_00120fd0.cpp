@@ -5,7 +5,39 @@
 extern "C" {
 
 int fn_000f5730(void*, int);
+int fn_000f5968(void*, int);
 int fn_000f5c38(void*);
+
+struct unk_001220b4_a0 {
+    char pad_0[17244];
+    u8 f_435c;
+    char pad_435d[1];
+    u16 f_435e;
+    char pad_4360[176];
+    float f_4410;
+    char pad_4414[3788];
+    u8 f_52e0;
+};
+int fn_001220b4(unk_001220b4_a0* a0) {
+    int t0;
+    t0 = fn_000f5968((void*)((&a0->f_52e0)), (int)((int)((u32*)(&a0->f_52e0))[5232]));
+    if ((int)(t0) != (int)(2)) {
+        if ((int)(t0) != (int)(1)) {
+            a0->f_435c = (u8)(0);
+            fn_000f5730((void*)((&a0->f_52e0)), (int)(1));
+            return (int)(1);
+        }
+        a0->f_4410 = a0->f_4410 + 0.033399999141693115f;
+        if (!(a0->f_4410 > 30.0f)) {
+            return (int)(1);
+        }
+        a0->f_435c = (u8)(0);
+        fn_000f5730((void*)((&a0->f_52e0)), (int)(1));
+        return (int)(0);
+    }
+    a0->f_435e = (u16)(4);
+    return (int)(1);
+}
 
 struct unk_001222bc_a0 {
     char pad_0[17244];

@@ -4,6 +4,9 @@
 
 extern "C" {
 
+void* fn_0001470c(void*, int);
+int fn_000148c0(void*, void*, int);
+static int __attribute__((noinline)) stub_00320dc4(void) { int r; __asm__ volatile ("" : "=r"(r)); return r; }
 void* fn_0040b90c(u32);
 int fn_0040ba84(u32, int, int);
 void fn_0040bb24(u32, int, int);
@@ -619,6 +622,66 @@ void* fn_00320ce0(void) {
         t4 = fn_0040bb40((u32)(v0));
     }
     return (void*)(t4);
+}
+
+struct unk_00320e50_gm1dec;
+struct unk_00320e50_a0_4;
+struct unk_00320e50_gm1dec_0;
+struct unk_00320e50_a0_4_1fc;
+struct unk_00320e50_gm1dec {
+    unk_00320e50_gm1dec_0* f_0;
+};
+struct unk_00320e50_a0_4 {
+    char pad_0[276];
+    u16 f_114;
+    char pad_116[230];
+    unk_00320e50_a0_4_1fc* f_1fc;
+};
+struct unk_00320e50_gm1dec_0 {
+    char pad_0[76];
+    u32 f_4c;
+};
+struct unk_00320e50_a0_4_1fc {
+    char pad_0[2432];
+    u16 f_980;
+    char pad_982[2314];
+    u16 f_128c;
+};
+struct unk_00320e50_a0 {
+    char pad_0[4];
+    unk_00320e50_a0_4* f_4;
+};
+extern unk_00320e50_gm1dec g_00320e50_0;
+int fn_00320e50(unk_00320e50_a0* a0) {
+    int t0;
+    void* t1;
+    int t2;
+    unk_00320e50_a0_4_1fc* v0;
+    void* v1;
+    t0 = stub_00320dc4();
+    if ((int)((u32)(t0) & 0xff) != (int)(0)) {
+        v0 = (unk_00320e50_a0_4_1fc*)(a0->f_4->f_1fc);
+        if ((int)(a0->f_4->f_114) != (int)(305)) {
+            return (int)(0);
+        }
+        if ((int)(a0->f_4->f_1fc) == (int)(0)) {
+            return (int)(0);
+        }
+        if ((int)(v0->f_128c) == (int)(2)) {
+            return (int)(0);
+        }
+        if ((int)(v0->f_980) == (int)(2)) {
+            return (int)(0);
+        }
+        if ((int)((&g_00320e50_0)->f_0->f_4c) == (int)(0)) {
+            return (int)(0);
+        }
+        v1 = (void*)((&g_00320e50_0)->f_0->f_4c);
+        t1 = fn_0001470c((void*)(v1), (int)(1));
+        t2 = fn_000148c0((void*)(v1), (void*)(t1), (int)(1));
+        return (int)((int)((u32)(__builtin_abs((int)((u32)(t2) ^ 0x8)) + -1) >> 31));
+    }
+    return (int)(0);
 }
 
 }

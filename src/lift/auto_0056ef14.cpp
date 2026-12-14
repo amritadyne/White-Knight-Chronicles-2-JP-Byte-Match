@@ -8,6 +8,7 @@ int fn_0055e67c(u32, void*, void*, void*);
 int fn_0055e8e0(u32, void*);
 static void* __attribute__((noinline)) stub_0056ef0c(void* p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 int fn_00571988(u32, void*);
+int fn_00571aa4(u32, void*);
 void fn_00571ac8(u32, void*, void*, void*);
 int fn_005722a4(u32, u8);
 int fn_00572584(u32, u8);
@@ -58,6 +59,24 @@ int fn_0056f3ac(unk_0056f3ac_a0* a0, void* a1, void* a2, void* a3) {
     t1 = fn_0055e67c((u32)(a0->f_0), (void*)(a1), (void*)(a2), (void*)(a3));
     a0->f_20 = (u32)(t1);
     return (int)(t1);
+}
+
+struct unk_0056f430_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+void* fn_0056f430(unk_0056f430_a0* a0) {
+    int t0;
+    u32 v0;
+    int v1;
+    int v13;
+    v0 = (u32)(a0->f_4);
+    v13 = (int)(0);
+    for (v1 = 0; v1 < 16; v1++) {
+        t0 = fn_00571aa4((u32)(v0), (void*)((int)(v1) * 1));
+        v13 = (int)((int)(v13) + (int)((u32)(-__builtin_abs((int)(t0))) >> 31));
+    }
+    return (void*)(v13);
 }
 
 struct unk_0056f530_a0_0;

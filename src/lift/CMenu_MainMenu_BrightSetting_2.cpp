@@ -4,8 +4,57 @@
 
 extern "C" {
 
+int fn_000210fc(void*, u32);
+int fn_0004369c(void*, u32, int);
 void fn_00046278(void*);
 int fn_00bc2f10(void*, void*, int);
+
+struct unk_005e21e8_g2114;
+struct unk_005e21e8_g2118;
+struct unk_005e21e8_g211c;
+struct unk_005e21e8_g2114_0;
+struct unk_005e21e8_g2114 {
+    unk_005e21e8_g2114_0* f_0;
+};
+struct unk_005e21e8_g2118 {
+    u32 f_0;
+};
+struct unk_005e21e8_g211c {
+    u32 f_0;
+};
+struct unk_005e21e8_g2114_0 {
+    char pad_0[120];
+    u32 f_78;
+};
+struct unk_005e21e8_a3 {
+    char pad_0[4];
+    u32 f_4;
+};
+struct unk_005e21e8_a4 {
+    char pad_0[4];
+    u32 f_4;
+};
+extern unk_005e21e8_g2114 g_005e21e8_0;
+extern unk_005e21e8_g211c g_005e21e8_1;
+extern unk_005e21e8_g2118 g_005e21e8_2;
+int fn_005e21e8(int a0, int a1, void* a2, unk_005e21e8_a3* a3, unk_005e21e8_a4* a4) {
+    u32 v0;
+    if ((int)(a2) != (int)(0)) {
+        v0 = (u32)((&g_005e21e8_0)->f_0->f_78);
+        if ((int)((u32)(a4->f_4) & 0x4) == (int)(0)) {
+            if ((int)((u32)(a4->f_4) & 0x2) == (int)(0)) {
+                return (int)(1);
+            }
+            fn_000210fc((void*)(v0), (u32)((&g_005e21e8_1)->f_0));
+            fn_0004369c((void*)(a2), (u32)(a3->f_4), (int)(4));
+            return (int)(1);
+        }
+        fn_000210fc((void*)(v0), (u32)((&g_005e21e8_2)->f_0));
+        fn_0004369c((void*)(a2), (u32)(a3->f_4), (int)(4));
+        return (int)(1);
+    }
+    return (int)(1);
+}
 
 struct unk_005e22a0_a0 {
     char pad_0[40];

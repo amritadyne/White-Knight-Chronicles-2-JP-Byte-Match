@@ -99,4 +99,39 @@ void fn_005c9290(int a0) {
     stub_005c9280((int)(a0));
 }
 
+struct unk_005c960c_g1bc4;
+struct unk_005c960c_g1bc4_0;
+struct unk_005c960c_g1bc4_0_88;
+struct unk_005c960c_g1bc4 {
+    unk_005c960c_g1bc4_0* f_0;
+};
+struct unk_005c960c_g1bc4_0 {
+    char pad_0[136];
+    unk_005c960c_g1bc4_0_88* f_88;
+};
+struct unk_005c960c_g1bc4_0_88 {
+    char pad_0[1456];
+    float f_5b0;
+};
+struct unk_005c960c_a0 {
+    char pad_0[44];
+    float f_2c;
+    float f_30;
+    char pad_34[4];
+    float f_38;
+    char pad_3c[8];
+    float f_44;
+};
+extern unk_005c960c_g1bc4 g_005c960c_0;
+void fn_005c960c(unk_005c960c_a0* a0, float f0) {
+    a0->f_2c = f0 * a0->f_30 + a0->f_2c;
+    if (a0->f_2c >= 360.0f) {
+        a0->f_2c = a0->f_2c - 360.0f;
+    }
+    if ((int)((&g_005c960c_0)->f_0->f_88) == (int)(0)) {
+        return;
+    }
+    a0->f_38 = (&g_005c960c_0)->f_0->f_88->f_5b0 + a0->f_44;
+}
+
 }

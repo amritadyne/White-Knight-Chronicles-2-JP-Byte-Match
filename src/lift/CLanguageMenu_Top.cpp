@@ -4,6 +4,9 @@
 
 extern "C" {
 
+static void __attribute__((noinline)) stub_008f47b0(void* p0, void* p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+static void __attribute__((noinline)) stub_008f4bbc(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+int fn_00bc8150(void*, void*, int);
 int fn_00bc97e0(void*, u32, int, void*, void*, void*, float);
 
 struct unk_008f442c_a0_28;
@@ -46,6 +49,37 @@ int fn_008f474c(unk_008f474c_a0* a0, int a1, unk_008f474c_a2* a2) {
         v0 = (int)(1);
     }
     return (int)(v0);
+}
+
+struct unk_008f4da4_a0 {
+    char pad_0[124];
+    u32 f_7c;
+};
+struct unk_008f4da4_a2 {
+    char pad_0[404];
+    u32 f_194;
+};
+int fn_008f4da4(unk_008f4da4_a0* a0, int a1, unk_008f4da4_a2* a2) {
+    int t0;
+    u32 v0;
+    if ((int)(a2) != (int)(0)) {
+        v0 = (u32)(a2->f_194);
+        if ((int)(a0->f_7c) != (int)(1)) {
+            if ((int)(a0->f_7c) == (int)(2)) {
+                t0 = fn_00bc8150((void*)(a2), (void*)(v0), (int)(4));
+                if ((int)((u32)(t0) & 0xff) == (int)(0)) {
+                    a0->f_7c = (u32)(1);
+                    return (int)(3);
+                }
+            }
+            return (int)(2);
+        }
+        a0->f_7c = (u32)(2);
+        stub_008f47b0((void*)(a0), (void*)(a2), (int)(0));
+        stub_008f4bbc((void*)(a0), (void*)(a2));
+        return (int)(2);
+    }
+    return (int)(1);
 }
 
 }

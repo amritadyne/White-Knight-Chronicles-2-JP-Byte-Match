@@ -5,6 +5,24 @@
 extern "C" {
 
 
+struct unk_00c8e3b0_a0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual int vf5(void);
+    char pad_4[4];
+    u32 f_8;
+};
+void fn_00c8e3b0(unk_00c8e3b0_a0* a0) {
+    int t0;
+    a0->f_8 = (u32)(a0->f_8 + -1);
+    if ((int)(a0->f_8) == (int)(0)) {
+        t0 = a0->vf5();
+    }
+}
+
 struct unk_00c8e404_a0 {
     char pad_0[8];
     u32 f_8;

@@ -9,6 +9,7 @@ int fn_008c13a4(u32, u32, int);
 static int __attribute__((noinline)) stub_008d4f18(void* p0, void* p1) { wkc2_may_throw(); int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 void fn_00bc8090(void*);
 void fn_00bc8110(void*, void*, int, int, int);
+int fn_00bc89e0(void*, void*, u32);
 
 struct unk_008d4df4_a0 {
     char pad_0[320];
@@ -41,6 +42,36 @@ struct unk_008d4e40_a0 {
 int fn_008d4e40(unk_008d4e40_a0* a0) {
     a0->f_b9 = (u8)(1);
     return (int)(1);
+}
+
+struct unk_008d4f18_a0 {
+    char pad_0[120];
+    u32 f_78;
+    char pad_7c[8];
+    u32 f_84;
+    char pad_88[48];
+    u8 f_b8;
+};
+struct unk_008d4f18_a1 {
+    char pad_0[404];
+    u32 f_194;
+};
+void fn_008d4f18(unk_008d4f18_a0* a0, unk_008d4f18_a1* a1) {
+    int t0;
+    u32 v0;
+    int v2;
+    if ((int)(a1) != (int)(0)) {
+        v0 = (u32)(a1->f_194);
+        if ((int)(a0->f_b8) == (int)(0)) {
+            return;
+        }
+        t0 = fn_00bc89e0((void*)(a1), (void*)(v0), (u32)(a0->f_78));
+        a0->f_b8 = (u8)(0);
+        for (v2 = 0; v2 < 2; v2++) {
+            fn_00bc89e0((void*)(a1), (void*)(v0), (u32)((char*)a0->f_84 + (int)(v2) * 1));
+        }
+        return;
+    }
 }
 
 struct unk_008d4fe0_a0 {

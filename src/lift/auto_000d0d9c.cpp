@@ -22,4 +22,16 @@ void fn_000d22ec(int a0, float f0, float f1, float f2, float f3) {
     }
 }
 
+struct unk_000d2438_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+void fn_000d2438(unk_000d2438_a0* a0) {
+    a0->f_4 = (u32)(a0->f_4 + 1);
+    if ((u32)(a0->f_4) <= (u32)(4094)) {
+        return;
+    }
+    a0->f_4 = (u32)(4095);
+}
+
 }

@@ -4,9 +4,28 @@
 
 extern "C" {
 
-void fn_0004dfc8(void*, u32, u32, int, int);
+void* fn_00048e64(void*, int, int);
+void fn_0004dfc8_2(void*, u32, u32, int, int);
+void fn_0004dfc8(void*, u32, void*, int, int);
 void fn_006aee2c(u32, void*, u32, u32, void*, void*, void*, float);
 static void __attribute__((noinline)) stub_00743624(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+
+struct unk_00743724_a1 {
+    char pad_0[404];
+    u32 f_194;
+};
+void fn_00743724(int a0, unk_00743724_a1* a1, void* a2) {
+    void* t0;
+    u32 v0;
+    int v1;
+    v0 = (u32)(a1->f_194);
+    for (v1 = 0; v1 < 8; v1++) {
+        t0 = fn_00048e64((void*)(a1), (int)(1382), (int)(430));
+        fn_0004dfc8((void*)(a1), (u32)(v0), (void*)((char*)t0 + (int)(v1) * 1), (int)(1), (int)(0));
+    }
+    fn_0004dfc8((void*)(a1), (u32)(v0), (void*)(443), (int)(1), (int)(0));
+    fn_0004dfc8((void*)(a1), (u32)(v0), (void*)(a2), (int)(1), (int)(1));
+}
 
 struct unk_007442f8_a0 {
     char pad_0[40];
@@ -27,7 +46,7 @@ struct unk_007442f8_a2 {
 int fn_007442f8(unk_007442f8_a0* a0, int a1, unk_007442f8_a2* a2) {
     u32 v0;
     v0 = (u32)(a2->f_194);
-    fn_0004dfc8((void*)(a2), (u32)(v0), (u32)(a0->f_160), (int)(1), (int)(1));
+    fn_0004dfc8_2((void*)(a2), (u32)(v0), (u32)(a0->f_160), (int)(1), (int)(1));
     fn_006aee2c((u32)(a0->f_28), (void*)(a2), (u32)(v0), (u32)(a0->f_160), (void*)((&a0->f_170)), (void*)((&a0->f_16c)), (void*)((&a0->f_16e)), (float)(1.0f));
     stub_00743624((void*)(a0), (void*)(a2));
     return (int)(3);

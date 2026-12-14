@@ -278,6 +278,34 @@ def register_use(w):
     return srcs, dst, fsrcs, fdst, extra
 
 
+def live_gprs(words, i):
+    """GPRs the straight-line code from word i reads before writing,
+    following unconditional branches, up to the first conditional branch,
+    call or return (a call reads the argument registers r3-r10)."""
+    live, written, seen = set(), set(), set()
+    n = len(words)
+    while 0 <= i < n and i not in seen:
+        seen.add(i)
+        w = words[i]
+        op = w >> 26
+        if op == 18 and w & 1:
+            live |= set(range(3, 11)) - written
+            break
+        if op == 18:
+            i += branch_target(0, w) >> 2
+            continue
+        use = register_use(w)
+        if use is None:
+            break
+        srcs, dst, _, _, extra = use
+        live |= {r for r in srcs if r not in written}
+        written |= {r for r in (dst, extra) if r is not None}
+        if op in (16, 19):
+            break
+        i += 1
+    return live
+
+
 def reads_before_writes(words):
     """(integer argument count, float argument count, complete) a function
     reads on entry: registers some path reads before writing them, up to the
@@ -371,6 +399,16 @@ def returns_value(words):
 
 VALUED_CALLEES = True
 HOLD_ADDRESSES = True
+# A value read from memory before an early return's branch and still used on
+# the path that goes on is held in a variable before the `if`: GCC does not
+# move loads above a branch at -O2, so the source read it there
+# (fn_00921164).
+HOLD_BEFORE_RETURN = True
+# Values read from memory before a loop that calls are held before it: the
+# call may change memory, so GCC cannot move the load out of the loop and the
+# source read it before (fn_00b59db8, fn_006d695c).
+HOLD_BEFORE_LOOPS = True
+CR_STORED = True
 
 
 def loaded_address(v):
@@ -1148,6 +1186,14 @@ class Lifter:
     def run_block(self, b):
         """Execute block b up to its terminator; return (kind, data)."""
         end = self.block_end(b)
+        self.block_loads = set()                  # registers whose last write in the block is a load
+        for i in range(b, end):
+            use = register_use(self.words[i])
+            if use and use[1] is not None:
+                if self.words[i] >> 26 in (32, 34, 40, 42, 58):
+                    self.block_loads.add(use[1])
+                else:
+                    self.block_loads.discard(use[1])
         for i in range(b, end - 1):
             self.step(self.words[i], i)
         last = end - 1
@@ -1306,6 +1352,8 @@ class Lifter:
         loop is entered by a jump to its test block: while (cond) { body }."""
         self.bfresh = set()                  # values from before or inside a loop are not call setup
         latch = self.loops[header]
+        if HOLD_BEFORE_LOOPS and any(w >> 26 == 18 and w & 1 for w in self.words[header:latch + 1]):
+            self.hold_loads(regs=set(range(14, 32)) - self.written_in(header, latch + 1))
         exit_ = latch + 1
         last = self.words[latch]
         conditional = last >> 26 == 16
@@ -1567,6 +1615,7 @@ class Lifter:
                 continue
             if kind == 'condret':
                 after, cond = data
+                self.hold_live_loads(after, cond)
                 outer = self.stmts
                 body = []
                 self.stmts = body
@@ -1601,6 +1650,8 @@ class Lifter:
                 join = stop
             if stop is not None and join is None and self.in_loop:
                 join = None
+            if join is None and not self.in_loop:
+                self.hold_live_loads(taken, cond)
             start = self.snapshot()
             outer = self.stmts
             then_body = []
@@ -2396,6 +2447,7 @@ class Lifter:
         if id(base) in heldmap:                           # the base itself was read through another pointer
             target = self.field(ctype, heldmap[id(base)], d)
         self.stmts.append(f'{target.text} = {text};')
+        now = None
         if any(bank[k] is value for bank, k in stale):
             now = copy.copy(value)
             now.text, now.prec = target.text, 0
@@ -2403,6 +2455,20 @@ class Lifter:
                 for j in range(32):
                     if bank[j] is value:
                         bank[j] = now
+        # A comparison of the stored value made before the store
+        # (lwz; addi; cmpwi; stw) now reads the field: p->f = p->f + 1;
+        # if (p->f > 16), not p->f + 1 > 16 (fn_00b59db8).
+        if CR_STORED and not address_text(target.text) and reads.search(value.text):
+            for crf, entry in list(self.cr.items()):
+                parts = list(entry)
+                for n in (0, 1):
+                    if parts[n] is value:
+                        if now is None:
+                            now = copy.copy(value)
+                            now.text, now.prec = target.text, 0
+                        parts[n] = now
+                if parts != list(entry):
+                    self.cr[crf] = tuple(parts)
 
     def sum(self, a, b):
         """The value of add rD,rA,rB."""
@@ -2499,7 +2565,17 @@ class Lifter:
             raise Fail('float argument never set')
         return args + floats
 
-    def hold_loads(self, keep=()):
+    def hold_live_loads(self, at, cond):
+        """HOLD_BEFORE_RETURN: before an early return's test, hold the
+        values read from memory that the path going on at word `at` reads,
+        but not those the test reads (they were read for the test)."""
+        if HOLD_BEFORE_RETURN:
+            regs = {r for r in live_gprs(self.words, at)
+                    if self.gpr[r] is not None and self.gpr[r].text not in str(cond)
+                    and r in getattr(self, 'block_loads', ())}
+            self.hold_loads(regs=regs)
+
+    def hold_loads(self, keep=(), regs=None):
         """Before a call: a value read from memory that a callee-saved
         register (r14-r31, f14-f31) carries across the call was read before
         it (the call may change memory), so it becomes a variable set here.
@@ -2507,9 +2583,12 @@ class Lifter:
         keep: values to leave alone (a virtual call's object). Returns
         {id(old value): variable}."""
         held_of = {}
-        for regs, lo in ((self.gpr, 14), (self.fpr, 14)):
+        banks = ((self.gpr, 14), (self.fpr, 14)) if regs is None else ((self.gpr, 0),)
+        for regbank, lo in banks:
             for r in range(lo, 32):
-                v = regs[r]
+                if regs is not None and (r not in regs or r in (1, 2)):
+                    continue
+                v = regbank[r]
                 if v is None or v.call is not None or v.vt is not None or any(v is x for x in keep):
                     continue
                 if (v.ctype in ('addr', 'gaddr', 'toc', 'frame', 'tls', 'vec') or address_text(v.text)) \

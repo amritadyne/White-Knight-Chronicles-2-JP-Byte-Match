@@ -1427,6 +1427,37 @@ def composites(code):
     return list(dict.fromkeys(out))[:MAX_COMPOSITES]
 
 
+def nested_calls(code):
+    """The code with a call's result that only the next statement reads
+    written into that statement: all such results at once, then each
+    alone. A virtual call's function is then loaded before the inner call
+    (fn_003c546c, 38 near-misses: `a0->vf313(fn_000769b4(...), a2)`)."""
+    lines = code.split('\n')
+    found = []
+    for i in range(1, len(lines) - 1):
+        m = re.fullmatch(r'(\s+)(t\d+) = (.*\b(?:fn|stub)_[0-9a-f]{8}(?:_\d+)?\(.*\));', lines[i])
+        if not m or not re.search(rf'\b{m.group(2)}\b', lines[i + 1]) or re.match(r'\s*(?:if|while|for|switch|return)\b', lines[i + 1]):
+            continue
+        if len(re.findall(rf'\b{m.group(2)}\b', code)) != 3 or len(re.findall(rf'\b{m.group(2)}\b', lines[i + 1])) != 1:
+            continue
+        if not re.search(r'->vf\d+\(|\b(?:fn|stub)_[0-9a-f]{8}(?:_\d+)?\(', lines[i + 1]):
+            continue
+        found.append(i)
+    def apply(sel):
+        out = list(lines)
+        temps = []
+        for i in sorted(sel, reverse=True):
+            m = re.fullmatch(r'(\s+)(t\d+) = (.*);', out[i])
+            temps.append(m.group(2))
+            out[i + 1] = re.sub(rf'\b{m.group(2)}\b', lambda _: f'({m.group(3)})', out[i + 1])
+            del out[i]
+        return '\n'.join(l for l in out if not any(re.fullmatch(rf'\s+[\w ]+\*? {t};', l) for t in temps))
+    if not found:
+        return []
+    sets = [found] + ([[i] for i in found][:4] if len(found) > 1 else [])
+    return [apply(x) for x in sets]
+
+
 def variants(code):
     """Other forms of a lifted function: statement orders, inverted ifs,
     swapped comparisons, a void version, a struct returned by value, and a
@@ -1434,7 +1465,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in unsigned_counts(code) + wide_signs(code) + xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + hoist_args_b(code) + uint_params(code) + uint_composites(code) + vec_temps(code) + vec_struct_temps(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in unsigned_counts(code) + wide_signs(code) + xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + nested_calls(code) + hoist_args_b(code) + uint_params(code) + uint_composites(code) + vec_temps(code) + vec_struct_temps(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
@@ -2611,9 +2642,10 @@ def only_forms(decls, code, calls, address):
     if 'bool_fields' in ONLY:
         for bdecls in bool_fields(decls, code):
             forms += [(bdecls, v, calls) for v in [code] + reorders(code)[:8]]
+            forms += [(bdecls, c, k) for c, k in u32_objects(code, calls)]
         for v in bool_bytes(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:8]]
-    for name in ('unsigned_counts', 'wide_signs'):
+    for name in ('unsigned_counts', 'wide_signs', 'nested_calls'):
         if name in ONLY:
             for v in globals()[name](code):
                 forms += [(decls, x, calls) for x in [v] + reorders(v)[:24]]
@@ -2757,6 +2789,9 @@ def _forms(item):
     # u8 members only ever set to 0 or 1 declared bool (bool_fields).
     for bdecls in bool_fields(decls, code):
         forms += [(bdecls, v, calls) for v in [code] + reorders(code)[:8]]
+        # with an object parameter taken as u32 (u32_objects), the flag
+        # tested first and set last (fn_00921164, fn_00703848)
+        forms += [(bdecls, c, k) for c, k in u32_objects(code, calls)]
     for v in bool_bytes(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:8]]
     forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls) + wide_params(code, calls)

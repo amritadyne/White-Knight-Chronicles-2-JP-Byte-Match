@@ -5,7 +5,31 @@
 extern "C" {
 
 void* fn_005755c0(u32);
+void fn_00575c24(u32, void*, u8);
+int fn_005a88ec(u32, void*);
 void fn_00bc2ee0(void*, void*, int);
+
+struct unk_0057ac14_a0_8;
+struct unk_0057ac14_a0_8 {
+    u32 f_0;
+};
+struct unk_0057ac14_a0 {
+    char pad_0[8];
+    unk_0057ac14_a0_8* f_8;
+    u32 f_c;
+};
+void fn_0057ac14(unk_0057ac14_a0* a0) {
+    int t0;
+    u32 v0;
+    u32 v1;
+    int v2;
+    v0 = (u32)(a0->f_c);
+    v1 = (u32)(a0->f_8->f_0);
+    for (v2 = 0; v2 < 104; v2++) {
+        t0 = fn_005a88ec((u32)(v1), (void*)((int)(v2) * 1));
+        fn_00575c24((u32)(v0), (void*)((int)(v2) * 1), (u8)((u8)t0));
+    }
+}
 
 struct unk_0057ac94_a0_8;
 struct unk_0057ac94_a0_8 {

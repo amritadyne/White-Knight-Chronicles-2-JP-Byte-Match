@@ -7,6 +7,47 @@ extern "C" {
 void fn_00bc8190(void*);
 void fn_00cb8e40(void*);
 
+struct unk_00cdab58_a0_1c;
+struct unk_00cdab58_a0_1c {
+    char pad_0[32];
+    u32 f_20;
+    u32 f_24;
+};
+struct unk_00cdab58_a0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void* vf16(int, int);
+    char pad_4[24];
+    unk_00cdab58_a0_1c* f_1c;
+};
+void* fn_00cdab58(unk_00cdab58_a0* a0) {
+    void* t0;
+    u32 v0;
+    v0 = (u32)(a0->f_1c->f_24);
+    if ((int)(a0->f_1c->f_20) < (int)(0)) {
+        return (void*)(0);
+    }
+    if ((int)(a0->f_1c->f_24) < (int)(0)) {
+        return (void*)(0);
+    }
+    t0 = a0->vf16((int)((int)a0->f_1c->f_20), (int)((int)v0));
+    return (void*)(t0);
+}
+
 struct unk_00cdabdc_a0 {
     void* f_0;
 };

@@ -9,6 +9,23 @@ static void __attribute__((noinline)) stub_008daac4(void* p0) { __asm__ volatile
 void fn_00bc8110(void*, void*, int, int, int);
 void fn_00bc8680(void*, void*, int, float);
 
+struct unk_008da940_a0 {
+    char pad_0[124];
+    float f_7c;
+    float f_80;
+};
+struct unk_008da940_a2 {
+    char pad_0[484];
+    float f_1e4;
+};
+int fn_008da940(unk_008da940_a0* a0, int a1, unk_008da940_a2* a2) {
+    a0->f_80 = a0->f_80 + a2->f_1e4;
+    if (a0->f_7c < a0->f_80) {
+        return (int)(4);
+    }
+    return (int)(3);
+}
+
 struct unk_008da974_a0 {
     char pad_0[116];
     u32 f_74;
