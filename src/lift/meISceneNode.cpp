@@ -13,6 +13,9 @@ void fn_00b830d8(void*);
 void fn_00b840cc(void*);
 void fn_00bcdf90_2(u32, u32, u32, void*);
 void fn_00bcdf90(u32, int, int, void*);
+int fn_00c61740_2(void*, void*);
+void* fn_00c61740(void*, void*);
+void* fn_00c6d290(void*, int);
 
 struct unk_00b76674_a0 {
     char pad_0[24];
@@ -122,6 +125,36 @@ extern char g_00b769c8_0[];
 void fn_00b769c8(unk_00b769c8_a0* a0) {
     fn_00bcdf90_2((u32)(a0->f_14), (u32)(a0->f_0->f_0), (u32)(a0->f_0->f_8), (void*)(g_00b769c8_0));
     fn_00b840cc((void*)((&a0->f_18)));
+}
+
+extern char g_00b76b14_0[];
+extern char g_00b76b14_1[];
+extern char g_00b76b14_2[];
+extern char g_00b76b14_3[];
+extern char g_00b76b14_4[];
+extern char g_00b76b14_5[];
+extern char g_00b76b14_6[];
+extern char g_00b76b14_7[];
+void fn_00b76b14(void) {
+    void* t0;
+    void* t1;
+    void* t2;
+    void* t3;
+    void* t4;
+    void* t5;
+    void* t6;
+    void* t7;
+    t0 = fn_00c61740((void*)(g_00b76b14_1), (void*)(g_00b76b14_0));
+    t1 = fn_00c61740((void*)(t0), (void*)(g_00b76b14_2));
+    t2 = fn_00c61740((void*)(t1), (void*)(g_00b76b14_3));
+    t3 = fn_00c61740((void*)(t2), (void*)(g_00b76b14_4));
+    t4 = fn_00c61740((void*)(t3), (void*)(g_00b76b14_5));
+    t5 = fn_00c61740((void*)(t4), (void*)(g_00b76b14_6));
+    t6 = fn_00c61740((void*)(t5), (void*)(g_00b76b14_7));
+    t7 = fn_00c6d290((void*)(t6), (int)(11));
+    fn_00c61740_2((void*)(t7), (void*)(g_00b76b14_6));
+    for (;;) {
+    }
 }
 
 void* fn_00b76bc4(int a0) {

@@ -5,6 +5,7 @@
 extern "C" {
 
 static void __attribute__((noinline)) stub_00b7b244(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+int fn_00c61740_2(void*, void*);
 void* fn_00c61740(void*, void*);
 int fn_00c6b7a8(void*);
 void* fn_00c6d290(void*, int);
@@ -44,6 +45,36 @@ void fn_00b7b3d0(int a0) {
         t1 = fn_00c61740((void*)(g_00b7b3d0_1), (void*)(g_00b7b3d0_0));
         t2 = fn_00c6d290((void*)(t1), (int)(t0));
         t3 = fn_00c6b7a8((void*)(t2));
+    }
+}
+
+extern char g_00b7be24_0[];
+extern char g_00b7be24_1[];
+extern char g_00b7be24_2[];
+extern char g_00b7be24_3[];
+extern char g_00b7be24_4[];
+extern char g_00b7be24_5[];
+extern char g_00b7be24_6[];
+extern char g_00b7be24_7[];
+void fn_00b7be24(void) {
+    void* t0;
+    void* t1;
+    void* t2;
+    void* t3;
+    void* t4;
+    void* t5;
+    void* t6;
+    void* t7;
+    t0 = fn_00c61740((void*)(g_00b7be24_1), (void*)(g_00b7be24_0));
+    t1 = fn_00c61740((void*)(t0), (void*)(g_00b7be24_2));
+    t2 = fn_00c61740((void*)(t1), (void*)(g_00b7be24_3));
+    t3 = fn_00c61740((void*)(t2), (void*)(g_00b7be24_4));
+    t4 = fn_00c61740((void*)(t3), (void*)(g_00b7be24_5));
+    t5 = fn_00c61740((void*)(t4), (void*)(g_00b7be24_6));
+    t6 = fn_00c61740((void*)(t5), (void*)(g_00b7be24_7));
+    t7 = fn_00c6d290((void*)(t6), (int)(419));
+    fn_00c61740_2((void*)(t7), (void*)(g_00b7be24_6));
+    for (;;) {
     }
 }
 

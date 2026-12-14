@@ -4,6 +4,63 @@
 
 extern "C" {
 
+static void __attribute__((noinline)) stub_00b60308(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+
+struct unk_00b604a0_a1 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual int vf3(int);
+    virtual int vf4(void);
+    virtual void vf5();
+    virtual int vf6(void);
+    virtual int vf7(void);
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16(void*, int);
+};
+int fn_00b604a0(void* a0, unk_00b604a0_a1* a1) {
+    int t0;
+    int t1;
+    int t2;
+    int t4;
+    int t5;
+    int t6;
+    char l[8] __attribute__((aligned(8)));
+    t0 = a1->vf3((int)(0));
+    if ((int)((u32)(t0) & 0xff) == (int)(0)) {
+        return (int)(0);
+    }
+    t1 = a1->vf7();
+    if ((int)((u32)(t1) & 0xff) == (int)(0)) {
+        return (int)(0);
+    }
+    t2 = a1->vf6();
+    if ((int)(t2) != (int)(3)) {
+        return (int)(0);
+    }
+    a1->vf16((void*)((&l)), (int)(4));
+    t4 = a1->vf4();
+    for (;;) {
+        t5 = a1->vf3((int)(0));
+        if ((int)((u32)(t5) & 0xff) == (int)(0)) {
+            break;
+        }
+        t6 = a1->vf6();
+        if ((int)(t6) != (int)(2)) {
+            continue;
+        }
+        stub_00b60308((void*)(a0), (void*)(a1));
+    }
+    ((void (*)(void))(FIELD(void*, FIELD(u32, a1, 0), 20)))();
+    return (int)(1);
+}
 
 struct unk_00b60908_a0 {
     char pad_0[12];

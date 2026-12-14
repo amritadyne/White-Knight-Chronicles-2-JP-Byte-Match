@@ -1642,6 +1642,8 @@ class Lifter:
             body += self.parallel([(var, self.gpr[r]) for r, var in carried.items()])
             if counted:
                 cond = f'--{counter} != 0'
+            elif not conditional:
+                pass                            # b header: for (;;), left only by break or return
             else:
                 bi = (last >> 16) & 31
                 if (bi >> 2) not in self.cr:
@@ -1671,17 +1673,17 @@ class Lifter:
         self.loop_vars.pop()
         self.in_loop.pop()
         self.stmts = outer
-        if reached_latch and not jumps:
+        if reached_latch and not jumps and cond is not None:
             self.stmts.append(['do', body, cond])
         else:
-            if reached_latch:
+            if reached_latch and cond is not None:
                 body.append(['if', negate(cond), ['break;'], []])
             self.stmts.append(['for', body])
         self.bfresh = set()
         # After the loop: the loop variables; anything else the body wrote is unknown.
         for r in written:
             self.gpr[r] = carried.get(r)
-        exits = reached_latch or self.loop_broke
+        exits = reached_latch and cond is not None or self.loop_broke
         self.ended = not exits
         self.loop_broke = False
         return exit_
@@ -2827,6 +2829,8 @@ class Lifter:
         return args
 
     def call(self, target, local=False):
+        if target == self.address:
+            raise Fail('recursive call')            # its prototype would clash with its definition
         self.hold_loads()
         nargs, nfargs, complete = self.arity(target)
         if target in VARARGS:
@@ -3137,6 +3141,34 @@ class Lifter:
             for r in self.returns:
                 if r['value'] is not None and r['value'].call is not None:
                     r['value'].call['used'] = True
+        # A call result a statement names (tN) is used, even if no read
+        # marked it: a loop variable updated from it at the latch. Lines
+        # drop_dead_vars will remove do not count.
+        texts = []
+
+        def walk(x, seen=set()):
+            if isinstance(x, str):
+                texts.append(x)
+            elif isinstance(x, dict):
+                if id(x) in seen:
+                    return
+                seen.add(id(x))
+                for k, y in x.items():
+                    if k != 'temp':
+                        walk(y)
+            elif isinstance(x, (list, tuple)):
+                for y in x:
+                    walk(y)
+        walk(self.stmts, set())
+        named = set()
+        if any(not info['used'] and re.search(rf'\b{info["temp"]}\b', t)
+               for info in self.calls.values() for t in texts):
+            alive = drop_dead_vars(texts, {n for _, n in self.vars}, tidy=False)
+            for t in alive:
+                named.update(re.findall(r'\bt\d+\b', t))
+        for info in self.calls.values():
+            if not info['used'] and info['temp'] in named:
+                info['used'] = True
         callees, top = {}, []
         for info in self.calls.values():
             if info['used']:
@@ -3392,7 +3424,7 @@ def drop_loop_guards(stmts):
     return out
 
 
-def drop_dead_vars(body, names):
+def drop_dead_vars(body, names, tidy=True):
     """Remove merge variables nobody reads: their declarations and every
     assignment to them. GCC deletes such stores too, but late: left in, they
     change which induction variables it picks for a loop."""
@@ -3416,6 +3448,8 @@ def drop_dead_vars(body, names):
             if own in dead:
                 alive[k] = False
     body = [l for keep, l in zip(alive, body) if keep]
+    if not tidy:
+        return body
     # Branches left empty: "} else {" straight before "}", and "if (c) {}".
     out = []
     for l in body:

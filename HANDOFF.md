@@ -28,9 +28,27 @@ tools.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
-  26,085 -> 26,087 -> 26,110 -> 26,114 -> 26,121 -> 26,122 (8.73% -> 9.77%
-  of code, 932 units complete),
+  26,085 -> 26,087 -> 26,110 -> 26,114 -> 26,121 -> 26,122 -> 26,125
+  (8.73% -> 9.78% of code, 932 units complete),
   nothing lost at any step:
+  - **Endless loops (`for (;;)`, +3 matches, +141 near-misses).** Most of
+    the "BO N" failures (201 functions, 114 KB, as "BO 31") were loops
+    whose latch is an unconditional `b header`, left only by break or
+    return: `loop()` read the condition bits of the `b`. Such a latch is
+    now `for (;;)` with no test. A call result that only a loop variable
+    takes at the latch was never marked used (`v19 = t3` with t3
+    undeclared); render() now marks a call used when its tN is named by a
+    line that drop_dead_vars keeps (only lines it keeps: marking all of
+    them lost 5 matches, whose callee prototypes turned int). In an
+    unpruned lift 33,855 -> 34,000 functions compile, near-misses
+    11,161 -> 11,302 (319 new, 104 KB; 53 at 80% or more). Left in "BO N":
+    `bdz` as a loop's count exit in the middle of a search loop (BO 18,
+    211 functions, 55 KB; fn_0001e5ec: `lbz; cmpwi '.'; beq found; ...;
+    bdz notfound; ...; bne back`), not the bdz latch `_bdz_latches`
+    rewrites. Newly lifted self-recursive functions (fn_00cde9a0) declared
+    themselves with another signature and left a unit that failed to
+    compile after lift_all.sh; a direct call to the function itself is now
+    a lift failure ("recursive call").
   - Bytes columns: `deltas.py --bytes`, `nearmiss.py --bytes`, `lift.py
     --why` and `tools/research/fails.py` (lines `address size reason`)
     count the original's code bytes per group. Census of the unmatched
@@ -813,7 +831,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,122 of 51,929 functions** (9.77% of code, 932 of 4,662
+- Matched: **26,125 of 51,929 functions** (9.78% of code, 932 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
