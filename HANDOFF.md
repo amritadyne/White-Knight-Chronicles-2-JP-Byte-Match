@@ -25,12 +25,46 @@ tools.
 
 ## Current state
 
+- Local session "Warden", 2026-12-14 evening: a full `permute_all.sh` over
+  all 16,218 near-misses (16 threads, about 3 hours), the first run of the
+  day's new permuter forms beyond their own groups and the first full run
+  since the bool_fields/pointer_fields crash was fixed: 26,140 -> 26,262
+  (+122, nothing lost). Merged with Ember's bdz loops: **26,272** (9.91% of
+  code, 936 units complete). The 1,236 near-misses Ember's lifter change
+  added (c3265d62) have not been permuted yet.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
   26,085 -> 26,087 -> 26,110 -> 26,114 -> 26,121 -> 26,122 -> 26,125 ->
-  26,140 (8.73% -> 9.80% of code, 932 units complete),
+  26,140 -> 26,150 (8.73% -> 9.80% of code, 932 units complete),
   nothing lost at any step:
+  - **bdz search loops (+10; unpruned lift 36,905 -> 38,141 functions
+    compile, near-misses 12,990 -> 13,923, nothing lost).** GCC lays out
+    `for (i = 0; i < n; i++, p++) if (p->k == key) ...` with the first
+    element's test before the loop and the count's exit as a bdz inside
+    it: `T0; bc F; H: S; bdz X; T; bc H` (fn_002389a0, fn_0001e5ec).
+    `search_loops()` rewrites the words to the plain counted loop
+    `T; bc! F; S; bdnz; b X` (T0 removed when T matches it modulo
+    update-form displacements; S must be dead on the X path, checked by
+    `_dead_from`, which follows branches and treats a bl as reading the
+    argument registers set before it). An update-form load in T becomes
+    a plain load at 0 with the step after the exit test (p->k; p++). The
+    lift tries the rewritten words first. In such loops pointer variables
+    are char* (`loop_ctype`): stepped as void*, GCC zero-extends them
+    again before each load. A cfor whose dropped guard was `count != 0`
+    (beq) compares unsigned, `(u32)i < (u32)(n)`: GCC writes ble for a
+    signed count (fn_002389a0 matches with both; the 00319bb8 family
+    with the unsigned compare). Loops left with a bdz exit inside get a
+    counter, `if (--vN == 0)` like the bdz, instead of failing on "BO
+    18": low-scoring but compiling. Also: a void* narrowed to u8/u16 is
+    cast through int; a call result is kept when a variable read only
+    in a call's arguments takes it, and call dicts copied by
+    snapshot/restore are marked used too. The rewrite only covers 9 of
+    the 422 unmatched functions with a bdz: 264 have loops with branches
+    of their own (fn_00014354: entered by a jump to the test, several
+    `continue` paths into the step block that ends in the bdz), and 77
+    have no plain conditional latch (fn_00013fe8). That is the next
+    layout to teach.
   - **void* arithmetic, permuter crash (+15).** A call result whose type
     only later became void* (`t1 + 4`) does not compile in C++; render()
     now writes `(char*)t1 + 4` for void* temporaries and variables (it
@@ -849,7 +883,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,140 of 51,929 functions** (9.80% of code, 932 of 4,662
+- Matched: **26,272 of 51,929 functions** (9.91% of code, 936 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
