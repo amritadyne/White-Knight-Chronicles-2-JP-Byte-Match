@@ -23,9 +23,34 @@ static int __attribute__((noinline)) stub_000beebc(u32 p0, u16 p1, void* p2, voi
 static int __attribute__((noinline)) stub_000bef64(u32 p0, u16 p1, int p2, int p3, int p4, int p5, int p6) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5), "r"(p6)); return r; }
 static void __attribute__((noinline)) stub_000bf76c(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static int __attribute__((noinline)) stub_000bfc14(u32 p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void* __attribute__((noinline)) stub_000bfcec_2(u32 p0, void* p1, int p2, int p3, int p4, u16 p5, void* p6) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5), "r"(p6)); return r; }
+static void* __attribute__((noinline)) stub_000bfcec_3(u32 p0, void* p1, int p2, u16 p3, u16 p4, u16 p5, void* p6) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5), "r"(p6)); return r; }
+static void* __attribute__((noinline)) stub_000bfcec(u32 p0, void* p1, void* p2, u16 p3, u16 p4, u16 p5, void* p6) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5), "r"(p6)); return r; }
 static int __attribute__((noinline)) stub_000bfeb0(void* p0, void* p1, void* p2, u16 p3, u16 p4, u16 p5) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); return r; }
 static int __attribute__((noinline)) stub_000c005c(void* p0, void* p1, u16 p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 static int __attribute__((noinline)) stub_000c0184(void* p0, void* p1, u16 p2, u16 p3, u16 p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
+
+struct unk_000bfeb0_gm7040;
+struct unk_000bfeb0_gm7040_0;
+struct unk_000bfeb0_gm7040 {
+    unk_000bfeb0_gm7040_0* f_0;
+};
+struct unk_000bfeb0_gm7040_0 {
+    char pad_0[72];
+    u32 f_48;
+};
+struct unk_000bfeb0_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+extern unk_000bfeb0_gm7040 g_000bfeb0_0;
+void* fn_000bfeb0(unk_000bfeb0_a0* a0, void* a1, void* a2, int a3, int a4, int a5) {
+    void* t1;
+    stub_000bf76c((void*)(a0));
+    t1 = stub_000bfcec((u32)((&g_000bfeb0_0)->f_0->f_48), (void*)(a1), (void*)(a2), (u16)((u16)a3), (u16)((u16)a4), (u16)((u16)a5), (void*)(a0));
+    a0->f_4 = (u32)((char*)t1 + 4);
+    return (void*)(t1);
+}
 
 struct unk_000bff4c_a0 {
     void* f_0;
@@ -47,6 +72,28 @@ void fn_000bffd4(unk_000bffd4_a0* a0, void* a1, void* a2, int a3, int a4, int a5
     stub_000bfeb0((void*)(a0), (void*)(a1), (void*)(a2), (u16)((u16)a3), (u16)((u16)a4), (u16)((u16)a5));
 }
 
+struct unk_000c005c_gm7040;
+struct unk_000c005c_gm7040_0;
+struct unk_000c005c_gm7040 {
+    unk_000c005c_gm7040_0* f_0;
+};
+struct unk_000c005c_gm7040_0 {
+    char pad_0[72];
+    u32 f_48;
+};
+struct unk_000c005c_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+extern unk_000c005c_gm7040 g_000c005c_0;
+void* fn_000c005c(unk_000c005c_a0* a0, void* a1, int a2) {
+    void* t1;
+    stub_000bf76c((void*)(a0));
+    t1 = stub_000bfcec_2((u32)((&g_000c005c_0)->f_0->f_48), (void*)(a1), (int)(0), (int)(0), (int)(0), (u16)((u16)a2), (void*)(a0));
+    a0->f_4 = (u32)((char*)t1 + 4);
+    return (void*)(t1);
+}
+
 struct unk_000c00d4_a0 {
     void* f_0;
 };
@@ -65,6 +112,28 @@ void fn_000c012c(unk_000c012c_a0* a0, void* a1, int a2) {
     a0->f_0 = (void*)(g_000c012c_0);
     stub_000bf76c((void*)(a0));
     stub_000c005c((void*)(a0), (void*)(a1), (u16)((u16)a2));
+}
+
+struct unk_000c0184_gm7040;
+struct unk_000c0184_gm7040_0;
+struct unk_000c0184_gm7040 {
+    unk_000c0184_gm7040_0* f_0;
+};
+struct unk_000c0184_gm7040_0 {
+    char pad_0[72];
+    u32 f_48;
+};
+struct unk_000c0184_a0 {
+    char pad_0[4];
+    u32 f_4;
+};
+extern unk_000c0184_gm7040 g_000c0184_0;
+void* fn_000c0184(unk_000c0184_a0* a0, void* a1, int a2, int a3, int a4) {
+    void* t1;
+    stub_000bf76c((void*)(a0));
+    t1 = stub_000bfcec_3((u32)((&g_000c0184_0)->f_0->f_48), (void*)(a1), (int)(0), (u16)((u16)a3), (u16)((u16)a4), (u16)((u16)a2), (void*)(a0));
+    a0->f_4 = (u32)((char*)t1 + 4);
+    return (void*)(t1);
 }
 
 struct unk_000c0214_a0 {

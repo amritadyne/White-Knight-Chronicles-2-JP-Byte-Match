@@ -13,6 +13,7 @@ void fn_0003fab4_2(void*, int);
 void fn_0003fab4(int, int);
 int fn_00074fc0(int, u32);
 int fn_00075014(int);
+void* fn_002e3f84(void*);
 static void* __attribute__((noinline)) stub_004e11c4(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
 
 struct unk_004e03b8_g400;
@@ -176,6 +177,48 @@ int fn_004e10c4(void* a0) {
     }
     fn_0003fab4_2((void*)(a0), (int)(1));
     return (int)(1);
+}
+
+struct unk_004e11c4_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9();
+    virtual void vf10();
+    virtual void vf11();
+    virtual void vf12();
+    virtual void vf13();
+    virtual void vf14();
+    virtual void vf15();
+    virtual void vf16();
+    virtual void vf17();
+    virtual void vf18();
+    virtual void vf19();
+    virtual void vf20();
+    virtual void* vf21(int, int, int);
+};
+extern char g_004e11c4_0[];
+void* fn_004e11c4(void) {
+    void* t0;
+    void* t1;
+    if ((int)(FIELD(u32, FIELD(u32, g_004e11c4_0, 0), 0)) == (int)(0)) {
+        return (void*)(0);
+    }
+    t0 = fn_002e3f84((void*)(FIELD(u32, FIELD(u32, g_004e11c4_0, 0), 0)));
+    if ((int)(t0) == (int)(0)) {
+        return (void*)(0);
+    }
+    t1 = ((unk_004e11c4_vc0*)(t0))->vf21((int)(0), (int)(0), (int)(0));
+    if ((int)(t1) != (int)(0)) {
+        return (void*)((char*)t1 + 108);
+    }
+    return (void*)(0);
 }
 
 int fn_004e14e0(int a0) {

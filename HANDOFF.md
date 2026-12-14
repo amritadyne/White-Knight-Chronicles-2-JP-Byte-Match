@@ -28,9 +28,27 @@ tools.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
-  26,085 -> 26,087 -> 26,110 -> 26,114 -> 26,121 -> 26,122 -> 26,125
-  (8.73% -> 9.78% of code, 932 units complete),
+  26,085 -> 26,087 -> 26,110 -> 26,114 -> 26,121 -> 26,122 -> 26,125 ->
+  26,140 (8.73% -> 9.80% of code, 932 units complete),
   nothing lost at any step:
+  - **void* arithmetic, permuter crash (+15).** A call result whose type
+    only later became void* (`t1 + 4`) does not compile in C++; render()
+    now writes `(char*)t1 + 4` for void* temporaries and variables (it
+    never changes code that compiled), +13 matches directly. One shape it
+    exposes, `(int)((char*)t0 + 80) == (int)(0)`, crashes GCC 4.1's VRP
+    (internal compiler error in compare_values, fn_0045f554) and took
+    three matched neighbours with it: the lifter refuses it ("pointer plus
+    constant compared with 0"). permute.py had crashed since 8eb774b2 for
+    any function reaching bool_fields or pointer_fields: the
+    zero_store_groups block meant for float_zeros was pasted into both,
+    where `address` is undefined (a NameError in a worker ends the whole
+    run; check permute output for tracebacks). Removed there. The limited
+    permute of the 319 functions the `for (;;)` change lifted (195 at -O2,
+    56 Havok with -fno-strict-aliasing, the rest not near-misses then)
+    tried 92,344 variants: +2 (fn_00719ba4, fn_00b7b00c). Still failing
+    to compile among them: `/*return address*/` and `/*frame*/` in
+    expressions (fn_001b3aa0, fn_007ad7fc), a pointer compared with an
+    int (fn_007ce6e0), void* to u8 (fn_00aeef28).
   - **Endless loops (`for (;;)`, +3 matches, +141 near-misses).** Most of
     the "BO N" failures (201 functions, 114 KB, as "BO 31") were loops
     whose latch is an unconditional `b header`, left only by break or
@@ -831,7 +849,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,125 of 51,929 functions** (9.78% of code, 932 of 4,662
+- Matched: **26,140 of 51,929 functions** (9.80% of code, 932 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

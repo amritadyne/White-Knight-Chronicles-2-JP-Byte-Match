@@ -3293,6 +3293,14 @@ class Lifter:
             return out
         body = [l.strip('\n') for l in top] + lines(drop_loop_guards(self.stmts), 0)
         body = drop_dead_vars(body, {n for _, n in self.vars})
+        # void* names in arithmetic (a call result typed void* only later)
+        # do not compile: byte offsets through char*.
+        vptrs = [m.group(1) for l in body for m in [re.fullmatch(r'\s*void\* ([tv]\d+);', l)] if m]
+        if vptrs:
+            pat = re.compile(r'(?<!\(char\*\))(?<![\w.>])(' + '|'.join(vptrs) + r') ([+-]) ')
+            body = [l if re.fullmatch(r'\s*void\* [tv]\d+;', l) else pat.sub(r'(char*)\1 \2 ', l) for l in body]
+            if any(re.search(r'\(\(char\*\)[tv]\d+ [+-] \d+\) [!=]= \(int\)\(0\)', l) for l in body):
+                raise Fail('pointer plus constant compared with 0')   # GCC 4.1 VRP crashes on it
         # A trailing "return;" in a void function is implicit.
         while body and body[-1] == 'return;':
             body.pop()

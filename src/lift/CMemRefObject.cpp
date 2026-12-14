@@ -5,12 +5,24 @@
 extern "C" {
 
 void wkc2_may_throw(void);
-static void* __attribute__((noinline)) stub_00032cc0(int p0, int p1) { wkc2_may_throw(); void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void* __attribute__((noinline)) stub_00032cc0_2(int p0, int p1) { wkc2_may_throw(); void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void* __attribute__((noinline)) stub_00032cc0(int p0, void* p1) { wkc2_may_throw(); void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+int fn_00bc2ee0(void*, void*, void*);
 void fn_01056574(void*);
+
+void* fn_00032dc0(int a0, int a1, void* a2, void* a3) throw() {
+    void* t0;
+    int t1;
+    t0 = stub_00032cc0((int)(a1), (void*)(a3));
+    if ((int)(t0) != (int)(0)) {
+        t1 = fn_00bc2ee0((void*)((char*)t0 + 12), (void*)(a2), (void*)((char*)a3 + -12));
+    }
+    return (void*)(t0);
+}
 
 void* fn_00032e50(int a0, int a1) throw() {
     void* t0;
-    t0 = stub_00032cc0((int)(a1), (int)(a0));
+    t0 = stub_00032cc0_2((int)(a1), (int)(a0));
     return (void*)(t0);
 }
 

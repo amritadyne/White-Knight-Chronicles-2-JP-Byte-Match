@@ -4,7 +4,129 @@
 
 extern "C" {
 
+static int __attribute__((noinline)) stub_00039b00(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_00039ba4(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_00039c38(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_00039ce0(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_00039d80(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static void* __attribute__((noinline)) stub_00039e24(void* p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static float __attribute__((noinline)) stub_00039ec4(void* p0) { float r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_00039fe8(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+static void __attribute__((noinline)) stub_0003a040(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_0003a08c(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_0003a0e0(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_0003a104(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_0003a14c(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_0003a198(void* p0, float p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_0003a618(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+
+struct unk_0003b5d0_a0 {
+    u8 f_0;
+};
+extern char g_0003b5d0_0[];
+void* fn_0003b5d0(unk_0003b5d0_a0* a0) {
+    int t0;
+    int t1;
+    float t2;
+    void* t4;
+    int t6;
+    int t8;
+    int t10;
+    int t12;
+    switch (a0->f_0) {
+    case 0:
+        t0 = stub_00039b00((void*)(a0));
+        t1 = stub_00039fe8((void*)(a0), (int)((int)(signed char)(t0) + 1));
+        break;
+    case 6:
+        t2 = stub_00039ec4((void*)(a0));
+        stub_0003a198((void*)(a0), (float)(t2 + 1.0f));
+        return (void*)(a0);
+        break;
+    case 5:
+        t4 = stub_00039e24((void*)(a0));
+        stub_0003a14c((void*)(a0), (void*)((char*)t4 + 1));
+        return (void*)(a0);
+        break;
+    case 4:
+        t6 = stub_00039d80((void*)(a0));
+        stub_0003a104((void*)(a0), (int)(t6 + 1));
+        return (void*)(a0);
+        break;
+    case 3:
+        t8 = stub_00039ce0((void*)(a0));
+        stub_0003a0e0((void*)(a0), (int)(((u32)(t8) & 0xffff) + 1));
+        return (void*)(a0);
+        break;
+    case 2:
+        t10 = stub_00039c38((void*)(a0));
+        stub_0003a08c((void*)(a0), (int)((int)(short)(t10) + 1));
+        return (void*)(a0);
+        break;
+    case 1:
+        t12 = stub_00039ba4((void*)(a0));
+        stub_0003a040((void*)(a0), (int)(((u32)(t12) & 0xff) + 1));
+        return (void*)(a0);
+        break;
+    default:
+        break;
+    }
+    return (void*)(a0);
+}
+
+struct unk_0003b730_a0 {
+    u8 f_0;
+};
+extern char g_0003b730_0[];
+void* fn_0003b730(unk_0003b730_a0* a0) {
+    int t0;
+    int t1;
+    float t2;
+    void* t4;
+    int t6;
+    int t8;
+    int t10;
+    int t12;
+    switch (a0->f_0) {
+    case 0:
+        t0 = stub_00039b00((void*)(a0));
+        t1 = stub_00039fe8((void*)(a0), (int)((int)(signed char)(t0) + -1));
+        break;
+    case 6:
+        t2 = stub_00039ec4((void*)(a0));
+        stub_0003a198((void*)(a0), (float)(t2 - 1.0f));
+        return (void*)(a0);
+        break;
+    case 5:
+        t4 = stub_00039e24((void*)(a0));
+        stub_0003a14c((void*)(a0), (void*)((char*)t4 + -1));
+        return (void*)(a0);
+        break;
+    case 4:
+        t6 = stub_00039d80((void*)(a0));
+        stub_0003a104((void*)(a0), (int)(t6 + -1));
+        return (void*)(a0);
+        break;
+    case 3:
+        t8 = stub_00039ce0((void*)(a0));
+        stub_0003a0e0((void*)(a0), (int)(((u32)(t8) & 0xffff) + -1));
+        return (void*)(a0);
+        break;
+    case 2:
+        t10 = stub_00039c38((void*)(a0));
+        stub_0003a08c((void*)(a0), (int)((int)(short)(t10) + -1));
+        return (void*)(a0);
+        break;
+    case 1:
+        t12 = stub_00039ba4((void*)(a0));
+        stub_0003a040((void*)(a0), (int)(((u32)(t12) & 0xff) + -1));
+        return (void*)(a0);
+        break;
+    default:
+        break;
+    }
+    return (void*)(a0);
+}
 
 int fn_0003bb74(int a0, int a1) {
     stub_0003a618((int)(a0), (int)(a1));

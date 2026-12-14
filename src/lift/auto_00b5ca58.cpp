@@ -4,9 +4,11 @@
 
 extern "C" {
 
+static void* __attribute__((noinline)) stub_00b5d4d8(int p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 int fn_00b63da8(int);
 void fn_00bcdc40(u32);
 int fn_00bcdf30(int, int);
+void fn_00bce070(int);
 
 struct unk_00b5cae4_a0 {
     char pad_0[16];
@@ -241,6 +243,13 @@ int fn_00b5d460(unk_00b5d460_a0* a0) {
     a0->f_30 = (u32)(0);
     a0->f_28 = (u32)(t0);
     return (int)(t0);
+}
+
+void* fn_00b5d630(int a0) {
+    void* t1;
+    fn_00bce070((int)(a0));
+    t1 = stub_00b5d4d8((int)(a0));
+    return (void*)((char*)t1 + 80);
 }
 
 }

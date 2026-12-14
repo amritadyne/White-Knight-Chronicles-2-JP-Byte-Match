@@ -6,7 +6,8 @@ extern "C" {
 
 static void* __attribute__((noinline)) stub_0055eb2c(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_0055fab0(int p0, int p1, void* p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
-static void* __attribute__((noinline)) stub_0055faf4(int p0, int p1, int p2) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+static void* __attribute__((noinline)) stub_0055faf4_2(int p0, int p1, int p2) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+static void* __attribute__((noinline)) stub_0055faf4(void* p0, void* p1, void* p2) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 static int __attribute__((noinline)) stub_0055fb64(int p0, void* p1, void* p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 void fn_0059b248(u32, int, int, int);
 void fn_0059b2c8(u32, int, int, int);
@@ -17,6 +18,7 @@ void fn_0059bb54(u32);
 void fn_0059bb5c(u32);
 void fn_0059bb64(u32);
 int fn_0059bbc4(u32);
+int fn_005afc18(void*);
 int fn_005b024c(void*, void*);
 
 struct unk_0055fab0_a1 {
@@ -35,6 +37,30 @@ void* fn_0055fab0(int a0, unk_0055fab0_a1* a1, void* a2) {
     return (void*)(v0);
 }
 
+struct unk_0055fb64_a1 {
+    char pad_0[4];
+    u32 f_4;
+};
+void* fn_0055fb64(void* a0, unk_0055fb64_a1* a1, void* a2) {
+    int t0;
+    void* t1;
+    if ((int)(a1) == (int)(0)) {
+        return (void*)(0);
+    }
+    if ((int)(a1->f_4) == (int)(0)) {
+        return (void*)(0);
+    }
+    t0 = fn_005afc18((void*)(a1->f_4));
+    if ((u32)(t0) <= (u32)(a2)) {
+        return (void*)(0);
+    }
+    t1 = stub_0055faf4((void*)(a0), (void*)(a1), (void*)(a2));
+    if ((int)(t1) != (int)(0)) {
+        return (void*)((char*)t1 + 13);
+    }
+    return (void*)(0);
+}
+
 void fn_0055fbf4(int a0, int a1, void* a2) {
     void* t0;
     t0 = stub_0055eb2c((int)(a0), (int)(a1));
@@ -43,7 +69,7 @@ void fn_0055fbf4(int a0, int a1, void* a2) {
 
 void fn_0055fc38(int a0, int a1, int a2) {
     void* t0;
-    t0 = stub_0055faf4((int)(a0), (int)(a1), (int)(a2));
+    t0 = stub_0055faf4_2((int)(a0), (int)(a1), (int)(a2));
     stub_0055fab0((int)(a0), (int)(a1), (void*)(t0));
 }
 

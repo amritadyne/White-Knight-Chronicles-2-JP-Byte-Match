@@ -1219,12 +1219,6 @@ def bool_fields(decls, code):
     if not found:
         return []
     sets = [found] + ([[f] for f in found][:4] if len(found) > 1 else [])
-    # The fields each zero register of the original stores (the floats are
-    # one of these groups): fn_0049b1b8.
-    for g in zero_store_groups(address):
-        s = [(tag, f) for tag, f in found if int(f[2:], 16) in g]
-        if s and s not in sets:
-            sets.insert(1, s)
     out = []
     for fs in sets:
         new = []
@@ -2778,12 +2772,6 @@ def pointer_fields(decls, code):
     if not found:
         return []
     sets = [found] + ([[f] for f in found][:4] if len(found) > 1 else [])
-    # The fields each zero register of the original stores (the floats are
-    # one of these groups): fn_0049b1b8.
-    for g in zero_store_groups(address):
-        s = [(tag, f) for tag, f in found if int(f[2:], 16) in g]
-        if s and s not in sets:
-            sets.insert(1, s)
     out = []
     for fs in sets:
         nd = []
