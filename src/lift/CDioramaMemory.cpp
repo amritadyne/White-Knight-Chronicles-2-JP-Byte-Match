@@ -6,7 +6,7 @@ extern "C" {
 
 void fn_00b2e800(int, void*);
 void fn_00bc8190(void*);
-void fn_00bc8890(int, void*, u32, u32, int, int, int, int);
+void fn_00bc8890(int, void*, u32, u32);
 void* fn_00bc9280(int);
 int fn_00bcbcf0(void*);
 void fn_00bcbd00(u32, int);
@@ -83,8 +83,8 @@ void fn_00931a74(unk_00931a74_a0* a0) {
 }
 
 extern char g_00931b84_0[];
-void fn_00931b84(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7) {
-    fn_00bc8890((int)(a1), (void*)(g_00931b84_0), (u32)(((u32)(a0) >> 13) & 0x7), (u32)((u32)(a0) & 0x1fff), (int)(a4), (int)(a5), (int)(a6), (int)(a7));
+void fn_00931b84(int a0, int a1) {
+    fn_00bc8890((int)(a1), (void*)(g_00931b84_0), (u32)(((u32)(a0) >> 13) & 0x7), (u32)((u32)(a0) & 0x1fff));
 }
 
 }

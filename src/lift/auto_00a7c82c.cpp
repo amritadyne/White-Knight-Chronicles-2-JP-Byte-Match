@@ -4,9 +4,11 @@
 
 extern "C" {
 
+static int __attribute__((noinline)) stub_00a7d6f0(void* p0, void* p1, void* p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 static int __attribute__((noinline)) stub_00a7db48(int p0, int p1, void* p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 static int __attribute__((noinline)) stub_00a7dc24(int p0, void* p1, void* p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 static void __attribute__((noinline)) stub_00a7de30(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+void fn_00aa5d44(u32, void*, int, void*, int);
 int fn_00bc97a0(u32, void*);
 
 struct unk_00a7d198_gm1b04;
@@ -90,6 +92,45 @@ void fn_00a7ddf8(u32 a0, u32 a1, int a2) {
 
 void fn_00a7e87c(int a0) {
     stub_00a7de30((int)(a0), (int)(-1));
+}
+
+struct unk_00a7f074_gm1ad8;
+struct unk_00a7f074_gm1afc;
+struct unk_00a7f074_gm1b04;
+struct unk_00a7f074_gm1ad8 {
+    u32 f_0;
+};
+struct unk_00a7f074_gm1afc {
+    u32 f_0;
+};
+struct unk_00a7f074_gm1b04 {
+    char pad_0[64];
+    u32 f_40;
+    u32 f_44;
+};
+extern unk_00a7f074_gm1b04 g_00a7f074_0;
+extern unk_00a7f074_gm1afc g_00a7f074_1;
+extern unk_00a7f074_gm1ad8 g_00a7f074_2;
+extern char g_00a7f074_3[];
+extern char g_00a7f074_4[];
+int fn_00a7f074(u32 a0, void* a1, void* a2) {
+    int t1;
+    if ((int)(a0) >= (int)(0)) {
+        if ((int)((&g_00a7f074_0)->f_44 + -1) < (int)(a0)) {
+            if ((int)((u32)((&g_00a7f074_1)->f_0) & 0x1) == (int)(0)) {
+                return (int)(0);
+            }
+            fn_00aa5d44((u32)((&g_00a7f074_2)->f_0), (void*)(g_00a7f074_4), (int)(2127), (void*)(g_00a7f074_3), (int)((int)a0));
+            return (int)(0);
+        }
+        t1 = stub_00a7d6f0((void*)((int)((int)(a0) * 148) + (int)((&g_00a7f074_0)->f_40)), (void*)(a1), (void*)(a2));
+        return (int)(t1);
+    }
+    if ((int)((u32)((&g_00a7f074_1)->f_0) & 0x1) == (int)(0)) {
+        return (int)(0);
+    }
+    fn_00aa5d44((u32)((&g_00a7f074_2)->f_0), (void*)(g_00a7f074_4), (int)(2127), (void*)(g_00a7f074_3), (int)((int)a0));
+    return (int)(0);
 }
 
 }

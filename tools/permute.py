@@ -818,6 +818,40 @@ def memsets(code):
                 continue
         out.append(lines[i])
         i += 1
+    return ['\n'.join(out)] + word_memsets(code) if changed else word_memsets(code)
+
+
+ZERO_WORD = re.compile(r'^(\s*)\(\(u32\*\)(?P<b>.+)\)\[(?P<i>\d+)\] = \(u32\)\(0\);$')
+
+
+def word_memsets(code):
+    """A run of word stores of 0 to the indexes lo..hi of one base (in any
+    order) as one memset: GCC expands __builtin_memset of a word-aligned
+    array into word stores, the last word first (fn_00ae4638: [8], then
+    [0] to [7])."""
+    lines = code.split('\n')
+    out, i, changed = [], 0, False
+    while i < len(lines):
+        m = ZERO_WORD.match(lines[i])
+        if m:
+            idx, j = [], i
+            while j < len(lines):
+                n = ZERO_WORD.match(lines[j])
+                if not n or n.group('b') != m.group('b'):
+                    break
+                idx.append(int(n.group('i')))
+                j += 1
+            lo, hi = min(idx), max(idx)
+            if len(idx) >= 4 and len(set(idx)) == len(idx) == hi - lo + 1:
+                # Through a char* sum: a member's own (byte) type would make
+                # GCC call memset instead of storing words.
+                mb = re.fullmatch(r'\(&(\w+)->f_([0-9a-f]+)\)', m.group('b'))
+                base = f'(u32*)((char*)({mb.group(1)}) + 0x{mb.group(2)})' if mb else f'(u32*)({m.group("b")})'
+                out.append(f'{m.group(1)}__builtin_memset({base} + {lo}, 0, {4 * len(idx)});')
+                i, changed = j, True
+                continue
+        out.append(lines[i])
+        i += 1
     return ['\n'.join(out)] if changed else []
 
 
@@ -2658,7 +2692,7 @@ def only_forms(decls, code, calls, address):
             forms += [(bdecls, c, k) for c, k in u32_objects_unread(code, calls)]
         for v in bool_bytes(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:8]]
-    for name in ('unsigned_counts', 'wide_signs', 'nested_calls'):
+    for name in ('unsigned_counts', 'wide_signs', 'nested_calls', 'word_memsets'):
         if name in ONLY:
             for v in globals()[name](code):
                 forms += [(decls, x, calls) for x in [v] + reorders(v)[:24]]

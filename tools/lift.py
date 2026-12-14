@@ -424,6 +424,22 @@ def returns_first(words):
     return copies == 1
 
 
+def varargs_named(words):
+    """The named parameter count of a varargs function, None for another:
+    its prologue stores the unnamed argument registers rK..r10 to their
+    home slots in the caller's parameter area, 8 bytes apart."""
+    homes = {}
+    for w in words[:24]:
+        if w >> 26 == 62 and not w & 3 and (w >> 16) & 31 == 1 and 3 <= (w >> 21) & 31 <= 10:
+            homes[(w >> 21) & 31] = s16(w & 0xFFFC)
+    if 10 not in homes:
+        return None
+    k = 10
+    while k - 1 in homes and homes[k - 1] == homes[k] - 8:
+        k -= 1
+    return k - 3
+
+
 def returns_value(words):
     """Whether a function returns an integer: on some return path r3 is
     written (and not read again) after the last call or branch before the
@@ -454,6 +470,11 @@ VALUED_CALLEES = True
 # A leaf that copies r3 and never touches it again returns its first
 # argument (returns_first).
 RETURN_FIRST = True
+# A call of a varargs function passes the named arguments and the argument
+# registers the caller set from r3 on without a gap: the callee reads all of
+# r3-r10, so its count says nothing (fn_008f90e8, fn_00655494).
+VARARGS_CALLS = True
+VARARGS = {}
 HOLD_ADDRESSES = True
 # A value read from memory before an early return's branch and still used on
 # the path that goes on is held in a variable before the `if`: GCC does not
@@ -2775,6 +2796,11 @@ class Lifter:
     def call(self, target, local=False):
         self.hold_loads()
         nargs, nfargs, complete = self.arity(target)
+        if target in VARARGS:
+            k = 0
+            while 3 + k in self.fresh and 3 + k <= 10:
+                k += 1
+            nargs = min(nargs, max(VARARGS[target], k))
         if nargs > 8 and self.locals_base == LOCALS:
             nargs = 8                                  # passed on from the caller's own stack arguments
         if nargs > 8:
@@ -3829,6 +3855,10 @@ def arity_finder(orig, functions):
                 words = struct.unpack(f'>{size // 4}I', orig.read(real, size)) if size else ()
             result = reads_before_writes(words) if words else (None, None, False)
             rcache[target] = bool(words) and known and returns_value(words)
+            if VARARGS_CALLS and known and words:
+                named = varargs_named(words)
+                if named is not None:
+                    VARARGS[target] = named
             if STACK_ARGS and known and words and result[0] is not None and not result[1]:
                 extra = stack_args(words)
                 if extra:

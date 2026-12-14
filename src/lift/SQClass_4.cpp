@@ -9,7 +9,7 @@ void fn_009d030c(int, void*);
 int fn_009d25e4(u32, int);
 int fn_009d8c70(void*);
 void fn_009dde98(void*, int);
-void fn_00c50ea8(int, int, int, int, int, int, int, int);
+void fn_00c50ea8(int, int);
 
 struct unk_00c506d0_a0 {
     virtual void vf0(void);
@@ -26,8 +26,8 @@ void fn_00c506d0(unk_00c506d0_a0* a0) {
     fn_009dde98((void*)(a0), (int)(92));
 }
 
-void fn_00c50f24(int a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7) {
-    fn_00c50ea8((int)(a0), (int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5), (int)(a6), (int)(a7));
+void fn_00c50f24(int a0, int a1) {
+    fn_00c50ea8((int)(a0), (int)(a1));
 }
 
 struct unk_00c50f48_a0 {

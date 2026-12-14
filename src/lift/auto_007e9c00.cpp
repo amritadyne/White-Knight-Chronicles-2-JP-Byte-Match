@@ -16,20 +16,6 @@ static int __attribute__((noinline)) stub_007e6764(void* p0, void* p1) { int r; 
 static int __attribute__((noinline)) stub_007e6854(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_007ed35c(void* p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 static int __attribute__((noinline)) stub_007ed678(void* p0, int p1, void* p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
-void fn_00bc3120(int, void*, int, void*, void*, int, int, int);
-
-struct unk_007e9c00_a1 {
-    char pad_0[1];
-    u8 f_1;
-};
-struct unk_007e9c00_a3 {
-    char pad_0[1];
-    u8 f_1;
-};
-extern char g_007e9c00_0[];
-void fn_007e9c00(int a0, unk_007e9c00_a1* a1, int a2, unk_007e9c00_a3* a3, int a4, int a5, int a6, int a7) {
-    fn_00bc3120((int)(a0), (void*)(g_007e9c00_0), (int)(a2), (void*)((&a1->f_1)), (void*)((&a3->f_1)), (int)(a5), (int)(a6), (int)(a7));
-}
 
 struct unk_007e9ddc_g737c;
 struct unk_007e9ddc_g737c_0;
