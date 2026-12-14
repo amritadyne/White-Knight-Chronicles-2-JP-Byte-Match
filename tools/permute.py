@@ -822,6 +822,48 @@ def inline_copies(decls, code):
     return out
 
 
+VPTR_STORE = re.compile(r'^    a0->f_0 = \(void\*\)\((g_[0-9a-f]{8}_\d+)\);$')
+
+
+def ctor_copies(decls, code):
+    """[(decls, code)]: a constructor: its vtable pointer stores (a global's
+    address to offset 0, two or more) through an alias-set-0 pointer, as
+    C++ stores the vptr, and the code from a later vtable store on (the
+    derived class's part) in an inline helper taking a copy of the
+    object's struct (see inline_copies). The base part's store survives
+    only so: through the same pointer the second store kills it
+    (fn_007047b8: two vtable stores, a member's constructor call, byte
+    stores; r29 saved but unused)."""
+    lines = code.split('\n')
+    m = re.match(r'^\S.*? fn_[0-9a-f]{8}\((unk_\w+_a0)\* a0\b', lines[0])
+    if not m:
+        return []
+    tag = m.group(1)
+    vl = [k for k, l in enumerate(lines) if VPTR_STORE.match(l)]
+    if len(vl) < 2:
+        return []
+    body = next((d for d in decls if d.startswith(f'struct {tag} {{')), None)
+    if body is None:
+        return []
+    copy = f'{tag}_c'
+    extra = ['typedef void* __attribute__((may_alias)) vptr_t;',
+             body.replace(f'struct {tag} {{', f'struct {copy} {{', 1)]
+    lines = [VPTR_STORE.sub(r'    *(vptr_t*)a0 = (void*)(\1);', l) for l in lines]
+    out = [(decls + extra[:1], '\n'.join(lines))]
+    def plain(l):
+        return l.startswith('    ') and not l.startswith('     ') and 'a0' in l \
+            and not re.search(r'\b(if|for|while|return)\b|\bt\d+\b|[{}]', l)
+    for i in vl[1:]:
+        j = i
+        while j < len(lines) - 1 and plain(lines[j]):
+            j += 1
+        for k in range(j, i, -1):
+            head = f'static inline void {tag}_k({copy}* a0) {{\n' + '\n'.join(lines[i:k]) + '\n}'
+            new = lines[:i] + [f'    {tag}_k(({copy}*)a0);'] + lines[k:]
+            out.append((decls + extra, head + '\n' + '\n'.join(new)))
+    return out[:8]
+
+
 def cheap_variants(code):
     """The few whole-function forms worth a compile for larger functions:
     a struct returned by value, the void version and pointer tests."""
@@ -2741,6 +2783,9 @@ def only_forms(decls, code, calls, address):
     if 'inline_copies' in ONLY:
         for d, v in inline_copies(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'ctor_copies' in ONLY:
+        for d, v in ctor_copies(decls, code):
+            forms += [(d, x, calls) for x in [v] + reorders(v)[:24]]
     if 'word_memsets' in ONLY:
         for v in word_memsets(code):
             for fdecls in float_zeros(decls, v):
@@ -2842,6 +2887,10 @@ def _forms(item):
     # Runs on the object in inline helpers taking a copy of its struct
     # (inline_copies).
     for d, v in inline_copies(decls, code):
+        forms += [(d, x, calls) for x in [v] + reorders(v)[:4]]
+    # Constructors: vtable stores through a may_alias pointer, the derived
+    # part in an inline helper on a struct copy (ctor_copies).
+    for d, v in ctor_copies(decls, code):
         forms += [(d, x, calls) for x in [v] + reorders(v)[:4]]
     # ... and with a run of word zeros as a memset (word_memsets).
     for v in word_memsets(code):

@@ -27,8 +27,8 @@ tools.
 
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
-  25,887 -> 25,890 -> 25,891 -> 25,909 (8.73% -> 9.57% of code, 912 units
-  complete),
+  25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006
+  (8.73% -> 9.64% of code, 928 units complete),
   nothing lost at any step:
   - Bytes columns: `deltas.py --bytes`, `nearmiss.py --bytes`, `lift.py
     --why` and `tools/research/fails.py` (lines `address size reason`)
@@ -206,13 +206,28 @@ tools.
       call passes a0 (r3 left unchanged) and the pointer must be read as
       `void*` like the vtable store before it (a u32 read is moved above
       the store by type-based aliasing). Matched by hand, not taught.
-    - Constructors with several vtable stores (groups 9/10/12, ~180
-      functions): placement new reproduces the original's `clrldi r4,r3`
-      and `mr r11,r3` (fn_00dd310c) but GCC still deletes the base vtable
-      stores; real C++ classes with inline constructors and virtual
-      destructors add a landing pad and still delete them; casts through
-      u32/int, volatile and asm barriers don't give the registers. Not
-      solved.
+    - **Saved-but-unused registers** (permute `inline_copies`, +30): when
+      the original saves a callee-saved register it never uses, the source
+      had an inline helper taking the object as a pointer to a *different
+      struct type* (a copy of a0's struct under a new tag). The form moves
+      a run of up to 4 statements on a0, starting at a call on it, into
+      `static inline void <tag>_iN(<tag>_c* a0)` (fn_008b6634). A derived
+      struct or `void*` gives only 90.9%.
+    - **Constructors with several vtable stores** (permute `ctor_copies`,
+      +57; groups 9/10/12): the vtable stores go through an alias-set-0
+      pointer (`typedef void* __attribute__((may_alias)) vptr_t;
+      *(vptr_t*)a0 = (void*)(g_...);`), and the derived part (from a
+      later vtable store on: its store, member constructor calls, plain
+      stores) goes in an inline helper on a struct copy as above
+      (fn_007047b8). Without both, GCC deletes the base's store. 1,266
+      candidates tried with `WKC2_PERM_ONLY=ctor_copies` (pick script
+      `build/pick_cc.py` pattern: near-misses with 2+ vtable stores).
+      Still not matched: fn_0072ff34 (92.9%: the order of two byte stores),
+      fn_00dd310c, fn_00f45ac0, fn_00e50f88 (0%: placement new and real
+      C++ classes did not help either).
+    - Permute over the 237 near-misses at 90%+ (+9) and fn_001cf7e0 by
+      hand: a 16-byte struct returned by value (hidden r3 slot) built
+      from the bytes of a u32 call result through an inline setter.
     - "Separate zero register" stores (`li r11,0` for one member while r0
       holds 0 for the others): a float member set to 0.0f (see above), or
       a byte member stored before the others (fn_00ae4638: `a0->f_d = 0`
@@ -696,7 +711,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **25,909 of 51,929 functions** (9.57% of code, 912 of 4,662
+- Matched: **26,006 of 51,929 functions** (9.64% of code, 928 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
