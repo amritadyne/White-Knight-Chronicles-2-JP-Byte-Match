@@ -27,7 +27,8 @@ tools.
 
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
-  25,887 -> 25,890 -> 25,891 (8.73% -> 9.56% of code, 912 units complete),
+  25,887 -> 25,890 -> 25,891 -> 25,909 (8.73% -> 9.57% of code, 912 units
+  complete),
   nothing lost at any step:
   - Bytes columns: `deltas.py --bytes`, `nearmiss.py --bytes`, `lift.py
     --why` and `tools/research/fails.py` (lines `address size reason`)
@@ -219,6 +220,9 @@ tools.
     - fn_007c8db4 family (18): an int parameter passed on to an int
       parameter without extsw: declaring it s64 gives 75%; the rest is
       prologue scheduling.
+    - Then a full permute (`WKC2_PERM_ADDRS`) of the 49 near-misses that
+      these lifter changes brought to 60%+ (from measure_diff's pct.txt,
+      against the 25,849 lifter): 18 match (+18).
 - Cloud session, 2026-12-13/14 (overnight, -O0 decompiler), 25,087 ->
   25,213 with the local session's merges (nothing lost): the functions
   built at -O0 now have their own
@@ -692,7 +696,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **25,891 of 51,929 functions** (9.56% of code, 912 of 4,662
+- Matched: **25,909 of 51,929 functions** (9.57% of code, 912 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
