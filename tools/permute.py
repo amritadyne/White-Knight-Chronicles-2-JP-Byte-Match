@@ -937,30 +937,50 @@ def memsets(code):
 ZERO_WORD = re.compile(r'^(\s*)\(\(u32\*\)(?P<b>.+)\)\[(?P<i>\d+)\] = \(u32\)\(0\);$')
 
 
+ZERO_FIELD = re.compile(r'^(\s*)(?P<b>a\d+|\(&\w+\)|v\d+)->f_(?P<o>[0-9a-f]+) = \(u32\)\(0\);$')
+
+
+def _zero_word(line):
+    """(indent, base text, word index, member form) of a word store of 0."""
+    m = ZERO_WORD.match(line)
+    if m:
+        return m.group(1), m.group('b'), int(m.group('i')), False
+    m = ZERO_FIELD.match(line)
+    if m and int(m.group('o'), 16) % 4 == 0:
+        return m.group(1), m.group('b'), int(m.group('o'), 16) // 4, True
+    return None
+
+
 def word_memsets(code):
     """A run of word stores of 0 to the indexes lo..hi of one base (in any
     order) as one memset: GCC expands __builtin_memset of a word-aligned
     array into word stores, the last word first (fn_00ae4638: [8], then
-    [0] to [7])."""
+    [0] to [7]). Member stores count too (`a0->f_c = 0` with f_0..f_8,
+    fn_00142b0c)."""
     lines = code.split('\n')
     out, i, changed = [], 0, False
     while i < len(lines):
-        m = ZERO_WORD.match(lines[i])
+        m = _zero_word(lines[i])
         if m:
             idx, j = [], i
             while j < len(lines):
-                n = ZERO_WORD.match(lines[j])
-                if not n or n.group('b') != m.group('b'):
+                n = _zero_word(lines[j])
+                if not n or n[1] != m[1] or n[3] != m[3]:
                     break
-                idx.append(int(n.group('i')))
+                idx.append(n[2])
                 j += 1
             lo, hi = min(idx), max(idx)
             if len(idx) >= 4 and len(set(idx)) == len(idx) == hi - lo + 1:
                 # Through a char* sum: a member's own (byte) type would make
                 # GCC call memset instead of storing words.
-                mb = re.fullmatch(r'\(&(\w+)->f_([0-9a-f]+)\)', m.group('b'))
-                base = f'(u32*)((char*)({mb.group(1)}) + 0x{mb.group(2)})' if mb else f'(u32*)({m.group("b")})'
-                out.append(f'{m.group(1)}__builtin_memset({base} + {lo}, 0, {4 * len(idx)});')
+                mb = re.fullmatch(r'\(&(\w+)->f_([0-9a-f]+)\)', m[1])
+                if m[3]:
+                    base = f'(u32*)((char*)({m[1]}))'
+                elif mb:
+                    base = f'(u32*)((char*)({mb.group(1)}) + 0x{mb.group(2)})'
+                else:
+                    base = f'(u32*)({m[1]})'
+                out.append(f'{m[0]}__builtin_memset({base} + {lo}, 0, {4 * len(idx)});')
                 i, changed = j, True
                 continue
         out.append(lines[i])

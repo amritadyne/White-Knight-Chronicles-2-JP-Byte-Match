@@ -28,7 +28,8 @@ tools.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
-  26,085 -> 26,087 -> 26,110 (8.73% -> 9.77% of code, 931 units complete),
+  26,085 -> 26,087 -> 26,110 -> 26,114 (8.73% -> 9.77% of code, 931 units
+  complete),
   nothing lost at any step:
   - Bytes columns: `deltas.py --bytes`, `nearmiss.py --bytes`, `lift.py
     --why` and `tools/research/fails.py` (lines `address size reason`)
@@ -247,6 +248,14 @@ tools.
       too: the flag on them +6 by lifting, and a limited permute under it
       (sorted_stores, ctor_copies, inline_copies) +17, 0 lost. The 50 game
       units there (fios, Havok_* game classes, renderers) stay at -O2.
+    - permute word_memsets also takes member stores of 0 (`a0->f_c = 0;
+      a0->f_0 = 0; ...`, offsets 4 apart, 4+ words) as one memset
+      (fn_00142b0c 7% -> 81%; the rest is its memset calls): 305
+      functions have such runs, 4 match (+4). Biggest near-miss groups
+      now (deltas.py, 2026-12-14): 107 extra mr (mixed causes), 124
+      lacking addi (bitfield store order, fn_00654e84), 89 constructors
+      (fn_006ef808), 88 prologue rldicl (fn_00776f7c), 87 early returns
+      with branch hints (fn_005ee1ac).
     - Tried, no gain (reverted): holding a word read at offset 0 (taken
       for a vtable pointer) across a call like other loads
       (`hold_loads` skips `v.vt` values). fn_00e754bc 34% -> 93% (reads
@@ -753,7 +762,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,110 of 51,929 functions** (9.77% of code, 931 of 4,662
+- Matched: **26,114 of 51,929 functions** (9.77% of code, 931 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
