@@ -684,7 +684,7 @@ def main():
         decls, code, calls = result
         vtable_globals = set()
         for d, name in lift.LAST.globals.items():
-            value = struct.unpack('>I', orig.read(toc_of[address] + d, 4))[0]
+            value = struct.unpack('>I', orig.read(toc_of[address] + (d[0] if isinstance(d, tuple) else d), 4))[0]
             if value in vtables:
                 vtable_globals.add(name)
         cleanup = any(w >> 26 == 18 and w & 3 == 1 and lift.branch_target(address + 4 * i, w) in UNWIND_RESUME

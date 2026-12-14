@@ -27,8 +27,8 @@ tools.
 
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
-  25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006
-  (8.73% -> 9.64% of code, 928 units complete),
+  25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
+  26,085 -> 26,087 (8.73% -> 9.75% of code, 931 units complete),
   nothing lost at any step:
   - Bytes columns: `deltas.py --bytes`, `nearmiss.py --bytes`, `lift.py
     --why` and `tools/research/fails.py` (lines `address size reason`)
@@ -225,6 +225,27 @@ tools.
       Still not matched: fn_0072ff34 (92.9%: the order of two byte stores),
       fn_00dd310c, fn_00f45ac0, fn_00e50f88 (0%: placement new and real
       C++ classes did not help either).
+    - **The Havok library is built with -fno-strict-aliasing** (+79): the
+      932 havok units from 0xbd0000 on now compile with it
+      (config/flags.txt, last block). Evidence: its static initializers
+      (`if (a0 == 1 && a1 == 65535)`, hkClass construction by
+      fn_00c92cd0, then a hkTypeInfo's four stores) keep their stores
+      ahead of the epilogue only under the flag; of 2,709 Havok matches,
+      6 needed -O2 (moved to `src/game/flags/O2_*.cpp`). The few havok
+      units below 0xbd0000 are game code (hkpWorldCinfo etc.) and stay at
+      -O2. permute.py compiles at -O2 unless `WKC2_CFLAGS` says otherwise,
+      and try.py ignores flags.txt: pass
+      `WKC2_CFLAGS="-O2 -fno-strict-aliasing"` for Havok functions.
+    - **A TOC slot reloaded after a call is another symbol**
+      (`TOC_RELOAD_ALIAS` in lift.py): the linker merges TOC entries of
+      symbols at one address (two copies of a class-name string), so the
+      original reloads where GCC would keep one symbol in a saved
+      register (fn_00f45b24: 6% -> 70%).
+    - permute `sorted_stores`: runs of stores to one object in offset
+      order, as an inlined constructor writes them (fn_00d1ecd0).
+    - All forms permuted under the flag over the 130 Havok near-misses at
+      60%+: 2 match (+2). Most Havok near-misses (1,213 under 10%) still
+      need lifter work, not flags.
     - Permute over the 237 near-misses at 90%+ (+9) and fn_001cf7e0 by
       hand: a 16-byte struct returned by value (hidden r3 slot) built
       from the bytes of a u32 call result through an inline setter.
@@ -711,7 +732,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,006 of 51,929 functions** (9.64% of code, 928 of 4,662
+- Matched: **26,087 of 51,929 functions** (9.75% of code, 931 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
