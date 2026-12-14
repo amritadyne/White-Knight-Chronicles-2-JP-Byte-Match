@@ -30,8 +30,9 @@ tools.
   day's new permuter forms beyond their own groups and the first full run
   since the bool_fields/pointer_fields crash was fixed: 26,140 -> 26,262
   (+122, nothing lost). Merged with Ember's bdz loops: **26,272** (9.91% of
-  code, 936 units complete). The 1,236 near-misses Ember's lifter change
-  added (c3265d62) have not been permuted yet.
+  code, 936 units complete). Then a permute limited to the near-misses
+  c3265d62 added (260 here; Ember counted 1,236 newly compiling functions
+  against its own, smaller unpruned lift): +6, **26,278**, nothing lost.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
@@ -883,7 +884,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,272 of 51,929 functions** (9.91% of code, 936 of 4,662
+- Matched: **26,278 of 51,929 functions** (9.92% of code, 936 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
