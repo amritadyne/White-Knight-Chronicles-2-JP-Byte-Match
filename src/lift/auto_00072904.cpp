@@ -271,11 +271,41 @@ void fn_00073090(int a0) {
     stub_00072ec4((int)(a0));
 }
 
+struct unk_000730c4_gm7858_1;
+struct unk_000730c4_gm7858_2;
+struct unk_000730c4_gm7858_3;
 struct unk_000730c4_gm7858;
+struct unk_000730c4_gm7858_1_4;
+struct unk_000730c4_gm7858_2_4;
+struct unk_000730c4_gm7858_3_4;
 struct unk_000730c4_gm7858_4;
+struct unk_000730c4_gm7858_1 {
+    char pad_0[4];
+    unk_000730c4_gm7858_1_4* f_4;
+};
+struct unk_000730c4_gm7858_2 {
+    char pad_0[4];
+    unk_000730c4_gm7858_2_4* f_4;
+};
+struct unk_000730c4_gm7858_3 {
+    char pad_0[4];
+    unk_000730c4_gm7858_3_4* f_4;
+};
 struct unk_000730c4_gm7858 {
     char pad_0[4];
     unk_000730c4_gm7858_4* f_4;
+};
+struct unk_000730c4_gm7858_1_4 {
+    char pad_0[20];
+    u32 f_14;
+};
+struct unk_000730c4_gm7858_2_4 {
+    char pad_0[20];
+    u32 f_14;
+};
+struct unk_000730c4_gm7858_3_4 {
+    char pad_0[20];
+    u32 f_14;
 };
 struct unk_000730c4_gm7858_4 {
     char pad_0[20];

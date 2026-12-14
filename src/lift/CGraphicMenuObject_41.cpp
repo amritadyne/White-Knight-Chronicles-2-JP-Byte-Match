@@ -9,10 +9,14 @@ void fn_0004e14c(void*, u32, void*, int, void*, void*);
 void fn_0004e4d4(void*, u32, u32, int, int);
 void fn_005eef7c(u32, u32);
 
+struct unk_00686734_g3b54_1;
 struct unk_00686734_g3b54;
+struct unk_00686734_g3b54_1 {
+    char pad_0[4];
+    u32 f_4;
+};
 struct unk_00686734_g3b54 {
     u32 f_0;
-    u32 f_4;
 };
 struct unk_00686734_a0 {
     char pad_0[36];
@@ -26,7 +30,7 @@ void fn_00686734(unk_00686734_a0* a0) {
         if ((int)(a0->f_c0) != (int)(1)) {
             return;
         }
-        fn_005eef7c((u32)(a0->f_24), (u32)((&g_00686734_0)->f_4));
+        fn_005eef7c((u32)(a0->f_24), (u32)(FIELD(u32, (&g_00686734_0), 4)));
         return;
     }
     fn_005eef7c((u32)(a0->f_24), (u32)((&g_00686734_0)->f_0));

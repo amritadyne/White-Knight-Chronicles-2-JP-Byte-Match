@@ -6,10 +6,14 @@ extern "C" {
 
 void fn_006bc2d0(u32, u32);
 
+struct unk_0076a7e4_g6160_1;
 struct unk_0076a7e4_g6160;
+struct unk_0076a7e4_g6160_1 {
+    char pad_0[4];
+    u32 f_4;
+};
 struct unk_0076a7e4_g6160 {
     u32 f_0;
-    u32 f_4;
 };
 struct unk_0076a7e4_a0 {
     char pad_0[36];
@@ -23,7 +27,7 @@ void fn_0076a7e4(unk_0076a7e4_a0* a0) {
         fn_006bc2d0((u32)(a0->f_24), (u32)((&g_0076a7e4_0)->f_0));
         return;
     }
-    fn_006bc2d0((u32)(a0->f_24), (u32)((&g_0076a7e4_0)->f_4));
+    fn_006bc2d0((u32)(a0->f_24), (u32)(FIELD(u32, (&g_0076a7e4_0), 4)));
 }
 
 }

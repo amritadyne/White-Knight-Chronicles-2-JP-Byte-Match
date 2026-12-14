@@ -8,14 +8,34 @@ int fn_0004edb8(void*, u32, int, int, u32);
 int fn_0004ee0c(void*, u32, int, int, void*, int);
 void fn_006bc2d0(u32, u32);
 
+struct unk_006ed0f4_g4d74_1;
+struct unk_006ed0f4_g4d74_2;
+struct unk_006ed0f4_g4d74_3;
+struct unk_006ed0f4_g4d74_4;
+struct unk_006ed0f4_g4d74_5;
 struct unk_006ed0f4_g4d74;
+struct unk_006ed0f4_g4d74_1 {
+    char pad_0[12];
+    u32 f_c;
+};
+struct unk_006ed0f4_g4d74_2 {
+    char pad_0[4];
+    u32 f_4;
+};
+struct unk_006ed0f4_g4d74_3 {
+    char pad_0[20];
+    u32 f_14;
+};
+struct unk_006ed0f4_g4d74_4 {
+    char pad_0[8];
+    u32 f_8;
+};
+struct unk_006ed0f4_g4d74_5 {
+    char pad_0[16];
+    u32 f_10;
+};
 struct unk_006ed0f4_g4d74 {
     u32 f_0;
-    u32 f_4;
-    u32 f_8;
-    u32 f_c;
-    u32 f_10;
-    u32 f_14;
 };
 struct unk_006ed0f4_a0 {
     char pad_0[31872];
@@ -33,19 +53,19 @@ void fn_006ed0f4(unk_006ed0f4_a0* a0) {
                         if ((int)(a0->f_9c0e) != (int)(5)) {
                             return;
                         }
-                        fn_006bc2d0((u32)(a0->f_7c80), (u32)((&g_006ed0f4_0)->f_14));
+                        fn_006bc2d0((u32)(a0->f_7c80), (u32)(FIELD(u32, (&g_006ed0f4_0), 20)));
                         return;
                     }
-                    fn_006bc2d0((u32)(a0->f_7c80), (u32)((&g_006ed0f4_0)->f_10));
+                    fn_006bc2d0((u32)(a0->f_7c80), (u32)(FIELD(u32, (&g_006ed0f4_0), 16)));
                     return;
                 }
-                fn_006bc2d0((u32)(a0->f_7c80), (u32)((&g_006ed0f4_0)->f_c));
+                fn_006bc2d0((u32)(a0->f_7c80), (u32)(FIELD(u32, (&g_006ed0f4_0), 12)));
                 return;
             }
-            fn_006bc2d0((u32)(a0->f_7c80), (u32)((&g_006ed0f4_0)->f_8));
+            fn_006bc2d0((u32)(a0->f_7c80), (u32)(FIELD(u32, (&g_006ed0f4_0), 8)));
             return;
         }
-        fn_006bc2d0((u32)(a0->f_7c80), (u32)((&g_006ed0f4_0)->f_4));
+        fn_006bc2d0((u32)(a0->f_7c80), (u32)(FIELD(u32, (&g_006ed0f4_0), 4)));
         return;
     }
     fn_006bc2d0((u32)(a0->f_7c80), (u32)((&g_006ed0f4_0)->f_0));

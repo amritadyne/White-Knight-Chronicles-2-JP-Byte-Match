@@ -864,6 +864,35 @@ def ctor_copies(decls, code):
     return out[:8]
 
 
+STORE_TO = re.compile(r'^(\s+)(\(&\w+\)|a\d+|\w+)->f_([0-9a-f]+) = (.*);$')
+
+
+def sorted_stores(code):
+    """[code]: each run of stores to one object's members put in offset
+    order, as an inlined constructor writes them (the Havok static
+    initializers: hkTypeInfo's members, fn_00d1ecd0)."""
+    lines = code.split('\n')
+    out, i, changed = [], 0, False
+    while i < len(lines):
+        m = STORE_TO.match(lines[i])
+        j = i
+        while j < len(lines):
+            n = STORE_TO.match(lines[j])
+            if not (m and n and n.group(1) == m.group(1) and n.group(2) == m.group(2)
+                    and 'fn_' not in n.group(4) and m.group(2) not in n.group(4)):
+                break
+            j += 1
+        if j - i >= 2:
+            run = sorted(lines[i:j], key=lambda l: int(STORE_TO.match(l).group(3), 16))
+            changed |= run != lines[i:j]
+            out += run
+            i = j
+        else:
+            out.append(lines[i])
+            i += 1
+    return ['\n'.join(out)] if changed else []
+
+
 def cheap_variants(code):
     """The few whole-function forms worth a compile for larger functions:
     a struct returned by value, the void version and pointer tests."""
@@ -2783,6 +2812,9 @@ def only_forms(decls, code, calls, address):
     if 'inline_copies' in ONLY:
         for d, v in inline_copies(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'sorted_stores' in ONLY:
+        for v in sorted_stores(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
     if 'ctor_copies' in ONLY:
         for d, v in ctor_copies(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:24]]
@@ -2888,6 +2920,9 @@ def _forms(item):
     # (inline_copies).
     for d, v in inline_copies(decls, code):
         forms += [(d, x, calls) for x in [v] + reorders(v)[:4]]
+    # Stores to one object in member order (sorted_stores).
+    for v in sorted_stores(code):
+        forms.append((decls, v, calls))
     # Constructors: vtable stores through a may_alias pointer, the derived
     # part in an inline helper on a struct copy (ctor_copies).
     for d, v in ctor_copies(decls, code):

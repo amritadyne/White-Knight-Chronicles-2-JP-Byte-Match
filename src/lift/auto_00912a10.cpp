@@ -24,12 +24,20 @@ void fn_00912d4c(int a0) {
     stub_00912c90((int)(a0));
 }
 
+struct unk_00912d80_gm5040_1;
+struct unk_00912d80_gm5040_2;
 struct unk_00912d80_gm5040;
+struct unk_00912d80_gm5040_1 {
+    char pad_0[32];
+    u32 f_20;
+};
+struct unk_00912d80_gm5040_2 {
+    char pad_0[28];
+    u32 f_1c;
+};
 struct unk_00912d80_gm5040 {
     char pad_0[24];
     u32 f_18;
-    u32 f_1c;
-    u32 f_20;
 };
 struct unk_00912d80_a0 {
     char pad_0[36];
@@ -51,12 +59,12 @@ void fn_00912d80(unk_00912d80_a0* a0) {
                 return;
             }
             v0 = (u32)(a0->f_24);
-            t0 = fn_008f5b1c((u32)(v0), (u32)((&g_00912d80_0)->f_20));
+            t0 = fn_008f5b1c((u32)(v0), (u32)(FIELD(u32, (&g_00912d80_0), 32)));
             fn_008f85f0((u32)(v0), (void*)(t0));
             return;
         }
         v1 = (u32)(a0->f_24);
-        t2 = fn_008f5b1c((u32)(v1), (u32)((&g_00912d80_0)->f_1c));
+        t2 = fn_008f5b1c((u32)(v1), (u32)(FIELD(u32, (&g_00912d80_0), 28)));
         fn_008f85f0((u32)(v1), (void*)(t2));
         return;
     }

@@ -17,7 +17,12 @@ int fn_001bc150(void) {
     return (int)(1);
 }
 
+struct unk_001bc54c_gm5038_1;
 struct unk_001bc54c_gm5038;
+struct unk_001bc54c_gm5038_1 {
+    char pad_0[4];
+    u32 f_4;
+};
 struct unk_001bc54c_gm5038 {
     char pad_0[4];
     u32 f_4;

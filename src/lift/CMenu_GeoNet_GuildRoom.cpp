@@ -58,10 +58,14 @@ void fn_007bf464(unk_007bf464_a0* a0, unk_007bf464_a1* a1) {
     fn_0004e4d4((void*)(a1), (u32)(v0), (u32)(a0->f_80), (int)((int)(short)(l.f_0 + -40)), (int)((int)(short)(l.f_2 + -24)));
 }
 
+struct unk_007bf6e4_g6cec_1;
 struct unk_007bf6e4_g6cec;
+struct unk_007bf6e4_g6cec_1 {
+    char pad_0[4];
+    u32 f_4;
+};
 struct unk_007bf6e4_g6cec {
     u32 f_0;
-    u32 f_4;
 };
 struct unk_007bf6e4_a0 {
     char pad_0[36];
@@ -78,7 +82,7 @@ void fn_007bf6e4(unk_007bf6e4_a0* a0) {
             fn_006bc2d0((u32)(a0->f_24), (u32)((&g_007bf6e4_0)->f_0));
             return;
         }
-        fn_006bc2d0((u32)(a0->f_24), (u32)((&g_007bf6e4_0)->f_4));
+        fn_006bc2d0((u32)(a0->f_24), (u32)(FIELD(u32, (&g_007bf6e4_0), 4)));
         return;
     }
     fn_006bc2d0((u32)(a0->f_24), (u32)((&g_007bf6e4_0)->f_0));

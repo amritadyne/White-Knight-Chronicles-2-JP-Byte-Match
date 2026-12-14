@@ -6,6 +6,7 @@ extern "C" {
 
 void fn_01013b78(int, int);
 void fn_01057204(void*, u32, void*);
+int fn_01057214(int, u32, int);
 
 void fn_00f48ca0(int a0, int a1) {
     fn_01013b78((int)(a0), (int)(a1));
@@ -39,6 +40,29 @@ void fn_00f48dc8(unk_00f48dc8_a0* a0) {
     char l[8] __attribute__((aligned(8)));
     ((unk_00f48dc8_vc0*)(a0->f_3c))->vf10();
     fn_01057204((void*)((&l)), (u32)(a0->f_18->f_8), (void*)(a0->f_18));
+}
+
+struct unk_00f48e30_a0 {
+    char pad_0[24];
+    u32 f_18;
+    char pad_1c[32];
+    u32 f_3c;
+};
+struct unk_00f48e30_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5();
+    virtual void vf6();
+    virtual void vf7();
+    virtual void vf8();
+    virtual void vf9(int);
+};
+void fn_00f48e30(unk_00f48e30_a0* a0, int a1) {
+    fn_01057214((int)(a1), (u32)(a0->f_18), (int)(1));
+    ((unk_00f48e30_vc0*)(a0->f_3c))->vf9((int)(a1));
 }
 
 }

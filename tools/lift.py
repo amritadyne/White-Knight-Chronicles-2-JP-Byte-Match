@@ -470,6 +470,34 @@ VALUED_CALLEES = True
 # A leaf that copies r3 and never touches it again returns its first
 # argument (returns_first).
 RETURN_FIRST = True
+# A TOC slot loaded again after a call (rather than kept in a saved
+# register) was a different symbol in the source: the linker merges TOC
+# entries of symbols at one address (fn_00f45b24: a vtable passed to a
+# registration call, then stored; 121 static initializers).
+TOC_RELOAD_ALIAS = True
+
+
+def toc_generations(words):
+    """{index: n} for a word-sized TOC load (lwz rX,d(r2)) that loads
+    its slot again after a call since the slot's previous load (n > 0)."""
+    last, calls, out = {}, 0, {}
+    for i, w in enumerate(words):
+        if w >> 26 == 18 and w & 1:
+            calls += 1
+        elif w >> 26 == 32 and (w >> 16) & 31 == 2:
+            d = w & 0xFFFF
+            d -= (d & 0x8000) << 1
+            if d in last:
+                gen, seen = last[d]
+                if seen != calls:
+                    gen += 1
+                    out[i] = gen
+                elif gen:
+                    out[i] = gen
+                last[d] = (gen, calls)
+            else:
+                last[d] = (0, calls)
+    return out
 # A call of a varargs function passes the named arguments and the argument
 # registers the caller set from r3 on without a gap: the callee reads all of
 # r3-r10, so its count says nothing (fn_008f90e8, fn_00655494).
@@ -521,6 +549,7 @@ class Lifter:
         # makes an indirect call; elsewhere they are ordinary fields.
         self.virtual = 0x4E800421 in words
         self.returns_first = RETURN_FIRST and returns_first(words)
+        self.toc_gens = toc_generations(words) if TOC_RELOAD_ALIAS else {}
         self.access = defaultdict(set)    # access path -> {(offset, type)} (first pass)
         self.addressed = defaultdict(set) # access path -> offsets whose address is taken
         self.static = {}                  # callees called without a TOC slot: static in this file
@@ -581,7 +610,8 @@ class Lifter:
         if path[0] == 'l':
             parts = ['l']
         elif path[0] in ('g', 't'):
-            parts = [f'{path[0]}{path[1]:x}' if path[1] >= 0 else f'{path[0]}m{-path[1]:x}']
+            d, gen = path[1] if isinstance(path[1], tuple) else (path[1], 0)
+            parts = [(f'{path[0]}{d:x}' if d >= 0 else f'{path[0]}m{-d:x}') + (f'_{gen}' if gen else '')]
         else:
             parts = [f'a{path[0] - 3}']
         parts += [f'{d:x}' if d >= 0 else f'm{-d:x}' for d in path[2 if path[0] in ('g', 't') else 1:]]
@@ -742,6 +772,9 @@ class Lifter:
         return v
 
     def address_of_global(self, d):
+        gen = self.toc_gens.get(getattr(self, 'cur', None))
+        if gen and ('g', d) not in self.layouts:
+            d = (d, gen)
         if d not in self.globals:
             self.globals[d] = f'g_{self.address:08x}_{len(self.globals)}'
         typed = ('g', d) in self.layouts

@@ -4,7 +4,10 @@
 
 extern "C" {
 
+void fn_00c8dfb4(void*, u32, void*);
 void fn_00c92cd0(void*, void*, void*, int, int, int, void*, int, void*, int, int, int, int, int);
+void* fn_00df1bf0(u32);
+void* fn_00df2058(u32);
 int fn_00e3f708(u32, void*, int);
 void fn_00e51ae8(void*, u32);
 void fn_00e520d8(void*, u32);
@@ -77,6 +80,42 @@ void* fn_00dea22c(unk_00dea22c_a0* a0) {
         return (void*)(a0->f_14->f_c8);
     }
     return (void*)(a0->f_18->f_c8);
+}
+
+struct unk_00dea25c_l;
+struct unk_00dea25c_a0_14;
+struct unk_00dea25c_a0_18;
+struct unk_00dea25c_l {
+    vec f_0;
+    vec f_10;
+};
+struct unk_00dea25c_a0_14 {
+    char pad_0[24];
+    u32 f_18;
+};
+struct unk_00dea25c_a0_18 {
+    char pad_0[24];
+    u32 f_18;
+};
+struct unk_00dea25c_a0 {
+    char pad_0[12];
+    u32 f_c;
+    char pad_10[4];
+    unk_00dea25c_a0_14* f_14;
+    unk_00dea25c_a0_18* f_18;
+};
+void fn_00dea25c(unk_00dea25c_a0* a0, void* a1, void* a2) {
+    void* t0;
+    void* t1;
+    unk_00dea25c_l l;
+    u32 v0;
+    t0 = fn_00df1bf0((u32)(a0->f_c));
+    l.f_0 = FIELD(vec, t0, 0);
+    t1 = fn_00df2058((u32)(a0->f_c));
+    l.f_10 = FIELD(vec, t1, 0);
+    v0 = (u32)(a0->f_18->f_18);
+    fn_00c8dfb4((void*)(a1), (u32)(a0->f_14->f_18), (void*)((&l)));
+    fn_00c8dfb4((void*)(a2), (u32)(v0), (void*)((&l.f_10)));
 }
 
 struct unk_00dea300_a0_30;
