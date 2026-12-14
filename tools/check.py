@@ -408,6 +408,12 @@ def main():
     out = ROOT / 'progress' / 'report.json'
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(report, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')
+    # Redraw progress/map.svg with every report, so the map never lags the
+    # numbers (its message goes to stderr: the total stays the last line).
+    import contextlib
+    import progress_map
+    with contextlib.redirect_stdout(sys.stderr):
+        progress_map.main()
     m = report['measures']
     print(f"{m['matchedFunctions']}/{m['totalFunctions']} functions match "
           f"({m['matchedCodePercent']:.4f}% of code, fuzzy {m['fuzzyMatchPercent']:.4f}%)")

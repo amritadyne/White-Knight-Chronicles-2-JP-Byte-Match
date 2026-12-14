@@ -114,9 +114,12 @@ or the permuter can match hundreds of functions. The loop:
 
    ```sh
    sh tools/permute_all.sh python \
-     && python tools/port_usa.py --write && python tools/check.py -v > build/check.log \
-     && python tools/progress_map.py; tail -1 build/check.log
+     && python tools/port_usa.py --write && python tools/check.py -v > build/check.log; \
+     tail -1 build/check.log
    ```
+
+   `check.py` also redraws `progress/map.svg` each time, so commit it with
+   `progress/report.json`.
 
    (`permute_all.sh` starts with its own unpruned lift and ends with
    `lift_all.sh`, so a `lift_all.sh` before it is wasted.) Keep the change
