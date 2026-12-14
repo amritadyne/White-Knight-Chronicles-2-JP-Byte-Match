@@ -5,6 +5,66 @@
 extern "C" {
 
 
+struct unk_00f9d720_a0 {
+    float f_0;
+    float f_4;
+    float f_8;
+    float f_c;
+};
+struct unk_00f9d720_a1 {
+    float f_0;
+    float f_4;
+    float f_8;
+    float f_c;
+};
+void* fn_00f9d720(unk_00f9d720_a0* a0, unk_00f9d720_a1* a1) {
+    a0->f_0 = a1->f_0;
+    a0->f_4 = a1->f_4;
+    a0->f_8 = a1->f_8;
+    a0->f_c = a1->f_c;
+    return (void*)(a0);
+}
+
+struct unk_00f9d748_a0 {
+    float f_0;
+    float f_4;
+    float f_8;
+    float f_c;
+};
+struct unk_00f9d748_a1 {
+    float f_0;
+    float f_4;
+    float f_8;
+    float f_c;
+};
+void* fn_00f9d748(unk_00f9d748_a0* a0, unk_00f9d748_a1* a1) {
+    a0->f_0 = a0->f_0 + a1->f_0;
+    a0->f_4 = a0->f_4 + a1->f_4;
+    a0->f_8 = a0->f_8 + a1->f_8;
+    a0->f_c = a0->f_c + a1->f_c;
+    return (void*)(a0);
+}
+
+struct unk_00f9d790_a0 {
+    float f_0;
+    float f_4;
+    float f_8;
+    float f_c;
+};
+struct unk_00f9d790_a1 {
+    float f_0;
+    float f_4;
+    float f_8;
+    float f_c;
+};
+void* fn_00f9d790(unk_00f9d790_a0* a0, unk_00f9d790_a1* a1) {
+    a0->f_0 = a0->f_0 - a1->f_0;
+    a0->f_4 = a0->f_4 - a1->f_4;
+    a0->f_8 = a0->f_8 - a1->f_8;
+    a0->f_c = a0->f_c - a1->f_c;
+    return (void*)(a0);
+}
+
 struct unk_00f9d958_a0 {
     float f_0;
     float f_4;

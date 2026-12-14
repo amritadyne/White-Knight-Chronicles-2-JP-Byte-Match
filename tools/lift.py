@@ -400,6 +400,30 @@ def returns_this(words, x):
     return copies > 0
 
 
+def returns_first(words):
+    """Whether a leaf function copies its first argument (`mr rS,r3`) and
+    then never touches r3 again: it returns that argument, which keeps r3
+    live, so the body works on the copy (an operator= returning *this,
+    fn_005c5460)."""
+    copies = 0
+    for w in words:
+        if w >> 26 == 18 and w & 1:
+            return False
+        if w >> 26 == 31 and (w >> 1) & 0x3FF == 444 and (w >> 21) & 31 == 3 and (w >> 11) & 31 == 3:
+            if (w >> 16) & 31 == 3:
+                return False
+            copies += 1
+            continue
+        use = register_use(w)
+        if use is None:
+            if w == BLR:
+                continue
+            return False
+        if 3 in use[0] or 3 in (use[1], use[4]):
+            return False
+    return copies == 1
+
+
 def returns_value(words):
     """Whether a function returns an integer: on some return path r3 is
     written (and not read again) after the last call or branch before the
@@ -427,6 +451,9 @@ def returns_value(words):
 
 
 VALUED_CALLEES = True
+# A leaf that copies r3 and never touches it again returns its first
+# argument (returns_first).
+RETURN_FIRST = True
 HOLD_ADDRESSES = True
 # A value read from memory before an early return's branch and still used on
 # the path that goes on is held in a variable before the `if`: GCC does not
@@ -469,6 +496,7 @@ class Lifter:
         # Offset-0 words are read as vtable pointers only where the function
         # makes an indirect call; elsewhere they are ordinary fields.
         self.virtual = 0x4E800421 in words
+        self.returns_first = RETURN_FIRST and returns_first(words)
         self.access = defaultdict(set)    # access path -> {(offset, type)} (first pass)
         self.addressed = defaultdict(set) # access path -> offsets whose address is taken
         self.static = {}                  # callees called without a TOC slot: static in this file
@@ -3013,6 +3041,9 @@ class Lifter:
         # used call result); then every return returns r3's value.
         valued = any(r['fresh'] or (r['value'] is not None and r['value'].call is not None and r['value'].call['used'])
                      for r in self.returns)
+        if not valued and self.returns_first and self.returns \
+                and all(r['value'] is not None and r['value'].text == 'a0' for r in self.returns):
+            valued = True
         ret_type = 'void'
         vvalued = not valued and self.returns and all(r['vvalue'] is not None for r in self.returns)
         if vvalued:

@@ -16,6 +16,20 @@ static void __attribute__((noinline)) stub_005c9280(int p0) { __asm__ volatile (
 void fn_00bc2f30_2(int, int, int);
 void fn_00bc2f30(void*, int, int);
 
+struct unk_005c6a54_a0 {
+    u32 f_0;
+    u32 f_4;
+};
+struct unk_005c6a54_a1 {
+    u32 f_0;
+    u32 f_4;
+};
+void* fn_005c6a54(unk_005c6a54_a0* a0, unk_005c6a54_a1* a1) {
+    a0->f_0 = (u32)(a1->f_0);
+    a0->f_4 = (u32)(a1->f_4);
+    return (void*)(a0);
+}
+
 struct unk_005c6cf4_l;
 struct unk_005c6cf4_l {
     u8 f_0;

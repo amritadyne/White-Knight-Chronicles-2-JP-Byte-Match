@@ -1427,6 +1427,19 @@ def composites(code):
     return list(dict.fromkeys(out))[:MAX_COMPOSITES]
 
 
+def u32_objects_unread(code, calls):
+    """u32_objects, each also with unread call results dropped
+    (unread_results): fn_006ee7b8 needs the u32 object, the bool flag and
+    its callee declared void."""
+    out = []
+    for c, k in u32_objects(code, calls):
+        out.append((c, k))
+        unread = unread_results(c, k)
+        if unread is not None:
+            out.append(unread)
+    return out
+
+
 def nested_calls(code):
     """The code with a call's result that only the next statement reads
     written into that statement: all such results at once, then each
@@ -2642,7 +2655,7 @@ def only_forms(decls, code, calls, address):
     if 'bool_fields' in ONLY:
         for bdecls in bool_fields(decls, code):
             forms += [(bdecls, v, calls) for v in [code] + reorders(code)[:8]]
-            forms += [(bdecls, c, k) for c, k in u32_objects(code, calls)]
+            forms += [(bdecls, c, k) for c, k in u32_objects_unread(code, calls)]
         for v in bool_bytes(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:8]]
     for name in ('unsigned_counts', 'wide_signs', 'nested_calls'):
@@ -2791,7 +2804,7 @@ def _forms(item):
         forms += [(bdecls, v, calls) for v in [code] + reorders(code)[:8]]
         # with an object parameter taken as u32 (u32_objects), the flag
         # tested first and set last (fn_00921164, fn_00703848)
-        forms += [(bdecls, c, k) for c, k in u32_objects(code, calls)]
+        forms += [(bdecls, c, k) for c, k in u32_objects_unread(code, calls)]
     for v in bool_bytes(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:8]]
     forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls) + wide_params(code, calls)
