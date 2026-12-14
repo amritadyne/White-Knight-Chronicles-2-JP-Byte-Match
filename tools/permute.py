@@ -945,7 +945,7 @@ def float_zeros(decls, code):
     return out
 
 
-BOOL_STORE = re.compile(r'->(f_[0-9a-f]+) = \(u8\)\(([01])\);')
+BOOL_STORE = re.compile(r'(?:->|\bl\.)(f_[0-9a-f]+) = \(u8\)\(([01])\);')
 
 
 BYTE_STORE = re.compile(r'\(\(u8\*\)(\([^;]*?\))\)\[(\d+)\] = \(u8\)\(([01])\);')
@@ -963,10 +963,12 @@ def bool_fields(decls, code):
     """[decls]: u8 members the code only ever sets to 0 or 1 declared bool,
     all of them and each alone. A store to a bool member is scheduled
     differently: the original restores saved registers before it, where a
-    u8 store keeps them for the epilogue (fn_009259e0 and nine like it)."""
+    u8 store keeps them for the epilogue (fn_009259e0 and nine like it).
+    Members of the local struct `l` too: a flag passed by address and
+    tested after the call (fn_003678a4, 26 copies)."""
     found = []
     for field in dict.fromkeys(f for f, _ in BOOL_STORE.findall(code)):
-        stores = re.findall(r'->' + field + r' = ([^;]+);', code)
+        stores = re.findall(r'(?:->|\bl\.)' + field + r' = ([^;]+);', code)
         if any(not re.fullmatch(r'\(u8\)\([01]\)', x) for x in stores):
             continue
         if any(f'\n    u8 {field};' in d for d in decls if d.startswith('struct ')):

@@ -4,7 +4,7 @@
 
 extern "C" {
 
-extern "C" void stub_throw(); void __attribute__((noinline)) stub_009de18c(void* p0, int p1) { if (!p0) stub_throw(); __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+extern "C" void stub_throw(); int __attribute__((noinline)) stub_009de18c(void* p0, int p1) { if (!p0) stub_throw(); int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 int fn_009e2e88(void*, void*);
 
 struct unk_00c5bce4_a0_base { ~unk_00c5bce4_a0_base(); };
