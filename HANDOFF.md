@@ -243,6 +243,23 @@ tools.
       register (fn_00f45b24: 6% -> 70%).
     - permute `sorted_stores`: runs of stores to one object in offset
       order, as an inlined constructor writes them (fn_00d1ecd0).
+    - Tried, no gain (reverted): holding a word read at offset 0 (taken
+      for a vtable pointer) across a call like other loads
+      (`hold_loads` skips `v.vt` values). fn_00e754bc 34% -> 93% (reads
+      `*a3`, an object pointer, before a2's virtual call), but of 51
+      changed lifts none matched after permuting (23 closer, 8 further).
+      Worth redoing with a register-allocation fix.
+    - Havok three-level constructors (fn_00e50f88: base vtable and
+      `m_memSizeAndFlags = 1` through `clrldi r9,r3`, then two more vtable
+      stores through r3): the zero-extended copy keeps GCC from deleting
+      the base stores. `(T*)(u32)this`, a u32 or u64 helper parameter and
+      placement new without `throw()` are all folded away; placement new
+      declared `throw()` gives the clrldi but also a null test. Not
+      solved.
+    - fn_005ee1ac group (87, an extra addi): the early `return -1`s stay
+      separate in the original, with a `beq-` hint (a confident branch
+      prediction), and the function has an empty EH cleanup pad. Not
+      looked into further.
     - All forms permuted under the flag over the 130 Havok near-misses at
       60%+: 2 match (+2). Most Havok near-misses (1,213 under 10%) still
       need lifter work, not flags.
