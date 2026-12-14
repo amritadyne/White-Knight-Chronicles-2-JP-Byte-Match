@@ -4,7 +4,38 @@
 
 extern "C" {
 
+int fn_0014e620(void*, u32, int, int);
 void fn_004b45cc(u32);
+
+struct unk_00362df0_gm1810;
+struct unk_00362df0_gm1810_0;
+struct unk_00362df0_gm1810 {
+    unk_00362df0_gm1810_0* f_0;
+};
+struct unk_00362df0_gm1810_0 {
+    char pad_0[168];
+    u32 f_a8;
+};
+extern unk_00362df0_gm1810 g_00362df0_0;
+void fn_00362df0(int a0, int a1) {
+    int t11;
+    u32 v0;
+    v0 = (u32)((&g_00362df0_0)->f_0->f_a8);
+    if ((int)(a1) == (int)(0)) {
+        fn_0014e620((void*)(v0), (u32)(3919089454), (int)(0), (int)(0));
+        fn_0014e620((void*)(v0), (u32)(1888607892), (int)(0), (int)(0));
+        fn_0014e620((void*)(v0), (u32)(4035165807), (int)(1), (int)(0));
+        fn_0014e620((void*)(v0), (u32)(1770713045), (int)(1), (int)(0));
+        fn_0014e620((void*)(v0), (u32)(3685674412), (int)(2), (int)(0));
+        fn_0014e620((void*)(v0), (u32)(1118288918), (int)(2), (int)(0));
+        fn_0014e620((void*)(v0), (u32)(3266698477), (int)(3), (int)(0));
+        fn_0014e620((void*)(v0), (u32)(1539083607), (int)(3), (int)(0));
+        fn_0014e620((void*)(v0), (u32)(2381597226), (int)(4), (int)(0));
+        fn_0014e620((void*)(v0), (u32)(352131984), (int)(4), (int)(0));
+        fn_0014e620((void*)(v0), (u32)(2498722667), (int)(2), (int)(0));
+        t11 = fn_0014e620((void*)(v0), (u32)(233188049), (int)(2), (int)(0));
+    }
+}
 
 struct unk_0036359c_a0_8;
 struct unk_0036359c_a0_8 {

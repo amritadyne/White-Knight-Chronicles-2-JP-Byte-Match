@@ -5,6 +5,7 @@
 extern "C" {
 
 int fn_0003f9e4(int);
+int fn_0003fab4_2(void*, int);
 void fn_0003fab4(int, u32);
 
 struct unk_00336450_gm1b80;
@@ -24,6 +25,21 @@ struct unk_00336450_gm1b80_0_94 {
 extern unk_00336450_gm1b80 g_00336450_0;
 int fn_00336450(int a0) {
     fn_0003fab4((int)(a0), (u32)((u32)((&g_00336450_0)->f_0->f_94->f_1118) >> 31));
+    return (int)(1);
+}
+
+struct unk_0033648c_gm1b7c;
+struct unk_0033648c_gm1b7c {
+    u32 f_0;
+};
+extern unk_0033648c_gm1b7c g_0033648c_0;
+int fn_0033648c(void* a0, int a1) {
+    int t0;
+    u32 v0;
+    v0 = (u32)((&g_0033648c_0)->f_0);
+    if ((int)(a1) > (int)(0)) {
+        t0 = fn_0003fab4_2((void*)(a0), (int)((int)v0));
+    }
     return (int)(1);
 }
 

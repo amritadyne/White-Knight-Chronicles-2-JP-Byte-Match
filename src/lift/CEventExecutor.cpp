@@ -13,8 +13,10 @@ void fn_0001d798(u32);
 void fn_0001d958(u32, int);
 void fn_0001d9f8(u32, int);
 void fn_0001da60(u32, int);
+int fn_00027848(void*, void*, int, int, int);
 int fn_00036144(void*, u32);
 int fn_0003f9e4_2(int);
+void* fn_0003f9e4_3(void*);
 int fn_0003f9e4(void*);
 float fn_0003fa18_2(void*);
 void fn_0003fa18_3(int);
@@ -276,6 +278,31 @@ int fn_004e380c(void* a0) {
     int t0;
     t0 = fn_0001cb64((u32)((&g_004e380c_0)->f_0->f_78));
     fn_0003fab4((void*)(a0), (u8)((u8)t0));
+    return (int)(1);
+}
+
+struct unk_004e3b54_g408;
+struct unk_004e3b54_g408_0;
+struct unk_004e3b54_g408 {
+    unk_004e3b54_g408_0* f_0;
+};
+struct unk_004e3b54_g408_0 {
+    char pad_0[120];
+    u32 f_78;
+};
+struct unk_004e3b54_a0 {
+    u32 f_0;
+};
+extern unk_004e3b54_g408 g_004e3b54_0;
+int fn_004e3b54(unk_004e3b54_a0* a0) {
+    void* t0;
+    int t1;
+    u32 v0;
+    v0 = (u32)((&g_004e3b54_0)->f_0->f_78);
+    if ((int)(a0->f_0) == (int)(0)) {
+        t0 = fn_0003f9e4_3((void*)(a0));
+        t1 = fn_00027848((void*)(v0), (void*)(t0), (int)(1), (int)(0), (int)(0));
+    }
     return (int)(1);
 }
 

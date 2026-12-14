@@ -4,6 +4,7 @@
 
 extern "C" {
 
+void fn_000f3e48(void*, int);
 void fn_000fa5bc(u32, int);
 int fn_000fb1a0(u32, u32);
 int fn_000fd864(u32, u32, u32, u32);
@@ -243,6 +244,40 @@ struct unk_0013c760_a0 {
 extern unk_0013c760_gm6324 g_0013c760_0;
 void fn_0013c760(unk_0013c760_a0* a0) {
     fn_000fd89c((u32)((&g_0013c760_0)->f_0->f_80), (u32)(a0->f_14->f_0), (u32)(a0->f_14->f_4), (u32)(a0->f_1c));
+}
+
+struct unk_0013c850_gm6324;
+struct unk_0013c850_a0_14;
+struct unk_0013c850_gm6324_0;
+struct unk_0013c850_gm6324 {
+    unk_0013c850_gm6324_0* f_0;
+};
+struct unk_0013c850_a0_14 {
+    u32 f_0;
+};
+struct unk_0013c850_gm6324_0 {
+    char pad_0[128];
+    u32 f_80;
+};
+struct unk_0013c850_a0 {
+    char pad_0[20];
+    unk_0013c850_a0_14* f_14;
+};
+struct unk_0013c850_a1 {
+    u8 f_0;
+};
+extern unk_0013c850_gm6324 g_0013c850_0;
+void fn_0013c850(unk_0013c850_a0* a0, unk_0013c850_a1* a1) {
+    unk_0013c850_a0_14* v0;
+    int v1;
+    v0 = (unk_0013c850_a0_14*)(a0->f_14);
+    if ((int)(FIELD(u32, (int)((&g_0013c850_0)->f_0->f_80) + 851968, 4044)) != (int)(0)) {
+        v1 = (int)(FIELD(u32, (int)((&g_0013c850_0)->f_0->f_80) + 851968, 4044) + 21216);
+    } else {
+        v1 = (int)(0);
+    }
+    fn_000f3e48((void*)(v1), (int)((int)v0->f_0));
+    a1->f_0 = (u8)(1);
 }
 
 struct unk_0013c8c0_gm6324;

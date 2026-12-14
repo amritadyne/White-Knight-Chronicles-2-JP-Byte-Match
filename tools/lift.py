@@ -473,6 +473,9 @@ STACK_ARGS = True
 # if (not only an early return): `T* p = &a0->m; if (g) { f(p); g(p + 8); }`
 # (fn_00063038 and its group: a copy of a0 in r11, the address after it).
 HOLD_ADDRESSES_BEFORE_BRANCH = True
+# Values read from memory before an if's test and used only inside it were
+# read before the if in the source (fn_0070d168: `v0 = a3->f_194;`).
+HOLD_LOADS_BEFORE_IF = True
 
 
 def loaded_address(v):
@@ -1283,7 +1286,9 @@ class Lifter:
             if w >> 26 == 18 and w & 1:
                 self.block_addrs = set()
             if use and use[1] is not None:
-                for group, hit in ((self.block_loads, w >> 26 in (32, 34, 40, 42, 58)),
+                extend = HOLD_LOADS_BEFORE_IF and (w & 0xFC00FFFF == 0x78000020 or w & 0xFC0007FF == 0x7C0007B4) \
+                    and (w >> 21) & 31 in self.block_loads            # clrldi / extsw of a loaded value
+                for group, hit in ((self.block_loads, w >> 26 in (32, 34, 40, 42, 58) or extend),
                                    (self.block_addrs, w >> 26 == 14 and (w >> 16) & 31 not in (0, 1, 2) and w & 0xFFFF)):
                     if hit:
                         group.add(use[1])
@@ -1749,6 +1754,8 @@ class Lifter:
                 self.hold_live_loads(taken, cond)
             elif HOLD_ADDRESSES_BEFORE_BRANCH and not self.in_loop:
                 self.hold_live_loads(fall, cond, addresses_only=True)
+                if HOLD_LOADS_BEFORE_IF:
+                    self.hold_live_loads(fall, cond, loads_only=True)
             start = self.snapshot()
             outer = self.stmts
             then_body = []
@@ -2670,16 +2677,16 @@ class Lifter:
             raise Fail('float argument never set')
         return args + floats
 
-    def hold_live_loads(self, at, cond, addresses_only=False):
+    def hold_live_loads(self, at, cond, addresses_only=False, loads_only=False):
         """HOLD_BEFORE_RETURN: before an early return's test, hold the
         values read from memory that the path going on at word `at` reads,
         but not those the test reads (they were read for the test)."""
         if HOLD_BEFORE_RETURN:
-            regs = {r for r in live_gprs(self.words, at, addresses_only)
+            regs = {r for r in live_gprs(self.words, at, addresses_only or loads_only)
                     if self.gpr[r] is not None and self.gpr[r].text not in str(cond)
                     and (r in self.block_addrs and self.gpr[r].ctype == 'addr' and r >= 14 if addresses_only
                          else r in self.block_loads)}
-            self.hold_loads(regs=regs, addresses=HOLD_ADDRESSES_BEFORE_BRANCH)
+            self.hold_loads(regs=regs, addresses=HOLD_ADDRESSES_BEFORE_BRANCH and not loads_only)
 
     def hold_loads(self, keep=(), regs=None, addresses=False):
         """Before a call: a value read from memory that a callee-saved

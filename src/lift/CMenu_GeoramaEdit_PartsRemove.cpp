@@ -7,6 +7,7 @@ extern "C" {
 void* fn_008f5b1c(u32, u32);
 void fn_008f85f0(u32, void*);
 void fn_00bc8090(void*);
+int fn_00bc8110(void*, void*, int, int, int);
 
 struct unk_0090b434_a0 {
     char pad_0[116];
@@ -83,6 +84,24 @@ void fn_0090b588(unk_0090b588_a0* a0) {
     fn_00bc8090((void*)((&a0->f_28)));
     v0 = (void*)((&a0->f_28));
     ((u8*)v0)[72] = (u8)(1);
+}
+
+struct unk_0090c258_a0 {
+    char pad_0[140];
+    u8 f_8c;
+};
+struct unk_0090c258_a2 {
+    char pad_0[404];
+    u32 f_194;
+};
+int fn_0090c258(unk_0090c258_a0* a0, int a1, unk_0090c258_a2* a2) {
+    int t0;
+    u32 v0;
+    v0 = (u32)(a2->f_194);
+    if ((int)(a0->f_8c) == (int)(0)) {
+        t0 = fn_00bc8110((void*)(a2), (void*)(v0), (int)(122), (int)(1), (int)(0));
+    }
+    return (int)(1);
 }
 
 }

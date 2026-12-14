@@ -78,6 +78,34 @@ void fn_00b5cb58(unk_00b5cb58_a0* a0) {
     a0->f_1c = (u32)(a0->f_14);
 }
 
+struct unk_00b5cb7c_a0_38;
+struct unk_00b5cb7c_a0_38 {
+    char pad_0[12];
+    u32 f_c;
+    u32 f_10;
+};
+struct unk_00b5cb7c_a0 {
+    char pad_0[40];
+    u32 f_28;
+    u32 f_2c;
+    u32 f_30;
+    char pad_34[4];
+    unk_00b5cb7c_a0_38* f_38;
+};
+void fn_00b5cb7c(unk_00b5cb7c_a0* a0) {
+    unk_00b5cb7c_a0_38* v0;
+    int v3;
+    a0->f_38->f_c = (u32)(0);
+    v0 = (unk_00b5cb7c_a0_38*)(a0->f_38);
+    if ((u32)(a0->f_2c) > (u32)(a0->f_30)) {
+        a0->f_30 = (u32)(a0->f_30);
+        v3 = (int)((int)(a0->f_30) + (int)(a0->f_28));
+    } else {
+        v3 = (int)(0);
+    }
+    v0->f_10 = (u32)(v3);
+}
+
 struct unk_00b5cbbc_a1 {
     char pad_0[12];
     u32 f_c;

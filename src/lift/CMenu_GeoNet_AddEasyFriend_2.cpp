@@ -4,6 +4,7 @@
 
 extern "C" {
 
+int fn_0004dfc8_2(void*, void*, u32, int, int);
 void fn_0004dfc8(void*, u32, u32, int, int);
 
 struct unk_0075a3d8_a0 {
@@ -16,6 +17,26 @@ struct unk_0075a3d8_a2 {
 };
 int fn_0075a3d8(unk_0075a3d8_a0* a0, int a1, unk_0075a3d8_a2* a2) {
     fn_0004dfc8((void*)(a2), (u32)(a2->f_194), (u32)(a0->f_198), (int)(1), (int)(0));
+    return (int)(1);
+}
+
+struct unk_0075aa88_a0 {
+    char pad_0[408];
+    u32 f_198;
+    char pad_19c[4];
+    u8 f_1a0;
+};
+struct unk_0075aa88_a3 {
+    char pad_0[404];
+    u32 f_194;
+};
+int fn_0075aa88(unk_0075aa88_a0* a0, int a1, int a2, unk_0075aa88_a3* a3) {
+    int t0;
+    void* v0;
+    v0 = (void*)(a3->f_194);
+    if ((int)(a0->f_1a0) != (int)(0)) {
+        t0 = fn_0004dfc8_2((void*)(a3), (void*)(v0), (u32)(a0->f_198), (int)(1), (int)(0));
+    }
     return (int)(1);
 }
 

@@ -62,4 +62,31 @@ int fn_00b23fcc(unk_00b23fcc_a0* a0, int a1, unk_00b23fcc_a2* a2) {
     return (int)(1);
 }
 
+struct unk_00b24120_a2_0;
+struct unk_00b24120_a2_0_0;
+struct unk_00b24120_a2_0 {
+    unk_00b24120_a2_0_0* f_0;
+    u32 f_4;
+    u32 f_8;
+};
+struct unk_00b24120_a2_0_0 {
+    char pad_0[24];
+    u32 f_18;
+};
+struct unk_00b24120_a2 {
+    unk_00b24120_a2_0* f_0;
+};
+int fn_00b24120(void* a0, int a1, unk_00b24120_a2* a2) {
+    int t0;
+    u32 v1;
+    u32 v2;
+    v1 = (u32)(a2->f_0->f_8);
+    v2 = (u32)(FIELD(u32, FIELD(u32, (int)((u32)(a2->f_0->f_4) << 2) + (int)(a2->f_0->f_0->f_18), 0), 28));
+    if ((int)(a1) > (int)(0)) {
+        t0 = fn_00bc9020((void*)(a0));
+        FIELD(u8, (int)((int)((u32)(v1) << 2) + (int)((u32)(v1) << 6)) + (int)(v2), 4) = (u8)(t0);
+    }
+    return (int)(1);
+}
+
 }

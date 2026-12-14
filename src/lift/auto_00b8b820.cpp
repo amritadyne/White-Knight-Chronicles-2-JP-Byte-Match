@@ -110,6 +110,28 @@ int fn_00b8bc6c(int a0, unk_00b8bc6c_a1* a1) {
     return (int)((int)a1->f_28);
 }
 
+struct unk_00b8be70_a1 {
+    char pad_0[24];
+    u32 f_18;
+};
+void* fn_00b8be70(int a0, unk_00b8be70_a1* a1) {
+    u32 v0;
+    int v1;
+    int v3;
+    v0 = (u32)(a1->f_18);
+    if ((int)(a0) != (int)(0)) {
+        if ((int)(a1->f_18) != (int)(0)) {
+            v1 = (int)(FIELD(u32, (int)(a0) + (int)(v0), 0));
+        } else {
+            v1 = (int)(0);
+        }
+        v3 = (int)(v1);
+    } else {
+        v3 = (int)(0);
+    }
+    return (void*)(v3);
+}
+
 struct unk_00b8c180_a0 {
     u32 f_0;
     char pad_4[16];
