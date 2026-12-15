@@ -48,7 +48,8 @@ tools.
   (build/flagsets_single.txt, SKIP=build/check.log): 41 match
   (-fno-reorder-blocks 12, -fno-tree-ter 11, -fno-tree-pre 4,
   -fno-if-conversion 4, -fno-tree-copy-prop 3, others), +41, **26,382**
-  (10.00% of code), nothing lost.
+  (10.00% of code), nothing lost. The 24 flag pairs
+  (build/flagsets_pairs.txt) then gave 3 more (+3, **26,385**).
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
@@ -900,7 +901,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,382 of 51,929 functions** (10.00% of code, 937 of 4,662
+- Matched: **26,385 of 51,929 functions** (10.01% of code, 937 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

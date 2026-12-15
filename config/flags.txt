@@ -393,6 +393,9 @@ src/game/flags/fn_00b5ccec.cpp -O2 -fno-tree-ter
 src/game/flags/fn_00c929b8.cpp -O2 -fno-if-conversion
 src/game/flags/fn_00c92a08.cpp -O2 -fno-if-conversion
 src/game/flags/fn_00c92ae0.cpp -O2 -fno-if-conversion
+src/game/flags/fn_001d1c18.cpp -O2 -fno-schedule-insns -fno-tree-pre
+src/game/flags/fn_0038eec0.cpp -O2 -fno-reorder-blocks -fno-tree-pre
+src/game/flags/fn_003f67b8.cpp -O2 -fno-reorder-blocks -fno-tree-pre
 
 # Functions built at -O0 (frame pointer r31; tools/research/lift_o0.py writes them).
 src/game/o0/*  -O0
