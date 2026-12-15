@@ -291,6 +291,56 @@ src/game/flags/b30_O2_fno_schedule_insns_auto_00525e68_0_00526ac4.cpp -O2 -fno-s
 src/game/flags/b30_O2_fno_schedule_insns_CEffectCharacter_0_00177618.cpp -O2 -fno-schedule-insns
 src/game/flags/b30_O2_fno_schedule_insns_CMenu_MainMenu_Equipment_Select_3_0_00609a48.cpp -O2 -fno-schedule-insns
 src/game/flags/b30_O2_fno_schedule_insns_CMenu_MainMenu_Statue_0_00674e9c.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_0004a538.cpp -Os
+src/game/flags/fn_0006161c.cpp -Os
+src/game/flags/fn_000616b8.cpp -Os
+src/game/flags/fn_00062cac.cpp -Os
+src/game/flags/fn_0009b754.cpp -Os
+src/game/flags/fn_0009b800.cpp -Os
+src/game/flags/fn_000fd6fc.cpp -Os
+src/game/flags/fn_00141bbc.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_001be068.cpp -Os
+src/game/flags/fn_00226bf8.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00277444.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_002774b8.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00277530.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00277a60.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_002f5704.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00373024.cpp -Os
+src/game/flags/fn_003f6f48.cpp -Os
+src/game/flags/fn_00427f34.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_0044691c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_0045cb98.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_0045daf4.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00470ad8.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_004a0de0.cpp -Os
+src/game/flags/fn_004a9d44.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_004ab154.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_004af514.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_0052893c.cpp -O2 -fno-ivopts
+src/game/flags/fn_005a420c.cpp -Os
+src/game/flags/fn_005e12e8.cpp -Os
+src/game/flags/fn_00636818.cpp -Os
+src/game/flags/fn_0063a604.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_007e7924.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_0084cc78.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_0088ddd8.cpp -Os
+src/game/flags/fn_0091f4c4.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_009623bc.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00a958b4.cpp -Os
+src/game/flags/fn_00ac84f8.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00ac8550.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00b324f8.cpp -Os
+src/game/flags/fn_00b326a8.cpp -Os
+src/game/flags/fn_00b32a6c.cpp -Os
+src/game/flags/fn_00c943b0.cpp -O3
+src/game/flags/fn_00c94a8c.cpp -O2 -fno-schedule-insns
+src/game/flags/fn_00cb7d60.cpp -O3
+src/game/flags/fn_00cb7e70.cpp -O3
+src/game/flags/fn_00cb93f0.cpp -Os
+src/game/flags/fn_00cb9490.cpp -Os
+src/game/flags/fn_00cb9900.cpp -Os
+src/game/flags/fn_00cb99a0.cpp -Os
 
 # Functions built at -O0 (frame pointer r31; tools/research/lift_o0.py writes them).
 src/game/o0/*  -O0

@@ -33,6 +33,13 @@ tools.
   code, 936 units complete). Then a permute limited to the near-misses
   c3265d62 added (260 here; Ember counted 1,236 newly compiling functions
   against its own, smaller unpruned lift): +6, **26,278**, nothing lost.
+- Local session "Warden", 2026-12-15: `tools/research/flag_sweep.py` again
+  over all 17,083 current near-misses (the lifter changes since the last
+  sweep made most of them new): 57 match under another flag set; 50 kept as
+  `src/game/flags/fn_<addr>.cpp` (+50, **26,328**, nothing lost). 7 were
+  Havok functions that already matched through `src/perm` with the Havok
+  flags: a flag file overrides the generated source, so check a sweep hit
+  against the current MATCH list before installing it.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
@@ -884,7 +891,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,278 of 51,929 functions** (9.92% of code, 936 of 4,662
+- Matched: **26,328 of 51,929 functions** (9.96% of code, 936 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
