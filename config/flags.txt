@@ -341,6 +341,17 @@ src/game/flags/fn_00cb93f0.cpp -Os
 src/game/flags/fn_00cb9490.cpp -Os
 src/game/flags/fn_00cb9900.cpp -Os
 src/game/flags/fn_00cb99a0.cpp -Os
+src/game/flags/O2_fno_schedule_insns_CGeoramaMenuShowInfo_2_0_008ec09c.cpp -O2 -fno-schedule-insns
+src/game/flags/O2_fno_schedule_insns_CMenu_MainMenu_CharaSelect_2.cpp -O2 -fno-schedule-insns
+src/game/flags/O2_fno_strict_aliasing_CClothParam_4_0_0018cbb8.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_CMainMenuHelpText_3.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_auto_00c94a8c_0_00c96a94.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_auto_010140ec.cpp -O2 -fno-strict-aliasing
+src/game/flags/O3_auto_00572c3c_0_00575694.cpp -O3
+src/game/flags/Os_CGStoneListBase.cpp -Os
+src/game/flags/Os_CMenuShop_TradeItem_0_00886b38.cpp -Os
+src/game/flags/Os_CResultMenu_Top_3.cpp -Os
+src/game/flags/Os_auto_00a405bc_0_00a40d28.cpp -Os
 
 # Functions built at -O0 (frame pointer r31; tools/research/lift_o0.py writes them).
 src/game/o0/*  -O0

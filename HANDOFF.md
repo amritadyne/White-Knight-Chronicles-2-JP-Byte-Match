@@ -40,6 +40,10 @@ tools.
   Havok functions that already matched through `src/perm` with the Havok
   flags: a flag file overrides the generated source, so check a sweep hit
   against the current MATCH list before installing it.
+  Then the permuter under 4 flag sets (-O2 -fno-strict-aliasing,
+  -O2 -fno-schedule-insns, -Os, -O3) over the 1,476 near-misses at 60% or
+  more, in a scratch copy (build/t5): 13 match, kept as
+  `src/game/flags/<flags>_<perm file>.cpp` (+13, **26,341**, nothing lost).
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
@@ -891,7 +895,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,328 of 51,929 functions** (9.96% of code, 936 of 4,662
+- Matched: **26,341 of 51,929 functions** (9.97% of code, 937 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
