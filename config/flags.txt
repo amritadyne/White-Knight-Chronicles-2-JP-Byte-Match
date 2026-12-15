@@ -352,6 +352,47 @@ src/game/flags/Os_CGStoneListBase.cpp -Os
 src/game/flags/Os_CMenuShop_TradeItem_0_00886b38.cpp -Os
 src/game/flags/Os_CResultMenu_Top_3.cpp -Os
 src/game/flags/Os_auto_00a405bc_0_00a40d28.cpp -Os
+src/game/flags/fn_0003b890.cpp -O2 -fno-crossjumping
+src/game/flags/fn_0007c0a8.cpp -O2 -fno-tree-ter
+src/game/flags/fn_0007c0cc.cpp -O2 -fno-tree-ter
+src/game/flags/fn_00088720.cpp -O2 -fno-tree-ter
+src/game/flags/fn_001451e4.cpp -O2 -fno-tree-pre
+src/game/flags/fn_001663d8.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_001669f8.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_002c48f0.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_002e23a8.cpp -O2 -fno-tree-fre
+src/game/flags/fn_002f5644.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_00343264.cpp -O2 -fno-tree-pre
+src/game/flags/fn_0038b96c.cpp -O2 -fno-tree-pre
+src/game/flags/fn_003ca50c.cpp -O2 -fno-tree-copyrename
+src/game/flags/fn_003fa508.cpp -O2 -fno-tree-copy-prop
+src/game/flags/fn_003fb5e8.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_0041fb08.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_0041fd9c.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_00468e8c.cpp -O2 -fno-tree-copyrename
+src/game/flags/fn_0046bb3c.cpp -O2 -fno-tree-ch
+src/game/flags/fn_005238d8.cpp -O2 -fno-tree-copy-prop
+src/game/flags/fn_00524230.cpp -O2 -fno-tree-pre
+src/game/flags/fn_00524330.cpp -O2 -fno-tree-copy-prop
+src/game/flags/fn_00562708.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_00564ce0.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_0073af50.cpp -O2 -fno-tree-ter
+src/game/flags/fn_007bca68.cpp -O2 -fno-tree-ter
+src/game/flags/fn_007ff080.cpp -O2 -fno-tree-ter
+src/game/flags/fn_00812a50.cpp -O2 -fno-tree-ter
+src/game/flags/fn_00849718.cpp -O2 -fno-tree-ter
+src/game/flags/fn_0086aff8.cpp -O2 -fno-tree-ter
+src/game/flags/fn_0088620c.cpp -O2 -fno-tree-ter
+src/game/flags/fn_00967e68.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_009685b0.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_00968764.cpp -O2 -fno-reorder-blocks
+src/game/flags/fn_00a52554.cpp -O2 -fno-tree-dominator-opts
+src/game/flags/fn_00a7b988.cpp -O2 -fno-if-conversion
+src/game/flags/fn_00acf180.cpp -O2 -fno-tree-dominator-opts
+src/game/flags/fn_00b5ccec.cpp -O2 -fno-tree-ter
+src/game/flags/fn_00c929b8.cpp -O2 -fno-if-conversion
+src/game/flags/fn_00c92a08.cpp -O2 -fno-if-conversion
+src/game/flags/fn_00c92ae0.cpp -O2 -fno-if-conversion
 
 # Functions built at -O0 (frame pointer r31; tools/research/lift_o0.py writes them).
 src/game/o0/*  -O0

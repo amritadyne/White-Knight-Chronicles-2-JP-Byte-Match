@@ -44,6 +44,11 @@ tools.
   -O2 -fno-schedule-insns, -Os, -O3) over the 1,476 near-misses at 60% or
   more, in a scratch copy (build/t5): 13 match, kept as
   `src/game/flags/<flags>_<perm file>.cpp` (+13, **26,341**, nothing lost).
+  Then flag_sweep.py with 22 single `-O2 -fno-<pass>` sets
+  (build/flagsets_single.txt, SKIP=build/check.log): 41 match
+  (-fno-reorder-blocks 12, -fno-tree-ter 11, -fno-tree-pre 4,
+  -fno-if-conversion 4, -fno-tree-copy-prop 3, others), +41, **26,382**
+  (10.00% of code), nothing lost.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
