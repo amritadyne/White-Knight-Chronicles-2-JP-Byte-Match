@@ -72,7 +72,8 @@ tools.
   1,431 near-misses at 60%+ then gave 4: **26,440**.
   Then the 40-60% band (1,258 near-misses) under -fno-tree-ter (1),
   -fno-reorder-blocks (3), -Os (1 new), -fno-strict-aliasing (9): +14,
-  **26,454**. -fno-optimize-sibling-calls and -fno-sched-spec over the 60%+
+  **26,454**. -fno-optimize-sibling-calls, -fno-sched-spec, -fno-tree-fre
+  and -fno-tree-ch over the 60%+
   near-misses gave 0.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
