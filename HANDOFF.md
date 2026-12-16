@@ -75,6 +75,17 @@ tools.
   **26,454**. -fno-optimize-sibling-calls, -fno-sched-spec, -fno-tree-fre
   and -fno-tree-ch over the 60%+
   near-misses gave 0.
+- Lead, 2026-12-16 (Warden, not finished): `tools/deltas.py` groups 1-4
+  (186 near-misses, about 17 KB) lack an `lwz/stw` pair: constructors whose
+  base-class vtable store GCC deletes as dead (e.g. fn_004ca9c0). Writing
+  the object as two structs, `struct B { void* vp; ... inline void
+  binit(int) {...} }; struct D : B { ... inline void dinit(int a1)
+  { binit(a1); vp = ...; ... } };` with `a0->dinit(a1)` keeps both
+  vtable stores (20% -> 40%, same instructions as the original). Only the
+  store order still differs, and the lifted order, -fno-schedule-insns,
+  -fno-strict-aliasing and -Os don't fix it. Next: a permuter form that
+  emits this base/derived shape (split at the first vtable store) so the
+  order search runs on it. build/try/f_004ca9c0_cls.cpp has the example.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
