@@ -450,6 +450,18 @@ src/game/flags/O2_fno_loop_optimize_auto_00102ae0_0_00103834.cpp -O2 -fno-loop-o
 src/game/flags/O2_fno_tree_dce_CMenu_Shop_Recipe_0_00879818.cpp -O2 -fno-tree-dce
 src/game/flags/O2_fno_tree_dce_auto_00087478_0_00087478.cpp -O2 -fno-tree-dce
 src/game/flags/O2_fno_tree_dce_auto_0096ac80_0_0096b21c.cpp -O2 -fno-tree-dce
+src/game/flags/O2_fno_reorder_blocks_CGDDCharaStatusPlayer_0_0038acb8.cpp -O2 -fno-reorder-blocks
+src/game/flags/O2_fno_reorder_blocks_CSceneManager_CMyMQEx_2_0_002fc244.cpp -O2 -fno-reorder-blocks
+src/game/flags/O2_fno_reorder_blocks_StateBattle_0_00285f04.cpp -O2 -fno-reorder-blocks
+src/game/flags/O2_fno_strict_aliasing_CGDDCharaStatusPlayer_0_0038c484.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_CGeoramaMenuGuildToken_2.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_CMenu_MainMenu_CharaSelectMode_0_005e3038.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_CMenu_Shop_Result_0_00880d74.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_CMenu_WorldMap_GuildToken_0_0081c070.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_CNpcScoutMenu_2.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_strict_aliasing_btl_CBattleSharedMemory_2_0_00595a70.cpp -O2 -fno-strict-aliasing
+src/game/flags/O2_fno_tree_ter_CResultMenuGStone_0_008c4060.cpp -O2 -fno-tree-ter
+src/game/flags/Os_auto_00965b60_0_009676d4.cpp -Os
 
 # Functions built at -O0 (frame pointer r31; tools/research/lift_o0.py writes them).
 src/game/o0/*  -O0
