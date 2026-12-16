@@ -446,6 +446,10 @@ src/game/flags/O2_fno_tree_copyrename_auto_00088b70_0_0008948c.cpp -O2 -fno-tree
 src/game/flags/O2_fno_tree_dominator_opts_CMenu_GeoNet_Diorama_2_0_00732eec.cpp -O2 -fno-tree-dominator-opts
 src/game/flags/O2_fno_tree_dominator_opts_auto_00589200_0_0058a248.cpp -O2 -fno-tree-dominator-opts
 src/game/flags/O2_fno_tree_dominator_opts_auto_00a405bc_0_00a40cb0.cpp -O2 -fno-tree-dominator-opts
+src/game/flags/O2_fno_loop_optimize_auto_00102ae0_0_00103834.cpp -O2 -fno-loop-optimize
+src/game/flags/O2_fno_tree_dce_CMenu_Shop_Recipe_0_00879818.cpp -O2 -fno-tree-dce
+src/game/flags/O2_fno_tree_dce_auto_00087478_0_00087478.cpp -O2 -fno-tree-dce
+src/game/flags/O2_fno_tree_dce_auto_0096ac80_0_0096b21c.cpp -O2 -fno-tree-dce
 
 # Functions built at -O0 (frame pointer r31; tools/research/lift_o0.py writes them).
 src/game/o0/*  -O0

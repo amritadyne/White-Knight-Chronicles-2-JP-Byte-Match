@@ -66,7 +66,10 @@ tools.
   -fno-tree-copy-prop, -fno-tree-copyrename, -fno-tree-dominator-opts and
   -fno-crossjumping over the 1,455 near-misses at 60%+ gave 6.
   26,390 -> **26,436**, nothing lost. -fno-tree-dce is the next lead: 32
-  functions is enough to look for a unit or library that was built that way.
+  functions, but they are scattered (at most 4 in one unit), so no
+  library-wide flag. The permuter under -fno-tree-dce (3),
+  -fno-loop-optimize (1) and -fno-guess-branch-probability (0) over the
+  1,431 near-misses at 60%+ then gave 4: **26,440**.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
@@ -918,7 +921,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,436 of 51,929 functions** (10.05% of code, 938 of 4,662
+- Matched: **26,440 of 51,929 functions** (10.06% of code, 938 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
