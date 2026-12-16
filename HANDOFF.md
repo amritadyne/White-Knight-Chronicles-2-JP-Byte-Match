@@ -59,6 +59,14 @@ tools.
   from this flag were already collected. In general, permute only
   near-misses at 60% or more: flag sweeps (one compile per function and
   flag set) gave 50 and 41 in under an hour each.
+- Local session "Warden", 2026-12-16: flag_sweep.py with 23 more sets
+  (build/flagsets_day.txt): 40 match, 32 of them with `-O2 -fno-tree-dce`
+  (also -fno-loop-optimize 4, -fno-guess-branch-probability 2,
+  -fno-optimize-sibling-calls 1, -fno-sched-spec 1). The permuter under
+  -fno-tree-copy-prop, -fno-tree-copyrename, -fno-tree-dominator-opts and
+  -fno-crossjumping over the 1,455 near-misses at 60%+ gave 6.
+  26,390 -> **26,436**, nothing lost. -fno-tree-dce is the next lead: 32
+  functions is enough to look for a unit or library that was built that way.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
@@ -910,7 +918,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,390 of 51,929 functions** (10.01% of code, 937 of 4,662
+- Matched: **26,436 of 51,929 functions** (10.05% of code, 938 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
