@@ -52,6 +52,13 @@ tools.
   (build/flagsets_pairs.txt) then gave 3 more (+3, **26,385**), and the
   permuter under -fno-reorder-blocks, -fno-tree-ter, -fno-tree-pre and
   -fno-if-conversion over the 1,466 near-misses at 60%+ gave 5 (**26,390**).
+  Dead end: permuting under `-O2 -fno-tree-dse` the 6,173 near-misses that
+  get closer without DSE (no score floor; 1.77 million variants, 3.4 hours
+  on 4 threads) matched 0, and `-fno-tree-dse -fno-strict-aliasing` on the
+  92 such near-misses at 60%+ matched 0. Don't repeat it; the earlier +23
+  from this flag were already collected. In general, permute only
+  near-misses at 60% or more: flag sweeps (one compile per function and
+  flag set) gave 50 and 41 in under an hour each.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
