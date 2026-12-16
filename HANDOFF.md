@@ -86,6 +86,15 @@ tools.
   -fno-strict-aliasing and -Os don't fix it. Next: a permuter form that
   emits this base/derived shape (split at the first vtable store) so the
   order search runs on it. build/try/f_004ca9c0_cls.cpp has the example.
+  Done as `ctor_bases` in tools/permute.py (base part in an inline helper
+  on a struct copy; both stores survive, f_004ca9c0 at 33%, same
+  instructions): over all 16,109 near-misses (WKC2_PERM_ONLY=ctor_bases)
+  it matched 6, all Havok (hkIArchive, hkOArchive, hkPackfileReader), which
+  only match at plain -O2: TBAA is what keeps the store, and the Havok
+  flag -fno-strict-aliasing turns it off, so they live in
+  src/game/flags/O2_*.cpp (+6, **26,460**). The 186 non-Havok constructors
+  still differ only in store order: try the nested-struct shape
+  (build/try/f_004ca9c0_c2.cpp, 40%) and the C++ class shape as forms too.
 - Cloud session "Ember", 2026-12-14 (4 cores; -O2 focus, chosen by bytes),
   25,213 -> 25,576 -> 25,605 -> 25,637 -> 25,779 -> 25,849 -> 25,856 ->
   25,887 -> 25,890 -> 25,891 -> 25,909 -> 25,919 -> 25,949 -> 26,006 ->
@@ -937,7 +946,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,454 of 51,929 functions** (10.07% of code, 938 of 4,662
+- Matched: **26,460 of 51,929 functions** (10.07% of code, 938 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

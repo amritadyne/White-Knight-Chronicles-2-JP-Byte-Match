@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 10.068% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">26,454 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 10.070% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">26,460 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -14029,9 +14029,9 @@
 <rect x="740.06" y="176.54" width="7.05" height="6.40" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="740.06" y="181.75" width="7.05" height="1.19" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkIArchive: 12.16% matched, 12.16% fuzzy, 3,652 bytes</title>
+<g><title>hkIArchive: 16.32% matched, 16.32% fuzzy, 3,652 bytes</title>
 <rect x="747.11" y="153.53" width="8.09" height="12.12" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="747.11" y="164.17" width="8.09" height="1.47" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="747.11" y="163.67" width="8.09" height="1.98" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkIstream: 9.72% matched, 9.72% fuzzy, 1,276 bytes</title>
 <rect x="755.20" y="153.53" width="7.56" height="4.53" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -14040,9 +14040,9 @@
 <g><title>auto_00c9c6c0: 0.00% matched, 0.00% fuzzy, 2,136 bytes</title>
 <rect x="755.20" y="158.06" width="7.56" height="7.59" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkOArchive: 1.87% matched, 1.87% fuzzy, 10,080 bytes</title>
+<g><title>hkOArchive: 3.37% matched, 3.37% fuzzy, 10,080 bytes</title>
 <rect x="747.11" y="165.65" width="15.66" height="17.29" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="747.11" y="182.62" width="15.66" height="0.32" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="747.11" y="182.36" width="15.66" height="0.58" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkArrayStreamWriter: 0.00% matched, 0.00% fuzzy, 296 bytes</title>
 <rect x="762.77" y="153.53" width="3.44" height="2.31" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -14354,9 +14354,9 @@
 <g><title>hkStatisticsCollector_2: 0.00% matched, 0.00% fuzzy, 1,244 bytes</title>
 <rect x="749.06" y="210.19" width="6.64" height="5.03" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkPackfileReader: 19.33% matched, 19.33% fuzzy, 1,200 bytes</title>
+<g><title>hkPackfileReader: 34.00% matched, 34.00% fuzzy, 1,200 bytes</title>
 <rect x="755.70" y="206.85" width="3.85" height="8.37" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="755.70" y="213.60" width="3.85" height="1.62" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="755.70" y="212.37" width="3.85" height="2.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkErrStream_7: 0.00% matched, 0.00% fuzzy, 316 bytes</title>
 <rect x="759.55" y="206.85" width="2.66" height="3.20" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

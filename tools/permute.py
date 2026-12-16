@@ -864,6 +864,49 @@ def ctor_copies(decls, code):
     return out[:8]
 
 
+def ctor_bases(decls, code):
+    """[(decls, code)]: a constructor with two or more vtable stores: the
+    base class's part (the plain statements up to a later vtable store) in
+    an inline helper taking a copy of the object's struct under another
+    tag. GCC then cannot prove the later vtable store kills the base's
+    (different types), so both survive, as in the original; with one
+    struct the first is deleted as dead (fn_004ca9c0: 20% -> 33%, same
+    instructions; the order is left to reorders)."""
+    lines = code.split('\n')
+    m = re.match(r'^\S.*? fn_[0-9a-f]{8}\((unk_\w+_a0)\* a0\b(.*)\) \{$', lines[0])
+    if not m:
+        return []
+    tag = m.group(1)
+    vl = [k for k, l in enumerate(lines) if VPTR_STORE.match(l)]
+    if len(vl) < 2:
+        return []
+    body = next((d for d in decls if d.startswith(f'struct {tag} {{')), None)
+    if body is None:
+        return []
+    params = [p.strip() for p in m.group(2).split(',') if p.strip()]
+    names = [p.split()[-1].lstrip('*') for p in params]
+    copy = f'{tag}_c'
+    extra = [body.replace(f'struct {tag} {{', f'struct {copy} {{', 1)]
+    def plain(l):
+        return l.startswith('    ') and not l.startswith('     ') \
+            and not re.search(r'\b(if|for|while|return)\b|\bt\d+\b|[{}]', l)
+    out = []
+    first = vl[0]
+    start = first
+    while start > 1 and plain(lines[start - 1]) and 'a0' in lines[start - 1]:
+        start -= 1
+    for i in vl[1:]:
+        if not all(plain(l) for l in lines[start:i]):
+            continue
+        for s in dict.fromkeys([start, first]):
+            sig = ', '.join([f'{copy}* a0'] + params)
+            head = f'static inline void {tag}_b({sig}) {{\n' + '\n'.join(lines[s:i]) + '\n}'
+            call = f'    {tag}_b(' + ', '.join([f'({copy}*)a0'] + names) + ');'
+            new = lines[:s] + [call] + lines[i:]
+            out.append((decls + extra, head + '\n' + '\n'.join(new)))
+    return out[:4]
+
+
 STORE_TO = re.compile(r'^(\s+)(\(&\w+\)|a\d+|\w+)->f_([0-9a-f]+) = (.*);$')
 
 
@@ -2919,6 +2962,9 @@ def only_forms(decls, code, calls, address):
     if 'sorted_stores' in ONLY:
         for v in sorted_stores(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'ctor_bases' in ONLY:
+        for d, v in ctor_bases(decls, code):
+            forms += [(d, x, calls) for x in dict.fromkeys([v] + store_swaps(v) + reorders(v)[:24])]
     if 'ctor_copies' in ONLY:
         for d, v in ctor_copies(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:24]]
@@ -3031,6 +3077,10 @@ def _forms(item):
     # part in an inline helper on a struct copy (ctor_copies).
     for d, v in ctor_copies(decls, code):
         forms += [(d, x, calls) for x in [v] + reorders(v)[:4]]
+    # Constructors: the base class's part in an inline helper on a struct
+    # copy, so both vtable stores survive (ctor_bases), with store orders.
+    for d, v in ctor_bases(decls, code):
+        forms += [(d, x, calls) for x in dict.fromkeys([v] + store_swaps(v) + reorders(v)[:8])]
     # ... and with a run of word zeros as a memset (word_memsets).
     for v in word_memsets(code):
         for fdecls in float_zeros(decls, v):
