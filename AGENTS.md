@@ -127,6 +127,29 @@ or the permuter can match hundreds of functions. The loop:
    matched before was lost: compare the MATCH addresses in the old and new
    `build/check.log`.
 
+### Overnight: the random permuter (no agent needed)
+
+When `permute.py` has nothing new to try, `tools/randperm.py` grinds the
+near-misses with random mutations (statement swaps and moves, cast and
+local types, temporaries added or inlined, declarations, and every
+`permute.py` form) scored by an instruction-level distance. It needs
+`build/check_unpruned.log` (the unpruned check `permute_all.sh` writes):
+
+```sh
+WKC2_RAND_HOURS=10 python tools/randperm.py
+sh tools/lift_all.sh python && python tools/check.py -v > build/check.log; tail -1 build/check.log
+```
+
+Env vars: `WKC2_JOBS` (workers), `WKC2_RAND_HOURS` (budget, default 8),
+`WKC2_RAND_SEED`, `WKC2_RAND_MIN` (lowest fuzzy %, default 60),
+`WKC2_RAND_LIMIT` (closest N only), `WKC2_RAND_ADDRS` (file or comma list of
+hex addresses), `WKC2_RAND_BATCH` (candidates per function per round),
+`WKC2_RAND_FRESH=1` (drop the saved state). Running the same command again
+resumes from `build/randperm/state.pkl`. Matches go to `src/perm/` at once
+(listed in `build/randperm/matches.txt`; score progress in
+`build/randperm/log.txt`). It rewrites `src/perm/`, so it counts as a
+pipeline: not alongside another one.
+
 ### 2. Match functions by hand
 
 Follow the loop in [CONTRIBUTING.md](CONTRIBUTING.md#matching-a-function-by-hand),

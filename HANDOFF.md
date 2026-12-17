@@ -25,6 +25,29 @@ tools.
 
 ## Current state
 
+- Cloud session "Flint", 2026-12-17: **`tools/randperm.py`**, a random
+  permuter for overnight runs with no agent (26,460 -> **26,475**, +15,
+  nothing lost). Per function it mutates the current best source 1-3 times
+  (adjacent statement swaps, moves by 2-4 lines, cast and local types,
+  `__typeof__` temporaries added, single-use variables inlined, declarations
+  merged/split/joined with their first assignment, and a random result of
+  any whole-function form of `permute.py`), compiles a round of candidates
+  in one `compile_texts` call, and scores them by an alignment distance
+  (difflib over instruction words with relocations, branch displacements and
+  TOC offsets masked, plus an opcode-only stream weighted 3x, positional
+  fuzzy as tie-break). Keeps no-worse candidates (equal ones with p=0.3).
+  Run: `WKC2_RAND_HOURS=10 python tools/randperm.py` after a
+  `permute_all.sh` (it reads `build/check_unpruned.log`), then
+  `lift_all.sh` and `check.py`. Env vars in AGENTS.md ("Overnight").
+  Matches go straight to `src/perm/`; resumable (`build/randperm/state.pkl`).
+  Test on 4 cores: the 50 closest near-misses (95-99%), 2 minutes: 10
+  match; the next 50 (92-95%), 15 minutes: 5 match, all in the first 3
+  minutes, 20 more improved without matching. So the yield is front-loaded
+  on the close ones: on the 16-thread PC, run it over all ~1,150
+  near-misses at 60%+ (the default) rather than long on a few. Not tried:
+  mutating struct member types in `decls`, or restarts from the start form
+  when a function stalls (a lead if overnight runs plateau).
+
 - Local session "Warden", 2026-12-14 evening: a full `permute_all.sh` over
   all 16,218 near-misses (16 threads, about 3 hours), the first run of the
   day's new permuter forms beyond their own groups and the first full run
@@ -946,7 +969,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,460 of 51,929 functions** (10.07% of code, 938 of 4,662
+- Matched: **26,475 of 51,929 functions** (10.09% of code, 938 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

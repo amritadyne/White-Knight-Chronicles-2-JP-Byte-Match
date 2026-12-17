@@ -3270,6 +3270,14 @@ def main():
                   f'{len(found)} match', flush=True)
     print(f'{total} variants of {len(todo)} functions ({skipped} tried in earlier runs without a match)')
     print(f'{len(found)} functions match in another order')
+    install(found)
+
+
+def install(found):
+    """Write matched forms ({address: (_, decls, code, calls)}) to src/perm/,
+    grouped by unit (also used by tools/randperm.py)."""
+    units = load_units()
+    starts = [u[1] for u in units]
     # Group by unit; a file holds functions whose callee declarations agree
     # and that do not call each other.
     PERM.mkdir(parents=True, exist_ok=True)
