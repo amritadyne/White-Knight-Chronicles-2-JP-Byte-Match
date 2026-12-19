@@ -25,6 +25,145 @@ tools.
 
 ## Current state
 
+- Cloud session "Cinder", 2026-12-19 (4 cores): new source patterns in
+  the biggest non-constructor near-miss groups. 26,574 -> 26,593 alone
+  (+19), **26,605** merged with Vale's ctor_chain, nothing lost.
+  - **`wide_consts` in tools/permute.py (default cycle):** deltas group 3
+    ("extra addi", 106; 40 of the 60 listed have an extra `li` of a
+    constant already loaded). GCC's CSE (cse.c, "a CONST_INT already in
+    a register in a wider mode") reuses a register holding a constant for
+    a later *narrower* store, never a narrow one for a wider store. So
+    `a->f_u16 = 0; a->f_u32 = 0;` loads 0 twice, where the original loads
+    it once: the source stored the word first, and sched1 then put the
+    halfword store first (sched1 dump of fn_0042351c). The form moves the
+    narrow stores of a constant after its first word store (to the run's
+    end, or right after it, or moves that word store before them). Two
+    more things are needed for a match, both tried in the form:
+    - u32 members only ever set to 0 declared `void*` (globals', the
+      parameters', or both). sched2's ready list prefers the insn with more
+      dependents (rank_for_schedule); if the u32 stores into a0 conflict
+      with a u32 global's store, they have a dependent and the halfword
+      store is put after them. As pointers they don't alias, and sched2
+      keeps sched1's order (fn_0042351c: 4 of 24 orders match, all with
+      the halfword after the words, only with the pointer type);
+    - u8 members set only to 0/1 as `bool` (bool_fields), for the byte
+      store scheduled after the epilogue's restores (fn_00069a7c).
+    WKC2_PERM_ONLY=wide_consts over the 16,021 near-misses of an unpruned
+    lift: 86,721 variants, 19 match.
+    Not solved: fn_00015dc0 (`FIELD(u32, a0, 12) = 0` then byte stores
+    of 1 at 12 and 13 through FIELD; 720 orders, at best 50%: likely a
+    flags word of bytes, not a word store).
+  - Lead, not finished: **constants returned from two places share one
+    block** (group 3, fn_0059fdf4, fn_005ee1ac and others with an extra
+    `li r3,-1`): the original's two early `return -1`s reach one block
+    that loads -1 (the second test branches back to the `li`), where
+    separate returns get the load in each path. `goto r; ... r: return
+    -1;` at the end, an `&&` of the tests, or `int r = -1; if (...) {...}
+    return r;` all give that layout. fn_0059fdf4 matches with it plus
+    xor_compares (the `xoris/cmpwi` pair is `t0 != 0x26009117`);
+    fn_005ee1ac goes 27% -> 81% (left: a `beq-` hint on `!= 1` and the
+    order of two local stores). A `goto_returns` form is being written.
+  - Looked at, not solved (group 1, "extra mr", a family of ~32 100-byte
+    functions at 0xa68978-0xa6b4e8, fn_00a68bf4): an indirect call through
+    a global function pointer that the lifter gives a 7th argument (r9 is
+    only the base of an lbz); without it 38% -> 64%, and the rest is the
+    prologue order (`mr r9,r6` before `stdu`, mflr after: in sched2 mflr
+    and mr have priority 21 and 20 in ours). u32/void* a3, `u32`
+    return and parameters did not change it.
+  - Group 7 ("lacks rldicl", 81) is mostly the fn_000fde80 callers that are
+    already recorded as not solved (fn_0014383c below); fn_0033e75c (a
+    clrldi of a0 in each of two call paths, ours one at entry): u32 or int
+    a0 does not move it.
+
+- Cloud session "Vale", 2026-12-19 (4 cores): the constructor store
+  order (vtable stores as barriers, fn_004ca9c0). 26,574 -> **26,586**
+  (+12, nothing lost). **Cause found** (from GCC 4.1.1's alias.c,
+  sched-deps.c and haifa-sched.c, and sched1/sched2 dumps):
+  - sched1 can only order two stores into one object if `write_dependence_p`
+    says they may overlap. Through the same register with different offsets
+    they never do (`memrefs_conflict_p`), whatever the alias sets, types or
+    flags. They conflict only if the addresses use **different pseudos**,
+    neither MEM_EXPR has a record type in common with the other
+    (`nonoverlapping_component_refs_p`), and the alias sets conflict. So the
+    original's order, with loads hoisted to the top, stores in source order,
+    and no member store ahead of a vtable store, is a **chain**: each store
+    depends on the one before it. All member stores `volatile` reproduces it
+    exactly (fn_004ca9c0 20% -> 73%; the store order is right and only the
+    registers differ).
+  - Without a chain, three things reorder ours. The ready list is sorted by
+    priority, then **register weight** (`INSN_REG_WEIGHT`: the store with the
+    last use of `this` and of the zero register goes first, which is why
+    the lifted f_18 always jumps to the front), then luid. Stores with an
+    output dependence get a higher priority and jump ahead. And sched2
+    (after reload, when everything is r3+N) keeps sched1's order unless a
+    load has to wait.
+  - Where the original's registers come from: an inlined function's
+    pointer parameter is an SImode pseudo (`subreg:SI` of the DImode
+    `this`; alias.c's `find_base_value` does not look through SUBREG, so
+    its base is unknown). Its addresses are `plus:SI`. It takes **r11**
+    before postreload folds it into r3. That is why the original's TOC
+    loads use r9/r8/r10 and skip r11 (the nested shape had the registers
+    for this reason).
+  - **Fix, `ctor_chain` in tools/permute.py (default cycle):** the
+    constructor's plain stores into a0 alternate between `a0->f` and
+    `tp(a0)->f`, where `static inline T_t* tp(T* p) { return (T_t*)p; }`
+    and T_t is an unrelated copy of the struct. The vtable members are
+    declared `wkc2_vp` (`void*` with `may_alias`, alias set 0, like a real
+    vptr), and both parities are tried. That makes every store depend on
+    the previous one, keeps both vtable stores (their address rtxes differ,
+    so flow's DSE leaves them), and gives the original registers.
+    fn_004ca9c0 matches. Over all 16,021 near-misses
+    (`WKC2_PERM_ONLY=ctor_chain`, about 7,500 variants): 12 match
+    (004ca2e0, 004ca9c0, 0053e5b8, 0053e6a0, 006537f4, 00654388, 006ee5bc,
+    006ef458, 006ef4c4, 006ef530, 00704954, 00704a14).
+  - A brute force over all 2^10 ways to route fn_004ca9c0's stores (a0 or
+    tp) found 34 exact assignments. Full alternation is the only regular
+    one; with a plain `void*` vtable member, none is exact.
+  - Over the 221 functions of deltas groups 5, 8, 11 and 14, the lifted
+    form scored 0-28%. With alternation, 7 match and about 50 are at
+    70-99%. What is left:
+    - (a) Stores through other pointers (`((u8*)v0)[k] = 0` byte runs) are
+      not chained: fn_0076b44c is at 95%, with the last 3 byte stores out
+      of order.
+    - (b) **Epilogue interleave after a call** (fn_006ab080 81%,
+      fn_006e436c 83%; no 2^n mask matches them). In sched2, stores through
+      the DImode pseudo conflict with the epilogue's frame loads (`ld r0`,
+      `ld r28`), but SImode (tp) stores don't. The original's post-call
+      stores don't conflict with them, yet they keep their order. So the
+      original seems to have **every** store through an SImode pseudo, with
+      more than one distinct SI pseudo (CSE merges two `subreg:SI` copies
+      of one register, so tp() gives only one). The next lead: a second SI
+      form that CSE cannot merge with tp, for example a base reached by a
+      real C++ inline base constructor, or an inline helper taking `u32`.
+      An inline helper taking `u32` and casting inside (build/try/v13
+      style) gave the same pseudo as tp.
+    - (c) Three vtable stores (fn_00fe50dc: the third is through a
+      `clrldi` copy, the zero-extended call argument). Only two survive.
+  - Tried and ruled out (fn_004ca9c0, best %):
+    - flags on the real C++ class (Talon's `A/B/D`):
+      `-fnon-call-exceptions`, `-fno-exceptions`, `-fno-sched-interblock`,
+      `-fsched-spec-load`, `-fno-sched-spec`: all 20%;
+    - a C++ member object for the derived members (`M m;`): wrong order
+      and an extra `addi`;
+    - an empty `asm` copy of this, `"=r"(p) : "0"(a0)`: 13%. It adds a
+      `clrldi`, and CSE drops the first vtable store;
+    - `asm volatile("")` between the parts: 13%;
+    - may_alias vtable stores through an inline helper on `void*`: 13-20%.
+      The helper's `void*` conversion is useless at tree level, so it is
+      the same pseudo, and one vtable store is deleted;
+    - returning a0: 0% better, it adds `mr r9,r3`;
+    - volatile on only the base or only the derived part: 40% and 53%
+      (registers r11/r9);
+    - base part through `(S_b*)u32` in an inline helper: 40%, the right
+      registers and the wrong order;
+    - the volatile lifted form over the 221 group members: 0 match
+      (best 89%, fn_007ab028).
+  - Tools in build/try (not committed): chain.py (the transform on a
+    lift_try file), brute.py (all 2^n routings of one function, batch
+    compiled), and search1.py. A shell helper that prints sched1's order
+    with each store's memory dependences was used: compile with `-dS` and
+    read the `.sched1` dump (`;; N--> insn` lines; LOG_LINKS
+    `REG_DEP_OUTPUT` are the store-store dependences).
 - Cloud session "Talon", 2026-12-19 (4 cores): the constructor job
   (vtable store order, fn_004ca9c0), then the randperm fallback.
   26,570 -> **26,574** (+4, nothing lost).
@@ -58,7 +197,8 @@ tools.
       near-misses of an unpruned lift: 25,412 variants, **0 match**; with
       ctor_bases under `-O2 -fno-schedule-insns`: 52,668 variants, 0
       match. classgen.py under `-O2 -fno-schedule-insns`: nothing new.
-      Don't rerun these. Open lead: what makes a vtable store a barrier for
+      Don't rerun these. Lead closed by Vale (above): a store chain through
+      alternating address pseudos, `ctor_chain`. Was: what makes a vtable store a barrier for
       member stores in sched1 (a store through an address sched-deps
       cannot compare with this+N, but one that postreload turns back into
       r3, and that tree DSE leaves alone).
@@ -1046,7 +1186,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,574 of 51,929 functions** (10.16% of code, 941 of 4,662
+- Matched: **26,605 of 51,929 functions** (10.18% of code, 946 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
