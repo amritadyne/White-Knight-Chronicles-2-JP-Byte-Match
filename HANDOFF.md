@@ -29,13 +29,28 @@ tools.
   **1,251 near-misses from 40% to below 60%** fuzzy (of the unpruned
   lift; Sable has 60%+). Stopped on request after 106 rounds in 0.59 h:
   **50 matched**, 866 more improved (state kept in build/randperm/ of that
-  session only). 26,574 -> 26,624 alone, **26,711** merged with Quill's
-  ctor_tails, nothing lost. The band is rich: 15 matches in the first
+  session only). 26,574 -> 26,624 alone, 26,711 merged with Quill's
+  ctor_tails, **26,733** with Sable's chunk 2, nothing lost. The band is rich: 15 matches in the first
   three minutes, still about one a minute when stopped, so it is worth
   more chunks. On 4 cores the permute.py stage of permute_all.sh managed
   only about 1,200 of 16,021 functions in 40 minutes (0 match) and was
   stopped once check_unpruned.log was written; for this band that log is
   all randperm needs.
+
+- Cloud session "Sable", 2026-12-19 (4 cores): resumed the PC's randperm
+  state (round 712). Chunk 1, old code, rounds 712-1024 (1.92 h): **no
+  match**, 828 of 1,408 improved (was 730). Chunk 2, with Talon's member
+  types and restarts, rounds 1024-1189 (1.17 h, stopped early on request):
+  **23 matched** (the first in its first round, from a restart), 26,661 ->
+  **26,683** (+22 on top of main, nothing lost). So the restarts and
+  member types revive a stalled state: keep running it. The state (118 of
+  1,408 matched, 5.09 h) is on the `randperm-state` branch of `wkc2-orig`
+  (`1c7b53c`); its `salt` is the cloud container's, so rewrite
+  `state['salt']` to the local value (formula in `randperm.py` `main()`)
+  before resuming elsewhere, else it starts again. `WKC2_RAND_HOURS` is
+  compared with the cumulative `elapsed`: pass the old total plus the hours
+  wanted. Background shells here are cut at 2 h and the 70 MB state is not
+  written atomically, so keep each chunk's budget under 2 h.
 
 - Cloud session "Quill", 2026-12-19 (4 cores): Vale's three constructor
   leads. 26,586 -> 26,642 alone (+56), **26,661** merged with Cinder's
@@ -280,16 +295,6 @@ tools.
     code mutations never reach. Rounds take about 1 s on such a small
     set, so a stall of 150 rounds is a few minutes here and much longer
     on a full run.
-- Cloud session "Sable", 2026-12-19: resumed the randperm state from the
-  PC (round 712) on a 4-core cloud container, rounds 712-1024 (1.92 h,
-  about a quarter of the PC's throughput): **no new match**, 828 of 1,408
-  improved (was 730). (Old randperm code, before Talon's member types and restarts.) The updated state is on the
-  `randperm-state` branch of `wkc2-orig` (commit `650d69a`); its `salt` is
-  the cloud one, so rewrite `state['salt']` to the PC's value (formula in
-  `randperm.py` `main()`) before resuming there, else it starts again.
-  `WKC2_RAND_HOURS` is compared with the cumulative `elapsed` (now 3.92 h).
-  The old mutations seem exhausted after the first 2 hours.
-
 - Warden, 2026-12-19: first local run of `tools/randperm.py` on the
   16-thread PC, after a `permute_all.sh` pass (no gain): 1,408 near-misses
   at 60%+, 2 hours, 712 rounds, **95 matched**, 730 more improved
@@ -1242,7 +1247,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,711 of 51,929 functions** (10.26% of code, 950 of 4,662
+- Matched: **26,733 of 51,929 functions** (10.29% of code, 951 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
