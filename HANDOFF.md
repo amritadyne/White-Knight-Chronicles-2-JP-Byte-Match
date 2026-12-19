@@ -25,6 +25,21 @@ tools.
 
 ## Current state
 
+- Warden, 2026-12-19 evening: compiler-parameter sweep on the PC
+  (`tools/research/flag_sweep.py`, 16,740 near-misses, ~1 minute per set
+  on 16 threads). 18 parameter sets: `--param max-pending-list-length=1`
+  10 hits, `-fsched2-use-traces` 6, `-fsched-stalled-insns=1` 3,
+  `-fsched2-use-superblocks` 2, `-fno-cprop-registers` 2; nothing from
+  `-fno-inline`, `-finline-limit=100/300/1000`, `max-sched-region-blocks=1`,
+  `-fsched-stalled-insns-dep=0`, `-frename-registers`, `-fweb`, `-fgcse-sm`,
+  `-fgcse-las`, `-fno-defer-pop`, `-funroll-loops`,
+  `-fno-move-loop-invariants`. Then 43 of 89 untried pairs of the useful
+  `-fno-*` flags (stopped early): best `-fno-tree-dce -fno-ivopts` 7,
+  `-fno-tree-dce -fno-if-conversion` 6, `-fno-reorder-blocks -fno-ivopts` 6.
+  The remaining 46 pairs (from `-fno-tree-pre` x the later flags, and
+  `-Os`/`-O1`/`-O3` with one flag) are untried. 52 new hits installed as
+  `src/game/flags/fn_<addr>.cpp`: 26,661 -> **26,713**, nothing lost.
+
 - Cloud session "Quill", 2026-12-19 (4 cores): Vale's three constructor
   leads. 26,586 -> 26,642 alone (+56), **26,661** merged with Cinder's
   wide_consts, nothing lost. `ctor_tails` in
@@ -1230,7 +1245,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,661 of 51,929 functions** (10.23% of code, 950 of 4,662
+- Matched: **26,713 of 51,929 functions** (10.26% of code, 950 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

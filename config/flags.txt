@@ -462,6 +462,58 @@ src/game/flags/O2_fno_strict_aliasing_CNpcScoutMenu_2.cpp -O2 -fno-strict-aliasi
 src/game/flags/O2_fno_strict_aliasing_btl_CBattleSharedMemory_2_0_00595a70.cpp -O2 -fno-strict-aliasing
 src/game/flags/O2_fno_tree_ter_CResultMenuGStone_0_008c4060.cpp -O2 -fno-tree-ter
 src/game/flags/Os_auto_00965b60_0_009676d4.cpp -Os
+src/game/flags/fn_00041b4c.cpp -O2 -fno-tree-dce -fno-tree-ter
+src/game/flags/fn_000bfab0.cpp -O2 -fno-tree-dce -fno-schedule-insns
+src/game/flags/fn_000fa134.cpp -O2 -fno-tree-dce -fno-ivopts
+src/game/flags/fn_0013b368.cpp -O2 -fno-tree-dce -fno-tree-copyrename
+src/game/flags/fn_0015df44.cpp -O2 -fno-tree-dce -fno-reorder-blocks
+src/game/flags/fn_001a0828.cpp -O2 -fno-strict-aliasing -fno-ivopts
+src/game/flags/fn_002aee5c.cpp -O2 -fno-schedule-insns -fno-ivopts
+src/game/flags/fn_002aee88.cpp -O2 -fno-schedule-insns -fno-ivopts
+src/game/flags/fn_002cd080.cpp -O2 -fno-tree-dce -fno-tree-pre
+src/game/flags/fn_00330e78.cpp -O2 -fsched2-use-traces
+src/game/flags/fn_00330e9c.cpp -O2 -fsched2-use-traces
+src/game/flags/fn_00330ec0.cpp -O2 -fsched2-use-traces
+src/game/flags/fn_0033d544.cpp -O2 -fno-tree-dce -fno-ivopts
+src/game/flags/fn_003d3808.cpp -O2 --param max-pending-list-length=1
+src/game/flags/fn_003d5188.cpp -O2 -fno-tree-dce -fno-ivopts
+src/game/flags/fn_003d526c.cpp -O2 -fno-tree-dce -fno-ivopts
+src/game/flags/fn_003d534c.cpp -O2 -fno-tree-dce -fno-ivopts
+src/game/flags/fn_003d5428.cpp -O2 -fno-tree-dce -fno-ivopts
+src/game/flags/fn_003df9a4.cpp -O2 -fno-tree-dce -fno-ivopts
+src/game/flags/fn_0043b2c4.cpp -O2 --param max-pending-list-length=1
+src/game/flags/fn_0043c1d8.cpp -O2 --param max-pending-list-length=1
+src/game/flags/fn_0045f608.cpp -O2 -fno-tree-dce -fno-if-conversion
+src/game/flags/fn_0045f6d4.cpp -O2 -fno-tree-dce -fno-if-conversion
+src/game/flags/fn_00461000.cpp -O2 -fno-tree-dce -fno-if-conversion
+src/game/flags/fn_004610cc.cpp -O2 -fno-tree-dce -fno-if-conversion
+src/game/flags/fn_004664d8.cpp -O2 -fno-tree-dce -fno-if-conversion
+src/game/flags/fn_0046f234.cpp -O2 -fsched-stalled-insns=1
+src/game/flags/fn_0046f284.cpp -O2 -fsched-stalled-insns=1
+src/game/flags/fn_0055e57c.cpp -O2 -fno-tree-dce -fno-reorder-blocks
+src/game/flags/fn_00593bac.cpp -O2 --param max-pending-list-length=1
+src/game/flags/fn_005a6220.cpp -O2 -fno-tree-dce -fno-reorder-blocks
+src/game/flags/fn_005b0884.cpp -O2 -fno-tree-dce -fno-tree-ter
+src/game/flags/fn_005b3f70.cpp -O2 -fsched2-use-superblocks
+src/game/flags/fn_005dbbd4.cpp -O2 -fsched-stalled-insns=1
+src/game/flags/fn_00606cf0.cpp -O2 -fno-schedule-insns -fno-loop-optimize
+src/game/flags/fn_00766750.cpp -O2 -fno-cprop-registers
+src/game/flags/fn_0097fc2c.cpp -O2 --param max-pending-list-length=1
+src/game/flags/fn_009afd24.cpp -O2 -fno-schedule-insns -fno-if-conversion
+src/game/flags/fn_009afd50.cpp -O2 -fno-schedule-insns -fno-if-conversion
+src/game/flags/fn_009de160.cpp -O2 -fsched2-use-traces
+src/game/flags/fn_00a0c904.cpp -O2 -fno-reorder-blocks -fno-ivopts
+src/game/flags/fn_00a495d0.cpp -O2 -fsched2-use-superblocks
+src/game/flags/fn_00a79bdc.cpp -O2 -fno-tree-dce -fno-tree-copyrename
+src/game/flags/fn_00a90300.cpp -O2 -fno-tree-dce -fno-if-conversion
+src/game/flags/fn_00b30a34.cpp -O2 --param max-pending-list-length=1
+src/game/flags/fn_00b38498.cpp -O2 -fno-cprop-registers
+src/game/flags/fn_00b93844.cpp -O2 -fno-tree-ter -fno-if-conversion
+src/game/flags/fn_00d239f0.cpp -O2 -fno-tree-dce -fno-strict-aliasing
+src/game/flags/fn_00dfe638.cpp -O2 --param max-pending-list-length=1
+src/game/flags/fn_00dfe830.cpp -O2 --param max-pending-list-length=1
+src/game/flags/fn_00dfe84c.cpp -O2 --param max-pending-list-length=1
+src/game/flags/fn_00dfe868.cpp -O2 --param max-pending-list-length=1
 
 # Functions built at -O0 (frame pointer r31; tools/research/lift_o0.py writes them).
 src/game/o0/*  -O0
