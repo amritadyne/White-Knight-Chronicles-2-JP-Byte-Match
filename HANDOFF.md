@@ -25,6 +25,95 @@ tools.
 
 ## Current state
 
+- Cloud session "Vale", 2026-12-19 (4 cores): the constructor store
+  order (vtable stores as barriers, fn_004ca9c0). 26,574 -> **26,586**
+  (+12, nothing lost). **Cause found** (from GCC 4.1.1's alias.c,
+  sched-deps.c and haifa-sched.c, and sched1/sched2 dumps):
+  - sched1 can only order two stores into one object if `write_dependence_p`
+    says they may overlap. Through the same register with different offsets
+    they never do (`memrefs_conflict_p`), whatever the alias sets, types or
+    flags. They conflict only if the addresses use **different pseudos**,
+    neither MEM_EXPR has a record type in common with the other
+    (`nonoverlapping_component_refs_p`), and the alias sets conflict. So the
+    original's order, with loads hoisted to the top, stores in source order,
+    and no member store ahead of a vtable store, is a **chain**: each store
+    depends on the one before it. All member stores `volatile` reproduces it
+    exactly (fn_004ca9c0 20% -> 73%; the store order is right and only the
+    registers differ).
+  - Without a chain, three things reorder ours. The ready list is sorted by
+    priority, then **register weight** (`INSN_REG_WEIGHT`: the store with the
+    last use of `this` and of the zero register goes first, which is why
+    the lifted f_18 always jumps to the front), then luid. Stores with an
+    output dependence get a higher priority and jump ahead. And sched2
+    (after reload, when everything is r3+N) keeps sched1's order unless a
+    load has to wait.
+  - Where the original's registers come from: an inlined function's
+    pointer parameter is an SImode pseudo (`subreg:SI` of the DImode
+    `this`; alias.c's `find_base_value` does not look through SUBREG, so
+    its base is unknown). Its addresses are `plus:SI`. It takes **r11**
+    before postreload folds it into r3. That is why the original's TOC
+    loads use r9/r8/r10 and skip r11 (the nested shape had the registers
+    for this reason).
+  - **Fix, `ctor_chain` in tools/permute.py (default cycle):** the
+    constructor's plain stores into a0 alternate between `a0->f` and
+    `tp(a0)->f`, where `static inline T_t* tp(T* p) { return (T_t*)p; }`
+    and T_t is an unrelated copy of the struct. The vtable members are
+    declared `wkc2_vp` (`void*` with `may_alias`, alias set 0, like a real
+    vptr), and both parities are tried. That makes every store depend on
+    the previous one, keeps both vtable stores (their address rtxes differ,
+    so flow's DSE leaves them), and gives the original registers.
+    fn_004ca9c0 matches. Over all 16,021 near-misses
+    (`WKC2_PERM_ONLY=ctor_chain`, about 7,500 variants): 12 match
+    (004ca2e0, 004ca9c0, 0053e5b8, 0053e6a0, 006537f4, 00654388, 006ee5bc,
+    006ef458, 006ef4c4, 006ef530, 00704954, 00704a14).
+  - A brute force over all 2^10 ways to route fn_004ca9c0's stores (a0 or
+    tp) found 34 exact assignments. Full alternation is the only regular
+    one; with a plain `void*` vtable member, none is exact.
+  - Over the 221 functions of deltas groups 5, 8, 11 and 14, the lifted
+    form scored 0-28%. With alternation, 7 match and about 50 are at
+    70-99%. What is left:
+    - (a) Stores through other pointers (`((u8*)v0)[k] = 0` byte runs) are
+      not chained: fn_0076b44c is at 95%, with the last 3 byte stores out
+      of order.
+    - (b) **Epilogue interleave after a call** (fn_006ab080 81%,
+      fn_006e436c 83%; no 2^n mask matches them). In sched2, stores through
+      the DImode pseudo conflict with the epilogue's frame loads (`ld r0`,
+      `ld r28`), but SImode (tp) stores don't. The original's post-call
+      stores don't conflict with them, yet they keep their order. So the
+      original seems to have **every** store through an SImode pseudo, with
+      more than one distinct SI pseudo (CSE merges two `subreg:SI` copies
+      of one register, so tp() gives only one). The next lead: a second SI
+      form that CSE cannot merge with tp, for example a base reached by a
+      real C++ inline base constructor, or an inline helper taking `u32`.
+      An inline helper taking `u32` and casting inside (build/try/v13
+      style) gave the same pseudo as tp.
+    - (c) Three vtable stores (fn_00fe50dc: the third is through a
+      `clrldi` copy, the zero-extended call argument). Only two survive.
+  - Tried and ruled out (fn_004ca9c0, best %):
+    - flags on the real C++ class (Talon's `A/B/D`):
+      `-fnon-call-exceptions`, `-fno-exceptions`, `-fno-sched-interblock`,
+      `-fsched-spec-load`, `-fno-sched-spec`: all 20%;
+    - a C++ member object for the derived members (`M m;`): wrong order
+      and an extra `addi`;
+    - an empty `asm` copy of this, `"=r"(p) : "0"(a0)`: 13%. It adds a
+      `clrldi`, and CSE drops the first vtable store;
+    - `asm volatile("")` between the parts: 13%;
+    - may_alias vtable stores through an inline helper on `void*`: 13-20%.
+      The helper's `void*` conversion is useless at tree level, so it is
+      the same pseudo, and one vtable store is deleted;
+    - returning a0: 0% better, it adds `mr r9,r3`;
+    - volatile on only the base or only the derived part: 40% and 53%
+      (registers r11/r9);
+    - base part through `(S_b*)u32` in an inline helper: 40%, the right
+      registers and the wrong order;
+    - the volatile lifted form over the 221 group members: 0 match
+      (best 89%, fn_007ab028).
+  - Tools in build/try (not committed): chain.py (the transform on a
+    lift_try file), brute.py (all 2^n routings of one function, batch
+    compiled), and search1.py. A shell helper that prints sched1's order
+    with each store's memory dependences was used: compile with `-dS` and
+    read the `.sched1` dump (`;; N--> insn` lines; LOG_LINKS
+    `REG_DEP_OUTPUT` are the store-store dependences).
 - Cloud session "Talon", 2026-12-19 (4 cores): the constructor job
   (vtable store order, fn_004ca9c0), then the randperm fallback.
   26,570 -> **26,574** (+4, nothing lost).
@@ -58,7 +147,8 @@ tools.
       near-misses of an unpruned lift: 25,412 variants, **0 match**; with
       ctor_bases under `-O2 -fno-schedule-insns`: 52,668 variants, 0
       match. classgen.py under `-O2 -fno-schedule-insns`: nothing new.
-      Don't rerun these. Open lead: what makes a vtable store a barrier for
+      Don't rerun these. Lead closed by Vale (above): a store chain through
+      alternating address pseudos, `ctor_chain`. Was: what makes a vtable store a barrier for
       member stores in sched1 (a store through an address sched-deps
       cannot compare with this+N, but one that postreload turns back into
       r3, and that tree DSE leaves alone).
@@ -1046,7 +1136,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,574 of 51,929 functions** (10.16% of code, 941 of 4,662
+- Matched: **26,586 of 51,929 functions** (10.17% of code, 941 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

@@ -984,6 +984,58 @@ def ctor_nested(decls, code):
     return out[:4]
 
 
+STORE_A0 = re.compile(r'^    a0->(f_[0-9a-f]+) = (.*);$')
+
+
+def ctor_chain(decls, code):
+    """[(decls, code)]: a constructor's plain stores into a0 alternately
+    through a0 and through an inline cast to a copy of its struct type,
+    with the vtable members declared may_alias, one form for each parity.
+    GCC 4.1's scheduler (sched1 and sched2) can only order two stores into
+    one object when their addresses use the same register: through the
+    inlined cast the address is an SImode pseudo (a subreg of this, of
+    unknown base for alias.c), so every store depends on the one before it
+    (the struct types share no record, so MEM_EXPRs cannot separate them,
+    and the may_alias vtable conflicts with every member's alias set). The
+    original's constructors schedule exactly so: loads hoisted to the top,
+    stores in source order, no member store before a vtable store, and the
+    inlined pseudo takes r11 before postreload folds it into r3, which is
+    why their TOC loads skip r11 (fn_004ca9c0: 20% -> match)."""
+    lines = code.split('\n')
+    m = re.match(r'^\S.*? fn_[0-9a-f]{8}\((unk_\w+_a0)\* a0\b.*\) \{$', lines[0])
+    if not m:
+        return []
+    tag = m.group(1)
+    vt = {mm.group(1) for mm in (re.match(r'^    a0->(f_[0-9a-f]+) = \(void\*\)\(g_[0-9a-f]{8}_\d+\);$', l)
+                                for l in lines) if mm}
+    stores = [i for i, l in enumerate(lines) if STORE_A0.match(l)]
+    if not vt or len(stores) < 2:
+        return []
+    body = next((d for d in decls if d.startswith(f'struct {tag} {{\n')), None)
+    if body is None or not body.endswith('\n};'):
+        return []
+    inner = '\n'.join(re.sub(r'^    void\* (f_[0-9a-f]+);$',
+                             lambda x: f'    wkc2_vp {x.group(1)};' if x.group(1) in vt else x.group(0), l)
+                      for l in body.split('\n')[1:-1])
+    new_decls = []
+    for d in decls:
+        if d is body:
+            new_decls += ['typedef void* __attribute__((may_alias)) wkc2_vp;',
+                          f'struct {tag} {{\n{inner}\n}};', f'struct {tag}_t {{\n{inner}\n}};',
+                          f'static inline {tag}_t* {tag}_tp({tag}* p) {{ return ({tag}_t*)p; }}']
+        else:
+            new_decls.append(d)
+    out = []
+    for parity in (1, 0):
+        new = list(lines)
+        for k, i in enumerate(stores):
+            if (k + parity) % 2:
+                mm = STORE_A0.match(lines[i])
+                new[i] = f'    {tag}_tp(a0)->{mm.group(1)} = {mm.group(2)};'
+        out.append((new_decls, '\n'.join(new)))
+    return out
+
+
 STORE_TO = re.compile(r'^(\s+)(\(&\w+\)|a\d+|\w+)->f_([0-9a-f]+) = (.*);$')
 
 
@@ -3042,6 +3094,9 @@ def only_forms(decls, code, calls, address):
     if 'ctor_bases' in ONLY:
         for d, v in ctor_bases(decls, code):
             forms += [(d, x, calls) for x in dict.fromkeys([v] + store_swaps(v) + reorders(v)[:24])]
+    if 'ctor_chain' in ONLY:
+        for d, v in ctor_chain(decls, code):
+            forms += [(d, x, calls) for x in [v] + reorders(v)[:4]]
     if 'ctor_nested' in ONLY:
         for d, v in ctor_nested(decls, code):
             forms += [(d, x, calls) for x in dict.fromkeys([v] + store_swaps(v) + reorders(v)[:24])]
@@ -3161,6 +3216,10 @@ def _forms(item):
     # copy, so both vtable stores survive (ctor_bases), with store orders.
     for d, v in ctor_bases(decls, code):
         forms += [(d, x, calls) for x in dict.fromkeys([v] + store_swaps(v) + reorders(v)[:8])]
+    # Constructors: stores alternately through a0 and an inline cast to a
+    # struct copy, so that each store waits for the one before (ctor_chain).
+    for d, v in ctor_chain(decls, code):
+        forms.append((d, v, calls))
     # ... and with a run of word zeros as a memset (word_memsets).
     for v in word_memsets(code):
         for fdecls in float_zeros(decls, v):
