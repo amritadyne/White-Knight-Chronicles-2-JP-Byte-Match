@@ -25,6 +25,18 @@ tools.
 
 ## Current state
 
+- Cloud session "Rook", 2026-12-19 (4 cores): tools/randperm.py over the
+  **1,251 near-misses from 40% to below 60%** fuzzy (of the unpruned
+  lift; Sable has 60%+). Stopped on request after 106 rounds in 0.59 h:
+  **50 matched**, 866 more improved (state kept in build/randperm/ of that
+  session only). 26,574 -> 26,624 alone, 26,711 merged with Quill's
+  ctor_tails, **26,733** with Sable's chunk 2, nothing lost. The band is rich: 15 matches in the first
+  three minutes, still about one a minute when stopped, so it is worth
+  more chunks. On 4 cores the permute.py stage of permute_all.sh managed
+  only about 1,200 of 16,021 functions in 40 minutes (0 match) and was
+  stopped once check_unpruned.log was written; for this band that log is
+  all randperm needs.
+
 - Cloud session "Sable", 2026-12-19 (4 cores): resumed the PC's randperm
   state (round 712). Chunk 1, old code, rounds 712-1024 (1.92 h): **no
   match**, 828 of 1,408 improved (was 730). Chunk 2, with Talon's member
@@ -87,8 +99,8 @@ tools.
 - Cloud session "Cinder", 2026-12-19 (4 cores): new source patterns in
   the biggest non-constructor near-miss groups. 26,574 -> 26,593 alone
   (+19), 26,605 merged with Vale's ctor_chain, then goto_returns
-  26,609 (+4); merged with Quill's ctor_tails 26,665, with randperm chunk 2
-  **26,687**, nothing lost.
+  26,609 (+4); merged with Quill's ctor_tails 26,665, with the randperm chunks
+  **26,737**, nothing lost.
   - **`wide_consts` in tools/permute.py (default cycle):** deltas group 3
     ("extra addi", 106; 40 of the 60 listed have an extra `li` of a
     constant already loaded). GCC's CSE (cse.c, "a CONST_INT already in
@@ -1249,7 +1261,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,687 of 51,929 functions** (10.25% of code, 951 of 4,662
+- Matched: **26,737 of 51,929 functions** (10.29% of code, 951 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
