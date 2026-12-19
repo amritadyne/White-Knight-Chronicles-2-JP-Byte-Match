@@ -25,10 +25,54 @@ tools.
 
 ## Current state
 
+- Cloud session "Quill", 2026-12-19 (4 cores): Vale's three constructor
+  leads. 26,586 -> 26,642 alone (+56), **26,661** merged with Cinder's
+  wide_consts, nothing lost. `ctor_tails` in
+  tools/permute.py (default cycle; `WKC2_PERM_ONLY=ctor_tails` over 16,008
+  unpruned near-misses: 52,110 variants, 56 match, about 10 minutes).
+  - (b) **Stores after a call: solved, and it was not a second SI pseudo.**
+    In the sched2 dump of fn_006ab080 the epilogue's frame loads (`ld r0`,
+    `ld r28`, `ld r29`, alias set 1) have a TRUE dependence on the stores
+    through the tp (SImode) pseudo, but only on the **u8** ones: a char
+    store has alias set 0, which conflicts with everything, and alias.c
+    finds no base for the SI pseudo. A u32 store through tp, and any store
+    through a0, does not wait. (So Vale's note had it the wrong way round:
+    DI stores and typed SI stores are free; SI *char* stores pin the
+    epilogue.) The original's post-call bytes interleave with `ld r0`, so
+    they are `bool` members (their own alias set): fn_006ab080 matches with
+    `f_80` bool, everything else as ctor_chain parity 0. fn_006e436c also
+    needs the three flags stored in member order (the lift gives them in
+    the scheduled order 267, 250, 266), `f_23` left u8 (it is byte 31 of the
+    char array the call fills) and the alternation stopped after four
+    stores (the bool stores all through a0).
+  - (a) **Byte runs: solved.** fn_0076b44c's `((u8*)v0)[k]` run only needs
+    index order (or `__builtin_memset(v0, 0, 32)`), with ctor_chain: the
+    lift copies the original's scheduled 31, 29, 30.
+  - `ctor_tails` = ctor_chain with the code also as `sorted_stores`,
+    `sorted_kinds` (new: consecutive stores of one type in offset order,
+    the others kept), `byte_orders` (new: `((u8*)v)[k]` runs in index
+    order) and `memsets`; the u8 members set only to 0/1 declared bool
+    (`bool_sets`: all, each alone, all but one, up to 4 each); and, when
+    there are such bools, alternations stopped after the first k stores
+    (`ctor_chain(..., routes=[(parity, k)])`). Skipped when nothing but the
+    plain ctor_chain form would come out.
+  - (c) Three vtable stores (fn_00fe50dc), **not solved**. The original
+    stores vtable 1 and 2 through r3 and the third through r4, the
+    `clrldi` copy that is also the call's `(void*)a0` argument (and `r7`,
+    the third vtable, is also the call's 5th argument with no clrldi of its
+    own). Tried: ctor_chain (0%: stores are deleted), the third through
+    `(T_t*)(u32)a0` (0%: tree level deletes the first two, all through
+    one register) and `(T_t*)(void*)a0` (4.5%), passing `a0->f_0` as the
+    5th argument (0%). The next try: a real inline base-constructor chain
+    (C++ classes, `// as` in try.py) with the call inside the innermost one.
+  - Scripts in build/try/q (not committed): chain.py/form.py (apply a
+    permute.py form to a lift_try file), brute.py (all a0/tp routings x
+    bool subsets), brute2.py (routings x permutations of the last n
+    stores), dump.sh (sched1/sched2 dumps with `-dS`), order.py.
 - Cloud session "Cinder", 2026-12-19 (4 cores): new source patterns in
   the biggest non-constructor near-miss groups. 26,574 -> 26,593 alone
   (+19), 26,605 merged with Vale's ctor_chain, then goto_returns
-  **26,609**, nothing lost.
+  26,609 (+4); merged with Quill's ctor_tails **26,665**, nothing lost.
   - **`wide_consts` in tools/permute.py (default cycle):** deltas group 3
     ("extra addi", 106; 40 of the 60 listed have an extra `li` of a
     constant already loaded). GCC's CSE (cse.c, "a CONST_INT already in
@@ -71,6 +115,11 @@ tools.
     near-misses: 36,469 variants, 4 match (26,605 -> **26,609**, nothing
     lost). Also matching at plain -O2: fn_00c4808c, fn_00c48128,
     fn_00c481c4, fn_00c4837c (Havok range), already matched as USA ports.
+  - Lead, not measured: `__builtin_expect` on tests against a *nonzero*
+    constant (expect_tests only takes `== 0` tests). fn_005ee1ac's `beq-`
+    on `a0->f_1008 != 1` comes from `__builtin_expect(... != 1, 1)` (or
+    `(... == 1, 0) == 0`). A form for it (each `if ((int)(x) OP (int)(K))`
+    alone, likely and unlikely, only where `hinted()` holds) is a few lines.
   - Looked at, not solved (group 1, "extra mr", a family of ~32 100-byte
     functions at 0xa68978-0xa6b4e8, fn_00a68bf4): an indirect call through
     a global function pointer that the lifter gives a 7th argument (r9 is
@@ -1194,7 +1243,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,609 of 51,929 functions** (10.18% of code, 946 of 4,662
+- Matched: **26,665 of 51,929 functions** (10.23% of code, 950 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

@@ -1023,7 +1023,7 @@ def ctor_nested(decls, code):
 STORE_A0 = re.compile(r'^    a0->(f_[0-9a-f]+) = (.*);$')
 
 
-def ctor_chain(decls, code):
+def ctor_chain(decls, code, routes=None):
     """[(decls, code)]: a constructor's plain stores into a0 alternately
     through a0 and through an inline cast to a copy of its struct type,
     with the vtable members declared may_alias, one form for each parity.
@@ -1062,13 +1062,119 @@ def ctor_chain(decls, code):
         else:
             new_decls.append(d)
     out = []
-    for parity in (1, 0):
+    for parity, k_end in routes or [(1, None), (0, None)]:
         new = list(lines)
-        for k, i in enumerate(stores):
+        for k, i in enumerate(stores[:k_end]):
             if (k + parity) % 2:
                 mm = STORE_A0.match(lines[i])
                 new[i] = f'    {tag}_tp(a0)->{mm.group(1)} = {mm.group(2)};'
         out.append((new_decls, '\n'.join(new)))
+    return out
+
+
+def sorted_kinds(code):
+    """[code]: each group of consecutive stores to one object's members of
+    one type (the same cast on the right) put in offset order, the rest of
+    the run kept as it is: flags set together (fn_006e436c)."""
+    lines = code.split('\n')
+    def key(l):
+        m = STORE_TO.match(l)
+        if not m or 'fn_' in m.group(4):
+            return None
+        k = re.match(r'\((\w+)\)', m.group(4))
+        return (m.group(1), m.group(2), k.group(1) if k else None)
+    out, i, changed = [], 0, False
+    while i < len(lines):
+        k = key(lines[i])
+        j = i + 1
+        while k and j < len(lines) and key(lines[j]) == k and k[1] not in STORE_TO.match(lines[j]).group(4):
+            j += 1
+        run = lines[i:j]
+        if j - i >= 2:
+            run = sorted(run, key=lambda l: int(STORE_TO.match(l).group(3), 16))
+            changed |= run != lines[i:j]
+        out += run
+        i = j
+    return ['\n'.join(out)] if changed else []
+
+
+BYTE_AT = re.compile(r'^(\s+)\(\(u8\*\)(\w+)\)\[(\d+)\] = (.*);$')
+
+
+def byte_orders(code):
+    """[code]: each run of byte stores through one pointer, ((u8*)v)[k],
+    put in index order (fn_0076b44c's 32 zero bytes, whose last three the
+    lift gives in the original's scheduled order 31, 29, 30)."""
+    lines = code.split('\n')
+    out, i, changed = [], 0, False
+    while i < len(lines):
+        m = BYTE_AT.match(lines[i])
+        j = i + 1
+        while m and j < len(lines) and (n := BYTE_AT.match(lines[j])) and n.group(2) == m.group(2):
+            j += 1
+        run = lines[i:j]
+        if m and j - i >= 2:
+            run = sorted(run, key=lambda l: int(BYTE_AT.match(l).group(3)))
+            changed |= run != lines[i:j]
+        out += run
+        i = j
+    return ['\n'.join(out)] if changed else []
+
+
+def ctor_tails(decls, code):
+    """[(decls, code)]: ctor_chain with u8 members set only to 0 or 1
+    declared bool (bool_fields), the stores also in member order
+    (sorted_stores), and the alternation also stopped after the first k
+    stores (the rest through a0). A u8 store has alias set 0: through the
+    tp pseudo (whose base alias.c cannot find) it conflicts with the
+    epilogue's frame loads, so sched2 puts `ld r0` after it; a bool store
+    does not, and the original's post-call stores interleave with the
+    epilogue so (fn_006ab080: f_80 bool; fn_006e436c: its three flags bool,
+    in member order, only the first four stores alternating)."""
+    out = []
+    n = len([l for l in code.split('\n') if STORE_A0.match(l)])
+    if n < 2:
+        return []
+    byte_runs = memsets(code) + byte_orders(code)
+    for v in dict.fromkeys([code] + sorted_stores(code) + sorted_kinds(code) + byte_runs):
+        bools = bool_sets(decls, v)
+        if not bools and v is code:
+            continue
+        routes = [(1, None), (0, None)]
+        if bools:
+            routes += [(p, k) for k in range(n - 1, 1, -1) for p in (1, 0)]
+        for d, c in ctor_chain(decls, v, routes):
+            for bd in bool_sets(d, c) or [d]:
+                out.append((bd, c))
+    return out
+
+
+def bool_sets(decls, code, limit=4):
+    """[decls]: as bool_fields, and also all but one of them bool (a byte
+    of a char array a call fills stays u8: fn_006e436c's f_23)."""
+    found = []
+    for field in dict.fromkeys(f for f, _ in BOOL_STORE.findall(code)):
+        stores = re.findall(r'(?:->|\bl\.)' + field + r' = ([^;]+);', code)
+        if any(not re.fullmatch(r'\(u8\)\([01]\)', x) for x in stores):
+            continue
+        if any(f'\n    u8 {field};' in d for d in decls if d.startswith('struct ')):
+            found.append(field)
+    if not found:
+        return []
+    sets = [found]
+    if len(found) > 1:
+        sets += [[f] for f in found][:limit]
+    if len(found) > 2:
+        sets += [[g for g in found if g != f] for f in found][:limit]
+    out = []
+    for fs in sets:
+        new = []
+        for d in decls:
+            if d.startswith('struct '):
+                for f in fs:
+                    d = d.replace(f'\n    u8 {f};', f'\n    bool {f};')
+            new.append(d)
+        out.append(new)
     return out
 
 
@@ -3254,6 +3360,8 @@ def only_forms(decls, code, calls, address):
     if 'ctor_chain' in ONLY:
         for d, v in ctor_chain(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'ctor_tails' in ONLY:
+        forms += [(d, v, calls) for d, v in ctor_tails(decls, code)]
     if 'ctor_nested' in ONLY:
         for d, v in ctor_nested(decls, code):
             forms += [(d, x, calls) for x in dict.fromkeys([v] + store_swaps(v) + reorders(v)[:24])]
@@ -3377,6 +3485,9 @@ def _forms(item):
     # struct copy, so that each store waits for the one before (ctor_chain).
     for d, v in ctor_chain(decls, code):
         forms.append((d, v, calls))
+    # ... with flags declared bool, stores in member order, byte runs in
+    # index order or as a memset, and shorter alternations (ctor_tails).
+    forms += [(d, v, calls) for d, v in ctor_tails(decls, code)]
     # ... and with a run of word zeros as a memset (word_memsets).
     for v in word_memsets(code):
         for fdecls in float_zeros(decls, v):
