@@ -27,7 +27,8 @@ tools.
 
 - Cloud session "Cinder", 2026-12-19 (4 cores): new source patterns in
   the biggest non-constructor near-miss groups. 26,574 -> 26,593 alone
-  (+19), **26,605** merged with Vale's ctor_chain, nothing lost.
+  (+19), 26,605 merged with Vale's ctor_chain, then goto_returns
+  **26,609**, nothing lost.
   - **`wide_consts` in tools/permute.py (default cycle):** deltas group 3
     ("extra addi", 106; 40 of the 60 listed have an extra `li` of a
     constant already loaded). GCC's CSE (cse.c, "a CONST_INT already in
@@ -53,8 +54,8 @@ tools.
     Not solved: fn_00015dc0 (`FIELD(u32, a0, 12) = 0` then byte stores
     of 1 at 12 and 13 through FIELD; 720 orders, at best 50%: likely a
     flags word of bytes, not a word store).
-  - Lead, not finished: **constants returned from two places share one
-    block** (group 3, fn_0059fdf4, fn_005ee1ac and others with an extra
+  - **`goto_returns` in tools/permute.py (default cycle; +4):**
+    **constants returned from two places share one block** (group 3, fn_0059fdf4, fn_005ee1ac and others with an extra
     `li r3,-1`): the original's two early `return -1`s reach one block
     that loads -1 (the second test branches back to the `li`), where
     separate returns get the load in each path. `goto r; ... r: return
@@ -62,7 +63,14 @@ tools.
     return r;` all give that layout. fn_0059fdf4 matches with it plus
     xor_compares (the `xoris/cmpwi` pair is `t0 != 0x26009117`);
     fn_005ee1ac goes 27% -> 81% (left: a `beq-` hint on `!= 1` and the
-    order of two local stores). A `goto_returns` form is being written.
+    order of two local stores; `__builtin_expect(a0->f_1008 != 1, 1)`
+    gives the hint). The form: each constant returned from two or more
+    blocks as `goto rN;` to one `rN: return K;` at the end, also with
+    xor_compares, flips, reorders and, when the original has a hinted
+    branch, expect_tests. WKC2_PERM_ONLY=goto_returns over the 15,988
+    near-misses: 36,469 variants, 4 match (26,605 -> **26,609**, nothing
+    lost). Also matching at plain -O2: fn_00c4808c, fn_00c48128,
+    fn_00c481c4, fn_00c4837c (Havok range), already matched as USA ports.
   - Looked at, not solved (group 1, "extra mr", a family of ~32 100-byte
     functions at 0xa68978-0xa6b4e8, fn_00a68bf4): an indirect call through
     a global function pointer that the lifter gives a 7th argument (r9 is
@@ -1186,7 +1194,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,605 of 51,929 functions** (10.18% of code, 946 of 4,662
+- Matched: **26,609 of 51,929 functions** (10.18% of code, 946 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
