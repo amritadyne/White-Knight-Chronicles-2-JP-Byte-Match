@@ -84,6 +84,15 @@ tools.
     code mutations never reach. Rounds take about 1 s on such a small
     set, so a stall of 150 rounds is a few minutes here and much longer
     on a full run.
+- Cloud session "Sable", 2026-12-19: resumed the randperm state from the
+  PC (round 712) on a 4-core cloud container, rounds 712-1024 (1.92 h,
+  about a quarter of the PC's throughput): **no new match**, 828 of 1,408
+  improved (was 730). (Old randperm code, before Talon's member types and restarts.) The updated state is on the
+  `randperm-state` branch of `wkc2-orig` (commit `650d69a`); its `salt` is
+  the cloud one, so rewrite `state['salt']` to the PC's value (formula in
+  `randperm.py` `main()`) before resuming there, else it starts again.
+  `WKC2_RAND_HOURS` is compared with the cumulative `elapsed` (now 3.92 h).
+  The old mutations seem exhausted after the first 2 hours.
 
 - Warden, 2026-12-19: first local run of `tools/randperm.py` on the
   16-thread PC, after a `permute_all.sh` pass (no gain): 1,408 near-misses
