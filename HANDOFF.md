@@ -26,7 +26,8 @@ tools.
 ## Current state
 
 - Cloud session "Quill", 2026-12-19 (4 cores): Vale's three constructor
-  leads. 26,586 -> **26,642** (+56, nothing lost), `ctor_tails` in
+  leads. 26,586 -> 26,642 alone (+56), **26,661** merged with Cinder's
+  wide_consts, nothing lost. `ctor_tails` in
   tools/permute.py (default cycle; `WKC2_PERM_ONLY=ctor_tails` over 16,008
   unpruned near-misses: 52,110 variants, 56 match, about 10 minutes).
   - (b) **Stores after a call: solved, and it was not a second SI pseudo.**
@@ -68,6 +69,56 @@ tools.
     permute.py form to a lift_try file), brute.py (all a0/tp routings x
     bool subsets), brute2.py (routings x permutations of the last n
     stores), dump.sh (sched1/sched2 dumps with `-dS`), order.py.
+- Cloud session "Cinder", 2026-12-19 (4 cores): new source patterns in
+  the biggest non-constructor near-miss groups. 26,574 -> 26,593 alone
+  (+19), **26,605** merged with Vale's ctor_chain, nothing lost.
+  - **`wide_consts` in tools/permute.py (default cycle):** deltas group 3
+    ("extra addi", 106; 40 of the 60 listed have an extra `li` of a
+    constant already loaded). GCC's CSE (cse.c, "a CONST_INT already in
+    a register in a wider mode") reuses a register holding a constant for
+    a later *narrower* store, never a narrow one for a wider store. So
+    `a->f_u16 = 0; a->f_u32 = 0;` loads 0 twice, where the original loads
+    it once: the source stored the word first, and sched1 then put the
+    halfword store first (sched1 dump of fn_0042351c). The form moves the
+    narrow stores of a constant after its first word store (to the run's
+    end, or right after it, or moves that word store before them). Two
+    more things are needed for a match, both tried in the form:
+    - u32 members only ever set to 0 declared `void*` (globals', the
+      parameters', or both). sched2's ready list prefers the insn with more
+      dependents (rank_for_schedule); if the u32 stores into a0 conflict
+      with a u32 global's store, they have a dependent and the halfword
+      store is put after them. As pointers they don't alias, and sched2
+      keeps sched1's order (fn_0042351c: 4 of 24 orders match, all with
+      the halfword after the words, only with the pointer type);
+    - u8 members set only to 0/1 as `bool` (bool_fields), for the byte
+      store scheduled after the epilogue's restores (fn_00069a7c).
+    WKC2_PERM_ONLY=wide_consts over the 16,021 near-misses of an unpruned
+    lift: 86,721 variants, 19 match.
+    Not solved: fn_00015dc0 (`FIELD(u32, a0, 12) = 0` then byte stores
+    of 1 at 12 and 13 through FIELD; 720 orders, at best 50%: likely a
+    flags word of bytes, not a word store).
+  - Lead, not finished: **constants returned from two places share one
+    block** (group 3, fn_0059fdf4, fn_005ee1ac and others with an extra
+    `li r3,-1`): the original's two early `return -1`s reach one block
+    that loads -1 (the second test branches back to the `li`), where
+    separate returns get the load in each path. `goto r; ... r: return
+    -1;` at the end, an `&&` of the tests, or `int r = -1; if (...) {...}
+    return r;` all give that layout. fn_0059fdf4 matches with it plus
+    xor_compares (the `xoris/cmpwi` pair is `t0 != 0x26009117`);
+    fn_005ee1ac goes 27% -> 81% (left: a `beq-` hint on `!= 1` and the
+    order of two local stores). A `goto_returns` form is being written.
+  - Looked at, not solved (group 1, "extra mr", a family of ~32 100-byte
+    functions at 0xa68978-0xa6b4e8, fn_00a68bf4): an indirect call through
+    a global function pointer that the lifter gives a 7th argument (r9 is
+    only the base of an lbz); without it 38% -> 64%, and the rest is the
+    prologue order (`mr r9,r6` before `stdu`, mflr after: in sched2 mflr
+    and mr have priority 21 and 20 in ours). u32/void* a3, `u32`
+    return and parameters did not change it.
+  - Group 7 ("lacks rldicl", 81) is mostly the fn_000fde80 callers that are
+    already recorded as not solved (fn_0014383c below); fn_0033e75c (a
+    clrldi of a0 in each of two call paths, ours one at entry): u32 or int
+    a0 does not move it.
+
 - Cloud session "Vale", 2026-12-19 (4 cores): the constructor store
   order (vtable stores as barriers, fn_004ca9c0). 26,574 -> **26,586**
   (+12, nothing lost). **Cause found** (from GCC 4.1.1's alias.c,
@@ -1179,7 +1230,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,642 of 51,929 functions** (10.22% of code, 950 of 4,662
+- Matched: **26,661 of 51,929 functions** (10.23% of code, 950 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

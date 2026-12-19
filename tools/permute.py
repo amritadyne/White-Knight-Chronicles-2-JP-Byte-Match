@@ -1510,6 +1510,119 @@ def bool_fields(decls, code):
 
 
 
+CONST_STORE = re.compile(r'(\s+)(.+?) = \((u8|s8|u16|s16|u32|s32|int|bool)\)\((-?(?:0x)?[0-9a-f]+)\);')
+NARROW = {'u8', 's8', 'u16', 's16', 'bool'}
+
+
+def _wide_orders(lines, which):
+    """lines with, in each run of constant stores, the narrow stores of a
+    constant that come before its first wide store moved: which = 'end'
+    (to the end of the run), 'after' (just after that wide store) or
+    'front' (that wide store moved before them)."""
+    out, i, changed = [], 0, False
+    while i < len(lines):
+        m = CONST_STORE.fullmatch(lines[i])
+        if not m:
+            out.append(lines[i])
+            i += 1
+            continue
+        j = i
+        while j < len(lines) and (mm := CONST_STORE.fullmatch(lines[j])) and mm.group(1) == m.group(1):
+            j += 1
+        run = lines[i:j]
+        info = [CONST_STORE.fullmatch(l) for l in run]
+        for c in dict.fromkeys(x.group(4) for x in info):
+            idx = [k for k, x in enumerate(info) if x.group(4) == c]
+            wide = [k for k in idx if info[k].group(3) not in NARROW]
+            if not wide:
+                continue
+            first = wide[0]
+            narrow = [k for k in idx if k < first]
+            if not narrow:
+                continue
+            moved = [run[k] for k in narrow]
+            if which == 'front':
+                rest = [l for k, l in enumerate(run) if k != first]
+                pos = narrow[0]
+                run = rest[:pos] + [run[first]] + rest[pos:]
+            else:
+                rest = [l for k, l in enumerate(run) if k not in narrow]
+                pos = len(rest) if which == 'end' else rest.index(run[first]) + 1
+                run = rest[:pos] + moved + rest[pos:]
+            info = [CONST_STORE.fullmatch(l) for l in run]
+            changed = True
+        out += run
+        i = j
+    return out if changed else None
+
+
+def wide_consts(decls, code):
+    """[(decls, code)]: a constant stored to a narrow member (u8/u16) before
+    a word member gets a register of its own in our build (CSE reuses a
+    wider register for a narrower store, not the other way round), where
+    the original loads it once: the source stored the word first
+    (fn_0042351c). The narrow stores moved after the first word store of
+    the same constant (to the run's end, or just after it, or that word
+    store moved before them), each with u32 members only ever set to 0
+    declared void* (globals', parameters', both) so the stores do not
+    depend on each other and the scheduler keeps their order."""
+    lines = code.split('\n')
+    header = lines[0]
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', header)
+    if not m0:
+        return []
+    address = m0.group(1)
+    orders = []
+    for which in ('end', 'after', 'front'):
+        v = _wide_orders(lines, which)
+        if v is not None:
+            orders.append('\n'.join(v))
+    orders = list(dict.fromkeys(orders))
+    if not orders:
+        return []
+    # u32 members stored only as 0 and never read: candidates for void*.
+    found = []
+    for base, field in dict.fromkeys(ZERO_STORE.findall(code)):
+        use = re.escape(base) + r'->' + field + r'\b'
+        if len(re.findall(use, code)) != len(re.findall(use + r' = \(u32\)\(0\);', code)):
+            continue
+        if base.startswith('a'):
+            tag = f'unk_{address}_{base}'
+        else:
+            g = re.search(r'g_[0-9a-f]{8}_\d+', base).group(0)
+            mm = next((re.match(rf'extern (\w+) {g};', d) for d in decls if re.match(rf'extern \w+ {g};', d)), None)
+            if not mm:
+                continue
+            tag = mm.group(1)
+        if any(d.startswith(f'struct {tag} {{') and f'\n    u32 {field};' in d for d in decls):
+            found.append((base, tag, field))
+    sets = [[]]
+    if found:
+        glob = [f for f in found if not f[0].startswith('a')]
+        par = [f for f in found if f[0].startswith('a')]
+        for s in (glob, par, found):
+            if s and s not in sets:
+                sets.append(s)
+    out = []
+    for s in sets:
+        nd = []
+        for d in decls:
+            for base, tag, field in s:
+                if d.startswith(f'struct {tag} {{'):
+                    d = d.replace(f'\n    u32 {field};', f'\n    void* {field};')
+            nd.append(d)
+        for v in orders:
+            for base, tag, field in s:
+                v = v.replace(f'{base}->{field} = (u32)(0);', f'{base}->{field} = (void*)(0);')
+            out.append((nd, v))
+            # ... and u8 members set only to 0/1 as bool (bool_fields:
+            # their stores schedule after the restores, fn_00069a7c).
+            for bd in bool_fields(nd, v)[:2]:
+                out.append((bd, v))
+    return out
+
+
+
 LOAD_ARG = re.compile(r'\((\w[\w ]*\**)\)\((.*)\)')
 
 
@@ -3194,6 +3307,9 @@ def only_forms(decls, code, calls, address):
             for v in [code] + sorted_stores(code) + word_memsets(code) \
                     + [s for w in word_memsets(code) for s in sorted_stores(w)]:
                 forms += [(fdecls, x, calls) for x in dict.fromkeys([v] + store_swaps(v) + reorders(v)[:8])]
+    if 'wide_consts' in ONLY:
+        for d, v in wide_consts(decls, code):
+            forms += [(d, x, calls) for x in [v] + reorders(v)[:24]]
     if 'sorted_stores' in ONLY:
         for v in sorted_stores(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
@@ -3386,6 +3502,10 @@ def _forms(item):
         forms += [(bdecls, c, k) for c, k in u32_objects_unread(code, calls)]
     for v in bool_bytes(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:8]]
+    # A constant's word store before its narrow stores, so they share one
+    # register (wide_consts), with zero-only words as void* and flags as bool.
+    for d, v in wide_consts(decls, code):
+        forms += [(d, x, calls) for x in [v] + reorders(v)[:24]]
     forms += [(decls, c, k) for c, k in fewer_args(code, calls) + int_args(code, calls) + wide_params(code, calls)
               + wide_returns(code, calls) + float_returns(code, calls) + wide_tests(code, calls) + builtin_calls(code, calls)
               + wide_passes(code, calls) + short_args(code, calls) + pointer_params(code, calls) + u32_objects(code, calls)
