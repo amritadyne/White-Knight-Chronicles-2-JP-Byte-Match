@@ -3,7 +3,7 @@
 Read this first if you are an AI or a new contributor picking up this
 repository. It is kept current with every progress commit.
 
-_Last updated: 2026-12-14._
+_Last updated: 2026-12-19._
 
 ## What this is
 
@@ -24,6 +24,66 @@ learned about the compiler, the lifter and the pitfalls, is kept as
 tools.
 
 ## Current state
+
+- Cloud session "Talon", 2026-12-19 (4 cores): the constructor job
+  (vtable store order, fn_004ca9c0), then the randperm fallback.
+  26,570 -> **26,574** (+4, nothing lost).
+  - Constructors, not solved. What fn_004ca9c0 showed:
+    - The nested-struct shape (base members as `struct T_b` at offset 0,
+      written by an inline helper through `&a0->b`, the derived part as
+      `a0->b.f_N`) gives exactly the original's instructions **and
+      registers** (40%): li r9,0 / lwz r8 (derived vtable) / lwz r10
+      (base vtable) / li r0,1 at the top. Only the store schedule differs:
+      the original stores the base vtable right after `f_8 = a1` and every
+      member store waits for the vtable store before it, as if each vtable
+      store could alias every member store. In ours sched1 fills the
+      vtable load's latency with member stores. All 24 orders of the base
+      part and 720 of the derived part: at best 53%.
+    - A real C++ pair (`struct A { u8 f_4; u32 f_8; A(int a) { f_8 = a; } };
+      struct B : A { virtual void v0(); ... }; struct D : B { D(int); }`)
+      keeps both vtable stores, and under `-O2 -fno-schedule-insns
+      -fno-schedule-insns2` gives exactly the original's store order
+      (f_8, base vtable, f_4, f_14, derived vtable, then the body), but not
+      the loads hoisted to the top or the registers. At `-O2` it schedules
+      like the struct forms (20%). So the original looks like the
+      unscheduled order plus loads hoisted, with no store moved past a
+      vtable store.
+    - No effect on the order: `(T*)(u32)a0` for the base part (33%, loads
+      right, zero in r11 not r9), the vtable stores through another struct
+      type, `void**` or `(V*)(u32)a0` (the first store is deleted when both
+      go through the same expression), `volatile` vtable stores (6%), an
+      `asm` copy of this (6%), -fno-strict-aliasing, -Os, -fno-sched-*.
+    - `ctor_nested` in tools/permute.py (only with WKC2_PERM_ONLY, not in
+      the default cycle): the nested shape as a form. Over all 12,997
+      near-misses of an unpruned lift: 25,412 variants, **0 match**; with
+      ctor_bases under `-O2 -fno-schedule-insns`: 52,668 variants, 0
+      match. classgen.py under `-O2 -fno-schedule-insns`: nothing new.
+      Don't rerun these. Open lead: what makes a vtable store a barrier for
+      member stores in sched1 (a store through an address sched-deps
+      cannot compare with this+N, but one that postreload turns back into
+      r3, and that tree DSE leaves alone).
+    - tools/try.py now also compares other symbols: a line
+      `// as ._ZN1DC2Ei 004ca9c0` in the file compares that constructor
+      with the address (for trying real C++ classes by hand).
+    - Near-miss groups after this session's unpruned lift (deltas.py): the
+      constructor groups are now 5 ("lacks lwz,stw", 89), 8 (66), 11 (56)
+      and 14 (45).
+  - randperm.py, two new mutations (backward-compatible with a saved
+    state; an old state gets its start forms by lifting again on resume):
+    - member types in `decls`: 12% of candidates change one struct member
+      to another type of its size (u32/int/void*, u16/s16, u8/s8/char,
+      u64/s64);
+    - restarts: a function with no better score for `WKC2_RAND_STALL`
+      rounds (default 150; 0 = never) starts again from its lifted form,
+      keeping its set of tried candidates.
+    Test, 40 random near-misses at 92-95% not yet matched, 4 cores, seed
+    42, 15 minutes each: the old code matched 3 (all in the first 4
+    minutes, then 1,000 rounds of nothing), the new 4 (the same 3, and
+    fn_001ec9c0 in 3 rounds from a `u32 f_0` -> `void* f_0` member
+    change). One sample is not much, but member types found a match the
+    code mutations never reach. Rounds take about 1 s on such a small
+    set, so a stall of 150 rounds is a few minutes here and much longer
+    on a full run.
 
 - Warden, 2026-12-19: first local run of `tools/randperm.py` on the
   16-thread PC, after a `permute_all.sh` pass (no gain): 1,408 near-misses
@@ -977,7 +1037,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,570 of 51,929 functions** (10.16% of code, 938 of 4,662
+- Matched: **26,574 of 51,929 functions** (10.16% of code, 941 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

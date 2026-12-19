@@ -907,6 +907,83 @@ def ctor_bases(decls, code):
     return out[:4]
 
 
+MEMBER = re.compile(r'^    (.+?) (f|pad)_([0-9a-f]+)(\[(\d+)\])?;$')
+ALIGN = {'u8': 1, 's8': 1, 'char': 1, 'bool': 1, 'u16': 2, 's16': 2, 'short': 2,
+         'u64': 8, 's64': 8, 'double': 8, 'long long': 8}
+
+
+def ctor_nested(decls, code):
+    """[(decls, code)]: ctor_bases with the base class's members as a struct
+    embedded at offset 0 (`struct T_b { ... }; struct T { T_b b; ... };`),
+    initialised by an inline helper through &a0->b, and the derived part
+    reaching them as a0->b.f_N. Unlike the struct copy of ctor_bases this
+    gives fn_004ca9c0 the original's registers and instructions (40%; only
+    the store order differs)."""
+    lines = code.split('\n')
+    m = re.match(r'^\S.*? fn_[0-9a-f]{8}\((unk_\w+_a0)\* a0\b(.*)\) \{$', lines[0])
+    if not m:
+        return []
+    tag = m.group(1)
+    vl = [k for k, l in enumerate(lines) if VPTR_STORE.match(l)]
+    if len(vl) < 2:
+        return []
+    body = next((d for d in decls if d.startswith(f'struct {tag} {{')), None)
+    if body is None:
+        return []
+    blines = body.split('\n')
+    if blines[-1] != '};':
+        return []
+    members = []        # (offset, name, line, alignment)
+    for l in blines[1:-1]:
+        mm = MEMBER.match(l)
+        if not mm:
+            return []
+        members.append((int(mm.group(3), 16), f'{mm.group(2)}_{mm.group(3)}', l,
+                        1 if mm.group(2) == 'pad' else ALIGN.get(mm.group(1), 4)))
+    params = [p.strip() for p in m.group(2).split(',') if p.strip()]
+    names = [p.split()[-1].lstrip('*') for p in params]
+    def plain(l):
+        return l.startswith('    ') and not l.startswith('     ') \
+            and not re.search(r'\b(if|for|while|return)\b|\bt\d+\b|[{}]', l)
+    out = []
+    first = vl[0]
+    start = first
+    while start > 1 and plain(lines[start - 1]) and 'a0' in lines[start - 1]:
+        start -= 1
+    offsets = {o for o, n, _, _ in members if n.startswith('f_')}
+    for i in vl[1:]:
+        if not all(plain(l) for l in lines[start:i]):
+            continue
+        for s in dict.fromkeys([start, first]):
+            part = lines[s:i]
+            used = [int(x, 16) for x in re.findall(r'\ba0->f_([0-9a-f]+)\b', '\n'.join(part))]
+            if any(u not in offsets for u in used):
+                continue
+            top = max(used)
+            # The base struct: members up to the last one the base part
+            # writes, and on until the next member starts at a multiple of
+            # the struct's alignment (else its size would move the rest).
+            k = next(j for j, mb in enumerate(members) if mb[0] == top) + 1
+            while k < len(members) and members[k][0] % max(mb[3] for mb in members[:k]):
+                k += 1
+            inner = {mb[1] for mb in members[:k] if mb[1].startswith('f_')}
+            btag = f'{tag}_b'
+            d_b = f'struct {btag} {{\n' + '\n'.join(mb[2] for mb in members[:k]) + '\n};'
+            d_o = f'struct {tag} {{\n    {btag} b;\n' + ''.join(mb[2] + '\n' for mb in members[k:]) + '};'
+            new_decls = [d_b if d is body else d for d in decls]
+            new_decls = [x for d in new_decls for x in ([d, d_o] if d is d_b else [d])]
+            def inside(l):
+                return re.sub(r'\ba0->(f_[0-9a-f]+)\b',
+                              lambda x: f'a0->b.{x.group(1)}' if x.group(1) in inner else x.group(0), l)
+            sig = ', '.join([f'{btag}* a0'] + params)
+            head = f'static inline void {tag}_bi({sig}) {{\n' + '\n'.join(part) + '\n}'
+            call = f'    {tag}_bi(' + ', '.join(['&a0->b'] + names) + ');'
+            rest = [inside(l) for l in lines[i:]]
+            new = [lines[0]] + [inside(l) for l in lines[1:s]] + [call] + rest
+            out.append((new_decls, head + '\n' + '\n'.join(new)))
+    return out[:4]
+
+
 STORE_TO = re.compile(r'^(\s+)(\(&\w+\)|a\d+|\w+)->f_([0-9a-f]+) = (.*);$')
 
 
@@ -2964,6 +3041,9 @@ def only_forms(decls, code, calls, address):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
     if 'ctor_bases' in ONLY:
         for d, v in ctor_bases(decls, code):
+            forms += [(d, x, calls) for x in dict.fromkeys([v] + store_swaps(v) + reorders(v)[:24])]
+    if 'ctor_nested' in ONLY:
+        for d, v in ctor_nested(decls, code):
             forms += [(d, x, calls) for x in dict.fromkeys([v] + store_swaps(v) + reorders(v)[:24])]
     if 'ctor_copies' in ONLY:
         for d, v in ctor_copies(decls, code):

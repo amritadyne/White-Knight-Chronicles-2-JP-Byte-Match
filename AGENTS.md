@@ -144,7 +144,8 @@ Env vars: `WKC2_JOBS` (workers), `WKC2_RAND_HOURS` (budget, default 8),
 `WKC2_RAND_SEED`, `WKC2_RAND_MIN` (lowest fuzzy %, default 60),
 `WKC2_RAND_LIMIT` (closest N only), `WKC2_RAND_ADDRS` (file or comma list of
 hex addresses), `WKC2_RAND_BATCH` (candidates per function per round),
-`WKC2_RAND_FRESH=1` (drop the saved state). Running the same command again
+`WKC2_RAND_FRESH=1` (drop the saved state), `WKC2_RAND_STALL` (rounds without
+progress before a function restarts from its lifted form, default 150). Running the same command again
 resumes from `build/randperm/state.pkl`. Matches go to `src/perm/` at once
 (listed in `build/randperm/matches.txt`; score progress in
 `build/randperm/log.txt`). It rewrites `src/perm/`, so it counts as a

@@ -5,6 +5,9 @@ inside the repository (build/try/ is a good place for experiments).
     python tools/try.py build/try/x.cpp        # match percent per function
     python tools/try.py build/try/x.cpp -d     # and a side-by-side diff
     python tools/try.py build/try/x.cpp -O2    # other compiler flags than the project's
+
+A line `// as <symbol> <address>` in the file compares another symbol (a
+C++ constructor such as ._ZN1DC2Ei) with that address.
 """
 import re
 import sys
@@ -27,11 +30,12 @@ def main():
         raise SystemExit(result)
     orig, functions = Original(), load_functions()
     obj = Object(result)
+    alias = {s: int(a, 16) for s, a in re.findall(r'^// as (\S+) ([0-9a-f]{8})$', src.read_text(), re.M)}
     for name, section, start, size in obj.functions():
         m = re.fullmatch(r'\.fn_([0-9a-f]{8})', name)
-        if not m:
+        if not m and name not in alias:
             continue
-        address = int(m.group(1), 16)
+        address = int(m.group(1), 16) if m else alias[name]
         ours = obj.section_bytes(section)[start:start + size]
         theirs = orig.read(address, functions[address])
         fuzzy, exact = compare(ours, theirs, reloc_masks(obj, section, start, size))

@@ -21,6 +21,8 @@ Environment:
     WKC2_RAND_ADDRS  only these functions: a file of hex addresses or a comma list
     WKC2_RAND_BATCH  candidates per function per round (default: enough to fill the cores)
     WKC2_RAND_FRESH  1: ignore the saved state and start again
+    WKC2_RAND_STALL  rounds without a better score before a function starts
+                     again from its lifted form (default 150; 0: never)
 
 State is kept in build/randperm/state.pkl (every two minutes and on exit): run the same
 command again to resume (the seed and the functions' current forms carry
@@ -54,6 +56,8 @@ LIMIT = int(os.environ.get('WKC2_RAND_LIMIT') or 0)
 BATCH = int(os.environ.get('WKC2_RAND_BATCH') or 0)
 EQUAL_ACCEPT = 0.3        # probability of moving to an equally good candidate
 MAX_TRIED = 50000         # remembered candidate digests per function
+STALL = int(os.environ.get('WKC2_RAND_STALL') or 150)
+DECL_RATE = 0.12          # share of candidates that change a member type instead of the code
 _W = P._W
 
 
@@ -293,6 +297,29 @@ MUTATIONS = [(m_swap, 6), (m_move, 4), (m_form, 6), (m_cast, 4), (m_decl_type, 2
              (m_inline_var, 2), (m_init_decl, 1), (m_merge_decls, 1)]
 
 
+# Member types of the declared structs, within one size (the layout stays):
+# signedness and pointer-ness of a member change the loads and compares
+# GCC picks, as the casts in the code do.
+MEMBER_TYPES = [('u32', 'int', 'void*'), ('u16', 's16'), ('u8', 's8', 'char'), ('u64', 's64')]
+MEMBER_LINE = re.compile(r'^    (u32|int|void\*|u16|s16|u8|s8|char|u64|s64) (f_[0-9a-f]+)(\[\d+\])?;$', re.M)
+
+
+def m_member_type(decls, rng):
+    """decls with one struct member's type changed to another of its size,
+    or None."""
+    spots = [(k, m) for k, d in enumerate(decls) if d.startswith('struct ') and '{' in d
+             for m in MEMBER_LINE.finditer(d)]
+    if not spots:
+        return None
+    k, m = rng.choice(spots)
+    group = next(g for g in MEMBER_TYPES if m.group(1) in g)
+    new = rng.choice([t for t in group if t != m.group(1)])
+    d = decls[k]
+    out = list(decls)
+    out[k] = d[:m.start(1)] + new + d[m.end(1):]
+    return out
+
+
 def mutate(code, rng):
     fns, weights = zip(*MUTATIONS)
     n = rng.choice((1, 1, 1, 2, 2, 3))
@@ -307,13 +334,19 @@ def mutate(code, rng):
 
 
 def _mutate_task(item):
-    address, code, seed, count = item
+    """[(decls, code)] candidates: mostly code mutations, some member types."""
+    address, decls, code, seed, count = item
     rng = random.Random(seed)
     out, seen = [], set()
     for _ in range(count * 4):
-        v = mutate(code, rng)
-        if v is not None and v not in seen:
-            seen.add(v)
+        if rng.random() < DECL_RATE:
+            d = m_member_type(decls, rng)
+            v = (d, code) if d is not None else None
+        else:
+            c = mutate(code, rng)
+            v = (decls, c) if c is not None else None
+        if v is not None and str(v) not in seen:
+            seen.add(str(v))
             out.append(v)
             if len(out) == count:
                 break
@@ -395,13 +428,22 @@ def main():
                 if s is None:
                     continue
                 state['funcs'][a] = {'decls': decls, 'code': code, 'calls': calls, 'score': s[0], 'fuzzy': s[1],
-                                     'start': s[0], 'start_fuzzy': s[1], 'matched': s[2], 'tried': set(), 'rounds': 0}
+                                     'start': s[0], 'start_fuzzy': s[1], 'matched': s[2], 'tried': set(), 'rounds': 0,
+                                     'start_decls': decls, 'start_code': code, 'last_better': 0}
             note(f'start seed={seed}: {len(state["funcs"])} functions of {len(todo)} '
                  f'(min {MIN_FUZZY}%), {sum(f["matched"] for f in state["funcs"].values())} match as lifted')
         else:
             note(f'resume seed={seed} round {state["round"]}: {len(state["funcs"])} functions, '
                  f'{sum(f["matched"] for f in state["funcs"].values())} matched')
         funcs = state['funcs']
+        # A state saved before restarts existed has no start forms: lift again.
+        old = [a for a, f in funcs.items() if 'start_code' not in f and not f['matched']]
+        if old and STALL:
+            for address, r in pool.imap_unordered(_lift_task, old, chunksize=4):
+                f = funcs[address]
+                if r is not None:
+                    f['start_decls'], f['start_code'] = r[0], r[1]
+                f.setdefault('last_better', f['rounds'])
         budget = HOURS * 3600
         start = time.time()
         installed = set()
@@ -413,12 +455,21 @@ def main():
                 if not active or elapsed >= budget:
                     break
                 per = BATCH or max(4, math.ceil(JOBS * 48 / len(active)))
-                jobs = [(a, funcs[a]['code'], rng.getrandbits(63), per) for a in active]
+                # Stalled functions start again from the lifted form (the
+                # candidates tried stay remembered, so the walk goes elsewhere).
+                for a in active:
+                    f = funcs[a]
+                    if STALL and 'start_code' in f and f['rounds'] - f.get('last_better', 0) >= STALL \
+                            and (f['code'], f['decls']) != (f['start_code'], f['start_decls']):
+                        f.update(code=f['start_code'], decls=f['start_decls'], score=f['start'],
+                                 fuzzy=f['start_fuzzy'], last_better=f['rounds'])
+                        f['restarts'] = f.get('restarts', 0) + 1
+                jobs = [(a, funcs[a]['decls'], funcs[a]['code'], rng.getrandbits(63), per) for a in active]
                 items, info = {}, {}
                 for a, variants in pool.imap_unordered(_mutate_task, jobs, chunksize=2):
                     f = funcs[a]
-                    for k, code in enumerate(variants):
-                        text = _text(a, f['decls'], code, f['calls'])
+                    for k, (decls, code) in enumerate(variants):
+                        text = _text(a, decls, code, f['calls'])
                         digest = hashlib.sha1(text.encode('utf-8')).hexdigest()[:16]
                         if digest in f['tried']:
                             continue
@@ -426,22 +477,23 @@ def main():
                             f['tried'].add(digest)
                         name = f'{a:08x}_{k}'
                         items[name] = (a, text)
-                        info[name] = (a, code)
+                        info[name] = (a, decls, code)
                 scores = _evaluate(pool, items) if items else {}
                 best = {}
                 for name, s in scores.items():
                     if s is None:
                         continue
-                    a, code = info[name]
+                    a, decls, code = info[name]
                     if a not in best or s[0] < best[a][0][0] or s[0] == best[a][0][0] and rng.random() < 0.5:
-                        best[a] = (s, code)
-                for a, (s, code) in best.items():
+                        best[a] = (s, decls, code)
+                for a, (s, decls, code) in best.items():
                     f = funcs[a]
                     f['rounds'] += 1
                     if s[0] < f['score'] or s[0] == f['score'] and rng.random() < EQUAL_ACCEPT:
                         if s[0] < f['score']:
                             note(f'{a:08x} {f["score"]} -> {s[0]} ({s[1]:.2f}%) round {state["round"]}')
-                        f.update(code=code, score=s[0], fuzzy=s[1], matched=s[2])
+                            f['last_better'] = f['rounds']
+                        f.update(code=code, decls=decls, score=s[0], fuzzy=s[1], matched=s[2])
                         if s[2]:
                             note(f'{a:08x} MATCH after {f["rounds"]} rounds (started {f["start_fuzzy"]:.2f}%)')
                 state['round'] += 1
@@ -462,6 +514,7 @@ def main():
                     note(f'round {state["round"]}: {len(items)} candidates, '
                          f'{sum(f["matched"] for f in funcs.values())} matched, '
                          f'{sum(f["score"] < f["start"] for f in act)} improved, '
+                         f'{sum(f.get("restarts", 0) for f in act)} restarts, '
                          f'{state["elapsed"] / 3600:.2f} h')
         except KeyboardInterrupt:
             note('interrupted')
