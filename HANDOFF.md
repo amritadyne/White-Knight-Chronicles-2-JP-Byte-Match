@@ -25,6 +25,14 @@ tools.
 
 ## Current state
 
+- Warden, 2026-12-19: first local run of `tools/randperm.py` on the
+  16-thread PC, after a `permute_all.sh` pass (no gain): 1,408 near-misses
+  at 60%+, 2 hours, 712 rounds, **95 matched**, 730 more improved
+  (26,475 -> **26,570**, nothing lost). Works on Windows/Docker as is.
+  Matches kept coming throughout the 2 hours (the last at 1 h 59 min),
+  so further chunks are worth running: the same command resumes from
+  `build/randperm/state.pkl`.
+
 - Cloud session "Flint", 2026-12-17: **`tools/randperm.py`**, a random
   permuter for overnight runs with no agent (26,460 -> **26,475**, +15,
   nothing lost). Per function it mutates the current best source 1-3 times
@@ -969,7 +977,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,475 of 51,929 functions** (10.09% of code, 938 of 4,662
+- Matched: **26,570 of 51,929 functions** (10.16% of code, 938 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
