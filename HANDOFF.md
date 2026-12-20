@@ -62,6 +62,10 @@ tools.
     hoists a0 + 20 out of it, the original adds 20 after the base each
     time). WKC2_PERM_ONLY=member_addrs: 55 match (a family of 0x5f550-0x60b4x
     and others); 26,855 -> **26,910**, nothing lost.
+  - **`member_addrs` also for `(int)((B) + K)` and `(u32)((B) + K)`
+    (+28):** the same member address cast to int or u32 (arguments the
+    lifter types int). 28 match (5 of them from 0xbd0000 up);
+    26,910 -> **26,938**, nothing lost.
 <!-- /pike -->
 
 <!-- rook-overnight -->
@@ -1341,7 +1345,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,910 of 51,929 functions** (10.42% of code, 953 of 4,662
+- Matched: **26,938 of 51,929 functions** (10.42% of code, 953 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
