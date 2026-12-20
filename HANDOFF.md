@@ -46,6 +46,15 @@ tools.
     as lifted and with runs through one pointer in offset order.
     WKC2_PERM_ONLY=member_bases over 12,765 near-misses: 4,970 variants,
     50 s, 10 match; 26,830 -> **26,840**, nothing lost.
+  - **Virtual calls passing three parameters on (tools/lift.py, +15):**
+    `this->vf27(a1, a2, a3, 0)` leaves r4-r6 untouched and sets only r7;
+    gather_args bridged at most two untouched registers before a constant,
+    so the lift had no arguments (16 88-byte functions at 0x7f2b40-0x7f9f08,
+    `return 3 - (vf27(...) == 0)`-like, group "lacks addi"). Now three for
+    virtual calls only (`gather_args(..., gap=3)`): for direct calls a
+    constant after three untouched registers was scratch (fn_0015033c's
+    `li r9,0` is its return value; 9 matches lost when every call took 3).
+    26,840 -> **26,855**, nothing lost.
 <!-- /pike -->
 
 <!-- rook-overnight -->
@@ -1325,7 +1334,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,840 of 51,929 functions** (10.36% of code, 953 of 4,662
+- Matched: **26,855 of 51,929 functions** (10.36% of code, 953 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

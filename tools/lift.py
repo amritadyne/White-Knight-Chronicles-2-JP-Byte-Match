@@ -2682,7 +2682,7 @@ class Lifter:
             return Value(f'(char*){paren(p_)} + (int)({i_.text})', 'addr', 1)
         return Value(f'(int)({a.text}) + (int)({b.text})', 'int', 1)
 
-    def gather_args(self, first, nint=0, complete=False, nfloat=0):
+    def gather_args(self, first, nint=0, complete=False, nfloat=0, gap=2):
         """Argument values in parameter order, from GPR first (r3, or r4 after
         'this'). Floats go in f1, f2, ... and each also takes a GPR position:
         GPR positions the caller left unwritten hold the floats, in order;
@@ -2728,7 +2728,10 @@ class Lifter:
                 last += 1
                 continue
             k = last + 1
-            while passed_on(k) and k - last <= 2:
+            # A virtual call may pass on three: this->vf(a1, a2, a3, 0)
+            # (fn_007f56c0); elsewhere a constant after three is the
+            # scratch of a later statement (li r9,0 for a return, fn_0015033c).
+            while passed_on(k) and k - last <= gap:
                 k += 1
             # Only for a moved parameter or a constant after the gap: a
             # scratch register (r9 = &g; r11 = r9->a) is not an argument.
@@ -3026,7 +3029,7 @@ class Lifter:
                 info = {'used': False, 'type': 'int', 'target': None, 'args': args, 'temp': f't{len(self.calls)}',
                         'local': False, 'fptr': fp}
             else:
-                args = [this] + self.gather_args(4)
+                args = [this] + self.gather_args(4, gap=3)
                 while len(args) > 1 and args[-1] is not None and len(args[-1].text) > 2 \
                         and args[-1].text in obj.text and args[-1].ctype in ('addr', 'gaddr', 'ptr'):
                     args.pop()       # the address the object was read from, left in a register
