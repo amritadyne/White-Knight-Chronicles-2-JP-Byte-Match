@@ -25,6 +25,29 @@ tools.
 
 ## Current state
 
+- Cloud session "Wren", 2026-12-20, third job (Warden: classgen's forms
+  for the game-code constructors with landing pads). 27,105 -> **27,113**
+  (+8, nothing lost). Scored with `build/try/w/cgscore.py`-style batch over
+  every unmatched game-code constructor whose code calls `_Unwind_Resume`:
+  only 58 of them get a `_base` form from `constructor()` (best 82.4%,
+  none matched). The cause of the 12% group: the base destructor's
+  landing pad covers the call to a placeholder `stub_*`, but a static
+  stub with an empty body cannot throw, so GCC gives it no landing pad
+  and makes it a tail call. `classgen.py` now also tries every
+  constructor form with landing pads through `throwing_stubs()` (as the
+  destructors already were) and writes the matches to
+  `src/cls/<unit>_eh.cpp`: 8 matched (four C1/C2 pairs of `*_TRGPOINT`).
+  Then 27,113 -> **27,141** (+28): `object_destructor()`, a new
+  classgen form for destructors with a landing pad whose lifted code is
+  member destructor calls (`fn_X(&a0->f_N)`, offsets falling), one vtable
+  store at 0, then calls on a0. The class has no vtable: its first member
+  (at 0) is an object with an inline virtual destructor (the vtable store
+  and its body's calls), over empty bases whose destructors are the
+  remaining calls (the last out of line). The tell is a second landing
+  pad that jumps into the first one at its last call. Found from the
+  "call before the vtable store" reject of `constructor()` (the
+  `CMyMQEx` message queues of the menu controllers, `fn_00126b70`).
+  (More in the entries below as the job goes on.)
 - Cloud session "Wren", 2026-12-20, second job (Warden: member_ctors
   for other store types, the "lacks addi" group, the constructors below
   10%). 27,035 -> **27,041** (+6, nothing lost); **27,105** merged with
@@ -1676,7 +1699,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **27,105 of 51,929 functions** (10.59% of code, 966 of 4,662
+- Matched: **27,141 of 51,929 functions** (10.62% of code, 966 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

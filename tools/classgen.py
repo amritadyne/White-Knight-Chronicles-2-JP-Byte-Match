@@ -465,6 +465,83 @@ def destructor(address, decls, code, calls, pads, inline, hoist=False, peel=True
         symbol = rf'\._ZN{len(cls)}{cls}D{"0" if deleting else "2"}Ev'
     return out, code, {t: c for t, c in calls.items() if t not in drop}, symbol
 
+def object_destructor(address, decls, code, calls, split, last_inline):
+    """(decls, code, calls, symbol pattern) of the function as the
+    destructor of a class without a vtable whose first member is an object
+    with an inline virtual destructor, or None. The lifted function
+    destroys member objects (calls on &a0->f_N, last declared first), then
+    the first member: its vtable store, its destructor's body (the first
+    split calls on a0), then its base classes' destructors (the other
+    calls on a0: inline ones, the last out of line unless last_inline)."""
+    lines = code.split('\n')
+    m = re.match(rf'^void fn_{address:08x}\((unk_{address:08x}_a0)\* a0\) \{{$', lines[0])
+    if not m or lines[-1] != '}':
+        return None
+    cls, body = m.group(1), lines[1:-1]
+    store = [i for i, l in enumerate(body) if VTABLE_STORE.fullmatch(l)]
+    if len(store) != 1:
+        return None
+    members = []                                         # [(offset, (kind, target))], last declared first
+    for l in body[:store[0]]:
+        c = MEMBER_CALL.fullmatch(l)
+        if not c:
+            return None
+        off = int(c.group(3), 16)
+        if off < 4 or members and off >= members[-1][0]:
+            return None
+        members.append((off, (c.group(1), int(c.group(2), 16))))
+    after = [THIS_CALL.fullmatch(l) for l in body[store[0] + 1:]]
+    if not after or not all(after) or split > len(after) or split == len(after) and not last_inline:
+        return None
+    vtable = VTABLE_STORE.fullmatch(body[store[0]]).group(1)
+    targets = [(c.group(1), int(c.group(2), 16)) for c in after]
+    drop = {t for _, (_, t) in members} | ({targets[-1][1]} if split < len(targets) and not last_inline else set())
+    out, fields = [], None
+    for d in decls:
+        if d.startswith(f'struct {cls} {{'):
+            fields = [l for l in d.split('\n')[1:-1] if not re.fullmatch(r'    \S.* f_0;', l)]
+        elif not (re.fullmatch(rf'extern char {vtable}\[\];', d)
+                  or any(re.search(rf'stub_{x:08x}\b', d) for x in drop)):
+            out.append(d)
+    if fields is None or fields and fields[0].startswith('    char pad_0['):
+        return None
+    types = []
+    parent = None
+    bases = targets[split:]
+    for n in range(len(bases) - 1, -1, -1):              # the deepest base first
+        kind, target = bases[n]
+        name = f'{cls}_n{n}'
+        head = f'struct {name} : {parent} {{' if parent else f'struct {name} {{'
+        if n == len(bases) - 1 and not last_inline:
+            types.append(f'{head} ~{name}(); }};')
+            if kind == 'stub':
+                types.append(f'__attribute__((noinline)) {name}::~{name}() {{ __asm__ volatile (""); }}')
+        else:
+            types.append(f'{head} ~{name}() {{ {kind}_{target:08x}((void*)(this)); }} }};')
+        parent = name
+    oname = f'{cls}_b0'
+    inner = ' '.join(f'{k}_{t:08x}((void*)(this));' for k, t in targets[:split])
+    head = f'struct {oname} : {parent} {{' if parent else f'struct {oname} {{'
+    types.append(f'{head} virtual ~{oname}() {{ {inner} }} }};')
+    for off, (kind, target) in members:
+        k = next((j for j, l in enumerate(fields) if l == f'    u8 f_{off:x};'), None)
+        if k is None:
+            return None
+        msize = 1
+        pad = re.fullmatch(rf'    char pad_{off + 1:x}\[(\d+)\];', fields[k + 1]) if k + 1 < len(fields) else None
+        if pad:
+            msize += int(pad.group(1))
+            del fields[k + 1]
+        mname = f'{cls}_m{off:x}'
+        fields[k] = f'    {mname} f_{off:x};'
+        types.append(f'struct {mname} {{ ~{mname}(); char pad[{msize}]; }};')
+        if kind == 'stub':
+            types.append(f'__attribute__((noinline)) {mname}::~{mname}() {{ __asm__ volatile (""); }}')
+    out += types + ['\n'.join([f'struct {cls} {{', f'    {oname} f_0;', f'    ~{cls}();'] + fields + ['};'])]
+    return out, f'{cls}::~{cls}() {{\n}}', {t: c for t, c in calls.items() if t not in drop}, \
+        rf'\._ZN{len(cls)}{cls}D2Ev'
+
+
 def split_args(text, start):
     """The arguments of the call whose '(' is at text[start], and the index
     after its ')'; None if unbalanced."""
@@ -673,6 +750,7 @@ def main():
     WORK.mkdir(parents=True, exist_ok=True)
     written = Written(WORK)
     jobs, info = [], {}
+    throwing = set()                                     # constructor variants with callees that can throw
     for address, size in sorted(functions.items()):
         if address in matched or size // 4 > lift.MAX_WORDS or address not in toc_of:
             continue
@@ -721,6 +799,13 @@ def main():
                             written.put(path, throwing_stubs(file_text([], mm[2], [(address, mm[0], mm[1])])))
                             jobs.append(path)
                             info[path] = (address, mm[0], mm[1], mm[3], mm[2])
+        for split, last_inline in itertools.product(range(4), (False, True)):
+            made = object_destructor(address, decls, code, calls, split, last_inline) if cleanup else None
+            if made is not None:
+                path = WORK / f'{address:08x}_o{split}{int(last_inline)}.cpp'
+                written.put(path, throwing_stubs(file_text([], made[2], [(address, made[0], made[1])])))
+                jobs.append(path)
+                info[path] = (address, made[0], made[1], made[3], made[2])
         for hidden in range(6):
             made = vtable_chain(address, decls, code, hidden)
             if made is not None:
@@ -731,6 +816,7 @@ def main():
         made = constructor(address, decls, code, vtable_globals, calls, cleanup) if vtable_globals else None
         if made is not None and cleanup and '_base' not in made[2] and not any('_base' in d for d in made[0]):
             made = None                                  # a cleanup without a base class: not modelled
+        throws = (False, True) if made is not None and cleanup else (False,)
         candidates = [made] + ([base_constructor(address, decls, code, vtable_globals, calls, z) for z in (False, True)]
                                if vtable_globals and not cleanup else [])
         for c, made in enumerate(candidates):
@@ -747,11 +833,17 @@ def main():
                         rooted = with_root(form_decls, cls, hidden)
                         if rooted is not None:
                             forms.append((rooted, body, form_calls))
-            for k, (form_decls, body, form_calls) in enumerate(forms):
-                path = WORK / (f'{address:08x}_{k}.cpp' if c == 0 else f'{address:08x}_b{c}_{k}.cpp')
-                written.put(path, file_text([], form_calls, [(address, form_decls, body)]))
+            # With a landing pad, also with callees that can throw: a static
+            # placeholder that cannot gets no landing pad (and a tail call).
+            for t, (k, (form_decls, body, form_calls)) in itertools.product(throws if c == 0 else (False,),
+                                                                           enumerate(forms)):
+                path = WORK / (f'{address:08x}_{"t" if t else ""}{k}.cpp' if c == 0 else f'{address:08x}_b{c}_{k}.cpp')
+                text = file_text([], form_calls, [(address, form_decls, body)])
+                written.put(path, throwing_stubs(text) if t else text)
                 jobs.append(path)
                 info[path] = (address, form_decls, body, rf'\._ZN{len(cls)}{cls}C2E\w*', form_calls)
+                if t:
+                    throwing.add(path)
     print(f'{len(jobs)} constructor and destructor variants of {len({i[0] for i in info.values()})} functions')
     if not jobs:
         return
@@ -783,7 +875,7 @@ def main():
             ours = obj.section_bytes(section)[start:start + size]
             fuzzy, exact = compare(ours, orig.read(address, functions[address]), reloc_masks(obj, section, start, size))
             if exact:
-                found[address] = (decls, code, calls, name)
+                found[address] = (decls, code, calls, name, path in throwing)
     print(f'{len(found)} constructors and destructors match')
     units = load_units()
     starts = [u[1] for u in units]
@@ -791,13 +883,13 @@ def main():
     for address, item in sorted(found.items()):
         i = bisect.bisect_right(starts, address) - 1
         unit = units[i][0] if i >= 0 and address < units[i][2] else 'unknown'
-        groups[unit, 'C2E' not in item[3]].append((address,) + item)
+        groups[unit, 'C2E' not in item[3], item[4]].append((address,) + item[:4])
     CLS.mkdir(parents=True, exist_ok=True)
     for old in CLS.glob('*.cpp'):
         old.unlink()
     symbols = ['# Generated by tools/classgen.py: address and compiled symbol of constructors',
                '# matched as C++ classes.']
-    for (unit, dtors), items in groups.items():
+    for (unit, dtors, throws), items in groups.items():
         files = []                                       # [(callees, keep)]
         for address, decls, code, calls, name in items:
             for callees, keep in files:
@@ -813,8 +905,8 @@ def main():
             header = [f'// Generated by tools/classgen.py: {what} of unit {unit}, written as',
                       '// C++ classes (names are placeholders until the classes are identified).']
             text = file_text(header, callees, keep)
-            name = f'{short_name(unit)}{"_dtor" if dtors else ""}{"" if n == 0 else f"_{n}"}.cpp'
-            (CLS / name).write_text(throwing_stubs(text) if dtors else text, encoding='utf-8', newline='\n')
+            name = f'{short_name(unit)}{"_dtor" if dtors else "_eh" if throws else ""}{"" if n == 0 else f"_{n}"}.cpp'
+            (CLS / name).write_text(throwing_stubs(text) if dtors or throws else text, encoding='utf-8', newline='\n')
     (ROOT / 'config' / 'symbols_cls.txt').write_text('\n'.join(symbols) + '\n', encoding='utf-8', newline='\n')
 
 
