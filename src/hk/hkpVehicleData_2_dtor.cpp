@@ -4,6 +4,8 @@
 
 struct hk_thread_memory { void deallocateChunk(void*, int, int) throw(); };
 extern __thread hk_thread_memory* hk_tm;
+struct hk_ref { void release() throw(); };
+struct hk_holder { hk_ref* p; ~hk_holder() { p->release(); } };
 template<class T, int C> struct hk_array {
     T* m_data;
     int m_size;
@@ -20,4 +22,9 @@ struct hkd_00f47280_b0 { virtual ~hkd_00f47280_b0() {} };
 struct hkd_00f47280_b1 : hkd_00f47280_b0 { virtual ~hkd_00f47280_b1() {} };
 struct hkd_00f47280 : hkd_00f47280_b1 { virtual ~hkd_00f47280(); char pad0[136]; hk_array<hk_e40, 24> m_a0; hk_array<hk_e1, 24> m_a1; };
 hkd_00f47280::~hkd_00f47280() {}
+
+struct hkd_00f479bc_b0 { virtual ~hkd_00f479bc_b0() {} u16 m_memSizeAndFlags; short m_referenceCount; };
+struct hkd_00f479bc_b1 : hkd_00f479bc_b0 { virtual ~hkd_00f479bc_b1() {} };
+struct hkd_00f479bc : hkd_00f479bc_b1 { void operator delete(void* p) { hk_tm->deallocateChunk(p, static_cast<hkd_00f479bc_b0*>(p)->m_memSizeAndFlags, 11); } virtual ~hkd_00f479bc(); char pad0[132]; hk_array<hk_e40, 24> m_a0; hk_array<hk_e1, 24> m_a1; };
+hkd_00f479bc::~hkd_00f479bc() {}
 

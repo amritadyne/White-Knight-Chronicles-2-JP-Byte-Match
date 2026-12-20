@@ -94,16 +94,19 @@ def file_text(header, callees, bodies):
 
 ARRAY_FREE = re.compile(
     r'    if \(\(int\)\((.+?)\) >= \(int\)\(0\)\) \{\n'
-    r'        (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(u32\)\(\(&tls_\w+\)->f_0\), \(u32\)\((.+?)\), (.+), \(int\)\((\d+)\)\);\n'
+    r'        (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(u32\)\((?:\(&tls_\w+\)->f_0|FIELD\(u32, tls_\w+, 0\))\), \(u32\)\((.+?)\), (.+?), \(int\)\((\d+)\)(?:, [^\n]*)?\);\n'
     r'    \}\n')
 VT = re.compile(r'    a0->f_0 = \(void\*\)\(g_\w+\);\n')
-DEL = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(u32\)\(\(&tls_\w+\)->f_0\), \(u32\)\(a0\), \(int\)\(a0->f_4\), \(int\)\((\d+)\)\);\n')
+DEL = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(u32\)\((?:\(&tls_\w+\)->f_0|FIELD\(u32, tls_\w+, 0\))\), \((?:u32|void\*)\)\(a0\), \((?:int|u32|u16)\)\(a0->f_4\), \(int\)\((\d+)\)(?:, [^\n]*)?\);\n')
 
 
 def _cap_offset(text):
     """The member offset of an hkArray whose m_capacityAndFlags the lifter
     wrote as text, or None."""
     m = re.fullmatch(r'\(\(u32\*\)\(&a0->f_([0-9a-f]+)\)\)\[2\]', text)
+    if m:
+        return int(m.group(1), 16)
+    m = re.fullmatch(r'FIELD\(u32, \(&a0->f_([0-9a-f]+)\), 8\)', text)
     if m:
         return int(m.group(1), 16)
     m = re.fullmatch(r'a0->f_([0-9a-f]+)', text)
@@ -117,10 +120,14 @@ def _cap_offset(text):
 
 def _elem_size(text):
     """sizeof(T) from the lifter's (cap & mask) * sizeof(T): shifts and a
-    difference of shifts (48 = <<6 - <<4), or None."""
-    sh = [int(x) for x in re.findall(r'& 0x3fffffff\) << (\d+)\)', text)]
+    difference or sum of shifts (48 = <<6 - <<4), a shift that drops the
+    flag bits itself (<<2 and up), (cap << 1) & 0x7ffffffe; or None."""
     if '0x3fffffff' not in text:
-        return None
+        if '<< 1) & 0x7ffffffe' in text:
+            return 2
+        sh = [int(x) for x in re.findall(r'<< (\d+)\)', text)]
+        return 1 << sh[0] if len(sh) == 1 and sh[0] >= 2 else None
+    sh = [int(x) for x in re.findall(r'& 0x3fffffff\) << (\d+)\)', text)]
     if len(sh) == 2 and ') - (int)(' in text:
         return (1 << sh[0]) - (1 << sh[1])
     if len(sh) == 2 and ') + (int)(' in text:
@@ -132,88 +139,177 @@ def _elem_size(text):
     return None
 
 
+MEMBER_DTOR = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(void\*\)\(\(&a0->f_([0-9a-f]+)\)\)\);\n')
+PTR_RELEASE = re.compile(r'    if \(\(int\)\(a0->f_([0-9a-f]+)\) != \(int\)\(0\)\) \{\n'
+                         r'        (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(void\*\)\(a0->f_\1\)\);\n    \}\n')
+PTR_CLEAR = re.compile(r'    if \(\(int\)\(a0->f_([0-9a-f]+)\) != \(int\)\(0\)\) \{\n'
+                       r'        (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(void\*\)\(a0->f_\1\)\);\n'
+                       r'        (?:\(\(u32\*\)\(&a0->f_\1\)\)\[0\]|a0->f_\1) = \((?:u32|void\*)\)\(0\);\n    \}\n')
+PTR_MEMBER = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\((?:void\*|u32)\)\(a0->f_([0-9a-f]+)\)\);\n')
+BASE_DTOR = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\((?:void\*|u32)\)\(a0\)\);\n')
+
+
 def dtor_shape(code):
-    """(arrays [(offset, element size, class)], vtable stores after them,
-    operator delete's memory class or None) of a lifted destructor:
-    a0's vtable stored, hkArray members freed, the base vtables stored,
-    maybe Havok's inline operator delete; None for another shape."""
+    """(levels, operator delete's memory class or None, external base) of
+    a lifted destructor: per vtable store (most derived first) the members
+    that level destroys, offsets falling: ('a', offset, element size,
+    class) an hkArray freed, ('o', offset) a member object's out-of-line
+    destructor; then maybe a call on this (the destructor of a base
+    defined elsewhere) and Havok's inline operator delete. None for
+    another shape."""
     m = re.match(r'^void fn_[0-9a-f]{8}\(unk_\w+_a0\* a0\) \{\n(?:    int t\d+;\n)*', code)
     if not m:
         return None
     rest = code[m.end():]
-    v = VT.match(rest)
-    if not v:
-        return None
-    rest = rest[v.end():]
-    arrays = []
-    while True:
-        a = ARRAY_FREE.match(rest)
-        if not a:
-            break
-        off = _cap_offset(a.group(1))
-        size = _elem_size(a.group(3))
-        if off is None or size is None or not off or arrays and off >= arrays[-1][0]:
-            return None
-        arrays.append((off, size, int(a.group(4))))
-        rest = rest[a.end():]
-    after = 0
+    levels = []
+    last = None
     while VT.match(rest):
         rest = rest[VT.match(rest).end():]
-        after += 1
+        items = []
+        while True:                                                   # the destructor's body: pointers released
+            p = PTR_RELEASE.match(rest)
+            if p:
+                items.append(('p', int(p.group(1), 16)))
+            else:
+                p = PTR_CLEAR.match(rest)
+                if not p:
+                    break
+                items.append(('n', int(p.group(1), 16)))
+            rest = rest[p.end():]
+        while True:
+            a = ARRAY_FREE.match(rest)
+            if a:
+                off = _cap_offset(a.group(1))
+                size = _elem_size(a.group(3))
+                if off is None or size is None:
+                    return None
+                item = ('a', off, size, int(a.group(4)))
+            elif MEMBER_DTOR.match(rest):
+                a = MEMBER_DTOR.match(rest)
+                off = int(a.group(1), 16)
+                item = ('o', off)
+            elif PTR_MEMBER.match(rest):
+                a = PTR_MEMBER.match(rest)
+                off = int(a.group(1), 16)
+                item = ('u', off)                                      # a member holding a pointer it releases
+            else:
+                break
+            if not off or last is not None and off >= last or any(i[0] in 'pn' and i[1] == off for i in items):
+                return None
+            items.append(item)
+            last = off
+            rest = rest[a.end():]
+        levels.append(items)
+    ext = False
+    b = BASE_DTOR.match(rest)
+    if b and levels:
+        ext = True
+        rest = rest[b.end():]
     mc = None
     d = DEL.match(rest)
     if d:
         mc = int(d.group(1))
         rest = rest[d.end():]
-    if rest != '}' or not arrays:
+    if rest != '}' or not levels or not any(levels) and mc is None and not ext:
         return None
-    return arrays, after, mc
+    return levels, mc, ext
 
 
-def dtor_source(address, shape, chain):
+def dtor_source(address, shape, chain, mem=0):
     """C++ for a destructor shape: chain is the kinds of the base levels
-    from the root ('v' an inline virtual destructor, 'i' implicit)."""
-    arrays, after, mc = shape
+    from the root ('v' an inline virtual destructor, 'i' implicit, 'x' an
+    out-of-line one defined elsewhere, root only); the shape's levels
+    after the first go to the chain's last levels; mem is the level
+    holding hkReferencedObject's m_memSizeAndFlags (operator delete's
+    size)."""
+    levels, mc, ext = shape
     tag = f'hkd_{address:08x}'
+    gdel = ext and chain[0] != 'x'                     # the call on this is ::operator delete (a D0)
+    if chain[0] == 'x' and not ext or gdel and mc is not None or len(levels) - 1 > len(chain) - (chain[0] == 'x'):
+        return None
+    owned = {len(chain) - k: arr for k, arr in enumerate(levels[1:], 1)}   # chain index -> members
+    pos = 8 if mc is not None else 4
+    k = 0
+    pre = []
+    ordered = sorted((it for lv in levels for it in lv), key=lambda it: it[1])
+    if len({it[1] for it in ordered}) != len(ordered):
+        return None
+    following = {it[1]: (ordered[i + 1][1] if i + 1 < len(ordered) else None) for i, it in enumerate(ordered)}
+    def members(items):
+        nonlocal pos, k
+        out = []
+        for it in sorted(items, key=lambda it: it[1]):              # declared first, destroyed last
+            off = it[1]
+            if off < pos:
+                return None
+            if off > pos:
+                out.append(f'char pad{k}[{off - pos}];')
+            if it[0] == 'a':
+                out.append(f'hk_array<hk_e{it[2]}, {it[3]}> m_a{k};')
+                pos = off + 12
+            elif it[0] in 'pn':
+                out.append(f'hk_ref* m_p{off:x};')
+                pos = off + 4
+            elif it[0] == 'u':
+                out.append(f'hk_holder m_u{off:x};')
+                pos = off + 4
+            else:
+                nxt = following[off]
+                n = max(1, (nxt - off) if nxt is not None else 4)
+                pre.append(f'struct {tag}_m{k} {{ ~{tag}_m{k}() throw(); char b[{n}]; }};')
+                out.append(f'{tag}_m{k} m_o{k};')
+                pos = off + n
+            k += 1
+        return out
+    def release(items):
+        s = ''.join(f' if (m_p{it[1]:x}) m_p{it[1]:x}->release();' if it[0] == 'p' else
+                    f' if (m_p{it[1]:x}) {{ m_p{it[1]:x}->release(); m_p{it[1]:x} = 0; }}'
+                    for it in items if it[0] in 'pn')
+        return s + ' ' if s else ''
     out = []
     prev = None
     for n, kind in enumerate(chain):
         name = f'{tag}_b{n}'
         base = f' : {prev}' if prev else ''
         body = []
-        if n == 0:
-            body.append(f'virtual ~{name}() {{}}' if kind == 'v' else 'virtual void hk_v();')
-            if mc is not None:
-                body.append('u16 m_memSizeAndFlags; short m_referenceCount;')
+        stmts = release(owned.get(n, []))
+        if stmts and kind != 'v':
+            return None
+        if kind == 'x':
+            body.append(f'virtual ~{name}();')
+        elif n == 0:
+            body.append(f'virtual ~{name}() {{{stmts}}}' if kind == 'v' else 'virtual void hk_v();')
         elif kind == 'v':
-            body.append(f'virtual ~{name}() {{}}')
+            body.append(f'virtual ~{name}() {{{stmts}}}')
+        if mc is not None and n == mem:
+            body.append('u16 m_memSizeAndFlags; short m_referenceCount;')
+        own = members(owned.get(n, []))
+        if own is None:
+            return None
+        body += own
         out.append(f'struct {name}{base} {{ {" ".join(body)} }};')
         prev = name
     if not prev:
         return None
-    pos = 8 if mc is not None else 4
-    members = []
-    for k, (off, size, cl) in enumerate(reversed(arrays)):            # declared first, freed last
-        if off < pos:
-            return None
-        if off > pos:
-            members.append(f'char pad{k}[{off - pos}];')
-        members.append(f'hk_array<hk_e{size}, {cl}> m_a{k};')
-        pos = off + 12
+    own = members(levels[0])
+    if own is None:
+        return None
     delete = ''
     if mc is not None:
         delete = (f'void operator delete(void* p) {{ hk_tm->deallocateChunk(p, '
-                  f'static_cast<{tag}_b0*>(p)->m_memSizeAndFlags, {mc}); }} ')
-    out.append(f'struct {tag} : {prev} {{ {delete}virtual ~{tag}(); {" ".join(members)} }};')
-    out.append(f'{tag}::~{tag}() {{}}')
-    sym = f'._ZN{len(tag)}{tag}D{"0" if mc is not None else "2"}Ev'
-    return '\n'.join(out) + '\n', sym, {size for _, size, _ in arrays}
+                  f'static_cast<{tag}_b{mem}*>(p)->m_memSizeAndFlags, {mc}); }} ')
+    out.append(f'struct {tag} : {prev} {{ {delete}virtual ~{tag}(); {" ".join(own)} }};')
+    out.append(f'{tag}::~{tag}() {{{release(levels[0])}}}')
+    sym = f'._ZN{len(tag)}{tag}D{"0" if mc is not None or gdel else "2"}Ev'
+    return '\n'.join(pre + out) + '\n', sym, {it[2] for lv in levels for it in lv if it[0] == 'a'}
 
 
 def dtor_file(header, bodies, sizes):
     lines = list(header) + ['#include "wkc2.h"', '',
                             'struct hk_thread_memory { void deallocateChunk(void*, int, int) throw(); };',
                             'extern __thread hk_thread_memory* hk_tm;',
+                            'struct hk_ref { void release() throw(); };',
+                            'struct hk_holder { hk_ref* p; ~hk_holder() { p->release(); } };',
                             'template<class T, int C> struct hk_array {',
                             '    T* m_data;', '    int m_size;', '    int m_capacityAndFlags;',
                             '    ~hk_array() {',
@@ -225,8 +321,9 @@ def dtor_file(header, bodies, sizes):
     return '\n'.join(lines) + '\n'
 
 
-CHAINS = [c for n in range(1, 5) for c in (''.join(x) for x in __import__('itertools').product('vi', repeat=n))
+CHAINS = [c for n in range(1, 6) for c in (''.join(x) for x in __import__('itertools').product('vi', repeat=n))
           if c[0] == 'v']
+CHAINS += ['x' + ''.join(x) for n in range(0, 4) for x in __import__('itertools').product('vi', repeat=n)]
 
 
 def main():
@@ -257,8 +354,8 @@ def main():
         if not HAVOK[0] <= address < HAVOK[1] or address in matched or size > MAX_BYTES:
             continue
         words = struct.unpack(f'>{size // 4}I', orig.read(address, size))
-        if not has_capacity_mask(words):
-            continue
+        if not any(w >> 26 == 36 and w & 0xFFFF == 0 for w in words):
+            continue                                                  # no store at offset 0 (a vtable)
         try:
             result = lift.lift(address, words, arity)
         except Exception:
@@ -269,12 +366,12 @@ def main():
         if shape is None:
             continue
         unit = unit_of(address)
-        for chain in CHAINS:
-            src = dtor_source(address, shape, chain)
+        for chain, mem in ((c, m) for c in CHAINS for m in range(len(c) if shape[1] is not None else 1)):
+            src = dtor_source(address, shape, chain, mem)
             if src is None:
                 continue
             body, sym, sizes = src
-            name = f'd{address:08x}_{chain}'
+            name = f'd{address:08x}_{chain}_{mem}'
             texts[name] = dtor_file([], [body], sizes)
             dinfo[name] = (address, unit, body, sym, sizes)
     for address, size in sorted(functions.items()):
