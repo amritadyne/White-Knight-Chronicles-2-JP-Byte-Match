@@ -158,6 +158,15 @@ MI_VT0 = re.compile(r'    a0->f_0 = \(void\*\)\(\(&g_\w+\)\);\n')
 MI_BASE = re.compile(r'    (?:a0->f_([0-9a-f]+)|\(\(void\*\*\)\(&a0->f_([0-9a-f]+)\)\)\[0\]) = \(void\*\)\(g_\w+\);\n')
 
 
+EARLY = re.compile(
+    r'    a0->f_0 = \(void\*\)\(g_\w+\);\n'
+    r'    if \(\(int\)\(a0->f_4\) == \(int\)\(0\)\) \{\n((?:        a0->f_0 = \(void\*\)\(g_\w+\);\n)+)'
+    r'(        (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(u32\)\(\(&tls_\w+\)->f_0\), \(void\*\)\(a0\), \(u16\)\(a0->f_4\), \(int\)\(\d+\)\);\n)?'
+    r'        return;\n    \}\n'
+    r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(u32\)\(\(&tls_\w+\)->f_0\), \((?:u32|void\*)\)\(a0->f_([0-9a-f]+)\), '
+    r'\((?:int|u16)\)\(\(int\)a0->f_([0-9a-f]+)\), \(int\)\((\d+)\)\);\n((?:    a0->f_0 = \(void\*\)\(g_\w+\);\n)+)')
+
+
 def _items(rest, last):
     """The members one level destroys (see dtor_shape): (items, rest, last
     offset), items None for a shape not read."""
@@ -236,6 +245,19 @@ def dtor_shape(code):
     if not m:
         return None
     rest = code[m.end():]
+    e = EARLY.match(rest)                    # if (m_memSizeAndFlags) free a buffer (GCC duplicated the tail)
+    if e:
+        n = e.group(6).count('\n')
+        if e.group(1).count('\n') != n:
+            return None
+        p, s = int(e.group(3), 16), int(e.group(4), 16)
+        if p < 8 or s < 8 or p == s:
+            return None
+        levels = [[('c', p, s, int(e.group(5))), ('cn', s)]] + [[] for _ in range(n)]
+        t = _tail(rest[e.end():], levels)
+        if t is None or (t[0] is None) != (e.group(2) is None) or t[1]:
+            return None
+        return levels, t[0], False, {}
     if MI_VT.match(rest):
         second = []
         prim = False
@@ -304,7 +326,8 @@ def dtor_source(address, shape, chain, mem=0, lf=0):
     if chain[0] == 'x' and not ext or gdel and mc is not None or len(levels) - 1 > len(chain) - (chain[0] == 'x'):
         return None
     owned = {len(chain) - k: arr for k, arr in enumerate(levels[1:], 1)}   # chain index -> members
-    pos = 8 if mc is not None else 4
+    sized = mc is not None or any(it[0] == 'c' for lv in levels for it in lv)   # m_memSizeAndFlags present
+    pos = 8 if sized else 4
     k = 0
     pre = []
     ordered = sorted((it for lv in levels for it in lv if it[0] != 'l'), key=lambda it: it[1])
@@ -329,6 +352,12 @@ def dtor_source(address, shape, chain, mem=0, lf=0):
             elif it[0] in 'pn':
                 out.append(f'hk_ref* m_p{off:x};')
                 pos = off + 4
+            elif it[0] == 'c':
+                out.append(f'void* m_c{off:x};')
+                pos = off + 4
+            elif it[0] == 'cn':
+                out.append(f'int m_n{off:x};')
+                pos = off + 4
             elif it[0] == 'u':
                 out.append(f'hk_holder m_u{off:x};')
                 pos = off + 4
@@ -347,7 +376,8 @@ def dtor_source(address, shape, chain, mem=0, lf=0):
                 return f' if (m_p{o}) m_p{o}->release();'
             if it[0] == 'n':
                 return f' if (m_p{o}) {{ m_p{o}->release(); m_p{o} = 0; }}'
-        s = ''.join(one(it) for it in items if it[0] in 'pn')
+            return f' if (m_memSizeAndFlags) hk_tm->deallocateChunk(m_c{o}, m_n{it[2]:x}, {it[3]});'
+        s = ''.join(one(it) for it in items if it[0] in ('p', 'n', 'c'))
         return s + ' ' if s else ''
     out = []
     prev = None
@@ -372,7 +402,7 @@ def dtor_source(address, shape, chain, mem=0, lf=0):
             body.append(f'virtual ~{name}() {{{stmts}}}' if kind == 'v' else 'virtual void hk_v();')
         elif kind == 'v':
             body.append(f'virtual ~{name}() {{{stmts}}}')
-        if mc is not None and n == mem:
+        if sized and n == mem:
             body.append('u16 m_memSizeAndFlags; short m_referenceCount;')
         own = members(owned.get(n, []))
         if own is None:
@@ -490,7 +520,8 @@ def main():
             continue
         unit = unit_of(address)
         loops = any(it[0] == 'l' for lv in shape[0] for it in lv)
-        for chain, mem, lf in ((c, m, f) for c in CHAINS for m in range(len(c) if shape[1] is not None else 1)
+        sized = shape[1] is not None or any(it[0] == 'c' for lv in shape[0] for it in lv)
+        for chain, mem, lf in ((c, m, f) for c in CHAINS for m in range(len(c) if sized else 1)
                                for f in range(2 if loops else 1)):
             src = dtor_source(address, shape, chain, mem, lf)
             if src is None:
