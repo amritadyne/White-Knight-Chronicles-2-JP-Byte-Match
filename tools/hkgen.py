@@ -139,11 +139,18 @@ def _elem_size(text):
     return None
 
 
+MEMBER_DTOR = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(void\*\)\(\(&a0->f_([0-9a-f]+)\)\)\);\n')
+BASE_DTOR = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\((?:void\*|u32)\)\(a0\)\);\n')
+
+
 def dtor_shape(code):
-    """(levels [[(offset, element size, class)] per vtable store, most
-    derived first], operator delete's memory class or None) of a lifted
-    destructor: each level's vtable stored and its hkArray members freed,
-    maybe Havok's inline operator delete; None for another shape."""
+    """(levels, operator delete's memory class or None, external base) of
+    a lifted destructor: per vtable store (most derived first) the members
+    that level destroys, offsets falling: ('a', offset, element size,
+    class) an hkArray freed, ('o', offset) a member object's out-of-line
+    destructor; then maybe a call on this (the destructor of a base
+    defined elsewhere) and Havok's inline operator delete. None for
+    another shape."""
     m = re.match(r'^void fn_[0-9a-f]{8}\(unk_\w+_a0\* a0\) \{\n(?:    int t\d+;\n)*', code)
     if not m:
         return None
@@ -152,53 +159,77 @@ def dtor_shape(code):
     last = None
     while VT.match(rest):
         rest = rest[VT.match(rest).end():]
-        arrays = []
+        items = []
         while True:
             a = ARRAY_FREE.match(rest)
-            if not a:
-                break
-            off = _cap_offset(a.group(1))
-            size = _elem_size(a.group(3))
-            if off is None or size is None or not off or last is not None and off >= last:
+            if a:
+                off = _cap_offset(a.group(1))
+                size = _elem_size(a.group(3))
+                if off is None or size is None:
+                    return None
+                item = ('a', off, size, int(a.group(4)))
+            else:
+                a = MEMBER_DTOR.match(rest)
+                if not a:
+                    break
+                off = int(a.group(1), 16)
+                item = ('o', off)
+            if not off or last is not None and off >= last:
                 return None
-            arrays.append((off, size, int(a.group(4))))
+            items.append(item)
             last = off
             rest = rest[a.end():]
-        levels.append(arrays)
+        levels.append(items)
+    ext = False
+    b = BASE_DTOR.match(rest)
+    if b and levels:
+        ext = True
+        rest = rest[b.end():]
     mc = None
     d = DEL.match(rest)
     if d:
         mc = int(d.group(1))
         rest = rest[d.end():]
-    if rest != '}' or not levels or not any(levels) and mc is None:
+    if rest != '}' or not levels or not any(levels) and mc is None and not ext:
         return None
-    return levels, mc
+    return levels, mc, ext
 
 
 def dtor_source(address, shape, chain, mem=0):
     """C++ for a destructor shape: chain is the kinds of the base levels
-    from the root ('v' an inline virtual destructor, 'i' implicit); the
-    shape's levels after the first go to the chain's last levels; mem is
-    the level holding hkReferencedObject's m_memSizeAndFlags (operator
-    delete's size)."""
-    levels, mc = shape
+    from the root ('v' an inline virtual destructor, 'i' implicit, 'x' an
+    out-of-line one defined elsewhere, root only); the shape's levels
+    after the first go to the chain's last levels; mem is the level
+    holding hkReferencedObject's m_memSizeAndFlags (operator delete's
+    size)."""
+    levels, mc, ext = shape
     tag = f'hkd_{address:08x}'
-    if len(levels) - 1 > len(chain):
+    if (chain[0] == 'x') != ext or len(levels) - 1 > len(chain) - ext:
         return None
-    owned = {len(chain) - k: arr for k, arr in enumerate(levels[1:], 1)}   # chain index -> arrays
-    owned[len(chain)] = levels[0]
+    owned = {len(chain) - k: arr for k, arr in enumerate(levels[1:], 1)}   # chain index -> members
     pos = 8 if mc is not None else 4
     k = 0
-    def members(arrays):
+    pre = []
+    ordered = sorted((it for lv in levels for it in lv), key=lambda it: it[1])
+    following = {it[1]: (ordered[i + 1][1] if i + 1 < len(ordered) else None) for i, it in enumerate(ordered)}
+    def members(items):
         nonlocal pos, k
         out = []
-        for off, size, cl in reversed(arrays):                          # declared first, freed last
+        for it in reversed(items):                                  # declared first, destroyed last
+            off = it[1]
             if off < pos:
                 return None
             if off > pos:
                 out.append(f'char pad{k}[{off - pos}];')
-            out.append(f'hk_array<hk_e{size}, {cl}> m_a{k};')
-            pos = off + 12
+            if it[0] == 'a':
+                out.append(f'hk_array<hk_e{it[2]}, {it[3]}> m_a{k};')
+                pos = off + 12
+            else:
+                nxt = following[off]
+                n = max(1, (nxt - off) if nxt is not None else 4)
+                pre.append(f'struct {tag}_m{k} {{ ~{tag}_m{k}() throw(); char b[{n}]; }};')
+                out.append(f'{tag}_m{k} m_o{k};')
+                pos = off + n
             k += 1
         return out
     out = []
@@ -207,7 +238,9 @@ def dtor_source(address, shape, chain, mem=0):
         name = f'{tag}_b{n}'
         base = f' : {prev}' if prev else ''
         body = []
-        if n == 0:
+        if kind == 'x':
+            body.append(f'virtual ~{name}();')
+        elif n == 0:
             body.append(f'virtual ~{name}() {{}}' if kind == 'v' else 'virtual void hk_v();')
         elif kind == 'v':
             body.append(f'virtual ~{name}() {{}}')
@@ -231,7 +264,7 @@ def dtor_source(address, shape, chain, mem=0):
     out.append(f'struct {tag} : {prev} {{ {delete}virtual ~{tag}(); {" ".join(own)} }};')
     out.append(f'{tag}::~{tag}() {{}}')
     sym = f'._ZN{len(tag)}{tag}D{"0" if mc is not None else "2"}Ev'
-    return '\n'.join(out) + '\n', sym, {size for arr in levels for _, size, _ in arr}
+    return '\n'.join(pre + out) + '\n', sym, {it[2] for lv in levels for it in lv if it[0] == 'a'}
 
 
 def dtor_file(header, bodies, sizes):
@@ -251,6 +284,7 @@ def dtor_file(header, bodies, sizes):
 
 CHAINS = [c for n in range(1, 6) for c in (''.join(x) for x in __import__('itertools').product('vi', repeat=n))
           if c[0] == 'v']
+CHAINS += ['x' + ''.join(x) for n in range(0, 4) for x in __import__('itertools').product('vi', repeat=n)]
 
 
 def main():
