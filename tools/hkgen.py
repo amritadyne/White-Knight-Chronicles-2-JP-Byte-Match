@@ -170,7 +170,7 @@ def dtor_shape(code):
     if d:
         mc = int(d.group(1))
         rest = rest[d.end():]
-    if rest != '}' or not any(levels):
+    if rest != '}' or not levels or not any(levels) and mc is None:
         return None
     return levels, mc
 
@@ -281,8 +281,8 @@ def main():
         if not HAVOK[0] <= address < HAVOK[1] or address in matched or size > MAX_BYTES:
             continue
         words = struct.unpack(f'>{size // 4}I', orig.read(address, size))
-        if not has_capacity_mask(words):
-            continue
+        if not has_capacity_mask(words) and not any(w >> 26 == 15 and (w >> 16) & 31 == 13 for w in words):
+            continue                                                  # no hkArray, no thread memory
         try:
             result = lift.lift(address, words, arity)
         except Exception:
