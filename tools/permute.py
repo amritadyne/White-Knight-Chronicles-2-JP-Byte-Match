@@ -3822,11 +3822,126 @@ def member_helpers(code):
     return res
 
 
+HK_SIZE = {'u32': 4, 'int': 4, 'void*': 4, 'float': 4, 'u16': 2, 'short': 2, 'u64': 8, 'double': 8, 'vec': 16, 'u8': 1}
+
+
+def _hk_array(size, cap):
+    """(pointer text, data text) of the hkArray whose m_size and
+    m_capacityAndFlags the lifter wrote as size and cap, or None."""
+    m = re.fullmatch(r'\(\(u32\*\)(.+)\)\[1\]', size)
+    if m and cap == f'((u32*){m.group(1)})[2]':
+        return m.group(1), f'((u32*){m.group(1)})[0]'
+    m = re.fullmatch(r'FIELD\(u32, (.+), (\d+)\)', size)
+    if m and int(m.group(2)) >= 4 and cap == f'FIELD(u32, {m.group(1)}, {int(m.group(2)) + 4})':
+        off = int(m.group(2)) - 4
+        return (f'((char*)({m.group(1)}) + {off})' if off else f'({m.group(1)})'), f'FIELD(u32, {m.group(1)}, {off})'
+    m = re.fullmatch(r'(\w+)->f_([0-9a-f]+)', size)
+    if m and int(m.group(2), 16) >= 4 and cap == f'{m.group(1)}->f_{int(m.group(2), 16) + 4:x}':
+        off = int(m.group(2), 16) - 4
+        return (f'((char*)({m.group(1)}) + {off})' if off else f'({m.group(1)})'), \
+            f'FIELD(u32, {m.group(1)}, {off})|{m.group(1)}->f_{off:x}'
+    return None
+
+
+def hk_pushes(code):
+    """[(extra decls, code)]: Havok's hkArray<T>::pushBack inlined, which
+    the lifter writes as two copies of the rest of the block, one after the
+    capacity test and one after the _reserveMore call (with the call's
+    leftover r3 as a result):
+        if (A[1] != (A[2] & 0x3fffffff)) { A.data[A[1]] = v; A[1]++; rest }
+        t = fn_R(A, sizeof(T)); A.data[A[1]] = v; A[1]++; rest'
+    becomes `((hkarr_k*)(A))->pushBack(v); rest` with the method on a small
+    hkArray struct (fn_00e6d640: `if (a1) { a1->addReference();
+    m_array.pushBack(a1); }`). The array's members as the lifter writes
+    them: ((u32*)A)[1], FIELD(u32, B, N), p->f_N. The pushes one by one,
+    the first k together; the caller also tries the function void."""
+    head = re.compile(r'^(\s+)if \(\(int\)\((.+)\) != \(int\)\(\(u32\)\((.+)\) & 0x3fffffff\)\) \{$')
+    def one(lines, k):
+        for i, l in enumerate(lines):
+            m = head.match(l)
+            if not m:
+                continue
+            ind, size, cap = m.groups()
+            arr = _hk_array(size, cap)
+            if arr is None:
+                continue
+            ptr, datas = arr
+            j = next((x for x in range(i + 1, len(lines)) if lines[x] == ind + '}'), None)
+            if j is None or j + 1 >= len(lines):
+                continue
+            c = None
+            for x in (j + 1, j + 2):
+                if x < len(lines):
+                    c = re.fullmatch(rf'{ind}(?:t\d+ = )?(fn_[0-9a-f]{{8}}(?:_\d+)?)\(\(void\*\)\((.+)\), \(int\)\((\d+)\)\);', lines[x])
+                    if c:
+                        break
+            if not c:
+                continue
+            sz = int(c.group(3))
+            body = lines[i + 1:j]
+            datas_ = datas.split('|')
+            def mentions(t, names):
+                return any(n in t for n in names)
+            # Temporaries computed from the array's members, the element
+            # store and the size increment: the push, in whatever order the
+            # scheduler left them; the other statements are the rest.
+            temps, drop = [], set()
+            for x, b in enumerate(body):
+                t = re.fullmatch(rf'{ind}    (v\d+) = (.*);', b)
+                if t and mentions(t.group(2), [size] + datas_ + temps):
+                    temps.append(t.group(1))
+                    drop.add(x)
+            st = [(x, re.fullmatch(rf'{ind}    FIELD\(([\w ]+\*?), (.+), 0\) = (.*);', b)) for x, b in enumerate(body)]
+            st = [(x, m_) for x, m_ in st if m_ and mentions(m_.group(2), [size] + temps)]
+            inc = [x for x, b in enumerate(body) if b == f'{ind}    {size} = (u32)({size} + 1);'
+                   or any(b == f'{ind}    {size} = (u32)({t});' for t in temps)]
+            if len(st) != 1 or len(inc) != 1:
+                continue
+            x, sm = st[0]
+            ty, rhs = sm.group(1), sm.group(3)
+            cm = re.fullmatch(rf'\({re.escape(ty)}\)\((.*)\)', rhs)
+            val = cm.group(1) if cm else rhs
+            if HK_SIZE.get(ty) != sz or mentions(val, [size] + temps):
+                continue
+            drop |= {x, inc[0]}
+            keep = [b for y, b in enumerate(body) if y not in drop]
+            if any(re.search(rf'\b{t}\b', b) for t in temps for b in keep):
+                continue
+            first = min(drop)
+            rest = [b[4:] for b in keep]
+            pre = [b[4:] for y, b in enumerate(body) if y not in drop and y < first]
+            rest = rest[len(pre):]
+            end = next((z for z in range(j + 1, len(lines)) if len(lines[z]) - len(lines[z].lstrip()) < len(ind)), len(lines))
+            tag = f'hkarr_{fname}_{k}'                     # one per function: a src/perm file holds several
+            decl = (f'struct {tag} {{\n    {ty}* m_data;\n    int m_size;\n    int m_capacityAndFlags;\n'
+                    f'    void pushBack({ty} e) {{\n        if (m_size == (m_capacityAndFlags & 0x3fffffff))\n'
+                    f'            {c.group(1)}((void*)this, {sz});\n        m_data[m_size++] = e;\n    }}\n}};')
+            new = lines[:i] + pre + [f'{ind}(({tag}*){ptr})->pushBack(({ty})({val}));'] + rest + lines[end:]
+            return decl, new
+        return None
+    fm = re.search(r'\bfn_([0-9a-f]{8})\(', code.split('\n')[0])
+    fname = fm.group(1) if fm else 'x'
+    out, cur, extra, k = [], code.split('\n'), [], 0
+    while k < 8:
+        r = one(cur, k)
+        if r is None:
+            break
+        extra.append(r[0])
+        cur = r[1]
+        k += 1
+        out.append((list(extra), '\n'.join(cur)))
+    return out[-1:] + out[:-1] if out else []
+
+
 def only_forms(decls, code, calls, address):
     """The forms named in WKC2_PERM_ONLY, as _forms makes them."""
     forms = []
     if 'hoist_args' in ONLY:
         forms += [(decls, v, calls) for v in hoist_args(code)]
+    if 'hk_pushes' in ONLY:
+        for extra, v in hk_pushes(code):
+            vv = voided(v)
+            forms += [(decls + extra, x, calls) for x in dict.fromkeys([v] + ([vv] if vv else []) + reorders(v)[:4])]
     if 'float_zeros' in ONLY:
         for fdecls in float_zeros(decls, code):
             forms += [(fdecls, v, calls) for v in [code] + reorders(code)[:24]]
@@ -3978,6 +4093,10 @@ def _forms(item):
     if ONLY:
         return address, calls, only_forms(decls, code, calls, address)
     forms = [(decls, v, calls) for v in (cheap_variants(code) if big else variants(code))]
+    # Havok hkArray pushBacks as an inline method (hk_pushes), also void.
+    for extra, v in hk_pushes(code):
+        vv = voided(v)
+        forms += [(decls + extra, x, calls) for x in dict.fromkeys([v] + ([vv] if vv else []) + reorders(v)[:4])]
     # Results nothing reads dropped and their callees void (unread_results),
     # with the plain order and a few others.
     passed = passed_results(code, calls)
