@@ -3427,7 +3427,13 @@ class Lifter:
         self._guard = self.guard_stores()
         decls = structs + [f'extern {self.tag(("g", d))} {n};' if ('g', d) in self.layouts else f'extern char {n}[];'
                            for d, n in self.globals.items()]
-        decls += [f'__thread {self.tag(("t", d))} {n};' if ('t', d) in self.layouts else f'__thread char {n}[4];'
+        # A thread pointer address kept in a callee-saved register (addis
+        # r14-r31,r13) is an extern __thread variable: GCC holds its GOT
+        # load across calls, and the linker relaxes that to the addis. A
+        # variable defined in the file has its addis recomputed each time.
+        ext = 'extern ' if any(w >> 26 == 15 and (w >> 16) & 31 == 13 and (w >> 21) & 31 >= 14
+                               for w in self.words) else ''
+        decls += [f'{ext}__thread {self.tag(("t", d))} {n};' if ('t', d) in self.layouts else f'{ext}__thread char {n}[4];'
                   for d, n in self.tls.items()]
         for target in self.noreturn:                       # redeclared so GCC knows before the call
             rtype, types, local = callees[target]
@@ -5077,7 +5083,7 @@ def main():
                 m = re.match(r'\S.*?\bfn_([0-9a-f]{8})\(', line)
                 if m and not line.rstrip().endswith(');'):
                     elsewhere.add(int(m.group(1), 16))
-    for extra in ('symbols_cls.txt',):                           # functions matched as C++ classes
+    for extra in ('symbols_cls.txt', 'symbols_hk.txt'):                           # functions matched as C++ classes
         path = ROOT / 'config' / extra
         if path.exists():
             elsewhere |= {int(l.split()[0], 16) for l in path.read_text().splitlines() if l and not l.startswith('#')}
