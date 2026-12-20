@@ -47,6 +47,26 @@ tools.
     alignment cases (checked: one `nop` the original has before a loop,
     nothing else). `build/perm_tried.txt` was deleted (the next permute
     starts from scratch). +12 (27,460 -> 27,472), nothing lost.
+  - **End-pointer loops (Pike's idea), `permute.py` form `end_loops`.**
+    The lift writes `for (B; ; v += K) { body; if (E <= v) break; }`
+    behind a `B >= E` guard; the source was `for (v = a->e; v < a->e + N;
+    v++)` over a member array of K-byte records. The form declares
+    `struct ep_<addr>_<v> { char b[K]; }` and, when B and E share a base
+    and (E-B) % K == 0, `struct epo_<addr>_<v> { char pad[X]; ep e[N]; }`,
+    then writes the loop with an end pointer (`v < e`, `e > v`, `v != e`).
+    It matches only when the parameter itself is declared `epo*` (an
+    `int` or `char*` parameter plus a cast gives `clrldi` or swapped
+    `cmplw` operands); `!=` never matched. Measured on the examples
+    first: of 3,142 unmatched functions with a `cmplw`, 4 have the exact
+    shape and 31 any `if (E <= v) break` end test; only fn_00956528
+    matches (00956c58 stays at 47.83%, the stores in its body are in
+    another order: 32, 0, 4..28; 0012a710 7.95%; 00958550 assigns v in
+    the body). Restricted permute on the 31 then the cycle: **+1
+    (27,472 -> 27,473)**, nothing lost. The full `permute_all.sh` was not
+    run: the form pays for one function, and with `perm_tried.txt` reset
+    the next full run is the long one (about 11 minutes plus the cycle);
+    worth running once when the machine is free, since variants rejected
+    before the alignment tolerance may match now.
 <!-- moss-5 -->
 - Cloud session "Moss", 2026-12-20, fifth job (Warden: hkgen element
   loops, multiple inheritance, early returns). 27,434 -> **27,460** (+26

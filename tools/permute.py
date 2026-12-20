@@ -1034,6 +1034,96 @@ def index_loops(code):
 PW_STEP = re.compile(r'^( +)(v\d+) = \((int|u32|void\*)\)\(\(char\*\)\2 \+ (\d+)\);$')
 
 
+END_LOOP = re.compile(
+    r'(?P<ind> +)if \(\(u32\)\((?P<B>[^\n]+?)\) >= \(u32\)\((?P<E>[^\n]+?)\)\) \{\n(?P=ind)\} else \{\n'
+    r'(?P=ind)    (?P<v>v\d+) = \((?:int|u32|void\*)\)\((?P=B)\);\n'
+    r'(?P=ind)    for \(;;\) \{\n'
+    r'(?P<body>(?:(?P=ind)        [^\n]*\n)*?)'
+    r'(?P=ind)        (?P=v) = \((?:int|u32|void\*)\)\(\(char\*\)(?P=v) \+ (?P<K>\d+)\);\n'
+    r'(?P=ind)        if \(\(u32\)\((?P=E)\) <= \(u32\)\((?P=v)\)\) \{\n'
+    r'(?P=ind)            break;\n(?P=ind)        \}\n(?P=ind)    \}\n(?P=ind)\}\n')
+
+
+END_LOOP2 = re.compile(                         # the guard returns the start; after the loop, the walker
+    r'(?P<ind> +)if \(\(u32\)\((?P<B>[^\n]+?)\) >= \(u32\)\((?P<E>[^\n]+?)\)\) \{\n'
+    r'(?P=ind)    return \([\w*]+\)\((?P=B)\);\n(?P=ind)\}\n'
+    r'(?P=ind)(?P<v>v\d+) = \((?:int|u32|void\*)\)\((?P=B)\);\n'
+    r'(?P=ind)for \(;;\) \{\n'
+    r'(?P<body>(?:(?P=ind)    [^\n]*\n)*?)'
+    r'(?P=ind)    (?P=v) = \((?:int|u32|void\*)\)\(\(char\*\)(?P=v) \+ (?P<K>\d+)\);\n'
+    r'(?P=ind)    if \(\(u32\)\((?P=E)\) <= \(u32\)\((?P=v)\)\) \{\n'
+    r'(?P=ind)        break;\n(?P=ind)    \}\n(?P=ind)\}\n')
+
+
+def end_loops(code):
+    """[(new declarations, code)]: a search loop the lifter writes as
+    if (B >= E) {} else { v = B; for (;;) { ...; v += K; if (E <= v)
+    break; } } with B and E constants past one base, as a record pointer
+    walked to an end pointer: rec* e = ((epo*)(base))->e + N; for (v =
+    ((epo*)(base))->e; v < e; v++) { ... } (records of K bytes in a member
+    array). The end in a variable and the pointers' own comparison keep the
+    original's operand order (cmplw end,p); with the base a parameter
+    declared epo* (when nothing else reads it) the clrldi on each access
+    goes too (fn_00956528). Comparisons v < e, e > v, v != e."""
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', code)
+    if not m0:
+        return []
+    address = m0.group(1)
+    lines0 = code.split('\n')
+    pm = re.match(r'^.*?\bfn_[0-9a-f]{8}\((.*?)\)(?: throw\(\))? \{$', lines0[0])
+    params = {}
+    if pm:
+        params = {q.split()[-1].lstrip('*'): q for q in (x.strip() for x in pm.group(1).split(',')) if q}
+    def base_off(x):
+        x = _strip(x)
+        mm = re.fullmatch(r'&(\w+)->f_([0-9a-f]+)', x)
+        if mm:
+            return mm.group(1), int(mm.group(2), 16)
+        r, c = _split_const(x)
+        return _strip(re.sub(r'^\(char\*\)', '', r)), c
+    out = []
+    for m in list(END_LOOP.finditer(code)) + list(END_LOOP2.finditer(code)):
+        rb, xb = base_off(m.group('B'))
+        re_, xe = base_off(m.group('E'))
+        k = int(m.group('K'))
+        v, ind = m.group('v'), m.group('ind')
+        if re.search(rf'^ +{v} = ', m.group('body'), re.M) or re.search(rf'\b(?:continue)\b', m.group('body')):
+            continue
+        body = ''.join((l[4:] if m.re is END_LOOP else l) + '\n' for l in m.group('body').splitlines())
+        tag, otag = f'ep_{address}_{v}', f'epo_{address}_{v}'
+        if rb != re_ or xe <= xb or (xe - xb) % k:             # any end: plain record pointers
+            decls = [f'struct {tag} {{ char b[{k}]; }};']
+            for cmp in (f'{v} < e_{v}', f'e_{v} > {v}', f'{v} != e_{v}'):
+                new = (f'{ind}{{\n{ind}    {tag}* e_{v} = ({tag}*)({m.group("E")});\n'
+                       f'{ind}    for ({v} = ({tag}*)({m.group("B")}); {cmp}; {v}++) {{\n{body}{ind}    }}\n{ind}}}\n')
+                t2 = code[:m.start()] + new + code[m.end():]
+                t2 = re.sub(rf'^    (?:int|u32|void\*) {v};$', f'    {tag}* {v};', t2, count=1, flags=re.M)
+                out.append((decls, t2))
+            continue
+        n = (xe - xb) // k
+        base = rb
+        decls = [f'struct {tag} {{ char b[{k}]; }};',
+                 f'struct {otag} {{ {f"char pad[{xb}]; " if xb else ""}{tag} e[{n}]; }};']
+        for how in ('cast', 'param'):
+            start = f'(({otag}*)({base}))->e'
+            text = code
+            if how == 'param':
+                b = _strip(base)
+                rest = code[:m.start()] + code[m.end():]
+                if b not in params or re.search(rf'\b{b}\b', rest.split('\n', 1)[1]):
+                    continue
+                start = f'{b}->e'
+            for cmp in (f'{v} < e_{v}', f'e_{v} > {v}', f'{v} != e_{v}'):
+                new = (f'{ind}{{\n{ind}    {tag}* e_{v} = {start} + {n};\n'
+                       f'{ind}    for ({v} = {start}; {cmp}; {v}++) {{\n{body}{ind}    }}\n{ind}}}\n')
+                t2 = code[:m.start()] + new + code[m.end():]
+                t2 = re.sub(rf'^    (?:int|u32|void\*) {v};$', f'    {tag}* {v};', t2, count=1, flags=re.M)
+                if how == 'param':
+                    t2 = t2.replace(params[b], f'{otag}* {b}', 1)
+                out.append((decls, t2))
+    return out
+
+
 def pointer_walks(code):
     """[(new declarations, code)]: each int, u32 or void* variable set once
     before a loop and stepped once in it by a constant (v = (int)(X); ...
@@ -4319,6 +4409,9 @@ def only_forms(decls, code, calls, address):
     if 'member_bases' in ONLY:
         for extra, v in member_bases(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    if 'end_loops' in ONLY:
+        for extra, v in end_loops(code):
+            forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
     if 'pointer_walks' in ONLY:
         for extra, v in pointer_walks(code):
             forms += [(decls + extra, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
@@ -4453,6 +4546,9 @@ def _forms(item):
     # Accesses at a constant past a computed base through a member's address
     # taken first (member_bases), lifted and in offset order.
     for extra, v in member_bases(code):
+        forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # Search loops to an end pointer as record pointers (end_loops).
+    for extra, v in end_loops(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
     # Pointers stepped in a loop as walked record pointers (pointer_walks).
     for extra, v in pointer_walks(code):

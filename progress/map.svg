@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 10.872% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">27,472 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 10.873% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">27,473 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -8969,9 +8969,9 @@
 <rect x="618.09" y="132.72" width="11.97" height="6.97" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="618.09" y="139.02" width="11.97" height="0.67" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_00954168: 3.69% matched, 3.69% fuzzy, 9,420 bytes</title>
+<g><title>auto_00954168: 4.42% matched, 4.42% fuzzy, 9,420 bytes</title>
 <rect x="599.61" y="139.69" width="17.19" height="14.72" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="599.61" y="153.87" width="17.19" height="0.54" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="599.61" y="153.76" width="17.19" height="0.65" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_00956634: 5.34% matched, 5.34% fuzzy, 5,316 bytes</title>
 <rect x="616.80" y="139.69" width="13.26" height="10.77" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
