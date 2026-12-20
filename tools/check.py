@@ -86,7 +86,8 @@ def relax_tls(a, kind):
 
 
 def compare(ours, orig, masks):
-    """(fuzzy match percent, exact match) for one function."""
+    """(fuzzy match percent, exact match) for one function. Exact also
+    allows loop alignment padding (aligned_match) unless STRICT."""
     n_ours, n_orig = len(ours) // 4, len(orig) // 4
     same = 0
     for i in range(min(n_ours, n_orig)):
@@ -100,7 +101,100 @@ def compare(ours, orig, masks):
         elif a == NOP and b == TOC_RESTORE and masks.get(4 * i - 4, (0, None))[1] == 'call':
             same += 1
     total = max(n_ours, n_orig)
-    return (100.0 * same / total if total else 100.0), (same == total and n_ours == n_orig)
+    exact = same == total and n_ours == n_orig
+    if not exact and not STRICT and abs(n_ours - n_orig) <= 3 * 8 and aligned_match(ours, orig, masks):
+        return 100.0, True
+    return (100.0 * same / total if total else 100.0), exact
+
+
+# Loop alignment. GCC pads a loop head with nops to the alignment
+# boundary (16 bytes: up to 3 nops), and the padding depends on where the
+# function lies in its section, which the source does not decide: an
+# object of ours places the function elsewhere than the original link
+# did. aligned_match accepts nops present on one side only, at most 3 in a
+# row, each run directly before a loop head (the target of a backward
+# branch) on that side, every other instruction equal as in compare(), and
+# branches inside the function equal when their targets correspond.
+# python tools/check.py --strict (or WKC2_STRICT=1) turns it off.
+STRICT = os.environ.get('WKC2_STRICT') == '1'
+
+
+def _local_branch(w):
+    """The displacement in words of a relative branch without link that
+    stays in the function (b, bc), or None."""
+    op = w >> 26
+    if op == 18 and w & 3 == 0:
+        d = w & 0x3FFFFFC
+        return (d - 0x4000000 if d & 0x2000000 else d) // 4
+    if op == 16 and w & 3 == 0:
+        d = w & 0xFFFC
+        return (d - 0x10000 if d & 0x8000 else d) // 4
+    return None
+
+
+def _pads(words, masks=None):
+    """Indexes of nops that are loop alignment padding: runs of at most 3
+    directly before the target of a backward branch."""
+    heads = set()
+    for i, w in enumerate(words):
+        if masks is not None and 4 * i in masks:
+            continue
+        d = _local_branch(w)
+        if d is not None and d <= 0 and 0 <= i + d < len(words):
+            heads.add(i + d)
+    out = set()
+    for h in heads:
+        run = []
+        j = h - 1
+        while j >= 0 and words[j] == NOP and len(run) < 3:
+            run.append(j)
+            j -= 1
+        out.update(run)
+    return out
+
+
+def aligned_match(ours, orig, masks):
+    a = [int.from_bytes(ours[i:i + 4], 'big') for i in range(0, len(ours) - 3, 4)]
+    b = [int.from_bytes(orig[i:i + 4], 'big') for i in range(0, len(orig) - 3, 4)]
+    pa, pb = _pads(a, masks), _pads(b)
+    if not pa and not pb:
+        return False
+    # Pair the instructions, skipping padding on one side where the other
+    # side's instruction differs.
+    pairs, i, j = [], 0, 0
+    while i < len(a) or j < len(b):
+        if i < len(a) and j < len(b):
+            x = a[i]
+            mask, kind = masks.get(4 * i, (0, None))
+            if kind in ('tls_got', 'tls_use'):
+                x = relax_tls(x, kind)
+            if (x & ~mask) == (b[j] & ~mask) or (_local_branch(x) is not None and _local_branch(b[j]) is not None
+                                                 and x >> 26 == b[j] >> 26 and (x >> 16 if x >> 26 == 16 else 0) == (b[j] >> 16 if b[j] >> 26 == 16 else 0)
+                                                 and i not in pa and j not in pb) \
+                    or x == NOP and b[j] == TOC_RESTORE and masks.get(4 * i - 4, (0, None))[1] == 'call':
+                pairs.append((i, j))
+                i += 1
+                j += 1
+                continue
+        if j < len(b) and j in pb and (i >= len(a) or a[i] != NOP):
+            j += 1
+        elif i < len(a) and i in pa and (j >= len(b) or b[j] != NOP):
+            i += 1
+        else:
+            return False
+    ia = {x: y for x, y in pairs}
+    def where(m, k, n):                                  # a padding nop's place: the head after it
+        while k < n and k not in m:
+            k += 1
+        return m.get(k, n if k == n else None)
+    for x, y in pairs:
+        da = _local_branch(a[x])
+        if da is None or 4 * x in masks:
+            continue
+        db = _local_branch(b[y])
+        if db is None or where(ia, x + da, len(a)) != y + db:
+            return False
+    return True
 
 
 IMAGE = 'wkc2-cc'
@@ -362,6 +456,9 @@ def measures(items):
 
 def main():
     verbose = '-v' in sys.argv
+    if '--strict' in sys.argv:                       # exact bytes: no loop alignment padding allowed
+        global STRICT
+        STRICT = True
     compile_only = '--compile-only' in sys.argv
     functions, units, symbols = load_functions(), load_units(), load_symbols()
     orig = None if compile_only else Original()

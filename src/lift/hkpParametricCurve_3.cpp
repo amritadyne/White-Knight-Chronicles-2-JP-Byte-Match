@@ -4,6 +4,7 @@
 
 extern "C" {
 
+void fn_00c8dfb4(void*, void*, void*);
 
 float fn_00e57f28(void) {
     return (float)(0.0f);
@@ -15,6 +16,23 @@ struct unk_00e580dc_a0 {
 };
 float fn_00e580dc(unk_00e580dc_a0* a0) {
     return (float)((float)(int)(a0->f_24 + -1));
+}
+
+struct unk_00e58218_a0 {
+    char pad_0[32];
+    u8 f_20;
+};
+void fn_00e58218(unk_00e58218_a0* a0, void* a1) {
+    u32 v0;
+    int v12;
+    if ((int)(((u32*)(&a0->f_20))[1]) > (int)(0)) {
+        v0 = (u32)(((u32*)(&a0->f_20))[1]);
+        v12 = (int)(0);
+        do {
+            fn_00c8dfb4((void*)((int)((u32)(v12) << 4) + (int)(((u32*)(&a0->f_20))[0])), (void*)(a1), (void*)((int)((u32)(v12) << 4) + (int)(((u32*)(&a0->f_20))[0])));
+            v12 = (int)(v12 + 1);
+        } while ((int)(v0) != (int)(v12));
+    }
 }
 
 }

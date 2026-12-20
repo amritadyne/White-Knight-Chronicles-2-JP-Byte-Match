@@ -25,6 +25,28 @@ tools.
 
 ## Current state
 
+<!-- moss-6 -->
+- Cloud session "Moss", 2026-12-20, sixth job (Warden: loop alignment
+  tolerance, then Pike's end-pointer loops).
+  - **What counts as a match changed: loop alignment padding.**
+    `check.compare` (used by check.py, try.py, permute, randperm, classgen,
+    hkgen, port_usa) still compares instruction by instruction; when that
+    fails it tries `aligned_match`: the two functions may differ by
+    `nop`s present on one side only, **at most 3 in a row** (16-byte
+    alignment), each run **directly before a loop head** on its side (the
+    target of a backward `b`/`bc` in the function), and nothing else:
+    every other instruction must compare as before (masks, TLS
+    relaxation, TOC restore), and each branch inside the function must
+    reach the corresponding instruction (displacements crossing the
+    padding adjusted). GCC pads loop heads to the alignment boundary
+    relative to the function's place in its section, which the original
+    link fixed and our per-unit objects do not reproduce. Such a function
+    counts as MATCH (100%). **`python tools/check.py --strict`** (or
+    `WKC2_STRICT=1` for any tool) turns it off: exact bytes only. With it
+    27,460 match where 27,472 do without, the 12 being exactly the
+    alignment cases (checked: one `nop` the original has before a loop,
+    nothing else). `build/perm_tried.txt` was deleted (the next permute
+    starts from scratch). +12 (27,460 -> 27,472), nothing lost.
 <!-- moss-5 -->
 - Cloud session "Moss", 2026-12-20, fifth job (Warden: hkgen element
   loops, multiple inheritance, early returns). 27,434 -> **27,460** (+26

@@ -833,6 +833,8 @@
 00f00df8 ._ZN15unk_00f00df8_a0D2Ev
 00f24fb8 ._ZN15unk_00f24fb8_a0D2Ev
 00f277f0 ._ZN15unk_00f277f0_a0D0Ev
+00f2d858 ._ZN15unk_00f2d858_a0D0Ev
+00f2db10 ._ZN15unk_00f2db10_a0D0Ev
 00f2ddb4 ._ZN15unk_00f2ddb4_a0D0Ev
 00f3ccd8 ._ZN15unk_00f3ccd8_a0D0Ev
 00f44d70 ._ZN15unk_00f44d70_a0D2Ev

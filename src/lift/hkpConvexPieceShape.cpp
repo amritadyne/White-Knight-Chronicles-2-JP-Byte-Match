@@ -5,6 +5,32 @@
 extern "C" {
 
 
+struct unk_00ddbc98_a0 {
+    char pad_0[16];
+    float f_10;
+    char pad_14[4];
+    u32 f_18;
+    u32 f_1c;
+};
+void* fn_00ddbc98(unk_00ddbc98_a0* a0, void* a1) {
+    u32 v0;
+    void* v1;
+    int v3;
+    if ((int)(a0->f_1c) > (int)(0)) {
+        v0 = (u32)(a0->f_1c);
+        v1 = (void*)(a1);
+        v3 = (int)(0);
+        do {
+            FIELD(vec, v1, 0) = FIELD(vec, (int)((u32)(v3) << 4) + (int)(a0->f_18), 0);
+            FIELD(float, v1, 12) = a0->f_10;
+            v0 = (u32)(a0->f_1c);
+            v1 = (void*)((char*)v1 + 16);
+            v3 = (int)(v3 + 1);
+        } while ((int)(v0) > (int)(v3));
+    }
+    return (void*)(a1);
+}
+
 struct unk_00ddbe4c_a0 {
     char pad_0[40];
     u32 f_28;

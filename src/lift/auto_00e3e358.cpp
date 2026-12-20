@@ -8,6 +8,7 @@ int fn_00e3ac80(void*, void*);
 void fn_00e3ae60(int, int);
 void fn_00e3b438(void*);
 void fn_00e3b900(int, int);
+void fn_00e702b0(u32);
 
 struct unk_00e3f37c_a0 {
     char pad_0[64];
@@ -40,6 +41,44 @@ void fn_00e3f518(unk_00e3f518_a0* a0, void* a1) {
 void fn_00e3f568(int a0, int a1) {
     fn_00e3b900((int)(a0), (int)(a1));
     fn_00e3ae60((int)(a0), (int)(a1));
+}
+
+struct unk_00e3f5b8_a0 {
+    char pad_0[32];
+    u32 f_20;
+    char pad_24[4];
+    u8 f_28;
+    char pad_29[11];
+    u8 f_34;
+};
+void fn_00e3f5b8(unk_00e3f5b8_a0* a0) {
+    u32 v0;
+    int v12;
+    int v13;
+    u32 v17;
+    int v29;
+    int v30;
+    if ((int)(((u32*)(&a0->f_28))[1]) > (int)(0)) {
+        v0 = (u32)(((u32*)(&a0->f_28))[1]);
+        v12 = (int)(0);
+        v13 = (int)(((u32)(((u32*)(&a0->f_28))[1]) << 2) + -4);
+        do {
+            fn_00e702b0((u32)(FIELD(u32, (int)(v13) + (int)(((u32*)(&a0->f_28))[0]), 0)));
+            v12 = (int)(v12 + 1);
+            v13 = (int)(v13 + -4);
+        } while ((int)(v0) != (int)(v12));
+    }
+    if ((int)(((u32*)(&a0->f_34))[1]) > (int)(0)) {
+        v17 = (u32)(((u32*)(&a0->f_34))[1]);
+        v29 = (int)(0);
+        v30 = (int)(((u32)(((u32*)(&a0->f_34))[1]) << 2) + -4);
+        do {
+            fn_00e702b0((u32)(FIELD(u32, (int)(v30) + (int)(((u32*)(&a0->f_34))[0]), 0)));
+            v29 = (int)(v29 + 1);
+            v30 = (int)(v30 + -4);
+        } while ((int)(v17) != (int)(v29));
+    }
+    fn_00e702b0((u32)(a0->f_20));
 }
 
 }
