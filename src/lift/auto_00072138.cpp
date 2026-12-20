@@ -4,6 +4,10 @@
 
 extern "C" {
 
+void fn_00041c84(void*, void*);
+void fn_00042d9c(void*);
+void fn_00042dd8(void*, void*, int);
+void fn_000430e4(void*);
 static void __attribute__((noinline)) stub_00072618(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 
 void fn_00072690(int a0) {
@@ -12,6 +16,41 @@ void fn_00072690(int a0) {
 
 void fn_00072694(int a0) {
     stub_00072618((int)(a0));
+}
+
+struct unk_00072698_gm7858;
+struct unk_00072698_gm7858 {
+    u32 f_0;
+};
+extern char g_00072698_0[];
+extern unk_00072698_gm7858 g_00072698_1;
+int fn_00072698(int a0, void* a1, u32 a2) {
+    char l[3792] __attribute__((aligned(8)));
+    fn_000430e4((void*)((&l)));
+    fn_00041c84((void*)((&l)), (void*)(g_00072698_0));
+    fn_00042dd8((void*)((&l)), (void*)(a1), (int)((int)a2));
+    (&g_00072698_1)->f_0 = (u32)(a0);
+    fn_00042d9c((void*)((&l)));
+    (&g_00072698_1)->f_0 = (u32)(0);
+    return (int)(1);
+}
+
+struct unk_00072738_gm7858;
+struct unk_00072738_gm7858 {
+    char pad_0[4];
+    u32 f_4;
+};
+extern char g_00072738_0[];
+extern unk_00072738_gm7858 g_00072738_1;
+int fn_00072738(int a0, void* a1, u32 a2) {
+    char l[3792] __attribute__((aligned(8)));
+    fn_000430e4((void*)((&l)));
+    fn_00041c84((void*)((&l)), (void*)(g_00072738_0));
+    fn_00042dd8((void*)((&l)), (void*)(a1), (int)((int)a2));
+    (&g_00072738_1)->f_4 = (u32)(a0);
+    fn_00042d9c((void*)((&l)));
+    (&g_00072738_1)->f_4 = (u32)(0);
+    return (int)(1);
 }
 
 }

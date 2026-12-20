@@ -5,6 +5,10 @@
 extern "C" {
 
 float fn_00041b94(int);
+void fn_00041c84(void*, void*);
+void fn_00042d9c(void*);
+void fn_00042dd8(void*, void*, int);
+void fn_000430e4(void*);
 static int __attribute__((noinline)) stub_00526e08_2(int p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void* __attribute__((noinline)) stub_00526e08(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 
@@ -142,6 +146,22 @@ int fn_005271ac(int a0) {
     t0 = fn_00041b94((int)(a0));
     (&g_005271ac_0)->f_0->f_cf4 = t0 * 0.01745329238474369f;
     return (int)(1);
+}
+
+struct unk_005271e8_ga58;
+struct unk_005271e8_ga58 {
+    u32 f_0;
+};
+extern unk_005271e8_ga58 g_005271e8_0;
+extern char g_005271e8_1[];
+void fn_005271e8(int a0, void* a1, u32 a2) {
+    char l[3792] __attribute__((aligned(8)));
+    (&g_005271e8_0)->f_0 = (u32)(a0);
+    fn_000430e4((void*)((&l)));
+    fn_00041c84((void*)((&l)), (void*)(g_005271e8_1));
+    fn_00042dd8((void*)((&l)), (void*)(a1), (int)((int)a2));
+    fn_00042d9c((void*)((&l)));
+    (&g_005271e8_0)->f_0 = (u32)(0);
 }
 
 }

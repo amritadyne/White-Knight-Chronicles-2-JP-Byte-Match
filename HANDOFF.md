@@ -27,7 +27,8 @@ tools.
 
 - Cloud session "Wren", 2026-12-20, second job (Warden: member_ctors
   for other store types, the "lacks addi" group, the constructors below
-  10%). 27,035 -> **27,041** (+6, nothing lost). Measured with
+  10%). 27,035 -> **27,041** (+6, nothing lost); **27,105** merged with
+  main (27,099), nothing lost. Measured with
   `WKC2_PERM_ONLY=ctor_bitfields,member_ctors,ctor_floats` over 15,549
   unpruned near-misses, then classgen, lift_all, port_usa, check.
   - **`ctor_bitfields` (+4, default cycle):** the lift writes a one-field
@@ -1637,7 +1638,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **27,035 of 51,929 functions** (10.51% of code, 963 of 4,662
+- Matched: **27,105 of 51,929 functions** (10.59% of code, 966 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

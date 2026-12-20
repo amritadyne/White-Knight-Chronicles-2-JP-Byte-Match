@@ -8,7 +8,10 @@ int fn_00013fe8(u32, int, int);
 int fn_0001416c(u32, int);
 void fn_00015b60(u32, int, int);
 int fn_00015d18(u32);
+static void* __attribute__((noinline)) stub_000bbcf0(void* p0, void* p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_000bbd68(void* p0, int p1, int p2, int p3, int p4, int p5) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); return r; }
+static int __attribute__((noinline)) stub_000bbe98_2(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_000bbe98(void* p0, u8 p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 
 struct unk_000bbcf0_gm70d8;
 struct unk_000bbcf0_gm70d8_0;
@@ -36,6 +39,14 @@ void* fn_000bbcf0(int a0, int a1) {
     return (void*)(v1);
 }
 
+void* fn_000bbe48(void* a0, int a1, int a2, int a3, int a4, int a5) {
+    void* t1;
+    char l[592] __attribute__((aligned(8)));
+    stub_000bbd68((void*)((&l)), (int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5));
+    t1 = stub_000bbcf0((void*)(a0), (void*)((&l)));
+    return (void*)(t1);
+}
+
 struct unk_000bbe98_a0 {
     char pad_0[4];
     u8 f_4;
@@ -45,6 +56,31 @@ int fn_000bbe98(unk_000bbe98_a0* a0, int a1, int a2, int a3, int a4, int a5) {
     ((u32*)(&a0->f_4))[3] = (u32)(0);
     ((float*)(&a0->f_4))[2] = 0.20000000298023224f;
     return (int)(1);
+}
+
+struct unk_000bbee0_l;
+struct unk_000bbee0_l {
+    char pad_0[136];
+    u32 f_88;
+    char pad_end[452];
+};
+void* fn_000bbee0(void* a0, int a1) {
+    void* t1;
+    unk_000bbee0_l l;
+    stub_000bbe98((void*)((&l)), (u8)((u8)a1));
+    if ((int)(a1) != (int)(0)) {
+        l.f_88 = (u32)(3312);
+    }
+    t1 = stub_000bbcf0((void*)(a0), (void*)((&l)));
+    return (void*)(t1);
+}
+
+void* fn_000bbf50(void* a0) {
+    void* t1;
+    char l[592] __attribute__((aligned(8)));
+    stub_000bbe98_2((void*)((&l)));
+    t1 = stub_000bbcf0((void*)(a0), (void*)((&l)));
+    return (void*)(t1);
 }
 
 struct unk_000bbfa0_gm70d8;

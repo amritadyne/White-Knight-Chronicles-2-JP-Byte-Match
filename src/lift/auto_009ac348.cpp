@@ -5,6 +5,28 @@
 extern "C" {
 
 static void __attribute__((noinline)) stub_009ac700(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+void fn_00bcaa70(void*);
+void fn_00bcaa80(void*, void*);
+void fn_00bcaa90(void*, void*, int);
+void fn_00bcaaa0(void*);
+
+struct unk_009ac5f0_gm3780;
+struct unk_009ac5f0_gm3780 {
+    char pad_0[4];
+    u32 f_4;
+};
+extern unk_009ac5f0_gm3780 g_009ac5f0_0;
+extern char g_009ac5f0_1[];
+int fn_009ac5f0(int a0, void* a1, u32 a2) {
+    char l[3792] __attribute__((aligned(8)));
+    (&g_009ac5f0_0)->f_4 = (u32)(a0);
+    fn_00bcaa70((void*)((&l)));
+    fn_00bcaa80((void*)((&l)), (void*)(g_009ac5f0_1));
+    fn_00bcaa90((void*)((&l)), (void*)(a1), (int)((int)a2));
+    fn_00bcaaa0((void*)((&l)));
+    (&g_009ac5f0_0)->f_4 = (u32)(0);
+    return (int)(1);
+}
 
 void fn_009ac820(int a0) {
     stub_009ac700((int)(a0));

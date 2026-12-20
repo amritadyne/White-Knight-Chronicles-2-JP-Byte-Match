@@ -8,12 +8,29 @@ void fn_00572c18(void*);
 void fn_00572d0c(void*);
 void fn_00572d8c(void*);
 void fn_00572dcc(void*);
+static void __attribute__((noinline)) stub_00593a18(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_00593b18(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_00593f74(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_005943d8(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_005949b8(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_00595170(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_0059a008(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 void fn_00bc2ee0(int, void*, int);
 void fn_00bc2f30(void*, int, u32);
 void fn_00c2ea7c(void*);
 void fn_01056574(void*);
+
+void fn_00595adc(int a0) {
+    char l[464] __attribute__((aligned(8)));
+    stub_00595170((void*)((&l)), (int)(a0));
+    fn_00bc2ee0((int)(a0), (void*)((&l)), (int)(464));
+}
+
+void fn_00595ca8(int a0) {
+    char l[224] __attribute__((aligned(8)));
+    stub_005949b8((void*)((&l)), (int)(a0));
+    fn_00bc2ee0((int)(a0), (void*)((&l)), (int)(224));
+}
 
 struct unk_00595f9c_l;
 struct unk_00595f9c_l {
@@ -25,6 +42,24 @@ void fn_00595f9c(int a0) {
     l.f_50 = (u32)(0);
     stub_005943d8((void*)((&l)), (int)(a0));
     fn_00bc2ee0((int)(a0), (void*)((&l)), (int)(84));
+}
+
+void fn_0059614c(int a0) {
+    char l[208] __attribute__((aligned(8)));
+    stub_00593f74((void*)((&l)), (int)(a0));
+    fn_00bc2ee0((int)(a0), (void*)((&l)), (int)(204));
+}
+
+void fn_00596408(int a0) {
+    char l[112] __attribute__((aligned(8)));
+    stub_00593b18((void*)((&l)), (int)(a0));
+    fn_00bc2ee0((int)(a0), (void*)((&l)), (int)(104));
+}
+
+void fn_00596460(int a0) {
+    char l[128] __attribute__((aligned(8)));
+    stub_00593a18((void*)((&l)), (int)(a0));
+    fn_00bc2ee0((int)(a0), (void*)((&l)), (int)(124));
 }
 
 struct unk_005964b8_a0 {
