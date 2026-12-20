@@ -239,6 +239,69 @@ def with_members(decls, code, cls, calls):
     return out, '\n'.join([new_head] + rest + ['}']), calls
 
 
+def with_helpers(decls, code, cls, lifted=False):
+    """The constructor with sub-objects written word by word (the lift's
+    ((T*)(&this->f_N))[i] = v) as members of a class whose inline
+    constructor sets them, in index order (or the lifted order): each gets
+    its own pointer, so its first store is a stwu, and C++ runs it before
+    the body (fn_0081c174: 16 words at 0xc0). None if there is no such
+    sub-object."""
+    lines = code.split('\n')
+    head, body = lines[0], lines[1:-1]
+    sub = re.compile(r'    \(\((\w+)\*\)\(&this->f_([0-9a-f]+)\)\)\[(\d+)\] = \(\1\)\((.+)\);')
+    whole = re.compile(r'    this->f_([0-9a-f]+) = \((\w+)\)\((.+)\);')
+    groups = {}                                          # {offset: (type, [(index, value)])}
+    for line in body:
+        m = sub.fullmatch(line)
+        if m and m.group(1) in lift.SIZES:
+            off = int(m.group(2), 16)
+            if groups.setdefault(off, (m.group(1), []))[0] != m.group(1):
+                return None
+    if not groups:
+        return None
+    rest = []
+    for line in body:
+        m, w = sub.fullmatch(line), whole.fullmatch(line)
+        if m and int(m.group(2), 16) in groups:
+            groups[int(m.group(2), 16)][1].append((int(m.group(3)), m.group(4)))
+        elif w and int(w.group(1), 16) in groups and groups[int(w.group(1), 16)][0] == w.group(2):
+            groups[int(w.group(1), 16)][1].append((0, w.group(3)))
+        else:
+            rest.append(line)
+    for off, (ctype, stores) in groups.items():
+        if any('this' in v or re.search(r'\b[tv]\d+\b', v) for _, v in stores) \
+                or len({i for i, _ in stores}) != len(stores):
+            return None
+    if any(re.search(rf'\bthis->f_{off:x}\b', l) for l in rest for off in groups):
+        return None                                      # also used otherwise
+    out = []
+    for d in decls:
+        if not d.startswith(f'struct {cls} '):
+            out.append(d)
+            continue
+        fields = d.split('\n')
+        for off, (ctype, stores) in sorted(groups.items()):
+            size = lift.SIZES[ctype]
+            k = next((j for j, l in enumerate(fields) if re.fullmatch(rf'    \w+ f_{off:x};', l)), None)
+            if k is None or fields[k].split()[0] not in lift.SIZES:
+                return None
+            extent = lift.SIZES[fields[k].split()[0]]     # the field as declared (u8 if only its address is used)
+            pad = re.fullmatch(rf'    char pad_{off + extent:x}\[(\d+)\];', fields[k + 1]) if k + 1 < len(fields) else None
+            if pad:
+                extent += int(pad.group(1))
+                del fields[k + 1]
+            n, left = divmod(extent, size)
+            if n <= max(i for i, _ in stores):
+                return None
+            sname = f'{cls}_s{off:x}'
+            sets = ' '.join(f'w[{i}] = ({ctype})({v});' for i, v in (stores if lifted else sorted(stores)))
+            tail = f' char pad[{left}];' if left else ''
+            out.append(f'struct {sname} {{ {ctype} w[{n}];{tail} {sname}() {{ {sets} }} }};')
+            fields[k] = f'    {sname} f_{off:x};'
+        out.append('\n'.join(fields))
+    return out, '\n'.join([head] + rest + ['}'])
+
+
 def offset_order(code):
     """The constructor with each run of member stores sorted by offset: the
     order members are usually initialized in (declaration order)."""
@@ -833,6 +896,16 @@ def main():
                         rooted = with_root(form_decls, cls, hidden)
                         if rooted is not None:
                             forms.append((rooted, body, form_calls))
+                # Sub-objects set word by word as members with inline
+                # constructors, with the member objects too.
+                for lifted in (False, True):
+                    helped = with_helpers(cdecls, ccode, cls, lifted)
+                    if helped is None:
+                        continue
+                    forms += [(helped[0], body, ccalls) for body in bodies(helped[1])[:8]]
+                    member = with_members(helped[0], helped[1], cls, ccalls)
+                    if member is not None:
+                        forms.append(member)
             # With a landing pad, also with callees that can throw: a static
             # placeholder that cannot gets no landing pad (and a tail call).
             for t, (k, (form_decls, body, form_calls)) in itertools.product(throws if c == 0 else (False,),

@@ -79,7 +79,17 @@ tools.
   near-misses, so far fewer than the 430 bit clears are in the shape
   `ROT_CLEAR` reads (`x = rotr(rotl(x, k) & M, k)` on a member).
   **27,157** merged with main (27,153), nothing lost.
-  (More in the entries below as the job goes on.)
+  Then 27,157 -> **27,159** (+2): `with_helpers()` in `classgen.py`, the
+  helper sub-objects Warden asked for. A sub-object the lift writes word
+  by word (`((u32*)(&this->f_c0))[i] = 0`, and `this->f_c0 = 0` for
+  word 0) becomes a member `struct <cls>_s<off> { u32 w[n]; <cls>_s<off>()
+  { w[0] = 0; ... } };` whose inline constructor sets the words in index
+  order (or the lifted order), with `with_members` on top when there are
+  member constructor calls too. Its own `this` pointer gives the stwu of
+  the first word, and C++ runs it before the body: `fn_0081c174` and its
+  twin `fn_0081c240` (16 words at 0xc0, then a bit clear and a call in
+  the body). `fn_000cb558` gets the exact structure from it (77.6%, the
+  store order after the member call differs, see above).
 - Cloud session "Wren", 2026-12-20, second job (Warden: member_ctors
   for other store types, the "lacks addi" group, the constructors below
   10%). 27,035 -> **27,041** (+6, nothing lost); **27,105** merged with
@@ -1731,7 +1741,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **27,157 of 51,929 functions** (10.63% of code, 966 of 4,662
+- Matched: **27,159 of 51,929 functions** (10.63% of code, 966 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
