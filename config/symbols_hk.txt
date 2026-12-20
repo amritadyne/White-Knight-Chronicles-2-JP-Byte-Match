@@ -2,10 +2,26 @@
 # destructors written as C++ classes with hkArray members.
 00d7fee0 ._ZN12hkd_00d7fee0D2Ev
 00da5844 ._ZN12hkd_00da5844D2Ev
+00da6458 ._ZN12hkd_00da6458D0Ev
+00da6514 ._ZN12hkd_00da6514D0Ev
+00da6cf8 ._ZN12hkd_00da6cf8D2Ev
+00da6d84 ._ZN12hkd_00da6d84D0Ev
+00da6e34 ._ZN12hkd_00da6e34D2Ev
+00dae69c ._ZN12hkd_00dae69cD0Ev
+00dae758 ._ZN12hkd_00dae758D0Ev
+00dae808 ._ZN12hkd_00dae808D2Ev
+00dae9fc ._ZN12hkd_00dae9fcD2Ev
+00daea88 ._ZN12hkd_00daea88D2Ev
+00dd7758 ._ZN12hkd_00dd7758D0Ev
+00dd7888 ._ZN12hkd_00dd7888D2Ev
 00e618dc ._ZN12hkd_00e618dcD2Ev
 00e61968 ._ZN12hkd_00e61968D2Ev
 00e619f4 ._ZN12hkd_00e619f4D0Ev
 00f4623c ._ZN12hkd_00f4623cD2Ev
 00f462b4 ._ZN12hkd_00f462b4D0Ev
 00f47280 ._ZN12hkd_00f47280D2Ev
+00f479bc ._ZN12hkd_00f479bcD0Ev
+00f53b78 ._ZN12hkd_00f53b78D0Ev
 00f53c28 ._ZN12hkd_00f53c28D2Ev
+00f56d50 ._ZN12hkd_00f56d50D2Ev
+00f56e1c ._ZN12hkd_00f56e1cD0Ev
