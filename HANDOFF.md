@@ -111,6 +111,35 @@ tools.
     class name of each vtable it loads from the TOC (toc_bases from
     classgen.py + build/vtables.json). Worth a tool: it names the classes
     of every Havok constructor and destructor.
+<!-- pike2 -->
+- Cloud session "Pike", 2026-12-20, second job (Warden: widen
+  int_index_loops).
+  - Why int_index_loops gave up (351 near-misses below 0xbd0000 with an
+    int pointer step, `_il_fail` codes in permute.py): 246 had no
+    `for (v = 0; v < N; v++)` loop with the steps at the end of its body
+    (253 loops are `do {} while`, 118 `for (;;)`, others have a variable
+    bound or steps in mid-body), 37 a start that is not a parameter plus a
+    constant, 5 a pointer read after the loop, 4 more than two
+    assignments, 7 field clashes; 52 applied.
+  - **`index_loops` in tools/permute.py (default cycle; +8):** the widened
+    form. Loops: `for (i = 0; ...; i++)` with any bound, and `do {} while`
+    with a counter from 0 stepped by 1. Pointers: int, u32 or void*,
+    stepped once at the body's top level, used only before the step,
+    starting from a parameter, temporary, member or global member (plus a
+    constant or as `&b->f_X`). A pointer read after the loop keeps its own
+    steps. Five spellings: subscripts with a cast base, through a local
+    `O*`, a typed **element pointer walked with `p++`** (cast base, or the
+    parameter declared `O*`), and subscripts on the retyped parameter.
+    The walk is new and matched fn_0093c1ec (subscripts there are 89%:
+    GCC folds the member offset into the induction variable's start);
+    the subscript form matched fn_008898d8 as before. 152 of the 351 get
+    variants (7,000 in all), 8 match: 26,947 -> **26,955**, nothing lost.
+  - Most of the 152 come out no closer than the lifted form (sampled 30:
+    two improved). The originals mostly walk a pointer and differ
+    elsewhere: fn_0014da78 returns the found element through a clrldi of
+    the 64-bit walker each pass (19% in every spelling).
+<!-- /pike2 -->
+
 <!-- pike -->
 - Cloud session "Pike", 2026-12-20 (4 cores): patterns in non-constructor,
   non-Havok near-misses (groups from `tools/deltas.py` with addresses from
