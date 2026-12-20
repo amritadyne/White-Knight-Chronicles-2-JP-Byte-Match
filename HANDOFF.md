@@ -35,6 +35,9 @@ tools.
     the parameter sweep, nothing lost. One of the 24, fn_00593bac, was
     also matched by the sweep in `src/game/flags/`; the `src/perm/` copy
     was dropped.
+  - Chunk 3: rounds 468-828 (1.9 h, 12 more dropped as matched by the
+    sweep), **11 matched** (85 in all), 788 improved, **26,822**,
+    nothing lost.
 <!-- /rook-overnight -->
 
 - Warden, 2026-12-19 evening: compiler-parameter sweep on the PC
@@ -1287,7 +1290,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,811 of 51,929 functions** (10.34% of code, 953 of 4,662
+- Matched: **26,822 of 51,929 functions** (10.34% of code, 953 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
