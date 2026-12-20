@@ -220,6 +220,42 @@ def shared_returns(code):
     return out[:4]
 
 
+CONST_RETURN = re.compile(r'( +)return (\((?:int|u32|u8|s8|u16|s16|bool|void\*|float)\)\((?:-?(?:0x)?[0-9a-f]+|-?[0-9.]+f)\)|-?\d+|true|false);')
+
+
+def goto_returns(code):
+    """The code with a constant returned from two or more places reached
+    by one `return` at the end (`goto rN;`, `rN: return K;`): the
+    original's early returns of one value share a block that loads it
+    (li r0,-1 in the return block, the other tests branching back to it;
+    fn_0059fdf4), where separate returns get the load in each path. Each
+    such constant alone, also with xor_compares."""
+    lines = code.split('\n')
+    if len(lines) < 4 or lines[-1] != '}':
+        return []
+    found = defaultdict(list)
+    for i, l in enumerate(lines):
+        m = CONST_RETURN.fullmatch(l)
+        if m:
+            found[m.group(2)].append(i)
+    out = []
+    for n, (value, idx) in enumerate(found.items()):
+        # Early returns only: at least two inside blocks (deeper than the
+        # function's own level); the last line's return is left alone.
+        early = [i for i in idx if CONST_RETURN.fullmatch(lines[i]).group(1) != '    ' and i != len(lines) - 2]
+        if len(early) < 2:
+            continue
+        new = list(lines)
+        for i in early:
+            ind = CONST_RETURN.fullmatch(lines[i]).group(1)
+            new[i] = f'{ind}goto r{n};'
+        new = new[:-1] + [f'r{n}:', f'    return {value};', '}']
+        v = '\n'.join(new)
+        out.append(v)
+        out += xor_compares(v)
+    return out
+
+
 def float_returns(code, callees):
     """[(code, callees)]: a void function whose last statement is a call to
     a void callee made to return that call's result, as float, double and
@@ -3307,6 +3343,11 @@ def only_forms(decls, code, calls, address):
             for v in [code] + sorted_stores(code) + word_memsets(code) \
                     + [s for w in word_memsets(code) for s in sorted_stores(w)]:
                 forms += [(fdecls, x, calls) for x in dict.fromkeys([v] + store_swaps(v) + reorders(v)[:8])]
+    if 'goto_returns' in ONLY:
+        hint = hinted(struct.unpack(f'>{_W["functions"][address] // 4}I', _W['orig'].read(address, _W['functions'][address])))
+        for v in goto_returns(code):
+            forms += [(decls, x, calls) for x in dict.fromkeys([v] + flips(v)[:4] + reorders(v)[:8]
+                                                               + (expect_tests(v) if hint else []))]
     if 'wide_consts' in ONLY:
         for d, v in wide_consts(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:24]]
@@ -3502,6 +3543,10 @@ def _forms(item):
         forms += [(bdecls, c, k) for c, k in u32_objects_unread(code, calls)]
     for v in bool_bytes(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:8]]
+    # A constant returned from several places reached by one return at the
+    # end (goto_returns).
+    for v in goto_returns(code):
+        forms += [(decls, x, calls) for x in [v] + flips(v)[:2] + reorders(v)[:4]]
     # A constant's word store before its narrow stores, so they share one
     # register (wide_consts), with zero-only words as void* and flags as bool.
     for d, v in wide_consts(decls, code):
