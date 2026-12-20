@@ -19,11 +19,11 @@ struct hk_e48 { char b[48]; };
 
 struct hkd_00f4623c_b0 { virtual ~hkd_00f4623c_b0() {} };
 struct hkd_00f4623c_b1 : hkd_00f4623c_b0 { virtual ~hkd_00f4623c_b1() {} };
-struct hkd_00f4623c : hkd_00f4623c_b1 { virtual ~hkd_00f4623c(); char pad0[4]; hk_array<hk_e48, 24> m_a0; };
+struct hkd_00f4623c : hkd_00f4623c_b1 { virtual ~hkd_00f4623c(); char pad0[4]; hk_array<hk_e48, 24> m_a8; };
 hkd_00f4623c::~hkd_00f4623c() {}
 
 struct hkd_00f462b4_b0 { virtual ~hkd_00f462b4_b0() {} u16 m_memSizeAndFlags; short m_referenceCount; };
 struct hkd_00f462b4_b1 : hkd_00f462b4_b0 { virtual ~hkd_00f462b4_b1() {} };
-struct hkd_00f462b4 : hkd_00f462b4_b1 { void operator delete(void* p) { hk_tm->deallocateChunk(p, static_cast<hkd_00f462b4_b0*>(p)->m_memSizeAndFlags, 11); } virtual ~hkd_00f462b4(); hk_array<hk_e48, 24> m_a0; };
+struct hkd_00f462b4 : hkd_00f462b4_b1 { void operator delete(void* p) { hk_tm->deallocateChunk(p, static_cast<hkd_00f462b4_b0*>(p)->m_memSizeAndFlags, 11); } virtual ~hkd_00f462b4(); hk_array<hk_e48, 24> m_a8; };
 hkd_00f462b4::~hkd_00f462b4() {}
 

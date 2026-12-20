@@ -18,6 +18,6 @@ template<class T, int C> struct hk_array {
 struct hk_e48 { char b[48]; };
 
 struct hkd_00d7fee0_b0 { virtual ~hkd_00d7fee0_b0() {} };
-struct hkd_00d7fee0 : hkd_00d7fee0_b0 { virtual ~hkd_00d7fee0(); char pad0[12]; hk_array<hk_e48, 24> m_a0; };
+struct hkd_00d7fee0 : hkd_00d7fee0_b0 { virtual ~hkd_00d7fee0(); char pad0[12]; hk_array<hk_e48, 24> m_a10; };
 hkd_00d7fee0::~hkd_00d7fee0() {}
 

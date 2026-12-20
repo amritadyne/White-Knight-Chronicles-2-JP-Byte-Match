@@ -19,6 +19,6 @@ struct hk_e32 { char b[32]; };
 
 struct hkd_00f4662c_b0 { virtual ~hkd_00f4662c_b0() {} };
 struct hkd_00f4662c_b1 : hkd_00f4662c_b0 { virtual ~hkd_00f4662c_b1() {} };
-struct hkd_00f4662c : hkd_00f4662c_b1 { virtual ~hkd_00f4662c(); char pad0[12]; hk_array<hk_e32, 24> m_a0; };
+struct hkd_00f4662c : hkd_00f4662c_b1 { virtual ~hkd_00f4662c(); char pad0[12]; hk_array<hk_e32, 24> m_a10; };
 hkd_00f4662c::~hkd_00f4662c() {}
 

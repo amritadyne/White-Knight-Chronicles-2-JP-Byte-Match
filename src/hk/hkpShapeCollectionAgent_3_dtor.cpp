@@ -20,12 +20,12 @@ struct hk_e8 { char b[8]; };
 struct hkd_00db0df8_b0 { virtual ~hkd_00db0df8_b0() {} };
 struct hkd_00db0df8_b1 : hkd_00db0df8_b0 { virtual ~hkd_00db0df8_b1() {} };
 struct hkd_00db0df8_b2 : hkd_00db0df8_b1 { virtual ~hkd_00db0df8_b2() {} };
-struct hkd_00db0df8_b3 : hkd_00db0df8_b2 { virtual ~hkd_00db0df8_b3() {} char pad0[8]; hk_array<hk_e8, 24> m_a0; };
+struct hkd_00db0df8_b3 : hkd_00db0df8_b2 { virtual ~hkd_00db0df8_b3() {} char pad0[8]; hk_array<hk_e8, 24> m_ac; };
 struct hkd_00db0df8 : hkd_00db0df8_b3 { virtual ~hkd_00db0df8();  };
 hkd_00db0df8::~hkd_00db0df8() {}
 
 struct hkd_00db0e6c_b0 { virtual ~hkd_00db0e6c_b0() {} };
-struct hkd_00db0e6c_b1 : hkd_00db0e6c_b0 { virtual ~hkd_00db0e6c_b1() {} char pad0[8]; hk_array<hk_e8, 24> m_a0; };
+struct hkd_00db0e6c_b1 : hkd_00db0e6c_b0 { virtual ~hkd_00db0e6c_b1() {} char pad0[8]; hk_array<hk_e8, 24> m_ac; };
 struct hkd_00db0e6c_b2 : hkd_00db0e6c_b1 { virtual ~hkd_00db0e6c_b2() {} };
 struct hkd_00db0e6c : hkd_00db0e6c_b2 { virtual ~hkd_00db0e6c();  };
 hkd_00db0e6c::~hkd_00db0e6c() {}

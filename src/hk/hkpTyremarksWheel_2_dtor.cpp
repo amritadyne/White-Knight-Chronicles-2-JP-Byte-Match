@@ -19,6 +19,6 @@ struct hk_e32 { char b[32]; };
 
 struct hkd_00f468ac_b0 { virtual ~hkd_00f468ac_b0() {} u16 m_memSizeAndFlags; short m_referenceCount; };
 struct hkd_00f468ac_b1 : hkd_00f468ac_b0 { virtual ~hkd_00f468ac_b1() {} };
-struct hkd_00f468ac : hkd_00f468ac_b1 { void operator delete(void* p) { hk_tm->deallocateChunk(p, static_cast<hkd_00f468ac_b0*>(p)->m_memSizeAndFlags, 11); } virtual ~hkd_00f468ac(); char pad0[8]; hk_array<hk_e32, 24> m_a0; };
+struct hkd_00f468ac : hkd_00f468ac_b1 { void operator delete(void* p) { hk_tm->deallocateChunk(p, static_cast<hkd_00f468ac_b0*>(p)->m_memSizeAndFlags, 11); } virtual ~hkd_00f468ac(); char pad0[8]; hk_array<hk_e32, 24> m_a10; };
 hkd_00f468ac::~hkd_00f468ac() {}
 

@@ -18,13 +18,13 @@ template<class T, int C> struct hk_array {
 struct hk_e12 { char b[12]; };
 
 struct hkd_00dae9fc_b0 { virtual ~hkd_00dae9fc_b0() {} };
-struct hkd_00dae9fc_b1 : hkd_00dae9fc_b0 { virtual ~hkd_00dae9fc_b1() {} char pad0[8]; hk_array<hk_e12, 24> m_a0; };
+struct hkd_00dae9fc_b1 : hkd_00dae9fc_b0 { virtual ~hkd_00dae9fc_b1() {} char pad0[8]; hk_array<hk_e12, 24> m_ac; };
 struct hkd_00dae9fc_b2 : hkd_00dae9fc_b1 { virtual ~hkd_00dae9fc_b2() {} };
 struct hkd_00dae9fc : hkd_00dae9fc_b2 { virtual ~hkd_00dae9fc();  };
 hkd_00dae9fc::~hkd_00dae9fc() {}
 
 struct hkd_00daea88_b0 { virtual ~hkd_00daea88_b0() {} };
-struct hkd_00daea88_b1 : hkd_00daea88_b0 { virtual ~hkd_00daea88_b1() {} char pad0[8]; hk_array<hk_e12, 24> m_a0; };
+struct hkd_00daea88_b1 : hkd_00daea88_b0 { virtual ~hkd_00daea88_b1() {} char pad0[8]; hk_array<hk_e12, 24> m_ac; };
 struct hkd_00daea88_b2 : hkd_00daea88_b1 { virtual ~hkd_00daea88_b2() {} };
 struct hkd_00daea88 : hkd_00daea88_b2 { virtual ~hkd_00daea88();  };
 hkd_00daea88::~hkd_00daea88() {}

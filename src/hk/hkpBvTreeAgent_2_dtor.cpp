@@ -20,6 +20,6 @@ struct hk_e12 { char b[12]; };
 struct hkd_00da5844_b0 { virtual ~hkd_00da5844_b0() {} };
 struct hkd_00da5844_b1 : hkd_00da5844_b0 { virtual ~hkd_00da5844_b1() {} };
 struct hkd_00da5844_b2 : hkd_00da5844_b1 { virtual ~hkd_00da5844_b2() {} };
-struct hkd_00da5844 : hkd_00da5844_b2 { virtual ~hkd_00da5844(); char pad0[8]; hk_array<hk_e12, 24> m_a0; };
+struct hkd_00da5844 : hkd_00da5844_b2 { virtual ~hkd_00da5844(); char pad0[8]; hk_array<hk_e12, 24> m_ac; };
 hkd_00da5844::~hkd_00da5844() {}
 

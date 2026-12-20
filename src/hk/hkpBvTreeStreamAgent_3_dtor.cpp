@@ -20,7 +20,7 @@ struct hk_e4 { char b[4]; };
 struct hkd_00db0b8c_b0 { virtual ~hkd_00db0b8c_b0() {} };
 struct hkd_00db0b8c_b1 : hkd_00db0b8c_b0 { virtual ~hkd_00db0b8c_b1() {} u16 m_memSizeAndFlags; short m_referenceCount; };
 struct hkd_00db0b8c_b2 : hkd_00db0b8c_b1 { virtual ~hkd_00db0b8c_b2() {} };
-struct hkd_00db0b8c_b3 : hkd_00db0b8c_b2 { virtual ~hkd_00db0b8c_b3() {} char pad0[40]; hk_array<hk_e4, 24> m_a0; };
+struct hkd_00db0b8c_b3 : hkd_00db0b8c_b2 { virtual ~hkd_00db0b8c_b3() {} char pad0[40]; hk_array<hk_e4, 24> m_a30; };
 struct hkd_00db0b8c_b4 : hkd_00db0b8c_b3 { virtual ~hkd_00db0b8c_b4() {} };
 struct hkd_00db0b8c : hkd_00db0b8c_b4 { void operator delete(void* p) { hk_tm->deallocateChunk(p, static_cast<hkd_00db0b8c_b1*>(p)->m_memSizeAndFlags, 32); } virtual ~hkd_00db0b8c();  };
 hkd_00db0b8c::~hkd_00db0b8c() {}

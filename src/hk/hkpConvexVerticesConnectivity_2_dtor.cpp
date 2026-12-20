@@ -20,6 +20,6 @@ struct hk_e2 { char b[2]; };
 
 struct hkd_00ddaf64_b0 { virtual ~hkd_00ddaf64_b0() {} u16 m_memSizeAndFlags; short m_referenceCount; };
 struct hkd_00ddaf64_b1 : hkd_00ddaf64_b0 { virtual ~hkd_00ddaf64_b1() {} };
-struct hkd_00ddaf64 : hkd_00ddaf64_b1 { void operator delete(void* p) { hk_tm->deallocateChunk(p, static_cast<hkd_00ddaf64_b0*>(p)->m_memSizeAndFlags, 40); } virtual ~hkd_00ddaf64(); hk_array<hk_e2, 24> m_a0; hk_array<hk_e1, 24> m_a1; };
+struct hkd_00ddaf64 : hkd_00ddaf64_b1 { void operator delete(void* p) { hk_tm->deallocateChunk(p, static_cast<hkd_00ddaf64_b0*>(p)->m_memSizeAndFlags, 40); } virtual ~hkd_00ddaf64(); hk_array<hk_e2, 24> m_a8; hk_array<hk_e1, 24> m_a14; };
 hkd_00ddaf64::~hkd_00ddaf64() {}
 

@@ -21,6 +21,6 @@ struct hk_e4 { char b[4]; };
 
 struct hkd_00dde518_b0 { virtual ~hkd_00dde518_b0() {} };
 struct hkd_00dde518_b1 : hkd_00dde518_b0 { virtual ~hkd_00dde518_b1() {} };
-struct hkd_00dde518 : hkd_00dde518_b1 { virtual ~hkd_00dde518(); char pad0[4]; hk_array<hk_e4, 24> m_a0; hk_array<hk_e2, 24> m_a1; hk_array<hk_e4, 24> m_a2; hk_array<hk_e1, 24> m_a3; hk_array<hk_e4, 24> m_a4; hk_array<hk_e2, 24> m_a5; };
+struct hkd_00dde518 : hkd_00dde518_b1 { virtual ~hkd_00dde518(); char pad0[4]; hk_array<hk_e4, 24> m_a8; hk_array<hk_e2, 24> m_a14; hk_array<hk_e4, 24> m_a20; hk_array<hk_e1, 24> m_a2c; hk_array<hk_e4, 24> m_a38; hk_array<hk_e2, 24> m_a44; };
 hkd_00dde518::~hkd_00dde518() {}
 

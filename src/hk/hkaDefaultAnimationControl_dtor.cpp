@@ -18,6 +18,6 @@ template<class T, int C> struct hk_array {
 struct hk_e4 { char b[4]; };
 
 struct hkd_00f76c48_b0 { virtual ~hkd_00f76c48_b0(); u16 m_memSizeAndFlags; short m_referenceCount; };
-struct hkd_00f76c48 : hkd_00f76c48_b0 { void operator delete(void* p) { hk_tm->deallocateChunk(p, static_cast<hkd_00f76c48_b0*>(p)->m_memSizeAndFlags, 60); } virtual ~hkd_00f76c48(); char pad0[124]; hk_array<hk_e4, 24> m_a0; };
+struct hkd_00f76c48 : hkd_00f76c48_b0 { void operator delete(void* p) { hk_tm->deallocateChunk(p, static_cast<hkd_00f76c48_b0*>(p)->m_memSizeAndFlags, 60); } virtual ~hkd_00f76c48(); char pad0[124]; hk_array<hk_e4, 24> m_a84; };
 hkd_00f76c48::~hkd_00f76c48() {}
 
