@@ -675,6 +675,14 @@ IL_INIT = re.compile(r'^ +(v\d+) = \(int\)\((?:\(char\*\))?(a\d+)(?: \+ (\d+))?\
 IL_INIT_F = re.compile(r'^ +(v\d+) = \(int\)\(\(&(a\d+)->f_([0-9a-f]+)\)\);$')
 
 
+IL_FAILS = []
+
+
+def _il_fail(why):
+    IL_FAILS.append(why)
+    return []
+
+
 def int_index_loops(code):
     """[(new declarations, code)]: int pointers stepped through a counted
     loop from a parameter (v = (int)(a0 + 48); for (i = 0; i < N; i++)
@@ -689,7 +697,7 @@ def int_index_loops(code):
     lines = code.split('\n')
     m0 = re.match(r'^(.*?\bfn_([0-9a-f]{8})\()(.*?)(\)(?: throw\(\))? \{)$', lines[0])
     if not m0:
-        return []
+        return _il_fail(1)
     address = m0.group(2)
     params = {p.split()[-1].lstrip('*'): p for p in (q.strip() for q in m0.group(3).split(',')) if p}
     h, structs, plan = 0, [], []
@@ -701,7 +709,7 @@ def int_index_loops(code):
         ind, iv, count = m.group(1), m.group(2), int(m.group(3))
         e = next((k for k in range(h + 1, len(lines)) if lines[k] == ind + '}'), None)
         if e is None:
-            return []
+            return _il_fail(2)
         steps, k = {}, e - 1
         while k > h:
             sm = re.fullmatch(rf'{ind}    (v\d+) = \(int\)\(\(char\*\)\1 \+ (\d+)\);', lines[k])
@@ -717,23 +725,23 @@ def int_index_loops(code):
             sets = [i for i, l in enumerate(lines) if re.match(rf'^ +{var} = ', l)]
             inits = [i for i in sets if i < h]
             if len(inits) != 1 or len(sets) != 2:
-                return []
+                return _il_fail(3)
             im = IL_INIT.match(lines[inits[0]])
             if im:
                 base, off = im.group(2), int(im.group(3) or 0)
             else:
                 im = IL_INIT_F.match(lines[inits[0]])
                 if not im:
-                    return []
+                    return _il_fail(4)
                 base, off = im.group(2), int(im.group(3), 16)
             if base not in params:
-                return []
+                return _il_fail(5)
             groups.setdefault((base, stride), []).append((var, off))
             drop |= {inits[0], si_}
         plan.append((h, e, iv, count, groups, drop))
         h = e + 1
     if not plan:
-        return []
+        return _il_fail(6)
     text_lines = list(lines)
     decls, bases = [], {}
     drop_all = set()
@@ -769,29 +777,29 @@ def int_index_loops(code):
                         l = re.sub(rf'\(void\*\)\({var}\)', lambda pm: '(void*)' + plain(pm), l)
                         l = re.sub(rf'\b{var}\b', lambda pm: f'((int){plain(pm)})', l)
                     except ValueError:
-                        return []
+                        return _il_fail(7)
                     text_lines[i] = l
                 if any(re.search(rf'\b{var}\b', text_lines[i]) for i in range(len(text_lines))
                        if i not in drop_all and not (h < i < e) and i != 0
                        and not re.fullmatch(rf'    int {var};', text_lines[i])):
-                    return []                            # read after the loop
+                    return _il_fail(8)                            # read after the loop
             pos, rec = 0, []
             for r in sorted(fields):
                 if r < pos:
-                    return []
+                    return _il_fail(9)
                 if r > pos:
                     rec.append(f'char pad_{pos:x}[{r - pos}];')
                 ty = fields[r]
                 rec.append(f'char f_{r:x}[1];' if ty == 'char m' else f'{ty} f_{r:x};')
                 pos = r + (1 if ty == 'char m' else _field_size(ty))
             if pos > stride:
-                return []
+                return _il_fail(10)
             if pos < stride:
                 rec.append(f'char pad_{pos:x}[{stride - pos}];')
             decls.append(f'struct {etag} {{ {" ".join(rec)} }};')
             decls.append(f'struct {otag} {{ {f"char pad[{low}]; " if low else ""}{etag} e[{count}]; }};')
             if base in bases and bases[base] != otag:
-                return []
+                return _il_fail(11)
             bases[base] = otag
     body = [l for i, l in enumerate(text_lines) if i not in drop_all
             and not any(re.fullmatch(rf'    int {v};', l) for p in plan for g in p[4].values() for v, _ in g)]
@@ -815,6 +823,211 @@ def int_index_loops(code):
             typed = typed.replace(f'@{b}@', b)
         out.append((decls, first + '\n' + typed))
     return out
+
+
+IL2_FOR = re.compile(r'^( +)for \((v\d+) = 0; .*; \2\+\+\) \{$')
+IL2_STEP = re.compile(r'^ +(v\d+) = \((int|u32|void\*)\)\(\(char\*\)\1 \+ (\d+)\);$')
+IL2_BASE = r'(a\d+|t\d+|v\d+|a\d+->f_[0-9a-f]+|\(&g_[0-9a-f]{8}_\d+\)->f_[0-9a-f]+)'
+IL2_INITS = [
+    (re.compile(rf'^ +(v\d+) = \((?:int|u32|void\*)\)\({IL2_BASE}\);$'), lambda m: 0),
+    (re.compile(rf'^ +(v\d+) = \((?:int|u32|void\*)\)\((?:\(char\*\))?{IL2_BASE} \+ (\d+)\);$'), lambda m: int(m.group(3))),
+    (re.compile(rf'^ +(v\d+) = \((?:int|u32|void\*)\)\(\(&{IL2_BASE}->f_([0-9a-f]+)\)\);$'), lambda m: int(m.group(3), 16)),
+]
+
+
+def _il2_init(line):
+    for pat, off in IL2_INITS:
+        m = pat.match(line)
+        if m:
+            return m.group(1), m.group(2), off(m)
+    return None
+
+
+def index_loops(code):
+    """[(new declarations, code)]: int_index_loops widened. Pointers (int,
+    u32 or void*) stepped once per iteration of a counted loop, a
+    for (i = 0; ...; i++) with any bound or a do { } while with a counter
+    from 0 stepped by 1, starting from a parameter, a temporary or a member
+    (plus a constant), written as subscripts of a record array:
+    ((O*)(B))->e[i].f_R, through a local O* taken before the loop, and
+    with the parameter declared O* when nothing else reads it. A pointer
+    still read after the loop keeps its own steps. Uses must come before
+    the step (and, in a do loop, before the counter's)."""
+    lines = code.split('\n')
+    m0 = re.match(r'^(.*?\bfn_([0-9a-f]{8})\()(.*?)(\)(?: throw\(\))? \{)$', lines[0])
+    if not m0:
+        return []
+    address = m0.group(2)
+    params = {p.split()[-1].lstrip('*'): p for p in (q.strip() for q in m0.group(3).split(',')) if p}
+    assigns = lambda v: [i for i, l in enumerate(lines) if re.match(rf'^ +{v} = ', l)]
+    loops = []
+    for h, l in enumerate(lines):
+        m = IL2_FOR.match(l)
+        if m:
+            ind = m.group(1)
+            e = next((k for k in range(h + 1, len(lines)) if lines[k] == ind + '}'), None)
+            if e is None or any(re.match(rf'^ +{m.group(2)} = ', x) for x in lines[h + 1:e]):
+                continue
+            loops.append((h, e, ind, m.group(2), e))
+            continue
+        m = re.match(r'^( +)do \{$', l)
+        if m:
+            ind = m.group(1)
+            e = next((k for k in range(h + 1, len(lines)) if lines[k].startswith(ind + '} while (')), None)
+            if e is None:
+                continue
+            cnt = None
+            for k in range(h + 1, e):
+                cm = re.fullmatch(rf'{ind}    (v\d+) = \(\w+\)\((?:\(char\*\))?\1 \+ 1\);', lines[k])
+                if cm:
+                    c = cm.group(1)
+                    sets = [i for i in assigns(c) if not h < i < e or i == k]
+                    pre = [i for i in assigns(c) if i < h]
+                    if [i for i in assigns(c) if h < i < e] == [k] and pre \
+                            and re.fullmatch(rf' +{c} = \(\w+\)\(0\);', lines[pre[-1]]):
+                        cnt = (c, k)
+                        break
+            if cnt:
+                loops.append((h, e, ind, cnt[0], cnt[1]))
+    if not loops:
+        return []
+    decls, groups_all, edits, keep = [], [], {}, set()
+    for h, e, ind, iv, iv_line in loops:
+        groups = {}
+        for k in range(h + 1, e):
+            sm = IL2_STEP.match(lines[k])
+            if not sm or not lines[k].startswith(ind + '    v') or lines[k][len(ind) + 4] == ' ':
+                continue
+            var, stride = sm.group(1), int(sm.group(3))
+            if var == iv or k > iv_line and iv_line != e:
+                continue
+            inside = [i for i in assigns(var) if h < i < e]
+            before = [i for i in assigns(var) if i < h]
+            if inside != [k] or not before:
+                continue
+            init = _il2_init(lines[before[-1]])
+            if init is None:
+                continue
+            _, base, off = init
+            bvar = re.match(r'\(?&?(\w+)', base).group(1)
+            if any(re.match(rf'^ +{bvar} = ', x) for x in lines[before[-1] + 1:e]):
+                continue
+            uses = [i for i in range(h + 1, e) if i != k and re.search(rf'\b{var}\b', lines[i])]
+            if not uses or max(uses) > k:
+                continue
+            after = any(re.search(rf'\b{var}\b', x) for x in lines[e + 1:])
+            later_sets = [i for i in assigns(var) if i > e]
+            groups.setdefault((base, stride), []).append((var, off, k, before[-1], after or bool(later_sets)))
+        for (base, stride), members in groups.items():
+            n = len(decls) // 2
+            etag, otag = f'ixe_{address}_{n}', f'ixo_{address}_{n}'
+            low = min(off for _, off, _, _, _ in members)
+            fields = {}
+            ref = f'@{n}@'
+            local_edits = {}
+            try:
+                for var, off, k, ini, after in members:
+                    rel = off - low
+
+                    def access(fm, rel=rel):
+                        r = rel + int(fm.group(2) or 0) + int(fm.group(3))
+                        if fields.setdefault(r, fm.group(1)) != fm.group(1):
+                            raise ValueError
+                        return f'{ref}->e[{iv}].f_{r:x}'
+
+                    def plain(rel=rel):
+                        if rel == 0:
+                            return f'(&{ref}->e[{iv}])'
+                        if fields.setdefault(rel, 'char m') != 'char m':
+                            raise ValueError
+                        return f'({ref}->e[{iv}].f_{rel:x})'
+                    for i in range(h + 1, k):
+                        x = local_edits.get(i, edits.get(i, lines[i]))
+                        if not re.search(rf'\b{var}\b', x):
+                            continue
+                        x = re.sub(rf'FIELD\(([\w ]+\*?), (?:\(char\*\){var} \+ (-?\d+)|{var}), (-?\d+)\)', access, x)
+                        x = re.sub(rf'\(void\*\)\({var}\)', lambda pm: '(void*)' + plain(), x)
+                        x = re.sub(rf'\b{var}\b', lambda pm: f'((int){plain()})', x)
+                        local_edits[i] = x
+                    if after:
+                        keep.add(var)
+            except ValueError:
+                continue
+            pos, rec = 0, []
+            ok = True
+            for r in sorted(fields):
+                if r < pos:
+                    ok = False
+                    break
+                if r > pos:
+                    rec.append(f'char pad_{pos:x}[{r - pos}];')
+                ty = fields[r]
+                rec.append(f'char f_{r:x}[1];' if ty == 'char m' else f'{ty} f_{r:x};')
+                pos = r + (1 if ty == 'char m' else _field_size(ty))
+            if not ok or pos > stride or not fields and stride < 1:
+                continue
+            if pos < stride:
+                rec.append(f'char pad_{pos:x}[{stride - pos}];')
+            decls.append(f'struct {etag} {{ {" ".join(rec)} }};')
+            decls.append(f'struct {otag} {{ {f"char pad[{low}]; " if low else ""}{etag} e[1]; }};')
+            edits.update(local_edits)
+            first_init = min(ini for _, _, _, ini, _ in members)
+            groups_all.append((n, base, otag, members, first_init, iv, etag))
+    if not groups_all:
+        return []
+    drop = set()
+    for n, base, otag, members, *_ in groups_all:
+        for var, off, k, ini, after in members:
+            if var not in keep:
+                drop |= {k, ini}
+    dropped_vars = {var for _, _, _, ms, *_ in groups_all for var, *_ in ms if var not in keep}
+    steps_at = {min(k for _, _, k, _, _ in ms): n for n, _, _, ms, *_ in groups_all}
+
+    def build(mode):
+        walk = mode.startswith('walk')
+        out = []
+        for i, l in enumerate(lines):
+            pad = re.match(r'^ *', l).group(0)
+            if walk and i in steps_at:
+                out.append(pad + f'ixw{steps_at[i]}++;')
+            elif i in drop:
+                pass
+            elif re.fullmatch(r'    (?:int|u32|void\*) (v\d+);', l) and l.split()[-1][:-1] in dropped_vars:
+                pass
+            else:
+                out.append(edits.get(i, l))
+            if mode == 'local' or walk:
+                for n, base, otag, _, fi, iv, etag in groups_all:
+                    if i == fi:
+                        b = base if mode == 'walkparam' else f'(({otag}*)({base}))'
+                        new = pad + (f'ixw{n} = {b}->e;' if walk else f'ixp{n} = ({otag}*)({base});')
+                        out.insert(len(out) - (0 if i in drop else 1), new)
+        text = '\n'.join(out)
+        for n, base, otag, _, _, iv, etag in groups_all:
+            if walk:
+                text = text.replace(f'@{n}@->e[{iv}]', f'(*ixw{n})')
+            text = text.replace(f'@{n}@', {'cast': f'(({otag}*)({base}))', 'local': f'ixp{n}', 'param': base,
+                                           'walk': f'(({otag}*)({base}))', 'walkparam': base}[mode])
+        if mode == 'local' or walk:
+            first, rest = text.split('\n', 1)
+            text = first + '\n' + ''.join(f'    {etag}* ixw{n};\n' if walk else f'    {otag}* ixp{n};\n'
+                                           for n, _, otag, _, _, _, etag in groups_all) + rest
+        return text
+    result = [(decls, build('cast')), (decls, build('local')), (decls, build('walk'))]
+    bases = {}
+    for n, base, otag, *_ in groups_all:
+        bases.setdefault(base, set()).add(otag)
+    if all(b in params and len(t) == 1 for b, t in bases.items()):
+        probe = build('cast').split('\n', 1)[1]
+        for n, base, otag, *_ in groups_all:
+            probe = probe.replace(f'(({otag}*)({base}))', '')
+        if not any(re.search(rf'\b{b}\b', probe) for b in bases):
+            for mode in ('param', 'walkparam'):
+                first, rest = build(mode).split('\n', 1)
+                for b, t in bases.items():
+                    first = first.replace(params[b], f'{next(iter(t))}* {b}')
+                result.append((decls, first + '\n' + rest))
+    return result
 
 
 def uint_params(code):
@@ -3664,6 +3877,9 @@ def only_forms(decls, code, calls, address):
     if 'member_bases' in ONLY:
         for extra, v in member_bases(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    if 'index_loops' in ONLY:
+        for extra, v in index_loops(code):
+            forms += [(decls + extra, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     if 'int_index_loops' in ONLY:
         for extra, v in int_index_loops(code):
             forms += [(decls + extra, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
@@ -3775,6 +3991,9 @@ def _forms(item):
     # taken first (member_bases), lifted and in offset order.
     for extra, v in member_bases(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # ... widened: any bound, do loops, other bases (index_loops).
+    for extra, v in index_loops(code):
+        forms += [(decls + extra, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     # Int pointers stepped through a counted loop from a parameter as an
     # indexed array of records (int_index_loops).
     for extra, v in int_index_loops(code):
