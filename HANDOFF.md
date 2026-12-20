@@ -47,7 +47,49 @@ tools.
   pad that jumps into the first one at its last call. Found from the
   "call before the vtable store" reject of `constructor()` (the
   `CMyMQEx` message queues of the menu controllers, `fn_00126b70`).
-  (More in the entries below as the job goes on.)
+  Not solved, with the percentages:
+  - `fn_000cb558` (and its twin `fn_000cb764`): classgen's form 81.6%;
+    inline helpers `wkc2_p2(u32*)` over the 8-byte sub-objects at
+    0x120/0x128/0x130, all orders, 91.8% (previous job). Written as
+    members instead (`struct P { u32 a, b; P(); }` at 0x120/0x128/0x130,
+    `struct M { M(); }` at 0xfc for `fn_000d8d54`, the u32 fields in the
+    mem-initializer list) the structure is exact (each sub-object through
+    its own register, every store after the member call) at 79.6%; the
+    order of the stores after the call is the only difference. The
+    original's order, 0x140, 0x11c, 0x13c, 0x124, 0x12c, 0x128, 0x120,
+    0x134, 0x130, 0x138, comes from none of the 260 init list or body
+    splits of the u32 fields over four `P()` forms. A 16-byte
+    `struct Q { u32 p[4]; }` at 0x120, any order: 36.7% (one register).
+  - `fn_00ae948c`/`fn_00ae9428` (destructors, `CGamePadPS3_4`): classgen's
+    root/hidden form 88.0%. Only the first vtable store is scheduled
+    one slot early (before `mr r31,r3; clrldi r3,r3,32`); the stub taking
+    the class pointer, or as a member function: no change.
+  - The other constructors with landing pads that `constructor()`
+    rejects, by cause, over all game code: the header is not
+    `void fn_X(unk_X_a0* a0...)` (128: mostly destructors and functions
+    returning a value); two or three vtable stores (93); one call before
+    the vtable store not on a0 (50, the `object_destructor` shape among
+    them); other calls before it (20). 176 of them have a landing pad
+    with no call (an inline base destructor: only its vtable store),
+    which is the lifter's (GUARDS) shape, not classgen's.
+  Then 27,141 -> **27,145** (+4): `bit_clears` in `permute.py`, the
+  `bitfield_clears` rewrite for functions that are not constructors
+  (plain, `reorders()[:16]`, `flips()[:4]`). In the default cycle
+  and `WKC2_PERM_ONLY=bit_clears`; 1,129 variants over the 15,508
+  near-misses, so far fewer than the 430 bit clears are in the shape
+  `ROT_CLEAR` reads (`x = rotr(rotl(x, k) & M, k)` on a member).
+  **27,157** merged with main (27,153), nothing lost.
+  Then 27,157 -> **27,159** (+2): `with_helpers()` in `classgen.py`, the
+  helper sub-objects Warden asked for. A sub-object the lift writes word
+  by word (`((u32*)(&this->f_c0))[i] = 0`, and `this->f_c0 = 0` for
+  word 0) becomes a member `struct <cls>_s<off> { u32 w[n]; <cls>_s<off>()
+  { w[0] = 0; ... } };` whose inline constructor sets the words in index
+  order (or the lifted order), with `with_members` on top when there are
+  member constructor calls too. Its own `this` pointer gives the stwu of
+  the first word, and C++ runs it before the body: `fn_0081c174` and its
+  twin `fn_0081c240` (16 words at 0xc0, then a bit clear and a call in
+  the body). `fn_000cb558` gets the exact structure from it (77.6%, the
+  store order after the member call differs, see above).
 - Cloud session "Wren", 2026-12-20, second job (Warden: member_ctors
   for other store types, the "lacks addi" group, the constructors below
   10%). 27,035 -> **27,041** (+6, nothing lost); **27,105** merged with
@@ -1699,7 +1741,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **27,141 of 51,929 functions** (10.62% of code, 966 of 4,662
+- Matched: **27,159 of 51,929 functions** (10.63% of code, 966 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

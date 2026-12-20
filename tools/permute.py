@@ -4184,6 +4184,19 @@ def ctor_bitfields(decls, code):
     return out
 
 
+def bit_clears(decls, code):
+    """[(decls, code)]: any function but a constructor (ctor_bitfields
+    has those) with bitfield_clears, plain, with its statements reordered
+    and its branches flipped."""
+    if re.search(r'^    a0->f_[0-9a-f]+ = \(void\*\)\(g_[0-9a-f]{8}_\d+\);$', code, re.M):
+        return []
+    r = bitfield_clears(decls, code)
+    if r is None:
+        return []
+    d, v = r
+    return [(d, x) for x in dict.fromkeys([v] + reorders(v)[:16] + flips(v)[:4])]
+
+
 def ctor_floats(decls, code):
     """[(decls, code)]: constructors with float_zeros' float members (the
     zero register groups of the original first), as ctor_chain and the
@@ -4259,6 +4272,8 @@ def only_forms(decls, code, calls, address):
         forms += [(d, v, calls) for d, v in ctor_swaps(decls, code)]
     if 'ctor_bitfields' in ONLY:
         forms += [(d, v, calls) for d, v in ctor_bitfields(decls, code)]
+    if 'bit_clears' in ONLY:
+        forms += [(d, v, calls) for d, v in bit_clears(decls, code)]
     if 'ctor_floats' in ONLY:
         forms += [(d, v, calls) for d, v in ctor_floats(decls, code)]
     if 'member_ctors' in ONLY:
@@ -4422,6 +4437,8 @@ def _forms(item):
     forms += [(d, v, calls) for d, v in member_ctors(decls, code)]
     # ... with the lift's rotate-mask-rotate bit clears as bit fields (ctor_bitfields).
     forms += [(d, v, calls) for d, v in ctor_bitfields(decls, code)]
+    # The same bit clears in any other function (bit_clears).
+    forms += [(d, v, calls) for d, v in bit_clears(decls, code)]
     # ... and with a run of word zeros as a memset (word_memsets).
     for v in word_memsets(code):
         for fdecls in float_zeros(decls, v):
