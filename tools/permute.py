@@ -4139,6 +4139,9 @@ def only_forms(decls, code, calls, address):
     forms = []
     if 'hoist_args' in ONLY:
         forms += [(decls, v, calls) for v in hoist_args(code)]
+    if 'held_stores' in ONLY:
+        for v in held_stores(code):
+            forms += [(decls, x, calls) for x in [v] + store_swaps(v, 80)]
     if 'hk_pushes' in ONLY:
         for extra, v in hk_pushes(code):
             vv = voided(v)
@@ -4301,6 +4304,11 @@ def _forms(item):
     if ONLY:
         return address, calls, only_forms(decls, code, calls, address)
     forms = [(decls, v, calls) for v in (cheap_variants(code) if big else variants(code))]
+    # A read held before a run of stores (held_stores) with two stores of
+    # a run exchanged: the Havok static initializers' globals are written
+    # neither in the lifted nor in member order (fn_00dee8e8).
+    for v in held_stores(code):
+        forms += [(decls, x, calls) for x in store_swaps(v, 80)]
     # Havok hkArray pushBacks as an inline method (hk_pushes), also void.
     for extra, v in hk_pushes(code):
         vv = voided(v)

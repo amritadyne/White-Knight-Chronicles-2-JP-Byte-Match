@@ -4,7 +4,9 @@
 
 extern "C" {
 
+static int __attribute__((noinline)) stub_009b288c(int p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void* __attribute__((noinline)) stub_009ba87c(int p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+int fn_00bc8580(void*, void*, int);
 int fn_00bcd4e0(u32, void*);
 int fn_00bcd4f0(void*, void*);
 
@@ -57,6 +59,21 @@ int fn_009b288c(int a0, void* a1) {
         v1 = (int)(0);
     }
     return (int)(v1);
+}
+
+int fn_009b2a28(int a0, void* a1) {
+    int t0;
+    int t1;
+    char l[1904] __attribute__((aligned(8)));
+    int v0;
+    t0 = stub_009b288c((int)(a0), (void*)((&l)));
+    if ((int)((u32)(t0) & 0xff) != (int)(0)) {
+        t1 = fn_00bc8580((void*)(a1), (void*)((&l)), (int)(72));
+        v0 = (int)(1);
+    } else {
+        v0 = (int)(0);
+    }
+    return (int)(v0);
 }
 
 void* fn_009ba8d4(int a0) {

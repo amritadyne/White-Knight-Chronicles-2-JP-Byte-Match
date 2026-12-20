@@ -1175,10 +1175,12 @@ class Lifter:
             return None
         # Distinct save slots above the locals: a std r31,d(r1) below them
         # stores an outgoing stack argument (fn_00dee8e8), not a save.
-        saved = len({s16(w & 0xFFFC) for w in self.words[:40]
-                     if (w >> 16) & 31 == 1 and (w >> 21) & 31 >= 14 and (w >> 26 == 62 and w & 3 == 0 or w >> 26 == 54)
-                     and s16(w & 0xFFFC) >= self.locals_base})
-        return frame - self.locals_base - 8 * saved
+        # The save area starts at the lowest save slot: a register GCC saves
+        # out of order leaves a gap (r28, r29, r31 at 224-248 of fn_00dee8e8).
+        saves = {s16(w & 0xFFFC) for w in self.words[:40]
+                 if (w >> 16) & 31 == 1 and (w >> 21) & 31 >= 14 and (w >> 26 == 62 and w & 3 == 0 or w >> 26 == 54)
+                 and s16(w & 0xFFFC) >= self.locals_base}
+        return (min(saves) if saves else frame) - self.locals_base
 
     def pad_locals(self, decl, layout):
         """Grow the locals struct to the original's size, so the frame matches
@@ -1188,7 +1190,15 @@ class Lifter:
         # GCC leaves gaps between the locals and the register saves, so a small
         # shortfall is not missing data (padding it lost 86 matches): only a
         # buffer the code never touches is.
-        if want is None or want - have < 64:
+        # An aligned buffer (its address rounded down to 16 bytes, as
+        # Havok's getVtable() union: addi rA,r1,d; rlwinm rB,rA,0,0,27) is
+        # padded however small the shortfall.
+        w = self.words
+        aligned = any(w[i] >> 26 == 14 and (w[i] >> 16) & 31 == 1 and any(
+            w[k] >> 26 == 21 and (w[k] >> 21) & 31 == (w[i] >> 21) & 31 and (w[k] >> 11) & 31 == 0
+            and (w[k] >> 6) & 31 == 0 and (w[k] >> 1) & 31 == 27 for k in range(i + 1, min(i + 4, len(w))))
+            for i in range(len(w)))
+        if want is None or want - have < (16 if aligned else 64):
             return decl
         return decl[:-2] + f'    char pad_end[{want - have}];\n}};'
 

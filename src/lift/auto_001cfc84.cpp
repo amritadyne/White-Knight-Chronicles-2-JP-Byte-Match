@@ -4,6 +4,10 @@
 
 extern "C" {
 
+int fn_00038f84(void*);
+int fn_00038fc0(void*, void*, int);
+int fn_000394a4(void*, void*);
+int fn_00039a08(void*);
 void fn_001f326c(int, int, void*);
 
 extern char g_001d01f4_0[];
@@ -14,6 +18,15 @@ void fn_001d01f4(int a0, int a1, u32 a2) {
 extern char g_001d0224_0[];
 void fn_001d0224(int a0, int a1, u32 a2) {
     fn_001f326c((int)(a1), (int)((int)a2), (void*)(g_001d0224_0));
+}
+
+extern char g_001d0254_0[];
+void fn_001d0254(int a0, void* a1, u32 a2) {
+    char l[2096] __attribute__((aligned(8)));
+    fn_00038f84((void*)((&l)));
+    fn_000394a4((void*)((&l)), (void*)(g_001d0254_0));
+    fn_00038fc0((void*)((&l)), (void*)(a1), (int)((int)a2));
+    fn_00039a08((void*)((&l)));
 }
 
 }

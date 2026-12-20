@@ -10,10 +10,12 @@ void* fn_00041bd0(int);
 static void __attribute__((noinline)) stub_00072ec4(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static int __attribute__((noinline)) stub_00073a88(void) { int r; __asm__ volatile ("" : "=r"(r)); return r; }
 void* fn_0008a37c(u32, int);
-void fn_00bc2ee0(int, void*, int);
+void fn_00bc2ee0_2(int, void*, int);
+void fn_00bc2ee0(void*, void*, int);
 int fn_00bc2f10(void*, void*, int);
 int fn_00bc2fc0(void*, void*);
-void fn_00bc38f0(int);
+void fn_00bc38f0_2(int);
+void fn_00bc38f0(void*);
 
 struct unk_00072a30_gm7858;
 struct unk_00072a30_gm7858_0;
@@ -256,18 +258,29 @@ int fn_00072e60(int a0) {
     return (int)(1);
 }
 
+struct unk_00072ec4_a0 {
+    char pad_0[356];
+    u8 f_164;
+};
+void fn_00072ec4(unk_00072ec4_a0* a0) {
+    char l[368] __attribute__((aligned(8)));
+    fn_00bc38f0((void*)((&l)));
+    fn_00bc2ee0((void*)(a0), (void*)((&l)), (int)(355));
+    a0->f_164 = (u8)(0);
+}
+
 void fn_00072f2c(int a0, void* a1) {
     stub_00072ec4((int)(a0));
-    fn_00bc2ee0((int)(a0), (void*)(a1), (int)(355));
+    fn_00bc2ee0_2((int)(a0), (void*)(a1), (int)(355));
 }
 
 void fn_00072f78(int a0) {
-    fn_00bc38f0((int)(a0));
+    fn_00bc38f0_2((int)(a0));
     stub_00072ec4((int)(a0));
 }
 
 void fn_00073090(int a0) {
-    fn_00bc38f0((int)(a0));
+    fn_00bc38f0_2((int)(a0));
     stub_00072ec4((int)(a0));
 }
 

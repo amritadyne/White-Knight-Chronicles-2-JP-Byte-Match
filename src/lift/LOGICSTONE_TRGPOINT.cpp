@@ -6,6 +6,10 @@ extern "C" {
 
 int fn_00034814(void*, int, void*, int);
 float fn_00041b94(int);
+void fn_00041c84(void*, void*);
+void fn_00042d9c(void*);
+void fn_00042dd8(void*, void*, int);
+void fn_000430e4(void*);
 int fn_000c0304(int);
 void fn_003102e0(void*);
 void fn_00310318(void*);
@@ -36,6 +40,24 @@ int fn_005c9844(int a0) {
     float t0;
     t0 = fn_00041b94((int)(a0));
     (&g_005c9844_0)->f_4->f_59c = t0;
+    return (int)(1);
+}
+
+struct unk_005c9878_g1bdc;
+struct unk_005c9878_g1bdc {
+    char pad_0[4];
+    u32 f_4;
+};
+extern unk_005c9878_g1bdc g_005c9878_0;
+extern char g_005c9878_1[];
+int fn_005c9878(int a0, void* a1, u32 a2) {
+    char l[3792] __attribute__((aligned(8)));
+    (&g_005c9878_0)->f_4 = (u32)(a0);
+    fn_000430e4((void*)((&l)));
+    fn_00041c84((void*)((&l)), (void*)(g_005c9878_1));
+    fn_00042dd8((void*)((&l)), (void*)(a1), (int)((int)a2));
+    fn_00042d9c((void*)((&l)));
+    (&g_005c9878_0)->f_4 = (u32)(0);
     return (int)(1);
 }
 

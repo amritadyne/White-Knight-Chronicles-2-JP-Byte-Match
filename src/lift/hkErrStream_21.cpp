@@ -7,6 +7,9 @@ extern "C" {
 void fn_00ed2b78(void*, int, int, int);
 void fn_00ed48e8(void*, int, int, int);
 void fn_00ed57b8(void*, int, int, int, int, int);
+void fn_00ef2bdc(void*);
+void fn_00ef2c0c(void*);
+void fn_00ef4040(void*, void*, void*, void*);
 
 struct unk_00ec4f80_g6cd8;
 struct unk_00ec4f80_g6cd8 {
@@ -21,6 +24,13 @@ void fn_00ec4f80(int a0, int a1) {
         return;
     }
     (&g_00ec4f80_0)->f_0 = (u8)(0);
+}
+
+void fn_00ec8b00(void* a0, void* a1, void* a2) {
+    char l[208] __attribute__((aligned(8)));
+    fn_00ef2bdc((void*)((&l)));
+    fn_00ef4040((void*)((&l)), (void*)(a0), (void*)(a1), (void*)(a2));
+    fn_00ef2c0c((void*)((&l)));
 }
 
 void fn_00ec8b80(int a0, int a1, int a2) {

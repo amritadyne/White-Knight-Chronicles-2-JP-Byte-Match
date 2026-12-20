@@ -4,6 +4,10 @@
 
 extern "C" {
 
+void fn_00bcaa70(void*);
+void fn_00bcaa80(void*, void*);
+void fn_00bcaa90(void*, void*, int);
+void fn_00bcaaa0(void*);
 void fn_00bccc80(void*);
 void fn_00bccd10(void*);
 
@@ -24,6 +28,23 @@ void fn_00991b18(unk_00991b18_a0* a0) {
     fn_00bccd10((void*)((&a0->f_c)));
     fn_00bccc80((void*)((&a0->f_3c)));
     a0->f_80 = (u32)(0);
+}
+
+struct unk_00991b84_gm3c44;
+struct unk_00991b84_gm3c44 {
+    char pad_0[4];
+    u32 f_4;
+};
+extern unk_00991b84_gm3c44 g_00991b84_0;
+extern char g_00991b84_1[];
+void fn_00991b84(int a0, void* a1, u32 a2) {
+    char l[3792] __attribute__((aligned(8)));
+    (&g_00991b84_0)->f_4 = (u32)(a0);
+    fn_00bcaa70((void*)((&l)));
+    fn_00bcaa80((void*)((&l)), (void*)(g_00991b84_1));
+    fn_00bcaa90((void*)((&l)), (void*)(a1), (int)((int)a2));
+    fn_00bcaaa0((void*)((&l)));
+    (&g_00991b84_0)->f_4 = (u32)(0);
 }
 
 }

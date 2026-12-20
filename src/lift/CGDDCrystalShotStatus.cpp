@@ -4,10 +4,18 @@
 
 extern "C" {
 
+void* fn_0002b45c(int);
+int fn_00038f84(void*);
+int fn_00038fc0(void*, void*, int);
+int fn_0003939c(void*, void*, void*);
+int fn_000394a4(void*, void*);
+int fn_00039a08(void*);
 static int __attribute__((noinline)) stub_0037cbb0(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_0037cbf8(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_0037cd04(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_0037cd44(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_0037e300(void* p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+static int __attribute__((noinline)) stub_0037e4d8_2(void* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_0037e4d8(int p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 void* fn_0040b90c(u32);
 int fn_0048193c(u32, u32, u32);
@@ -109,6 +117,33 @@ u8 fn_0037e658(int a0) {
     int t0;
     t0 = stub_0037e4d8((int)(a0), (int)(320));
     return (u8)((u8)t0);
+}
+
+struct unk_0037e680_a0 {
+    char pad_0[360];
+    u32 f_168;
+    u32 f_16c;
+};
+extern char g_0037e680_0[];
+extern char g_0037e680_1[];
+int fn_0037e680(unk_0037e680_a0* a0, void* a1, u32 a2) {
+    void* t1;
+    int t5;
+    char l[2096] __attribute__((aligned(8)));
+    stub_0037e300((void*)(a0), (int)(0), (int)(1));
+    a0->f_16c = (u32)(0);
+    a0->f_168 = (u32)(0);
+    t1 = fn_0002b45c((int)(4));
+    FIELD(void*, g_0037e680_0, 0) = (void*)(a0);
+    fn_00038f84((void*)((&l)));
+    fn_000394a4((void*)((&l)), (void*)(g_0037e680_1));
+    fn_00038fc0((void*)((&l)), (void*)(a1), (int)((int)a2));
+    t5 = fn_0003939c((void*)((&l)), (void*)(t1), (void*)((&a0->f_168)));
+    a0->f_16c = (u32)(t5);
+    fn_00039a08((void*)((&l)));
+    FIELD(u32, g_0037e680_0, 0) = (u32)(0);
+    stub_0037e4d8_2((void*)(a0), (int)(1));
+    return (int)(1);
 }
 
 }
