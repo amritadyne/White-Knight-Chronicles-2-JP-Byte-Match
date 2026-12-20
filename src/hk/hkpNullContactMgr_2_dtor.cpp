@@ -4,6 +4,7 @@
 
 struct hk_thread_memory { void deallocateChunk(void*, int, int) throw(); };
 extern __thread hk_thread_memory* hk_tm;
+struct hk_ref { void release() throw(); };
 template<class T, int C> struct hk_array {
     T* m_data;
     int m_size;

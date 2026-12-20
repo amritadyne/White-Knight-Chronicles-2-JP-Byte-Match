@@ -140,6 +140,8 @@ def _elem_size(text):
 
 
 MEMBER_DTOR = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(void\*\)\(\(&a0->f_([0-9a-f]+)\)\)\);\n')
+PTR_RELEASE = re.compile(r'    if \(\(int\)\(a0->f_([0-9a-f]+)\) != \(int\)\(0\)\) \{\n'
+                         r'        (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(void\*\)\(a0->f_\1\)\);\n    \}\n')
 BASE_DTOR = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\((?:void\*|u32)\)\(a0\)\);\n')
 
 
@@ -160,6 +162,12 @@ def dtor_shape(code):
     while VT.match(rest):
         rest = rest[VT.match(rest).end():]
         items = []
+        while True:                                                   # the destructor's body: pointers released
+            p = PTR_RELEASE.match(rest)
+            if not p:
+                break
+            items.append(('p', int(p.group(1), 16)))
+            rest = rest[p.end():]
         while True:
             a = ARRAY_FREE.match(rest)
             if a:
@@ -174,7 +182,7 @@ def dtor_shape(code):
                     break
                 off = int(a.group(1), 16)
                 item = ('o', off)
-            if not off or last is not None and off >= last:
+            if not off or last is not None and off >= last or any(i[0] == 'p' and i[1] == off for i in items):
                 return None
             items.append(item)
             last = off
@@ -211,11 +219,13 @@ def dtor_source(address, shape, chain, mem=0):
     k = 0
     pre = []
     ordered = sorted((it for lv in levels for it in lv), key=lambda it: it[1])
+    if len({it[1] for it in ordered}) != len(ordered):
+        return None
     following = {it[1]: (ordered[i + 1][1] if i + 1 < len(ordered) else None) for i, it in enumerate(ordered)}
     def members(items):
         nonlocal pos, k
         out = []
-        for it in reversed(items):                                  # declared first, destroyed last
+        for it in sorted(items, key=lambda it: it[1]):              # declared first, destroyed last
             off = it[1]
             if off < pos:
                 return None
@@ -224,6 +234,9 @@ def dtor_source(address, shape, chain, mem=0):
             if it[0] == 'a':
                 out.append(f'hk_array<hk_e{it[2]}, {it[3]}> m_a{k};')
                 pos = off + 12
+            elif it[0] == 'p':
+                out.append(f'hk_ref* m_p{off:x};')
+                pos = off + 4
             else:
                 nxt = following[off]
                 n = max(1, (nxt - off) if nxt is not None else 4)
@@ -232,18 +245,23 @@ def dtor_source(address, shape, chain, mem=0):
                 pos = off + n
             k += 1
         return out
+    def release(items):
+        return ''.join(f' if (m_p{it[1]:x}) m_p{it[1]:x}->release();' for it in items if it[0] == 'p') + (' ' if any(it[0] == 'p' for it in items) else '')
     out = []
     prev = None
     for n, kind in enumerate(chain):
         name = f'{tag}_b{n}'
         base = f' : {prev}' if prev else ''
         body = []
+        stmts = release(owned.get(n, []))
+        if stmts and kind != 'v':
+            return None
         if kind == 'x':
             body.append(f'virtual ~{name}();')
         elif n == 0:
-            body.append(f'virtual ~{name}() {{}}' if kind == 'v' else 'virtual void hk_v();')
+            body.append(f'virtual ~{name}() {{{stmts}}}' if kind == 'v' else 'virtual void hk_v();')
         elif kind == 'v':
-            body.append(f'virtual ~{name}() {{}}')
+            body.append(f'virtual ~{name}() {{{stmts}}}')
         if mc is not None and n == mem:
             body.append('u16 m_memSizeAndFlags; short m_referenceCount;')
         own = members(owned.get(n, []))
@@ -262,7 +280,7 @@ def dtor_source(address, shape, chain, mem=0):
         delete = (f'void operator delete(void* p) {{ hk_tm->deallocateChunk(p, '
                   f'static_cast<{tag}_b{mem}*>(p)->m_memSizeAndFlags, {mc}); }} ')
     out.append(f'struct {tag} : {prev} {{ {delete}virtual ~{tag}(); {" ".join(own)} }};')
-    out.append(f'{tag}::~{tag}() {{}}')
+    out.append(f'{tag}::~{tag}() {{{release(levels[0])}}}')
     sym = f'._ZN{len(tag)}{tag}D{"0" if mc is not None else "2"}Ev'
     return '\n'.join(pre + out) + '\n', sym, {it[2] for lv in levels for it in lv if it[0] == 'a'}
 
@@ -271,6 +289,7 @@ def dtor_file(header, bodies, sizes):
     lines = list(header) + ['#include "wkc2.h"', '',
                             'struct hk_thread_memory { void deallocateChunk(void*, int, int) throw(); };',
                             'extern __thread hk_thread_memory* hk_tm;',
+                            'struct hk_ref { void release() throw(); };',
                             'template<class T, int C> struct hk_array {',
                             '    T* m_data;', '    int m_size;', '    int m_capacityAndFlags;',
                             '    ~hk_array() {',
