@@ -1031,6 +1031,117 @@ def index_loops(code):
     return result
 
 
+PW_STEP = re.compile(r'^( +)(v\d+) = \((int|u32|void\*)\)\(\(char\*\)\2 \+ (\d+)\);$')
+
+
+def pointer_walks(code):
+    """[(new declarations, code)]: each int, u32 or void* variable set once
+    before a loop and stepped once in it by a constant (v = (int)(X); ...
+    v = (int)((char*)v + 8);), read through FIELD at offsets inside one
+    step, as a pointer to a record of that size walked with p++:
+    FIELD(T, v, D) -> p->f_D. GCC then starts the induction variable at
+    the record, not at the member (fn_0093c1ec: addi r3,r3,22416; lfs
+    f0,4(r3) where the lifted form starts at 22420). Any start; each
+    variable alone, and all at once."""
+    lines = code.split('\n')
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', lines[0])
+    if not m0:
+        return []
+    address = m0.group(1)
+    cands = []
+    for k, l in enumerate(lines):
+        sm = PW_STEP.match(l)
+        if not sm:
+            continue
+        var, stride = sm.group(2), int(sm.group(4))
+        sets = [i for i, x in enumerate(lines) if re.match(rf'^ +{var} = ', x)]
+        if len(sets) != 2 or sets[1] != k:
+            continue
+        ini = sets[0]
+        im = re.fullmatch(rf'( +){var} = \((?:int|u32|void\*)\)\((.*)\);', lines[ini])
+        if not im or re.search(rf'\b{var}\b', im.group(2)):
+            continue
+        # The step inside a loop that the start is outside of.
+        if len(sm.group(1)) <= len(im.group(1)):
+            continue
+        fields, ok = {}, True
+        for i, x in enumerate(lines):
+            if i in (ini, k) or not re.search(rf'\b{var}\b', x):
+                continue
+            for fm in re.finditer(rf'FIELD\(([\w ]+\*?), (?:\(char\*\){var} \+ (-?\d+)|{var}), (-?\d+)\)', x):
+                r = int(fm.group(2) or 0) + int(fm.group(3))
+                if r < 0 or fields.setdefault(r, fm.group(1)) != fm.group(1):
+                    ok = False
+        if not ok or not fields:
+            continue
+        cands.append((var, stride, ini, k, fields, im.group(2)))
+    if not cands:
+        return []
+
+    params = {}
+    pm = re.match(r'^.*?\bfn_[0-9a-f]{8}\((.*?)\)(?: throw\(\))? \{$', lines[0])
+    if pm:
+        params = {q.split()[-1].lstrip('*'): q for q in (x.strip() for x in pm.group(1).split(',')) if q}
+
+    def apply(chosen, how='plain'):
+        decls, text = [], list(lines)
+        for n, (var, stride, ini, k, fields, start) in enumerate(chosen):
+            tag = f'pw_{address}_{var}'
+            pos, rec = 0, []
+            for r in sorted(fields):
+                if r < pos:
+                    return None
+                if r > pos:
+                    rec.append(f'char pad_{pos:x}[{r - pos}];')
+                rec.append(f'{fields[r]} f_{r:x};')
+                pos = r + _field_size(fields[r])
+            if pos > stride:
+                return None
+            if pos < stride:
+                rec.append(f'char pad_{pos:x}[{stride - pos}];')
+            decls.append(f'struct {tag} {{ {" ".join(rec)} }};')
+            w = f'pw{var[1:]}'
+            init = f'({tag}*)({start})'
+            if how != 'plain':
+                rest, off = _split_const(start)
+                rest = re.sub(r'^\(char\*\)', '', rest)
+                otag = f'pwo_{address}_{var}'
+                decls.append(f'struct {otag} {{ {f"char pad[{off}]; " if off else ""}{tag} e[1]; }};')
+                init = f'(({otag}*)({rest}))->e'
+                if how == 'param':
+                    rest = _strip(rest)
+                    others = [x for i, x in enumerate(lines) if i not in (0, ini) and re.search(rf'\b{rest}\b', x)]
+                    if rest not in params or others:
+                        return None
+                    text[0] = text[0].replace(params[rest], f'{otag}* {rest}')
+                    init = f'{rest}->e'
+            for i, x in enumerate(text):
+                if i == ini:
+                    text[i] = re.sub(rf'{var} = .*', f'{w} = {init};', x)
+                elif i == k:
+                    text[i] = re.sub(rf'{var} = .*', f'{w}++;', x)
+                elif re.fullmatch(rf'    (?:int|u32|void\*) {var};', x):
+                    text[i] = f'    {tag}* {w};'
+                elif re.search(rf'\b{var}\b', x):
+                    x = re.sub(rf'FIELD\(([\w ]+\*?), (?:\(char\*\){var} \+ (-?\d+)|{var}), (-?\d+)\)',
+                               lambda fm: f'{w}->f_{int(fm.group(2) or 0) + int(fm.group(3)):x}', x)
+                    x = re.sub(rf'\(void\*\)\({var}\)', f'(void*)({w})', x)
+                    x = re.sub(rf'\b{var}\b', f'((int)({w}))', x)
+                    text[i] = x
+        return decls, '\n'.join(text)
+    out = []
+    for how in ('plain', 'member', 'param'):
+        for c in cands:
+            r = apply([c], how)
+            if r:
+                out.append(r)
+        if len(cands) > 1:
+            r = apply(cands, how)
+            if r:
+                out.append(r)
+    return out
+
+
 def uint_params(code):
     """int_params with the parameters taken as unsigned: GCC then
     zero-extends `this` once for a virtual call through it, where an int
@@ -1598,7 +1709,60 @@ def byte_orders(code):
     return ['\n'.join(out)] if changed else []
 
 
-def ctor_tails(decls, code):
+def adjacent_swaps(code):
+    """The code with two neighbouring member stores (STORE_TO lines, no
+    call) exchanged, each pair once."""
+    lines = code.split('\n')
+    out = []
+    for i in range(len(lines) - 1):
+        a, b = lines[i], lines[i + 1]
+        if STORE_TO.match(a) and STORE_TO.match(b) and 'fn_' not in a + b:
+            new = lines[:]
+            new[i], new[i + 1] = b, a
+            out.append('\n'.join(new))
+    return out
+
+
+FILL_CALL = re.compile(r'fn_[0-9a-f]{8}\(\(void\*\)\(\(&a0->f_([0-9a-f]+)\)\), .*\(int\)\((\d+)\)\);$', re.M)
+
+
+def swap_bools(decls, code):
+    """[decls]: for ctor_swaps, one bool set: the u8 members set only to
+    0/1, but not those inside a range a call fills (fn(&a0->f_4, src, 32)
+    copies f_4..f_23; f_23 is the last byte of that char array, which the
+    constructor then clears: fn_0090c44c, fn_006e436c)."""
+    filled = set()
+    for m in FILL_CALL.finditer(code):
+        start = int(m.group(1), 16)
+        filled |= set(range(start, start + int(m.group(2))))
+    fields = []
+    for field in dict.fromkeys(f for f, _ in BOOL_STORE.findall(code)):
+        stores = re.findall(r'(?:->|\bl\.)' + field + r' = ([^;]+);', code)
+        if int(field[2:], 16) in filled or any(not re.fullmatch(r'\(u8\)\([01]\)', x) for x in stores):
+            continue
+        if any(f'\n    u8 {field};' in d for d in decls if d.startswith('struct ')):
+            fields.append(field)
+    if not fields:
+        return []
+    new = []
+    for d in decls:
+        if d.startswith('struct '):
+            for f in fields:
+                d = d.replace(f'\n    u8 {f};', f'\n    bool {f};')
+        new.append(d)
+    return [new]
+
+
+def ctor_swaps(decls, code):
+    """[(decls, code)]: ctor_tails on each of its store orders with two
+    neighbouring stores exchanged. The lift copies the original's scheduled
+    order, and member order (sorted_stores) is the source order only up to
+    a swap of two stores of constants (fn_0090c44c: f_80 = -1 before
+    f_7c = 220, sorted otherwise, its flags bool)."""
+    return ctor_tails(decls, code, swaps=True)
+
+
+def ctor_tails(decls, code, swaps=False):
     """[(decls, code)]: ctor_chain with u8 members set only to 0 or 1
     declared bool (bool_fields), the stores also in member order
     (sorted_stores), and the alternation also stopped after the first k
@@ -1613,7 +1777,10 @@ def ctor_tails(decls, code):
     if n < 2:
         return []
     byte_runs = memsets(code) + byte_orders(code)
-    for v in dict.fromkeys([code] + sorted_stores(code) + sorted_kinds(code) + byte_runs):
+    bases = list(dict.fromkeys([code] + sorted_stores(code) + sorted_kinds(code) + byte_runs))
+    if swaps:                                            # member order first; capped (SWAP_LIMIT)
+        bases = list(dict.fromkeys(x for b in bases[1:] + bases[:1] for x in adjacent_swaps(b) if x not in bases))
+    for v in bases:
         bools = bool_sets(decls, v)
         if not bools and v is code:
             continue
@@ -1621,9 +1788,14 @@ def ctor_tails(decls, code):
         if bools:
             routes += [(p, k) for k in range(n - 1, 1, -1) for p in (1, 0)]
         for d, c in ctor_chain(decls, v, routes):
-            for bd in bool_sets(d, c) or [d]:
+            for bd in (swap_bools(d, c) if swaps else bool_sets(d, c)) or [d]:
                 out.append((bd, c))
+        if swaps and len(out) >= SWAP_LIMIT:
+            return out[:SWAP_LIMIT]
     return out
+
+
+SWAP_LIMIT = 160                                         # ctor_swaps forms per function
 
 
 def bool_sets(decls, code, limit=4):
@@ -3769,7 +3941,7 @@ def _mh_constant(rhs):
     return not re.search(r'\b(?:a|v|t|l)\d*\b|->|\bg_|\bfn_|&', rhs)
 
 
-def member_helpers(code):
+def member_helpers(code, ordered=False):
     """[code]: runs of stores into one member's bytes (((u32*)(&a0->f_24))[2]
     and the like, constants only) as a static inline helper taking the
     member's address: the helper's parameter is a pointer of its own, so
@@ -3810,7 +3982,10 @@ def member_helpers(code):
             hname = f'mh_{name[3:]}_{n}'
             var, field = _mh_store(lines[i])[:2]
             body = []
-            for line in lines[i:j]:
+            run = lines[i:j]
+            if ordered:                                  # member order (member_ctors)
+                run = sorted(run, key=lambda l: _mh_store(l)[3])
+            for line in run:
                 _, _, ty, off, rhs = _mh_store(line)
                 body.append(f'    FIELD({ty}, p, {off}) = {rhs};')
             helpers.append(f'static inline void {hname}(char* p) {{\n' + '\n'.join(body) + '\n}')
@@ -3933,6 +4108,32 @@ def hk_pushes(code):
     return out[-1:] + out[:-1] if out else []
 
 
+def member_ctors(decls, code):
+    """[(decls, code)]: member_helpers with each helper's stores in member
+    order (the inlined constructor of a sub-object sets its words in
+    declaration order; sched1 shuffles them, and the lift copies the
+    shuffled order), the other stores also in member order and with two
+    neighbouring ones exchanged, and the u8 members set only to 0/1
+    declared bool. Constructors only (fn_00626a60: stwu r0,132(r9) for
+    the helper, then f_74, f_24, f_9c)."""
+    if not re.search(r'^    a0->f_[0-9a-f]+ = \(void\*\)\(g_[0-9a-f]{8}_\d+\);$', code, re.M):
+        return []                                        # constructors only
+    out = []
+    for v in member_helpers(code, ordered=True):
+        bases = list(dict.fromkeys([v] + sorted_stores(v)))
+        bases += [x for b in list(bases) for x in adjacent_swaps(b)]
+        sets = [decls] + bool_sets(decls, v)[:1]
+        for x in dict.fromkeys(bases + reorders(v)[:8]):
+            lines = x.split('\n')
+            k = next(i for i, l in enumerate(lines) if re.match(r'^\S.*? fn_[0-9a-f]{8}\(', l))
+            head, fn = '\n'.join(lines[:k]), '\n'.join(lines[k:])
+            for d in sets:
+                # the vtable members may_alias (ctor_chain's types, no
+                # alternation), so no store moves above the vtable's
+                out += [(cd, head + '\n' + cc) for cd, cc in ctor_chain(d, fn, routes=[(0, 0)])]
+    return out[:200]
+
+
 def only_forms(decls, code, calls, address):
     """The forms named in WKC2_PERM_ONLY, as _forms makes them."""
     forms = []
@@ -3986,6 +4187,10 @@ def only_forms(decls, code, calls, address):
     if 'ctor_chain' in ONLY:
         for d, v in ctor_chain(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'ctor_swaps' in ONLY:
+        forms += [(d, v, calls) for d, v in ctor_swaps(decls, code)]
+    if 'member_ctors' in ONLY:
+        forms += [(d, v, calls) for d, v in member_ctors(decls, code)]
     if 'ctor_tails' in ONLY:
         forms += [(d, v, calls) for d, v in ctor_tails(decls, code)]
     if 'ctor_nested' in ONLY:
@@ -4027,6 +4232,9 @@ def only_forms(decls, code, calls, address):
     if 'member_bases' in ONLY:
         for extra, v in member_bases(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    if 'pointer_walks' in ONLY:
+        for extra, v in pointer_walks(code):
+            forms += [(decls + extra, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     if 'index_loops' in ONLY:
         for extra, v in index_loops(code):
             forms += [(decls + extra, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
@@ -4130,6 +4338,11 @@ def _forms(item):
     # ... with flags declared bool, stores in member order, byte runs in
     # index order or as a memset, and shorter alternations (ctor_tails).
     forms += [(d, v, calls) for d, v in ctor_tails(decls, code)]
+    # ... on store orders with two neighbouring stores exchanged (ctor_swaps).
+    forms += [(d, v, calls) for d, v in ctor_swaps(decls, code)]
+    # Constructors: a sub-object's words set by an inline helper in member
+    # order, so the first store is a stwu (member_ctors).
+    forms += [(d, v, calls) for d, v in member_ctors(decls, code)]
     # ... and with a run of word zeros as a memset (word_memsets).
     for v in word_memsets(code):
         for fdecls in float_zeros(decls, v):
@@ -4145,6 +4358,9 @@ def _forms(item):
     # taken first (member_bases), lifted and in offset order.
     for extra, v in member_bases(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # Pointers stepped in a loop as walked record pointers (pointer_walks).
+    for extra, v in pointer_walks(code):
+        forms += [(decls + extra, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     # ... widened: any bound, do loops, other bases (index_loops).
     for extra, v in index_loops(code):
         forms += [(decls + extra, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
