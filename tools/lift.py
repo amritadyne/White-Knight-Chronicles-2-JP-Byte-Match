@@ -1173,8 +1173,11 @@ class Lifter:
         frame = next((-s16(w & 0xFFFC) for w in self.words[:6] if w >> 26 == 62 and w & 3 == 1 and (w >> 16) & 31 == 1), None)
         if frame is None:
             return None
-        saved = sum(1 for w in self.words[:40]
-                    if (w >> 16) & 31 == 1 and (w >> 21) & 31 >= 14 and (w >> 26 == 62 and w & 3 == 0 or w >> 26 == 54))
+        # Distinct save slots above the locals: a std r31,d(r1) below them
+        # stores an outgoing stack argument (fn_00dee8e8), not a save.
+        saved = len({s16(w & 0xFFFC) for w in self.words[:40]
+                     if (w >> 16) & 31 == 1 and (w >> 21) & 31 >= 14 and (w >> 26 == 62 and w & 3 == 0 or w >> 26 == 54)
+                     and s16(w & 0xFFFC) >= self.locals_base})
         return frame - self.locals_base - 8 * saved
 
     def pad_locals(self, decl, layout):
@@ -3221,6 +3224,28 @@ class Lifter:
                     size = self.locals_size() // 16 * 16      # GCC rounds the locals area to 16 bytes
                 top.append(f'char l[{(size + 7) // 8 * 8}] __attribute__((aligned(8)));')
         top += [f'{t} {n};' for t, n in self.vars]
+        # A parameter one call passes an address in and another a constant
+        # (0 for a null pointer) is a pointer: as int, the address is
+        # sign-extended (extsw), as the hkClass constructor's parent class
+        # argument in Havok's static initializers (fn_00dee8e8).
+        seen = {}
+        def walk(x):
+            if isinstance(x, dict):
+                if x.get('fptr') is None and not x.get('virtual'):
+                    seen.setdefault(x['target'], []).append(x['args'])
+            elif isinstance(x, (list, tuple)):
+                for e in x:
+                    walk(e)
+        walk(self.stmts)
+        pointer_params = {}
+        for target, calls in seen.items():
+            if len(calls) < 2 or len({len(a) for a in calls}) != 1:
+                continue
+            for i in range(len(calls[0])):
+                tys = [CTYPES.get(a[i].ctype, 'int') for a in calls]
+                if 'void*' in tys and all(t == 'void*' or t == 'int' and re.fullmatch(r'-?\d+', a[i].text)
+                                          for t, a in zip(tys, calls)):
+                    pointer_params.setdefault(target, set()).add(i)
         def lines(stmts, indent):
             out = []
             pad = '    ' * indent
@@ -3253,6 +3278,7 @@ class Lifter:
                     continue
                 if isinstance(st, dict):
                     types = [CTYPES.get(a.ctype, 'int') for a in st['args']]
+                    types = ['void*' if i in pointer_params.get(st['target'], ()) else t for i, t in enumerate(types)]
                     rtype = st['type'] if st['used'] else 'void'
                     if not st['used'] and VALUED_CALLEES and RETURNS \
                             and RETURNS.get(st['target']):

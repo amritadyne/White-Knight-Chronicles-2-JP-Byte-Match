@@ -155,9 +155,11 @@ def compile_texts(texts, flags=CFLAGS):
     compiler's messages if it failed}. Nothing is written to the disk on
     Windows (sources go in and objects come out as tars): for throwaway
     variants, of which the permuter compiles hundreds of thousands, file
-    writes and reads cost more than the compiles."""
+    writes and reads cost more than the compiles. flags: one list for all,
+    or {name: flags} (a name missing from it gets CFLAGS)."""
     names = list(texts)
     out = {}
+    flag_of = (lambda name: flags.get(name, CFLAGS)) if isinstance(flags, dict) else (lambda name: flags)
     if os.name != 'nt':
         tmp = BUILD / 'texts'
         shutil.rmtree(tmp, ignore_errors=True)
@@ -166,7 +168,7 @@ def compile_texts(texts, flags=CFLAGS):
         for n, name in enumerate(names):
             paths[name] = tmp / f'{n}.cpp'
             paths[name].write_text(texts[name], encoding='utf-8', newline='\n')
-        compiled = compile_all(list(paths.values()), {p_: flags for p_ in paths.values()}, remember=False)
+        compiled = compile_all(list(paths.values()), {p_: flag_of(name) for name, p_ in paths.items()}, remember=False)
         for name, path in paths.items():
             r = compiled[path]
             out[name] = r if isinstance(r, str) else Path(r).read_bytes()
@@ -186,7 +188,7 @@ def compile_texts(texts, flags=CFLAGS):
             tf.addfile(info, io.BytesIO(data))
         with tarfile.open(fileobj=buf, mode='w') as tf:
             tf.add(ROOT / 'include', arcname='include')
-            jobs = ''.join(f'/c/bin/ppu-lv2-g++ s/{n}.cpp o/{n}.o {",".join(flags)}\n' for n in range(len(part)))
+            jobs = ''.join(f'/c/bin/ppu-lv2-g++ s/{n}.cpp o/{n}.o {",".join(flag_of(name))}\n' for n, name in enumerate(part))
             add(tf, 'jobs.txt', jobs.encode())
             add(tf, 'compile.sh', script.encode())
             for n, name in enumerate(part):

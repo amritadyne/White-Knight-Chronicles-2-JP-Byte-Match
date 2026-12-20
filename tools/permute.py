@@ -12,6 +12,7 @@ Matched functions go to src/perm/<unit>.cpp; tools/lift.py then leaves them
 alone. Existing src/perm files are kept and extended.
 """
 import bisect
+import fnmatch
 import hashlib
 import itertools
 import multiprocessing
@@ -26,7 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import JOBS
-from common import BUILD, CFLAGS, ROOT, Object, Original, load_functions, load_units
+from common import BUILD, CFLAGS, ROOT, Object, Original, load_flags, load_functions, load_units
 from lift import callee_name, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, u32_objects, u32_voids, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
@@ -1224,6 +1225,40 @@ def sorted_stores(code):
     return ['\n'.join(out)] if changed else []
 
 
+def held_stores(code):
+    """[code]: in a run of stores to one object's members (as lifted and in
+    member order), a value read from memory held in a temporary before the
+    run: the original reads it first and its store goes out first (the
+    Havok static initializers: a hkTypeInfo built from getVtable()'s
+    local, `vt = u.ptr`, fn_00dee8e8)."""
+    out = []
+    for v in dict.fromkeys([code] + sorted_stores(code)):
+        lines = v.split('\n')
+        i = 0
+        while i < len(lines):
+            m = STORE_TO.match(lines[i])
+            j = i
+            while j < len(lines):
+                n = STORE_TO.match(lines[j])
+                if not (m and n and n.group(1) == m.group(1) and n.group(2) == m.group(2)
+                        and 'fn_' not in n.group(4) and m.group(2) not in n.group(4)):
+                    break
+                j += 1
+            if j - i >= 2:
+                for k in range(i, j):
+                    n = STORE_TO.match(lines[k])
+                    c = re.fullmatch(r'\((\w+\*?)\)\((.*)\)', n.group(4))
+                    if c and re.search(r'(?:\.|->)f_[0-9a-f]+', c.group(2)) and 'wkc2_h' not in v:
+                        new = list(lines)
+                        new[k] = f'{n.group(1)}{n.group(2)}->f_{n.group(3)} = ({c.group(1)})(wkc2_h);'
+                        new.insert(i, f'{n.group(1)}{c.group(1)} wkc2_h = {c.group(2)};')
+                        out.append('\n'.join(new))
+                i = j
+            else:
+                i += 1
+    return out
+
+
 def cheap_variants(code):
     """The few whole-function forms worth a compile for larger functions:
     a struct returned by value, the void version and pointer tests."""
@@ -2148,7 +2183,7 @@ def variants(code):
     void = voided(code)
     sret = struct_return(code)
     extras = [v for v in (sret, void) if v]
-    for other in unsigned_counts(code) + wide_signs(code) + xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + nested_calls(code) + hoist_args_b(code) + uint_params(code) + uint_composites(code) + vec_temps(code) + vec_struct_temps(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
+    for other in unsigned_counts(code) + wide_signs(code) + xor_compares(code) + wide_ops(code) + branch_returns(code) + return_types(code) + store_flags(code) + switch_types(code) + hoist_loads(code) + held_stores(code) + nested_calls(code) + hoist_args_b(code) + uint_params(code) + uint_composites(code) + vec_temps(code) + vec_struct_temps(code) + inline_helpers(code) + memsets(code) + pointer_tests(code) + int_params(code) + merge_ors(code) + tail_flips(code) + flips(code) + swaps(code) + ([void] if void else []):
         extras.append(other)
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
@@ -3650,27 +3685,43 @@ def main():
     # In chunks of functions: their new variants are compiled, compared and
     # recorded before the next chunk is made (all of them at once took more
     # memory than the machine has once the limits went up).
+    # Each variant is compiled with the flags its unit's src/perm file will
+    # get from config/flags.txt (the Havok units: -fno-strict-aliasing), so
+    # a form found is one that matches once installed. WKC2_CFLAGS set: those
+    # flags for every function (an experiment). Flags other than CFLAGS go
+    # into the tried digest, so a variant tried at plain -O2 is tried again.
+    overrides = [] if os.environ.get('WKC2_CFLAGS') else load_flags()
+    unit_flags = {}
+    def flags_at(address):
+        i = bisect.bisect_right(starts, address) - 1
+        unit = units[i][0] if i >= 0 and address < units[i][2] else 'unknown'
+        if unit not in unit_flags:
+            rel = f'src/perm/{short_name(unit)}.cpp'
+            unit_flags[unit] = next((f for pattern, f in overrides if fnmatch.fnmatch(rel, pattern)), CFLAGS)
+        return unit_flags[unit]
     found, total = {}, 0
     with multiprocessing.Pool(JOBS, initializer=_worker_init) as pool, tried_path.open('a') as record:
         for c in range(0, len(todo), CHUNK):
-            jobs, info, digests, texts = [], {}, {}, {}
+            jobs, info, digests, texts, flags_of = [], {}, {}, {}, {}
             for address, _, forms in pool.imap(_forms, todo[c:c + CHUNK], chunksize=4):
                 for k, (form_decls, variant, form_calls) in enumerate(forms):
                     text = file_text([], form_calls, [(address, form_decls, variant)])
-                    digest = hashlib.sha1((salt + text).encode('utf-8')).hexdigest()[:20]
+                    fl = flags_at(address)
+                    digest = hashlib.sha1((salt + ('' if fl == CFLAGS else ' '.join(fl)) + text).encode('utf-8')).hexdigest()[:20]
                     if digest in tried:
                         skipped += 1
                         continue
                     tried.add(digest)                    # the same text twice in one run: once
                     path = WORK / f'{address:08x}_{k}.cpp'      # a name only: compiled from memory
                     texts[path] = text
+                    flags_of[path] = fl
                     jobs.append(path)
                     info[path] = (address, form_decls, variant, form_calls)
                     digests[path] = digest
             total += len(jobs)
             if not jobs:
                 continue
-            compiled = compile_texts(texts)
+            compiled = compile_texts(texts, flags_of)
             tasks = [(str(path), compiled[path], info[path][0]) for path in jobs if not isinstance(compiled[path], str)]
             for path, address in pool.imap(_compare, tasks, chunksize=64):
                 if path is not None and address not in found:

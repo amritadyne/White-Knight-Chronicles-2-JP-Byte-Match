@@ -2,7 +2,8 @@
 # Search other source forms for every lifted near-miss, then converge the
 # lifter output: unpruned lift; drop only what does not compile (repeat), so
 # every near-miss is checked; tools/permute.py; tools/classgen.py
-# (constructors as C++ classes); tools/lift_all.sh.
+# (constructors as C++ classes); tools/hkgen.py (Havok hkArray inlines);
+# tools/lift_all.sh.
 #   sh tools/permute_all.sh [python]
 PY=${1:-python3}
 rm -f build/lift_pruned.txt
@@ -14,4 +15,5 @@ done
 $PY tools/permute.py build/check_unpruned.log
 [ -f build/vtables.json ] || $PY tools/classes.py
 $PY tools/classgen.py
+$PY tools/hkgen.py
 sh tools/lift_all.sh "$PY"
