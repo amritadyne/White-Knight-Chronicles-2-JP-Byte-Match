@@ -30,7 +30,8 @@ tools.
   00a41c44 is now `.u_00763214`, identical bytes). Measured with
   `WKC2_PERM_ONLY=ctor_swaps,member_ctors` over the 15,757 near-misses of
   an unpruned lift (about 45,000 variants, 9 minutes), then classgen,
-  lift_all, port_usa, check. Both forms are in the default cycle.
+  lift_all, port_usa, check; **27,035** merged with Moss and Pike
+  (26,991), nothing lost. Both forms are in the default cycle.
   - **Scoring the ctor_chain/ctor_tails near-misses** (script
     build/try/w/score.py, not committed: best fuzzy per function over a
     set of forms, and the instruction-kind delta of the best one): 1,606
@@ -97,6 +98,219 @@ tools.
     reordered vtable stores, worth a delta pass of their own); the
     "lacks addi" group (16); stfsu/sthu/stbu versions of member_ctors
     (member_helpers takes them, untested).
+<!-- moss -->
+- Cloud session "Moss", 2026-12-20 (4 cores): Havok patterns (0xbd0000 up,
+  `-O2 -fno-strict-aliasing`). 26,832 -> 26,858 alone (+26), **26,983**
+  merged with Pike/Wren, nothing lost.
+  - **hkArray is the Havok shape to teach.** 646 Havok functions contain
+    `clrlwi rX,rY,2` (`m_capacityAndFlags & 0x3fffffff`, hkArray's
+    capacity mask) and none of them matched. hkArray<T> is
+    `{ T* m_data; int m_size; int m_capacityAndFlags; }`. The lifter cannot
+    write them back: pushBack's two paths (with and without the
+    `_reserveMore` call, fn_00c86620) come out as two copies of the tail,
+    and the r3 left over from the call's argument becomes a return value.
+  - **`tools/hkgen.py` (new, in permute_all.sh after classgen; +19):**
+    functions that are one `m_array.pushBack(e)` on a member: tries the
+    offset the code adds to r3 (or 0) x element u32/void*/u8/u16/u64/float
+    x by value/const ref, compiled with the unit's flags, matches to
+    `src/hk/`. fn_00e05e58 matched on the first hand try:
+    `struct A { u32* m_data; int m_size; int m_capacityAndFlags; void
+    pushBack(u32 e) { if (m_size == (m_capacityAndFlags & 0x3fffffff))
+    fn_00c86620(this, 4); m_data[m_size++] = e; } };`. Not covered yet:
+    struct elements built from several arguments (fn_00cf23bc, 12-byte
+    element from a1..a3, array reached through `this->f_8 + 64`), and the
+    many larger functions with pushBack/expandOne/setSize/reserve inline
+    in a longer body. Next: more templates (expandOne, setSize, removeAt,
+    struct elements), or a lifter idiom that merges the reserve call's
+    paths. The hkArray destructor (`if (m_capacityAndFlags >= 0)
+    deallocateChunk(m_data, (cap & mask) * sizeof(T), 24)`) is already
+    classgen's member_destructor.
+  - **permute.py compiled every variant at plain -O2**, also Havok ones,
+    whose src/perm files are then built with -fno-strict-aliasing (and
+    classgen.py its work files, whose paths match no flags.txt pattern).
+    Both now use the flags of the file a match is installed in; flags other
+    than CFLAGS go into the tried digest (so nothing tried at -O2 is
+    skipped). classgen gave the same 845 either way. **randperm.py still
+    compiles everything at CFLAGS** (left unchanged on request): for
+    Havok near-misses run it with `WKC2_CFLAGS="-O2 -fno-strict-aliasing"`
+    and a Havok-only `WKC2_RAND_ADDRS`, or teach it the same per-unit flags.
+    Permute over the 202 Havok near-misses at 60%+ with the right flags:
+    +7. The other ~2,500 Havok near-misses were not permuted (a full
+    Havok permute on 4 cores is over an hour): a lead for a bigger machine
+    (`WKC2_PERM_ADDRS` with the Havok near-misses).
+  - **Havok static initializers** (deltas group "ours extra extsw", 31,
+    348 bytes x15, fn_00dee8e8; and "extsw x2", 10): two hkClass
+    constructions (fn_00c92cd0, 14 arguments) and two hkTypeInfo-like
+    4-word globals, the second's vtable from `getVtable()` (a 16-aligned
+    local union holding the object, built by the finish constructor
+    fn_00e5e6e4(buf, 0)). Three fixes: (1) lift.py: a callee parameter that
+    one call passes an address in and another a constant is `void*` (the
+    parent class; as int it was sign-extended); (2) lift.py `locals_size`
+    counted the `std r31,d(r1)` stores of outgoing stack arguments as
+    register saves, so the union was not padded to the original's frame;
+    (3) permute `held_stores`: the read of the local held in a temporary
+    before the stores (`u32 vt = l.f_0;`). fn_00dee8e8 then matches by
+    hand with the first global's stores in order f_0, f_8, f_4, f_c and
+    the second's in member order (build/try/m/o/t_tmp.cpp, not committed);
+    held_stores only pairs the hold with the lifted or the all-sorted
+    order, so it gave 2 elsewhere (fn_00def254, fn_00d80a08) but not this
+    family. Next: held_stores combined with store_swaps / per-run sorting.
+  - **Havok deleting destructors (groups "lacks lwz x2, stw x2", 52 of
+    88 bytes, and "lacks lwz, rldicl, stw", 44 of 80 bytes): closer, not
+    solved.** The RTTI names of their vtables (`build/vtables.json` via the
+    TOC slots) give the real chains, e.g. fn_00dd310c stores hkpNullAgent,
+    hkpCollisionAgent and (through the `clrldi` copy of this that is
+    operator delete's argument) hkBaseObject; fn_00f75f00 stores
+    hkaAnimatedReferenceFrame and hkBaseObject. As real C++ (`struct BO {
+    virtual ~BO() {} }; struct RO : BO { virtual ~RO() {} u16 m_mem; short
+    m_ref; }; struct X : ... { void operator delete(void* p) {
+    TM::getInstance().deallocateChunk(p, static_cast<RO*>(p)->m_mem, MC); }
+    virtual ~X(); }; X::~X() {}` with `__thread TM* tm` defined in the file,
+    local-exec) the stores survive exactly as in the original: the
+    out-of-line ~X's `this` is DImode and the inlined bases' an SImode
+    subreg, so only the last base store through the subreg survives flow's
+    dead-store removal. 88-byte family: 77% with X : M : RO : BO, **86.36%**
+    with 4+ levels of inline virtual destructors (or 2 implicit levels); the
+    80-byte family 85% with X : RO : BO. Only register choice is left (80:
+    the TLS address in r11 where the original has r9; 88: hkBaseObject's
+    vtable in r5 for r7). Unchanged by: operator delete in X/RO/the middle,
+    sized delete, getInstance through a reference/pointer/function, TLS as
+    a struct member, extern local-exec TLS, casts through other types or
+    inline helpers, 40 single -fno-* flags. The original seems to have one
+    more pseudo live early (that takes r11, then is folded away, as in
+    ctor_chain). Scripts in build/try/m/ of that session (gen2.py,
+    gen3.py, var.py; not committed).
+  - build/try/m/vt.py (not committed; 20 lines): for a function, the RTTI
+    class name of each vtable it loads from the TOC (toc_bases from
+    classgen.py + build/vtables.json). Worth a tool: it names the classes
+    of every Havok constructor and destructor.
+<!-- pike2 -->
+- Cloud session "Pike", 2026-12-20, second job (Warden: widen
+  int_index_loops).
+  - Why int_index_loops gave up (351 near-misses below 0xbd0000 with an
+    int pointer step, `_il_fail` codes in permute.py): 246 had no
+    `for (v = 0; v < N; v++)` loop with the steps at the end of its body
+    (253 loops are `do {} while`, 118 `for (;;)`, others have a variable
+    bound or steps in mid-body), 37 a start that is not a parameter plus a
+    constant, 5 a pointer read after the loop, 4 more than two
+    assignments, 7 field clashes; 52 applied.
+  - **`index_loops` in tools/permute.py (default cycle; +8):** the widened
+    form. Loops: `for (i = 0; ...; i++)` with any bound, and `do {} while`
+    with a counter from 0 stepped by 1. Pointers: int, u32 or void*,
+    stepped once at the body's top level, used only before the step,
+    starting from a parameter, temporary, member or global member (plus a
+    constant or as `&b->f_X`). A pointer read after the loop keeps its own
+    steps. Five spellings: subscripts with a cast base, through a local
+    `O*`, a typed **element pointer walked with `p++`** (cast base, or the
+    parameter declared `O*`), and subscripts on the retyped parameter.
+    The walk is new and matched fn_0093c1ec (subscripts there are 89%:
+    GCC folds the member offset into the induction variable's start);
+    the subscript form matched fn_008898d8 as before. 152 of the 351 get
+    variants (7,000 in all), 8 match: 26,947 -> **26,955**, nothing lost.
+  - Most of the 152 come out no closer than the lifted form (sampled 30:
+    two improved). The originals mostly walk a pointer and differ
+    elsewhere: fn_0014da78 returns the found element through a clrldi of
+    the 64-bit walker each pass (19% in every spelling).
+  - **`pointer_walks` in tools/permute.py (default cycle; +8):** the walk
+    on its own, for any loop (also `for (;;)` and do loops without a
+    counter) and any start: each variable set once before a loop and
+    stepped once in it, read through FIELD at offsets inside one step,
+    becomes a record pointer walked with `p++`. Started as lifted, as
+    `((pwo*)(B))->e` (a member array at the start's constant), or from
+    the parameter declared `pwo*` (when nothing else reads it: only this
+    one matched fn_0093c1ec, the others leave a clrldi on each access).
+    Each variable alone and all at once. WKC2_PERM_ONLY=pointer_walks:
+    19,064 variants, 8 match (1 from 0xbd0000 up); 26,955 -> **26,963**,
+    nothing lost; **26,991** merged with Moss's Havok work.
+  - Lead 2 (direct calls skipping three registers): **nothing to gain.**
+    A complete callee scan already gives the count (`nint` in
+    gather_args), so "when the callee reads it" is the existing rule.
+    Bridging three registers for direct calls whose scan is incomplete and
+    for function-pointer calls: 26,991 -> 26,991, no match gained or lost
+    (reverted).
+  - Looked at, not solved: fn_003f6fd4 (83%, a count of negative members
+    over 16 records of 120 bytes; the lift's twin accumulators give
+    r10 where the original has r3; one accumulator, `u16`, `if (x < 0)
+    n++` all 22%), fn_001a28ec (92%, prologue order only), fn_0014da78
+    (above).
+  - Of the 414: index_loops and pointer_walks give variants for about
+    half; most of the rest are `for (;;)` and do loops without a counter
+    whose pointers are also compared or returned (loop exits), which
+    neither form rewrites.
+<!-- /pike2 -->
+
+<!-- pike -->
+- Cloud session "Pike", 2026-12-20 (4 cores): patterns in non-constructor,
+  non-Havok near-misses (groups from `tools/deltas.py` with addresses from
+  0xbd0000 up, `hk*` units and lifts storing `(void*)(g_...)` into a0 left
+  out: 875, 723 and 637 near-misses).
+  - **`member_bases` in tools/permute.py (default cycle; +10):** group
+    "ours lacks addi" (109 near-misses). The original adds a constant to a
+    computed 32-bit base *before* the clrldi (`add; addi r4,r4,1424;
+    clrldi; stfs f1,0(r4); stfs f2,4(r4)`), where the lifted
+    `FIELD(float, (expr) + 1424, 4)` folds the 1424 into each displacement
+    after it. `char* p = (expr) + 1424;` alone does not keep it; the
+    address of a member array of a struct cast from the base does:
+    `struct mb { char pad[1424]; char m[1]; }; char* pb0 = ((mb*)(expr))->m;
+    FIELD(float, pb0, 0) = f0; ...`, and the accesses in offset order (the
+    lifted order is sched's). fn_00570f1c (a float triple in 44-byte
+    records), fn_00aff838/868/894 match. The form: each `FIELD(T, B + K, D)`
+    with B not a plain name, one pointer per (B, K) declared before its
+    first use (dropped when a variable of B is assigned or its block ends),
+    as lifted and with runs through one pointer in offset order.
+    WKC2_PERM_ONLY=member_bases over 12,765 near-misses: 4,970 variants,
+    50 s, 10 match; 26,830 -> **26,840**, nothing lost.
+  - **Virtual calls passing three parameters on (tools/lift.py, +15):**
+    `this->vf27(a1, a2, a3, 0)` leaves r4-r6 untouched and sets only r7;
+    gather_args bridged at most two untouched registers before a constant,
+    so the lift had no arguments (16 88-byte functions at 0x7f2b40-0x7f9f08,
+    `return 3 - (vf27(...) == 0)`-like, group "lacks addi"). Now three for
+    virtual calls only (`gather_args(..., gap=3)`): for direct calls a
+    constant after three untouched registers was scratch (fn_0015033c's
+    `li r9,0` is its return value; 9 matches lost when every call took 3).
+    26,840 -> **26,855**, nothing lost.
+  - **`member_addrs` in tools/permute.py (default cycle; +55):** the
+    same idiom for pointer values: `(void*)(B + K)` as
+    `(void*)((ma*)(B))->m` (address of a member at K). fn_00148078
+    (`f(&a0->arr[i])`, 16-byte elements at 20, in a loop: the lifted form
+    hoists a0 + 20 out of it, the original adds 20 after the base each
+    time). WKC2_PERM_ONLY=member_addrs: 55 match (a family of 0x5f550-0x60b4x
+    and others); 26,855 -> **26,910**, nothing lost.
+  - **`member_addrs` also for `(int)((B) + K)` and `(u32)((B) + K)`
+    (+28):** the same member address cast to int or u32 (arguments the
+    lifter types int). 28 match (5 of them from 0xbd0000 up);
+    26,910 -> **26,938**, nothing lost.
+  - **`int_index_loops` in tools/permute.py (default cycle; +9):** int
+    pointers stepped through a counted loop from a parameter
+    (`v12 = (int)(a0 + 48); ... v12 = (int)((char*)v12 + 76);`) as
+    subscripts of a record array, `fn(&a0->e[i]); a0->e[i].f_48 = 1;` with
+    a0 declared a pointer to the new struct (fn_008898d8 and its 112-byte
+    copies: the original stores through the 64-bit pointer with no
+    clrldi). Cast at each use (`((ilo*)(a0))->e[i]`) gives 52%: the
+    parameter must be the struct pointer. indexed_loops does the same
+    only for void* pointers into a typed struct. 9 match, 26,938 ->
+    **26,947**, nothing lost.
+  - **Lead:** 414 near-misses have such int pointer steps, but the form
+    applies to few (354 variants): it bails when a pointer is read after
+    the loop, is assigned more than twice, starts from something other
+    than a parameter plus a constant (a member load, a call result), or
+    when the base parameter has other reads (then only the cast form,
+    which does not match). Widening those cases is the next step.
+  - Not solved: the 0xa68978-0xa6b4e8 family (Cinder's "extra mr"): with
+    the lifter's 7th argument dropped it is 64%, and only the prologue
+    order differs (`mr r9,r6` before `stdu`/`mflr`). Locals for each
+    argument in any order, `signed char`/`u32` argument types, a typedef
+    call, `unsigned`/`long` a3 (the "pointer from an integer" trick of
+    fn_0014d854) and the flags -fno-schedule-insns(2),
+    -fsched2-use-traces/superblocks, -fsched-stalled-insns=1,
+    -fno-regmove, -fno-cprop-registers: none moves it.
+  - Not solved: fn_005e8bf0 (`lwz r3,12(r4)` after `sldi r4,r4,2; add`
+    with no clrldi or extsw): an array subscript gives extsw (the index
+    goes through 32-bit sizetype), pointer arithmetic gives clrldi; long
+    long, u64 and `+ 3` indices change nothing. fn_00578488 (member_bases
+    shape with loads from a2): 67%, only the float registers differ
+    (original f0 for all three; struct copy and V3 pointers are worse).
+<!-- /pike -->
 
 <!-- rook-overnight -->
 - Cloud session "Rook", night of 2026-12-19/20 (4 cores): randperm on the
@@ -1375,7 +1589,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,830 of 51,929 functions** (10.35% of code, 953 of 4,662
+- Matched: **27,035 of 51,929 functions** (10.51% of code, 963 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
