@@ -5,6 +5,7 @@
 struct hk_thread_memory { void deallocateChunk(void*, int, int) throw(); };
 extern __thread hk_thread_memory* hk_tm;
 struct hk_ref { void release() throw(); };
+struct hk_holder { hk_ref* p; ~hk_holder() { p->release(); } };
 template<class T, int C> struct hk_array {
     T* m_data;
     int m_size;
@@ -21,4 +22,20 @@ struct hkd_00ceed1c_b1 : hkd_00ceed1c_b0 { virtual ~hkd_00ceed1c_b1() {} u16 m_m
 struct hkd_00ceed1c_b2 : hkd_00ceed1c_b1 { virtual ~hkd_00ceed1c_b2() {} char pad0[4]; hkd_00ceed1c_m0 m_o0; };
 struct hkd_00ceed1c : hkd_00ceed1c_b2 { void operator delete(void* p) { hk_tm->deallocateChunk(p, static_cast<hkd_00ceed1c_b1*>(p)->m_memSizeAndFlags, 22); } virtual ~hkd_00ceed1c(); hk_ref* m_p1c; };
 hkd_00ceed1c::~hkd_00ceed1c() { if (m_p1c) m_p1c->release(); }
+
+struct hkd_00ceedb0_m0 { ~hkd_00ceedb0_m0() throw(); char b[16]; };
+struct hkd_00ceedb0_b0 { virtual ~hkd_00ceedb0_b0() {} };
+struct hkd_00ceedb0_b1 : hkd_00ceedb0_b0 { virtual ~hkd_00ceedb0_b1() {} };
+struct hkd_00ceedb0_b2 : hkd_00ceedb0_b1 { virtual ~hkd_00ceedb0_b2() {} };
+struct hkd_00ceedb0_b3 : hkd_00ceedb0_b2 { virtual ~hkd_00ceedb0_b3() {} char pad0[8]; hkd_00ceedb0_m0 m_o0; };
+struct hkd_00ceedb0 : hkd_00ceedb0_b3 { virtual ~hkd_00ceedb0(); hk_ref* m_p1c; };
+hkd_00ceedb0::~hkd_00ceedb0() { if (m_p1c) m_p1c->release(); }
+
+struct hkd_00ceee24_m0 { ~hkd_00ceee24_m0() throw(); char b[16]; };
+struct hkd_00ceee24_b0 { virtual ~hkd_00ceee24_b0() {} };
+struct hkd_00ceee24_b1 : hkd_00ceee24_b0 { virtual ~hkd_00ceee24_b1() {} };
+struct hkd_00ceee24_b2 : hkd_00ceee24_b1 { virtual ~hkd_00ceee24_b2() {} };
+struct hkd_00ceee24_b3 : hkd_00ceee24_b2 { virtual ~hkd_00ceee24_b3() {} char pad0[8]; hkd_00ceee24_m0 m_o0; };
+struct hkd_00ceee24 : hkd_00ceee24_b3 { virtual ~hkd_00ceee24(); hk_ref* m_p1c; };
+hkd_00ceee24::~hkd_00ceee24() { if (m_p1c) m_p1c->release(); }
 

@@ -142,6 +142,7 @@ def _elem_size(text):
 MEMBER_DTOR = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(void\*\)\(\(&a0->f_([0-9a-f]+)\)\)\);\n')
 PTR_RELEASE = re.compile(r'    if \(\(int\)\(a0->f_([0-9a-f]+)\) != \(int\)\(0\)\) \{\n'
                          r'        (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(void\*\)\(a0->f_\1\)\);\n    \}\n')
+PTR_MEMBER = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\((?:void\*|u32)\)\(a0->f_([0-9a-f]+)\)\);\n')
 BASE_DTOR = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\((?:void\*|u32)\)\(a0\)\);\n')
 
 
@@ -176,12 +177,16 @@ def dtor_shape(code):
                 if off is None or size is None:
                     return None
                 item = ('a', off, size, int(a.group(4)))
-            else:
+            elif MEMBER_DTOR.match(rest):
                 a = MEMBER_DTOR.match(rest)
-                if not a:
-                    break
                 off = int(a.group(1), 16)
                 item = ('o', off)
+            elif PTR_MEMBER.match(rest):
+                a = PTR_MEMBER.match(rest)
+                off = int(a.group(1), 16)
+                item = ('u', off)                                      # a member holding a pointer it releases
+            else:
+                break
             if not off or last is not None and off >= last or any(i[0] == 'p' and i[1] == off for i in items):
                 return None
             items.append(item)
@@ -237,6 +242,9 @@ def dtor_source(address, shape, chain, mem=0):
             elif it[0] == 'p':
                 out.append(f'hk_ref* m_p{off:x};')
                 pos = off + 4
+            elif it[0] == 'u':
+                out.append(f'hk_holder m_u{off:x};')
+                pos = off + 4
             else:
                 nxt = following[off]
                 n = max(1, (nxt - off) if nxt is not None else 4)
@@ -290,6 +298,7 @@ def dtor_file(header, bodies, sizes):
                             'struct hk_thread_memory { void deallocateChunk(void*, int, int) throw(); };',
                             'extern __thread hk_thread_memory* hk_tm;',
                             'struct hk_ref { void release() throw(); };',
+                            'struct hk_holder { hk_ref* p; ~hk_holder() { p->release(); } };',
                             'template<class T, int C> struct hk_array {',
                             '    T* m_data;', '    int m_size;', '    int m_capacityAndFlags;',
                             '    ~hk_array() {',
@@ -334,8 +343,8 @@ def main():
         if not HAVOK[0] <= address < HAVOK[1] or address in matched or size > MAX_BYTES:
             continue
         words = struct.unpack(f'>{size // 4}I', orig.read(address, size))
-        if not has_capacity_mask(words) and not any(w >> 26 == 15 and (w >> 16) & 31 == 13 for w in words):
-            continue                                                  # no hkArray, no thread memory
+        if not any(w >> 26 == 36 and w & 0xFFFF == 0 for w in words):
+            continue                                                  # no store at offset 0 (a vtable)
         try:
             result = lift.lift(address, words, arity)
         except Exception:
