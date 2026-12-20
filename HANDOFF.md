@@ -25,6 +25,92 @@ tools.
 
 ## Current state
 
+<!-- moss -->
+- Cloud session "Moss", 2026-12-20 (4 cores): Havok patterns (0xbd0000 up,
+  `-O2 -fno-strict-aliasing`). 26,832 -> 26,858 alone (+26), **26,975**
+  merged with Pike/Wren, nothing lost.
+  - **hkArray is the Havok shape to teach.** 646 Havok functions contain
+    `clrlwi rX,rY,2` (`m_capacityAndFlags & 0x3fffffff`, hkArray's
+    capacity mask) and none of them matched. hkArray<T> is
+    `{ T* m_data; int m_size; int m_capacityAndFlags; }`. The lifter cannot
+    write them back: pushBack's two paths (with and without the
+    `_reserveMore` call, fn_00c86620) come out as two copies of the tail,
+    and the r3 left over from the call's argument becomes a return value.
+  - **`tools/hkgen.py` (new, in permute_all.sh after classgen; +19):**
+    functions that are one `m_array.pushBack(e)` on a member: tries the
+    offset the code adds to r3 (or 0) x element u32/void*/u8/u16/u64/float
+    x by value/const ref, compiled with the unit's flags, matches to
+    `src/hk/`. fn_00e05e58 matched on the first hand try:
+    `struct A { u32* m_data; int m_size; int m_capacityAndFlags; void
+    pushBack(u32 e) { if (m_size == (m_capacityAndFlags & 0x3fffffff))
+    fn_00c86620(this, 4); m_data[m_size++] = e; } };`. Not covered yet:
+    struct elements built from several arguments (fn_00cf23bc, 12-byte
+    element from a1..a3, array reached through `this->f_8 + 64`), and the
+    many larger functions with pushBack/expandOne/setSize/reserve inline
+    in a longer body. Next: more templates (expandOne, setSize, removeAt,
+    struct elements), or a lifter idiom that merges the reserve call's
+    paths. The hkArray destructor (`if (m_capacityAndFlags >= 0)
+    deallocateChunk(m_data, (cap & mask) * sizeof(T), 24)`) is already
+    classgen's member_destructor.
+  - **permute.py compiled every variant at plain -O2**, also Havok ones,
+    whose src/perm files are then built with -fno-strict-aliasing (and
+    classgen.py its work files, whose paths match no flags.txt pattern).
+    Both now use the flags of the file a match is installed in; flags other
+    than CFLAGS go into the tried digest (so nothing tried at -O2 is
+    skipped). classgen gave the same 845 either way. **randperm.py still
+    compiles everything at CFLAGS** (left unchanged on request): for
+    Havok near-misses run it with `WKC2_CFLAGS="-O2 -fno-strict-aliasing"`
+    and a Havok-only `WKC2_RAND_ADDRS`, or teach it the same per-unit flags.
+    Permute over the 202 Havok near-misses at 60%+ with the right flags:
+    +7. The other ~2,500 Havok near-misses were not permuted (a full
+    Havok permute on 4 cores is over an hour): a lead for a bigger machine
+    (`WKC2_PERM_ADDRS` with the Havok near-misses).
+  - **Havok static initializers** (deltas group "ours extra extsw", 31,
+    348 bytes x15, fn_00dee8e8; and "extsw x2", 10): two hkClass
+    constructions (fn_00c92cd0, 14 arguments) and two hkTypeInfo-like
+    4-word globals, the second's vtable from `getVtable()` (a 16-aligned
+    local union holding the object, built by the finish constructor
+    fn_00e5e6e4(buf, 0)). Three fixes: (1) lift.py: a callee parameter that
+    one call passes an address in and another a constant is `void*` (the
+    parent class; as int it was sign-extended); (2) lift.py `locals_size`
+    counted the `std r31,d(r1)` stores of outgoing stack arguments as
+    register saves, so the union was not padded to the original's frame;
+    (3) permute `held_stores`: the read of the local held in a temporary
+    before the stores (`u32 vt = l.f_0;`). fn_00dee8e8 then matches by
+    hand with the first global's stores in order f_0, f_8, f_4, f_c and
+    the second's in member order (build/try/m/o/t_tmp.cpp, not committed);
+    held_stores only pairs the hold with the lifted or the all-sorted
+    order, so it gave 2 elsewhere (fn_00def254, fn_00d80a08) but not this
+    family. Next: held_stores combined with store_swaps / per-run sorting.
+  - **Havok deleting destructors (groups "lacks lwz x2, stw x2", 52 of
+    88 bytes, and "lacks lwz, rldicl, stw", 44 of 80 bytes): closer, not
+    solved.** The RTTI names of their vtables (`build/vtables.json` via the
+    TOC slots) give the real chains, e.g. fn_00dd310c stores hkpNullAgent,
+    hkpCollisionAgent and (through the `clrldi` copy of this that is
+    operator delete's argument) hkBaseObject; fn_00f75f00 stores
+    hkaAnimatedReferenceFrame and hkBaseObject. As real C++ (`struct BO {
+    virtual ~BO() {} }; struct RO : BO { virtual ~RO() {} u16 m_mem; short
+    m_ref; }; struct X : ... { void operator delete(void* p) {
+    TM::getInstance().deallocateChunk(p, static_cast<RO*>(p)->m_mem, MC); }
+    virtual ~X(); }; X::~X() {}` with `__thread TM* tm` defined in the file,
+    local-exec) the stores survive exactly as in the original: the
+    out-of-line ~X's `this` is DImode and the inlined bases' an SImode
+    subreg, so only the last base store through the subreg survives flow's
+    dead-store removal. 88-byte family: 77% with X : M : RO : BO, **86.36%**
+    with 4+ levels of inline virtual destructors (or 2 implicit levels); the
+    80-byte family 85% with X : RO : BO. Only register choice is left (80:
+    the TLS address in r11 where the original has r9; 88: hkBaseObject's
+    vtable in r5 for r7). Unchanged by: operator delete in X/RO/the middle,
+    sized delete, getInstance through a reference/pointer/function, TLS as
+    a struct member, extern local-exec TLS, casts through other types or
+    inline helpers, 40 single -fno-* flags. The original seems to have one
+    more pseudo live early (that takes r11, then is folded away, as in
+    ctor_chain). Scripts in build/try/m/ of that session (gen2.py,
+    gen3.py, var.py; not committed).
+  - build/try/m/vt.py (not committed; 20 lines): for a function, the RTTI
+    class name of each vtable it loads from the TOC (toc_bases from
+    classgen.py + build/vtables.json). Worth a tool: it names the classes
+    of every Havok constructor and destructor.
 <!-- pike -->
 - Cloud session "Pike", 2026-12-20 (4 cores): patterns in non-constructor,
   non-Havok near-misses (groups from `tools/deltas.py` with addresses from
@@ -1375,7 +1461,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,947 of 51,929 functions** (10.43% of code, 953 of 4,662
+- Matched: **26,975 of 51,929 functions** (10.46% of code, 955 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
