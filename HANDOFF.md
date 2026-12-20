@@ -55,6 +55,13 @@ tools.
     constant after three untouched registers was scratch (fn_0015033c's
     `li r9,0` is its return value; 9 matches lost when every call took 3).
     26,840 -> **26,855**, nothing lost.
+  - **`member_addrs` in tools/permute.py (default cycle; +55):** the
+    same idiom for pointer values: `(void*)(B + K)` as
+    `(void*)((ma*)(B))->m` (address of a member at K). fn_00148078
+    (`f(&a0->arr[i])`, 16-byte elements at 20, in a loop: the lifted form
+    hoists a0 + 20 out of it, the original adds 20 after the base each
+    time). WKC2_PERM_ONLY=member_addrs: 55 match (a family of 0x5f550-0x60b4x
+    and others); 26,855 -> **26,910**, nothing lost.
 <!-- /pike -->
 
 <!-- rook-overnight -->
@@ -1334,7 +1341,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,855 of 51,929 functions** (10.36% of code, 953 of 4,662
+- Matched: **26,910 of 51,929 functions** (10.42% of code, 953 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

@@ -638,6 +638,38 @@ def member_bases(code):
     return result
 
 
+def member_addrs(code):
+    """[(new declarations, code)]: pointer arguments and values
+    (void*)(B + K), K a constant past a computed base B, written as the
+    address of a member at K, (void*)((mb*)(B))->m: the addi then stays
+    after the add of the base inside a loop (fn_00148078:
+    f(&a0->arr[i]) with 16-byte elements at 20, where the lifted form
+    hoists a0 + 20 out of the loop). All at once."""
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', code.split('\n', 1)[0])
+    if not m0:
+        return []
+    address = m0.group(1)
+    out, i, decls = code, code.find('\n'), []
+    while True:
+        k = out.find('(void*)((', i)
+        if k < 0:
+            break
+        i = k + 1
+        end = _balanced(out, k + 7)
+        if end is None:
+            continue
+        rest, off = _split_const(out[k + 8:end - 1])
+        if off <= 0 or off > 0x7fff or 'fn_' in rest or re.fullmatch(r'\(?\w+\)?', rest) \
+                or re.fullmatch(r'\(char\*\)\(?\w+\)?', rest) or rest.startswith('&'):
+            continue
+        tag = f'ma_{address}_{len(decls)}'
+        decls.append(f'struct {tag} {{ char pad[{off}]; char m[1]; }};')
+        new = f'(void*)((({tag}*)({rest}))->m)'
+        out = out[:k] + new + out[end:]
+        i = k + len(new)
+    return [(decls, out)] if decls else []
+
+
 def uint_params(code):
     """int_params with the parameters taken as unsigned: GCC then
     zero-extends `this` once for a virtual call through it, where an int
@@ -3485,6 +3517,9 @@ def only_forms(decls, code, calls, address):
     if 'member_bases' in ONLY:
         for extra, v in member_bases(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    if 'member_addrs' in ONLY:
+        for extra, v in member_addrs(code):
+            forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
     if 'element_addresses' in ONLY:
         for extra, v in element_addresses(code):
             forms += [(decls + extra, v, calls)]
@@ -3589,6 +3624,9 @@ def _forms(item):
     # Accesses at a constant past a computed base through a member's address
     # taken first (member_bases), lifted and in offset order.
     for extra, v in member_bases(code):
+        forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # ... and pointer values at a constant past a computed base (member_addrs).
+    for extra, v in member_addrs(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
     # Element addresses of member arrays as subscripts (element_addresses).
     for extra, v in element_addresses(code):
