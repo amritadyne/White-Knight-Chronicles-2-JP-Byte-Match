@@ -25,6 +25,32 @@ tools.
 
 ## Current state
 
+<!-- rook-overnight -->
+- Cloud session "Rook", night of 2026-12-19/20 (4 cores): randperm on the
+  40-60% band, resuming the state of its chunk 1 (9 functions matched
+  elsewhere meanwhile were dropped from the state first: with a saved
+  state `WKC2_RAND_ADDRS` is not read again, so prune `state['funcs']`).
+  - Chunk 2: rounds 106-468 (1.9 h), **24 matched** (74 of 1,242 in
+    all), 815 improved. 26,737 -> 26,761 alone, **26,811** merged with
+    the parameter sweep, nothing lost. One of the 24, fn_00593bac, was
+    also matched by the sweep in `src/game/flags/`; the `src/perm/` copy
+    was dropped.
+<!-- /rook-overnight -->
+
+- Warden, 2026-12-19 evening: compiler-parameter sweep on the PC
+  (`tools/research/flag_sweep.py`, 16,740 near-misses, ~1 minute per set
+  on 16 threads). 18 parameter sets: `--param max-pending-list-length=1`
+  10 hits, `-fsched2-use-traces` 6, `-fsched-stalled-insns=1` 3,
+  `-fsched2-use-superblocks` 2, `-fno-cprop-registers` 2; nothing from
+  `-fno-inline`, `-finline-limit=100/300/1000`, `max-sched-region-blocks=1`,
+  `-fsched-stalled-insns-dep=0`, `-frename-registers`, `-fweb`, `-fgcse-sm`,
+  `-fgcse-las`, `-fno-defer-pop`, `-funroll-loops`,
+  `-fno-move-loop-invariants`. Then 43 of 89 untried pairs of the useful
+  `-fno-*` flags (stopped early): best `-fno-tree-dce -fno-ivopts` 7,
+  `-fno-tree-dce -fno-if-conversion` 6, `-fno-reorder-blocks -fno-ivopts` 6.
+  The remaining 46 pairs (from `-fno-tree-pre` x the later flags, and
+  `-Os`/`-O1`/`-O3` with one flag) are untried. 52 new hits installed as
+  `src/game/flags/fn_<addr>.cpp`: 26,661 -> **26,713**, nothing lost.
 - Cloud session "Rook", 2026-12-19 (4 cores): tools/randperm.py over the
   **1,251 near-misses from 40% to below 60%** fuzzy (of the unpruned
   lift; Sable has 60%+). Stopped on request after 106 rounds in 0.59 h:
@@ -1261,7 +1287,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,737 of 51,929 functions** (10.29% of code, 951 of 4,662
+- Matched: **26,811 of 51,929 functions** (10.34% of code, 953 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
