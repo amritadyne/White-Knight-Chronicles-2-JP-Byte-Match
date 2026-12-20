@@ -66,6 +66,36 @@ tools.
     (+28):** the same member address cast to int or u32 (arguments the
     lifter types int). 28 match (5 of them from 0xbd0000 up);
     26,910 -> **26,938**, nothing lost.
+  - **`int_index_loops` in tools/permute.py (default cycle; +9):** int
+    pointers stepped through a counted loop from a parameter
+    (`v12 = (int)(a0 + 48); ... v12 = (int)((char*)v12 + 76);`) as
+    subscripts of a record array, `fn(&a0->e[i]); a0->e[i].f_48 = 1;` with
+    a0 declared a pointer to the new struct (fn_008898d8 and its 112-byte
+    copies: the original stores through the 64-bit pointer with no
+    clrldi). Cast at each use (`((ilo*)(a0))->e[i]`) gives 52%: the
+    parameter must be the struct pointer. indexed_loops does the same
+    only for void* pointers into a typed struct. 9 match, 26,938 ->
+    **26,947**, nothing lost.
+  - **Lead:** 414 near-misses have such int pointer steps, but the form
+    applies to few (354 variants): it bails when a pointer is read after
+    the loop, is assigned more than twice, starts from something other
+    than a parameter plus a constant (a member load, a call result), or
+    when the base parameter has other reads (then only the cast form,
+    which does not match). Widening those cases is the next step.
+  - Not solved: the 0xa68978-0xa6b4e8 family (Cinder's "extra mr"): with
+    the lifter's 7th argument dropped it is 64%, and only the prologue
+    order differs (`mr r9,r6` before `stdu`/`mflr`). Locals for each
+    argument in any order, `signed char`/`u32` argument types, a typedef
+    call, `unsigned`/`long` a3 (the "pointer from an integer" trick of
+    fn_0014d854) and the flags -fno-schedule-insns(2),
+    -fsched2-use-traces/superblocks, -fsched-stalled-insns=1,
+    -fno-regmove, -fno-cprop-registers: none moves it.
+  - Not solved: fn_005e8bf0 (`lwz r3,12(r4)` after `sldi r4,r4,2; add`
+    with no clrldi or extsw): an array subscript gives extsw (the index
+    goes through 32-bit sizetype), pointer arithmetic gives clrldi; long
+    long, u64 and `+ 3` indices change nothing. fn_00578488 (member_bases
+    shape with loads from a2): 67%, only the float registers differ
+    (original f0 for all three; struct copy and V3 pointers are worse).
 <!-- /pike -->
 
 <!-- rook-overnight -->
@@ -1345,7 +1375,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,938 of 51,929 functions** (10.42% of code, 953 of 4,662
+- Matched: **26,947 of 51,929 functions** (10.43% of code, 953 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

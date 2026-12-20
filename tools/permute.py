@@ -671,6 +671,152 @@ def member_addrs(code, cast='void*'):
     return [(decls, out)] if decls else []
 
 
+IL_INIT = re.compile(r'^ +(v\d+) = \(int\)\((?:\(char\*\))?(a\d+)(?: \+ (\d+))?\);$')
+IL_INIT_F = re.compile(r'^ +(v\d+) = \(int\)\(\(&(a\d+)->f_([0-9a-f]+)\)\);$')
+
+
+def int_index_loops(code):
+    """[(new declarations, code)]: int pointers stepped through a counted
+    loop from a parameter (v = (int)(a0 + 48); for (i = 0; i < N; i++)
+    { f((void*)(v)); FIELD(u8, w, 0) = 1; v = (int)((char*)v + 76); ... })
+    written as an array of records indexed by the counter, &a0->e[i] and
+    a0->e[i].f_48: GCC then keeps a 64-bit pointer per member and stores
+    through it without a clrldi (fn_008898d8 and a family of 112-byte
+    copies). indexed_loops does this for void* pointers into a typed
+    struct; here the base is an int or any parameter. With the parameter
+    declared a pointer to the new struct (when nothing else reads it), and
+    cast at each use."""
+    lines = code.split('\n')
+    m0 = re.match(r'^(.*?\bfn_([0-9a-f]{8})\()(.*?)(\)(?: throw\(\))? \{)$', lines[0])
+    if not m0:
+        return []
+    address = m0.group(2)
+    params = {p.split()[-1].lstrip('*'): p for p in (q.strip() for q in m0.group(3).split(',')) if p}
+    h, structs, plan = 0, [], []
+    while h < len(lines):
+        m = LOOP_HEAD.match(lines[h])
+        if not m:
+            h += 1
+            continue
+        ind, iv, count = m.group(1), m.group(2), int(m.group(3))
+        e = next((k for k in range(h + 1, len(lines)) if lines[k] == ind + '}'), None)
+        if e is None:
+            return []
+        steps, k = {}, e - 1
+        while k > h:
+            sm = re.fullmatch(rf'{ind}    (v\d+) = \(int\)\(\(char\*\)\1 \+ (\d+)\);', lines[k])
+            if not sm:
+                break
+            steps[sm.group(1)] = (int(sm.group(2)), k)
+            k -= 1
+        if not steps or any(re.match(rf'^ +{iv} = ', l) for l in lines[h + 1:]):
+            h = e + 1
+            continue
+        groups, drop = {}, set()
+        for var, (stride, si_) in steps.items():
+            sets = [i for i, l in enumerate(lines) if re.match(rf'^ +{var} = ', l)]
+            inits = [i for i in sets if i < h]
+            if len(inits) != 1 or len(sets) != 2:
+                return []
+            im = IL_INIT.match(lines[inits[0]])
+            if im:
+                base, off = im.group(2), int(im.group(3) or 0)
+            else:
+                im = IL_INIT_F.match(lines[inits[0]])
+                if not im:
+                    return []
+                base, off = im.group(2), int(im.group(3), 16)
+            if base not in params:
+                return []
+            groups.setdefault((base, stride), []).append((var, off))
+            drop |= {inits[0], si_}
+        plan.append((h, e, iv, count, groups, drop))
+        h = e + 1
+    if not plan:
+        return []
+    text_lines = list(lines)
+    decls, bases = [], {}
+    drop_all = set()
+    for h, e, iv, count, groups, drop in plan:
+        drop_all |= drop
+        for (base, stride), members in groups.items():
+            low = min(off for _, off in members)
+            n = len(decls) // 2
+            etag, otag = f'ile_{address}_{n}', f'ilo_{address}_{n}'
+            fields = {}
+            ref = f'@{base}@'                           # the base, filled in per variant
+            for var, off in members:
+                rel = off - low
+
+                def access(fm, rel=rel):
+                    r = rel + int(fm.group(2) or 0) + int(fm.group(3))
+                    if fields.setdefault(r, fm.group(1)) != fm.group(1):
+                        raise ValueError
+                    return f'{ref}->e[{iv}].f_{r:x}'
+
+                def plain(pm, rel=rel):
+                    if rel == 0:
+                        return f'(&{ref}->e[{iv}])'
+                    if fields.setdefault(rel, 'char m') != 'char m':
+                        raise ValueError
+                    return f'({ref}->e[{iv}].f_{rel:x})'
+                for i in range(h + 1, e):
+                    if i in drop:
+                        continue
+                    l = text_lines[i]
+                    try:
+                        l = re.sub(rf'FIELD\(([\w ]+\*?), (?:\(char\*\){var} \+ (-?\d+)|{var}), (-?\d+)\)', access, l)
+                        l = re.sub(rf'\(void\*\)\({var}\)', lambda pm: '(void*)' + plain(pm), l)
+                        l = re.sub(rf'\b{var}\b', lambda pm: f'((int){plain(pm)})', l)
+                    except ValueError:
+                        return []
+                    text_lines[i] = l
+                if any(re.search(rf'\b{var}\b', text_lines[i]) for i in range(len(text_lines))
+                       if i not in drop_all and not (h < i < e) and i != 0
+                       and not re.fullmatch(rf'    int {var};', text_lines[i])):
+                    return []                            # read after the loop
+            pos, rec = 0, []
+            for r in sorted(fields):
+                if r < pos:
+                    return []
+                if r > pos:
+                    rec.append(f'char pad_{pos:x}[{r - pos}];')
+                ty = fields[r]
+                rec.append(f'char f_{r:x}[1];' if ty == 'char m' else f'{ty} f_{r:x};')
+                pos = r + (1 if ty == 'char m' else _field_size(ty))
+            if pos > stride:
+                return []
+            if pos < stride:
+                rec.append(f'char pad_{pos:x}[{stride - pos}];')
+            decls.append(f'struct {etag} {{ {" ".join(rec)} }};')
+            decls.append(f'struct {otag} {{ {f"char pad[{low}]; " if low else ""}{etag} e[{count}]; }};')
+            if base in bases and bases[base] != otag:
+                return []
+            bases[base] = otag
+    body = [l for i, l in enumerate(text_lines) if i not in drop_all
+            and not any(re.fullmatch(rf'    int {v};', l) for p in plan for g in p[4].values() for v, _ in g)]
+    text = '\n'.join(body[1:])
+    out = []
+    cast = text
+    for b, t in bases.items():
+        cast = cast.replace(f'@{b}@', f'(({t}*)({b}))')
+    out.append((decls, body[0] + '\n' + cast))
+    # The parameter declared a pointer to the record struct, if nothing
+    # else reads it.
+    rest = text
+    for b in bases:
+        rest = rest.replace(f'@{b}@', '')
+    if not any(re.search(rf'\b{b}\b', rest) for b in bases):
+        first = body[0]
+        for b, t in bases.items():
+            first = first.replace(params[b], f'{t}* {b}')
+        typed = text
+        for b in bases:
+            typed = typed.replace(f'@{b}@', b)
+        out.append((decls, first + '\n' + typed))
+    return out
+
+
 def uint_params(code):
     """int_params with the parameters taken as unsigned: GCC then
     zero-extends `this` once for a virtual call through it, where an int
@@ -3518,6 +3664,9 @@ def only_forms(decls, code, calls, address):
     if 'member_bases' in ONLY:
         for extra, v in member_bases(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    if 'int_index_loops' in ONLY:
+        for extra, v in int_index_loops(code):
+            forms += [(decls + extra, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     if 'member_addrs' in ONLY:
         for extra, v in member_addrs(code) + member_addrs(code, 'int') + member_addrs(code, 'u32'):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
@@ -3626,6 +3775,10 @@ def _forms(item):
     # taken first (member_bases), lifted and in offset order.
     for extra, v in member_bases(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # Int pointers stepped through a counted loop from a parameter as an
+    # indexed array of records (int_index_loops).
+    for extra, v in int_index_loops(code):
+        forms += [(decls + extra, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     # ... and pointer values at a constant past a computed base (member_addrs).
     for extra, v in member_addrs(code) + member_addrs(code, 'int') + member_addrs(code, 'u32'):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
