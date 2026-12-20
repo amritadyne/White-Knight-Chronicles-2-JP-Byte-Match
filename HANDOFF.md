@@ -42,6 +42,14 @@ tools.
     improved, **26,826**, nothing lost.
   - Chunk 5: rounds 1172-1515 (1.9 h), **2 matched** (91 in all), 789
     improved, **26,828**, nothing lost.
+  - Chunk 6: rounds 1515-1856 (1.9 h), **2 matched** (93 in all), 793
+    improved, **26,830**, nothing lost.
+  - Stopped there: 50, 24, 11, 4, 2, 2 per chunk, about one an hour at
+    the end, with 10,600 restarts. The band has stopped paying on 4 cores.
+    The state (93 of 1,230 matched, round 1856, 10.08 h) is on the
+    `randperm-state-40` branch of `wkc2-orig` (`state.pkl.gz`). Its salt
+    is the cloud container's: rewrite `state['salt']` before resuming
+    elsewhere. Pass `WKC2_RAND_HOURS` above 10.08.
 <!-- /rook-overnight -->
 
 - Warden, 2026-12-19 evening: compiler-parameter sweep on the PC
@@ -1294,7 +1302,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,828 of 51,929 functions** (10.35% of code, 953 of 4,662
+- Matched: **26,830 of 51,929 functions** (10.35% of code, 953 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
