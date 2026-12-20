@@ -351,7 +351,7 @@ def main():
     lift.GUARDS = False
     dinfo = {}
     for address, size in sorted(functions.items()):
-        if not HAVOK[0] <= address < HAVOK[1] or address in matched or size > MAX_BYTES:
+        if address in matched or size > MAX_BYTES:                     # game code too
             continue
         words = struct.unpack(f'>{size // 4}I', orig.read(address, size))
         if not any(w >> 26 == 36 and w & 0xFFFF == 0 for w in words):
