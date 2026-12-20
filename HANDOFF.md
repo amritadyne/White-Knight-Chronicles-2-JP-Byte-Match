@@ -74,6 +74,44 @@ tools.
     all 190 and group what remains; member sub-objects through helpers in
     classgen (`with_members` only knows calls) look like the lead.
 
+<!-- moss-2 -->
+- Cloud session "Moss", second job, 2026-12-20 (4 cores, Havok only):
+  27,054 (merged main) -> **27,099**, nothing lost at any step.
+  - **randperm.py now compiles with each unit's flags** (`permute.flags_at`,
+    the flags the function's src/perm file gets from config/flags.txt), so
+    Havok near-misses are scored and installed under -fno-strict-aliasing.
+    A saved state without the new `unit_flags` mark still loads: on resume
+    its non-default-flag functions (current and start forms) are scored
+    again once. Tested fresh and resumed on 5 Havok near-misses.
+  - **`hk_pushes` in tools/permute.py (default cycle; +19):** an inlined
+    `hkArray<T>::pushBack` inside a longer body. The lifter writes the rest
+    of the block twice (after the capacity test, and after the
+    `_reserveMore` call with its r3 as a result); the form takes the
+    element store, the `m_size + 1` store and the temporaries computed from
+    the array out of the then-branch, drops the reserve path, and writes
+    `((hkarr_<fn>_k*)A)->pushBack(v)` with a small hkArray struct (array
+    members as `((u32*)A)[1]`, `FIELD(u32, B, N)` or `p->f_N`; element
+    u32/int/void*/float/u16/u64/vec/u8 by size), each push alone and all,
+    also void. 60 of 374 lifted functions with the capacity mask take it.
+    Not taken: pushes the lifter already merged into an if/else with joined
+    temporaries (hkErrStream_34), 12-byte struct elements (n*12 as
+    `(n<<4)-(n<<2)`), and lifts where the store's address is built from
+    temps of temps. The hkArray structs must be named per function (a
+    src/perm file holds several: a shared `hkarr_0` failed to compile).
+  - **Frames (lift.py; +37 by lifting, most in game code):** `locals_size`
+    ends the locals at the lowest register save slot (GCC leaves gaps:
+    fn_00dee8e8 saves r28, r29, r31 at 224-248), and `pad_locals` pads a
+    buffer whose address is rounded down to 16 bytes (`addi rA,r1,d;
+    rlwinm rB,rA,0,0,27`, Havok's getVtable() union) from a 16-byte
+    shortfall instead of 64.
+  - **held_stores with store_swaps** (default cycle, and
+    `WKC2_PERM_ONLY=held_stores`): over the 120 Havok static initializers
+    (callers of the hkClass constructor fn_00c92cd0): 8 match, fn_00dee8e8
+    among them.
+  - Havok deleting destructors with the inline operator delete (Wren's
+    fn_00fe50dc note above; my 80/88-byte groups in the first Moss entry):
+    the same wall from two sides, 85-86.4% with only register choice
+    left. Not worked on further in this job.
 - Cloud session "Wren", 2026-12-20 (4 cores): constructor patterns.
   26,830 -> **26,874** alone (+44, nothing lost; one USA port renamed:
   00a41c44 is now `.u_00763214`, identical bytes). Measured with
