@@ -27,7 +27,7 @@ tools.
 
 <!-- moss -->
 - Cloud session "Moss", 2026-12-20 (4 cores): Havok patterns (0xbd0000 up,
-  `-O2 -fno-strict-aliasing`). 26,832 -> 26,858 alone (+26), **26,975**
+  `-O2 -fno-strict-aliasing`). 26,832 -> 26,858 alone (+26), **26,983**
   merged with Pike/Wren, nothing lost.
   - **hkArray is the Havok shape to teach.** 646 Havok functions contain
     `clrlwi rX,rY,2` (`m_capacityAndFlags & 0x3fffffff`, hkArray's
@@ -1490,7 +1490,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,975 of 51,929 functions** (10.46% of code, 955 of 4,662
+- Matched: **26,983 of 51,929 functions** (10.47% of code, 955 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
