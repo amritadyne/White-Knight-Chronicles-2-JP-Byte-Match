@@ -3,7 +3,7 @@
 Read this first if you are an AI or a new contributor picking up this
 repository. It is kept current with every progress commit.
 
-_Last updated: 2026-12-19._
+_Last updated: 2026-12-20._
 
 ## What this is
 
@@ -24,6 +24,29 @@ learned about the compiler, the lifter and the pitfalls, is kept as
 tools.
 
 ## Current state
+
+<!-- pike -->
+- Cloud session "Pike", 2026-12-20 (4 cores): patterns in non-constructor,
+  non-Havok near-misses (groups from `tools/deltas.py` with addresses from
+  0xbd0000 up, `hk*` units and lifts storing `(void*)(g_...)` into a0 left
+  out: 875, 723 and 637 near-misses).
+  - **`member_bases` in tools/permute.py (default cycle; +10):** group
+    "ours lacks addi" (109 near-misses). The original adds a constant to a
+    computed 32-bit base *before* the clrldi (`add; addi r4,r4,1424;
+    clrldi; stfs f1,0(r4); stfs f2,4(r4)`), where the lifted
+    `FIELD(float, (expr) + 1424, 4)` folds the 1424 into each displacement
+    after it. `char* p = (expr) + 1424;` alone does not keep it; the
+    address of a member array of a struct cast from the base does:
+    `struct mb { char pad[1424]; char m[1]; }; char* pb0 = ((mb*)(expr))->m;
+    FIELD(float, pb0, 0) = f0; ...`, and the accesses in offset order (the
+    lifted order is sched's). fn_00570f1c (a float triple in 44-byte
+    records), fn_00aff838/868/894 match. The form: each `FIELD(T, B + K, D)`
+    with B not a plain name, one pointer per (B, K) declared before its
+    first use (dropped when a variable of B is assigned or its block ends),
+    as lifted and with runs through one pointer in offset order.
+    WKC2_PERM_ONLY=member_bases over 12,765 near-misses: 4,970 variants,
+    50 s, 10 match; 26,830 -> **26,840**, nothing lost.
+<!-- /pike -->
 
 <!-- rook-overnight -->
 - Cloud session "Rook", night of 2026-12-19/20 (4 cores): randperm on the
@@ -1302,7 +1325,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,830 of 51,929 functions** (10.35% of code, 953 of 4,662
+- Matched: **26,840 of 51,929 functions** (10.36% of code, 953 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier

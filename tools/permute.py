@@ -554,6 +554,90 @@ def member_arrays(code):
 
 
 
+MB_SKIP = re.compile(r'^\s*(?:\}|while\b|for\b|do\b|else\b|case\b|default\b|\w+:)')
+MB_ASSIGN = re.compile(r'^\s*([avt]\d+)\s*(?:=[^=]|\+\+|--|[-+*/|&^]=|<<=|>>=)')
+
+
+def member_bases(code):
+    """[(new declarations, code)]: accesses FIELD(T, B + K, D) at a constant
+    K past a computed base B, read through a pointer taken first as the
+    address of a member at K, char* pN = ((mb*)(B))->m; FIELD(T, pN, D).
+    GCC then adds K to the 32-bit base before zero-extending it (add; addi;
+    clrldi; stfs 0/4/8), where the lifted form folds K into each
+    displacement after the clrldi (fn_00570f1c: a float triple at 1424 in
+    44-byte records, fn_00aff868). As lifted, and with each run of
+    accesses through one pointer in offset order."""
+    lines = code.split('\n')
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', lines[0])
+    if not m0:
+        return []
+    address = m0.group(1)
+    decls, out, active, keys = [], [lines[0]], {}, {}
+    for line in lines[1:]:
+        ind = len(line) - len(line.lstrip())
+        for key in [k for k, (_, kind) in active.items() if ind < kind]:
+            del active[key]
+        new, i, pre = line, 0, []
+        if 'FIELD(' in line and not MB_SKIP.match(line):
+            while True:
+                k = new.find('FIELD(', i)
+                if k < 0:
+                    break
+                i = k + 1
+                args = _args_at(new, k + 5)
+                if args is None or len(args) != 3:
+                    continue
+                base = new[args[1][0]:args[1][1]].strip()
+                if 'FIELD(' in base or 'fn_' in base or '?' in base:
+                    continue
+                rest, off = _split_const(base)
+                if off <= 0 or off > 0x7fff or re.fullmatch(r'\(?\w+\)?', rest) \
+                        or re.fullmatch(r'\(char\*\)\(?\w+\)?', rest):
+                    continue
+                key = (rest, off)
+                if key not in active:
+                    name = f'pb{len(decls)}'
+                    tag = f'mb_{address}_{len(decls)}'
+                    decls.append(f'struct {tag} {{ char pad[{off}]; char m[1]; }};')
+                    pre.append(' ' * ind + f'char* {name} = (({tag}*)({rest}))->m;')
+                    active[key] = (name, ind)
+                    keys[name] = key
+                name = active[key][0]
+                new = new[:args[1][0]] + ' ' + name + new[args[1][1]:]
+                i = args[1][0] + len(name) + 1
+        out += pre + [new]
+        a = MB_ASSIGN.match(line)
+        if a:
+            for key in [k for k in active if re.search(rf'\b{a.group(1)}\b', k[0])]:
+                del active[key]
+    if not decls:
+        return []
+    text = '\n'.join(out)
+    result = [(decls, text)]
+    # Runs of statements reaching one pointer, put in offset order.
+    use = re.compile(r'FIELD\([^,]+, (pb\d+), (-?\d+)\)')
+    ls, srt, j = text.split('\n'), [], 0
+    while j < len(ls):
+        m = use.search(ls[j])
+        k = j
+        while m and k < len(ls):
+            n = use.search(ls[k])
+            if not n or n.group(1) != m.group(1) or ls[k].lstrip().startswith(('if', 'return')) \
+                    or len(use.findall(ls[k])) != 1:
+                break
+            k += 1
+        if k - j >= 2:
+            srt += sorted(ls[j:k], key=lambda l: int(use.search(l).group(2)))
+            j = k
+        else:
+            srt.append(ls[j])
+            j += 1
+    s = '\n'.join(srt)
+    if s != text:
+        result.append((decls, s))
+    return result
+
+
 def uint_params(code):
     """int_params with the parameters taken as unsigned: GCC then
     zero-extends `this` once for a virtual call through it, where an int
@@ -3398,6 +3482,9 @@ def only_forms(decls, code, calls, address):
     if 'member_arrays' in ONLY:
         for extra, v in member_arrays(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'member_bases' in ONLY:
+        for extra, v in member_bases(code):
+            forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
     if 'element_addresses' in ONLY:
         for extra, v in element_addresses(code):
             forms += [(decls + extra, v, calls)]
@@ -3498,6 +3585,10 @@ def _forms(item):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     # Records in member arrays written as subscripts (member_arrays).
     for extra, v in member_arrays(code):
+        forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # Accesses at a constant past a computed base through a member's address
+    # taken first (member_bases), lifted and in offset order.
+    for extra, v in member_bases(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
     # Element addresses of member arrays as subscripts (element_addresses).
     for extra, v in element_addresses(code):
