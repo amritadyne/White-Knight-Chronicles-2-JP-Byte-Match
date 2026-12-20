@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 10.587% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">27,105 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 10.592% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">27,113 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -3532,9 +3532,9 @@
 <rect x="239.80" y="182.12" width="13.89" height="29.26" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="239.80" y="203.05" width="13.89" height="8.33" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>SEARCHPOINT_TRGPOINT: 36.01% matched, 36.01% fuzzy, 8,520 bytes</title>
+<g><title>SEARCHPOINT_TRGPOINT: 38.36% matched, 38.36% fuzzy, 8,520 bytes</title>
 <rect x="253.69" y="182.12" width="15.54" height="14.72" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="253.69" y="191.54" width="15.54" height="5.30" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="253.69" y="191.20" width="15.54" height="5.65" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_004a3a68: 42.96% matched, 42.96% fuzzy, 6,276 bytes</title>
 <rect x="253.69" y="196.84" width="11.60" height="14.54" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -4015,10 +4015,9 @@
 <rect x="382.72" y="88.20" width="6.55" height="5.15" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="382.72" y="91.86" width="6.55" height="1.49" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>TREASUREBOX_TRGPOINT_2: 8.40% matched, 8.40% fuzzy, 12,572 bytes</title>
+<g><title>TREASUREBOX_TRGPOINT_2: 9.99% matched, 9.99% fuzzy, 12,572 bytes</title>
 <rect x="359.20" y="93.35" width="26.92" height="12.54" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="359.20" y="104.84" width="26.92" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="359.20" y="104.84" width="26.92" height="1.05" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="359.20" y="104.64" width="26.92" height="1.25" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CTreasureBoxManager_CMyMQEx: 0.00% matched, 0.00% fuzzy, 364 bytes</title>
 <rect x="386.11" y="93.35" width="3.16" height="3.09" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -4510,9 +4509,9 @@
 <rect x="374.70" y="251.41" width="16.02" height="19.78" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="374.70" y="268.20" width="16.02" height="2.99" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>LOGICSTONE_TRGPOINT: 49.47% matched, 49.47% fuzzy, 4,868 bytes</title>
+<g><title>LOGICSTONE_TRGPOINT: 53.57% matched, 53.57% fuzzy, 4,868 bytes</title>
 <rect x="359.20" y="271.18" width="13.48" height="9.70" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="359.20" y="276.09" width="13.48" height="4.80" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="359.20" y="275.69" width="13.48" height="5.20" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CLogicStoneManager_CMyMQEx: 0.00% matched, 0.00% fuzzy, 1,020 bytes</title>
 <rect x="372.68" y="271.18" width="2.82" height="9.70" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -8991,9 +8990,9 @@
 <rect x="630.06" y="139.37" width="1.13" height="15.04" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="630.06" y="152.79" width="1.13" height="1.62" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>TRADEITEM_TRGPOINT_2: 10.33% matched, 10.33% fuzzy, 8,596 bytes</title>
+<g><title>TRADEITEM_TRGPOINT_2: 12.66% matched, 12.66% fuzzy, 8,596 bytes</title>
 <rect x="631.19" y="139.37" width="15.35" height="15.04" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="631.19" y="152.86" width="15.35" height="1.55" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="631.19" y="152.51" width="15.35" height="1.90" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_0095e89c: 2.83% matched, 2.83% fuzzy, 7,060 bytes</title>
 <rect x="646.54" y="139.37" width="12.61" height="15.04" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
