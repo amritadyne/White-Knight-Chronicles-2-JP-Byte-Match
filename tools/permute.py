@@ -1633,7 +1633,7 @@ def ctor_chain(decls, code, routes=None):
     vt = {mm.group(1) for mm in (re.match(r'^    a0->(f_[0-9a-f]+) = \(void\*\)\(g_[0-9a-f]{8}_\d+\);$', l)
                                 for l in lines) if mm}
     stores = [i for i, l in enumerate(lines) if STORE_A0.match(l)]
-    if not vt or len(stores) < 2:
+    if not vt or len(stores) < (1 if routes == [(0, 0)] else 2):   # [(0, 0)]: only the types
         return []
     body = next((d for d in decls if d.startswith(f'struct {tag} {{\n')), None)
     if body is None or not body.endswith('\n};'):
@@ -4023,6 +4023,71 @@ def member_ctors(decls, code):
     return out[:200]
 
 
+
+ROT_CLEAR = re.compile(r'^(\s+)((?:\(&\w+\)|\w+)->f_[0-9a-f]+) = \(u32\)\(\(\(\(u32\)\(\(\(\(u32\)\((.+?)\) << (\d+)\) \| \(\(u32\)\(\3\) >> (\d+)\)\) & (0x[0-9a-f]+)\) << (\d+)\) \| \(\(u32\)\(\(\(\(u32\)\(\3\) << \4\) \| \(\(u32\)\(\3\) >> \5\)\) & \6\) >> \4\)\) & 0xffffffff\);$')
+
+
+def bitfield_clears(decls, code):
+    """(decls, code) or None: the lift's rotate-mask-rotate of a member
+    (x = rotr(rotl(x, k) & M, k), M clearing the top w bits) written as a
+    bit field of width w at bit k set to 0, which GCC compiles to the same
+    rlwinm/rotlwi pair. As a bit field the store also conflicts with the
+    stores after it, so a sub-object's stwu/sthu stays after it
+    (fn_00636bb4: `((wkc2_bf_00636bb4_1_1*)&a0->f_24)->b = 0;` with
+    member_ctors)."""
+    lines = code.split('\n')
+    head = re.search(r'\bfn_([0-9a-f]{8})\(', code)
+    tag = f'wkc2_bf_{head.group(1)}' if head else 'wkc2_bf'        # one per function: files merge
+    kinds, changed = set(), False
+    for i, l in enumerate(lines):
+        m = ROT_CLEAR.match(l)
+        if not m or m.group(2) != m.group(3) or int(m.group(4)) + int(m.group(5)) != 32 \
+                or int(m.group(7)) != int(m.group(5)):
+            continue
+        k, mask = int(m.group(4)), int(m.group(6), 16)
+        w = 32 - mask.bit_length()
+        if mask != (1 << (32 - w)) - 1 or not 0 < w < 32 or k + w > 32:
+            continue
+        kinds.add((k, w))
+        lines[i] = f'{m.group(1)}(({tag}_{k}_{w}*)&{m.group(2)})->b = 0;'
+        changed = True
+    if not changed:
+        return None
+    extra = []
+    for k, w in sorted(kinds):
+        fields = ([f'u32 a : {k};'] if k else []) + [f'u32 b : {w};'] + ([f'u32 c : {32 - k - w};'] if k + w < 32 else [])
+        extra.append(f'struct {tag}_{k}_{w} {{ {" ".join(fields)} }};')
+    return extra + decls, '\n'.join(lines)
+
+
+def ctor_bitfields(decls, code):
+    """[(decls, code)]: constructors with bitfield_clears, plain, as
+    ctor_chain, member_ctors and the first ctor_tails forms."""
+    if not re.search(r'^    a0->f_[0-9a-f]+ = \(void\*\)\(g_[0-9a-f]{8}_\d+\);$', code, re.M):
+        return []
+    r = bitfield_clears(decls, code)
+    if r is None:
+        return []
+    d, v = r
+    out = [(d, v)] + ctor_chain(d, v) + member_ctors(d, v) + ctor_tails(d, v)[:40]
+    return out
+
+
+def ctor_floats(decls, code):
+    """[(decls, code)]: constructors with float_zeros' float members (the
+    zero register groups of the original first), as ctor_chain and the
+    first ctor_tails forms, in the lifted and in member order: a float set
+    to 0.0f gets a zero register of its own, and the chain keeps the
+    store order (fn_00833434: f_24 and f_28 from r9, the rest from r0)."""
+    if not re.search(r'^    a0->f_[0-9a-f]+ = \(void\*\)\(g_[0-9a-f]{8}_\d+\);$', code, re.M):
+        return []
+    out = []
+    for fd in float_zeros(decls, code)[:6]:
+        for v in dict.fromkeys([code] + sorted_stores(code)):
+            out += ctor_chain(fd, v)
+        out += ctor_tails(fd, code)[:24]
+    return out
+
 def only_forms(decls, code, calls, address):
     """The forms named in WKC2_PERM_ONLY, as _forms makes them."""
     forms = []
@@ -4074,6 +4139,10 @@ def only_forms(decls, code, calls, address):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:4]]
     if 'ctor_swaps' in ONLY:
         forms += [(d, v, calls) for d, v in ctor_swaps(decls, code)]
+    if 'ctor_bitfields' in ONLY:
+        forms += [(d, v, calls) for d, v in ctor_bitfields(decls, code)]
+    if 'ctor_floats' in ONLY:
+        forms += [(d, v, calls) for d, v in ctor_floats(decls, code)]
     if 'member_ctors' in ONLY:
         forms += [(d, v, calls) for d, v in member_ctors(decls, code)]
     if 'ctor_tails' in ONLY:
@@ -4224,6 +4293,8 @@ def _forms(item):
     # Constructors: a sub-object's words set by an inline helper in member
     # order, so the first store is a stwu (member_ctors).
     forms += [(d, v, calls) for d, v in member_ctors(decls, code)]
+    # ... with the lift's rotate-mask-rotate bit clears as bit fields (ctor_bitfields).
+    forms += [(d, v, calls) for d, v in ctor_bitfields(decls, code)]
     # ... and with a run of word zeros as a memset (word_memsets).
     for v in word_memsets(code):
         for fdecls in float_zeros(decls, v):

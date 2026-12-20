@@ -25,6 +25,54 @@ tools.
 
 ## Current state
 
+- Cloud session "Wren", 2026-12-20, second job (Warden: member_ctors
+  for other store types, the "lacks addi" group, the constructors below
+  10%). 27,035 -> **27,041** (+6, nothing lost). Measured with
+  `WKC2_PERM_ONLY=ctor_bitfields,member_ctors,ctor_floats` over 15,549
+  unpruned near-misses, then classgen, lift_all, port_usa, check.
+  - **`ctor_bitfields` (+4, default cycle):** the lift writes a one-field
+    bit clear as `x = rotr(rotl(x, k) & M, k)` (rlwinm/rotlwi; 430 of them
+    in an unpruned lift, most outside constructors). `bitfield_clears`
+    turns it into a bit field of width w (`M` clears the top w bits) at
+    bit k set to 0 (`struct wkc2_bf_<addr>_<k>_<w> { u32 a : k; u32 b : w;
+    u32 c : 32-k-w; }`; the name carries the address because files merge),
+    which GCC compiles to the same pair. As a bit field the store also
+    keeps the sub-object's sthu after it. fn_00636bb4/fn_00636fb8 (with
+    member_ctors, u16 helper), fn_00886ee4/fn_008870d0. **Lead for Pike:**
+    `bitfield_clears` on non-constructors (only constructors try it now).
+  - **`member_ctors` now also gets the may_alias types when the code has
+    one plain a0 store left** (`ctor_chain(..., routes=[(0, 0)])` needs
+    only one): +2 in the Havok range (fn_00f2704c, fn_00f270fc). The u16
+    (sthu) helpers already worked: fn_00636bb4.
+  - **stfsu (floats), not solved.** fn_000d8d1c (56 bytes, and its D2
+    twin): the original stores a 0.0f vector through `lfs f0` and `stfsu`,
+    but GCC 4.1 stores every float zero we wrote as integer zeros (`li;
+    stw`): member stores, a helper on `float*`, a helper taking the value
+    as a parameter, chained assignment, a local `float z`, and flags -O1,
+    -Os, -fno-gcse, -ffast-math, -fno-tree-ccp/-dominator-opts/-copy-prop:
+    7-21%. The source must hide the value (an extern constant, a call's
+    result?); unknown.
+  - **`ctor_floats` (0 new, ONLY mode only, not in the default cycle):**
+    float_zeros' sets (the original's zero-register groups first) with
+    ctor_chain/ctor_tails. fn_00833434 ("lacks addi" group: f_24/f_28 and
+    the other four zeros come from different `li`): 27% -> 54.5% with
+    f_2c..f_38 float; a brute force over 3 orders x 128 routings gives
+    81.8% at best (the vtable in r10, not r11). The rest of the "lacks
+    addi" group (32 near-misses incl. twins) is mixed: AltiVec copies
+    (fn_0009b1b8), long bodies; no common shape found.
+  - **Constructors below 10% (231 in game code): 190 have exception
+    landing pads** (79 KB). They are classgen's (base class + member
+    objects with cleanups); the lifter forms score them near 0%. Its form
+    for fn_000cb558 (base ctor + member ctor + pad calling the base
+    destructor) is at 81.6%: only the order of six stores into three
+    8-byte sub-objects at 0x120/0x128/0x130 differs (each reached through
+    its own register). As inline helpers on `u32*` (all 6 orders x 8
+    internal orders, and a two-pair helper): 91.8% at best. A
+    single-address harness of classgen's constructor forms is in
+    build/try/w/cg1.py (not committed). Next: score classgen's forms for
+    all 190 and group what remains; member sub-objects through helpers in
+    classgen (`with_members` only knows calls) look like the lead.
+
 - Cloud session "Wren", 2026-12-20 (4 cores): constructor patterns.
   26,830 -> **26,874** alone (+44, nothing lost; one USA port renamed:
   00a41c44 is now `.u_00763214`, identical bytes). Measured with
