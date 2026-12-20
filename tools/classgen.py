@@ -18,6 +18,7 @@ Needs build/vtables.json (tools/classes.py) and a current
 progress/report.json (only unmatched functions are tried).
 """
 import bisect
+import fnmatch
 import hashlib
 import itertools
 import json
@@ -31,7 +32,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lift
 lift.GUARDS = False   # landing pads stay out of the lifted text: constructors and destructors are written here
 from check import compare, compile_all, reloc_masks
-from common import BUILD, ROOT, UNWIND_RESUME, Object, Original, load_functions, load_units
+from common import BUILD, CFLAGS, ROOT, UNWIND_RESUME, Object, Original, load_flags, load_functions, load_units
 from lift import OPD, arity_finder, file_text, short_name
 from permute import reorders, runs
 
@@ -755,7 +756,18 @@ def main():
     if not jobs:
         return
     written.finish()
-    compiled = compile_all(jobs, texts=written.texts)
+    # Each variant with the flags its unit's src/cls file will get from
+    # config/flags.txt (the Havok units: -fno-strict-aliasing); the work
+    # files' own paths match no pattern there.
+    units = load_units()
+    starts = [u[1] for u in units]
+    overrides = load_flags()
+    def flags_at(address):
+        i = bisect.bisect_right(starts, address) - 1
+        unit = units[i][0] if i >= 0 and address < units[i][2] else 'unknown'
+        rel = f'src/cls/{short_name(unit)}.cpp'
+        return next((f for pattern, f in overrides if fnmatch.fnmatch(rel, pattern)), CFLAGS)
+    compiled = compile_all(jobs, {path: flags_at(info[path][0]) for path in jobs}, texts=written.texts)
     found = {}
     for path in jobs:
         obj_path = compiled[path]
