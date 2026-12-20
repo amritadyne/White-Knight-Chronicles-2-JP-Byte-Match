@@ -149,6 +149,21 @@ tools.
     Each variable alone and all at once. WKC2_PERM_ONLY=pointer_walks:
     19,064 variants, 8 match (1 from 0xbd0000 up); 26,955 -> **26,963**,
     nothing lost; **26,991** merged with Moss's Havok work.
+  - Lead 2 (direct calls skipping three registers): **nothing to gain.**
+    A complete callee scan already gives the count (`nint` in
+    gather_args), so "when the callee reads it" is the existing rule.
+    Bridging three registers for direct calls whose scan is incomplete and
+    for function-pointer calls: 26,991 -> 26,991, no match gained or lost
+    (reverted).
+  - Looked at, not solved: fn_003f6fd4 (83%, a count of negative members
+    over 16 records of 120 bytes; the lift's twin accumulators give
+    r10 where the original has r3; one accumulator, `u16`, `if (x < 0)
+    n++` all 22%), fn_001a28ec (92%, prologue order only), fn_0014da78
+    (above).
+  - Of the 414: index_loops and pointer_walks give variants for about
+    half; most of the rest are `for (;;)` and do loops without a counter
+    whose pointers are also compared or returned (loop exits), which
+    neither form rewrites.
 <!-- /pike2 -->
 
 <!-- pike -->
