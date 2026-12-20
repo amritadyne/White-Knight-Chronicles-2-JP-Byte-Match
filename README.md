@@ -37,13 +37,16 @@ redrawn from `progress/report.json` with every progress update.</sub>
   of v01.01's functions are unchanged in v01.15 apart from addresses.
 - **Code:** 51,929 functions in 17.0 MB of PowerPC code (not counting 3,232
   linker stubs), found by [`tools/find_functions.py`](tools/find_functions.py).
-  **27,159 match** (10.63% of the code; 966 units complete):
+  **27,350 match** (10.76% of the code; 1,041 units complete):
   - 8,678 small functions written by [`tools/gen_simple.py`](tools/gen_simple.py)
     from their instruction shape;
   - the rest lifted to C from their machine code by [`tools/lift.py`](tools/lift.py),
     4,126 of them once [`tools/permute.py`](tools/permute.py) found the source
     form GCC wants (statement order, if/else layout, parameter types, `||`),
     and 89 constructors by [`tools/classgen.py`](tools/classgen.py);
+  - 219 Havok functions by [`tools/hkgen.py`](tools/hkgen.py): 200
+    destructors written as C++ classes with hkArray members and Havok's
+    inline `operator delete`, 19 inlined `hkArray::pushBack` wrappers;
   - 120 matched by hand (`src/game/`);
   - 109 of the functions built at -O0 decompiled by
     [`tools/research/lift_o0.py`](tools/research/lift_o0.py) (`src/game/o0/`);

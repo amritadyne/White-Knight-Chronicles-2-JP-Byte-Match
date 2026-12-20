@@ -25,6 +25,75 @@ tools.
 
 ## Current state
 
+<!-- moss-3 -->
+- Cloud session "Moss", 2026-12-20, third job (Warden: more hkArray
+  coverage, Havok only). 27,105 -> **27,350** with main merged (+245 of
+  Moss's own: 12 + 16 + 52 + 123 in four pushes, nothing lost at any step).
+  - **Thread-local variables, initial-exec relaxed by the linker.** Havok
+    keeps the thread pointer address in a callee-saved register across
+    calls (`addis r14-r31,r13,ha` once, then `addi rY,rX,lo` each use:
+    786 such addis in Havok, 91 in game code, none in a matched function
+    before). A `__thread` variable defined in the file never does that
+    (GCC recomputes the addis after every call, at any -O). An `extern
+    __thread` gives initial-exec code, `lwz rX,x@got@tprel(r2)` (held across
+    calls like any load) and `add rY,rX,r13 <R_PPC64_TLS>`, which the
+    linker relaxes to exactly the original's `addis rX,r13` / `addi
+    rY,rX`. `check.py` now compares those two instructions as relaxed
+    (`relax_tls`, relocation kinds `tls_got`/`tls_use`; indexed `@tls`
+    loads and stores map to their D-form). `lift.py` declares a
+    function's `__thread` variables `extern` when the original has an
+    addis from r13 into r14-r31, defined otherwise (fn_00bbe524 needs the
+    defined form: it recomputes). Alone that matched 3 lifted functions;
+    it is what made the destructors below match. **Delete
+    `build/perm_tried.txt` before the next full permute**: the checker
+    compares differently, and the lifter's TLS change makes new variants.
+  - **`tools/hkgen.py` destructors** (`src/hk/<unit>_dtor.cpp`,
+    `config/symbols_hk.txt`, loaded by `common.load_symbols`, used by
+    lift.py like symbols_cls): a lifted Havok function that is only, per
+    level, a vtable store followed by that level's hkArray frees
+    (`if (cap >= 0) deallocateChunk(tls, data, (cap & mask) * size, 24)`,
+    offsets falling), maybe ending in Havok's inline `operator delete`
+    (`deallocateChunk(tls, this, (u16)this->f_4, MC)`), is written as C++:
+    `struct hk_thread_memory { void deallocateChunk(void*, int, int)
+    throw(); }; extern __thread hk_thread_memory* hk_tm;`, a `hk_array<T, C>`
+    template whose destructor frees, element structs `hk_e<size>`, and
+    classes `hkd_<addr>_b0..bN` (each `v`: an inline virtual destructor,
+    or `i`: implicit) with the arrays as members of their level, the
+    most derived `hkd_<addr>` having an out-of-line `~hkd_<addr>() {}`
+    and, for a D0, `operator delete(void* p) { hk_tm->deallocateChunk(p,
+    static_cast<b_mem*>(p)->m_memSizeAndFlags, MC); }`. Tried over every
+    chain of 1-5 levels starting with `v` and every level for
+    `u16 m_memSizeAndFlags; short m_referenceCount;` (hkReferencedObject:
+    in a D0 it must be a level above the root, hkBaseObject, for the
+    register choice). `throw()` on deallocateChunk is needed (without it
+    a landing pad, and the size is not hoisted). 209 candidates, 200 match,
+    including fn_00fe50dc (the 86.4% three-vtable D0 of earlier notes)
+    and the 80/88-byte families. hkgen takes about 2 minutes now (22,749
+    variants): it lifts every Havok function with the capacity mask or a
+    thread pointer access.
+  - Element sizes read from the lifted size: `(cap & mask) << n`, a sum
+    or difference of two shifts (12 = <<4 - <<2, 40 = <<3 + <<5),
+    `(cap << 1) & 0x7ffffffe` (2), a bare `cap << n` for n >= 2 (the
+    shift drops the flag bits), no shift (1).
+  - Not matched (9): fn_00dbd838, fn_00dbd8a0, fn_00dbe2e0, fn_00db9460
+    (D0s with three vtable stores, memory class 32: 23% at best; the
+    original saves r28/r29 and holds the vtables in them though nothing
+    lives across the call; with deallocateChunk not `throw()` no
+    better), fn_00c91664 (one level, class 22), fn_00dae888 (4 levels,
+    class 32), fn_00e712f8/fn_00e71404/fn_00e714f4 (three 4-byte arrays).
+  - Not done from the job: pushes merged into an if/else, addresses from
+    temporaries of temporaries, expandOne/setSize/removeAt. The Havok
+    lifted functions with the capacity mask whose signature is not a
+    destructor's (128) are those: 29 `void* fn(a0, int)`, 20 `void*
+    fn(a0, a1*)` and so on (survey script idea: lift every Havok function
+    with the mask, group by signature).
+  - Leads: (1) the same destructor generator for game code (Wren's and
+    Pike's areas): the extern TLS form and the size member above the
+    root may also be what the game's deleting destructors need. (2) The
+    multiple-inheritance destructors (a second vtable store at f_10 and
+    the like, 14 with the mask) need dtor_shape to accept stores to other
+    offsets (a second base). (3) A full permute over Havok with the new
+    checker (CPU job), since 786 TLS sites were unmatchable before.
 - Cloud session "Wren", 2026-12-20, third job (Warden: classgen's forms
   for the game-code constructors with landing pads). 27,105 -> **27,113**
   (+8, nothing lost). Scored with `build/try/w/cgscore.py`-style batch over
