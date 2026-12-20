@@ -1121,7 +1121,60 @@ def byte_orders(code):
     return ['\n'.join(out)] if changed else []
 
 
-def ctor_tails(decls, code):
+def adjacent_swaps(code):
+    """The code with two neighbouring member stores (STORE_TO lines, no
+    call) exchanged, each pair once."""
+    lines = code.split('\n')
+    out = []
+    for i in range(len(lines) - 1):
+        a, b = lines[i], lines[i + 1]
+        if STORE_TO.match(a) and STORE_TO.match(b) and 'fn_' not in a + b:
+            new = lines[:]
+            new[i], new[i + 1] = b, a
+            out.append('\n'.join(new))
+    return out
+
+
+FILL_CALL = re.compile(r'fn_[0-9a-f]{8}\(\(void\*\)\(\(&a0->f_([0-9a-f]+)\)\), .*\(int\)\((\d+)\)\);$', re.M)
+
+
+def swap_bools(decls, code):
+    """[decls]: for ctor_swaps, one bool set: the u8 members set only to
+    0/1, but not those inside a range a call fills (fn(&a0->f_4, src, 32)
+    copies f_4..f_23; f_23 is the last byte of that char array, which the
+    constructor then clears: fn_0090c44c, fn_006e436c)."""
+    filled = set()
+    for m in FILL_CALL.finditer(code):
+        start = int(m.group(1), 16)
+        filled |= set(range(start, start + int(m.group(2))))
+    fields = []
+    for field in dict.fromkeys(f for f, _ in BOOL_STORE.findall(code)):
+        stores = re.findall(r'(?:->|\bl\.)' + field + r' = ([^;]+);', code)
+        if int(field[2:], 16) in filled or any(not re.fullmatch(r'\(u8\)\([01]\)', x) for x in stores):
+            continue
+        if any(f'\n    u8 {field};' in d for d in decls if d.startswith('struct ')):
+            fields.append(field)
+    if not fields:
+        return []
+    new = []
+    for d in decls:
+        if d.startswith('struct '):
+            for f in fields:
+                d = d.replace(f'\n    u8 {f};', f'\n    bool {f};')
+        new.append(d)
+    return [new]
+
+
+def ctor_swaps(decls, code):
+    """[(decls, code)]: ctor_tails on each of its store orders with two
+    neighbouring stores exchanged. The lift copies the original's scheduled
+    order, and member order (sorted_stores) is the source order only up to
+    a swap of two stores of constants (fn_0090c44c: f_80 = -1 before
+    f_7c = 220, sorted otherwise, its flags bool)."""
+    return ctor_tails(decls, code, swaps=True)
+
+
+def ctor_tails(decls, code, swaps=False):
     """[(decls, code)]: ctor_chain with u8 members set only to 0 or 1
     declared bool (bool_fields), the stores also in member order
     (sorted_stores), and the alternation also stopped after the first k
@@ -1136,7 +1189,10 @@ def ctor_tails(decls, code):
     if n < 2:
         return []
     byte_runs = memsets(code) + byte_orders(code)
-    for v in dict.fromkeys([code] + sorted_stores(code) + sorted_kinds(code) + byte_runs):
+    bases = list(dict.fromkeys([code] + sorted_stores(code) + sorted_kinds(code) + byte_runs))
+    if swaps:                                            # member order first; capped (SWAP_LIMIT)
+        bases = list(dict.fromkeys(x for b in bases[1:] + bases[:1] for x in adjacent_swaps(b) if x not in bases))
+    for v in bases:
         bools = bool_sets(decls, v)
         if not bools and v is code:
             continue
@@ -1144,9 +1200,14 @@ def ctor_tails(decls, code):
         if bools:
             routes += [(p, k) for k in range(n - 1, 1, -1) for p in (1, 0)]
         for d, c in ctor_chain(decls, v, routes):
-            for bd in bool_sets(d, c) or [d]:
+            for bd in (swap_bools(d, c) if swaps else bool_sets(d, c)) or [d]:
                 out.append((bd, c))
+        if swaps and len(out) >= SWAP_LIMIT:
+            return out[:SWAP_LIMIT]
     return out
+
+
+SWAP_LIMIT = 160                                         # ctor_swaps forms per function
 
 
 def bool_sets(decls, code, limit=4):
@@ -3258,7 +3319,7 @@ def _mh_constant(rhs):
     return not re.search(r'\b(?:a|v|t|l)\d*\b|->|\bg_|\bfn_|&', rhs)
 
 
-def member_helpers(code):
+def member_helpers(code, ordered=False):
     """[code]: runs of stores into one member's bytes (((u32*)(&a0->f_24))[2]
     and the like, constants only) as a static inline helper taking the
     member's address: the helper's parameter is a pointer of its own, so
@@ -3299,7 +3360,10 @@ def member_helpers(code):
             hname = f'mh_{name[3:]}_{n}'
             var, field = _mh_store(lines[i])[:2]
             body = []
-            for line in lines[i:j]:
+            run = lines[i:j]
+            if ordered:                                  # member order (member_ctors)
+                run = sorted(run, key=lambda l: _mh_store(l)[3])
+            for line in run:
                 _, _, ty, off, rhs = _mh_store(line)
                 body.append(f'    FIELD({ty}, p, {off}) = {rhs};')
             helpers.append(f'static inline void {hname}(char* p) {{\n' + '\n'.join(body) + '\n}')
@@ -3309,6 +3373,32 @@ def member_helpers(code):
     if len(runs) > 1:
         res.append(make(set(range(len(runs)))))
     return res
+
+
+def member_ctors(decls, code):
+    """[(decls, code)]: member_helpers with each helper's stores in member
+    order (the inlined constructor of a sub-object sets its words in
+    declaration order; sched1 shuffles them, and the lift copies the
+    shuffled order), the other stores also in member order and with two
+    neighbouring ones exchanged, and the u8 members set only to 0/1
+    declared bool. Constructors only (fn_00626a60: stwu r0,132(r9) for
+    the helper, then f_74, f_24, f_9c)."""
+    if not re.search(r'^    a0->f_[0-9a-f]+ = \(void\*\)\(g_[0-9a-f]{8}_\d+\);$', code, re.M):
+        return []                                        # constructors only
+    out = []
+    for v in member_helpers(code, ordered=True):
+        bases = list(dict.fromkeys([v] + sorted_stores(v)))
+        bases += [x for b in list(bases) for x in adjacent_swaps(b)]
+        sets = [decls] + bool_sets(decls, v)[:1]
+        for x in dict.fromkeys(bases + reorders(v)[:8]):
+            lines = x.split('\n')
+            k = next(i for i, l in enumerate(lines) if re.match(r'^\S.*? fn_[0-9a-f]{8}\(', l))
+            head, fn = '\n'.join(lines[:k]), '\n'.join(lines[k:])
+            for d in sets:
+                # the vtable members may_alias (ctor_chain's types, no
+                # alternation), so no store moves above the vtable's
+                out += [(cd, head + '\n' + cc) for cd, cc in ctor_chain(d, fn, routes=[(0, 0)])]
+    return out[:200]
 
 
 def only_forms(decls, code, calls, address):
@@ -3360,6 +3450,10 @@ def only_forms(decls, code, calls, address):
     if 'ctor_chain' in ONLY:
         for d, v in ctor_chain(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'ctor_swaps' in ONLY:
+        forms += [(d, v, calls) for d, v in ctor_swaps(decls, code)]
+    if 'member_ctors' in ONLY:
+        forms += [(d, v, calls) for d, v in member_ctors(decls, code)]
     if 'ctor_tails' in ONLY:
         forms += [(d, v, calls) for d, v in ctor_tails(decls, code)]
     if 'ctor_nested' in ONLY:
@@ -3488,6 +3582,11 @@ def _forms(item):
     # ... with flags declared bool, stores in member order, byte runs in
     # index order or as a memset, and shorter alternations (ctor_tails).
     forms += [(d, v, calls) for d, v in ctor_tails(decls, code)]
+    # ... on store orders with two neighbouring stores exchanged (ctor_swaps).
+    forms += [(d, v, calls) for d, v in ctor_swaps(decls, code)]
+    # Constructors: a sub-object's words set by an inline helper in member
+    # order, so the first store is a stwu (member_ctors).
+    forms += [(d, v, calls) for d, v in member_ctors(decls, code)]
     # ... and with a run of word zeros as a memset (word_memsets).
     for v in word_memsets(code):
         for fdecls in float_zeros(decls, v):

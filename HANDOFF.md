@@ -3,7 +3,7 @@
 Read this first if you are an AI or a new contributor picking up this
 repository. It is kept current with every progress commit.
 
-_Last updated: 2026-12-19._
+_Last updated: 2026-12-20._
 
 ## What this is
 
@@ -24,6 +24,79 @@ learned about the compiler, the lifter and the pitfalls, is kept as
 tools.
 
 ## Current state
+
+- Cloud session "Wren", 2026-12-20 (4 cores): constructor patterns.
+  26,830 -> **26,874** alone (+44, nothing lost; one USA port renamed:
+  00a41c44 is now `.u_00763214`, identical bytes). Measured with
+  `WKC2_PERM_ONLY=ctor_swaps,member_ctors` over the 15,757 near-misses of
+  an unpruned lift (about 45,000 variants, 9 minutes), then classgen,
+  lift_all, port_usa, check. Both forms are in the default cycle.
+  - **Scoring the ctor_chain/ctor_tails near-misses** (script
+    build/try/w/score.py, not committed: best fuzzy per function over a
+    set of forms, and the instruction-kind delta of the best one): 1,606
+    near-misses get a ctor_chain form, 569 of them below 0xbd0000. Best
+    scores there: 252 below 10%, 79 10-20%, 55 20-30%, 47 30-40%, 18
+    40-50%, 32 50-60%, 20 60-70%, 26 70-80%, 28 80-90%, 12 90-100%.
+    Biggest delta groups (game code): "extra - lacks -" (78: order and
+    registers only), "extra addi,stw lacks stwu,mr" (40), "lacks addi"
+    (16), stwu/stfsu/sthu/stbu relatives (about 30 more).
+  - **`ctor_swaps` (+14):** ctor_tails on its store orders with two
+    neighbouring stores exchanged (member order first, then the lifted
+    order; at most `SWAP_LIMIT` = 160 forms a function), with one bool set:
+    the u8 members set only to 0/1, except bytes inside a range a call
+    fills (`fn(&a0->f_4, src, 32)` covers f_4..f_23; `swap_bools`).
+    fn_0090c44c and seven copies: sorted order except `f_80 = -1` before
+    `f_7c = 220`, f_78/f_8c bool, f_23 u8. Also 00798474/800, 007b37f0/e90,
+    007b8e1c/9340. All bool sets (as ctor_tails) times all swaps is about
+    600,000 variants over the 1,606: too many, hence one bool set and the
+    cap.
+  - **`member_ctors` (+30):** member_helpers' sub-object helper (the stwu)
+    with its stores in **member order** (`member_helpers(code,
+    ordered=True)`), the remaining stores as lifted, in member order, and
+    with neighbours swapped, plain and with the u8 flags bool, and the
+    vtable members may_alias (ctor_chain's types, `routes=[(0, 0)]`: no
+    alternation). Without the may_alias vtable the vtable store moves
+    after the helper's stores. fn_00626a60: `stwu r0,132(r9)` / `stw
+    r0,8(r9)` / `stw r0,4(r9)` comes from `p[0] = 0; p[1] = 0; p[2] = 0;`
+    (the lift has 0, 8, 4, the scheduled order: 92.9% at best), then f_74,
+    f_24, f_9c. Constructors only (a vtable store in the code).
+  - **fn_00fe50dc (Quill's three vtable stores): not solved, 86.4%.** It
+    is the **deleting destructor (D0)** of the class whose D2 is
+    fn_00fe50bc (matched by classgen: root, hidden0, base1, D), with
+    Havok's inline `operator delete`:
+    `hkThreadMemory::getInstance().deallocateChunk(p, b->m_memSizeAndFlags, 2)`
+    (`r7` is not a 5th argument, only the register that holds the root
+    vtable; the call takes this, p, size, class). This is Havok code (Moss's
+    area); the same shape is fn_00f585e8 (class 11) and fn_00f81b28 (55),
+    and 42 functions of the Havok range use the inline delete (7.3 KB).
+    Tried, best %:
+    - the lift's struct form (4.5%); C++ classes R/B/C with `~A()` doing
+      the call (4.4%: clrldi r7 for `*(void**)this` or `_ZTV1A+8`);
+    - root/hidden0/base1/D with a static inline `operator delete(void*)`
+      in hidden0 reading `static_cast<H0*>(p)->f_4` (77.3%; with f_4 in
+      the root 63.6%: the lhz is hoisted above the vtable stores); reading
+      `*(u16*)((char*)p + 4)` the same 77.3%; `volatile` 45.5%;
+    - the delete in B1 or D or every class, a `Mem::gi()` reference
+      getter, a `__thread TM*` instance, an enum memory class, a sized
+      delete, u32/int size, passing b instead of p: all 77.3%;
+    - implicit levels: n1 between hidden0 and B1, n2 between B1 and D:
+      (0,0) 77.3, (1,0)/(0,1) 68.2, **(1,1)/(2,0)/(0,2) 86.4**, three or
+      more 23-29%. At 86.4% the instructions and the copy register (r11)
+      are right; left: the root vtable is loaded first and into r5 where
+      the original loads base1's first (r10) and the root's into r7. The
+      dead stores of the implicit levels each take a register in
+      local-alloc (r8, r7, r6), which is why the count matters;
+    - flags at (0,0) and (1,1): -fno-schedule-insns, -fno-strict-aliasing,
+      -Os, -O1, -fno-sched-interblock, -fsched-spec-load, -fno-sched-spec,
+      -frename-registers: no better;
+    - a 5th argument (`*(u32*)p`, `*(void**)p`): 4-35%.
+    Next idea: sched1 picks the root's load first because its store feeds
+    the loads after it (highest priority); the original may have one less
+    true dependence there (a root vtable store the tls load cannot alias).
+  - Ideas not done: the 252 constructors below 10% (mostly deleted or
+    reordered vtable stores, worth a delta pass of their own); the
+    "lacks addi" group (16); stfsu/sthu/stbu versions of member_ctors
+    (member_helpers takes them, untested).
 
 <!-- rook-overnight -->
 - Cloud session "Rook", night of 2026-12-19/20 (4 cores): randperm on the
