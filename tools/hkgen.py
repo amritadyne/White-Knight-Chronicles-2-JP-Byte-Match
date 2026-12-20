@@ -142,6 +142,9 @@ def _elem_size(text):
 MEMBER_DTOR = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(void\*\)\(\(&a0->f_([0-9a-f]+)\)\)\);\n')
 PTR_RELEASE = re.compile(r'    if \(\(int\)\(a0->f_([0-9a-f]+)\) != \(int\)\(0\)\) \{\n'
                          r'        (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(void\*\)\(a0->f_\1\)\);\n    \}\n')
+PTR_CLEAR = re.compile(r'    if \(\(int\)\(a0->f_([0-9a-f]+)\) != \(int\)\(0\)\) \{\n'
+                       r'        (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(void\*\)\(a0->f_\1\)\);\n'
+                       r'        (?:\(\(u32\*\)\(&a0->f_\1\)\)\[0\]|a0->f_\1) = \((?:u32|void\*)\)\(0\);\n    \}\n')
 PTR_MEMBER = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\((?:void\*|u32)\)\(a0->f_([0-9a-f]+)\)\);\n')
 BASE_DTOR = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\((?:void\*|u32)\)\(a0\)\);\n')
 
@@ -165,9 +168,13 @@ def dtor_shape(code):
         items = []
         while True:                                                   # the destructor's body: pointers released
             p = PTR_RELEASE.match(rest)
-            if not p:
-                break
-            items.append(('p', int(p.group(1), 16)))
+            if p:
+                items.append(('p', int(p.group(1), 16)))
+            else:
+                p = PTR_CLEAR.match(rest)
+                if not p:
+                    break
+                items.append(('n', int(p.group(1), 16)))
             rest = rest[p.end():]
         while True:
             a = ARRAY_FREE.match(rest)
@@ -187,7 +194,7 @@ def dtor_shape(code):
                 item = ('u', off)                                      # a member holding a pointer it releases
             else:
                 break
-            if not off or last is not None and off >= last or any(i[0] == 'p' and i[1] == off for i in items):
+            if not off or last is not None and off >= last or any(i[0] in 'pn' and i[1] == off for i in items):
                 return None
             items.append(item)
             last = off
@@ -217,7 +224,8 @@ def dtor_source(address, shape, chain, mem=0):
     size)."""
     levels, mc, ext = shape
     tag = f'hkd_{address:08x}'
-    if (chain[0] == 'x') != ext or len(levels) - 1 > len(chain) - ext:
+    gdel = ext and chain[0] != 'x'                     # the call on this is ::operator delete (a D0)
+    if chain[0] == 'x' and not ext or gdel and mc is not None or len(levels) - 1 > len(chain) - (chain[0] == 'x'):
         return None
     owned = {len(chain) - k: arr for k, arr in enumerate(levels[1:], 1)}   # chain index -> members
     pos = 8 if mc is not None else 4
@@ -239,7 +247,7 @@ def dtor_source(address, shape, chain, mem=0):
             if it[0] == 'a':
                 out.append(f'hk_array<hk_e{it[2]}, {it[3]}> m_a{k};')
                 pos = off + 12
-            elif it[0] == 'p':
+            elif it[0] in 'pn':
                 out.append(f'hk_ref* m_p{off:x};')
                 pos = off + 4
             elif it[0] == 'u':
@@ -254,7 +262,10 @@ def dtor_source(address, shape, chain, mem=0):
             k += 1
         return out
     def release(items):
-        return ''.join(f' if (m_p{it[1]:x}) m_p{it[1]:x}->release();' for it in items if it[0] == 'p') + (' ' if any(it[0] == 'p' for it in items) else '')
+        s = ''.join(f' if (m_p{it[1]:x}) m_p{it[1]:x}->release();' if it[0] == 'p' else
+                    f' if (m_p{it[1]:x}) {{ m_p{it[1]:x}->release(); m_p{it[1]:x} = 0; }}'
+                    for it in items if it[0] in 'pn')
+        return s + ' ' if s else ''
     out = []
     prev = None
     for n, kind in enumerate(chain):
@@ -289,7 +300,7 @@ def dtor_source(address, shape, chain, mem=0):
                   f'static_cast<{tag}_b{mem}*>(p)->m_memSizeAndFlags, {mc}); }} ')
     out.append(f'struct {tag} : {prev} {{ {delete}virtual ~{tag}(); {" ".join(own)} }};')
     out.append(f'{tag}::~{tag}() {{{release(levels[0])}}}')
-    sym = f'._ZN{len(tag)}{tag}D{"0" if mc is not None else "2"}Ev'
+    sym = f'._ZN{len(tag)}{tag}D{"0" if mc is not None or gdel else "2"}Ev'
     return '\n'.join(pre + out) + '\n', sym, {it[2] for lv in levels for it in lv if it[0] == 'a'}
 
 
