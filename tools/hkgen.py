@@ -35,9 +35,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import compare, compile_texts, reloc_masks
 from common import CFLAGS, ROOT, Object, Original, load_flags, load_functions, load_units
-from lift import short_name
+import lift
+from lift import arity_finder, short_name
 
 HK = ROOT / 'src' / 'hk'
+SYMBOLS = ROOT / 'config' / 'symbols_hk.txt'
 HAVOK = (0xbd0000, 0x1014000)
 MAX_BYTES = 400
 TYPES = ['u32', 'void*', 'u8', 'u16', 'u64', 'float']
@@ -88,6 +90,145 @@ def file_text(header, callees, bodies):
     return '\n'.join(lines) + '\n'
 
 
+# ------------------------------------------------------------ destructors
+
+ARRAY_FREE = re.compile(
+    r'    if \(\(int\)\((.+?)\) >= \(int\)\(0\)\) \{\n'
+    r'        (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(u32\)\(\(&tls_\w+\)->f_0\), \(u32\)\((.+?)\), (.+), \(int\)\((\d+)\)\);\n'
+    r'    \}\n')
+VT = re.compile(r'    a0->f_0 = \(void\*\)\(g_\w+\);\n')
+DEL = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\(u32\)\(\(&tls_\w+\)->f_0\), \(u32\)\(a0\), \(int\)\(a0->f_4\), \(int\)\((\d+)\)\);\n')
+
+
+def _cap_offset(text):
+    """The member offset of an hkArray whose m_capacityAndFlags the lifter
+    wrote as text, or None."""
+    m = re.fullmatch(r'\(\(u32\*\)\(&a0->f_([0-9a-f]+)\)\)\[2\]', text)
+    if m:
+        return int(m.group(1), 16)
+    m = re.fullmatch(r'a0->f_([0-9a-f]+)', text)
+    if m and int(m.group(1), 16) >= 8:
+        return int(m.group(1), 16) - 8
+    m = re.fullmatch(r'FIELD\(u32, a0, (\d+)\)', text)
+    if m and int(m.group(1)) >= 8:
+        return int(m.group(1)) - 8
+    return None
+
+
+def _elem_size(text):
+    """sizeof(T) from the lifter's (cap & mask) * sizeof(T): shifts and a
+    difference of shifts (48 = <<6 - <<4), or None."""
+    sh = [int(x) for x in re.findall(r'& 0x3fffffff\) << (\d+)\)', text)]
+    if '0x3fffffff' not in text:
+        return None
+    if len(sh) == 2 and ') - (int)(' in text:
+        return (1 << sh[0]) - (1 << sh[1])
+    if len(sh) == 2 and ') + (int)(' in text:
+        return (1 << sh[0]) + (1 << sh[1])
+    if len(sh) == 1:
+        return 1 << sh[0]
+    if not sh:
+        return 1
+    return None
+
+
+def dtor_shape(code):
+    """(arrays [(offset, element size, class)], vtable stores after them,
+    operator delete's memory class or None) of a lifted destructor:
+    a0's vtable stored, hkArray members freed, the base vtables stored,
+    maybe Havok's inline operator delete; None for another shape."""
+    m = re.match(r'^void fn_[0-9a-f]{8}\(unk_\w+_a0\* a0\) \{\n(?:    int t\d+;\n)*', code)
+    if not m:
+        return None
+    rest = code[m.end():]
+    v = VT.match(rest)
+    if not v:
+        return None
+    rest = rest[v.end():]
+    arrays = []
+    while True:
+        a = ARRAY_FREE.match(rest)
+        if not a:
+            break
+        off = _cap_offset(a.group(1))
+        size = _elem_size(a.group(3))
+        if off is None or size is None or not off or arrays and off >= arrays[-1][0]:
+            return None
+        arrays.append((off, size, int(a.group(4))))
+        rest = rest[a.end():]
+    after = 0
+    while VT.match(rest):
+        rest = rest[VT.match(rest).end():]
+        after += 1
+    mc = None
+    d = DEL.match(rest)
+    if d:
+        mc = int(d.group(1))
+        rest = rest[d.end():]
+    if rest != '}' or not arrays:
+        return None
+    return arrays, after, mc
+
+
+def dtor_source(address, shape, chain):
+    """C++ for a destructor shape: chain is the kinds of the base levels
+    from the root ('v' an inline virtual destructor, 'i' implicit)."""
+    arrays, after, mc = shape
+    tag = f'hkd_{address:08x}'
+    out = []
+    prev = None
+    for n, kind in enumerate(chain):
+        name = f'{tag}_b{n}'
+        base = f' : {prev}' if prev else ''
+        body = []
+        if n == 0:
+            body.append(f'virtual ~{name}() {{}}' if kind == 'v' else 'virtual void hk_v();')
+            if mc is not None:
+                body.append('u16 m_memSizeAndFlags; short m_referenceCount;')
+        elif kind == 'v':
+            body.append(f'virtual ~{name}() {{}}')
+        out.append(f'struct {name}{base} {{ {" ".join(body)} }};')
+        prev = name
+    if not prev:
+        return None
+    pos = 8 if mc is not None else 4
+    members = []
+    for k, (off, size, cl) in enumerate(reversed(arrays)):            # declared first, freed last
+        if off < pos:
+            return None
+        if off > pos:
+            members.append(f'char pad{k}[{off - pos}];')
+        members.append(f'hk_array<hk_e{size}, {cl}> m_a{k};')
+        pos = off + 12
+    delete = ''
+    if mc is not None:
+        delete = (f'void operator delete(void* p) {{ hk_tm->deallocateChunk(p, '
+                  f'static_cast<{tag}_b0*>(p)->m_memSizeAndFlags, {mc}); }} ')
+    out.append(f'struct {tag} : {prev} {{ {delete}virtual ~{tag}(); {" ".join(members)} }};')
+    out.append(f'{tag}::~{tag}() {{}}')
+    sym = f'._ZN{len(tag)}{tag}D{"0" if mc is not None else "2"}Ev'
+    return '\n'.join(out) + '\n', sym, {size for _, size, _ in arrays}
+
+
+def dtor_file(header, bodies, sizes):
+    lines = list(header) + ['#include "wkc2.h"', '',
+                            'struct hk_thread_memory { void deallocateChunk(void*, int, int) throw(); };',
+                            'extern __thread hk_thread_memory* hk_tm;',
+                            'template<class T, int C> struct hk_array {',
+                            '    T* m_data;', '    int m_size;', '    int m_capacityAndFlags;',
+                            '    ~hk_array() {',
+                            '        if ((m_capacityAndFlags & 0x80000000) == 0)',
+                            '            hk_tm->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), C);',
+                            '    }', '};']
+    lines += [f'struct hk_e{n} {{ char b[{n}]; }};' for n in sorted(sizes)] + ['']
+    lines += bodies
+    return '\n'.join(lines) + '\n'
+
+
+CHAINS = [c for n in range(1, 5) for c in (''.join(x) for x in __import__('itertools').product('vi', repeat=n))
+          if c[0] == 'v']
+
+
 def main():
     orig, functions = Original(), load_functions()
     units = load_units()
@@ -104,7 +245,38 @@ def main():
                if float(f.get('fuzzyMatchPercent', 0)) == 100.0}
     for f in HK.glob('*.cpp') if HK.exists() else ():          # this tool's own matches: redo them
         matched -= {int(m, 16) for m in re.findall(r'^void fn_([0-9a-f]{8})\(hk_', f.read_text(), re.M)}
+    if SYMBOLS.exists():
+        matched -= {int(l.split()[0], 16) for l in SYMBOLS.read_text().splitlines() if l and not l.startswith('#')}
     texts, info = {}, {}
+    # Destructors: a0's vtable, hkArray members freed, base vtables, maybe
+    # operator delete (dtor_shape), as C++ classes over every base chain.
+    arity = arity_finder(orig, functions)
+    lift.GUARDS = False
+    dinfo = {}
+    for address, size in sorted(functions.items()):
+        if not HAVOK[0] <= address < HAVOK[1] or address in matched or size > MAX_BYTES:
+            continue
+        words = struct.unpack(f'>{size // 4}I', orig.read(address, size))
+        if not has_capacity_mask(words):
+            continue
+        try:
+            result = lift.lift(address, words, arity)
+        except Exception:
+            result = None
+        if result is None:
+            continue
+        shape = dtor_shape(result[1])
+        if shape is None:
+            continue
+        unit = unit_of(address)
+        for chain in CHAINS:
+            src = dtor_source(address, shape, chain)
+            if src is None:
+                continue
+            body, sym, sizes = src
+            name = f'd{address:08x}_{chain}'
+            texts[name] = dtor_file([], [body], sizes)
+            dinfo[name] = (address, unit, body, sym, sizes)
     for address, size in sorted(functions.items()):
         if not HAVOK[0] <= address < HAVOK[1] or address in matched or size > MAX_BYTES:
             continue
@@ -120,10 +292,22 @@ def main():
                     name = f'{address:08x}_{len(info)}'
                     texts[name] = file_text([], {calls[0]}, [body])
                     info[name] = (address, unit, calls[0], body)
-    flags = {name: flags_of(info[name][1]) for name in texts}
+    flags = {name: flags_of((info.get(name) or dinfo[name])[1]) for name in texts}
     compiled = compile_texts(texts, flags)
     found = {}
+    dfound = {}
     for name, result in compiled.items():
+        if name in dinfo:
+            address, _, _, sym, _ = dinfo[name]
+            if isinstance(result, str) or address in dfound:
+                continue
+            obj = Object(result)
+            for osym, section, start, size in obj.functions():
+                if osym == sym:
+                    ours = obj.section_bytes(section)[start:start + size]
+                    if compare(ours, orig.read(address, functions[address]), reloc_masks(obj, section, start, size))[1]:
+                        dfound[address] = dinfo[name]
+            continue
         address = info[name][0]
         if isinstance(result, str) or address in found:
             continue
@@ -144,7 +328,21 @@ def main():
     for unit, items in by_unit.items():
         text = file_text([header[0].format(unit), header[1]], {c for c, _ in items}, [b for _, b in items])
         (HK / f'{short_name(unit)}.cpp').write_text(text, encoding='utf-8', newline='\n')
-    print(f'{len(set(i[0] for i in info.values()))} candidates, {len(texts)} variants: {len(found)} match')
+    dunits, symbols = {}, ['# Generated by tools/hkgen.py: address and compiled symbol of Havok',
+                           '# destructors written as C++ classes with hkArray members.']
+    for address, (_, unit, body, sym, sizes) in sorted(dfound.items()):
+        dunits.setdefault(unit, []).append((body, sizes))
+        symbols.append(f'{address:08x} {sym}')
+    if dunits:
+        HK.mkdir(parents=True, exist_ok=True)
+    for unit, items in dunits.items():
+        header = [f'// Generated by tools/hkgen.py: destructors of unit {unit} with hkArray',
+                  '// members, as C++ classes (names are placeholders).']
+        text = dtor_file(header, [b for b, _ in items], set().union(*(z for _, z in items)))
+        (HK / f'{short_name(unit)}_dtor.cpp').write_text(text, encoding='utf-8', newline='\n')
+    SYMBOLS.write_text('\n'.join(symbols) + '\n', encoding='utf-8', newline='\n')
+    print(f'{len(set(i[0] for i in info.values()))} candidates, {len(info)} variants: {len(found)} match')
+    print(f'{len({d[0] for d in dinfo.values()})} destructors, {len(dinfo)} variants: {len(dfound)} match')
 
 
 if __name__ == '__main__':

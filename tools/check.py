@@ -33,6 +33,16 @@ REL24 = {10}                                   # R_PPC64_REL24
 REL14 = {11, 12, 13}                           # R_PPC64_REL14[_BRTAKEN|_BRNTAKEN]
 HALF = {4, 5, 6, 47, 48, 49, 50, 69, 70, 71, 72}   # ADDR16_LO/HI/HA, TOC16, TOC16_LO/HI/HA, TPREL16*
 HALF_DS = {56, 57, 63, 64, 95, 96}             # ADDR16_DS/LO_DS, TOC16_DS/LO_DS, TPREL16_DS/LO_DS
+TLS_GOT = {87, 88}                             # GOT_TPREL16_DS/LO_DS: initial-exec load of the offset
+TLS_MARK = 67                                  # R_PPC64_TLS: the add (or indexed access) using it
+# The linker relaxes initial-exec TLS (an extern __thread) to local-exec:
+# `lwz/ld rX,x@got@tprel(r2)` becomes `addis rX,r13,x@tprel@ha` and
+# `add rY,rX,x@tls` (rB = r13) `addi rY,rX,x@tprel@l`; an indexed access
+# `lwzx rY,rX,x@tls` becomes `lwz rY,x@tprel@l(rX)`. GCC keeps the GOT load
+# in a callee-saved register across calls, as the original does with the
+# addis, where a defined __thread variable's addis is recomputed each time.
+TLS_XFORM = {23: 32, 151: 36, 87: 34, 215: 38, 279: 40, 343: 42, 407: 44,
+             535: 48, 599: 50, 663: 52, 727: 54, 21: 58, 149: 62}
 NOP, TOC_RESTORE = 0x60000000, 0xE8410028
 
 
@@ -51,9 +61,28 @@ def reloc_masks(obj, section, start, size):
             out[insn] = (0x0000FFFF, 'half')
         elif rtype in HALF_DS:
             out[insn] = (0x0000FFFC, 'half')
+        elif rtype in TLS_GOT:
+            out[insn] = (0x0000FFFF, 'tls_got')
+        elif rtype == TLS_MARK:
+            out[insn] = (0x0000FFFF, 'tls_use')
         else:
             out[insn] = (0xFFFFFFFF, f'type {rtype}')
     return out
+
+
+def relax_tls(a, kind):
+    """Our initial-exec TLS instruction as the linker relaxes it to
+    local-exec (low 16 bits left 0: masked)."""
+    rd, ra, rb = (a >> 21) & 31, (a >> 16) & 31, (a >> 11) & 31
+    if kind == 'tls_got' and a >> 26 in (32, 58):            # lwz/ld rX,..(r2)
+        return (15 << 26) | (rd << 21) | (13 << 16)
+    if kind == 'tls_use' and a >> 26 == 31:
+        xo = (a >> 1) & 0x3FF
+        if xo == 266 and rb == 13:                              # add rY,rX,r13
+            return (14 << 26) | (rd << 21) | (ra << 16)
+        if xo in TLS_XFORM:
+            return (TLS_XFORM[xo] << 26) | (rd << 21) | (ra << 16)
+    return a
 
 
 def compare(ours, orig, masks):
@@ -64,6 +93,8 @@ def compare(ours, orig, masks):
         a = int.from_bytes(ours[4 * i:4 * i + 4], 'big')
         b = int.from_bytes(orig[4 * i:4 * i + 4], 'big')
         mask, kind = masks.get(4 * i, (0, None))
+        if kind in ('tls_got', 'tls_use'):
+            a = relax_tls(a, kind)
         if (a & ~mask) == (b & ~mask):
             same += 1
         elif a == NOP and b == TOC_RESTORE and masks.get(4 * i - 4, (0, None))[1] == 'call':
@@ -351,7 +382,7 @@ def main():
             elif name in symbols:
                 address = symbols[name]
             else:
-                if not src.relative_to(ROOT).as_posix().startswith(('src/gen/', 'src/cls/', 'src/usa/')):   # generated files carry extra
+                if not src.relative_to(ROOT).as_posix().startswith(('src/gen/', 'src/cls/', 'src/usa/', 'src/hk/')):   # generated files carry extra
                     problems.append(f'{src.relative_to(ROOT)}: {name} is not in config/symbols.txt')
                 continue                  # compiler-made variants (D0/D2 destructors)
             if address not in functions:
