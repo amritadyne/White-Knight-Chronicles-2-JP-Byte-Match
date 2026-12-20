@@ -4135,6 +4135,27 @@ def _forms(item):
     return address, calls, forms
 
 
+_UNIT_FLAGS = {}
+
+
+def flags_at(address):
+    """The flags a function's src/perm file gets from config/flags.txt (the
+    Havok units: -O2 -fno-strict-aliasing), so a form found by permute.py
+    or randperm.py is one that matches once installed. WKC2_CFLAGS set:
+    CFLAGS for every function (an experiment)."""
+    if 'units' not in _UNIT_FLAGS:
+        units = load_units()
+        _UNIT_FLAGS['units'] = (units, [u[1] for u in units],
+                                [] if os.environ.get('WKC2_CFLAGS') else load_flags())
+    units, starts, overrides = _UNIT_FLAGS['units']
+    i = bisect.bisect_right(starts, address) - 1
+    unit = units[i][0] if i >= 0 and address < units[i][2] else 'unknown'
+    if unit not in _UNIT_FLAGS:
+        rel = f'src/perm/{short_name(unit)}.cpp'
+        _UNIT_FLAGS[unit] = next((f for pattern, f in overrides if fnmatch.fnmatch(rel, pattern)), CFLAGS)
+    return _UNIT_FLAGS[unit]
+
+
 def _compare(task):
     """(path, address) when the compiled variant at path matches, else (None, address)."""
     path, obj_path, address = task
@@ -4187,20 +4208,8 @@ def main():
     # In chunks of functions: their new variants are compiled, compared and
     # recorded before the next chunk is made (all of them at once took more
     # memory than the machine has once the limits went up).
-    # Each variant is compiled with the flags its unit's src/perm file will
-    # get from config/flags.txt (the Havok units: -fno-strict-aliasing), so
-    # a form found is one that matches once installed. WKC2_CFLAGS set: those
-    # flags for every function (an experiment). Flags other than CFLAGS go
-    # into the tried digest, so a variant tried at plain -O2 is tried again.
-    overrides = [] if os.environ.get('WKC2_CFLAGS') else load_flags()
-    unit_flags = {}
-    def flags_at(address):
-        i = bisect.bisect_right(starts, address) - 1
-        unit = units[i][0] if i >= 0 and address < units[i][2] else 'unknown'
-        if unit not in unit_flags:
-            rel = f'src/perm/{short_name(unit)}.cpp'
-            unit_flags[unit] = next((f for pattern, f in overrides if fnmatch.fnmatch(rel, pattern)), CFLAGS)
-        return unit_flags[unit]
+    # Each variant with its file's flags (flags_at); flags other than CFLAGS
+    # go into the tried digest, so a variant tried at plain -O2 is tried again.
     found, total = {}, 0
     with multiprocessing.Pool(JOBS, initializer=_worker_init) as pool, tried_path.open('a') as record:
         for c in range(0, len(todo), CHUNK):

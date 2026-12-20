@@ -383,7 +383,10 @@ def _text(address, decls, code, calls):
 
 def _evaluate(pool, items):
     """items: {name: (address, text)} -> {name: (distance, fuzzy, exact) or None}"""
-    compiled = compile_texts({n: t for n, (_, t) in items.items()})
+    # Each function with the flags its src/perm file gets (permute.flags_at:
+    # the Havok units -fno-strict-aliasing), as it is built once installed.
+    compiled = compile_texts({n: t for n, (_, t) in items.items()},
+                             {n: P.flags_at(a) for n, (a, _) in items.items()})
     tasks = [(n, compiled[n], items[n][0]) for n in items if not isinstance(compiled[n], str)]
     out = {n: None for n in items}
     for n, r in pool.imap_unordered(_score_task, tasks, chunksize=8):
@@ -416,7 +419,7 @@ def main():
     with multiprocessing.Pool(JOBS, initializer=P._worker_init) as pool:
         if state is None:
             todo = _addresses(log_path, functions)
-            state = {'salt': salt, 'seed': seed, 'round': 0, 'elapsed': 0.0, 'funcs': {}}
+            state = {'salt': salt, 'seed': seed, 'round': 0, 'elapsed': 0.0, 'funcs': {}, 'unit_flags': True}
             lifted = {}
             for address, r in pool.imap_unordered(_lift_task, todo, chunksize=4):
                 if r is not None:
@@ -436,6 +439,26 @@ def main():
             note(f'resume seed={seed} round {state["round"]}: {len(state["funcs"])} functions, '
                  f'{sum(f["matched"] for f in state["funcs"].values())} matched')
         funcs = state['funcs']
+        # A state saved before per-unit flags scored every function at
+        # CFLAGS: score the current and start forms of the others again.
+        if not state.get('unit_flags'):
+            redo = [a for a, f in funcs.items() if not f['matched'] and P.flags_at(a) != CFLAGS]
+            items = {}
+            for a in redo:
+                f = funcs[a]
+                items[f'{a:08x}'] = (a, _text(a, f['decls'], f['code'], f['calls']))
+                if 'start_code' in f:
+                    items[f'{a:08x}_s'] = (a, _text(a, f['start_decls'], f['start_code'], f['calls']))
+            scores = _evaluate(pool, items) if items else {}
+            for a in redo:
+                f, s, s0 = funcs[a], scores.get(f'{a:08x}'), scores.get(f'{a:08x}_s')
+                if s is not None:
+                    f.update(score=s[0], fuzzy=s[1], matched=s[2])
+                if s0 is not None:
+                    f.update(start=s0[0], start_fuzzy=s0[1])
+            state['unit_flags'] = True
+            if redo:
+                note(f'{len(redo)} functions scored again with their units\' flags')
         # A state saved before restarts existed has no start forms: lift again.
         old = [a for a, f in funcs.items() if 'start_code' not in f and not f['matched']]
         if old and STALL:
