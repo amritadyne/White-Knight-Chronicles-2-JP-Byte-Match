@@ -72,6 +72,27 @@ tools.
     them); other calls before it (20). 176 of them have a landing pad
     with no call (an inline base destructor: only its vtable store),
     which is the lifter's (GUARDS) shape, not classgen's.
+  - Two vtable stores, the first at once, and a landing pad that only
+    stores the first vtable again (`fn_00647664`, `fn_00648470`,
+    `fn_006e6818`): `base_constructor` with the base given
+    `virtual ~B() {}`, calls allowed in the body and throwing stubs,
+    15.6%/8.3%. GCC deletes our first store as dead and reloads the
+    vtable in the pad; the original keeps it (in r30, three saved
+    registers), so something in the base's constructor keeps it alive.
+    Not committed.
+  - `object_destructor` with the class's own destructor body before the
+    member destructors (`fn_005cce74`/`fn_005ccf40`: a call
+    `fn_000368d4(&f_5dc, 1)`, then the members): 41%/55%, the structure
+    close but the registers (an extra copy of this in r30) and the
+    landing pads differ; no new match over the cycle, not committed.
+  - What is left of the `object_destructor`-like shapes among the
+    unmatched functions with landing pads (calls on members, one
+    vtable store, calls on a0 after it) is mostly constructors: other
+    work before the vtable store.
+  Next leads: the store order of `fn_000cb558` after its member call (an
+  order the scheduler gives, perhaps from the u32 fields as members of
+  their own); the first-vtable-store scheduling of `fn_00ae948c`; and
+  the 42 constructors with two vtable stores and an empty landing pad.
   Then 27,141 -> **27,145** (+4): `bit_clears` in `permute.py`, the
   `bitfield_clears` rewrite for functions that are not constructors
   (plain, `reorders()[:16]`, `flips()[:4]`). In the default cycle
