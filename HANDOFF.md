@@ -3,7 +3,7 @@
 Read this first if you are an AI or a new contributor picking up this
 repository. It is kept current with every progress commit.
 
-_Last updated: 2026-12-19._
+_Last updated: 2026-12-20._
 
 ## What this is
 
@@ -24,6 +24,79 @@ learned about the compiler, the lifter and the pitfalls, is kept as
 tools.
 
 ## Current state
+
+<!-- pike -->
+- Cloud session "Pike", 2026-12-20 (4 cores): patterns in non-constructor,
+  non-Havok near-misses (groups from `tools/deltas.py` with addresses from
+  0xbd0000 up, `hk*` units and lifts storing `(void*)(g_...)` into a0 left
+  out: 875, 723 and 637 near-misses).
+  - **`member_bases` in tools/permute.py (default cycle; +10):** group
+    "ours lacks addi" (109 near-misses). The original adds a constant to a
+    computed 32-bit base *before* the clrldi (`add; addi r4,r4,1424;
+    clrldi; stfs f1,0(r4); stfs f2,4(r4)`), where the lifted
+    `FIELD(float, (expr) + 1424, 4)` folds the 1424 into each displacement
+    after it. `char* p = (expr) + 1424;` alone does not keep it; the
+    address of a member array of a struct cast from the base does:
+    `struct mb { char pad[1424]; char m[1]; }; char* pb0 = ((mb*)(expr))->m;
+    FIELD(float, pb0, 0) = f0; ...`, and the accesses in offset order (the
+    lifted order is sched's). fn_00570f1c (a float triple in 44-byte
+    records), fn_00aff838/868/894 match. The form: each `FIELD(T, B + K, D)`
+    with B not a plain name, one pointer per (B, K) declared before its
+    first use (dropped when a variable of B is assigned or its block ends),
+    as lifted and with runs through one pointer in offset order.
+    WKC2_PERM_ONLY=member_bases over 12,765 near-misses: 4,970 variants,
+    50 s, 10 match; 26,830 -> **26,840**, nothing lost.
+  - **Virtual calls passing three parameters on (tools/lift.py, +15):**
+    `this->vf27(a1, a2, a3, 0)` leaves r4-r6 untouched and sets only r7;
+    gather_args bridged at most two untouched registers before a constant,
+    so the lift had no arguments (16 88-byte functions at 0x7f2b40-0x7f9f08,
+    `return 3 - (vf27(...) == 0)`-like, group "lacks addi"). Now three for
+    virtual calls only (`gather_args(..., gap=3)`): for direct calls a
+    constant after three untouched registers was scratch (fn_0015033c's
+    `li r9,0` is its return value; 9 matches lost when every call took 3).
+    26,840 -> **26,855**, nothing lost.
+  - **`member_addrs` in tools/permute.py (default cycle; +55):** the
+    same idiom for pointer values: `(void*)(B + K)` as
+    `(void*)((ma*)(B))->m` (address of a member at K). fn_00148078
+    (`f(&a0->arr[i])`, 16-byte elements at 20, in a loop: the lifted form
+    hoists a0 + 20 out of it, the original adds 20 after the base each
+    time). WKC2_PERM_ONLY=member_addrs: 55 match (a family of 0x5f550-0x60b4x
+    and others); 26,855 -> **26,910**, nothing lost.
+  - **`member_addrs` also for `(int)((B) + K)` and `(u32)((B) + K)`
+    (+28):** the same member address cast to int or u32 (arguments the
+    lifter types int). 28 match (5 of them from 0xbd0000 up);
+    26,910 -> **26,938**, nothing lost.
+  - **`int_index_loops` in tools/permute.py (default cycle; +9):** int
+    pointers stepped through a counted loop from a parameter
+    (`v12 = (int)(a0 + 48); ... v12 = (int)((char*)v12 + 76);`) as
+    subscripts of a record array, `fn(&a0->e[i]); a0->e[i].f_48 = 1;` with
+    a0 declared a pointer to the new struct (fn_008898d8 and its 112-byte
+    copies: the original stores through the 64-bit pointer with no
+    clrldi). Cast at each use (`((ilo*)(a0))->e[i]`) gives 52%: the
+    parameter must be the struct pointer. indexed_loops does the same
+    only for void* pointers into a typed struct. 9 match, 26,938 ->
+    **26,947**, nothing lost.
+  - **Lead:** 414 near-misses have such int pointer steps, but the form
+    applies to few (354 variants): it bails when a pointer is read after
+    the loop, is assigned more than twice, starts from something other
+    than a parameter plus a constant (a member load, a call result), or
+    when the base parameter has other reads (then only the cast form,
+    which does not match). Widening those cases is the next step.
+  - Not solved: the 0xa68978-0xa6b4e8 family (Cinder's "extra mr"): with
+    the lifter's 7th argument dropped it is 64%, and only the prologue
+    order differs (`mr r9,r6` before `stdu`/`mflr`). Locals for each
+    argument in any order, `signed char`/`u32` argument types, a typedef
+    call, `unsigned`/`long` a3 (the "pointer from an integer" trick of
+    fn_0014d854) and the flags -fno-schedule-insns(2),
+    -fsched2-use-traces/superblocks, -fsched-stalled-insns=1,
+    -fno-regmove, -fno-cprop-registers: none moves it.
+  - Not solved: fn_005e8bf0 (`lwz r3,12(r4)` after `sldi r4,r4,2; add`
+    with no clrldi or extsw): an array subscript gives extsw (the index
+    goes through 32-bit sizetype), pointer arithmetic gives clrldi; long
+    long, u64 and `+ 3` indices change nothing. fn_00578488 (member_bases
+    shape with loads from a2): 67%, only the float registers differ
+    (original f0 for all three; struct copy and V3 pointers are worse).
+<!-- /pike -->
 
 <!-- rook-overnight -->
 - Cloud session "Rook", night of 2026-12-19/20 (4 cores): randperm on the
@@ -1302,7 +1375,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,830 of 51,929 functions** (10.35% of code, 953 of 4,662
+- Matched: **26,947 of 51,929 functions** (10.43% of code, 953 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
