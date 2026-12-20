@@ -78,6 +78,7 @@ tools.
   and `WKC2_PERM_ONLY=bit_clears`; 1,129 variants over the 15,508
   near-misses, so far fewer than the 430 bit clears are in the shape
   `ROT_CLEAR` reads (`x = rotr(rotl(x, k) & M, k)` on a member).
+  **27,157** merged with main (27,153), nothing lost.
   (More in the entries below as the job goes on.)
 - Cloud session "Wren", 2026-12-20, second job (Warden: member_ctors
   for other store types, the "lacks addi" group, the constructors below
@@ -1730,7 +1731,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **27,145 of 51,929 functions** (10.62% of code, 966 of 4,662
+- Matched: **27,157 of 51,929 functions** (10.63% of code, 966 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
