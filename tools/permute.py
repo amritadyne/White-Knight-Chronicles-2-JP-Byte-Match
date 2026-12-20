@@ -1030,6 +1030,117 @@ def index_loops(code):
     return result
 
 
+PW_STEP = re.compile(r'^( +)(v\d+) = \((int|u32|void\*)\)\(\(char\*\)\2 \+ (\d+)\);$')
+
+
+def pointer_walks(code):
+    """[(new declarations, code)]: each int, u32 or void* variable set once
+    before a loop and stepped once in it by a constant (v = (int)(X); ...
+    v = (int)((char*)v + 8);), read through FIELD at offsets inside one
+    step, as a pointer to a record of that size walked with p++:
+    FIELD(T, v, D) -> p->f_D. GCC then starts the induction variable at
+    the record, not at the member (fn_0093c1ec: addi r3,r3,22416; lfs
+    f0,4(r3) where the lifted form starts at 22420). Any start; each
+    variable alone, and all at once."""
+    lines = code.split('\n')
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', lines[0])
+    if not m0:
+        return []
+    address = m0.group(1)
+    cands = []
+    for k, l in enumerate(lines):
+        sm = PW_STEP.match(l)
+        if not sm:
+            continue
+        var, stride = sm.group(2), int(sm.group(4))
+        sets = [i for i, x in enumerate(lines) if re.match(rf'^ +{var} = ', x)]
+        if len(sets) != 2 or sets[1] != k:
+            continue
+        ini = sets[0]
+        im = re.fullmatch(rf'( +){var} = \((?:int|u32|void\*)\)\((.*)\);', lines[ini])
+        if not im or re.search(rf'\b{var}\b', im.group(2)):
+            continue
+        # The step inside a loop that the start is outside of.
+        if len(sm.group(1)) <= len(im.group(1)):
+            continue
+        fields, ok = {}, True
+        for i, x in enumerate(lines):
+            if i in (ini, k) or not re.search(rf'\b{var}\b', x):
+                continue
+            for fm in re.finditer(rf'FIELD\(([\w ]+\*?), (?:\(char\*\){var} \+ (-?\d+)|{var}), (-?\d+)\)', x):
+                r = int(fm.group(2) or 0) + int(fm.group(3))
+                if r < 0 or fields.setdefault(r, fm.group(1)) != fm.group(1):
+                    ok = False
+        if not ok or not fields:
+            continue
+        cands.append((var, stride, ini, k, fields, im.group(2)))
+    if not cands:
+        return []
+
+    params = {}
+    pm = re.match(r'^.*?\bfn_[0-9a-f]{8}\((.*?)\)(?: throw\(\))? \{$', lines[0])
+    if pm:
+        params = {q.split()[-1].lstrip('*'): q for q in (x.strip() for x in pm.group(1).split(',')) if q}
+
+    def apply(chosen, how='plain'):
+        decls, text = [], list(lines)
+        for n, (var, stride, ini, k, fields, start) in enumerate(chosen):
+            tag = f'pw_{address}_{var}'
+            pos, rec = 0, []
+            for r in sorted(fields):
+                if r < pos:
+                    return None
+                if r > pos:
+                    rec.append(f'char pad_{pos:x}[{r - pos}];')
+                rec.append(f'{fields[r]} f_{r:x};')
+                pos = r + _field_size(fields[r])
+            if pos > stride:
+                return None
+            if pos < stride:
+                rec.append(f'char pad_{pos:x}[{stride - pos}];')
+            decls.append(f'struct {tag} {{ {" ".join(rec)} }};')
+            w = f'pw{var[1:]}'
+            init = f'({tag}*)({start})'
+            if how != 'plain':
+                rest, off = _split_const(start)
+                rest = re.sub(r'^\(char\*\)', '', rest)
+                otag = f'pwo_{address}_{var}'
+                decls.append(f'struct {otag} {{ {f"char pad[{off}]; " if off else ""}{tag} e[1]; }};')
+                init = f'(({otag}*)({rest}))->e'
+                if how == 'param':
+                    rest = _strip(rest)
+                    others = [x for i, x in enumerate(lines) if i not in (0, ini) and re.search(rf'\b{rest}\b', x)]
+                    if rest not in params or others:
+                        return None
+                    text[0] = text[0].replace(params[rest], f'{otag}* {rest}')
+                    init = f'{rest}->e'
+            for i, x in enumerate(text):
+                if i == ini:
+                    text[i] = re.sub(rf'{var} = .*', f'{w} = {init};', x)
+                elif i == k:
+                    text[i] = re.sub(rf'{var} = .*', f'{w}++;', x)
+                elif re.fullmatch(rf'    (?:int|u32|void\*) {var};', x):
+                    text[i] = f'    {tag}* {w};'
+                elif re.search(rf'\b{var}\b', x):
+                    x = re.sub(rf'FIELD\(([\w ]+\*?), (?:\(char\*\){var} \+ (-?\d+)|{var}), (-?\d+)\)',
+                               lambda fm: f'{w}->f_{int(fm.group(2) or 0) + int(fm.group(3)):x}', x)
+                    x = re.sub(rf'\(void\*\)\({var}\)', f'(void*)({w})', x)
+                    x = re.sub(rf'\b{var}\b', f'((int)({w}))', x)
+                    text[i] = x
+        return decls, '\n'.join(text)
+    out = []
+    for how in ('plain', 'member', 'param'):
+        for c in cands:
+            r = apply([c], how)
+            if r:
+                out.append(r)
+        if len(cands) > 1:
+            r = apply(cands, how)
+            if r:
+                out.append(r)
+    return out
+
+
 def uint_params(code):
     """int_params with the parameters taken as unsigned: GCC then
     zero-extends `this` once for a virtual call through it, where an int
@@ -3877,6 +3988,9 @@ def only_forms(decls, code, calls, address):
     if 'member_bases' in ONLY:
         for extra, v in member_bases(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    if 'pointer_walks' in ONLY:
+        for extra, v in pointer_walks(code):
+            forms += [(decls + extra, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     if 'index_loops' in ONLY:
         for extra, v in index_loops(code):
             forms += [(decls + extra, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
@@ -3991,6 +4105,9 @@ def _forms(item):
     # taken first (member_bases), lifted and in offset order.
     for extra, v in member_bases(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # Pointers stepped in a loop as walked record pointers (pointer_walks).
+    for extra, v in pointer_walks(code):
+        forms += [(decls + extra, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     # ... widened: any bound, do loops, other bases (index_loops).
     for extra, v in index_loops(code):
         forms += [(decls + extra, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]

@@ -52,6 +52,17 @@ tools.
     two improved). The originals mostly walk a pointer and differ
     elsewhere: fn_0014da78 returns the found element through a clrldi of
     the 64-bit walker each pass (19% in every spelling).
+  - **`pointer_walks` in tools/permute.py (default cycle; +8):** the walk
+    on its own, for any loop (also `for (;;)` and do loops without a
+    counter) and any start: each variable set once before a loop and
+    stepped once in it, read through FIELD at offsets inside one step,
+    becomes a record pointer walked with `p++`. Started as lifted, as
+    `((pwo*)(B))->e` (a member array at the start's constant), or from
+    the parameter declared `pwo*` (when nothing else reads it: only this
+    one matched fn_0093c1ec, the others leave a clrldi on each access).
+    Each variable alone and all at once. WKC2_PERM_ONLY=pointer_walks:
+    19,064 variants, 8 match (1 from 0xbd0000 up); 26,955 -> **26,963**,
+    nothing lost.
 <!-- /pike2 -->
 
 <!-- pike -->
@@ -1404,7 +1415,7 @@ tools.
 - Target: **v01.15** since 2026-12-11 (the user wants only the final
   version). Everything below was regenerated against it from scratch; the
   v01.01 results are in the history up to `c6ac5a5` (19,213 matched).
-- Matched: **26,955 of 51,929 functions** (10.44% of code, 953 of 4,662
+- Matched: **26,963 of 51,929 functions** (10.44% of code, 953 of 4,662
   units complete), compared with 19,256 in the USA project:
   - `tools/gen_simple.py`: 8,678 (`src/gen/`, 47 pruned);
   - `tools/lift_all.sh`: 19,828 in total after it (counting the earlier
