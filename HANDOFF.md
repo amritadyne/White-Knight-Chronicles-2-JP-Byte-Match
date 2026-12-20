@@ -25,6 +25,46 @@ tools.
 
 ## Current state
 
+<!-- moss-5 -->
+- Cloud session "Moss", 2026-12-20, fifth job (Warden: hkgen element
+  loops, multiple inheritance, early returns). 27,434 -> **27,460** (+26
+  in three pushes, nothing lost at any step). All in `tools/hkgen.py`.
+  - **Element-destructor loops (+14).** The lift's loop over m_size
+    calling `fn(m_data[i].f_0)` before an hkArray's free is the array's
+    own destructor destroying its elements: `hk_oarr0/1<T, C>` (m_size
+    tested each pass, or a copy) with `struct hk_rN { hk_ref* p; ...
+    ~hk_rN() { p->release(); } }`. Written in the class's body instead
+    it is 27% (the original takes the array's address once, `addi
+    r30,r3,8`). dtor_shape takes any local declarations now
+    (`ELEM_LOOP`).
+  - **Multiple inheritance (+6).** Secondary vtables stored first
+    (`a0->f_S = &vt->f_K`, then `a0->f_0 = &vt`), the class's members,
+    then the bases' stores at 0 and each S in any order: `struct X : A,
+    S8, Sc...` with the primary padded to the first secondary and
+    vptr-only secondary chains at consecutive 4-byte offsets. **The
+    vtable group's layout must match**: K is the primary vtable's size,
+    so the root gets `(K - 8) / 4 - 2` placeholder virtual functions
+    (and each secondary the gap to the next one); without them the
+    `addi rX,rY,K` differs (97%). Not read: the forms with members
+    between base levels (fn_00dde958: `0=1 10=1+50 ... 0=2 10=3`), five
+    vtables (fn_00d7e238, fn_00dd4268 and the like) whose trailing
+    stores interleave, and the 16-byte element loops (fn_00d87398, 19%).
+  - **Early returns (+6).** `if (a0->f_4 == 0) { vtable stores; [delete;]
+    return; }` then a free of a buffer member and the same stores is
+    `~X() { if (m_memSizeAndFlags) hk_tm->deallocateChunk(m_p, m_n, MC);
+    }` (GCC duplicated the tail): an object loaded in place, size 0,
+    does not free its buffer. The size member is declared in D2s too.
+  - **Loop alignment, a checker lead.** fn_00f55208 (and other D0s whose
+    D2 twin matches: fn_00e5dc30, fn_00f2da28, fn_00fc6e40) differs only
+    by a `nop` the original has before the loop head: loop alignment
+    padding, which depends on the function's address in the EBOOT, not
+    on the source. Our objects place each function at another
+    alignment, so no source matches; `check.py` could accept a missing
+    or extra `nop` directly before a loop head (a backward branch's
+    target), with the branch displacements after it adjusted.
+  - Not done: Pike's lead (loops tested against an end pointer in
+    permute.py). hkgen now takes about 9 minutes (34,934 variants,
+    368 candidates, 296 match).
 - **27,434 match** (2026-12-20 evening). Warden ran `tools/randperm.py` on the
   maintainer's PC for 2 h (16 threads) over the 325 Havok near-misses at 40%+
   (fresh state, per-unit flags): 21 matched (27,159 -> 27,180), then merged
