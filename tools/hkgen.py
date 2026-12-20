@@ -153,62 +153,58 @@ PTR_MEMBER = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\((?:void\*|u
 BASE_DTOR = re.compile(r'    (?:t\d+ = )?fn_[0-9a-f]{8}(?:_\d+)?\(\((?:void\*|u32)\)\(a0\)\);\n')
 
 
-def dtor_shape(code):
-    """(levels, operator delete's memory class or None, external base) of
-    a lifted destructor: per vtable store (most derived first) the members
-    that level destroys, offsets falling: ('a', offset, element size,
-    class) an hkArray freed, ('o', offset) a member object's out-of-line
-    destructor; then maybe a call on this (the destructor of a base
-    defined elsewhere) and Havok's inline operator delete. None for
-    another shape."""
-    m = re.match(r'^void fn_[0-9a-f]{8}\(unk_\w+_a0\* a0\) \{\n(?:    (?:int|u32|void\*) [tv]\d+;\n)*', code)
-    if not m:
-        return None
-    rest = code[m.end():]
-    levels = []
-    last = None
-    while VT.match(rest):
-        rest = rest[VT.match(rest).end():]
-        items = []
-        while True:                                                   # the destructor's body: pointers released
-            p = PTR_RELEASE.match(rest)
-            if p:
-                items.append(('p', int(p.group(1), 16)))
-            elif ELEM_LOOP.match(rest):                               # each element's pointer released
-                p = ELEM_LOOP.match(rest)
-                items.append(('l', int(p.group(1), 16), 1 << int(p.group(2))))
-            else:
-                p = PTR_CLEAR.match(rest)
-                if not p:
-                    break
-                items.append(('n', int(p.group(1), 16)))
-            rest = rest[p.end():]
-        while True:
-            a = ARRAY_FREE.match(rest)
-            if a:
-                off = _cap_offset(a.group(1))
-                size = _elem_size(a.group(3))
-                if off is None or size is None:
-                    return None
-                item = ('a', off, size, int(a.group(4)))
-            elif MEMBER_DTOR.match(rest):
-                a = MEMBER_DTOR.match(rest)
-                off = int(a.group(1), 16)
-                item = ('o', off)
-            elif PTR_MEMBER.match(rest):
-                a = PTR_MEMBER.match(rest)
-                off = int(a.group(1), 16)
-                item = ('u', off)                                      # a member holding a pointer it releases
-            else:
+MI_VT = re.compile(r'    a0->f_([0-9a-f]+) = \(void\*\)\(\(&\(&g_\w+\)->f_([0-9a-f]+)\)\);\n')
+MI_VT0 = re.compile(r'    a0->f_0 = \(void\*\)\(\(&g_\w+\)\);\n')
+MI_BASE = re.compile(r'    (?:a0->f_([0-9a-f]+)|\(\(void\*\*\)\(&a0->f_([0-9a-f]+)\)\)\[0\]) = \(void\*\)\(g_\w+\);\n')
+
+
+def _items(rest, last):
+    """The members one level destroys (see dtor_shape): (items, rest, last
+    offset), items None for a shape not read."""
+    items = []
+    while True:                                                   # the destructor's body: pointers released
+        p = PTR_RELEASE.match(rest)
+        if p:
+            items.append(('p', int(p.group(1), 16)))
+        elif ELEM_LOOP.match(rest):                               # each element's pointer released
+            p = ELEM_LOOP.match(rest)
+            items.append(('l', int(p.group(1), 16), 1 << int(p.group(2))))
+        else:
+            p = PTR_CLEAR.match(rest)
+            if not p:
                 break
-            if not off or last is not None and off >= last or any(i[0] in 'pn' and i[1] == off for i in items):
-                return None
-            if item[0] == 'a' and any(i[0] == 'l' and i[1] == off and i[2] != item[2] for i in items):
-                return None
-            items.append(item)
-            last = off
-            rest = rest[a.end():]
-        levels.append(items)
+            items.append(('n', int(p.group(1), 16)))
+        rest = rest[p.end():]
+    while True:
+        a = ARRAY_FREE.match(rest)
+        if a:
+            off = _cap_offset(a.group(1))
+            size = _elem_size(a.group(3))
+            if off is None or size is None:
+                return None, rest, last
+            item = ('a', off, size, int(a.group(4)))
+        elif MEMBER_DTOR.match(rest):
+            a = MEMBER_DTOR.match(rest)
+            off = int(a.group(1), 16)
+            item = ('o', off)
+        elif PTR_MEMBER.match(rest):
+            a = PTR_MEMBER.match(rest)
+            off = int(a.group(1), 16)
+            item = ('u', off)                                      # a member holding a pointer it releases
+        else:
+            break
+        if not off or last is not None and off >= last or any(i[0] in 'pn' and i[1] == off for i in items):
+            return None, rest, last
+        if item[0] == 'a' and any(i[0] == 'l' and i[1] == off and i[2] != item[2] for i in items):
+            return None, rest, last
+        items.append(item)
+        last = off
+        rest = rest[a.end():]
+    return items, rest, last
+
+
+def _tail(rest, levels):
+    """The call on this, the delete and the end: (mc, ext) or None."""
     ext = False
     b = BASE_DTOR.match(rest)
     if b and levels:
@@ -219,9 +215,75 @@ def dtor_shape(code):
     if d:
         mc = int(d.group(1))
         rest = rest[d.end():]
-    if rest != '}' or not levels or not any(levels) and mc is None and not ext:
+    if rest != '}':
         return None
-    return levels, mc, ext
+    return mc, ext
+
+
+def dtor_shape(code):
+    """(levels, operator delete's memory class or None, external base,
+    secondary bases) of a lifted destructor: per vtable store (most
+    derived first) the members that level destroys, offsets falling:
+    ('a', offset, element size, class) an hkArray freed, ('o', offset) a
+    member object's out-of-line destructor, ('p'/'n'/'u'/'l') pointers
+    released; then maybe a call on this (the destructor of a base defined
+    elsewhere) and Havok's inline operator delete. With multiple
+    inheritance (the secondary vtables stored first, at their offsets)
+    the levels are the class's own and one empty level per primary base
+    store after them, and secondary bases {offset: levels}. None for
+    another shape."""
+    m = re.match(r'^void fn_[0-9a-f]{8}\(unk_\w+_a0\* a0\) \{\n(?:    (?:int|u32|void\*) [tv]\d+;\n)*', code)
+    if not m:
+        return None
+    rest = code[m.end():]
+    if MI_VT.match(rest):
+        second = []
+        prim = False
+        while True:
+            x = MI_VT.match(rest)
+            if x:
+                second.append((int(x.group(1), 16), int(x.group(2), 16)))
+            elif MI_VT0.match(rest) and not prim:
+                x = MI_VT0.match(rest)
+                prim = True
+            else:
+                break
+            rest = rest[x.end():]
+        vto = dict(second)                                          # offset -> its vtable's place in the group
+        second = [o for o, _ in second]
+        if not prim or len(set(second)) != len(second) or 0 in second:
+            return None
+        items, rest, last = _items(rest, None)
+        if items is None:
+            return None
+        counts = {}
+        while MI_BASE.match(rest):
+            x = MI_BASE.match(rest)
+            off = int(x.group(1) or x.group(2), 16)
+            counts[off] = counts.get(off, 0) + 1
+            rest = rest[x.end():]
+        if set(counts) - {0} != set(second) or not counts.get(0):
+            return None
+        s = sorted(second)
+        if any(b - a != 4 for a, b in zip(s, s[1:])) or any(i[1] < s[-1] + 4 for i in items if i[0] != 'l'):
+            return None
+        levels = [items] + [[] for _ in range(counts[0])]
+        t = _tail(rest, levels)
+        if t is None:
+            return None
+        return levels, t[0], t[1], {o: (counts[o], vto[o]) for o in s}
+    levels = []
+    last = None
+    while VT.match(rest):
+        rest = rest[VT.match(rest).end():]
+        items, rest, last = _items(rest, last)
+        if items is None:
+            return None
+        levels.append(items)
+    t = _tail(rest, levels)
+    if t is None or not levels or not any(levels) and t[0] is None and not t[1]:
+        return None
+    return levels, t[0], t[1], {}
 
 
 def dtor_source(address, shape, chain, mem=0, lf=0):
@@ -232,7 +294,7 @@ def dtor_source(address, shape, chain, mem=0, lf=0):
     holding hkReferencedObject's m_memSizeAndFlags (operator delete's
     size); lf the form of element loops (0 testing m_size each time, 1 a
     copy of it)."""
-    levels, mc, ext = shape
+    levels, mc, ext, mi = shape
     looped = {it[1]: it[2] for lv in levels for it in lv if it[0] == 'l'}
     for lv in levels:
         if any(it[0] == 'l' and not any(j[0] == 'a' and j[1] == it[1] for j in lv) for it in lv):
@@ -298,6 +360,12 @@ def dtor_source(address, shape, chain, mem=0, lf=0):
             return None
         if stmts and kind != 'v':
             return None
+        if mi and n == 0:                                            # the primary vtable's size: its virtuals
+            slots = 2 + (kind == 'i')
+            extra = (min(vt for _, vt in mi.values()) - 8) // 4 - slots
+            if extra < 0:
+                return None
+            body += [f'virtual void hk_p{v}();' for v in range(extra)]
         if kind == 'x':
             body.append(f'virtual ~{name}();')
         elif n == 0:
@@ -310,6 +378,13 @@ def dtor_source(address, shape, chain, mem=0, lf=0):
         if own is None:
             return None
         body += own
+        if mi and n == len(chain) - 1:                               # the primary base ends at the first secondary
+            first = min(mi)
+            if pos > first:
+                return None
+            if pos < first:
+                body.append(f'char padp[{first - pos}];')
+            pos = max(mi) + 4
         out.append(f'struct {name}{base} {{ {" ".join(body)} }};')
         prev = name
     if not prev:
@@ -321,7 +396,19 @@ def dtor_source(address, shape, chain, mem=0, lf=0):
     if mc is not None:
         delete = (f'void operator delete(void* p) {{ hk_tm->deallocateChunk(p, '
                   f'static_cast<{tag}_b{mem}*>(p)->m_memSizeAndFlags, {mc}); }} ')
-    out.append(f'struct {tag} : {prev} {{ {delete}virtual ~{tag}(); {" ".join(own)} }};')
+    bases = [prev]
+    sec = sorted(mi.items())
+    for i, (so, (cnt, vt)) in enumerate(sec):                          # secondary bases: vptr-only chains
+        size = sec[i + 1][1][1] - vt if i + 1 < len(sec) else 16    # their vtables' sizes in the group
+        extra = (size - 16) // 4
+        if extra < 0 or size % 4:
+            return None
+        for j in range(cnt):
+            sb = f' : {tag}_s{so:x}_{j - 1}' if j else ''
+            virt = ''.join(f' virtual void hk_s{v}();' for v in range(extra)) if j == 0 else ''
+            out.append(f'struct {tag}_s{so:x}_{j}{sb} {{ virtual ~{tag}_s{so:x}_{j}() {{}}{virt} }};')
+        bases.append(f'{tag}_s{so:x}_{cnt - 1}')
+    out.append(f'struct {tag} : {", ".join(bases)} {{ {delete}virtual ~{tag}(); {" ".join(own)} }};')
     out.append(f'{tag}::~{tag}() {{{release(levels[0])}}}')
     sym = f'._ZN{len(tag)}{tag}D{"0" if mc is not None or gdel else "2"}Ev'
     return ('\n'.join(pre + out) + '\n', sym, {it[2] for lv in levels for it in lv if it[0] == 'a' and it[1] not in looped}
