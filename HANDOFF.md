@@ -25,6 +25,47 @@ tools.
 
 ## Current state
 
+<!-- moss-4 -->
+- Cloud session "Moss", 2026-12-20, fourth job (Warden: the hkgen
+  destructor generator over game code, then multiple inheritance).
+  27,350 -> **27,420** (+70 in five pushes, nothing lost at any step).
+  - Game code: the game's own deleting destructors call an out-of-line
+    `operator delete` (no thread memory: only 11 game functions call
+    Havok's deallocateChunk, 105 unmatched ones touch r13 at all, mostly
+    large), and the unmatched ones that lift and start with a vtable
+    store are few (151 below 400 bytes, mostly constructors; classgen
+    has 429 D0s). Running the generator over every function found 17
+    more candidates, 8 matched, all in the library above 0x1014000
+    (fn_0102bfe8 and the like, `-O2`): no game-code gain.
+  - Havok gains came from new member kinds in `dtor_shape`/`dtor_source`
+    (`tools/hkgen.py`), each a level's item after its vtable store:
+    `('o', off)` a member object's out-of-line destructor `fn(&a0->f_N)`
+    (a placeholder class with `~M() throw()`, sized to the next member:
+    without `throw()` a landing pad, 4%); `('p', off)` a pointer released
+    in the destructor's body `if (m_p) m_p->release();` (body statements
+    come before the member destructors); `('n', off)` the same and
+    `m_p = 0`; `('u', off)` a member holding a pointer whose inline
+    destructor releases it unconditionally (`fn(a0->f_N)`). A last call on
+    this is a base destructor defined elsewhere (chains starting with
+    `x`: the root's `virtual ~b0();` only declared) or `::operator
+    delete` of a D0 (a `v` root). Call targets are masked, so placeholder
+    names compare equal. Candidates are every function up to 400 bytes
+    with a store at offset 0: 305, 270 match; hkgen takes about 7 minutes
+    (28,195 variants).
+  - Not done, lead 2 (multiple inheritance): 18 Havok destructors store
+    a second vtable (`a0->f_10 = &vtable->f_50`, then `f_0`), most also
+    with an element-destructor loop over an hkArray of a class type
+    (`for i < m_size: fn(m_data[i].f_0)`, 7 of them) or five vtable
+    pointers (fn_00d7e238). Needs `struct X : A, B` with B at the second
+    vtable's offset, and the order of the stores (lifted f_0, f_10, f_0)
+    to come out of GCC's dead-store removal.
+  - Left over, by count (`build/try/m/hstop.py`-style survey of Havok
+    callers of deallocateChunk that lift): 43 begin with locals (loops:
+    element destructors, `clear()`s that are not destructors); 13 parse
+    fully but do not match (e.g. fn_00cdd428, fn_00c91664, the four
+    three-store D0s of class 32); 9 have an early return when a flag is
+    0 (`if (a0->f_4 == 0) {...; return;}`, fn_00f7f14c: a destructor
+    that skips the free for a non-allocated object).
 <!-- moss-3 -->
 - Cloud session "Moss", 2026-12-20, third job (Warden: more hkArray
   coverage, Havok only). 27,105 -> **27,350** with main merged (+245 of
