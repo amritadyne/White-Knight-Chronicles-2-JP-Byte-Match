@@ -6,6 +6,14 @@ extern "C" {
 
 void fn_00e54c78(void*, int, int);
 
+struct unk_00e60794_a0 {
+    char pad_0[154];
+    u8 f_9a;
+};
+void fn_00e60794(unk_00e60794_a0* a0, int a1) {
+    a0->f_9a = (u8)((u32)((u32)((unsigned long long)(-(long long)(int)((int)((u8)a1))) >> 63)) << 4);
+}
+
 struct unk_00e607e0_a0 {
     char pad_0[16];
     u8 f_10;

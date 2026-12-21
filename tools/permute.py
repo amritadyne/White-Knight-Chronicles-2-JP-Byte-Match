@@ -2617,7 +2617,7 @@ def _args_at(text, open_paren):
     return None
 
 
-SHIFT_MUL = re.compile(r'\(int\)\(\(int\)\(\(u32\)\((?P<e>.+?)\) << (?P<a>\d+)\) (?P<op>[-+]) '
+SHIFT_MUL = re.compile(r'\((?P<t>int|u32)\)\(\(int\)\(\(u32\)\((?P<e>.+?)\) << (?P<a>\d+)\) (?P<op>[-+]) '
                        r'\(int\)\(\(u32\)\((?P=e)\) << (?P<b>\d+)\)\)')
 
 
@@ -2632,9 +2632,280 @@ def shift_mults(code):
         if e.count('(') != e.count(')'):
             return m.group(0)
         a, b = 1 << int(m.group('a')), 1 << int(m.group('b'))
-        return f'(int)((u32)({e}) * {a - b if m.group("op") == "-" else a + b})'
+        return f'({m.group("t")})((u32)({e}) * {a - b if m.group("op") == "-" else a + b})'
     new = SHIFT_MUL.sub(rep, code)
     return [new] if new != code else []
+
+
+def bool_params(code):
+    """[code] with a parameter the function stores as a byte, `(u8)(aN)` or
+    `(u8)(int)(aN)`, declared bool (each such parameter alone, then all):
+    GCC then tests it as the original does (fn_000da904: cmpdi where an
+    int or pointer parameter gives cmpwi). [] if there is none."""
+    head, _, body = code.partition('\n')
+    m = re.match(r'^(.*?\bfn_[0-9a-f]{8}\()(.*)(\)(?: throw\(\))? \{)$', head)
+    if not m or not m.group(2).strip() or m.group(2) == 'void':
+        return []
+    params = [p.strip() for p in m.group(2).split(',')]
+    names = []
+    for i, p in enumerate(params):
+        n = re.search(r'\b(a\d+)$', p)
+        if n and re.search(rf'\(u8\)(?:\(int\))?\({n.group(1)}\)', body) and not p.startswith('bool '):
+            names.append(i)
+    out = []
+    for sub in [[i] for i in names] + ([names] if len(names) > 1 else []):
+        ps = list(params)
+        for i in sub:
+            ps[i] = 'bool ' + re.search(r'\b(a\d+)$', ps[i]).group(1)
+        out.append(m.group(1) + ', '.join(ps) + m.group(3) + '\n' + body)
+    return out
+
+
+def _orig_frame(address):
+    """The original's frame size (its stdu r1,-F(r1)), or None."""
+    size = _W.get('functions', {}).get(address) if _W else None
+    if not size:
+        return None
+    for w in struct.unpack(f'>{size // 4}I', _W['orig'].read(address, size))[:12]:
+        if w >> 16 == 0xf821 and w & 3 == 1:
+            return -((w & 0xfffc) - 0x10000 if w & 0x8000 else w & 0xfffc)
+    return None
+
+
+def param_homes(decls, code, address, frame=None):
+    """[(decls, code)] with members of the local l that lie past the
+    original's frame, in the caller's parameter save area (48 + 8k bytes
+    past it), written as the address of parameter k: the original takes a
+    parameter's address (`f(&a1, 1)`), GCC stores the parameter to its home
+    slot, and the frame keeps its minimum size (fn_00c9f120: `u8 a1`,
+    stb r4,168(r1) in a 112-byte frame; fn_0001f324: a1 and a2). The
+    lifter's l starts at 112(r1). The parameter takes the member's type."""
+    frame = frame or _orig_frame(address)
+    name = f'struct unk_{address:08x}_l {{'
+    di = next((i for i, d in enumerate(decls) if d.startswith(name)), None)
+    if not frame or di is None:
+        return []
+    head, _, body = code.partition('\n')
+    m = re.match(r'^(.*?\bfn_[0-9a-f]{8}\()(.*)(\)(?: throw\(\))? \{)$', head)
+    if not m:
+        return []
+    params = [p.strip() for p in m.group(2).split(',')] if m.group(2) not in ('', 'void') else []
+    members = re.findall(r'^    (\w[\w ]*?) (f_([0-9a-f]+));$', decls[di], re.M)
+    homes = {}
+    for t, f, off in members:
+        s = 112 + int(off, 16) - frame - 48
+        if s < 0 or s % 8 or s // 8 >= len(params):
+            continue
+        k = s // 8
+        if not re.search(rf'\ba{k}$', params[k]):
+            continue
+        homes[f] = (t, k)
+    if not homes:
+        return []
+    new_body = body
+    for f, (t, k) in homes.items():
+        # drop the store of the parameter into the member, keep the rest
+        new_body = re.sub(rf'^    l\.{f} = \({re.escape(t)}\)\(a{k}\);\n', '', new_body, flags=re.M)
+        new_body = re.sub(rf'\bl\.{f}\b', f'a{k}', new_body)
+        params[k] = f'{t} a{k}'
+    left = [f for _, f, _ in members if f not in homes]
+    d2 = list(decls)
+    if not any(re.search(rf'\bl\.{f}\b', new_body) for f in left) and not re.search(r'\(&l\)|\bl\b(?!\.)', new_body.replace('    unk_', '')):
+        new_body = re.sub(rf'^    unk_{address:08x}_l l;\n', '', new_body, flags=re.M)
+    new = m.group(1) + ', '.join(params) + m.group(3) + '\n' + new_body
+    return [(d2, new)] if new != code else []
+
+
+def _top_split(s):
+    """s split at its top-level commas."""
+    parts, depth, start = [], 0, 0
+    for i, c in enumerate(s):
+        if c == '(':
+            depth += 1
+        elif c == ')':
+            depth -= 1
+        elif c == ',' and depth == 0:
+            parts.append(s[start:i].strip())
+            start = i + 1
+    return parts + [s[start:].strip()]
+
+
+def offset_fields(code):
+    """[(new declarations, code)]: FIELD(T, B + K, D), a field at D in a
+    record at a constant K from a base B (a variable or any expression),
+    read as a member of that record, ((ofs*)((char*)(B) + K))->v. GCC folds
+    K + D into one displacement for the FIELD form; through the record it
+    adds K first (fn_0002d404: addi -16, then lwz 8, a header before a
+    block; fn_009a010c: a member's pointer + 36, then lhz 6). [] if there
+    is none."""
+    decls, seen, out, i = [], set(), [], 0
+    fa = re.search(r'\bfn_([0-9a-f]{8})\(', code.split('\n', 1)[0])
+    tag = fa.group(1) if fa else 'x'                     # names unique in a src/perm file
+    while True:
+        j = code.find('FIELD(', i)
+        if j < 0:
+            out.append(code[i:])
+            break
+        k = j + 5
+        depth, e = 0, None
+        for n in range(k, len(code)):
+            if code[n] == '(':
+                depth += 1
+            elif code[n] == ')':
+                depth -= 1
+                if depth == 0:
+                    e = n
+                    break
+        args = _top_split(code[k + 1:e]) if e else []
+        m = re.fullmatch(r'(.+) \+ (-?\d+)', args[1]) if len(args) == 3 else None
+        if not m or not re.fullmatch(r'[1-9]\d*', args[2]) or m.group(1).count('(') != m.group(1).count(')') \
+                or not re.fullmatch(r'\w+\*?', args[0]):
+            out.append(code[i:j + 6])
+            i = j + 6
+            continue
+        t, d = args[0], args[2]
+        base = m.group(1)
+        base = base[7:] if base.startswith('(char*)') and re.fullmatch(r'\w+', base[7:]) else base
+        name = f'ofs_{tag}_{d}_{re.sub(r"\W", "p", t)}'
+        if name not in seen:
+            seen.add(name)
+            decls.append(f'struct {name} {{\n    char pad_0[{d}];\n    {t} v;\n}};')
+        out.append(code[i:j] + f'(({name}*)((char*)({base}) + {m.group(2)}))->v')
+        i = e + 1
+    new = ''.join(out)
+    return [(decls, new)] if new != code else []
+
+
+MODULO = re.compile(r'\((?P<t>int|u32)\)\((?P<x>.+?) - \((?P=t)\)\(\((?P=t)\)\((?P=x) / (?P<y>.+?)\) \* (?P=y)\)\)')
+
+
+def modulos(code):
+    """[code] with a remainder the lifter wrote from GCC's divide, multiply
+    and subtract, `(int)(X - (int)((int)(X / Y) * Y))`, written as X % Y:
+    the same instructions, with the multiply's operands in the original's
+    order (fn_00a79b54: mullw r0,r0,r11). [] if there is none."""
+    def rep(m):
+        x, y = m.group('x'), m.group('y')
+        if x.count('(') != x.count(')') or y.count('(') != y.count(')'):
+            return m.group(0)
+        return f'({m.group("t")})({x} % {y})'
+    new = MODULO.sub(rep, code)
+    return [new] if new != code else []
+
+
+def valued_voids(code, calls):
+    """[calls] with a callee the lift declared void (its result unread)
+    declared to return int instead: each alone (at most four), then all.
+    GCC orders the call's argument set-up differently for a function with
+    a value (fn_007a1a2c: memset's trampoline, li r5 before mr r3; all six
+    of its copies). The reverse of lift.unread_results."""
+    keys = [k for k, (rtype, _, _) in calls.items() if rtype == 'void']
+    if not keys:
+        return []
+    out = []
+    for sub in [[k] for k in keys[:4]] + ([keys] if len(keys) > 1 else []):
+        new = dict(calls)
+        for k in sub:
+            _, t, local = new[k]
+            new[k] = ('int', t, local)
+        out.append(new)
+    return out
+
+
+ABS_TEST_HEAD = '(u32)(__builtin_abs((int)('
+
+
+def abs_tests(code):
+    """[code] with GCC's test of E == 0 through abs (abs(E) - 1 has its
+    top bit set only for E == 0), as the lift writes it:
+    `((u32)(__builtin_abs((int)(E)) + -1) >> 31)` as `(E) == 0`, and
+    `((((u32)(__builtin_abs((int)(E)) + -1) >> S) & M) + C)` with M the
+    shifted top bit as a conditional, `(E) != 0 ? C : C + M` and
+    `(E) == 0 ? C + M : C` (fn_000ebe44: `t2 != 0 ? -2 : 0`; the
+    other orientation gives other code). abs_selects reads the -abs form.
+    [] if there is none."""
+    outs = []
+    for orient in (0, 1):
+        out, i = code, 0
+        while True:
+            k = out.find(ABS_TEST_HEAD, i)
+            if k < 0:
+                break
+            i = k + 1
+            es = k + len(ABS_TEST_HEAD) - 1
+            ee = _balanced(out, es)
+            if ee is None:
+                continue
+            e = out[es:ee]
+            m = re.match(r'\) \+ -1\) >> (\d+)\) & (0x[0-9a-f]+|\d+)\) \+ (-?\d+)', out[ee:])
+            # the select's two grouping parentheses come just before the head
+            if m and out[k - 2:k] == '((':
+                s, mask, c = int(m.group(1)), int(m.group(2), 0), int(m.group(3))
+                if mask != 1 << (31 - s):
+                    continue
+                new = f'(({e}) != 0 ? {c} : {c + mask})' if orient == 0 else f'(({e}) == 0 ? {c + mask} : {c})'
+                out = out[:k - 2] + new + out[ee + m.end():]
+                continue
+            m = re.match(r'\) \+ -1\) >> 31\)', out[ee:])
+            if m and out[k - 1:k] == '(':
+                new = f'(({e}) == 0)' if orient == 0 else f'!({e})'
+                out = out[:k - 1] + new + out[ee + m.end():]
+        if out != code and out not in outs:
+            outs.append(out)
+    return outs
+
+
+def wide_narrow_args(code, calls):
+    """[(code, calls)] with a callee's u16 or u8 parameter declared u32 and
+    each call's argument there cast to u32 instead: the lift types the
+    parameter from the narrowest argument it saw, but where one call
+    passes a wider value (a product of two u16 members) the original
+    zero-extends it from 32 bits (fn_00836fac: clrldi 32 where ours has
+    clrldi 48). One variant per such parameter, at most six."""
+    names = {callee_name(k, v[2]): k for k, v in calls.items()}
+    out = []
+    for name, key in names.items():
+        rtype, types, local = calls[key]
+        for i, t in enumerate(types):
+            if t not in ('u16', 'u8') or len(out) >= 6:
+                continue
+            new, pos = code, 0
+            while True:
+                m = re.compile(rf'\b{re.escape(name)}\(').search(new, pos)
+                if not m:
+                    break
+                args = _args_at(new, m.end() - 1)
+                pos = m.end()
+                if not args or len(args) <= i:
+                    continue
+                s, e = args[i]
+                a = new[s:e].strip()
+                lead = new[s:e][:len(new[s:e]) - len(new[s:e].lstrip())]
+                a2 = f'(u32){a[len(t) + 2:]}' if a.startswith(f'({t})') else f'(u32)({a})'
+                new = new[:s] + lead + a2 + new[e:]
+            c2, nt = dict(calls), list(types)
+            nt[i] = 'u32'
+            c2[key] = (rtype, type(types)(nt), local)
+            out.append((new, c2))
+    return out
+
+
+MINUS_CONST = re.compile(r'(?<=[\w)]) \+ -(\d+)\b(?!\.)')
+
+
+def minus_consts(code):
+    """[code] with the lift's `X + -N` written `X - N`, all at once, then
+    each alone (at most four): GCC 4.1's front end folds and reassociates
+    the two differently (fn_00230470: `(a1 + v0->f_18) - 2` adds before
+    the addi -2, `+ -2` after). [] if there is none."""
+    spots = list(MINUS_CONST.finditer(code))
+    if not spots:
+        return []
+    out = [MINUS_CONST.sub(r' - \1', code)]
+    if len(spots) > 1:
+        for m in spots[:4]:
+            out.append(code[:m.start()] + f' - {m.group(1)}' + code[m.end():])
+    return out
 
 
 def null_stores(code):
@@ -2643,16 +2914,25 @@ def null_stores(code):
     pointer type: `FIELD(void*, g, 0) = (void*)(a0); ... FIELD(u32, g, 0)
     = (u32)(0);` in the lift is one pointer variable set and cleared in the
     source, and GCC then schedules the epilogue as the original does
-    (fn_0044531c and its copies, with the stores reordered). [] if none."""
+    (fn_0044531c and its copies, with the stores reordered). Every such
+    place at once, then each alone (fn_0044fb60: only the global; the
+    same on its other place breaks the register allocation). [] if none."""
     zre = re.compile(r'FIELD\(u32, ([^;=]*?), (-?\d+)\) = \(u32\)\(0\);')
-    new = code
-    for m in set(zre.findall(code)):
-        b, d = m
+    places = []
+    for b, d in dict.fromkeys(zre.findall(code)):
         t = re.search(rf'FIELD\(((?:\w+ ?)\*+), {re.escape(b)}, {d}\)', code)
         if t:
-            new = new.replace(f'FIELD(u32, {b}, {d}) = (u32)(0);', f'FIELD({t.group(1)}, {b}, {d}) = ({t.group(1)})(0);')
-    return [new] if new != code else []
+            places.append((b, d, t.group(1)))
 
+    def apply(sel):
+        new = code
+        for b, d, t in sel:
+            new = new.replace(f'FIELD(u32, {b}, {d}) = (u32)(0);', f'FIELD({t}, {b}, {d}) = ({t})(0);')
+        return new
+    out = [apply(places)] if places else []
+    if len(places) > 1:
+        out += [apply([p]) for p in places]
+    return out
 
 def bool_stores(decls, code, calls):
     """[(decls, code, calls)] with the byte stores of a function (FIELD(u8,
@@ -2710,18 +2990,19 @@ def pure_stubs(calls):
 
 def local_pads(decls, code, address):
     """[(decls, code)] with the local l (char l[N], or struct unk_<a>_l)
-    8 to 32 bytes bigger: the original's frame is bigger than ours for the
+    8 to 64 bytes bigger: the original's frame is bigger than ours for the
     same code (fn_00ec8bf8: 144 bytes where the lifted char l[8] gives
-    128; the hkReferencedObject_5 clones: 192 for 176)."""
+    128; the hkReferencedObject_5 clones: 192 for 176; fn_00a987b0: 176 for
+    128)."""
     out = []
     are = re.compile(r'^(    char l\[)(\d+)(\])', re.M)
     if are.search(code):
         out += [(decls, are.sub(lambda m: f'{m.group(1)}{int(m.group(2)) + k}{m.group(3)}', code, count=1))
-                for k in (8, 16, 24, 32)]
+                for k in (8, 16, 24, 32, 40, 48, 56, 64)]
     name = f'struct unk_{address:08x}_l {{'
     for i, d in enumerate(decls):
         if d.startswith(name) and d.rstrip().endswith('};'):
-            for k in (8, 16, 24, 32):
+            for k in (8, 16, 24, 32, 40, 48, 56, 64):
                 nd = d.rstrip()[:-2] + f'    u32 pad_frame[{k // 4}];\n}};'
                 out.append((decls[:i] + [nd] + decls[i + 1:], code))
     return out
@@ -4574,6 +4855,35 @@ def only_forms(decls, code, calls, address):
         for v in shift_mults(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
             forms += [(decls, v, c) for c in pure_stubs(calls)]
+    if 'bool_params' in ONLY:
+        for v in bool_params(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
+            forms += [(decls, v, c) for c in pure_stubs(calls)]
+    if 'param_homes' in ONLY:
+        for d2, v in param_homes(decls, code, address):
+            forms += [(d2, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:6]]
+            forms += [(d2, v, c) for c in pure_stubs(calls)]
+    if 'offset_fields' in ONLY:
+        for extra, v in offset_fields(code):
+            forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
+    if 'modulos' in ONLY:
+        for v in modulos(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
+            forms += [(decls, v, c) for c in pure_stubs(calls)]
+    if 'valued_voids' in ONLY:
+        for c in valued_voids(code, calls):
+            forms += [(decls, x, c) for x in [code] + reorders(code)[:2]]
+    if 'abs_tests' in ONLY:
+        for v in abs_tests(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
+            forms += [(decls, v, c) for c in pure_stubs(calls)]
+    if 'wide_narrow_args' in ONLY:
+        for v, c in wide_narrow_args(code, calls):
+            forms += [(decls, x, c) for x in [v] + reorders(v)[:2]]
+    if 'minus_consts' in ONLY:
+        for v in minus_consts(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
+            forms += [(decls, v, c) for c in pure_stubs(calls)]
     if 'null_stores' in ONLY:
         for v in null_stores(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:8] + flips(v)[:4]]
@@ -4730,6 +5040,30 @@ def _forms(item):
     # Multiplies the lift wrote as two shifts (shift_mults).
     for v in shift_mults(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
+    # Locals past the original's frame as parameters' addresses (param_homes).
+    for d2, v in param_homes(decls, code, address):
+        forms += [(d2, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
+    # Parameters stored as a byte declared bool (bool_params).
+    for v in bool_params(code):
+        forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
+    # Fields at a constant from a pointer read through a record (offset_fields).
+    for extra, v in offset_fields(code):
+        forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:2]]
+    # Remainders the lift wrote as divide, multiply, subtract (modulos).
+    for v in modulos(code):
+        forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
+    # Void callees declared with a value (valued_voids).
+    for c in valued_voids(code, calls):
+        forms += [(decls, code, c)]
+    # Tests of E == 0 through abs (abs_tests).
+    for v in abs_tests(code):
+        forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
+    # Narrow callee parameters declared u32 (wide_narrow_args).
+    for v, c in wide_narrow_args(code, calls):
+        forms += [(decls, v, c)]
+    # Constants subtracted, not added negated (minus_consts).
+    for v in minus_consts(code):
+        forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
     # Zeros stored as the pointer type the place has elsewhere (null_stores).
     for v in null_stores(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]

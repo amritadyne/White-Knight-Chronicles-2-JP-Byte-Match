@@ -11,6 +11,10 @@ void fn_0002b8ec(bv_u320_u324_u328_s12, int, int);
 void fn_00bc7980(void*);
 void fn_01056574(void*);
 
+u32 fn_00c2a9b4(int a0, int a1) {
+    return (u32)((u32)((unsigned long long)(((long long)(int)(((u32)(a1) ^ 0x1)) + -1)) >> 63));
+}
+
 struct unk_00c2a9c4_a0 {
     void* f_0;
 };

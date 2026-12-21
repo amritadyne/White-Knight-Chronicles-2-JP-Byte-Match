@@ -68,7 +68,7 @@ struct unk_00b5b3fc_a0 {
     u32 f_84;
 };
 void* fn_00b5b3fc(unk_00b5b3fc_a0* a0, int a1) {
-    return (void*)((char*)((char*)((char*)a0 + (int)(a0->f_84)) + (int)(a0->f_10)) + (int)((int)((u32)(a1) << 2) + (int)((u32)(a1) << 4)));
+    return (void*)((char*)((char*)((char*)a0 + (int)(a0->f_84)) + (int)(a0->f_10)) + (int)((u32)(a1) * 20));
 }
 
 struct unk_00b5b428_a0 {

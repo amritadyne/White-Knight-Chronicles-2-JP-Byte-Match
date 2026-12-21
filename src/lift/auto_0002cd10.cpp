@@ -23,7 +23,7 @@ struct unk_0002d27c_a0 {
 void* fn_0002d27c(unk_0002d27c_a0* a0, int a1) {
     int v1;
     if ((int)(a0->f_18) != (int)(0)) {
-        v1 = (int)((u32)(a0->f_18->f_0) / (u32)((u32)(1) << (int)((int)((u32)(a1) << 1) + (int)((u32)(a1) << 3))));
+        v1 = (int)((u32)(a0->f_18->f_0) / (u32)((u32)(1) << (int)((u32)(a1) * 10)));
     } else {
         v1 = (int)(0);
     }
@@ -37,7 +37,7 @@ struct unk_0002d2b4_a0 {
 void* fn_0002d2b4(unk_0002d2b4_a0* a0, int a1) {
     int v1;
     if ((int)(a0->f_4) != (int)(0)) {
-        v1 = (int)((u32)((u32)(a0->f_4) << 4) / (u32)((u32)(1) << (int)((int)((u32)(a1) << 1) + (int)((u32)(a1) << 3))));
+        v1 = (int)((u32)((u32)(a0->f_4) << 4) / (u32)((u32)(1) << (int)((u32)(a1) * 10)));
     } else {
         v1 = (int)(0);
     }
