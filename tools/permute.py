@@ -2739,6 +2739,23 @@ def offset_fields(code):
     return [(decls, new)] if new != code else []
 
 
+MODULO = re.compile(r'\((?P<t>int|u32)\)\((?P<x>.+?) - \((?P=t)\)\(\((?P=t)\)\((?P=x) / (?P<y>.+?)\) \* (?P=y)\)\)')
+
+
+def modulos(code):
+    """[code] with a remainder the lifter wrote from GCC's divide, multiply
+    and subtract, `(int)(X - (int)((int)(X / Y) * Y))`, written as X % Y:
+    the same instructions, with the multiply's operands in the original's
+    order (fn_00a79b54: mullw r0,r0,r11). [] if there is none."""
+    def rep(m):
+        x, y = m.group('x'), m.group('y')
+        if x.count('(') != x.count(')') or y.count('(') != y.count(')'):
+            return m.group(0)
+        return f'({m.group("t")})({x} % {y})'
+    new = MODULO.sub(rep, code)
+    return [new] if new != code else []
+
+
 def null_stores(code):
     """[code] with a zero stored as u32 to a place the function also
     reaches as a pointer (FIELD(void*, B, D) elsewhere) stored as that
@@ -4688,6 +4705,10 @@ def only_forms(decls, code, calls, address):
     if 'offset_fields' in ONLY:
         for extra, v in offset_fields(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
+    if 'modulos' in ONLY:
+        for v in modulos(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
+            forms += [(decls, v, c) for c in pure_stubs(calls)]
     if 'null_stores' in ONLY:
         for v in null_stores(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:8] + flips(v)[:4]]
@@ -4853,6 +4874,9 @@ def _forms(item):
     # Fields at a constant from a pointer read through a record (offset_fields).
     for extra, v in offset_fields(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:2]]
+    # Remainders the lift wrote as divide, multiply, subtract (modulos).
+    for v in modulos(code):
+        forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
     # Zeros stored as the pointer type the place has elsewhere (null_stores).
     for v in null_stores(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]

@@ -118,6 +118,9 @@ tools.
     folds K + D into one displacement for the FIELD form but adds K
     first through the record (fn_0002d404: addi -16; lwz 8, a block
     header).
+  - **`modulos` (permute.py, +1).** A remainder the lift wrote as
+    `X - X / Y * Y` written `X % Y` (fn_00a79b54: the mullw operands'
+    order). Only 10 near-misses have the shape.
   - Looked at, not solved: fn_00d9e3f8 and fn_00d88cec (hkClass static
     constructors, 96%): the two stack arguments' registers r29/r11 are
     swapped; argument types, temporaries and the order of the store
