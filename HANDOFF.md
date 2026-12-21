@@ -141,6 +141,14 @@ tools.
     each argument there cast to u32: a u32 member passed where the lift
     typed the parameter int from the constants in other calls gets an
     extsw the original doesn't have (fn_0078c250: fn_0004dfc8's third).
+  - **`param_arrays` and `bitfield_inserts` (permute.py, +8 on 17
+    targets).** param_arrays: a parameter used only as `FIELD(T, (int)(aN)
+    + i * K + C, D)` declared a pointer to a struct with an array of K-byte
+    records at C, `aN->e[i].f_D` (fn_0075b704; GCC sign-extends the scaled
+    index plus C and adds the pointer with no clrldi). bitfield_inserts:
+    `x = clear(x) | ((v << S) & M)` as a bit field store `((bf*)&x)->b = v`
+    (fn_0013cd14). Careful: permute.py already has a `member_arrays(code)`
+    (records in member arrays); a second def of that name shadows it.
   - Not solved: the 32-byte two-vtable constructors with no member
     stores (16 functions, delta group "lacks lwz, rldicl, stw", e.g.
     fn_00f45ac0: the first vtable through the clrldi copy). An empty inline
