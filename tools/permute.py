@@ -2967,44 +2967,54 @@ def byval_returns(decls, code, calls):
     passed straight on: `g(make(11), a0, 0)` (fn_001cfb58: GCC builds the
     second doubleword with li 0; rldimi 32,0 from the returned temporary).
     Extern callees only (the placeholder stubs return through a register)."""
-    m = BV12_ARGS.search(code)
-    if not m:
-        return []
-    l = m.group(1)
     names = {callee_name(k, v[2]): k for k, v in calls.items()}
-    maker = re.search(rf'^    ((?:fn|stub)_[0-9a-f]{{8}}\w*)\(\(void\*\)\(\(&{l}\)\)(, [^\n]*)?\);\n', code, re.M)
-    if not maker or maker.start() > m.start() or maker.group(1) not in names:
+    new, c2, l = code, dict(calls), None
+    while True:
+        m = BV12_ARGS.search(new)
+        if not m or l is not None and m.group(1) != l:
+            break
+        l = m.group(1)
+        makers = [x for x in re.finditer(rf'^ +((?:fn|stub)_[0-9a-f]{{8}}\w*)\(\(void\*\)\(\(&{l}\)\)(, [^\n]*)?\);\n',
+                                         new, re.M) if x.end() <= m.start()]
+        if not makers or makers[-1].group(1) not in names:
+            return []
+        maker = makers[-1]
+        mkey = names[maker.group(1)]
+        rtype, types, local = calls[mkey]
+        if rtype != 'void' or local or not types:
+            return []
+        rest = (maker.group(2) or '')[2:]
+        made = f'{maker.group(1)}({rest})'
+        new = new[:m.start()] + made + new[m.end():]
+        new = new[:maker.start()] + new[maker.end():]
+        # The callee that takes it: the call around the replaced arguments.
+        at = m.start() - (maker.end() - maker.start())
+        for cm in re.finditer(r'\b((?:fn|stub)_[0-9a-f]{8}\w*)\(', new):
+            if cm.end() > at or cm.group(1) not in names:
+                continue
+            args = _args_at(new, cm.end() - 1)
+            if not args or not any(s <= at < e for s, e in args):
+                continue
+            i = next(n for n, (s, e) in enumerate(args) if s <= at < e)
+            ckey = names[cm.group(1)]
+            if ckey == mkey:
+                return []
+            crt, ctypes, clocal = c2[ckey]
+            if c2[ckey] is not calls[ckey]:
+                break                                    # retyped already by an earlier pair
+            if clocal or len(ctypes) < i + 2 or ctypes[i] != 'u64' or ctypes[i + 1] != 'u64':
+                return []
+            c2[ckey] = (crt, type(ctypes)(list(ctypes[:i]) + ['bv_ret_s12'] + list(ctypes[i + 2:])), clocal)
+            break
+        else:
+            return []
+        c2[mkey] = ('bv_ret_s12', type(types)(types[1:]), local)
+    if l is None:
         return []
-    mkey = names[maker.group(1)]
-    rtype, types, local = calls[mkey]
-    if rtype != 'void' or local or not types:
-        return []
-    rest = (maker.group(2) or '')[2:]
-    new = code[:m.start()] + f'{maker.group(1)}({rest})' + code[m.end():]
-    new = new[:maker.start()] + new[maker.end():]
     new = re.sub(rf'^    \w+ {l};\n', '', new, count=1, flags=re.M)
     if re.search(rf'\b{l}\b', new):
         return []                                        # the struct is read elsewhere too
-    # The callee that takes it: the call around the replaced arguments.
-    at = new.find(f'{maker.group(1)}({rest})')
-    for cm in re.finditer(r'\b((?:fn|stub)_[0-9a-f]{8}\w*)\(', new):
-        if cm.end() > at or cm.group(1) not in names:
-            continue
-        args = _args_at(new, cm.end() - 1)
-        if not args or not any(s <= at < e for s, e in args):
-            continue
-        i = next(n for n, (s, e) in enumerate(args) if s <= at < e)
-        ckey = names[cm.group(1)]
-        crt, ctypes, clocal = calls[ckey]
-        if clocal or len(ctypes) < i + 2 or ctypes[i] != 'u64' or ctypes[i + 1] != 'u64':
-            continue
-        c2 = dict(calls)
-        c2[mkey] = ('bv_ret_s12', type(types)(types[1:]), local)
-        c2[ckey] = (crt, type(ctypes)(list(ctypes[:i]) + ['bv_ret_s12'] + list(ctypes[i + 2:])), clocal)
-        if ckey == mkey:
-            return []
-        return [([BV12] + list(decls), new, c2)]
-    return []
+    return [([BV12] + list(decls), new, c2)]
 
 
 MINUS_CONST = re.compile(r'(?<=[\w)]) \+ -(\d+)\b(?!\.)')

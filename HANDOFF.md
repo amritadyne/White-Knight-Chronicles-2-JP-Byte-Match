@@ -124,6 +124,10 @@ tools.
     `struct { u32 a, b, c; }` GCC builds the second doubleword as
     `li 0; rldimi 32,0`, from a local it gives `rldicr`). Extern callees
     only: the stub placeholders can't return a struct through "r".
+    Any indent and several maker/use pairs: +8 more. Not solved: two
+    pairs in one function (fn_00032cc0) put the temporary at a 4-aligned
+    slot (`lwz` pairs for the `ld`); aligned(8) or a packed u64 don't fix
+    it.
   - Not solved: fn_0078d690 (a global table indexed by a short: the
     original adds the sign-extended index without the clrldi; typed
     arrays and subscripts don't remove it).

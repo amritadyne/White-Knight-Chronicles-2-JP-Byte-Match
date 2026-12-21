@@ -2,6 +2,7 @@
 # Written by tools/port_usa.py: USA project functions that compile to the JP bytes.
 004c6ef4 ._Z10u_004b32e8P16unk_4b32e8_group
 00ab0a44 .u_00a25abc
+00a41c44 .u_00763214
 00982a70 .u_008fdef4
 0002b45c .u_0002b45c
 0002b48c .u_0002b48c
@@ -10,7 +11,6 @@
 00032810 .u_0002d744
 00032978 .u_0002d748
 0002f9b8 .u_0002f9b4
-00a41c44 .u_00095cb4
 007e9c00 .u_00779464
 0096b6fc .u_008e2a24
 00c4808c .u_00bba3f4
