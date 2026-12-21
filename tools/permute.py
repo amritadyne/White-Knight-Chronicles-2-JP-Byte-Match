@@ -2955,6 +2955,58 @@ def wide_narrow_args(code, calls):
     return out
 
 
+BV12_ARGS = re.compile(r'\(u64\)\((\w+)\.f_0\), \(u64\)\(\(\(unsigned long long\)\(0\) & 0xffffffffULL\) \| '
+                       r'\(\(\(unsigned long long\)\(\1\.f_8\) << 32\) & 0xffffffff00000000ULL\)\)')
+BV12 = 'struct bv_ret_s12 { u32 f_0; u32 f_4; u32 f_8; };'
+
+
+def byval_returns(decls, code, calls):
+    """[(decls, code, calls)]: a local struct filled by one call through
+    its address and then passed on by value in two registers (the low word
+    of the second zero: 12 bytes) as the struct the first call returns,
+    passed straight on: `g(make(11), a0, 0)` (fn_001cfb58: GCC builds the
+    second doubleword with li 0; rldimi 32,0 from the returned temporary).
+    Extern callees only (the placeholder stubs return through a register)."""
+    m = BV12_ARGS.search(code)
+    if not m:
+        return []
+    l = m.group(1)
+    names = {callee_name(k, v[2]): k for k, v in calls.items()}
+    maker = re.search(rf'^    ((?:fn|stub)_[0-9a-f]{{8}}\w*)\(\(void\*\)\(\(&{l}\)\)(, [^\n]*)?\);\n', code, re.M)
+    if not maker or maker.start() > m.start() or maker.group(1) not in names:
+        return []
+    mkey = names[maker.group(1)]
+    rtype, types, local = calls[mkey]
+    if rtype != 'void' or local or not types:
+        return []
+    rest = (maker.group(2) or '')[2:]
+    new = code[:m.start()] + f'{maker.group(1)}({rest})' + code[m.end():]
+    new = new[:maker.start()] + new[maker.end():]
+    new = re.sub(rf'^    \w+ {l};\n', '', new, count=1, flags=re.M)
+    if re.search(rf'\b{l}\b', new):
+        return []                                        # the struct is read elsewhere too
+    # The callee that takes it: the call around the replaced arguments.
+    at = new.find(f'{maker.group(1)}({rest})')
+    for cm in re.finditer(r'\b((?:fn|stub)_[0-9a-f]{8}\w*)\(', new):
+        if cm.end() > at or cm.group(1) not in names:
+            continue
+        args = _args_at(new, cm.end() - 1)
+        if not args or not any(s <= at < e for s, e in args):
+            continue
+        i = next(n for n, (s, e) in enumerate(args) if s <= at < e)
+        ckey = names[cm.group(1)]
+        crt, ctypes, clocal = calls[ckey]
+        if clocal or len(ctypes) < i + 2 or ctypes[i] != 'u64' or ctypes[i + 1] != 'u64':
+            continue
+        c2 = dict(calls)
+        c2[mkey] = ('bv_ret_s12', type(types)(types[1:]), local)
+        c2[ckey] = (crt, type(ctypes)(list(ctypes[:i]) + ['bv_ret_s12'] + list(ctypes[i + 2:])), clocal)
+        if ckey == mkey:
+            return []
+        return [([BV12] + list(decls), new, c2)]
+    return []
+
+
 MINUS_CONST = re.compile(r'(?<=[\w)]) \+ -(\d+)\b(?!\.)')
 
 
@@ -4938,6 +4990,9 @@ def only_forms(decls, code, calls, address):
     if 'valued_voids' in ONLY:
         for c in valued_voids(code, calls):
             forms += [(decls, x, c) for x in [code] + reorders(code)[:2]]
+    if 'byval_returns' in ONLY:
+        for d, v, c in byval_returns(decls, code, calls):
+            forms += [(d, x, c) for x in [v] + reorders(v)[:4]]
     if 'narrow_nonzero_tests' in ONLY:
         for v in narrow_nonzero_tests(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
@@ -5136,6 +5191,9 @@ def _forms(item):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
     for v in narrow_nonzero_tests(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
+    # A struct returned and passed on by value (byval_returns).
+    for d, v, c in byval_returns(decls, code, calls):
+        forms += [(d, x, c) for x in [v] + reorders(v)[:2]]
     # Narrow callee parameters declared u32 (wide_narrow_args).
     for v, c in wide_narrow_args(code, calls):
         forms += [(decls, v, c)]

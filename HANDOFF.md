@@ -107,6 +107,14 @@ tools.
   - **`narrow_nonzero_tests` (permute.py, +5 on 82 targets):** the same
     for GCC's `x != 0` idiom of a u8/u16 (`neg; rldicl 1,63`, the lifter's
     sign bit of `-(long long)(int)(x)`), with the same branches.
+  - **`byval_returns` (permute.py, +22 on 249 targets; delta group "ours
+    rldicr, lacks rldimi, addi").** A local struct filled by a call
+    through its address, then passed by value in two registers whose
+    second has a zero low word (12 bytes): the struct the call *returns*,
+    passed straight on, `g(make(11), a0, 0)` (fn_001cfb58; with
+    `struct { u32 a, b, c; }` GCC builds the second doubleword as
+    `li 0; rldimi 32,0`, from a local it gives `rldicr`). Extern callees
+    only: the stub placeholders can't return a struct through "r".
   - Not solved: fn_0078d690 (a global table indexed by a short: the
     original adds the sign-extended index without the clrldi; typed
     arrays and subscripts don't remove it).
