@@ -81,6 +81,19 @@ tools.
   - **`minus_consts` (permute.py, +5 on 234 targets).** `E + -N` written
     as `E - N` (all places, then each alone): GCC folds them differently
     in a few address/size computations (fn_00230470, four GeoNet menus).
+  - **Three-vtable constructors (classgen.py `chain_constructor`, +26;
+    the delta group "lacks lwz x2, rldicl, stw x2", 41 Havok-range
+    functions of 44-80 bytes).** The original keeps all the vtable stores,
+    the root's through a `clrldi` copy of this. As real C++ that is a
+    root class with an **inline constructor doing the root's member
+    stores** (`R() { f_6 = 1; }`), N - 2 implicit middle classes and the
+    out-of-line constructor with the rest: the inlined root's `this` is an
+    SImode subreg, so no store is dead. The class's own fields must be
+    declared in the class, not the root (fn_00e50f08: all fields in the
+    root puts the `f_8` store first; 64%). `chain_splits` tries the root
+    stores before the second vtable store, each constant store alone and
+    every subset up to 3. More hidden levels add more surviving stores
+    (no use). Constructor stores of a middle class: see the next item.
   - Not solved: fn_0078d690 (a global table indexed by a short: the
     original adds the sign-extended index without the clrldi; typed
     arrays and subscripts don't remove it).

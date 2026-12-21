@@ -164,6 +164,86 @@ def base_constructor(address, decls, code, vtable_globals, calls, zeros_last):
     return out, '\n'.join([head] + [re.sub(r'\ba0\b', 'this', l) for l in body] + ['}']), cls, calls
 
 
+SIMPLE_STORE = re.compile(r'    a0->f_[0-9a-f]+ = \(\w+\)\((-?\w+)\);')
+
+
+def chain_splits(code, vtable_globals):
+    """The root constructor's stores to try for chain_constructor: the
+    member stores of constants before the second vtable store (lifted
+    order), each such store anywhere alone, and every set of them when
+    there are at most three. Lists of line indexes."""
+    lines = code.split('\n')
+    stores = [i for i, l in enumerate(lines)
+              if (s := VTABLE_STORE.fullmatch(l)) and s.group(1) in vtable_globals]
+    if len(stores) < 2:
+        return []
+    const = [i for i, l in enumerate(lines)
+             if (m := SIMPLE_STORE.fullmatch(l)) and re.fullmatch(r'-?(0x[0-9a-f]+|\d+)', m.group(1))]
+    out = [[i for i in const if i < stores[1]]]
+    if len(const) <= 3:
+        out += [[c for k, c in enumerate(const) if n >> k & 1] for n in range(1, 1 << len(const))]
+    else:
+        out += [[c] for c in const]
+    return [list(x) for x in dict.fromkeys(tuple(x) for x in out if x)]
+
+
+def chain_constructor(address, decls, code, vtable_globals, calls, root_lines, hidden, split=True):
+    """(decls, code, class name, calls) of a constructor that stores N >= 2
+    vtables with no calls: a root class whose inline constructor makes the
+    stores root_lines (line indexes), N - 2 + hidden classes between with
+    implicit constructors, and the class's out-of-line constructor with the
+    rest. All its vtable stores survive in the original, the root's through
+    a clrldi copy of this (the inlined constructor's SImode this):
+    fn_00e50f08. split: the root declares the fields up to the last one it
+    stores and the class the rest (the order of the class's own stores
+    depends on it: fn_00e50f08), else all fields are the root's."""
+    lines = code.split('\n')
+    m = re.match(rf'^void fn_{address:08x}\((unk_{address:08x}_a0)\* a0(.*)\) \{{$', lines[0])
+    if not m:
+        return None
+    cls, rest = m.group(1), m.group(2)
+    stores = [i for i, l in enumerate(lines)
+              if (s := VTABLE_STORE.fullmatch(l)) and s.group(1) in vtable_globals]
+    if len(stores) < 2 or re.search(r'\b(fn|stub)_[0-9a-f]{8}\(', '\n'.join(lines[1:])):
+        return None
+    others = [l for i, l in enumerate(lines[1:-1], 1) if i not in stores]
+    if re.search(r'\ba0->f_0\b', '\n'.join(others)):
+        return None
+    params = rest[2:] if rest.startswith(', ') else ''
+    types = ', '.join(p_.rsplit(' ', 1)[0] for p_ in params.split(', ')) if params else 'void'
+    root = f'{cls}_root'
+    ctor = [f'    {root}() {{'] + ['    ' + re.sub(r'\ba0\b', 'this', lines[i]) for i in root_lines] + ['    }']
+    body = [re.sub(r'\ba0\b', 'this', l) for i, l in enumerate(lines[1:-1], 1)
+            if i not in stores and i not in root_lines]
+    out = []
+    for d in decls:
+        if not d.startswith(f'struct {cls} {{'):
+            if not ((e := re.fullmatch(r'extern char (\w+)\[\];', d)) and e.group(1) in vtable_globals):
+                out.append(d)
+            continue
+        fields = [l for l in d.split('\n')[1:-1] if not re.fullmatch(r'    \S.* f_0;', l)]
+        if fields and fields[0].startswith('    char pad_0['):
+            return None
+        own = []
+        if split:
+            last = max(int(re.match(r'    a0->f_([0-9a-f]+)', lines[i]).group(1), 16) for i in root_lines)
+            at = next((k for k, l in enumerate(fields) if re.search(rf'\bf_{last:x}\b', l)), None)
+            if at is None:
+                return None
+            fields, own = fields[:at + 1], fields[at + 1:]
+            if not own:
+                return None                              # the same as without
+        out.append('\n'.join([f'struct {root} {{', '    virtual void vr();'] + fields + ctor + ['};']))
+        parent = root
+        for n in range(len(stores) - 2 + hidden):
+            out.append(f'struct {cls}_mid{n} : {parent} {{ virtual void vm{n}(); }};')
+            parent = f'{cls}_mid{n}'
+        out.append('\n'.join([f'struct {cls} : {parent} {{', f'    {cls}({types});', '    virtual void vf0();'] + own + ['};']))
+    if not any(d.startswith(f'struct {cls} ') for d in out):
+        return None
+    return out, '\n'.join([f'{cls}::{cls}({params}) {{'] + body + ['}']), cls, calls
+
+
 def with_root(decls, cls, hidden):
     """The constructor's class derived from a root class with an inline
     constructor, through that many classes with implicit constructors: their
@@ -882,11 +962,16 @@ def main():
         throws = (False, True) if made is not None and cleanup else (False,)
         candidates = [made] + ([base_constructor(address, decls, code, vtable_globals, calls, z) for z in (False, True)]
                                if vtable_globals and not cleanup else [])
+        if vtable_globals and not cleanup:
+            candidates += [chain_constructor(address, decls, code, vtable_globals, calls, r, h, sp)
+                           for r in chain_splits(code, vtable_globals)[:6] for sp in (True, False) for h in range(2)]
         for c, made in enumerate(candidates):
             if made is None:
                 continue
             cdecls, ccode, cls, ccalls = made
             forms = [(cdecls, body, ccalls) for body in bodies(ccode)]
+            if c >= 3:
+                forms = forms[:6]                        # chain constructors: many splits already
             if c == 0:
                 member = with_members(cdecls, ccode, cls, ccalls)
                 if member is not None:
