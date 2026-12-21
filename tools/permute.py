@@ -3157,6 +3157,35 @@ def null_stores(code):
         out += [apply([p]) for p in places]
     return out
 
+def bool_tests(decls, code):
+    """[(decls, code)] with a u8 member that the function only tests
+    against zero ((int)(p->f_X) == (int)(0), or !=) declared bool: GCC
+    then schedules the prologue's register saves around the load as the
+    original does (fn_006eaa20: std r31 after lbz; li r5). Each member
+    alone (up to four), then all of them."""
+    test = re.compile(r'\(int\)\([^()]*?(?:->|\.)(f_[0-9a-f]+)\) [!=]= \(int\)\(0\)')
+    tested = {}
+    for m in test.finditer(code):
+        tested[m.group(1)] = tested.get(m.group(1), 0) + 1
+    keys = [f for f, n in sorted(tested.items())
+            if n == len(re.findall(rf'(?:->|\.){f}\b', code))
+            and any(re.search(rf'^    u8 {f};$', d, re.M) for d in decls)]
+    # FIELD(u8, P, D) tested against zero: FIELD(bool, P, D) (all of them)
+    ftest = re.compile(r'\(int\)\(FIELD\(u8, ([^;]*?), (-?\d+)\)\) ([!=]= \(int\)\(0\))')
+    fcode = ftest.sub(r'(int)(FIELD(bool, \1, \2)) \3', code)
+    if not keys:
+        return [(decls, fcode)] if fcode != code else []
+    out = []
+    for sub in [[k] for k in keys[:4]] + ([keys] if len(keys) > 1 else []):
+        d2 = list(decls)
+        for f in sub:
+            d2 = [re.sub(rf'^    u8 {f};$', f'    bool {f};', d, flags=re.M) for d in d2]
+        out.append((d2, code))
+    if fcode != code:
+        out += [(decls, fcode), (out[-1][0], fcode)]
+    return out
+
+
 def bool_stores(decls, code, calls):
     """[(decls, code, calls)] with the byte stores of a function (FIELD(u8,
     ...) = (u8)(...) and u8 members assigned) made bool stores. bool is
@@ -5355,6 +5384,14 @@ def only_forms(decls, code, calls, address):
         for d2, v, c in bool_stores(decls, code, calls):
             forms += [(d2, x, c) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
             forms += [(d2, v, c2) for c2 in pure_stubs(c)]
+            # with void callees given a value (fn_00719bf8: memset's
+            # arguments as the original, then a reorder of the byte stores)
+            for c2 in valued_voids(v, c):
+                forms += [(d2, x, c2) for x in [v] + reorders(v)[:8]]
+    if 'bool_tests' in ONLY:
+        for d2, v in bool_tests(decls, code):
+            forms += [(d2, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:2]]
+            forms += [(d2, v, c) for c in pure_stubs(calls) + valued_voids(v, calls)]
     if 'pure_stubs' in ONLY:
         for c in pure_stubs(calls):
             forms += [(decls, x, c) for x in [code] + reorders(code)[:4] + flips(code)[:4]]
@@ -5558,6 +5595,11 @@ def _forms(item):
     # Byte stores as bool stores (bool_stores).
     for d2, v, c in bool_stores(decls, code, calls):
         forms += [(d2, x, c) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
+        for c2 in valued_voids(v, c):
+            forms += [(d2, x, c2) for x in [v] + reorders(v)[:4]]
+    # Bytes only tested against zero as bool members (bool_tests).
+    for d2, v in bool_tests(decls, code):
+        forms += [(d2, x, calls) for x in [v] + reorders(v)[:2]]
     # Callees in the same file declared pure (pure_stubs).
     for c in pure_stubs(calls):
         forms += [(decls, x, c) for x in [code] + reorders(code)[:2] + flips(code)[:2]]
