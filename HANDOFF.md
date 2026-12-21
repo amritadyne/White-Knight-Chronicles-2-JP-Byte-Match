@@ -25,6 +25,15 @@ tools.
 
 ## Current state
 
+- **28,045 match** (2026-12-21 evening, merged with Moss at 27,986). Warden on
+  the PC, 27,995 before that merge: Moss's 27,935 main
+  merged with a 16-set flag permute (+12: 8 GeoNet menus need
+  `--param max-pending-list-length=1`, 2 `-fno-tree-ter`, 1 `-fno-tree-dce`,
+  1 `-Os`; the other 12 sets gave 0), then a full permute with every form up
+  to aaa4280 (+48). Nothing lost. hkgen's `_elem_size` now reads the lifter's
+  `(cap & 0x3fffffff) * N` multiply: after the shift_mults lifter change it
+  silently dropped 10 dtor files (20 functions) with 12- and 48-byte
+  elements.
 - **27,900 match** (2026-12-21, Moss's job 10: new permute forms
   pure_stubs, bool_stores, null_stores, shift_mults, param_homes,
   bool_params, offset_fields, modulos and wider member_arrays and

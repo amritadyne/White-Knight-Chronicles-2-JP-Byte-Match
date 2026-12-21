@@ -127,6 +127,9 @@ def _elem_size(text):
             return 2
         sh = [int(x) for x in re.findall(r'<< (\d+)\)', text)]
         return 1 << sh[0] if len(sh) == 1 and sh[0] >= 2 else None
+    mul = re.findall(r'& 0x3fffffff\) \* (\d+)\)', text)      # the lifter's shift_mults multiply
+    if len(mul) == 1:
+        return int(mul[0])
     sh = [int(x) for x in re.findall(r'& 0x3fffffff\) << (\d+)\)', text)]
     if len(sh) == 2 and ') - (int)(' in text:
         return (1 << sh[0]) - (1 << sh[1])

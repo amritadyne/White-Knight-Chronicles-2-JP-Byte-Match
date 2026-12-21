@@ -2666,3 +2666,15 @@ src/*/auto_010110f0.cpp -O2 -fno-strict-aliasing
 src/*/auto_010110f0_*.cpp -O2 -fno-strict-aliasing
 src/game/flags/fn_0056ffb0.cpp -Os -fno-tree-dce
 src/game/flags/fn_00b0a064.cpp -O2 -fno-tree-pre -fno-tree-dominator-opts
+src/game/flags/O2_parammax_pending_list_length_1_CMenu_GeoNet_AddFavorite_2_0_0076b0f8.cpp -O2 --param max-pending-list-length=1
+src/game/flags/O2_parammax_pending_list_length_1_CMenu_GeoNet_Adventure_Diary_2_0_00745680.cpp -O2 --param max-pending-list-length=1
+src/game/flags/O2_parammax_pending_list_length_1_CMenu_GeoNet_BBSTop_2_0_007751bc.cpp -O2 --param max-pending-list-length=1
+src/game/flags/O2_parammax_pending_list_length_1_CMenu_GeoNet_EditBBS_0_0078a778.cpp -O2 --param max-pending-list-length=1
+src/game/flags/O2_parammax_pending_list_length_1_CMenu_GeoNet_EditDiary_2_0_007567e4.cpp -O2 --param max-pending-list-length=1
+src/game/flags/O2_parammax_pending_list_length_1_CMenu_GeoNet_Favorite_3_0_0076eab8.cpp -O2 --param max-pending-list-length=1
+src/game/flags/O2_parammax_pending_list_length_1_CMenu_GeoNet_GuildBBS_2_0_0079b4d4.cpp -O2 --param max-pending-list-length=1
+src/game/flags/O2_parammax_pending_list_length_1_CMenu_GeoNet_GuildEditBBS_2_0_007aab54.cpp -O2 --param max-pending-list-length=1
+src/game/flags/O2_fno_tree_dce_auto_002e3da4_0_002e59c8.cpp -O2 -fno-tree-dce
+src/game/flags/O2_fno_tree_ter_auto_001ac7a0_0_001ae480.cpp -O2 -fno-tree-ter
+src/game/flags/O2_fno_tree_ter_auto_00681624_0_0068179c.cpp -O2 -fno-tree-ter
+src/game/flags/Os_auto_005ab244_0_005ac098.cpp -Os
