@@ -64,6 +64,9 @@ tools.
     `builtin_calls`' memset doesn't match them). Each void callee alone
     (up to four), then all. Restricted run on the 653 near-misses at 50%+
     that call a void callee.
+  - **`null_stores` per place (+7).** Each place alone as well as all at
+    once (fn_0044fb60 and its copies: only the global's zero as void*;
+    the same on `a0`'s word breaks the register allocation).
   - **fn_0001f324 by hand (+1, src/game/auto_0001f214.cpp):**
     param_homes (a1 and a2 by address) and the branch written as
     `if (a3) { f(a0, &a1, &a2); if (a1 == -1) return -1; }`.

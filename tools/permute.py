@@ -2818,16 +2818,25 @@ def null_stores(code):
     pointer type: `FIELD(void*, g, 0) = (void*)(a0); ... FIELD(u32, g, 0)
     = (u32)(0);` in the lift is one pointer variable set and cleared in the
     source, and GCC then schedules the epilogue as the original does
-    (fn_0044531c and its copies, with the stores reordered). [] if none."""
+    (fn_0044531c and its copies, with the stores reordered). Every such
+    place at once, then each alone (fn_0044fb60: only the global; the
+    same on its other place breaks the register allocation). [] if none."""
     zre = re.compile(r'FIELD\(u32, ([^;=]*?), (-?\d+)\) = \(u32\)\(0\);')
-    new = code
-    for m in set(zre.findall(code)):
-        b, d = m
+    places = []
+    for b, d in dict.fromkeys(zre.findall(code)):
         t = re.search(rf'FIELD\(((?:\w+ ?)\*+), {re.escape(b)}, {d}\)', code)
         if t:
-            new = new.replace(f'FIELD(u32, {b}, {d}) = (u32)(0);', f'FIELD({t.group(1)}, {b}, {d}) = ({t.group(1)})(0);')
-    return [new] if new != code else []
+            places.append((b, d, t.group(1)))
 
+    def apply(sel):
+        new = code
+        for b, d, t in sel:
+            new = new.replace(f'FIELD(u32, {b}, {d}) = (u32)(0);', f'FIELD({t}, {b}, {d}) = ({t})(0);')
+        return new
+    out = [apply(places)] if places else []
+    if len(places) > 1:
+        out += [apply([p]) for p in places]
+    return out
 
 def bool_stores(decls, code, calls):
     """[(decls, code, calls)] with the byte stores of a function (FIELD(u8,
