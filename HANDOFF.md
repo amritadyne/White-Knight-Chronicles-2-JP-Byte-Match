@@ -96,6 +96,12 @@ tools.
     (no use). A constant store after the k-th vtable store goes to the
     k-th class's inline constructor, declaring its field there
     (fn_00dd3070: `mid() { f_8 = 0; }`; +2).
+  - **`narrow_zero_tests` (permute.py, +12 on 66 targets; delta group
+    "ours xori, lacks cntlzw, rlwinm").** The lifter's 64-bit sign bit of
+    `(u8)x + -1` is GCC's own idiom for `(u8)x == 0`: written back as the
+    test, and `return (int)((T) == 0);` as `if (T) return 0; return 1;`.
+    As one expression combine knows T is 0 or 1 and gives `xori`; across
+    the branch it keeps the original's `cntlzw; srwi 5` (fn_004ab4ec).
   - Not solved: fn_0078d690 (a global table indexed by a short: the
     original adds the sign-extended index without the clrldi; typed
     arrays and subscripts don't remove it).

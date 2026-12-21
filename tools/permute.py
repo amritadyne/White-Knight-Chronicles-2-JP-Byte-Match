@@ -2815,6 +2815,46 @@ def valued_voids(code, calls):
 ABS_TEST_HEAD = '(u32)(__builtin_abs((int)('
 
 
+NARROW_SIGN = '(u32)((unsigned long long)(((long long)(int)'
+
+
+def narrow_zero_tests(code):
+    """GCC's own idiom for x == 0 of a u8 or u16 (addi -1; rldicl 1,63, the
+    lifter's 64-bit sign bit) written as the test again, and a return of
+    its negation as a branch: `if (x == 0) return 0; return 1;` keeps the
+    outer test a cntlzw (combine works per block; as one expression it
+    knows the value is 0 or 1 and gives xori, fn_004ab4ec)."""
+    out, text, k = [], code, 0
+    tail = ' + -1)) >> 63)'
+    while True:
+        i = text.find(NARROW_SIGN, k)
+        if i < 0:
+            break
+        a = i + len(NARROW_SIGN)
+        e = _balanced(text, a) if a < len(text) and text[a] == '(' else None
+        inner = text[a + 1:e - 1] if e else ''
+        if e is None or not re.match(r'\((u8|u16)\)', inner) or not text.startswith(tail, e):
+            k = a
+            continue
+        repl = f'(({inner}) == 0)'
+        text = text[:i] + repl + text[e + len(tail):]
+        k = i + len(repl)
+    if text == code:
+        return []
+    out.append(text)
+    lines = text.split('\n')
+    for n, l in enumerate(lines):
+        m = re.fullmatch(r'(\s*)return \(int\)\(\((.*) == 0\)\);', l)
+        z = m and m.group(2)
+        if z and z.startswith('((') and z.endswith(' == 0)') and _balanced(z, 0) == len(z) and \
+                re.match(r'\(\(\((u8|u16)\)', z):
+            lines[n] = f'{m.group(1)}if {z} return 0;\n{m.group(1)}return 1;'
+    branched = '\n'.join(lines)
+    if branched != text:
+        out.append(branched)
+    return out
+
+
 def abs_tests(code):
     """[code] with GCC's test of E == 0 through abs (abs(E) - 1 has its
     top bit set only for E == 0), as the lift writes it:
@@ -4873,6 +4913,10 @@ def only_forms(decls, code, calls, address):
     if 'valued_voids' in ONLY:
         for c in valued_voids(code, calls):
             forms += [(decls, x, c) for x in [code] + reorders(code)[:2]]
+    if 'narrow_zero_tests' in ONLY:
+        for v in narrow_zero_tests(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
+            forms += [(decls, v, c) for c in pure_stubs(calls)]
     if 'abs_tests' in ONLY:
         for v in abs_tests(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
@@ -5057,6 +5101,9 @@ def _forms(item):
         forms += [(decls, code, c)]
     # Tests of E == 0 through abs (abs_tests).
     for v in abs_tests(code):
+        forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
+    # x == 0 of a narrow value back from GCC's idiom (narrow_zero_tests).
+    for v in narrow_zero_tests(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
     # Narrow callee parameters declared u32 (wide_narrow_args).
     for v, c in wide_narrow_args(code, calls):
