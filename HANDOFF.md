@@ -34,6 +34,25 @@ tools.
   again; a cloud session starts without one, so restrict its permute
   with `WKC2_PERM_ADDRS`.
 
+<!-- moss-9 -->
+- Cloud session "Moss", 2026-12-21, ninth job (Warden: the 81.63% clone
+  cluster, then randperm). 27,569 -> 27,574 (+5), then merged with
+  Warden's full permute: **27,621**, nothing lost on either side. Eight
+  duplicate definitions in src/perm removed (six clone.py copies of
+  functions the full permute also matched, and two older permute
+  duplicates, fn_00280650 and fn_001ec9c0). randperm resumed to 4.5 h in
+  all on its 1,121 remaining near-misses: no new match (its one find,
+  fn_008fb478, clone.py had already).
+  - **clone.py, frame size.** The 81.63% cluster (00d8db1c, 00e9e640,
+    00f24db8, 00f25074, 00f459ec; template fn_00c928a4 of
+    hkReferencedObject_5) has the template's exact code with a 16-byte
+    bigger stack frame (`stdu r1,-192` against `-176`). The loose pass
+    now also tries the local struct `l` with `u32 pad_frame[d/4];` at its
+    end when the frames differ by d: +5. Note for trying such files by
+    hand: `try.py` on build/try/ uses the default flags, not the Havok
+    units' `-fno-strict-aliasing` (pass `-O2 -fno-strict-aliasing`);
+    without it the padded form stops at 89.80% (stores scheduled into
+    the epilogue), which looks like a wrong form but is not.
 <!-- moss-8 -->
 - Cloud session "Moss", 2026-12-21, eighth job (Warden: template groups
   among randperm's matches). 27,529 -> **27,569** (+40 in five pushes, nothing lost at any step):
