@@ -2849,6 +2849,12 @@ def narrow_zero_tests(code):
         if z and z.startswith('((') and z.endswith(' == 0)') and _balanced(z, 0) == len(z) and \
                 re.match(r'\(\(\((u8|u16)\)', z):
             lines[n] = f'{m.group(1)}if {z} return 0;\n{m.group(1)}return 1;'
+            continue
+        m = re.fullmatch(r'(\s*)(\w+) = \(int\)\(\((.*) == 0\)\);', l)
+        z = m and m.group(3)
+        if z and z.startswith('((') and z.endswith(' == 0)') and _balanced(z, 0) == len(z) and \
+                re.match(r'\(\(\((u8|u16)\)', z):
+            lines[n] = f'{m.group(1)}{m.group(2)} = 1;\n{m.group(1)}if {z} {m.group(2)} = 0;'   # fn_006f9ff0
     branched = '\n'.join(lines)
     if branched != text:
         out.append(branched)

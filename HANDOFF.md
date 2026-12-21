@@ -102,6 +102,8 @@ tools.
     test, and `return (int)((T) == 0);` as `if (T) return 0; return 1;`.
     As one expression combine knows T is 0 or 1 and gives `xori`; across
     the branch it keeps the original's `cntlzw; srwi 5` (fn_004ab4ec).
+    An assignment `v = (int)((T) == 0);` likewise as `v = 1; if (T) v = 0;`
+    (fn_006f9ff0; +6 more).
   - Not solved: fn_0078d690 (a global table indexed by a short: the
     original adds the sign-extended index without the clrldi; typed
     arrays and subscripts don't remove it).
