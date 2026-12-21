@@ -43,6 +43,10 @@ tools.
   duplicates, fn_00280650 and fn_001ec9c0). randperm resumed to 4.5 h in
   all on its 1,121 remaining near-misses: no new match (its one find,
   fn_008fb478, clone.py had already).
+  Then a fresh unpruned check here and a fresh randperm (1.5 h, 4
+  workers, 1,110 near-misses at 60%+ after the full permute): +1
+  (fn_000ea5f0), **27,622**. The near-misses left after the full permute
+  are hard for randperm: 1 match in 263 rounds.
   - **clone.py, frame size.** The 81.63% cluster (00d8db1c, 00e9e640,
     00f24db8, 00f25074, 00f459ec; template fn_00c928a4 of
     hkReferencedObject_5) has the template's exact code with a 16-byte
