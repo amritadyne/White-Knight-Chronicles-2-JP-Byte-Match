@@ -149,6 +149,11 @@ tools.
     `x = clear(x) | ((v << S) & M)` as a bit field store `((bf*)&x)->b = v`
     (fn_0013cd14). Careful: permute.py already has a `member_arrays(code)`
     (records in member arrays); a second def of that name shadows it.
+    bitfield_inserts also writes `x | M` / `x & ~M` (M contiguous) as the
+    field set to all ones / 0: +1 on 77 more (fn_0043f394; fn_005ac690's
+    lwzu goes, 88%, its prologue order stays).
+  - Dead end: unsigned_args for `void*` parameters too (u32 instead):
+    14,561 variants on 2,597 near-misses, 0 match. Not kept.
   - Not solved: the 32-byte two-vtable constructors with no member
     stores (16 functions, delta group "lacks lwz, rldicl, stw", e.g.
     fn_00f45ac0: the first vtable through the clrldi copy). An empty inline
