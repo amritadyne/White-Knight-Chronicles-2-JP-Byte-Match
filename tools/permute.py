@@ -2617,6 +2617,26 @@ def _args_at(text, open_paren):
     return None
 
 
+SHIFT_MUL = re.compile(r'\(int\)\(\(int\)\(\(u32\)\((?P<e>.+?)\) << (?P<a>\d+)\) (?P<op>[-+]) '
+                       r'\(int\)\(\(u32\)\((?P=e)\) << (?P<b>\d+)\)\)')
+
+
+def shift_mults(code):
+    """[code] with a multiply the lifter wrote as two shifts of one value,
+    `(int)((int)((u32)(E) << 3) - (int)((u32)(E) << 1))`, written as the
+    multiply `(int)((u32)(E) * 6)`: GCC expands it to the same shifts but
+    allocates the value's register as the original (fn_008c5128, an
+    array of 6-byte records). [] if there is none."""
+    def rep(m):
+        e = m.group('e')
+        if e.count('(') != e.count(')'):
+            return m.group(0)
+        a, b = 1 << int(m.group('a')), 1 << int(m.group('b'))
+        return f'(int)((u32)({e}) * {a - b if m.group("op") == "-" else a + b})'
+    new = SHIFT_MUL.sub(rep, code)
+    return [new] if new != code else []
+
+
 def null_stores(code):
     """[code] with a zero stored as u32 to a place the function also
     reaches as a pointer (FIELD(void*, B, D) elsewhere) stored as that
@@ -4550,6 +4570,10 @@ def only_forms(decls, code, calls, address):
     if 'member_bases' in ONLY:
         for extra, v in member_bases(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    if 'shift_mults' in ONLY:
+        for v in shift_mults(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
+            forms += [(decls, v, c) for c in pure_stubs(calls)]
     if 'null_stores' in ONLY:
         for v in null_stores(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:8] + flips(v)[:4]]
@@ -4703,6 +4727,9 @@ def _forms(item):
     # taken first (member_bases), lifted and in offset order.
     for extra, v in member_bases(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # Multiplies the lift wrote as two shifts (shift_mults).
+    for v in shift_mults(code):
+        forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
     # Zeros stored as the pointer type the place has elsewhere (null_stores).
     for v in null_stores(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]

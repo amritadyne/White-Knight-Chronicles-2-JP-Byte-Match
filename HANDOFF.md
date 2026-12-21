@@ -93,6 +93,13 @@ tools.
     a place the function also stores a pointer to (`FIELD(void*, g, 0) =
     a0; ... FIELD(u32, g, 0) = 0;`) stored as that pointer type, with the
     stores reordered (fn_0044531c and four copies).
+  - **`shift_mults` (permute.py, +56).** The lifter writes a multiply by
+    a constant GCC expanded to two shifts as those shifts,
+    `(int)((u32)(E) << 3) - (int)((u32)(E) << 1)`; written as `E * 6`
+    GCC emits the same shifts but allocates E's register as the original
+    (fn_008c5128, 6-byte records; fn_001aa390, 48). A lifter fix would
+    be the better home (the lift has 6,193 such pairs, most in functions
+    that match either way): worth trying with the full cycle.
   - Looked at, not solved: fn_00d9e3f8 and fn_00d88cec (hkClass static
     constructors, 96%): the two stack arguments' registers r29/r11 are
     swapped; argument types, temporaries and the order of the store
