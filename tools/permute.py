@@ -2855,6 +2855,41 @@ def abs_tests(code):
     return outs
 
 
+def wide_narrow_args(code, calls):
+    """[(code, calls)] with a callee's u16 or u8 parameter declared u32 and
+    each call's argument there cast to u32 instead: the lift types the
+    parameter from the narrowest argument it saw, but where one call
+    passes a wider value (a product of two u16 members) the original
+    zero-extends it from 32 bits (fn_00836fac: clrldi 32 where ours has
+    clrldi 48). One variant per such parameter, at most six."""
+    names = {callee_name(k, v[2]): k for k, v in calls.items()}
+    out = []
+    for name, key in names.items():
+        rtype, types, local = calls[key]
+        for i, t in enumerate(types):
+            if t not in ('u16', 'u8') or len(out) >= 6:
+                continue
+            new, pos = code, 0
+            while True:
+                m = re.compile(rf'\b{re.escape(name)}\(').search(new, pos)
+                if not m:
+                    break
+                args = _args_at(new, m.end() - 1)
+                pos = m.end()
+                if not args or len(args) <= i:
+                    continue
+                s, e = args[i]
+                a = new[s:e].strip()
+                lead = new[s:e][:len(new[s:e]) - len(new[s:e].lstrip())]
+                a2 = f'(u32){a[len(t) + 2:]}' if a.startswith(f'({t})') else f'(u32)({a})'
+                new = new[:s] + lead + a2 + new[e:]
+            c2, nt = dict(calls), list(types)
+            nt[i] = 'u32'
+            c2[key] = (rtype, type(types)(nt), local)
+            out.append((new, c2))
+    return out
+
+
 def null_stores(code):
     """[code] with a zero stored as u32 to a place the function also
     reaches as a pointer (FIELD(void*, B, D) elsewhere) stored as that
@@ -4824,6 +4859,9 @@ def only_forms(decls, code, calls, address):
         for v in abs_tests(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
             forms += [(decls, v, c) for c in pure_stubs(calls)]
+    if 'wide_narrow_args' in ONLY:
+        for v, c in wide_narrow_args(code, calls):
+            forms += [(decls, x, c) for x in [v] + reorders(v)[:2]]
     if 'null_stores' in ONLY:
         for v in null_stores(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:8] + flips(v)[:4]]
@@ -4998,6 +5036,9 @@ def _forms(item):
     # Tests of E == 0 through abs (abs_tests).
     for v in abs_tests(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
+    # Narrow callee parameters declared u32 (wide_narrow_args).
+    for v, c in wide_narrow_args(code, calls):
+        forms += [(decls, v, c)]
     # Zeros stored as the pointer type the place has elsewhere (null_stores).
     for v in null_stores(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]

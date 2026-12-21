@@ -73,6 +73,14 @@ tools.
     -2 : 0`; the `== 0` orientation compiles differently, both are
     tried), and `(u32)(abs(E) + -1) >> 31` as `E == 0`. abs_selects
     reads only the `-abs` form.
+  - **`wide_narrow_args` (permute.py, +4).** A callee's u16 or u8
+    parameter declared u32, each call's argument cast to u32: the lift
+    types the parameter from its narrowest argument, but where a call
+    passes a wider value the original zero-extends from 32 bits
+    (fn_00836fac: a product of two u16 members, clrldi 32 for ours' 48).
+  - Not solved: fn_0078d690 (a global table indexed by a short: the
+    original adds the sign-extended index without the clrldi; typed
+    arrays and subscripts don't remove it).
   - **fn_0001f324 by hand (+1, src/game/auto_0001f214.cpp):**
     param_homes (a1 and a2 by address) and the branch written as
     `if (a3) { f(a0, &a1, &a2); if (a1 == -1) return -1; }`.
