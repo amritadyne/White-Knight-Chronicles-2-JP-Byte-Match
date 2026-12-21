@@ -25,6 +25,11 @@ tools.
 
 ## Current state
 
+- **28,075 match** (2026-12-21 night, Moss's job 11 on top of main's
+  28,045): classgen chain constructors (+28), permute forms minus_consts,
+  narrow_zero_tests, narrow_nonzero_tests, byval_returns (+30 since the
+  merge), all measured with restricted runs; nothing lost. See the moss-11
+  entry. A full permute would also run the new forms on every near-miss.
 - **28,045 match** (2026-12-21 evening, merged with Moss at 27,986). Warden on
   the PC, 27,995 before that merge: Moss's 27,935 main
   merged with a 16-set flag permute (+12: 8 GeoNet menus need
