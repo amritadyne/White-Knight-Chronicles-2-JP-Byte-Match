@@ -489,6 +489,23 @@ def element_addresses(code):
 
 
 def member_arrays(code):
+    """[(new declarations, code)] for each split of the constant offset (see
+    _member_arrays): the member at 0 in its record, and at 4..32 bytes in
+    with the pad that much shorter. Which split GCC turns into the
+    original's addi and displacement depends on the pad's value, not only
+    the sum (fn_005713d4: offset 29940 in 464-byte records matches with
+    the member 8, 12 or 24 bytes in, not 0, 4, 16 or 20)."""
+    out, seen = [], set()
+    for split in (0, 4, 8, 12, 16, 20, 24, 28, 32):
+        for extra, v in _member_arrays(code, split):
+            key = '\n'.join(extra) + v
+            if key not in seen:
+                seen.add(key)
+                out.append((extra, v))
+    return out
+
+
+def _member_arrays(code, split=0):
     """[(new declarations, code)]: a member of a record in an array inside an
     object, FIELD(T, (int)(B) + (int)(S + C), D) with S an index scaled by
     the record size k, written as a subscript of a member array at C + D,
@@ -536,9 +553,13 @@ def member_arrays(code):
             continue
         index, stride = scaled
         name = f'marr_{address}_{len(decls)}'
-        rest = f' char rest[{stride - size}];' if stride > size else ''
-        decls.append(f'struct {name} {{ char pad[{off}]; struct {{ {m.group(1)} v;{rest} }} arr[1]; }};'
-                     if off else f'struct {name} {{ struct {{ {m.group(1)} v;{rest} }} arr[1]; }};')
+        sp = split if split and split <= off and split + size <= stride and split % size == 0 else 0
+        if split and not sp:
+            return []
+        rest = f' char rest[{stride - size - sp}];' if stride > size + sp else ''
+        lead = f' char x_[{sp}];' if sp else ''
+        decls.append(f'struct {name} {{ char pad[{off - sp}]; struct {{{lead} {m.group(1)} v;{rest} }} arr[1]; }};'
+                     if off - sp else f'struct {name} {{ struct {{{lead} {m.group(1)} v;{rest} }} arr[1]; }};')
         if re.fullmatch(r'a\d+', base):
             params.add(base)
         new = f'((({name}*)({base}))->arr[{index}].v)'
