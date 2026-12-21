@@ -133,6 +133,11 @@ tools.
     pairs in one function (fn_00032cc0) put the temporary at a 4-aligned
     slot (`lwz` pairs for the `ld`); aligned(8) or a packed u64 don't fix
     it.
+  - **`unsigned_args` (permute.py, +4 on 358 near-misses at 50%+; delta
+    group "ours extra extsw").** A callee's int parameter declared u32,
+    each argument there cast to u32: a u32 member passed where the lift
+    typed the parameter int from the constants in other calls gets an
+    extsw the original doesn't have (fn_0078c250: fn_0004dfc8's third).
   - Not solved: the 32-byte two-vtable constructors with no member
     stores (16 functions, delta group "lacks lwz, rldicl, stw", e.g.
     fn_00f45ac0: the first vtable through the clrldi copy). An empty inline
