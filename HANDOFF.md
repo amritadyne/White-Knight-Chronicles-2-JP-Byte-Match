@@ -133,6 +133,15 @@ tools.
     pairs in one function (fn_00032cc0) put the temporary at a 4-aligned
     slot (`lwz` pairs for the `ld`); aligned(8) or a packed u64 don't fix
     it.
+  - Not solved: the 32-byte two-vtable constructors with no member
+    stores (16 functions, delta group "lacks lwz, rldicl, stw", e.g.
+    fn_00f45ac0: the first vtable through the clrldi copy). An empty inline
+    root constructor loses the first store, even with `asm volatile("")`
+    or a `"memory"` clobber in it, with a virtual destructor, or with an
+    implicit middle class. fn_000358f8 (a table of 188-byte elements at
+    g + 0x31cc4: the original adds the extsw'd product to g + 0x30000 and
+    keeps 7364 as the displacement): typed subscripts and nested structs
+    fold the constant into the index (33-43%).
   - Not solved: fn_0078d690 (a global table indexed by a short: the
     original adds the sign-extended index without the clrldi; typed
     arrays and subscripts don't remove it).
