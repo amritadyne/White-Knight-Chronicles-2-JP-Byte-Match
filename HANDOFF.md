@@ -25,7 +25,15 @@ tools.
 
 ## Current state
 
-- **27,621 match** (2026-12-21). Warden ran the full `permute_all.sh` on the
+- **27,900 match** (2026-12-21, Moss's job 10: new permute forms
+  pure_stubs, bool_stores, null_stores, shift_mults, param_homes,
+  bool_params, offset_fields, modulos and wider member_arrays and
+  local_pads, each measured with a restricted run; see the moss-10
+  entry). The maintainer's PC was running the full permute on 57cc739
+  (27,865) at the same time; forms added after it (param_homes,
+  bool_params, offset_fields, modulos, the wider local_pads and the
+  lifter's shift_mults) want a full permute next.
+- 27,621 match (2026-12-21, earlier). Warden ran the full `permute_all.sh` on the
   maintainer's PC (16 threads, 3 h 22 min, `perm_tried.txt` reset after
   Moss's TLS and loop-alignment checker changes): 27,549 -> 27,597 (+48),
   nothing lost. Merged with main (Moss's clone.py, 27,574): union 27,621,
@@ -36,7 +44,10 @@ tools.
 
 <!-- moss-10 -->
 - Cloud session "Moss", 2026-12-21, tenth job (Warden: all-day queue).
-  27,622 -> **NUMBERS10** (nothing lost at any step).
+  27,622 -> **27,900** (+278; nothing lost at any step; every form
+  measured with a restricted run, `WKC2_PERM_ONLY` and from 17:00
+  `WKC2_PERM_ADDRS`, so the PC's full permute will find combinations
+  with the other forms these runs did not try).
   - **Member arrays: where the member sits in its record (permute.py
     `member_arrays`, +39).** The clone.py batch diff showed the failing
     loose-pass targets were the lifter's `FIELD(T, B + (i*E + C), D)`
@@ -117,10 +128,25 @@ tools.
     read through a record at V + K, `((ofs*)((char*)V + K))->v`: GCC
     folds K + D into one displacement for the FIELD form but adds K
     first through the record (fn_0002d404: addi -16; lwz 8, a block
-    header).
+    header). Then any base, `FIELD(T, E + K, D)` with E an expression
+    (fn_009a010c: a member's pointer + 36, lhz 6): with the `shift_mults`
+    change below, +13. The record names carry the function's address
+    (`ofs_<a>_<D>_<T>`): two functions in one src/perm file made the
+    first names collide.
+  - **`shift_mults` also under a `(u32)` cast** (fn_001439a4: `a1 * 56`).
+    tools/lift.py makes the plain `(int)` case itself now (`lift()`,
+    WKC2_SHIFT_MULTS=0 turns it off; neutral alone, the same 27,865
+    matches), not yet the `(u32)` one.
   - **`modulos` (permute.py, +1).** A remainder the lift wrote as
     `X - X / Y * Y` written `X % Y` (fn_00a79b54: the mullw operands'
     order). Only 10 near-misses have the shape.
+  - Next leads: fn_0001f324 (param_homes plus reshaped branches);
+    fn_00c2a9b4 (`rldicl 1,63` is a 64-bit `>> 63` the lifter writes as
+    a 32-bit `>> 31`: `(long long)(a1 ^ 1) - 1` matches); fn_005b06e4
+    (sibling call, r31 saved but unused, epilogue order); the cross-TOC
+    `li` before stdu group (fn_005c6e08, six). `build/survey2.py`-style
+    surveys of same-length near-misses by opcode pair were the best
+    finder today: rerun one after the PC's full permute.
   - Looked at, not solved: fn_00d9e3f8 and fn_00d88cec (hkClass static
     constructors, 96%): the two stack arguments' registers r29/r11 are
     swapped; argument types, temporaries and the order of the store

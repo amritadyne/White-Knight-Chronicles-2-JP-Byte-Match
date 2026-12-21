@@ -2617,7 +2617,7 @@ def _args_at(text, open_paren):
     return None
 
 
-SHIFT_MUL = re.compile(r'\(int\)\(\(int\)\(\(u32\)\((?P<e>.+?)\) << (?P<a>\d+)\) (?P<op>[-+]) '
+SHIFT_MUL = re.compile(r'\((?P<t>int|u32)\)\(\(int\)\(\(u32\)\((?P<e>.+?)\) << (?P<a>\d+)\) (?P<op>[-+]) '
                        r'\(int\)\(\(u32\)\((?P=e)\) << (?P<b>\d+)\)\)')
 
 
@@ -2632,7 +2632,7 @@ def shift_mults(code):
         if e.count('(') != e.count(')'):
             return m.group(0)
         a, b = 1 << int(m.group('a')), 1 << int(m.group('b'))
-        return f'(int)((u32)({e}) * {a - b if m.group("op") == "-" else a + b})'
+        return f'({m.group("t")})((u32)({e}) * {a - b if m.group("op") == "-" else a + b})'
     new = SHIFT_MUL.sub(rep, code)
     return [new] if new != code else []
 
@@ -2716,26 +2716,63 @@ def param_homes(decls, code, address, frame=None):
     return [(d2, new)] if new != code else []
 
 
-OFFSET_FIELD = re.compile(r'FIELD\((\w+\*?), \(char\*\)(\w+) \+ (-?\d+), ([1-9]\d*)\)')
+def _top_split(s):
+    """s split at its top-level commas."""
+    parts, depth, start = [], 0, 0
+    for i, c in enumerate(s):
+        if c == '(':
+            depth += 1
+        elif c == ')':
+            depth -= 1
+        elif c == ',' and depth == 0:
+            parts.append(s[start:i].strip())
+            start = i + 1
+    return parts + [s[start:].strip()]
 
 
 def offset_fields(code):
-    """[(new declarations, code)]: FIELD(T, (char*)V + K, D), a field at D
-    in a record at a constant K from a pointer, read as a member of that
-    record, ((ofs*)((char*)V + K))->v. GCC folds K + D into one
-    displacement for the FIELD form; through the record it adds K first
-    (fn_0002d404: addi -16, then lwz 8, a header before a block). [] if
-    there is none."""
-    decls, seen = [], set()
-
-    def rep(m):
-        t, v, k, d = m.groups()
-        name = f'ofs_{d}_{re.sub(r"\W", "p", t)}'
+    """[(new declarations, code)]: FIELD(T, B + K, D), a field at D in a
+    record at a constant K from a base B (a variable or any expression),
+    read as a member of that record, ((ofs*)((char*)(B) + K))->v. GCC folds
+    K + D into one displacement for the FIELD form; through the record it
+    adds K first (fn_0002d404: addi -16, then lwz 8, a header before a
+    block; fn_009a010c: a member's pointer + 36, then lhz 6). [] if there
+    is none."""
+    decls, seen, out, i = [], set(), [], 0
+    fa = re.search(r'\bfn_([0-9a-f]{8})\(', code.split('\n', 1)[0])
+    tag = fa.group(1) if fa else 'x'                     # names unique in a src/perm file
+    while True:
+        j = code.find('FIELD(', i)
+        if j < 0:
+            out.append(code[i:])
+            break
+        k = j + 5
+        depth, e = 0, None
+        for n in range(k, len(code)):
+            if code[n] == '(':
+                depth += 1
+            elif code[n] == ')':
+                depth -= 1
+                if depth == 0:
+                    e = n
+                    break
+        args = _top_split(code[k + 1:e]) if e else []
+        m = re.fullmatch(r'(.+) \+ (-?\d+)', args[1]) if len(args) == 3 else None
+        if not m or not re.fullmatch(r'[1-9]\d*', args[2]) or m.group(1).count('(') != m.group(1).count(')') \
+                or not re.fullmatch(r'\w+\*?', args[0]):
+            out.append(code[i:j + 6])
+            i = j + 6
+            continue
+        t, d = args[0], args[2]
+        base = m.group(1)
+        base = base[7:] if base.startswith('(char*)') and re.fullmatch(r'\w+', base[7:]) else base
+        name = f'ofs_{tag}_{d}_{re.sub(r"\W", "p", t)}'
         if name not in seen:
             seen.add(name)
             decls.append(f'struct {name} {{\n    char pad_0[{d}];\n    {t} v;\n}};')
-        return f'(({name}*)((char*){v} + {k}))->v'
-    new = OFFSET_FIELD.sub(rep, code)
+        out.append(code[i:j] + f'(({name}*)((char*)({base}) + {m.group(2)}))->v')
+        i = e + 1
+    new = ''.join(out)
     return [(decls, new)] if new != code else []
 
 
