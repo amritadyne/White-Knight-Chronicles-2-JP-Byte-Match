@@ -73,7 +73,26 @@ tools.
     -fno-tree-pre -fno-tree-dominator-opts, fn_0056ffb0 with -Os
     -fno-tree-dce), installed in src/game/flags/. +2. Don't sweep more
     pairs.
-  - Looked at, not solved: delta group 3 ("lacks addi", 22), e.g.
+  - **`pure_stubs` (permute.py, +101).** A same-length survey of the
+    near-misses (only the opcodes differ) showed groups whose prologue
+    or epilogue is scheduled differently around a call to a function of
+    the same file (fn_0047092c: `mr r29,r3` after `std r28` in the
+    original; fn_001a1158: `li r9,0` before `mr r30,r3`). The stub
+    declared `__attribute__((pure))` matches: the original's compiler
+    must have found the real callee had no side effects GCC cares about
+    there. Non-void stubs only (a pure void call is deleted). Lifting
+    every stub pure instead loses 1,080 lift matches: keep it a form.
+    With float_returns (fn_00432a24: also a tail call returning its
+    result) and flips: +5 more.
+  - **`bool_stores` (permute.py, +16).** Byte stores of 0/1 written as bool
+    (`FIELD(bool, ...)`, or a `u8` member made `bool`): bool is not a
+    character type, so GCC may move the epilogue's loads above the store
+    as the original does (fn_004e1254). A stored call result also gets
+    the callee returning bool (fn_00073430).
+  - Looked at, not solved: fn_00d9e3f8 and fn_00d88cec (hkClass static
+    constructors, 96%): the two stack arguments' registers r29/r11 are
+    swapped; argument types, temporaries and the order of the store
+    before the call don't change it. delta group 3 ("lacks addi", 22), e.g.
     fn_000e4930: `&g.f_8` passed to a call is a TOC entry for g+8 in ours
     and g's own entry plus `addi 8` in the original; defining g in the
     file (permute's defined_globals) gives 94.87% but keeps the TOC+8

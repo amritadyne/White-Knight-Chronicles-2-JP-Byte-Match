@@ -2617,6 +2617,40 @@ def _args_at(text, open_paren):
     return None
 
 
+def bool_stores(decls, code, calls):
+    """[(decls, code, calls)] with the byte stores of a function (FIELD(u8,
+    ...) = (u8)(...) and u8 members assigned) made bool stores. bool is
+    not a character type, so GCC may move the epilogue's loads above the
+    store, as the original does (fn_004e1254 and four like it). A stored
+    variable that holds a call's result also gets the callee returning
+    bool (fn_00073430 and three like it), as a second variant."""
+    fre = re.compile(r'FIELD\(u8, ([^;=]*?), (-?\d+)\) = \(u8\)')
+    mre = re.compile(r'(->|\.)(f_[0-9a-f]+) = \(u8\)')
+    members = set(m.group(2) for m in mre.finditer(code))
+    members = {m for m in members if any(re.search(rf'^    u8 {m};$', d, re.M) for d in decls)}
+    if not fre.search(code) and not members:
+        return []
+    c2 = fre.sub(lambda m: f'FIELD(bool, {m.group(1)}, {m.group(2)}) = (bool)', code)
+    d2 = list(decls)
+    for m in members:
+        c2 = re.sub(rf'(->|\.)({m}) = \(u8\)', r'\1\2 = (bool)', c2)
+        d2 = [re.sub(rf'^    u8 {m};$', f'    bool {m};', d, flags=re.M) for d in d2]
+    out = [(d2, c2, calls)]
+    # (bool)(tN) of a call's result: the callee returns bool
+    names = {callee_name(k, v[2]): k for k, v in calls.items()}
+    c3, new = c2, dict(calls)
+    for t in set(re.findall(r'= \(bool\)\((t\d+)\);', c2)):
+        a = re.search(rf'^    {t} = ((?:fn|stub)_[0-9a-f]{{8}}(?:_\d+)?)\(', c2, re.M)
+        if not a or a.group(1) not in names or new[names[a.group(1)]][0] == 'void':
+            continue
+        k = names[a.group(1)]
+        new[k] = ('bool',) + tuple(new[k][1:])
+        c3 = re.sub(rf'^    \w[\w ]*\*? {t};$', f'    bool {t};', c3, count=1, flags=re.M)
+    if new != calls:
+        out.append((d2, c3, new))
+    return out
+
+
 def pure_stubs(calls):
     """[calls] with the callees in the same file that return a value
     declared pure (all of them, then each alone if there are several).
@@ -4499,6 +4533,10 @@ def only_forms(decls, code, calls, address):
     if 'member_bases' in ONLY:
         for extra, v in member_bases(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    if 'bool_stores' in ONLY:
+        for d2, v, c in bool_stores(decls, code, calls):
+            forms += [(d2, x, c) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
+            forms += [(d2, v, c2) for c2 in pure_stubs(c)]
     if 'pure_stubs' in ONLY:
         for c in pure_stubs(calls):
             forms += [(decls, x, c) for x in [code] + reorders(code)[:4] + flips(code)[:4]]
@@ -4645,6 +4683,9 @@ def _forms(item):
     # taken first (member_bases), lifted and in offset order.
     for extra, v in member_bases(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # Byte stores as bool stores (bool_stores).
+    for d2, v, c in bool_stores(decls, code, calls):
+        forms += [(d2, x, c) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
     # Callees in the same file declared pure (pure_stubs).
     for c in pure_stubs(calls):
         forms += [(decls, x, c) for x in [code] + reorders(code)[:2] + flips(code)[:2]]
