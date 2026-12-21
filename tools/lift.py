@@ -4976,7 +4976,10 @@ def file_text(header, callees, keep):
             body = (f'{rtype} r; __asm__ volatile ("" : "=r"(r){" : " + uses if types else ""}); return r;')
         if guarded:                       # may throw: the guard's cleanup stays (see Lifter.render)
             body = 'wkc2_may_throw(); ' + body
-        text.append(f'static {rtype} __attribute__((noinline)) {callee_name(target, True)}({params}) {{ {body} }}')
+        # local 'pure' (permute.pure_stubs): GCC then schedules the caller's
+        # prologue as the original's (fn_0047092c).
+        attr = 'noinline,pure' if local == 'pure' else 'noinline'
+        text.append(f'static {rtype} __attribute__(({attr})) {callee_name(target, True)}({params}) {{ {body} }}')
     text.append('')
     for address, decls, code in keep:
         text += decls + [code, '']

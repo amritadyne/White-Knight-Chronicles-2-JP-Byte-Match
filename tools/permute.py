@@ -2617,6 +2617,26 @@ def _args_at(text, open_paren):
     return None
 
 
+def pure_stubs(calls):
+    """[calls] with the callees in the same file that return a value
+    declared pure (all of them, then each alone if there are several).
+    GCC then moves the copy of a parameter kept across the call after the
+    prologue's register saves, as the original does (fn_0047092c and ten
+    others: mr r29,r3 after std r28; a callee the original's compiler
+    found pure itself)."""
+    keys = [t for t, (rtype, _, local) in calls.items() if local and local != 'pure' and rtype != 'void']
+    if not keys:
+        return []
+    out = []
+    for sub in [keys] + ([[k] for k in keys] if len(keys) > 1 else []):
+        new = dict(calls)
+        for k in sub:
+            r, t, _ = new[k]
+            new[k] = (r, t, 'pure')
+        out.append(new)
+    return out
+
+
 def local_pads(decls, code, address):
     """[(decls, code)] with the local l (char l[N], or struct unk_<a>_l)
     8 to 32 bytes bigger: the original's frame is bigger than ours for the
@@ -4479,6 +4499,9 @@ def only_forms(decls, code, calls, address):
     if 'member_bases' in ONLY:
         for extra, v in member_bases(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    if 'pure_stubs' in ONLY:
+        for c in pure_stubs(calls):
+            forms += [(decls, x, c) for x in [code] + reorders(code)[:4]]
     if 'local_pads' in ONLY:
         for d2, v in local_pads(decls, code, address):
             forms += [(d2, x, calls) for x in [v] + reorders(v)[:4]]
@@ -4620,6 +4643,9 @@ def _forms(item):
     # taken first (member_bases), lifted and in offset order.
     for extra, v in member_bases(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # Callees in the same file declared pure (pure_stubs).
+    for c in pure_stubs(calls):
+        forms += [(decls, x, c) for x in [code] + reorders(code)[:2]]
     # The local l bigger, for a bigger frame (local_pads).
     for d2, v in local_pads(decls, code, address):
         forms += [(d2, x, calls) for x in [v] + reorders(v)[:2]]
