@@ -2812,6 +2812,49 @@ def valued_voids(code, calls):
     return out
 
 
+ABS_TEST_HEAD = '(u32)(__builtin_abs((int)('
+
+
+def abs_tests(code):
+    """[code] with GCC's test of E == 0 through abs (abs(E) - 1 has its
+    top bit set only for E == 0), as the lift writes it:
+    `((u32)(__builtin_abs((int)(E)) + -1) >> 31)` as `(E) == 0`, and
+    `((((u32)(__builtin_abs((int)(E)) + -1) >> S) & M) + C)` with M the
+    shifted top bit as a conditional, `(E) != 0 ? C : C + M` and
+    `(E) == 0 ? C + M : C` (fn_000ebe44: `t2 != 0 ? -2 : 0`; the
+    other orientation gives other code). abs_selects reads the -abs form.
+    [] if there is none."""
+    outs = []
+    for orient in (0, 1):
+        out, i = code, 0
+        while True:
+            k = out.find(ABS_TEST_HEAD, i)
+            if k < 0:
+                break
+            i = k + 1
+            es = k + len(ABS_TEST_HEAD) - 1
+            ee = _balanced(out, es)
+            if ee is None:
+                continue
+            e = out[es:ee]
+            m = re.match(r'\) \+ -1\) >> (\d+)\) & (0x[0-9a-f]+|\d+)\) \+ (-?\d+)', out[ee:])
+            # the select's two grouping parentheses come just before the head
+            if m and out[k - 2:k] == '((':
+                s, mask, c = int(m.group(1)), int(m.group(2), 0), int(m.group(3))
+                if mask != 1 << (31 - s):
+                    continue
+                new = f'(({e}) != 0 ? {c} : {c + mask})' if orient == 0 else f'(({e}) == 0 ? {c + mask} : {c})'
+                out = out[:k - 2] + new + out[ee + m.end():]
+                continue
+            m = re.match(r'\) \+ -1\) >> 31\)', out[ee:])
+            if m and out[k - 1:k] == '(':
+                new = f'(({e}) == 0)' if orient == 0 else f'!({e})'
+                out = out[:k - 1] + new + out[ee + m.end():]
+        if out != code and out not in outs:
+            outs.append(out)
+    return outs
+
+
 def null_stores(code):
     """[code] with a zero stored as u32 to a place the function also
     reaches as a pointer (FIELD(void*, B, D) elsewhere) stored as that
@@ -4777,6 +4820,10 @@ def only_forms(decls, code, calls, address):
     if 'valued_voids' in ONLY:
         for c in valued_voids(code, calls):
             forms += [(decls, x, c) for x in [code] + reorders(code)[:2]]
+    if 'abs_tests' in ONLY:
+        for v in abs_tests(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
+            forms += [(decls, v, c) for c in pure_stubs(calls)]
     if 'null_stores' in ONLY:
         for v in null_stores(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:8] + flips(v)[:4]]
@@ -4948,6 +4995,9 @@ def _forms(item):
     # Void callees declared with a value (valued_voids).
     for c in valued_voids(code, calls):
         forms += [(decls, code, c)]
+    # Tests of E == 0 through abs (abs_tests).
+    for v in abs_tests(code):
+        forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
     # Zeros stored as the pointer type the place has elsewhere (null_stores).
     for v in null_stores(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]

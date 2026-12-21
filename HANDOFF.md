@@ -67,6 +67,12 @@ tools.
   - **`null_stores` per place (+7).** Each place alone as well as all at
     once (fn_0044fb60 and its copies: only the global's zero as void*;
     the same on `a0`'s word breaks the register allocation).
+  - **`abs_tests` (permute.py, +3).** GCC's E == 0 test through abs as
+    the lift writes it, `(((u32)(abs(E) + -1) >> S) & M) + C` (M the
+    shifted top bit), as `E != 0 ? C : C + M` (fn_000ebe44: `t2 != 0 ?
+    -2 : 0`; the `== 0` orientation compiles differently, both are
+    tried), and `(u32)(abs(E) + -1) >> 31` as `E == 0`. abs_selects
+    reads only the `-abs` form.
   - **fn_0001f324 by hand (+1, src/game/auto_0001f214.cpp):**
     param_homes (a1 and a2 by address) and the branch written as
     `if (a3) { f(a0, &a1, &a2); if (a1 == -1) return -1; }`.
