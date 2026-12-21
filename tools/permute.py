@@ -490,19 +490,49 @@ def element_addresses(code):
 
 def member_arrays(code):
     """[(new declarations, code)] for each split of the constant offset (see
-    _member_arrays): the member at 0 in its record, and at 4..32 bytes in
-    with the pad that much shorter. Which split GCC turns into the
-    original's addi and displacement depends on the pad's value, not only
-    the sum (fn_005713d4: offset 29940 in 464-byte records matches with
-    the member 8, 12 or 24 bytes in, not 0, 4, 16 or 20)."""
+    _member_arrays): the member at 0 in its record, and at every multiple
+    of its size up to 32 bytes in, with the pad that much shorter. GCC
+    splits a pad P and a member offset s as addi (P & ~15) + (s & ~15) and
+    displacement (P & 15) + (s & 15), so the original's split fixes P and
+    s (fn_005713d4: addi 29920 + 20 is P 29932, s 8; fn_00572220: addi
+    28896 + 28 needs s < 16, P 28911, s 13)."""
     out, seen = [], set()
-    for split in (0, 4, 8, 12, 16, 20, 24, 28, 32):
-        for extra, v in _member_arrays(code, split):
+    codes = [code]
+    inl = _inline_ptr_temps(code)
+    if inl != code:
+        codes.append(inl)
+    for split, c in [(sp, c) for c in codes for sp in range(33)]:
+        for extra, v in _member_arrays(c, split):
             key = '\n'.join(extra) + v
             if key not in seen:
                 seen.add(key)
                 out.append((extra, v))
     return out
+
+
+def _inline_ptr_temps(code):
+    """code with each void* temporary assigned once, vN = (void*)(E);, and
+    read only as FIELD(T, vN, D), replaced by E at its reads (the address
+    of a record member kept in a temporary: fn_005713f4)."""
+    lines = code.split('\n')
+    for i, line in enumerate(lines):
+        m = re.fullmatch(r'(\s*)(v\d+) = \(void\*\)\((.*)\);', line)
+        if not m:
+            continue
+        v, e = m.group(2), m.group(3)
+        if _balanced('(' + e + ')', 0) != len(e) + 2:
+            continue
+        uses = [j for j, l in enumerate(lines) if j != i and re.search(rf'\b{v}\b', l)]
+        decl = [j for j in uses if re.fullmatch(rf'\s*void\* {v};', lines[j])]
+        reads = [j for j in uses if j not in decl]
+        if len(decl) != 1 or not reads or any(j < i for j in reads):
+            continue
+        if any(re.search(rf'\b{v}\b(?!, -?\d+\))', re.sub(rf'FIELD\([\w*]+, {v}, -?\d+\)', '', lines[j])) for j in reads):
+            continue
+        for j in reads:
+            lines[j] = re.sub(rf'(FIELD\([\w*]+, ){v}(, -?\d+\))', lambda mm: mm.group(1) + e + mm.group(2), lines[j])
+        return _inline_ptr_temps('\n'.join(l for j, l in enumerate(lines) if j not in (i, decl[0])))
+    return code
 
 
 def _member_arrays(code, split=0):
@@ -4727,7 +4757,7 @@ def main():
     starts = [u[1] for u in units]
     done = set()
     for f in PERM.glob('*.cpp') if PERM.exists() else ():
-        done |= {int(m, 16) for m in re.findall(r'^\S.*?\bfn_([0-9a-f]{8})\([^\n]*[^;]$', f.read_text(), re.M)}
+        done |= {int(m, 16) for m in re.findall(r'^\S.*?\bfn_([0-9a-f]{8})\([^\n]*[^;\n]$', f.read_text(), re.M)}
     # Variants of every candidate, one file each.
     shutil.rmtree(WORK, ignore_errors=True)                       # files of earlier versions of this tool
     shutil.rmtree(BUILD / 'obj' / WORK.relative_to(ROOT), ignore_errors=True)

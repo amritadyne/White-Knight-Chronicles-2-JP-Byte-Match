@@ -370,7 +370,7 @@ def _addresses(log_path, functions):
               for m in re.finditer(r'^([0-9a-f]{8}) +([\d.]+)% (?!MATCH)', log, re.M)}
     done = set()
     for f in P.PERM.glob('*.cpp') if P.PERM.exists() else ():
-        done |= {int(m, 16) for m in re.findall(r'^\S.*?\bfn_([0-9a-f]{8})\([^\n]*[^;]$', f.read_text(), re.M)}
+        done |= {int(m, 16) for m in re.findall(r'^\S.*?\bfn_([0-9a-f]{8})\([^\n]*[^;\n]$', f.read_text(), re.M)}
     todo = [a for a, f in misses.items() if f >= MIN_FUZZY and a not in done
             and functions.get(a) and functions[a] // 4 <= P.MAX_WORDS]
     todo.sort(key=lambda a: -misses[a])
