@@ -25,6 +25,46 @@ tools.
 
 ## Current state
 
+<!-- moss-8 -->
+- Cloud session "Moss", 2026-12-21, eighth job (Warden: template groups
+  among randperm's matches). 27,529 -> **27,569** (+40 in five pushes, nothing lost at any step):
+  clone.py +32, randperm resumed +8.
+  - **`tools/clone.py` (new): a matched function's source is its siblings'
+    source.** Functions of one shape (the same words apart from `bl`
+    targets, TOC offsets and the immediates of li/addi/cmpwi/cmplwi/mulli/
+    subfic/ori/xori/andi. and the high halves addis/oris/xoris/andis.)
+    take the source of a matched sibling in `src/perm/` or `src/lift/`:
+    the file's declarations and that one function, the address renamed,
+    each differing immediate's literal swapped (body only, whole text, or
+    none). 32-bit constants: the high half combines with a low half in the
+    next 4 instructions by the pair's own rule (`xoris`+`cmpwi`:
+    `hi<<16 ^ sext(lo)`; `oris`+`ori`: or; `lis`+`addi`: add). Second
+    pass, looser key (memory offsets and rlwinm/rld* fields masked too):
+    both functions are lifted, and if the lifts have the same tokens with
+    each token mapped one way everywhere (identities included, or `0`
+    becomes `92` everywhere), the map is applied to the template's source.
+    Written to `src/perm/<unit>_c_<address>.cpp`. 2.5 s for all candidates.
+    First pass 26 targets, 20 match (+20); loose pass 67 targets, 1 match.
+    **`permute_all.sh` now ends with it** (and `lift_all.sh` again if it
+    wrote any), so every new permute or randperm match spreads to its
+    siblings. Run it after randperm as well.
+  - Why the groups are small: 102 unmatched functions at most have a
+    matched sibling of the loose shape; the 0x80-byte 0094xxxx run had no
+    unmatched members of the same size. The 0057xxxx stores (`pad[25904 +
+    off]` structs, 88.89%) do not clone: with a larger offset GCC folds it
+    into the `addi` (template `addi 25904; stw 8`, target `addi 25904;
+    stw 16`, the folded pad gives `addi 25920; stwx`). What does match
+    matches that run: **keep the template's pad and put `char x_[d]`
+    before the field** (d = target offset - template offset), now a
+    clone.py loose-pass candidate for the lifter's `marr_` element structs
+    (+11 of the 0057xxxx run).
+  - randperm resumed twice from its state to 2.75 h in all
+    (`WKC2_RAND_HOURS` counts the whole history: 1.75 means 0.5 h more
+    after a 1.25 h run): 62 of its 1,181 near-misses match now (+8 new to
+    check.py this job). Still gaining about 3 an hour at the end.
+  - randperm can write a function clone.py already wrote (it read its
+    address list before): one duplicate (fn_008fb924) was removed. Build
+    `WKC2_RAND_ADDRS` lists after clone.py, from the current check.log.
 <!-- moss-7 -->
 - Cloud session "Moss", 2026-12-21, seventh job (Warden: full permute
   after the TLS and alignment changes, then randperm). 27,473 ->

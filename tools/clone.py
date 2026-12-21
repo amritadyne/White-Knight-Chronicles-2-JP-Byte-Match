@@ -308,6 +308,23 @@ def main():
                 piece = template_text(a, b)
                 if piece is None:
                     continue
+                # Element arrays (lift's marr_ structs): a field further into
+                # the element is the same pad and element with d bytes before
+                # the field (not a bigger pad: GCC would fold it into the addi).
+                for x, y in [(x, y) for x, y in tmap.items() if x.isdigit() and y.isdigit() and int(y) > int(x)]:
+                    d = int(y) - int(x)
+                    marr = re.compile(r'(struct marr_' + hb + r'_\d+ \{ char pad\[\d+\]; struct \{ )(\w+) v; char rest\[(\d+)\]; (\} arr\[1\]; \};)')
+                    if not marr.search(piece):
+                        continue
+                    alt = marr.sub(lambda m: (f'{m.group(1)}char x_[{d}]; {m.group(2)} v; char rest[{int(m.group(3)) - d}]; {m.group(4)}'
+                                              if int(m.group(3)) >= d else m.group(0)), piece)
+                    sub_map = {k: v for k, v in tmap.items() if k != x}
+                    text = re.sub(r'\w+', lambda m: sub_map.get(m.group(0), m.group(0)), alt)
+                    path = WORK / f't_{hb}_{ha}_m{d}.cpp'
+                    path.write_text(text)
+                    texts[path] = text
+                    flags_of[path] = P.flags_at(b)
+                    cands[path] = (b, a, source[a])
                 text = re.sub(r'\w+', lambda m: tmap.get(m.group(0), m.group(0)), piece)
                 path = WORK / f't_{hb}_{ha}.cpp'
                 path.write_text(text)
