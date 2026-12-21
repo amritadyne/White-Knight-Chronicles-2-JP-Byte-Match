@@ -2617,6 +2617,25 @@ def _args_at(text, open_paren):
     return None
 
 
+def local_pads(decls, code, address):
+    """[(decls, code)] with the local l (char l[N], or struct unk_<a>_l)
+    8 to 32 bytes bigger: the original's frame is bigger than ours for the
+    same code (fn_00ec8bf8: 144 bytes where the lifted char l[8] gives
+    128; the hkReferencedObject_5 clones: 192 for 176)."""
+    out = []
+    are = re.compile(r'^(    char l\[)(\d+)(\])', re.M)
+    if are.search(code):
+        out += [(decls, are.sub(lambda m: f'{m.group(1)}{int(m.group(2)) + k}{m.group(3)}', code, count=1))
+                for k in (8, 16, 24, 32)]
+    name = f'struct unk_{address:08x}_l {{'
+    for i, d in enumerate(decls):
+        if d.startswith(name) and d.rstrip().endswith('};'):
+            for k in (8, 16, 24, 32):
+                nd = d.rstrip()[:-2] + f'    u32 pad_frame[{k // 4}];\n}};'
+                out.append((decls[:i] + [nd] + decls[i + 1:], code))
+    return out
+
+
 def vec_temps(code, limit=8):
     """Vector arithmetic with a nested multiply-add computed first into a
     temporary: `r = vec_nmsub(a, b, vec_madd(c, d, z))` as
@@ -4460,6 +4479,9 @@ def only_forms(decls, code, calls, address):
     if 'member_bases' in ONLY:
         for extra, v in member_bases(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    if 'local_pads' in ONLY:
+        for d2, v in local_pads(decls, code, address):
+            forms += [(d2, x, calls) for x in [v] + reorders(v)[:4]]
     if 'end_loops' in ONLY:
         for extra, v in end_loops(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
@@ -4598,6 +4620,9 @@ def _forms(item):
     # taken first (member_bases), lifted and in offset order.
     for extra, v in member_bases(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # The local l bigger, for a bigger frame (local_pads).
+    for d2, v in local_pads(decls, code, address):
+        forms += [(d2, x, calls) for x in [v] + reorders(v)[:2]]
     # Search loops to an end pointer as record pointers (end_loops).
     for extra, v in end_loops(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]

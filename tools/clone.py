@@ -311,7 +311,7 @@ def main():
                         break
                     tmap[x] = y
                 tmap = {x: y for x, y in tmap.items() if x != y}
-                if not ok or not tmap:
+                if not ok or not tmap and frame(a) == frame(b):
                     continue
                 piece = template_text(a, b)
                 if piece is None:
@@ -343,9 +343,18 @@ def main():
                 # struct l is bigger (unused room at its end).
                 d = frame(b) - frame(a)
                 lre = re.compile(r'(struct unk_' + hb + r'_l \{\n(?:    [^\n]*\n)*?)(\};)')
+                are = re.compile(r'(\n    char l\[)(\d+)(\])')
+                alts = []
                 if d > 0 and d % 4 == 0 and lre.search(text):
-                    alt = lre.sub(lambda m: f'{m.group(1)}    u32 pad_frame[{d // 4}];\n{m.group(2)}', text, count=1)
-                    path = WORK / f't_{hb}_{ha}_f{d}.cpp'
+                    alts.append((d, lre.sub(lambda m: f'{m.group(1)}    u32 pad_frame[{d // 4}];\n{m.group(2)}', text, count=1)))
+                elif d and are.search(text):
+                    # A char array local (its size from the target's own
+                    # lift, which may be short of the original's frame):
+                    # a few sizes longer.
+                    alts += [(k, are.sub(lambda m: f'{m.group(1)}{int(m.group(2)) + k}{m.group(3)}', text, count=1))
+                             for k in (8, 16, 24, 32)]
+                for k, alt in alts:
+                    path = WORK / f't_{hb}_{ha}_f{k}.cpp'
                     path.write_text(alt)
                     texts[path] = alt
                     flags_of[path] = P.flags_at(b)
