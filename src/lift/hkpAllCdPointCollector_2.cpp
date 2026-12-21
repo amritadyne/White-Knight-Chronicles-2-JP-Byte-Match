@@ -4,7 +4,6 @@
 
 extern "C" {
 
-int fn_00c8f930(u32, u32, int, int);
 
 struct unk_00d7f4b8_a0 {
     char pad_0[4];
@@ -15,27 +14,6 @@ struct unk_00d7f4b8_a0 {
 void fn_00d7f4b8(unk_00d7f4b8_a0* a0) {
     a0->f_4 = 3.402820018375656e+38f;
     a0->f_14 = (u32)(0);
-}
-
-struct unk_00d7fee0_tm6dc8;
-struct unk_00d7fee0_tm6dc8 {
-    u32 f_0;
-};
-struct unk_00d7fee0_a0 {
-    void* f_0;
-    char pad_4[12];
-    u8 f_10;
-};
-extern char g_00d7fee0_0[];
-extern char g_00d7fee0_1[];
-__thread unk_00d7fee0_tm6dc8 tls_00d7fee0_0;
-void fn_00d7fee0(unk_00d7fee0_a0* a0) {
-    int t0;
-    a0->f_0 = (void*)(g_00d7fee0_0);
-    if ((int)(((u32*)(&a0->f_10))[2]) >= (int)(0)) {
-        t0 = fn_00c8f930((u32)((&tls_00d7fee0_0)->f_0), (u32)(((u32*)(&a0->f_10))[0]), (int)((u32)((u32)(((u32*)(&a0->f_10))[2]) & 0x3fffffff) * 48), (int)(24));
-    }
-    a0->f_0 = (void*)(g_00d7fee0_1);
 }
 
 }

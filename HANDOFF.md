@@ -25,7 +25,8 @@ tools.
 
 ## Current state
 
-- **27,995 match** (2026-12-21 evening, Warden on the PC): Moss's 27,935 main
+- **28,045 match** (2026-12-21 evening, merged with Moss at 27,986). Warden on
+  the PC, 27,995 before that merge: Moss's 27,935 main
   merged with a 16-set flag permute (+12: 8 GeoNet menus need
   `--param max-pending-list-length=1`, 2 `-fno-tree-ter`, 1 `-fno-tree-dce`,
   1 `-Os`; the other 12 sets gave 0), then a full permute with every form up
@@ -89,6 +90,32 @@ tools.
   - **`minus_consts` (permute.py, +5 on 234 targets).** `E + -N` written
     as `E - N` (all places, then each alone): GCC folds them differently
     in a few address/size computations (fn_00230470, four GeoNet menus).
+  - **Three-vtable constructors (classgen.py `chain_constructor`, +26;
+    the delta group "lacks lwz x2, rldicl, stw x2", 41 Havok-range
+    functions of 44-80 bytes).** The original keeps all the vtable stores,
+    the root's through a `clrldi` copy of this. As real C++ that is a
+    root class with an **inline constructor doing the root's member
+    stores** (`R() { f_6 = 1; }`), N - 2 implicit middle classes and the
+    out-of-line constructor with the rest: the inlined root's `this` is an
+    SImode subreg, so no store is dead. The class's own fields must be
+    declared in the class, not the root (fn_00e50f08: all fields in the
+    root puts the `f_8` store first; 64%). `chain_splits` tries the root
+    stores before the second vtable store, each constant store alone and
+    every subset up to 3. More hidden levels add more surviving stores
+    (no use). A constant store after the k-th vtable store goes to the
+    k-th class's inline constructor, declaring its field there
+    (fn_00dd3070: `mid() { f_8 = 0; }`; +2).
+  - **`narrow_zero_tests` (permute.py, +12 on 66 targets; delta group
+    "ours xori, lacks cntlzw, rlwinm").** The lifter's 64-bit sign bit of
+    `(u8)x + -1` is GCC's own idiom for `(u8)x == 0`: written back as the
+    test, and `return (int)((T) == 0);` as `if (T) return 0; return 1;`.
+    As one expression combine knows T is 0 or 1 and gives `xori`; across
+    the branch it keeps the original's `cntlzw; srwi 5` (fn_004ab4ec).
+    An assignment `v = (int)((T) == 0);` likewise as `v = 1; if (T) v = 0;`
+    (fn_006f9ff0; +6 more).
+  - **`narrow_nonzero_tests` (permute.py, +5 on 82 targets):** the same
+    for GCC's `x != 0` idiom of a u8/u16 (`neg; rldicl 1,63`, the lifter's
+    sign bit of `-(long long)(int)(x)`), with the same branches.
   - Not solved: fn_0078d690 (a global table indexed by a short: the
     original adds the sign-extended index without the clrldi; typed
     arrays and subscripts don't remove it).
