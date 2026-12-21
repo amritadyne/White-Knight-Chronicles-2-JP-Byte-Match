@@ -3725,6 +3725,78 @@ def global_arrays(decls, code):
     return out
 
 
+_MA_BASE = re.compile(r'\(int\)\((a\d+)\) \+ (.+)')
+_MA_OFFS = [   # (index, element size, base offset) of the offset added to the parameter
+    (re.compile(r'\(int\)\(\(\(int\)\(\(u32\)\((\w+)\) \* (\d+)\) \+ (\d+)\) \+ (\d+)\)'),
+     lambda m: (m.group(1), int(m.group(2)), int(m.group(3)) + int(m.group(4)))),
+    (re.compile(r'\(int\)\(\(int\)\(\(u32\)\((\w+)\) \* (\d+)\) \+ (\d+)\)'),
+     lambda m: (m.group(1), int(m.group(2)), int(m.group(3)))),
+    (re.compile(r'\(int\)\(\(int\)\(\(u32\)\((\w+)\) << (\d)\) \+ (\d+)\)'),
+     lambda m: (m.group(1), 1 << int(m.group(2)), int(m.group(3)))),
+]
+
+
+def param_arrays(decls, code):
+    """[(decls, code)]: a parameter used only as FIELD(T, (int)(aN) + i * K
+    + C, D) declared a pointer to a struct with an array of K-byte records
+    at C, aN->e[i].f_D: GCC adds the base offset to the scaled index,
+    sign-extends that and adds the pointer with no clrldi (fn_0075b704,
+    48-byte records at 0x22e90; the lift declares the parameter int)."""
+    head = code.split('\n', 1)[0]
+    fa = re.search(r'\bfn_([0-9a-f]{8})\(', head)
+    tag = fa.group(1) if fa else 'x'
+    out = []
+    for pm in re.finditer(r'\b(int|u32|void\*) (a\d+)\b', head):
+        a = pm.group(2)
+        spans, j = [], 0
+        while True:
+            j = code.find('FIELD(', j)
+            if j < 0:
+                break
+            e = _balanced(code, j + 5)
+            if e is None:
+                break
+            args = _top_split(code[j + 6:e - 1])
+            if len(args) == 3 and (bm := _MA_BASE.fullmatch(args[1])) and bm.group(1) == a:
+                spans.append((j, e, args, bm.group(2)))
+            j += 6
+        uses = len(re.findall(rf'\b{a}\b', code)) - 1
+        if not spans or len(spans) != uses:
+            continue
+        acc = []
+        for st, en, (t, _, disp), off in spans:
+            got = next((mk(m) for rx, mk in _MA_OFFS if (m := rx.fullmatch(off))), None)
+            sz = SIZES.get(t)
+            if got is None or not sz or not disp.isdigit() or int(disp) + sz > got[1] or int(disp) % sz:
+                break
+            acc.append((st, en, t, sz, int(disp)) + got)
+        else:
+            if len({(k, c) for *_, k, c in acc}) != 1:
+                continue
+            k, c = acc[0][-2], acc[0][-1]
+            fields = sorted({(dd, t, sz) for _, _, t, sz, dd, _, _, _ in acc})
+            if any(x[0] < y[0] + y[2] for x, y in zip(fields[1:], fields)) or k % max(sz for _, _, sz in fields):
+                continue
+            name = f'ma_{tag}_{a}'
+            mem, pos = [], 0
+            for dd, t, sz in fields:
+                if dd > pos:
+                    mem.append(f'    char p_{pos:x}[{dd - pos}];')
+                mem.append(f'    {t} f_{dd:x};')
+                pos = dd + sz
+            if k > pos:
+                mem.append(f'    char p_{pos:x}[{k - pos}];')
+            outer = ([f'    char pad[{c}];'] if c else []) + [f'    {name}_e e[1];']
+            new = code
+            for st, en, t, sz, dd, idx, _, _ in reversed(acc):
+                new = new[:st] + f'{a}->e[{idx}].f_{dd:x}' + new[en:]
+            new = new.replace(pm.group(0), f'{name}* {a}', 1)
+            d2 = list(decls) + [f'struct {name}_e {{\n' + '\n'.join(mem) + '\n};',
+                                f'struct {name} {{\n' + '\n'.join(outer) + '\n};']
+            out.append((d2, new))
+    return out
+
+
 def defined_globals(decls):
     """The declarations with each typed extern global (extern T g_...;)
     turned into a definition in this file."""
@@ -5058,6 +5130,48 @@ def bitfield_clears(decls, code):
     return extra + decls, '\n'.join(lines)
 
 
+BF_INSERT = re.compile(r'^(\s+)(.+?) = \(u32\)\((.+) \| \(u32\)\(\(\(u32\)\((.+)\) << (\d+)\) & (0x[0-9a-f]+)\)\);$')
+
+
+def bitfield_inserts(decls, code):
+    """[(decls, code)]: the lift's insert of a value into bits of a word
+    (x = clear(x) | ((v << S) & M), M contiguous from bit S) written as a
+    bit field store, ((bf*)&x)->b = v (fn_0013cd14: one bit at 9 from a
+    u8 member; GCC's own rlwinm/rotlwi expansion of the store). Each
+    insert alone and all of them."""
+    lines = code.split('\n')
+    head = re.search(r'\bfn_([0-9a-f]{8})\(', code)
+    tag = f'wkc2_bfi_{head.group(1)}' if head else 'wkc2_bfi'
+    spots = []
+    for i, l in enumerate(lines):
+        m = BF_INSERT.match(l)
+        if not m:
+            continue
+        lhs, clear, v, sh, mask = m.group(2), m.group(3), m.group(4), int(m.group(5)), int(m.group(6), 16)
+        if lhs not in clear or v.count('(') != v.count(')') or mask & ((1 << sh) - 1) or not mask:
+            continue
+        w = (mask >> sh).bit_length()
+        if mask >> sh != (1 << w) - 1 or sh + w > 32 or w == 32:
+            continue
+        k = 32 - sh - w
+        spots.append((i, f'{m.group(1)}(({tag}_{k}_{w}*)&({lhs}))->b = {v};', (k, w)))
+    if not spots:
+        return []
+    def make(chosen):
+        new = list(lines)
+        for i, text, _ in chosen:
+            new[i] = text
+        extra = []
+        for k, w in sorted({kw for _, _, kw in chosen}):
+            fields = ([f'u32 a : {k};'] if k else []) + [f'u32 b : {w};'] + ([f'u32 c : {32 - k - w};'] if k + w < 32 else [])
+            extra.append(f'struct {tag}_{k}_{w} {{ {" ".join(fields)} }};')
+        return extra + list(decls), '\n'.join(new)
+    out = [make(spots)]
+    if len(spots) > 1:
+        out += [make([x]) for x in spots[:4]]
+    return out
+
+
 def ctor_bitfields(decls, code):
     """[(decls, code)]: constructors with bitfield_clears, plain, as
     ctor_chain, member_ctors and the first ctor_tails forms."""
@@ -5242,6 +5356,12 @@ def only_forms(decls, code, calls, address):
     if 'unsigned_args' in ONLY:
         for v, c in unsigned_args(code, calls):
             forms += [(decls, x, c) for x in [v] + reorders(v)[:2]]
+    if 'param_arrays' in ONLY:
+        for d, v in param_arrays(decls, code):
+            forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
+    if 'bitfield_inserts' in ONLY:
+        for d, v in bitfield_inserts(decls, code):
+            forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
     if 'narrow_nonzero_tests' in ONLY:
         for v in narrow_nonzero_tests(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
@@ -5461,6 +5581,12 @@ def _forms(item):
     # Int callee parameters declared u32 (unsigned_args).
     for v, c in unsigned_args(code, calls):
         forms += [(decls, v, c)]
+    # A parameter indexed as an array member (param_arrays).
+    for d, v in param_arrays(decls, code):
+        forms += [(d, v, calls)]
+    # Bits inserted into a word as a bit field store (bitfield_inserts).
+    for d, v in bitfield_inserts(decls, code):
+        forms += [(d, v, calls)]
     # Narrow callee parameters declared u32 (wide_narrow_args).
     for v, c in wide_narrow_args(code, calls):
         forms += [(decls, v, c)]
