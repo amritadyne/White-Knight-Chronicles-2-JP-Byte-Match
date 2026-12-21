@@ -4438,6 +4438,19 @@ def arity_finder(orig, functions):
     return arity
 
 
+class _ExternPure(str):
+    """The 'local' mark of an extern callee declared pure (permute.pure_stubs):
+    false like any extern's, so the callee keeps its fn_ name and TOC call."""
+    def __bool__(self):
+        return False
+
+    def __reduce__(self):
+        return (_ExternPure, (str(self),))
+
+
+EXTERN_PURE = _ExternPure('xpure')
+
+
 def callee_name(key, local):
     """fn_<address> (stub_ for a callee in the same file), with _<k> for the
     k-th declaration of the same callee under another signature."""
@@ -5057,7 +5070,10 @@ def file_text(header, callees, keep):
         text.append('void wkc2_may_throw(void);')
     for target, (rtype, types, local) in sorted(callees.items(), key=lambda kv: (callee_address(kv[0]), str(kv[0]))):
         if not local:
-            text.append(f'{rtype} {callee_name(target, False)}({", ".join(types) if types else "void"});')
+            # an extern declared pure (permute.pure_stubs, fn_005c6e08: the
+            # argument setup is then scheduled before the prologue's stdu)
+            pure = ' __attribute__((pure))' if local == EXTERN_PURE else ''
+            text.append(f'{rtype} {callee_name(target, False)}({", ".join(types) if types else "void"}){pure};')
             continue
         # A callee in the same source file: GCC calls static functions
         # without a TOC slot. Placeholder until it is decompiled;

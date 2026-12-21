@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import JOBS
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_flags, load_functions, load_units
-from lift import callee_name, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, u32_objects, u32_voids, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
+from lift import callee_name, EXTERN_PURE, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, u32_objects, u32_voids, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -3093,14 +3093,21 @@ def pure_stubs(calls):
     others: mr r29,r3 after std r28; a callee the original's compiler
     found pure itself)."""
     keys = [t for t, (rtype, _, local) in calls.items() if local and local != 'pure' and rtype != 'void']
-    if not keys:
-        return []
+    # Extern callees too (fn_005c6e08 and five others: a library compare
+    # declared pure lets GCC set up its arguments before the stdu).
+    ext = [t for t, (rtype, _, local) in calls.items()
+           if not local and local != EXTERN_PURE and rtype != 'void']
     out = []
-    for sub in [keys] + ([[k] for k in keys] if len(keys) > 1 else []):
+    subs = ([keys] + ([[k] for k in keys] if len(keys) > 1 else [])) if keys else []
+    if ext:
+        subs += [ext] + ([[k] for k in ext[:4]] if len(ext) > 1 else [])
+        if keys:
+            subs.append(keys + ext)
+    for sub in subs:
         new = dict(calls)
         for k in sub:
-            r, t, _ = new[k]
-            new[k] = (r, t, 'pure')
+            r, t, l = new[k]
+            new[k] = (r, t, 'pure' if l else EXTERN_PURE)
         out.append(new)
     return out
 
