@@ -42,6 +42,21 @@ tools.
   again; a cloud session starts without one, so restrict its permute
   with `WKC2_PERM_ADDRS`.
 
+<!-- moss-11 -->
+- Cloud session "Moss", 2026-12-21, eleventh job (Warden: the lifter's
+  64-bit shifts, the next survey groups, hand leads).
+  - **Lifter: a sign bit read in 64 bits (+3).** `rldicl rA,rS,1,63`
+    after a negation, sum or difference is GCC computing it on the
+    doubleword: its own idiom for `x != 0` or `x == C` of a narrow
+    (zero-extended) value (fn_007a1a2c: `neg; rldicl 1,63` is
+    `(u16)t2 != 0`; fn_00c2a9b4: `xori 1; addi -1; rldicl 1,63` is
+    `a1 == 1` of a u16). The lifter wrote `(u32)(X) >> 31`, which GCC
+    compiles to rldicl 33,63 (it narrows a sign-extended `>> 63` back to
+    bit 31). Now `(u32)((unsigned long long)((long long)(int)(A) + B) >>
+    63)` and `-(long long)(int)(X)` (`_wide64` in lift.py). 13
+    near-misses had the shape; +3 (fn_00c2a9b4, fn_0086ed04,
+    fn_00e60794), 0 lost. Six more (fn_007a1a2c, fn_0074be7c, ...) are at
+    95%: `li r5,7168` and `mr r3,r29` swapped before a memset call.
 <!-- moss-10 -->
 - Cloud session "Moss", 2026-12-21, tenth job (Warden: all-day queue).
   27,622 -> **27,900** (+278; nothing lost at any step; every form

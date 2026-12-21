@@ -7,6 +7,7 @@ extern "C" {
 static void __attribute__((noinline)) stub_0086dfcc(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_0086e38c(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 void fn_00bc8090(void*);
+void fn_00bc8110(u32, u32, int, int, u32);
 
 int fn_0086e00c(int a0) {
     stub_0086dfcc((int)(a0));
@@ -32,6 +33,17 @@ int fn_0086e3fc(unk_0086e3fc_a0* a0, int a1, int a2) {
     a0->f_c8 = (u32)((u32)(a0->f_c8) & (u32)(2952790015));
     stub_0086e38c((void*)(a0), (int)(a2));
     return (int)(1);
+}
+
+struct unk_0086ed04_a0 {
+    char pad_0[124];
+    u32 f_7c;
+    u32 f_80;
+};
+void fn_0086ed04(unk_0086ed04_a0* a0, int a1) {
+    fn_00bc8110((u32)(a0->f_80), (u32)(a0->f_7c), (int)(910), (int)(1), (u32)((u32)((unsigned long long)(((long long)(int)(a1) + -1)) >> 63)));
+    fn_00bc8110((u32)(a0->f_80), (u32)(a0->f_7c), (int)(889), (int)(1), (u32)((u32)((unsigned long long)(((long long)(int)((u8)((u32)(a1) ^ 0x1)) + -1)) >> 63)));
+    fn_00bc8110((u32)(a0->f_80), (u32)(a0->f_7c), (int)(890), (int)(1), (u32)((u32)((unsigned long long)(-(long long)(int)((int)((u8)((u32)(a1) ^ 0x1)))) >> 63)));
 }
 
 }

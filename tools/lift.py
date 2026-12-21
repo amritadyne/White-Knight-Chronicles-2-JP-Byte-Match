@@ -2481,6 +2481,17 @@ class Lifter:
                     self.cr[0] = (self.gpr[ra], '0', 'signed')
                 return
             if sh == 1 and mb == 63:                                 # the sign bit (sign-extended value)
+                # A negation, sum or difference whose sign is read in 64 bits:
+                # GCC computed it on the doubleword, as its own idiom for
+                # x != 0 or x == C of a narrow value does (neg; rldicl 1,63,
+                # fn_007a1a2c; xori; addi -1; rldicl 1,63, fn_00c2a9b4). In
+                # 32 bits GCC reads bit 31 instead (rldicl 33,63).
+                w64 = _wide64(v.text)
+                if w64 is not None:
+                    self.set(ra, Value(f'(u32)((unsigned long long)({w64}) >> 63)', 'u32', 1))
+                    if w & 1:
+                        self.cr[0] = (self.gpr[ra], '0', 'signed')
+                    return
                 n, width = 31, 1
             if mb > 32 and n + width <= 32 and v.ctype == 'u64':    # bits of a 64-bit value: ld, rldicl
                 x = paren(v) if n == 0 else f'({paren(v)} >> {n})'
@@ -3699,6 +3710,58 @@ def lift(address, words, arity):
             r = (r[0], v[0], r[2])
     return r
 
+
+def _wide64(text):
+    """text, a negation -X or a sum or difference (A + B) / (A - B) at its
+    top level, computed in 64 bits from its 32-bit operands sign-extended:
+    -(long long)(int)(X), ((long long)(int)(A) + B). None for anything
+    else."""
+    t = text.strip()
+    while t.startswith('(') and _close(t, 0) == len(t) - 1:
+        t = t[1:-1].strip()
+    if t.startswith('-') and not t.startswith('--'):
+        x = t[1:]
+        if x.count('(') == x.count(')') and _top_level_ops(x) == 0:
+            return f'-(long long)(int)({x})'
+        return None
+    inner, depth = t, 0
+    for i, c in enumerate(inner):
+        if c == '(':
+            depth += 1
+        elif c == ')':
+            depth -= 1
+        elif depth == 0 and inner[i:i + 3] in (' + ', ' - '):
+            a, op, b = inner[:i], inner[i + 1], inner[i + 3:]
+            if re.fullmatch(r'-?\d+', b):
+                return f'((long long)(int)({a}) {op} {b})'
+            return f'((long long)(int)({a}) {op} (long long)(int)({b}))'
+    return None
+
+
+def _top_level_ops(text):
+    """How many binary operators text has outside parentheses."""
+    depth, n = 0, 0
+    for i, c in enumerate(text):
+        if c == '(':
+            depth += 1
+        elif c == ')':
+            depth -= 1
+        elif depth == 0 and text[i:i + 3] in (' + ', ' - ', ' * ', ' / ', ' & ', ' | ', ' ^ '):
+            n += 1
+    return n
+
+
+def _close(text, i):
+    """The index of the parenthesis closing the one at i, or -1."""
+    depth = 0
+    for j in range(i, len(text)):
+        if text[j] == '(':
+            depth += 1
+        elif text[j] == ')':
+            depth -= 1
+            if depth == 0:
+                return j
+    return -1
 
 def unclamped(words):
     """GCC counts a loop of n trips with CTR = max(n, 1): mtctr n; blt
