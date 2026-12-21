@@ -3163,7 +3163,7 @@ def bool_tests(decls, code):
     then schedules the prologue's register saves around the load as the
     original does (fn_006eaa20: std r31 after lbz; li r5). Each member
     alone (up to four), then all of them."""
-    test = re.compile(r'\(int\)\([^()]*?(?:->|\.)(f_[0-9a-f]+)\) [!=]= \(int\)\(0\)')
+    test = re.compile(r'\(int\)\((?:[^()]|\([^()]*\))*?(?:->|\.)(f_[0-9a-f]+)\) [!=]= \(int\)\(0\)')
     tested = {}
     for m in test.finditer(code):
         tested[m.group(1)] = tested.get(m.group(1), 0) + 1
@@ -3173,16 +3173,20 @@ def bool_tests(decls, code):
     # FIELD(u8, P, D) tested against zero: FIELD(bool, P, D) (all of them)
     ftest = re.compile(r'\(int\)\(FIELD\(u8, ([^;]*?), (-?\d+)\)\) ([!=]= \(int\)\(0\))')
     fcode = ftest.sub(r'(int)(FIELD(bool, \1, \2)) \3', code)
-    if not keys:
+    # Members also used otherwise (or another record's member of that name:
+    # the counts above cannot tell them apart), each alone.
+    loose = [f for f in sorted(tested) if f not in keys
+             and any(re.search(rf'^    u8 {f};$', d, re.M) for d in decls)][:3]
+    if not keys and not loose:
         return [(decls, fcode)] if fcode != code else []
     out = []
-    for sub in [[k] for k in keys[:4]] + ([keys] if len(keys) > 1 else []):
+    for sub in [[k] for k in keys[:4]] + ([keys] if len(keys) > 1 else []) + [[f] for f in loose]:
         d2 = list(decls)
         for f in sub:
             d2 = [re.sub(rf'^    u8 {f};$', f'    bool {f};', d, flags=re.M) for d in d2]
         out.append((d2, code))
     if fcode != code:
-        out += [(decls, fcode), (out[-1][0], fcode)]
+        out += [(decls, fcode), (out[0][0], fcode)]
     return out
 
 

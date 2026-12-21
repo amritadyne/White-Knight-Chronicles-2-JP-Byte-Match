@@ -25,6 +25,13 @@ tools.
 
 ## Current state
 
+- **28,140 match** (2026-12-21 night): Lark's bool_tests (+30), extern
+  pure_stubs, global_arrays, wide_mixed_params and bool_stores with
+  valued_voids (65 in all, see the lark-1 entry) merged with Moss's
+  unsigned_args, param_arrays and bitfield_inserts (28,136). Nothing
+  lost. All new forms were measured with restricted runs only: a full
+  permute would also run them on every near-miss and with the other
+  forms.
 - **28,100 match** (2026-12-21 night): main's 28,093 (another session's
   global_arrays, wide_mixed_params, extern pure_stubs) merged with Moss's
   unsigned_args (+7 in two restricted runs). Nothing lost.
@@ -59,6 +66,72 @@ tools.
   again; a cloud session starts without one, so restrict its permute
   with `WKC2_PERM_ADDRS`.
 
+<!-- lark-1 -->
+- Cloud session "Lark", 2026-12-21, first job (Warden: game code below
+  0xbd0000; the fn_005c6e08 group, the same-length survey, hand leads).
+  28,067 -> 28,132 on its own commits (+65), every form measured with a
+  restricted run (`WKC2_PERM_ONLY`, `WKC2_PERM_ADDRS` = near-misses below
+  0xbd0000), nothing lost at any step.
+  - **`pure_stubs` for extern callees (+8).** fn_005c6e08 and three
+    copies (`li r5,8` before `stdu`): the library compare it calls
+    (fn_00bc2fd0, strncmp-like, `abs(r) - 1 >> 31` is `r == 0`) declared
+    `__attribute__((pure))` lets GCC set up the arguments before the
+    prologue. `lift.EXTERN_PURE` marks such a callee: a str that is false
+    like any extern's mark, so names and TOC calls are unchanged, and
+    file_text adds the attribute to the declaration. Restricted run on
+    the 753 near-misses at 50%+ that use an extern's result: 10,784
+    variants.
+  - **`global_arrays` (permute.py, +8).** An extern char global read only
+    through `FIELD(T, (char*)g + (i << S), D)` declared as an array of
+    records of 1 << S bytes with a member at each D, `g[i].f_D`: GCC
+    indexes a global array with a sign-extended offset and no clrldi of
+    the address (fn_00739d0c: `extsw; add; lwz 4` in the original,
+    `add; clrldi` for the FIELD form). A member at or past the record's
+    end is a flexible array (`struct { char p[4]; u32 x[]; }`, `g[i].x[0]`;
+    a cast of the char array to the record type keeps the clrldi). Not
+    solved: D well past the element (fn_0078d690, `x[5]` gives `addi 20`;
+    the original is likely `struct { u32 head[6]; u32 t[]; } g; g.t[i]`,
+    but its TOC entry is shared with a second global the lifter names
+    apart) and a 64-bit index (fn_005e8bf0: `rldicr 2,61` for `a1 << 2`;
+    array indexing always computes the offset in 32 bits).
+  - **`wide_mixed_params` (permute.py, +2).** An int parameter passed on
+    to a call *and* used elsewhere declared long long, with the callee's
+    parameter; its other uses keep the `(int)` cast (fn_00525adc: `if (a1
+    != -1) stub(a1)`, mr where ours has extsw). lift.wide_params needs the
+    calls to be the only uses.
+  - **`bool_tests` (permute.py, +30).** A u8 member the function only
+    tests against zero declared bool (and `FIELD(u8, ...)` tests as
+    `FIELD(bool, ...)`): GCC then schedules the prologue's register saves
+    around the load as the original (fn_006eaa20: `std r31` after `lbz`
+    and `li r5`; the delta survey's "order lbz/std" group of 32, and its
+    relatives fn_00469260 & co). Each member alone, then all; a base in
+    parentheses (`(&g)->f_X`, +2); and loosely, each tested member that
+    has other uses too (+2; another record's member of the same name
+    spoils the exact count). 763 variants on the 1,629 near-misses at 40%+
+    (+25), the rest of the game-code near-misses (+1).
+  - **`bool_stores` with `valued_voids` (+2).** The byte stores as bool
+    together with void callees given a value, plus reorders (fn_00719bf8:
+    memset's `li r5` before the clrldi, then three `stb` in another order).
+  - Dead ends: `bool_results` (a call's result tested as a byte, the
+    callee returning bool or u8: ~40,000 variants, 0) and `wide_vparams`
+    (wide_params for parameters passed on to virtual calls: 456 variants,
+    0; fn_00399a10 reaches 90% and then r27/r28 are swapped) were removed.
+    Branch-hint-only near-misses (`beq+` in ours): 2, not a group. The
+    survey's "order ld/lwz" group (29 copies of 188 bytes, fn_00457da4 &
+    co, 47%): the original puts the `return 0` block right after the
+    first test; member types (u32/void* for f_4, f_8, f_10) and four
+    condition shapes (32 variants) don't do it, void* f_10 gives 62%.
+    fn_009b2e60 (four copies, 82%): the `== -1` arm is the fall-through in
+    the original; flips, if/else and a switch don't reproduce it.
+    fn_00084f94: wide a0 fixes the extsw but swaps r30/r31.
+  - HANDOFF's lead fn_005b06e4 was already matched (src/perm, pure_stubs,
+    cc7bef8); fn_0001f324 by Moss (moss-11).
+  - Survey script (same-length near-misses below 0xbd0000 grouped by the
+    first differing opcode pair, or by the opcode multiset difference):
+    the order groups pointed at bool_tests and global_arrays. The next
+    largest: register-only differences (148), "ours extsw, original mr"
+    (41: virtual-call arguments and float register order), prologue
+    "or/mr vs std" (32; some solved by bool_stores + valued_voids).
 <!-- moss-11 -->
 - Cloud session "Moss", 2026-12-21, eleventh job (Warden: the lifter's
   64-bit shifts, the next survey groups, hand leads).
