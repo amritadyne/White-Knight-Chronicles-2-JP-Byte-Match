@@ -21,6 +21,7 @@ those constants changed. This tool:
    and randperm.py see it as done).
 
     python tools/clone.py            # then lift_all.sh and check.py
+                                     # (permute_all.sh runs it at its end)
     python tools/clone.py -n         # report only, write nothing
 
 It is a pipeline (it writes src/perm/): not alongside another one.
@@ -36,7 +37,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import compare, compile_all, reloc_masks
 from common import ROOT, Object, Original, load_functions, load_units
-from lift import short_name
+from lift import arity_finder, file_text, lift, short_name
 import permute as P
 
 WORK = ROOT / 'build' / 'clone'
@@ -69,6 +70,22 @@ def shape(words):
         else:
             key.append(w)
     return tuple(key), imms
+
+
+def loose(words):
+    """A looser shape key: memory offsets, shift and mask fields masked too."""
+    key = []
+    for w in words:
+        op = w >> 26
+        if op == 18:
+            key.append(w & 0xfc000003)
+        elif op in IMM_SIGNED or op in IMM_UNSIGNED or op in IMM_HIGH or 32 <= op <= 55 or op in (58, 62):
+            key.append(w & 0xffff0000)
+        elif op in (21, 30):
+            key.append(w & 0xffe00000)
+        else:
+            key.append(w)
+    return tuple(key)
 
 
 INT = re.compile(r'(?<![\w.])(-?)(0x[0-9a-fA-F]+|\d+)(?![\w.])')
@@ -133,14 +150,16 @@ def main():
                 a = int(m.group(1), 16)
                 if a in matched and a not in source:
                     source[a] = f
-    groups = defaultdict(list)
+    groups, loose_groups = defaultdict(list), defaultdict(list)
     info = {}
     for a, size in functions.items():
         if size < 8 or size // 4 > P.MAX_WORDS:
             continue
-        key, imms = shape(struct.unpack(f'>{size // 4}I', orig.read(a, size)))
+        words = struct.unpack(f'>{size // 4}I', orig.read(a, size))
+        key, imms = shape(words)
         info[a] = imms
         groups[key].append(a)
+        loose_groups[loose(words)].append(a)
     units = load_units()
     starts = [u[1] for u in units]
 
@@ -149,6 +168,23 @@ def main():
         return units[i][0] if i >= 0 and a < units[i][2] else 'unknown'
 
     parsed = {}
+
+    def template_text(a, b):
+        """The declarations of a's file and a's function, renamed for b."""
+        f = source[a]
+        if f not in parsed:
+            parsed[f] = items(f.read_text(encoding='utf-8', errors='replace'))
+        if not parsed[f]:
+            return None
+        head, its = parsed[f]
+        ha, hb = f'{a:08x}', f'{b:08x}'
+        fn = [t for t in its if DEF.match(t) and DEF.match(t).group(1) == ha and not t.rstrip().endswith(');')]
+        if len(fn) != 1:
+            return None
+        decl = [t for t in its if not (DEF.match(t) and not t.rstrip().endswith(');')) and f'fn_{hb}(' not in t]
+        return (head.replace('tools/permute.py', 'tools/clone.py') + 'extern "C" {\n\n'
+                + '\n\n'.join(decl + [fn[0]]) + '\n\n}\n').replace(ha, hb)
+
     shutil.rmtree(WORK, ignore_errors=True)
     WORK.mkdir(parents=True)
     cands, flags_of, texts = {}, {}, {}
@@ -220,7 +256,103 @@ def main():
                     flags_of[path] = P.flags_at(b)
                     cands[path] = (b, a, f)
     print(f'{n_targets} unmatched functions with a matched sibling, {len(cands)} candidates')
+    # Second pass: siblings whose shapes differ in memory offsets and shift
+    # or mask fields too (other struct fields, other element sizes). Both
+    # are lifted; when the two lifts have the same tokens apart from some
+    # (f_a4 for f_a8, pad_0[164] for pad_0[168], 10 for 11), each such
+    # token of the sibling's matched source is swapped for the target's.
+    arity = arity_finder(orig, functions)
+    lifted = {}
+
+    def lifted_text(a):
+        if a not in lifted:
+            size = functions[a]
+            try:
+                r = lift(a, struct.unpack(f'>{size // 4}I', orig.read(a, size)), arity)
+            except Exception:
+                r = None
+            lifted[a] = file_text([], r[2], [(a, r[0], r[1])]) if r else None
+        return lifted[a]
+
+    def frame(a):
+        """The stack frame size of a's first stdu r1,-N(r1), else 0."""
+        size = functions[a]
+        for w in struct.unpack(f'>{min(size, 64) // 4}I', orig.read(a, min(size, 64))):
+            if w & 0xffff0003 == 0xf8210001:
+                return -((w & 0xfffc) - (0x10000 if w & 0x8000 else 0))
+        return 0
+
+    TOK = re.compile(r'\w+|[^\w\s]')
+    tried = {b for b, _, _ in cands.values()}
+    n_loose = 0
+    for key, members in loose_groups.items():
+        temps = [a for a in members if a in source]
+        targets = [a for a in members if a not in matched and a not in defined and a not in tried]
+        if not temps or not targets:
+            continue
+        for b in targets:
+            temps.sort(key=lambda a: abs(a - b))
+            tb_text = lifted_text(b)
+            if not tb_text:
+                continue
+            n_loose += 1
+            for a in temps[:MAX_PER_TARGET]:
+                ta_text = lifted_text(a)
+                if not ta_text:
+                    continue
+                ha, hb = f'{a:08x}', f'{b:08x}'
+                ta, tb = TOK.findall(ta_text.replace(ha, hb)), TOK.findall(tb_text)
+                if len(ta) != len(tb):
+                    continue
+                tmap, ok = {}, True
+                for x, y in zip(ta, tb):          # each token one way everywhere
+                    if tmap.get(x, y) != y or x != y and not re.fullmatch(r'\w+', x):
+                        ok = False
+                        break
+                    tmap[x] = y
+                tmap = {x: y for x, y in tmap.items() if x != y}
+                if not ok or not tmap:
+                    continue
+                piece = template_text(a, b)
+                if piece is None:
+                    continue
+                # Element arrays (lift's marr_ structs): a field further into
+                # the element is the same pad and element with d bytes before
+                # the field (not a bigger pad: GCC would fold it into the addi).
+                for x, y in [(x, y) for x, y in tmap.items() if x.isdigit() and y.isdigit() and int(y) > int(x)]:
+                    d = int(y) - int(x)
+                    marr = re.compile(r'(struct marr_' + hb + r'_\d+ \{ char pad\[\d+\]; struct \{ )(\w+) v; char rest\[(\d+)\]; (\} arr\[1\]; \};)')
+                    if not marr.search(piece):
+                        continue
+                    alt = marr.sub(lambda m: (f'{m.group(1)}char x_[{d}]; {m.group(2)} v; char rest[{int(m.group(3)) - d}]; {m.group(4)}'
+                                              if int(m.group(3)) >= d else m.group(0)), piece)
+                    sub_map = {k: v for k, v in tmap.items() if k != x}
+                    text = re.sub(r'\w+', lambda m: sub_map.get(m.group(0), m.group(0)), alt)
+                    path = WORK / f't_{hb}_{ha}_m{d}.cpp'
+                    path.write_text(text)
+                    texts[path] = text
+                    flags_of[path] = P.flags_at(b)
+                    cands[path] = (b, a, source[a])
+                text = re.sub(r'\w+', lambda m: tmap.get(m.group(0), m.group(0)), piece)
+                path = WORK / f't_{hb}_{ha}.cpp'
+                path.write_text(text)
+                texts[path] = text
+                flags_of[path] = P.flags_at(b)
+                cands[path] = (b, a, source[a])
+                # A bigger stack frame (stdu) with the same code: the local
+                # struct l is bigger (unused room at its end).
+                d = frame(b) - frame(a)
+                lre = re.compile(r'(struct unk_' + hb + r'_l \{\n(?:    [^\n]*\n)*?)(\};)')
+                if d > 0 and d % 4 == 0 and lre.search(text):
+                    alt = lre.sub(lambda m: f'{m.group(1)}    u32 pad_frame[{d // 4}];\n{m.group(2)}', text, count=1)
+                    path = WORK / f't_{hb}_{ha}_f{d}.cpp'
+                    path.write_text(alt)
+                    texts[path] = alt
+                    flags_of[path] = P.flags_at(b)
+                    cands[path] = (b, a, source[a])
+    print(f"{n_loose} more with a sibling of a looser shape, {len(cands)} candidates in all")
     if not cands:
+        print('0 written')
         return
     results = compile_all(list(cands), flags_of=flags_of, texts=texts, remember=False)
     won = {}
@@ -246,6 +378,7 @@ def main():
                           f'// Generated by tools/clone.py from fn_{a:08x} ({f.relative_to(ROOT).as_posix()}):\n'
                           f'// a function of the same shape, with its address and constants changed.\n', text, count=1)
             (PERM / f'{short_name(unit_of(b))}_c_{b:08x}.cpp').write_text(text)
+    print(f'{0 if dry else len(won)} written')
 
 
 if __name__ == '__main__':
