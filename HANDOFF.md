@@ -104,6 +104,9 @@ tools.
     the branch it keeps the original's `cntlzw; srwi 5` (fn_004ab4ec).
     An assignment `v = (int)((T) == 0);` likewise as `v = 1; if (T) v = 0;`
     (fn_006f9ff0; +6 more).
+  - **`narrow_nonzero_tests` (permute.py, +5 on 82 targets):** the same
+    for GCC's `x != 0` idiom of a u8/u16 (`neg; rldicl 1,63`, the lifter's
+    sign bit of `-(long long)(int)(x)`), with the same branches.
   - Not solved: fn_0078d690 (a global table indexed by a short: the
     original adds the sign-extended index without the clrldi; typed
     arrays and subscripts don't remove it).
