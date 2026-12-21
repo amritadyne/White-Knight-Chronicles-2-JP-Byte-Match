@@ -25,6 +25,25 @@ tools.
 
 ## Current state
 
+<!-- moss-7 -->
+- Cloud session "Moss", 2026-12-21, seventh job (Warden: full permute
+  after the TLS and alignment changes, then randperm). 27,473 ->
+  **27,529** (+56 in two pushes, nothing lost at either step).
+  - **Full `permute_all.sh` does not fit a session on a 4-core cloud
+    machine** with `perm_tried.txt` reset: 15,106 candidates at about 400
+    per 12 minutes (~7 hours). Its first chunk (400 functions, 88,000
+    variants, 0 match) is in `perm_tried.txt`; the rest was restricted
+    with `WKC2_PERM_ADDRS` to the 1,196 near-misses at 60%+ fuzzy:
+    186,265 variants, **+9**. The other ~13,500 low-fuzzy candidates
+    are still untried since the reset: a full run on a bigger machine
+    (or overnight) picks up where this left off.
+  - **randperm** for 1.25 h (4 workers) on the 1,181 near-misses at 60%+
+    not yet in `src/perm/`, plus fn_00956c58: 226 rounds, **+47**.
+    Many are runs of one size (008fb4c8..008fb884 every 0x50, 00942efc..
+    00943114 every 0x80): templates a permuter form could match as a
+    group. fn_00956c58 only went 3.45% -> 8% (its lifted form; the
+    end-pointer form alone is 47.83%, so randperm should start from that
+    text if tried again).
 <!-- moss-6 -->
 - Cloud session "Moss", 2026-12-20, sixth job (Warden: loop alignment
   tolerance, then Pike's end-pointer loops).
