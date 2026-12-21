@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 10.935% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">27,550 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 10.936% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">27,551 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -8872,9 +8872,10 @@
 <g><title>CDioramaGroundRegion_2: 0.00% matched, 0.00% fuzzy, 280 bytes</title>
 <rect x="637.26" y="75.87" width="2.04" height="3.69" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CDioramaPartRegion: 31.34% matched, 31.34% fuzzy, 1,072 bytes</title>
+<g><title>CDioramaPartRegion: 47.76% matched, 47.76% fuzzy, 1,072 bytes</title>
 <rect x="639.29" y="64.00" width="8.94" height="3.22" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="639.29" y="66.21" width="8.94" height="1.01" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="639.29" y="65.68" width="8.94" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="639.29" y="65.68" width="8.94" height="1.54" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CDioramaCursorRegion_3: 11.00% matched, 11.00% fuzzy, 4,108 bytes</title>
 <rect x="639.29" y="67.22" width="8.94" height="12.34" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
