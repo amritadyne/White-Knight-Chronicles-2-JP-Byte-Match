@@ -274,6 +274,14 @@ def main():
             lifted[a] = file_text([], r[2], [(a, r[0], r[1])]) if r else None
         return lifted[a]
 
+    def frame(a):
+        """The stack frame size of a's first stdu r1,-N(r1), else 0."""
+        size = functions[a]
+        for w in struct.unpack(f'>{min(size, 64) // 4}I', orig.read(a, min(size, 64))):
+            if w & 0xffff0003 == 0xf8210001:
+                return -((w & 0xfffc) - (0x10000 if w & 0x8000 else 0))
+        return 0
+
     TOK = re.compile(r'\w+|[^\w\s]')
     tried = {b for b, _, _ in cands.values()}
     n_loose = 0
@@ -331,6 +339,17 @@ def main():
                 texts[path] = text
                 flags_of[path] = P.flags_at(b)
                 cands[path] = (b, a, source[a])
+                # A bigger stack frame (stdu) with the same code: the local
+                # struct l is bigger (unused room at its end).
+                d = frame(b) - frame(a)
+                lre = re.compile(r'(struct unk_' + hb + r'_l \{\n(?:    [^\n]*\n)*?)(\};)')
+                if d > 0 and d % 4 == 0 and lre.search(text):
+                    alt = lre.sub(lambda m: f'{m.group(1)}    u32 pad_frame[{d // 4}];\n{m.group(2)}', text, count=1)
+                    path = WORK / f't_{hb}_{ha}_f{d}.cpp'
+                    path.write_text(alt)
+                    texts[path] = alt
+                    flags_of[path] = P.flags_at(b)
+                    cands[path] = (b, a, source[a])
     print(f"{n_loose} more with a sibling of a looser shape, {len(cands)} candidates in all")
     if not cands:
         print('0 written')
