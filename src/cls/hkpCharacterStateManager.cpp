@@ -6,7 +6,7 @@ extern "C" {
 
 
 struct unk_00eff9cc_a0_root {
-    virtual void vr();
+    virtual void v0();
     char pad_4[2];
     u16 f_6;
     unk_00eff9cc_a0_root() {
@@ -43,7 +43,7 @@ unk_00eff9cc_a0::unk_00eff9cc_a0() {
 }
 
 struct unk_00effaa4_a0_root {
-    virtual void vr();
+    virtual void v0();
     char pad_4[2];
     u16 f_6;
     unk_00effaa4_a0_root() {

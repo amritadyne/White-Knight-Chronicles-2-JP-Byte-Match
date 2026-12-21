@@ -767,6 +767,8 @@
 00dd13ac ._ZN15unk_00dd13ac_a0D2Ev
 00dd1c18 ._ZN15unk_00dd1c18_a0D2Ev
 00dd24ec ._ZN15unk_00dd24ec_a0D2Ev
+00dd3070 ._ZN15unk_00dd3070_a0C2Ev
+00dd30a0 ._ZN15unk_00dd30a0_a0C2Ev
 00dd30ec ._ZN15unk_00dd30ec_a0D2Ev
 00dd37dc ._ZN15unk_00dd37dc_a0D2Ev
 00ddaae0 ._ZN15unk_00ddaae0_a0D2Ev

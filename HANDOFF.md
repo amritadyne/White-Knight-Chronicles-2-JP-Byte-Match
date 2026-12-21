@@ -93,7 +93,9 @@ tools.
     root puts the `f_8` store first; 64%). `chain_splits` tries the root
     stores before the second vtable store, each constant store alone and
     every subset up to 3. More hidden levels add more surviving stores
-    (no use). Constructor stores of a middle class: see the next item.
+    (no use). A constant store after the k-th vtable store goes to the
+    k-th class's inline constructor, declaring its field there
+    (fn_00dd3070: `mid() { f_8 = 0; }`; +2).
   - Not solved: fn_0078d690 (a global table indexed by a short: the
     original adds the sign-extended index without the clrldi; typed
     arrays and subscripts don't remove it).

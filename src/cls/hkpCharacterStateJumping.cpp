@@ -6,14 +6,16 @@ extern "C" {
 
 
 struct unk_00f00570_a0_root {
-    virtual void vr();
+    virtual void v0();
     char pad_4[2];
     u16 f_6;
     unk_00f00570_a0_root() {
         this->f_6 = (u16)(1);
     }
 };
-struct unk_00f00570_a0_mid0 : unk_00f00570_a0_root { virtual void vm0(); };
+struct unk_00f00570_a0_mid0 : unk_00f00570_a0_root {
+    virtual void v1();
+};
 struct unk_00f00570_a0 : unk_00f00570_a0_mid0 {
     unk_00f00570_a0(void);
     virtual void vf0();
@@ -24,14 +26,16 @@ unk_00f00570_a0::unk_00f00570_a0() {
 }
 
 struct unk_00f00738_a0_root {
-    virtual void vr();
+    virtual void v0();
     char pad_4[2];
     u16 f_6;
     unk_00f00738_a0_root() {
         this->f_6 = (u16)(1);
     }
 };
-struct unk_00f00738_a0_mid0 : unk_00f00738_a0_root { virtual void vm0(); };
+struct unk_00f00738_a0_mid0 : unk_00f00738_a0_root {
+    virtual void v1();
+};
 struct unk_00f00738_a0 : unk_00f00738_a0_mid0 {
     unk_00f00738_a0(void);
     virtual void vf0();

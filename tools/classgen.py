@@ -184,13 +184,23 @@ def chain_splits(code, vtable_globals):
         out += [[c for k, c in enumerate(const) if n >> k & 1] for n in range(1, 1 << len(const))]
     else:
         out += [[c] for c in const]
-    return [list(x) for x in dict.fromkeys(tuple(x) for x in out if x)]
+    out = [{i: 0 for i in x} for x in out if x]
+    # By position: a constant store after the k-th vtable store belongs to
+    # the k-th class's constructor (fn_00dd3070: f_8 = 0 is the middle
+    # class's), the ones after the last to the class's own body.
+    if len(stores) > 2:
+        level = {i: max(0, sum(s < i for s in stores) - 1) for i in const}
+        level = {i: k for i, k in level.items() if k <= len(stores) - 2}
+        if level and any(level.values()):
+            out.insert(1, level)
+    return [dict(x) for x in dict.fromkeys(tuple(sorted(x.items())) for x in out)]
 
 
-def chain_constructor(address, decls, code, vtable_globals, calls, root_lines, hidden, split=True):
+def chain_constructor(address, decls, code, vtable_globals, calls, levels, hidden, split=True):
     """(decls, code, class name, calls) of a constructor that stores N >= 2
-    vtables with no calls: a root class whose inline constructor makes the
-    stores root_lines (line indexes), N - 2 + hidden classes between with
+    vtables with no calls: a root class and N - 2 middle classes with
+    inline constructors, levels {line index: 0 for the root, k for the
+    k-th middle class} the stores they make, hidden more classes with
     implicit constructors, and the class's out-of-line constructor with the
     rest. All its vtable stores survive in the original, the root's through
     a clrldi copy of this (the inlined constructor's SImode this):
@@ -211,10 +221,16 @@ def chain_constructor(address, decls, code, vtable_globals, calls, root_lines, h
         return None
     params = rest[2:] if rest.startswith(', ') else ''
     types = ', '.join(p_.rsplit(' ', 1)[0] for p_ in params.split(', ')) if params else 'void'
-    root = f'{cls}_root'
-    ctor = [f'    {root}() {{'] + ['    ' + re.sub(r'\ba0\b', 'this', lines[i]) for i in root_lines] + ['    }']
+    names = [f'{cls}_root'] + [f'{cls}_mid{n}' for n in range(len(stores) - 2 + hidden)]
+    if any(k >= len(stores) - 1 for k in levels.values()):
+        return None
+    def ctor(k):
+        own = [i for i in sorted(levels) if levels[i] == k]
+        if not own:
+            return []
+        return [f'    {names[k]}() {{'] + ['    ' + re.sub(r'\ba0\b', 'this', lines[i]) for i in own] + ['    }']
     body = [re.sub(r'\ba0\b', 'this', l) for i, l in enumerate(lines[1:-1], 1)
-            if i not in stores and i not in root_lines]
+            if i not in stores and i not in levels]
     out = []
     for d in decls:
         if not d.startswith(f'struct {cls} {{'):
@@ -224,20 +240,30 @@ def chain_constructor(address, decls, code, vtable_globals, calls, root_lines, h
         fields = [l for l in d.split('\n')[1:-1] if not re.fullmatch(r'    \S.* f_0;', l)]
         if fields and fields[0].startswith('    char pad_0['):
             return None
-        own = []
-        if split:
-            last = max(int(re.match(r'    a0->f_([0-9a-f]+)', lines[i]).group(1), 16) for i in root_lines)
-            at = next((k for k, l in enumerate(fields) if re.search(rf'\bf_{last:x}\b', l)), None)
-            if at is None:
-                return None
-            fields, own = fields[:at + 1], fields[at + 1:]
-            if not own:
-                return None                              # the same as without
-        out.append('\n'.join([f'struct {root} {{', '    virtual void vr();'] + fields + ctor + ['};']))
-        parent = root
-        for n in range(len(stores) - 2 + hidden):
-            out.append(f'struct {cls}_mid{n} : {parent} {{ virtual void vm{n}(); }};')
-            parent = f'{cls}_mid{n}'
+        # The fields each class declares: up to the last one its
+        # constructor stores (all in the root without split).
+        parts, start = [], 0
+        for k in range(len(names)):
+            mine = [int(re.match(r'    a0->f_([0-9a-f]+)', lines[i]).group(1), 16) for i in levels if levels[i] == k]
+            at = start
+            if mine:
+                last = max(mine)
+                hit = next((j for j, l in enumerate(fields) if re.search(rf'\bf_{last:x}\b', l)), None)
+                if hit is None:
+                    return None
+                at = max(start, hit + 1)
+            parts.append(fields[start:at])
+            start = at
+        own = fields[start:]
+        if not split:
+            parts, own = [fields] + [[] for _ in names[1:]], []
+        elif not own and not any(levels.values()):
+            return None                                  # the same as without
+        parent = None
+        for k, name in enumerate(names):
+            head = f'struct {name} : {parent} {{' if parent else f'struct {name} {{'
+            out.append('\n'.join([head, f'    virtual void v{k}();'] + parts[k] + ctor(k) + ['};']))
+            parent = name
         out.append('\n'.join([f'struct {cls} : {parent} {{', f'    {cls}({types});', '    virtual void vf0();'] + own + ['};']))
     if not any(d.startswith(f'struct {cls} ') for d in out):
         return None
