@@ -52,7 +52,7 @@ int fn_00b23fcc(unk_00b23fcc_a0* a0, int a1, unk_00b23fcc_a2* a2) {
     int t0;
     int t1;
     int v0;
-    v0 = (int)((int)((int)((u32)(a2->f_0->f_8) << 2) + (int)((u32)(a2->f_0->f_8) << 6)) + (int)(FIELD(u32, FIELD(u32, (int)((u32)(a2->f_0->f_4) << 2) + (int)(a2->f_0->f_0->f_18), 0), 28)));
+    v0 = (int)((int)((u32)(a2->f_0->f_8) * 68) + (int)(FIELD(u32, FIELD(u32, (int)((u32)(a2->f_0->f_4) << 2) + (int)(a2->f_0->f_0->f_18), 0), 28)));
     t0 = fn_00bc9020((void*)(a0));
     FIELD(u16, v0, 0) = (u16)(t0);
     t1 = fn_00bc9020((void*)((&a0->f_8)));
@@ -84,7 +84,7 @@ int fn_00b24120(void* a0, int a1, unk_00b24120_a2* a2) {
     v2 = (u32)(FIELD(u32, FIELD(u32, (int)((u32)(a2->f_0->f_4) << 2) + (int)(a2->f_0->f_0->f_18), 0), 28));
     if ((int)(a1) > (int)(0)) {
         t0 = fn_00bc9020((void*)(a0));
-        FIELD(u8, (int)((int)((u32)(v1) << 2) + (int)((u32)(v1) << 6)) + (int)(v2), 4) = (u8)(t0);
+        FIELD(u8, (int)((u32)(v1) * 68) + (int)(v2), 4) = (u8)(t0);
     }
     return (int)(1);
 }

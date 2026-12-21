@@ -21,9 +21,9 @@ void fn_00f55f48(unk_00f55f48_a0* a0, int a1, int a2, unk_00f55f48_a3* a3) {
     int v0;
     u32 v1;
     int v2;
-    v0 = (int)((int)((u32)(a0->f_14) << 4) + (int)((u32)(a0->f_14) << 6));
+    v0 = (int)((u32)(a0->f_14) * 80);
     v1 = (u32)((u32)(a0->f_c + 15) & 0xfffffff0);
-    v2 = (int)((int)((int)((u32)(a0->f_14) << 4) + (int)((u32)(a0->f_14) << 6)) + (int)(a1));
+    v2 = (int)((int)((u32)(a0->f_14) * 80) + (int)(a1));
     a3->f_0 = (u32)(a1);
     a3->f_4 = (u32)(v2);
     a3->f_8 = (u32)((int)(v0) + (int)(v2));

@@ -16,6 +16,7 @@ the ones that do not match.
     python tools/lift.py --prune build/check.log
 """
 import bisect
+import os
 from collections import Counter
 import copy
 import itertools
@@ -3628,7 +3629,7 @@ def vtable_loads(words):
     return out
 
 
-def lift(address, words, arity):
+def _lift_any(address, words, arity):
     """Lift; a function failing on a jump into a loop body is lifted again
     with those loops rotated (rotated_loops)."""
     global WHY
@@ -3666,6 +3667,36 @@ def lift(address, words, arity):
                 return r
     if why is not None:
         why.update(probe)
+    return r
+
+
+SHIFT_MUL = re.compile(r'\(int\)\(\(int\)\(\(u32\)\((?P<e>.+?)\) << (?P<a>\d+)\) (?P<op>[-+]) '
+                       r'\(int\)\(\(u32\)\((?P=e)\) << (?P<b>\d+)\)\)')
+
+
+def _shift_mults_x(code):
+    """[code] with a multiply the lifter wrote as two shifts of one value,
+    `(int)((int)((u32)(E) << 3) - (int)((u32)(E) << 1))`, written as the
+    multiply `(int)((u32)(E) * 6)`: GCC expands it to the same shifts but
+    allocates the value's register as the original (fn_008c5128, an
+    array of 6-byte records). [] if there is none."""
+    def rep(m):
+        e = m.group('e')
+        if e.count('(') != e.count(')'):
+            return m.group(0)
+        a, b = 1 << int(m.group('a')), 1 << int(m.group('b'))
+        return f'(int)((u32)({e}) * {a - b if m.group("op") == "-" else a + b})'
+    new = SHIFT_MUL.sub(rep, code)
+    return [new] if new != code else []
+
+def lift(address, words, arity):
+    """Lift (_lift_any), with a multiply GCC expanded to two shifts written
+    as the multiply (permute.shift_mults; WKC2_SHIFT_MULTS=0 turns it off)."""
+    r = _lift_any(address, words, arity)
+    if r is not None and os.environ.get('WKC2_SHIFT_MULTS', '1') != '0':
+        v = _shift_mults_x(r[1])
+        if v:
+            r = (r[0], v[0], r[2])
     return r
 
 

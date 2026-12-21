@@ -11,7 +11,7 @@ void* fn_002a98ac(void* a0) {
     int v0;
     t0 = stub_002a9838((void*)(a0));
     if ((int)(t0) >= (int)(0)) {
-        v0 = (int)((char*)((char*)a0 + (int)((int)((u32)(t0) << 6) + (int)((u32)(t0) << 8))) + 1032);
+        v0 = (int)((char*)((char*)a0 + (int)((u32)(t0) * 320)) + 1032);
     } else {
         v0 = (int)(0);
     }
