@@ -3,7 +3,8 @@
 # lifter output: unpruned lift; drop only what does not compile (repeat), so
 # every near-miss is checked; tools/permute.py; tools/classgen.py
 # (constructors as C++ classes); tools/hkgen.py (Havok hkArray inlines);
-# tools/lift_all.sh.
+# tools/lift_all.sh; tools/clone.py (siblings of what matched) and, when
+# it wrote any, tools/lift_all.sh again.
 #   sh tools/permute_all.sh [python]
 PY=${1:-python3}
 rm -f build/lift_pruned.txt
@@ -17,3 +18,5 @@ $PY tools/permute.py build/check_unpruned.log
 $PY tools/classgen.py
 $PY tools/hkgen.py
 sh tools/lift_all.sh "$PY"
+n=$($PY tools/clone.py | tail -1 | cut -d" " -f1)
+[ "$n" = 0 ] || sh tools/lift_all.sh "$PY"
