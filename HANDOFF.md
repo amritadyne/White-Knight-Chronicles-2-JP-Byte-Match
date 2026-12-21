@@ -78,6 +78,9 @@ tools.
     types the parameter from its narrowest argument, but where a call
     passes a wider value the original zero-extends from 32 bits
     (fn_00836fac: a product of two u16 members, clrldi 32 for ours' 48).
+  - **`minus_consts` (permute.py, +5 on 234 targets).** `E + -N` written
+    as `E - N` (all places, then each alone): GCC folds them differently
+    in a few address/size computations (fn_00230470, four GeoNet menus).
   - Not solved: fn_0078d690 (a global table indexed by a short: the
     original adds the sign-extended index without the clrldi; typed
     arrays and subscripts don't remove it).

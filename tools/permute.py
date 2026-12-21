@@ -2890,6 +2890,24 @@ def wide_narrow_args(code, calls):
     return out
 
 
+MINUS_CONST = re.compile(r'(?<=[\w)]) \+ -(\d+)\b(?!\.)')
+
+
+def minus_consts(code):
+    """[code] with the lift's `X + -N` written `X - N`, all at once, then
+    each alone (at most four): GCC 4.1's front end folds and reassociates
+    the two differently (fn_00230470: `(a1 + v0->f_18) - 2` adds before
+    the addi -2, `+ -2` after). [] if there is none."""
+    spots = list(MINUS_CONST.finditer(code))
+    if not spots:
+        return []
+    out = [MINUS_CONST.sub(r' - \1', code)]
+    if len(spots) > 1:
+        for m in spots[:4]:
+            out.append(code[:m.start()] + f' - {m.group(1)}' + code[m.end():])
+    return out
+
+
 def null_stores(code):
     """[code] with a zero stored as u32 to a place the function also
     reaches as a pointer (FIELD(void*, B, D) elsewhere) stored as that
@@ -4862,6 +4880,10 @@ def only_forms(decls, code, calls, address):
     if 'wide_narrow_args' in ONLY:
         for v, c in wide_narrow_args(code, calls):
             forms += [(decls, x, c) for x in [v] + reorders(v)[:2]]
+    if 'minus_consts' in ONLY:
+        for v in minus_consts(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
+            forms += [(decls, v, c) for c in pure_stubs(calls)]
     if 'null_stores' in ONLY:
         for v in null_stores(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:8] + flips(v)[:4]]
@@ -5039,6 +5061,9 @@ def _forms(item):
     # Narrow callee parameters declared u32 (wide_narrow_args).
     for v, c in wide_narrow_args(code, calls):
         forms += [(decls, v, c)]
+    # Constants subtracted, not added negated (minus_consts).
+    for v in minus_consts(code):
+        forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
     # Zeros stored as the pointer type the place has elsewhere (null_stores).
     for v in null_stores(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
