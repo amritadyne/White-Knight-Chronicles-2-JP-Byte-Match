@@ -100,6 +100,18 @@ tools.
     (fn_008c5128, 6-byte records; fn_001aa390, 48). A lifter fix would
     be the better home (the lift has 6,193 such pairs, most in functions
     that match either way): worth trying with the full cycle.
+  - **`param_homes` (permute.py, +11).** A member of the local `l` that
+    lies past the original's frame (permute reads the original's stdu)
+    is in the caller's parameter save area, 48 + 8k bytes past it: the
+    original took parameter k's address (fn_00c9f120: `f(&a1, 1)` with
+    `u8 a1`, stb r4,168(r1) in a 112-byte frame; ours made a local and
+    a 176-byte frame). The form drops the copy into l and uses `&aK`,
+    the parameter taking the member's type. fn_0001f324 (a1 and a2)
+    still needs its branches reshaped.
+  - **`bool_params` (permute.py).** A parameter stored as a byte declared
+    bool (fn_000da904: cmpdi on it in the original). One function by
+    hand; the restricted run missed it (address list), so the full
+    permute should find it.
   - Looked at, not solved: fn_00d9e3f8 and fn_00d88cec (hkClass static
     constructors, 96%): the two stack arguments' registers r29/r11 are
     swapped; argument types, temporaries and the order of the store

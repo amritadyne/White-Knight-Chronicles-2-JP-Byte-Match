@@ -2637,6 +2637,85 @@ def shift_mults(code):
     return [new] if new != code else []
 
 
+def bool_params(code):
+    """[code] with a parameter the function stores as a byte, `(u8)(aN)` or
+    `(u8)(int)(aN)`, declared bool (each such parameter alone, then all):
+    GCC then tests it as the original does (fn_000da904: cmpdi where an
+    int or pointer parameter gives cmpwi). [] if there is none."""
+    head, _, body = code.partition('\n')
+    m = re.match(r'^(.*?\bfn_[0-9a-f]{8}\()(.*)(\)(?: throw\(\))? \{)$', head)
+    if not m or not m.group(2).strip() or m.group(2) == 'void':
+        return []
+    params = [p.strip() for p in m.group(2).split(',')]
+    names = []
+    for i, p in enumerate(params):
+        n = re.search(r'\b(a\d+)$', p)
+        if n and re.search(rf'\(u8\)(?:\(int\))?\({n.group(1)}\)', body) and not p.startswith('bool '):
+            names.append(i)
+    out = []
+    for sub in [[i] for i in names] + ([names] if len(names) > 1 else []):
+        ps = list(params)
+        for i in sub:
+            ps[i] = 'bool ' + re.search(r'\b(a\d+)$', ps[i]).group(1)
+        out.append(m.group(1) + ', '.join(ps) + m.group(3) + '\n' + body)
+    return out
+
+
+def _orig_frame(address):
+    """The original's frame size (its stdu r1,-F(r1)), or None."""
+    size = _W.get('functions', {}).get(address) if _W else None
+    if not size:
+        return None
+    for w in struct.unpack(f'>{size // 4}I', _W['orig'].read(address, size))[:12]:
+        if w >> 16 == 0xf821 and w & 3 == 1:
+            return -((w & 0xfffc) - 0x10000 if w & 0x8000 else w & 0xfffc)
+    return None
+
+
+def param_homes(decls, code, address, frame=None):
+    """[(decls, code)] with members of the local l that lie past the
+    original's frame, in the caller's parameter save area (48 + 8k bytes
+    past it), written as the address of parameter k: the original takes a
+    parameter's address (`f(&a1, 1)`), GCC stores the parameter to its home
+    slot, and the frame keeps its minimum size (fn_00c9f120: `u8 a1`,
+    stb r4,168(r1) in a 112-byte frame; fn_0001f324: a1 and a2). The
+    lifter's l starts at 112(r1). The parameter takes the member's type."""
+    frame = frame or _orig_frame(address)
+    name = f'struct unk_{address:08x}_l {{'
+    di = next((i for i, d in enumerate(decls) if d.startswith(name)), None)
+    if not frame or di is None:
+        return []
+    head, _, body = code.partition('\n')
+    m = re.match(r'^(.*?\bfn_[0-9a-f]{8}\()(.*)(\)(?: throw\(\))? \{)$', head)
+    if not m:
+        return []
+    params = [p.strip() for p in m.group(2).split(',')] if m.group(2) not in ('', 'void') else []
+    members = re.findall(r'^    (\w[\w ]*?) (f_([0-9a-f]+));$', decls[di], re.M)
+    homes = {}
+    for t, f, off in members:
+        s = 112 + int(off, 16) - frame - 48
+        if s < 0 or s % 8 or s // 8 >= len(params):
+            continue
+        k = s // 8
+        if not re.search(rf'\ba{k}$', params[k]):
+            continue
+        homes[f] = (t, k)
+    if not homes:
+        return []
+    new_body = body
+    for f, (t, k) in homes.items():
+        # drop the store of the parameter into the member, keep the rest
+        new_body = re.sub(rf'^    l\.{f} = \({re.escape(t)}\)\(a{k}\);\n', '', new_body, flags=re.M)
+        new_body = re.sub(rf'\bl\.{f}\b', f'a{k}', new_body)
+        params[k] = f'{t} a{k}'
+    left = [f for _, f, _ in members if f not in homes]
+    d2 = list(decls)
+    if not any(re.search(rf'\bl\.{f}\b', new_body) for f in left) and not re.search(r'\(&l\)|\bl\b(?!\.)', new_body.replace('    unk_', '')):
+        new_body = re.sub(rf'^    unk_{address:08x}_l l;\n', '', new_body, flags=re.M)
+    new = m.group(1) + ', '.join(params) + m.group(3) + '\n' + new_body
+    return [(d2, new)] if new != code else []
+
+
 def null_stores(code):
     """[code] with a zero stored as u32 to a place the function also
     reaches as a pointer (FIELD(void*, B, D) elsewhere) stored as that
@@ -4574,6 +4653,14 @@ def only_forms(decls, code, calls, address):
         for v in shift_mults(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
             forms += [(decls, v, c) for c in pure_stubs(calls)]
+    if 'bool_params' in ONLY:
+        for v in bool_params(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
+            forms += [(decls, v, c) for c in pure_stubs(calls)]
+    if 'param_homes' in ONLY:
+        for d2, v in param_homes(decls, code, address):
+            forms += [(d2, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:6]]
+            forms += [(d2, v, c) for c in pure_stubs(calls)]
     if 'null_stores' in ONLY:
         for v in null_stores(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:8] + flips(v)[:4]]
@@ -4730,6 +4817,12 @@ def _forms(item):
     # Multiplies the lift wrote as two shifts (shift_mults).
     for v in shift_mults(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
+    # Locals past the original's frame as parameters' addresses (param_homes).
+    for d2, v in param_homes(decls, code, address):
+        forms += [(d2, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
+    # Parameters stored as a byte declared bool (bool_params).
+    for v in bool_params(code):
+        forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
     # Zeros stored as the pointer type the place has elsewhere (null_stores).
     for v in null_stores(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
