@@ -2716,6 +2716,29 @@ def param_homes(decls, code, address, frame=None):
     return [(d2, new)] if new != code else []
 
 
+OFFSET_FIELD = re.compile(r'FIELD\((\w+\*?), \(char\*\)(\w+) \+ (-?\d+), ([1-9]\d*)\)')
+
+
+def offset_fields(code):
+    """[(new declarations, code)]: FIELD(T, (char*)V + K, D), a field at D
+    in a record at a constant K from a pointer, read as a member of that
+    record, ((ofs*)((char*)V + K))->v. GCC folds K + D into one
+    displacement for the FIELD form; through the record it adds K first
+    (fn_0002d404: addi -16, then lwz 8, a header before a block). [] if
+    there is none."""
+    decls, seen = [], set()
+
+    def rep(m):
+        t, v, k, d = m.groups()
+        name = f'ofs_{d}_{re.sub(r"\W", "p", t)}'
+        if name not in seen:
+            seen.add(name)
+            decls.append(f'struct {name} {{\n    char pad_0[{d}];\n    {t} v;\n}};')
+        return f'(({name}*)((char*){v} + {k}))->v'
+    new = OFFSET_FIELD.sub(rep, code)
+    return [(decls, new)] if new != code else []
+
+
 def null_stores(code):
     """[code] with a zero stored as u32 to a place the function also
     reaches as a pointer (FIELD(void*, B, D) elsewhere) stored as that
@@ -4662,6 +4685,9 @@ def only_forms(decls, code, calls, address):
         for d2, v in param_homes(decls, code, address):
             forms += [(d2, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:6]]
             forms += [(d2, v, c) for c in pure_stubs(calls)]
+    if 'offset_fields' in ONLY:
+        for extra, v in offset_fields(code):
+            forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
     if 'null_stores' in ONLY:
         for v in null_stores(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:8] + flips(v)[:4]]
@@ -4824,6 +4850,9 @@ def _forms(item):
     # Parameters stored as a byte declared bool (bool_params).
     for v in bool_params(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
+    # Fields at a constant from a pointer read through a record (offset_fields).
+    for extra, v in offset_fields(code):
+        forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:2]]
     # Zeros stored as the pointer type the place has elsewhere (null_stores).
     for v in null_stores(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]

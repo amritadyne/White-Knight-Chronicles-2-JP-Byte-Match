@@ -113,6 +113,11 @@ tools.
     bool (fn_000da904: cmpdi on it in the original). One function by
     hand; the restricted run missed it (address list), so the full
     permute should find it.
+  - **`offset_fields` (permute.py, +6).** `FIELD(T, (char*)V + K, D)`
+    read through a record at V + K, `((ofs*)((char*)V + K))->v`: GCC
+    folds K + D into one displacement for the FIELD form but adds K
+    first through the record (fn_0002d404: addi -16; lwz 8, a block
+    header).
   - Looked at, not solved: fn_00d9e3f8 and fn_00d88cec (hkClass static
     constructors, 96%): the two stack arguments' registers r29/r11 are
     swapped; argument types, temporaries and the order of the store
