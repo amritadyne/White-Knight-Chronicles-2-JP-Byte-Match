@@ -89,6 +89,10 @@ tools.
     character type, so GCC may move the epilogue's loads above the store
     as the original does (fn_004e1254). A stored call result also gets
     the callee returning bool (fn_00073430).
+  - **`null_stores` (permute.py, +5).** A zero the lift stores as u32 to
+    a place the function also stores a pointer to (`FIELD(void*, g, 0) =
+    a0; ... FIELD(u32, g, 0) = 0;`) stored as that pointer type, with the
+    stores reordered (fn_0044531c and four copies).
   - Looked at, not solved: fn_00d9e3f8 and fn_00d88cec (hkClass static
     constructors, 96%): the two stack arguments' registers r29/r11 are
     swapped; argument types, temporaries and the order of the store

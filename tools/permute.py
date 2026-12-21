@@ -2617,6 +2617,23 @@ def _args_at(text, open_paren):
     return None
 
 
+def null_stores(code):
+    """[code] with a zero stored as u32 to a place the function also
+    reaches as a pointer (FIELD(void*, B, D) elsewhere) stored as that
+    pointer type: `FIELD(void*, g, 0) = (void*)(a0); ... FIELD(u32, g, 0)
+    = (u32)(0);` in the lift is one pointer variable set and cleared in the
+    source, and GCC then schedules the epilogue as the original does
+    (fn_0044531c and its copies, with the stores reordered). [] if none."""
+    zre = re.compile(r'FIELD\(u32, ([^;=]*?), (-?\d+)\) = \(u32\)\(0\);')
+    new = code
+    for m in set(zre.findall(code)):
+        b, d = m
+        t = re.search(rf'FIELD\(((?:\w+ ?)\*+), {re.escape(b)}, {d}\)', code)
+        if t:
+            new = new.replace(f'FIELD(u32, {b}, {d}) = (u32)(0);', f'FIELD({t.group(1)}, {b}, {d}) = ({t.group(1)})(0);')
+    return [new] if new != code else []
+
+
 def bool_stores(decls, code, calls):
     """[(decls, code, calls)] with the byte stores of a function (FIELD(u8,
     ...) = (u8)(...) and u8 members assigned) made bool stores. bool is
@@ -4533,6 +4550,9 @@ def only_forms(decls, code, calls, address):
     if 'member_bases' in ONLY:
         for extra, v in member_bases(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    if 'null_stores' in ONLY:
+        for v in null_stores(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:8] + flips(v)[:4]]
     if 'bool_stores' in ONLY:
         for d2, v, c in bool_stores(decls, code, calls):
             forms += [(d2, x, c) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
@@ -4683,6 +4703,9 @@ def _forms(item):
     # taken first (member_bases), lifted and in offset order.
     for extra, v in member_bases(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    # Zeros stored as the pointer type the place has elsewhere (null_stores).
+    for v in null_stores(code):
+        forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
     # Byte stores as bool stores (bool_stores).
     for d2, v, c in bool_stores(decls, code, calls):
         forms += [(d2, x, c) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
