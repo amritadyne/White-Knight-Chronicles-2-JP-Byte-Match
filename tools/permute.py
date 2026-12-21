@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import JOBS
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_flags, load_functions, load_units
-from lift import callee_name, EXTERN_PURE, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, u32_objects, u32_voids, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
+from lift import _call_spans, callee_name, EXTERN_PURE, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, u32_objects, u32_voids, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -2793,6 +2793,57 @@ def modulos(code):
     return [new] if new != code else []
 
 
+def wide_mixed_params(code, calls, limit=4):
+    """[(code, calls)] with an int parameter passed on to calls and also
+    used elsewhere declared long long, as the callees' parameters there;
+    its other uses keep the int cast (fn_00525adc: `if (a1 != -1)
+    stub(a1)`, mr where ours has extsw). lift.wide_params takes only
+    parameters used in calls alone. Each parameter alone, then all."""
+    m = re.match(r'^(.*?\w+\()(.*?)(\)(?: throw\(\))? \{)$', code.split('\n', 1)[0])
+    if not m or not m.group(2) or m.group(2) == 'void':
+        return []
+    params = [x.strip() for x in m.group(2).split(',')]
+    body = code.split('\n', 1)[1]
+    names = {key: callee_name(key, local) for key, (_, _, local) in calls.items()}
+    found = {}
+    for k, prm in enumerate(params):
+        pm = re.fullmatch(r'(int|u32) (a\d+)', prm)
+        if not pm:
+            continue
+        ty, name = pm.groups()
+        if re.search(rf'&{name}\b|\b{name}\s*(?:[-+*/|&^]?=(?!=)|\+\+|--)', body):
+            continue
+        uses = []
+        for key, fname in names.items():
+            for _, _, args in _call_spans(body, fname):
+                uses += [(key, i) for i, arg in enumerate(args) if arg == f'({ty})({name})']
+        total = len(re.findall(rf'\b{name}\b', body))
+        if uses and len(uses) < total:
+            found[k] = uses
+    sets = [[k] for k in found] + ([list(found)] if len(found) > 1 else [])
+    out = []
+    for sel in sets:
+        ps, new, text = list(params), dict(calls), body
+        for k in sel:
+            ty, name = params[k].split()
+            ps[k] = f'long long {name}'
+            for key, fname in names.items():
+                for st, en, args in reversed(_call_spans(text, fname)):
+                    if f'({ty})({name})' in args:
+                        a2 = ['@@W@@' if a == f'({ty})({name})' else a for a in args]
+                        text = text[:st] + f'{fname}({", ".join(a2)})' + text[en:]
+            text = text.replace(f'({ty})({name})', '@@C@@')
+            text = re.sub(rf'\b{name}\b', f'({ty})({name})', text)
+            text = text.replace('@@C@@', f'({ty})({name})').replace('@@W@@', name)
+            for key, i in found[k]:
+                rtype, types, local = new[key]
+                t2 = list(types)
+                t2[i] = 'long long'
+                new[key] = (rtype, tuple(t2) if isinstance(types, tuple) else t2, local)
+        out.append(('\n'.join([m.group(1) + ', '.join(ps) + m.group(3), text]), new))
+    return out[:limit]
+
+
 def valued_voids(code, calls):
     """[calls] with a callee the lift declared void (its result unread)
     declared to return int instead: each alone (at most four), then all.
@@ -3547,6 +3598,98 @@ def variants(code):
         extras += reorders(other)[:24]
     extras = list(dict.fromkeys(extras))[:MAX_EXTRAS]
     return list(dict.fromkeys(extras + reorders(code) + composites(code)))
+
+
+_GA_INDEX = [
+    (re.compile(r'\(int\)\(\(int\)\(\(u32\)\((.+)\) << (\d)\)\)'), lambda x, m: f'(int)({x})'),
+    (re.compile(r'\(int\)\(\(unsigned long long\)\((.+)\) << (\d)\)'), lambda x, m: f'(u32)({x})'),
+    (re.compile(r'\(int\)\(\(\(u32\)\((.+)\) << (\d)\) & (0x[0-9a-f]+)\)'),
+     lambda x, m: {0xff: f'(u8)({x})', 0xffff: f'(u16)({x})'}.get(int(m.group(3), 16) >> int(m.group(2)))),
+]
+
+
+def global_arrays(decls, code):
+    """[(decls, code)]: an extern char global read only through
+    FIELD(T, (char*)g + (i << S), D) declared as an array of records of
+    1 << S bytes with a member at each D, g[i].v: GCC indexes a global
+    array with a sign-extended offset and no clrldi of the address
+    (fn_00739d0c). A member at or past the record's end is a flexible
+    array, g[i].x[k] (there: struct { char p[4]; u32 x[]; }, D 4)."""
+    fa = re.search(r'\bfn_([0-9a-f]{8})\(', code.split('\n', 1)[0])
+    tag = fa.group(1) if fa else 'x'
+    out = []
+    for d in decls:
+        gm = re.fullmatch(r'extern char (g_[0-9a-f]{8}_\d+)\[\];', d)
+        if not gm:
+            continue
+        g = gm.group(1)
+        spans, i = [], 0
+        while True:
+            j = code.find(f'FIELD(', i)
+            if j < 0:
+                break
+            depth, e = 0, None
+            for n in range(j + 5, len(code)):
+                if code[n] == '(':
+                    depth += 1
+                elif code[n] == ')':
+                    depth -= 1
+                    if depth == 0:
+                        e = n
+                        break
+            if e is None:
+                break
+            args = _top_split(code[j + 6:e])
+            i = j + 6
+            if len(args) == 3 and args[1].startswith(f'(char*){g} + '):
+                spans.append((j, e + 1, args))
+        if not spans or len(spans) != len(re.findall(rf'\b{g}\b', code)):
+            continue
+        acc, shift = [], None
+        for st, en, (t, base, disp) in spans:
+            off = base[len(f'(char*){g} + '):]
+            idx = None
+            for rx, mk in _GA_INDEX:
+                m = rx.fullmatch(off)
+                if m and m.group(1).count('(') == m.group(1).count(')'):
+                    idx = mk(m.group(1), m)
+                    break
+            sz = SIZES.get(t)
+            if idx is None or not sz or not disp.isdigit() or shift not in (None, int(m.group(2))):
+                break
+            shift = int(m.group(2))
+            acc.append((st, en, t, sz, int(disp), idx))
+        else:
+            e = 1 << shift
+            inside = sorted({(dd, t, sz) for _, _, t, sz, dd, _ in acc if dd + sz <= e})
+            past = {(t, sz) for _, _, t, sz, dd, _ in acc if dd + sz > e}
+            if len(past) > 1 or any(dd < e < dd + sz for _, _, t, sz, dd, _ in acc):
+                continue
+            if any(dd % sz for dd, _, sz in inside) or any(e % sz for _, _, _, sz, _, _ in acc):
+                continue
+            if any(x[0] < y[0] + y[2] for x, y in zip(inside[1:], inside)):
+                continue                           # overlapping members
+            name = f'ga_{tag}_{g[11:]}'
+            mem, pos = [], 0
+            for dd, t, sz in inside:
+                if dd > pos:
+                    mem.append(f'    char p_{pos:x}[{dd - pos}];')
+                mem.append(f'    {t} f_{dd:x};')
+                pos = dd + sz
+            if e > pos:
+                mem.append(f'    char p_{pos:x}[{e - pos}];')
+            if past:
+                (pt, psz), = past
+                mem.append(f'    {pt} x[];')
+            if past and any(dd >= e and (dd - e) % psz for _, _, t, sz, dd, _ in acc if dd + sz > e):
+                continue
+            new = code
+            for st, en, t, sz, dd, idx in reversed(acc):
+                ref = f'{g}[{idx}].f_{dd:x}' if dd + sz <= e else f'{g}[{idx}].x[{(dd - e) // sz}]'
+                new = new[:st] + ref + new[en:]
+            d2 = [x if x != d else f'struct {name} {{\n' + '\n'.join(mem) + f'\n}};\nextern {name} {g}[];' for x in decls]
+            out.append((d2, new))
+    return out
 
 
 def defined_globals(decls):
@@ -5049,6 +5192,14 @@ def only_forms(decls, code, calls, address):
         for v in modulos(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
             forms += [(decls, v, c) for c in pure_stubs(calls)]
+    if 'global_arrays' in ONLY:
+        for d2, v in global_arrays(decls, code):
+            forms += [(d2, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:2]]
+            forms += [(d2, v, c) for c in valued_voids(v, calls) + pure_stubs(calls)]
+    if 'wide_mixed_params' in ONLY:
+        for v, c in wide_mixed_params(code, calls):
+            forms += [(decls, x, c) for x in [v] + reorders(v)[:4] + flips(v)[:2]]
+            forms += [(decls, v, c2) for c2 in pure_stubs(c)]
     if 'valued_voids' in ONLY:
         for c in valued_voids(code, calls):
             forms += [(decls, x, c) for x in [code] + reorders(code)[:2]]
@@ -5248,6 +5399,13 @@ def _forms(item):
     # Void callees declared with a value (valued_voids).
     for c in valued_voids(code, calls):
         forms += [(decls, code, c)]
+    # Globals read as arrays of records (global_arrays).
+    for d2, v in global_arrays(decls, code):
+        forms += [(d2, x, calls) for x in [v] + reorders(v)[:2]]
+        forms += [(d2, v, c) for c in valued_voids(v, calls)]
+    # Parameters passed on and used elsewhere, wide (wide_mixed_params).
+    for v, c in wide_mixed_params(code, calls):
+        forms += [(decls, x, c) for x in [v] + reorders(v)[:2]]
     # Tests of E == 0 through abs (abs_tests).
     for v in abs_tests(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
