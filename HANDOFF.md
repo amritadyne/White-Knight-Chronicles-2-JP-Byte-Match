@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **28,100 match** (2026-12-21 night): main's 28,093 (another session's
+  global_arrays, wide_mixed_params, extern pure_stubs) merged with Moss's
+  unsigned_args (+7 in two restricted runs). Nothing lost.
 - **28,075 match** (2026-12-21 night, Moss's job 11 on top of main's
   28,045): classgen chain constructors (+28), permute forms minus_consts,
   narrow_zero_tests, narrow_nonzero_tests, byval_returns (+30 since the
