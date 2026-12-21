@@ -54,7 +54,8 @@ tools.
     the newline), so any function some src/perm file calls was never
     permuted or randpermed. Now `[^;\n]$`. All forms on those 194 (48,479
     variants): +7.
-  - **`local_pads` (permute.py, default cycle, +17; clone.py the same).**
+  - **`local_pads` (permute.py, default cycle, +17, then +4 with pads up
+    to 64 bytes; clone.py the same).**
     Where the original's stack frame is bigger than ours for the same
     code, the local `l` is bigger: `char l[N]` 8 to 32 bytes longer, or
     `struct unk_<a>_l` with `u32 pad_frame[]` at its end (fn_00ec8bf8:

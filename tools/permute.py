@@ -2789,18 +2789,19 @@ def pure_stubs(calls):
 
 def local_pads(decls, code, address):
     """[(decls, code)] with the local l (char l[N], or struct unk_<a>_l)
-    8 to 32 bytes bigger: the original's frame is bigger than ours for the
+    8 to 64 bytes bigger: the original's frame is bigger than ours for the
     same code (fn_00ec8bf8: 144 bytes where the lifted char l[8] gives
-    128; the hkReferencedObject_5 clones: 192 for 176)."""
+    128; the hkReferencedObject_5 clones: 192 for 176; fn_00a987b0: 176 for
+    128)."""
     out = []
     are = re.compile(r'^(    char l\[)(\d+)(\])', re.M)
     if are.search(code):
         out += [(decls, are.sub(lambda m: f'{m.group(1)}{int(m.group(2)) + k}{m.group(3)}', code, count=1))
-                for k in (8, 16, 24, 32)]
+                for k in (8, 16, 24, 32, 40, 48, 56, 64)]
     name = f'struct unk_{address:08x}_l {{'
     for i, d in enumerate(decls):
         if d.startswith(name) and d.rstrip().endswith('};'):
-            for k in (8, 16, 24, 32):
+            for k in (8, 16, 24, 32, 40, 48, 56, 64):
                 nd = d.rstrip()[:-2] + f'    u32 pad_frame[{k // 4}];\n}};'
                 out.append((decls[:i] + [nd] + decls[i + 1:], code))
     return out
