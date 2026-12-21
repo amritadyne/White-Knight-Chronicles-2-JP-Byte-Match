@@ -4501,7 +4501,9 @@ def only_forms(decls, code, calls, address):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
     if 'pure_stubs' in ONLY:
         for c in pure_stubs(calls):
-            forms += [(decls, x, c) for x in [code] + reorders(code)[:4]]
+            forms += [(decls, x, c) for x in [code] + reorders(code)[:4] + flips(code)[:4]]
+            # with a tail call made to return its result (fn_00432a24)
+            forms += [(decls, v, c2) for v, c2 in float_returns(code, c)]
     if 'local_pads' in ONLY:
         for d2, v in local_pads(decls, code, address):
             forms += [(d2, x, calls) for x in [v] + reorders(v)[:4]]
@@ -4645,7 +4647,8 @@ def _forms(item):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
     # Callees in the same file declared pure (pure_stubs).
     for c in pure_stubs(calls):
-        forms += [(decls, x, c) for x in [code] + reorders(code)[:2]]
+        forms += [(decls, x, c) for x in [code] + reorders(code)[:2] + flips(code)[:2]]
+        forms += [(decls, v, c2) for v, c2 in float_returns(code, c)]
     # The local l bigger, for a bigger frame (local_pads).
     for d2, v in local_pads(decls, code, address):
         forms += [(d2, x, calls) for x in [v] + reorders(v)[:2]]
