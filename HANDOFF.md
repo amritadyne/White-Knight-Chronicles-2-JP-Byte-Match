@@ -34,6 +34,26 @@ tools.
   again; a cloud session starts without one, so restrict its permute
   with `WKC2_PERM_ADDRS`.
 
+<!-- moss-10 -->
+- Cloud session "Moss", 2026-12-21, tenth job (Warden: all-day queue).
+  27,622 -> **NUMBERS10** (nothing lost at any step).
+  - **Member arrays: where the member sits in its record (permute.py
+    `member_arrays`, +39).** The clone.py batch diff showed the failing
+    loose-pass targets were the lifter's `FIELD(T, B + (i*E + C), D)`
+    record accesses written as `((marr*)B)->arr[i].v`. GCC splits a pad P
+    and the member's offset s in its record as addi `(P & ~15) + (s & ~15)`
+    and displacement `(P & 15) + (s & 15)`, so the original's addi and
+    displacement fix P and s, and the form must try them: every s up to
+    32 that suits the member's size, pad `C + D - s`, `char x_[s]` before
+    the member (fn_005713d4: s 8; fn_00572220: s 13). Also with `void*`
+    temporaries read only through FIELD inlined first (fn_005713f4).
+    Restricted permutes (`WKC2_PERM_ONLY=member_arrays`): +24, then +15.
+  - **Bug: permute.py and randperm.py skipped 197 near-misses.** Their
+    "already in src/perm" test, `^\S.*?\bfn_X\([^\n]*[^;]$`, took a
+    prototype followed by a blank line for a definition (`[^;]` matched
+    the newline), so any function some src/perm file calls was never
+    permuted or randpermed. Now `[^;\n]$`. All forms on those 194 (48,479
+    variants): +7.
 <!-- moss-9 -->
 - Cloud session "Moss", 2026-12-21, ninth job (Warden: the 81.63% clone
   cluster, then randperm). 27,569 -> 27,574 (+5), then merged with
