@@ -3068,6 +3068,51 @@ def byval_returns(decls, code, calls):
     return [([BV12] + list(decls), new, c2)]
 
 
+def unsigned_args(code, calls):
+    """[(code, calls)] with a callee's int parameter declared u32 and each
+    call's argument there cast to u32: where a call passes a u32 (a
+    member loaded with lwz) the original passes it without the extsw the
+    int needs (fn_0078c250: fn_0004dfc8's third parameter, constants in
+    the other calls). Parameters some call passes a non-constant to; one
+    variant per parameter, at most six."""
+    names = {callee_name(k, v[2]): k for k, v in calls.items()}
+    out = []
+    for name, key in names.items():
+        rtype, types, local = calls[key]
+        sites = []
+        for m in re.compile(rf'\b{re.escape(name)}\(').finditer(code):
+            args = _args_at(code, m.end() - 1)
+            if args and len(args) == len(types):
+                sites.append(args)
+        if not sites:
+            continue
+        for i, t in enumerate(types):
+            if t != 'int' or len(out) >= 6:
+                continue
+            texts = [code[a[i][0]:a[i][1]].strip() for a in sites]
+            if all(re.fullmatch(r'\(int\)\(-?\d+\)|-?\d+', x) for x in texts):
+                continue
+            new, pos = code, 0
+            while True:
+                m = re.compile(rf'\b{re.escape(name)}\(').search(new, pos)
+                if not m:
+                    break
+                args = _args_at(new, m.end() - 1)
+                pos = m.end()
+                if not args or len(args) <= i:
+                    continue
+                st, e = args[i]
+                a = new[st:e].strip()
+                lead = new[st:e][:len(new[st:e]) - len(new[st:e].lstrip())]
+                a2 = f'(u32){a[5:]}' if a.startswith('(int)') else f'(u32)({a})'
+                new = new[:st] + lead + a2 + new[e:]
+            c2, nt = dict(calls), list(types)
+            nt[i] = 'u32'
+            c2[key] = (rtype, type(types)(nt), local)
+            out.append((new, c2))
+    return out
+
+
 MINUS_CONST = re.compile(r'(?<=[\w)]) \+ -(\d+)\b(?!\.)')
 
 
@@ -5190,6 +5235,9 @@ def only_forms(decls, code, calls, address):
     if 'byval_returns' in ONLY:
         for d, v, c in byval_returns(decls, code, calls):
             forms += [(d, x, c) for x in [v] + reorders(v)[:4]]
+    if 'unsigned_args' in ONLY:
+        for v, c in unsigned_args(code, calls):
+            forms += [(decls, x, c) for x in [v] + reorders(v)[:2]]
     if 'narrow_nonzero_tests' in ONLY:
         for v in narrow_nonzero_tests(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
@@ -5406,6 +5454,9 @@ def _forms(item):
     # A struct returned and passed on by value (byval_returns).
     for d, v, c in byval_returns(decls, code, calls):
         forms += [(d, x, c) for x in [v] + reorders(v)[:2]]
+    # Int callee parameters declared u32 (unsigned_args).
+    for v, c in unsigned_args(code, calls):
+        forms += [(decls, v, c)]
     # Narrow callee parameters declared u32 (wide_narrow_args).
     for v, c in wide_narrow_args(code, calls):
         forms += [(decls, v, c)]

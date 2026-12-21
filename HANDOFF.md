@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **28,100 match** (2026-12-21 night): main's 28,093 (another session's
+  global_arrays, wide_mixed_params, extern pure_stubs) merged with Moss's
+  unsigned_args (+7 in two restricted runs). Nothing lost.
 - **28,075 match** (2026-12-21 night, Moss's job 11 on top of main's
   28,045): classgen chain constructors (+28), permute forms minus_consts,
   narrow_zero_tests, narrow_nonzero_tests, byval_returns (+30 since the
@@ -133,6 +136,20 @@ tools.
     pairs in one function (fn_00032cc0) put the temporary at a 4-aligned
     slot (`lwz` pairs for the `ld`); aligned(8) or a packed u64 don't fix
     it.
+  - **`unsigned_args` (permute.py, +4 on 358 near-misses at 50%+; delta
+    group "ours extra extsw").** A callee's int parameter declared u32,
+    each argument there cast to u32: a u32 member passed where the lift
+    typed the parameter int from the constants in other calls gets an
+    extsw the original doesn't have (fn_0078c250: fn_0004dfc8's third).
+  - Not solved: the 32-byte two-vtable constructors with no member
+    stores (16 functions, delta group "lacks lwz, rldicl, stw", e.g.
+    fn_00f45ac0: the first vtable through the clrldi copy). An empty inline
+    root constructor loses the first store, even with `asm volatile("")`
+    or a `"memory"` clobber in it, with a virtual destructor, or with an
+    implicit middle class. fn_000358f8 (a table of 188-byte elements at
+    g + 0x31cc4: the original adds the extsw'd product to g + 0x30000 and
+    keeps 7364 as the displacement): typed subscripts and nested structs
+    fold the constant into the index (33-43%).
   - Not solved: fn_0078d690 (a global table indexed by a short: the
     original adds the sign-extended index without the clrldi; typed
     arrays and subscripts don't remove it).
