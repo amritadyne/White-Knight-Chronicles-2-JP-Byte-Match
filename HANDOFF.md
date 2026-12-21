@@ -54,6 +54,34 @@ tools.
     the newline), so any function some src/perm file calls was never
     permuted or randpermed. Now `[^;\n]$`. All forms on those 194 (48,479
     variants): +7.
+  - **`local_pads` (permute.py, default cycle, +17; clone.py the same).**
+    Where the original's stack frame is bigger than ours for the same
+    code, the local `l` is bigger: `char l[N]` 8 to 32 bytes longer, or
+    `struct unk_<a>_l` with `u32 pad_frame[]` at its end (fn_00ec8bf8:
+    frame 144 where the lifted `char l[8]` gives 128). clone.py now also
+    tries pairs whose lifts are identical but whose frames differ.
+  - **`compile_texts` (check.py) used one scratch directory, build/texts,**
+    so `tools/research/flag_sweep.py` beside a permute crashed (its
+    docstring said it was safe). Now `build/texts_<pid>` on Linux.
+  - **The untried flag pairs: a dead end.** 18 sets (`-O2 -fno-tree-pre`
+    with -fno-tree-dominator-opts, -copyrename, -if-conversion, -ivopts,
+    -tree-copy-prop, -loop-optimize, -crossjumping, -tree-ter,
+    -strict-aliasing; `-Os` with -fno-schedule-insns, -tree-dce,
+    -tree-ter, -reorder-blocks; `-O1` with -fno-strict-aliasing,
+    -schedule-insns, -tree-dce; `-O3` with -fno-strict-aliasing,
+    -schedule-insns) over 15,625 near-misses: 2 match (fn_00b0a064 with
+    -fno-tree-pre -fno-tree-dominator-opts, fn_0056ffb0 with -Os
+    -fno-tree-dce), installed in src/game/flags/. +2. Don't sweep more
+    pairs.
+  - Looked at, not solved: delta group 3 ("lacks addi", 22), e.g.
+    fn_000e4930: `&g.f_8` passed to a call is a TOC entry for g+8 in ours
+    and g's own entry plus `addi 8` in the original; defining g in the
+    file (permute's defined_globals) gives 94.87% but keeps the TOC+8
+    entry. Delta group 12 ("extra extsw", 14), e.g. fn_007c8db4: an int
+    parameter passed on (lift.wide_params already makes it long long:
+    75%), then the scheduling of `li r7,0` differs. Delta group 5 ("extra
+    rldicl"), e.g. fn_00776f7c: a u16 argument zero-extended, with
+    scheduling differences all through; not a form fix.
 <!-- moss-9 -->
 - Cloud session "Moss", 2026-12-21, ninth job (Warden: the 81.63% clone
   cluster, then randperm). 27,569 -> 27,574 (+5), then merged with

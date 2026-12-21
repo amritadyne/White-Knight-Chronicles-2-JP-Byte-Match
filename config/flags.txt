@@ -2664,3 +2664,5 @@ src/*/auto_0100d980.cpp -O2 -fno-strict-aliasing
 src/*/auto_0100d980_*.cpp -O2 -fno-strict-aliasing
 src/*/auto_010110f0.cpp -O2 -fno-strict-aliasing
 src/*/auto_010110f0_*.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_0056ffb0.cpp -Os -fno-tree-dce
+src/game/flags/fn_00b0a064.cpp -O2 -fno-tree-pre -fno-tree-dominator-opts
