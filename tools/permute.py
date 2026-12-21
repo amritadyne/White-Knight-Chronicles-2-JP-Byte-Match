@@ -2793,6 +2793,25 @@ def modulos(code):
     return [new] if new != code else []
 
 
+def valued_voids(code, calls):
+    """[calls] with a callee the lift declared void (its result unread)
+    declared to return int instead: each alone (at most four), then all.
+    GCC orders the call's argument set-up differently for a function with
+    a value (fn_007a1a2c: memset's trampoline, li r5 before mr r3; all six
+    of its copies). The reverse of lift.unread_results."""
+    keys = [k for k, (rtype, _, _) in calls.items() if rtype == 'void']
+    if not keys:
+        return []
+    out = []
+    for sub in [[k] for k in keys[:4]] + ([keys] if len(keys) > 1 else []):
+        new = dict(calls)
+        for k in sub:
+            _, t, local = new[k]
+            new[k] = ('int', t, local)
+        out.append(new)
+    return out
+
+
 def null_stores(code):
     """[code] with a zero stored as u32 to a place the function also
     reaches as a pointer (FIELD(void*, B, D) elsewhere) stored as that
@@ -4746,6 +4765,9 @@ def only_forms(decls, code, calls, address):
         for v in modulos(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
             forms += [(decls, v, c) for c in pure_stubs(calls)]
+    if 'valued_voids' in ONLY:
+        for c in valued_voids(code, calls):
+            forms += [(decls, x, c) for x in [code] + reorders(code)[:2]]
     if 'null_stores' in ONLY:
         for v in null_stores(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:8] + flips(v)[:4]]
@@ -4914,6 +4936,9 @@ def _forms(item):
     # Remainders the lift wrote as divide, multiply, subtract (modulos).
     for v in modulos(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
+    # Void callees declared with a value (valued_voids).
+    for c in valued_voids(code, calls):
+        forms += [(decls, code, c)]
     # Zeros stored as the pointer type the place has elsewhere (null_stores).
     for v in null_stores(code):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]

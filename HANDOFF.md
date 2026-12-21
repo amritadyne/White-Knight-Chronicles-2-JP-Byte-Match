@@ -57,6 +57,23 @@ tools.
     near-misses had the shape; +3 (fn_00c2a9b4, fn_0086ed04,
     fn_00e60794), 0 lost. Six more (fn_007a1a2c, fn_0074be7c, ...) are at
     95%: `li r5,7168` and `mr r3,r29` swapped before a memset call.
+  - **`valued_voids` (permute.py, +12).** A callee the lift declared void
+    (result unread) declared to return int: GCC sets up the call's
+    arguments in another order for a function with a value (fn_007a1a2c
+    and its five copies: memset's trampoline, `li r5` before `mr r3`;
+    `builtin_calls`' memset doesn't match them). Each void callee alone
+    (up to four), then all. Restricted run on the 653 near-misses at 50%+
+    that call a void callee.
+  - **fn_0001f324 by hand (+1, src/game/auto_0001f214.cpp):**
+    param_homes (a1 and a2 by address) and the branch written as
+    `if (a3) { f(a0, &a1, &a2); if (a1 == -1) return -1; }`.
+  - Bitfield rotates: the clears already have `bit_clears`
+    (`bitfield_clears`); fn_00654e84's remaining difference is the order
+    of the stores after it, not the rotate. Constructor vtable stores:
+    left to classgen's notes (lines on the 42 two-store constructors).
+  - Not solved: fn_005b06e4 (clrldi of the first stub's result before
+    or after `ld r31` in a sibling-call epilogue; return and parameter
+    types, nesting the calls, pure: no change).
 <!-- moss-10 -->
 - Cloud session "Moss", 2026-12-21, tenth job (Warden: all-day queue).
   27,622 -> **27,900** (+278; nothing lost at any step; every form
