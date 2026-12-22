@@ -3650,7 +3650,7 @@ def timer_blocks(result):
             return m.group(0)
         dead.update((mftb, h))
         tls.add(t)
-        stream = f'@{t}@' if m['t'] else f'**(hk_mon_stream**)&{m["s"]}'
+        stream = f'@{t}@'
         after = ''.join(f"{m['i']}{x}\n" for x in els)
         if '12' in names:
             return f"{m['i']}HK_TIMER_LIST({stream}, {names['0']}, {names['12']});\n" + after
@@ -3663,12 +3663,14 @@ def timer_blocks(result):
             code = re.sub(rf'\n[ \t]+[\w ]+\*? {v};(?=\n)', '', code)
     out = []
     for d in decls:
-        m = re.fullmatch(r'(extern )?__thread char (\w+)\[4\];', d)
-        if m and m[2] in tls and not re.search(rf'\b{m[2]}\b', re.sub(rf'@{m[2]}@', '', code)):
-            d = f'{m[1] or ""}__thread hk_mon_stream* {m[2]};'
-            code = code.replace(f'@{m[2]}@', f'*{m[2]}')
+        # char[4] or a struct whose first member is the stream pointer
+        m = re.fullmatch(r'(extern )?__thread (?:char (\w+)\[4\]|\w+ (\w+));', d)
+        name = m and (m[2] or m[3])
+        if name in tls and not re.search(rf'\b{name}\b', re.sub(rf'@{name}@', '', code)):
+            d = f'{m[1] or ""}__thread hk_mon_stream* {name};'
+            code = code.replace(f'@{name}@', f'*{name}')
         out.append(d)
-    code = re.sub(r'@(\w+)@', r'**(hk_mon_stream**)(\1)', code)
+    code = re.sub(r'@(\w+)@', r'**(hk_mon_stream**)&(\1)', code)
     return out, code, callees
 
 
