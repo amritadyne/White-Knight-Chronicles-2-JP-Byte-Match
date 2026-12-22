@@ -668,7 +668,12 @@ tools.
       95%. Open: the getVtable form (a local object's vtable read back:
       fn_00d7d550, fn_00ef5a60 at 87 to 92%, the vtable in r8 where the
       original has r0), and fn_00d1fd3c (95%, first type info: an
-      r28/r29 swap).
+      r28/r29 swap). The order of the type info constructor's parameters
+      decides registers: (cleanup, finish, name, vtable) takes
+      fn_00ef5a60 to 95.92% (name and finish registers still swapped;
+      one symbol or a string literal for both names, extern order: no
+      change), but three orders over all 102 gave no new match, so the
+      tool tries one.
     - **Virtual-call wide parameters (permute.wide_virtual_params, +1).**
       An int parameter only passed on to virtual calls becomes long long
       there and in the virtual's declaration (fn_00f3f360; fn_00dcc4fc
