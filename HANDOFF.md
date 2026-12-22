@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,304 match** (2026-12-22): Lark's static_guards, template static
+  members in static initializers (+13). Nothing lost.
 - **28,291 match** (2026-12-22): main (28,225: the PC's full permute,
   the array move template, default_params) merged with Lark's 28,245.
   Nothing lost.
@@ -184,6 +186,18 @@ tools.
     voided, defined_globals and tail_flips was a form, never all three.
     Now the default forms add the voided code's tail_flips with the
     globals defined. 41,347 variants on the game-code near-misses.
+  - **`static_guards` (permute.py, +13).** Static initializers that also
+    initialize template static members (fn_00b84e20 and 12 like it, mostly
+    0xb0-0xb9 MX/me units): GCC guards each with `if (++guard == 1)` (a
+    64-bit guard: ld, addi, cmpdi 1, std), and the lift turns the chain
+    into nested `G = G + 1; if (G != 1) { rest } init; rest` with the
+    rest copied. static_guards rewrites it as `if (++(&G)->f_0 == 1) {
+    init }` blocks, and only the ctor objects are defined in the file
+    (`defined_except`: guards and guarded statics stay extern; defining
+    them all is 49%). In the void_flips forms. The 115 game-code
+    static-initializer near-misses left are other shapes: struct copies
+    from constant records (fn_0081231c), float members (fn_006ab0ec and
+    five of 276 bytes, where the lift splits a record's TOC slots).
   - **`bitfield_inserts` with pure callees (+6):** the fn_005ac690
     family (`x |= bit` through the result of a same-file call; the bit
     field form gave lwz for lwzu, the pure callee puts stdu before the

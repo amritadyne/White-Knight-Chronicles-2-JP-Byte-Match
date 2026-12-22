@@ -2970,6 +2970,58 @@ def wide_ptr_args(code, calls, limit=4):
     return out[:limit]
 
 
+_GUARD_INC = re.compile(r'^(    )\(&(g_[0-9a-f]{8}_\d+)\)->f_0 = \(u64\)\(\(&\2\)->f_0 \+ 1\);$')
+
+
+def static_guards(code):
+    """(code, guards) with the lift's chain of template static member
+    guards in a static initializer (`G = G + 1; if (G != 1) { rest }
+    init; rest` at the top level, the rest copied) written as the source's
+    `if (++G == 1) { init }` blocks, or None (fn_00b84e20). guards: the
+    guard globals and the globals their blocks set."""
+    lines = code.split('\n')
+    starts = [i for i, l in enumerate(lines) if _GUARD_INC.match(l)]
+    if not starts:
+        return None
+    out, i, names = lines[:starts[0]], starts[0], set()
+    while i < len(lines):
+        m = _GUARD_INC.match(lines[i])
+        if not m:
+            if lines[i].strip() == 'return;' and i + 1 < len(lines) and lines[i + 1] == '}':
+                i += 1
+                continue
+            out.append(lines[i])
+            i += 1
+            continue
+        g = m.group(2)
+        if i + 1 >= len(lines) or lines[i + 1] != f'    if ((&{g})->f_0 != 1) {{':
+            return None
+        j = i + 2
+        depth = 1
+        while j < len(lines) and depth:
+            depth += lines[j].count('{') - lines[j].count('}')
+            j += 1
+        # lines[j-1] closes the if; the guarded statements follow, to the
+        # next guard or the end of the function
+        k = j
+        while k < len(lines) and not _GUARD_INC.match(lines[k]) and lines[k] != '}':
+            k += 1
+        body = [l for l in lines[j:k] if l.strip() != 'return;']
+        if not body or any(not l.startswith('    ') or l.startswith('     ') for l in body):
+            return None
+        names.add(g)
+        names |= set(re.findall(r'\bg_[0-9a-f]{8}_\d+\b', ' '.join(body)))
+        out += [f'    if (++(&{g})->f_0 == 1) {{'] + ['    ' + l for l in body] + ['    }']
+        i = k
+    return '\n'.join(out), names
+
+
+def defined_except(decls, names):
+    """defined_globals, but the globals in names stay extern."""
+    return [d if any(re.search(rf'\b{n};$', d) for n in names) else
+            re.sub(r'^extern (?!char )(\S.*\bg_[0-9a-f]{8}_\d+;)$', r'\1', d) for d in decls]
+
+
 def all_typed_results(code, calls):
     """[(code, calls)]: lift.typed_results for every such callee at once
     (fn_002e4b94: two callees whose objects get virtual calls, each alone
@@ -5622,6 +5674,9 @@ def only_forms(decls, code, calls, address):
         void = voided(code)
         if void:
             forms += [(d, v, calls) for v in tail_flips(void) for d in (decls, defined_globals(decls))]
+        sg = static_guards(void or code)
+        if sg:
+            forms += [(d, v, calls) for v in [sg[0]] + tail_flips(sg[0]) for d in (decls, defined_except(decls, sg[1]))]
     if 'wide_ptr_args' in ONLY:
         for v, c in wide_ptr_args(code, calls):
             forms += [(decls, x, c) for x in [v] + reorders(v)[:2]]
@@ -6025,6 +6080,10 @@ def _forms(item):
     void = voided(code)
     if void and defined != decls and not big:
         forms += [(defined, v, calls) for v in tail_flips(void)]
+    # with template static members' guards as `if (++G == 1)` (static_guards)
+    sg = static_guards(void or code) if not big else None
+    if sg:
+        forms += [(defined_except(decls, sg[1]), v, calls) for v in [sg[0]] + tail_flips(sg[0])]
     return address, calls, forms
 
 
