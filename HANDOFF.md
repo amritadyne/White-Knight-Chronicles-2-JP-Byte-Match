@@ -25,6 +25,12 @@ tools.
 
 ## Current state
 
+- **28,790 match** (2026-12-22): Moss's 17 bitset `test`/`set` methods at
+  0x3deb84-0x3e21b4 (+17), game-side, plain -O2. They are a
+  std::bitset-style range check that throws `out_of_range` inline, with
+  the words in a struct reached through a member pointer. `set` with the
+  words at an offset needs an inline `put()` member on the word struct;
+  without it GCC folds the offset into the index.
 - **28,773 match** (2026-12-22, end of the night): main holds both
   sessions' work. Lark's last push (09:15) is merged in. Nothing from
   either side lost. Moss's night: 28,227 → 28,773 in Havok, Dinkumware STL
