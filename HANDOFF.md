@@ -25,6 +25,10 @@ tools.
 
 ## Current state
 
+- **29,013 match** (2026-12-22): hkMemoryResourceContainer(name) C2/C1
+  0xd12ad4/0xd12d50 (+2), with the same four-level chain: `m_name =
+  strDup(name); m_owned = true; m_parent = 0;` in the body, and two
+  default-built hkArrays.
 - **29,011 match** (2026-12-22): the flag ctors of hkMemoryResourceContainer
   0xd12ce8/0xd12fd0 and hkMemoryResourceHandle 0xd12df0/0xd13038 (+4).
   Two vptr stores survive here, which takes a chain of hkReferencedObject

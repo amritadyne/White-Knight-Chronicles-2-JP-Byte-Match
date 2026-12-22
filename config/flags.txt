@@ -146,6 +146,7 @@ src/game/hkpAngularDashpotAction_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptio
 src/game/hkpConstraintInstance_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkMemoryResourceContainer_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkMemoryResourceHandle_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkMemoryResourceContainer_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).
