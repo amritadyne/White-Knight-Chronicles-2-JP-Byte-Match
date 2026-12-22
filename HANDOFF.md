@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,566 match** (2026-12-22): Moss's hkpBoxMotion constructors by hand (+2).
 - **28,564 match** (2026-12-22): Moss's hkSmallArray reserve by hand (+2).
 - **28,562 match** (2026-12-22): Moss's clone.py on hand files (+1) and
   hkBufferedStreamReader, factorial and binomial by hand (+4).
@@ -740,6 +741,11 @@ tools.
       compression (fn_00fcc858, registers), hkMatrix4::transpose
       (fn_00fce688, 14%: the last three swaps form clrldi'd addresses
       the original computes before the first).
+    - **hkpBoxMotion constructors by hand (+2).** Base constructor, the
+      vtable, then the inertia set through a local `union { vec v; float
+      f[4]; }` filled in x, y, z, w order and assigned as a vector, then
+      the motion type byte. A struct with a setAll() member gives
+      another store order.
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset
