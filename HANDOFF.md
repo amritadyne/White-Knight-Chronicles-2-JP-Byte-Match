@@ -29,6 +29,13 @@ tools.
   in static initializers (+11). Nothing lost.
 - **28,322 match** (2026-12-22): Lark's member_stores (+7) and
   field_indexes (+2). Nothing lost.
+- **28,321 match** (2026-12-22, Warden on the PC): 839 near-misses at 60%+
+  permuted under 10 flag sets (+7: 4 `--param max-pending-list-length=1`,
+  3 `-fno-tree-dce`; the two Mail_Approval functions also match with
+  `-fno-strict-aliasing`; the other 7 sets gave 0) and a full permute with
+  the forms up to a4243a84 (+1). Merged with main's 28,313, nothing lost.
+  The forms are now measured well enough by restricted runs that a full
+  permute right after them adds almost nothing.
 - **28,313 match** (2026-12-22): main (28,311) merged with Lark's
   join_tails (28,308). Nothing lost.
 - **28,308 match** (2026-12-22): Lark's join_tails (+2). Nothing lost.
