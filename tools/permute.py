@@ -5574,6 +5574,10 @@ def only_forms(decls, code, calls, address):
     if 'hoist_receivers' in ONLY:
         for v in hoist_receivers(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'void_flips' in ONLY:
+        void = voided(code)
+        if void:
+            forms += [(d, v, calls) for v in tail_flips(void) for d in (decls, defined_globals(decls))]
     if 'wide_ptr_args' in ONLY:
         for v, c in wide_ptr_args(code, calls):
             forms += [(decls, x, c) for x in [v] + reorders(v)[:2]]
@@ -5968,6 +5972,12 @@ def _forms(item):
     if defined != decls:
         forms += [(defined, v, calls) for v in ([code] + merge_ors(code) + tail_flips(code)[-1:] if big
                                                 else [code] + tail_flips(code) + flips(code))]
+    # Void, the file's globals defined, early returns as if/else (fn_008b3c80:
+    # static initialization and destruction, `if (a0 == 1) { if (a1 !=
+    # 65535) return; ctors } else ...`; the lift returns the last call's r3).
+    void = voided(code)
+    if void and defined != decls and not big:
+        forms += [(defined, v, calls) for v in tail_flips(void)]
     return address, calls, forms
 
 

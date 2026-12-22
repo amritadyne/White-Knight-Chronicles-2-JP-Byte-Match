@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,245 match** (2026-12-22): Lark's void_flips, game-code static
+  initializers (+58). Nothing lost.
 - **28,187 match** (2026-12-22): Lark's bool_stores with null_stores (+4)
   and wide_ptr_args (+4). Nothing lost.
 - **28,179 match** (2026-12-22): Lark's bitfield_inserts with pure_stubs (+6,
@@ -166,6 +168,38 @@ tools.
     fn_003781ec, fn_00378c64, fn_00379c54: script callbacks that return
     through fn_0003b008(a0, flag)) keep two calls in the original; not one
     shape.
+  - **`void_flips` (permute.py, +58).** Game-code static initializers
+    (`__static_initialization_and_destruction_0`: `if (a0 == 1) { if (a1
+    != 65535) return; ctors; g.f_4 = init(...); } else if (a0 == 0) {
+    if (a1 != 65535) return; dtors; }`, the 204/292-byte group of the
+    delta survey's "extsw x2 / addi,ori" at 24%, fn_008b3c80): the lift
+    returns the last call's r3, the source is void, the file's global
+    object is defined in it and the early returns are if/else. Each of
+    voided, defined_globals and tail_flips was a form, never all three.
+    Now the default forms add the voided code's tail_flips with the
+    globals defined. 41,347 variants on the game-code near-misses.
+  - **`bitfield_inserts` with pure callees (+6):** the fn_005ac690
+    family (`x |= bit` through the result of a same-file call; the bit
+    field form gave lwz for lwzu, the pure callee puts stdu before the
+    argument's mr).
+  - **`bool_stores` with `null_stores` (+4):** fn_0043d9a0 and its copies
+    (a bool member set, a global pointer cleared, the stores reordered).
+    fn_004a30f4, its relative with two byte members and a pointer member,
+    stays at 97.8% (stb f_1041 before stw f_10 in ours) in every order,
+    with either or both bytes bool.
+  - **`wide_ptr_args` (permute.py, +4).** An int callee parameter that a
+    call passes a pointer (`(int)(t2)`, t2 void*) declared long long and
+    the pointer passed as u32: the original zero-extends the pointer and
+    passes its int arguments unchanged (fn_003fcb74: `stub(a0, a1)` and
+    `stub(a0, vf7(3))`, clrldi where ours has extsw).
+  - Leads not solved: fn_0038b8c8 and fn_0038bbf4 (group "extsw /
+    or,mr", 41): with the pass-through int parameter and the virtual
+    method's parameter long long the extsw goes, and two callee-saved
+    registers are swapped (a1 in r28, a3 in r26 in the original); u8,
+    bool, u32 a3 and local copies don't change it. fn_003a3b50 (98%):
+    `li r5,1` and `mr r3,r30` swapped before a virtual call in an
+    unrolled loop; bool parameters on vf34/vf285 don't move it.
+    fn_007cba2c's family (376 bytes x 9, 65%): register allocation only.
   - HANDOFF's lead fn_005b06e4 was already matched (src/perm, pure_stubs,
     cc7bef8); fn_0001f324 by Moss (moss-11).
   - Survey script (same-length near-misses below 0xbd0000 grouped by the
