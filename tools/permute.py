@@ -6434,6 +6434,11 @@ def only_forms(decls, code, calls, address):
     if 'field_members' in ONLY:
         for d, v in field_members(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:2] + tail_flips(v)[:2]]
+    if 'field_member_words' in ONLY:
+        for d, v in field_member_locals(decls, code, ('u32',)):
+            forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
+        for d, v in field_member_locals(decls, code, ('void*', 'u32'))[-1:]:
+            forms.append((d, v, calls))
     if 'field_member_locals' in ONLY:
         for d, v in field_member_locals(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
