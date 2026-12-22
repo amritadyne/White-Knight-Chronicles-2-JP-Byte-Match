@@ -25,6 +25,16 @@ tools.
 
 ## Current state
 
+- **29,011 match** (2026-12-22): the flag ctors of hkMemoryResourceContainer
+  0xd12ce8/0xd12fd0 and hkMemoryResourceHandle 0xd12df0/0xd13038 (+4).
+  Two vptr stores survive here, which takes a chain of hkReferencedObject
+  → hkResourceBase → hkResourceContainer/Handle → own: with one fewer
+  level both stores are dropped.
+  - The container loop `m_children[i]->m_parent = this`.
+  - The handle loop needs a reference, `ExternalLink& l = m_references[i];
+    l.m_8 = 0; l.m_9 = 0;`.
+  Also open: hkMemoryResourceContainer_3 0xd12ad4 (calls 0xc87a30), and
+  0xf6bfbc (148 bytes: four copies of one global vector plus floats).
 - **29,007 match** (2026-12-22): hkpConstraintInstance(priority) C2/C1
   0xdea0f0/0xdea14c (+2). The hkSmallArray m_listeners has no
   constructor: it is set in the body after the scalars, through a
