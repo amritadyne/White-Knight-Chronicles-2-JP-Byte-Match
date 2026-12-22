@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,516 match** (2026-12-22): main (28,513: Moss's Havok timer
+  macro in the lifter) merged with Lark's 28,511. Nothing lost.
 - **28,511 match** (2026-12-22): Lark's two record loops by hand (+2).
 - **28,513 match** (2026-12-22): main (28,509: Lark's fn_0062d5b8)
   merged with Moss's 28,512. Nothing lost.

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 11.853% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,513 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 11.857% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,516 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -1621,10 +1621,9 @@
 <g><title>auto_00238e6c: 0.00% matched, 0.00% fuzzy, 2,124 bytes</title>
 <rect x="68.40" y="325.08" width="6.92" height="8.24" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_002396b8: 3.62% matched, 5.53% fuzzy, 12,596 bytes</title>
+<g><title>auto_002396b8: 5.56% matched, 5.56% fuzzy, 12,596 bytes</title>
 <rect x="59.46" y="333.33" width="15.86" height="21.33" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="59.46" y="353.48" width="15.86" height="0.41" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="59.46" y="353.89" width="15.86" height="0.77" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="59.46" y="353.47" width="15.86" height="1.19" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_0023c7ec: 0.00% matched, 0.00% fuzzy, 1,380 bytes</title>
 <rect x="59.46" y="354.66" width="15.86" height="2.34" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -10859,9 +10858,9 @@
 <g><title>meRenMdsTextureMX_2: 0.00% matched, 0.00% fuzzy, 2,716 bytes</title>
 <rect x="629.95" y="311.24" width="8.85" height="8.25" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>meRenMdsTextureMX_3: 10.55% matched, 10.55% fuzzy, 5,648 bytes</title>
+<g><title>meRenMdsTextureMX_3: 16.57% matched, 16.57% fuzzy, 5,648 bytes</title>
 <rect x="638.79" y="302.80" width="9.09" height="16.68" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="638.79" y="317.73" width="9.09" height="1.76" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="638.79" y="316.72" width="9.09" height="2.77" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>meRenMdsVertexDeclMX_2: 0.00% matched, 0.00% fuzzy, 536 bytes</title>
 <rect x="647.89" y="302.80" width="3.48" height="4.14" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
