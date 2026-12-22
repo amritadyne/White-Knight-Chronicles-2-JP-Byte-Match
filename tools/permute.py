@@ -3795,6 +3795,221 @@ def field_member_locals(decls, code, kinds=('void*',)):
     return out
 
 
+def _cl_block_end(lines, i, ind):
+    """Index of the line closing the block opened at lines[i] (the first
+    later line at indentation `ind` that starts with '}')."""
+    for j in range(i + 1, len(lines)):
+        s = lines[j]
+        if s.startswith(ind + '}') :
+            return j
+        if s.strip() and not s.startswith(ind + ' '):
+            return None
+    return None
+
+
+def counted_loops(code):
+    """[code] with a counted loop over records the lift writes as a
+    guarded do/while (counter `vI = vI + 1`, pointer `vP = (u32)((char*)vP
+    + S)`, the bound re-read at the end) written as `for (vI = 0; bound;
+    vI = vI + 1) { ...; vP = vP + S; }`, guard kept or dropped
+    (fn_00993dc8: `u32 p = a0->f_4; for (i = 0; i < (short)a0->f_8; i++)
+    { f((void*)p); p += 32; }`)."""
+    lines = code.split('\n')
+    out = []
+    for i, s in enumerate(lines):
+        m = re.fullmatch(r'( +)do \{', s)
+        if not m or i < 2:
+            continue
+        ind = m.group(1)
+        mi = re.fullmatch(rf'{ind}(v\d+) = \(int\)\(0\);', lines[i - 2])
+        mp = re.fullmatch(rf'{ind}(v\d+) = \(u32\)\((.+)\);', lines[i - 1])
+        if not (mi and mp):
+            continue
+        vi, vp = mi.group(1), mp.group(1)
+        j = _cl_block_end(lines, i, ind)
+        if j is None:
+            continue
+        mw = re.fullmatch(rf'{ind}\}} while \((.+)\);', lines[j])
+        if not mw:
+            continue
+        cond = mw.group(1)
+        body = lines[i + 1:j]
+        step = None
+        short = False
+        keep = []
+        rereads = {}
+        for b in body:
+            bs = b.strip()
+            if bs == f'{vi} = (int)({vi} + 1);':
+                continue
+            ms = re.fullmatch(rf'{vp} = \(u32\)\(\(char\*\){vp} \+ (\d+)\);', bs)
+            if ms:
+                step = int(ms.group(1))
+                continue
+            mk = re.fullmatch(rf'(v\d+) = \(int\)\(\(int\)\(short\)\({vi} \+ 1\)\);', bs)
+            if mk:
+                rereads[mk.group(1)] = f'(int)(short)({vi})'
+                short = True
+                continue
+            mb = re.fullmatch(r'(v\d+) = (.+);', bs)
+            if mb and re.search(rf'\b{mb.group(1)}\b', cond) and b.startswith(ind + '    ') and not b.startswith(ind + '     '):
+                rereads[mb.group(1)] = mb.group(2)
+                continue
+            keep.append(b)
+        if step is None or not re.search(rf'\b{vi}\b', cond):
+            continue
+        rest = '\n'.join(keep)
+        if any(re.search(rf'\b{v}\b', rest) for v in rereads) or re.search(rf'\b{vi}\b', rest):
+            continue
+        c2 = cond
+        for v, e in rereads.items():
+            c2 = re.sub(rf'\b{v}\b', lambda _: e, c2)
+        src = mp.group(2)
+        mq = re.fullmatch(r'v\d+', src)
+        loop = [lines[i - 1],
+                f'{ind}for ({vi} = (int)(0); {c2}; {vi} = (int)({vi} + 1)) {{'] + keep + [
+                f'{ind}    {vp} = (u32)({vp} + {step});', f'{ind}}}']
+        # guard kept
+        out.append('\n'.join(lines[:i - 2] + loop + lines[j + 1:]))
+        # guard dropped: the loop is the tail of an `if` with no else
+        gi = None
+        for k in range(i - 3, -1, -1):
+            if not lines[k].startswith(ind):
+                gi = k
+                break
+        gind = ind[:-4]
+        if gi is not None and re.fullmatch(rf'{gind}if \(.+\) \{{', lines[gi]) and j + 1 < len(lines) and lines[j + 1] == gind + '}':
+            pre = [p[4:] for p in lines[gi + 1:i - 2]
+                   if not (re.fullmatch(r' *(v\d+) = .+;', p) and re.fullmatch(r' *(v\d+) = .+;', p).group(1) in rereads)]
+            if all(p.startswith(gind) for p in pre):
+                loop2 = [p[4:] for p in loop]
+                out.append('\n'.join(lines[:gi] + pre + loop2 + lines[j + 2:]))
+                out.append('\n'.join(lines[:gi] + pre + [loop2[0]] + [p for p in loop2[1:]]
+                                     + lines[j + 2:]).replace(f'{vi} = (int)({vi} + 1)) {{', f'{vi}++) {{', 1))
+        if short:
+            out = out + [o.replace(f'{vi} = (int)({vi} + 1)', f'{vi} = (short)({vi} + 1)') for o in out[-3:]]
+    res = []
+    for o in out:
+        res.append(o)
+        # the pointer starts from a local set once and read only there:
+        # the pointer takes its place (no copy)
+        for mp in re.finditer(r'^ +(v\d+) = \(u32\)\((v\d+)\);$', o, re.M):
+            vp, vq = mp.groups()
+            if len(re.findall(rf'\b{vq}\b', o)) != 3:
+                continue
+            ma = re.search(rf'^( +){vq} = (?:\(u32\))?\((.+)\);$', o, re.M)
+            if not ma or ma.start() > mp.start():
+                continue
+            o2 = o[:mp.start()] + o[mp.end() + 1:]
+            o2 = o2.replace(ma.group(0), f'{ma.group(1)}{vp} = (u32)({ma.group(2)});', 1)
+            res.append(o2)
+    return res
+
+
+def _fm_struct(name, accs):
+    """(struct declaration, {offset: type}) for the accesses [(type,
+    offset)] of one base, or None: one type per offset (u32 for word and
+    pointer accesses), no overlaps."""
+    offs = {}
+    for t, k in accs:
+        if t not in _FM_SIZES:
+            return None
+        offs.setdefault(k, []).append(t)
+    if any(len({_FM_SIZES[t] for t in ts}) > 1 for ts in offs.values()):
+        return None
+    types = {k: ('u32' if _FM_SIZES[ts[0]] == 4 and all(t in ('u32', 'int', 'void*') for t in ts) else ts[0])
+             for k, ts in offs.items()}
+    ks = sorted(types)
+    if any(a + _FM_SIZES[types[a]] > b for a, b in zip(ks, ks[1:])):
+        return None
+    fields, pos = [], 0
+    for k in ks:
+        if k > pos:
+            fields.append(f'    char pad_{pos:x}[{k - pos}];')
+        fields.append(f'    {types[k]} f_{k:x};')
+        pos = k + _FM_SIZES[types[k]]
+    return f'struct {name} {{\n' + '\n'.join(fields) + '\n};', types
+
+
+def _fm_subst(text, base, ref, types):
+    """text with FIELD(T, base, K) written as members `ref.f_K` (stores
+    cast to the member's type, other types read through a cast)."""
+    b = re.escape(base)
+    text = re.sub(rf'FIELD\(([\w ]+\*?), {b}, (\d+)\) = \([\w ]+\*?\)\(',
+                  lambda m: f'{ref}.f_{int(m.group(2)):x} = ({types[int(m.group(2))]})(', text)
+    return re.sub(rf'FIELD\(([\w ]+\*?), {b}, (\d+)\)',
+                  lambda m: f'{ref}.f_{int(m.group(2)):x}' if m.group(1).strip() == types[int(m.group(2))]
+                  else f'(*({m.group(1).strip()}*)&{ref}.f_{int(m.group(2)):x})', text)
+
+
+def field_globals(decls, code):
+    """[(decls, code)] with a global the lift declares `extern char
+    g[]` and reads through FIELD(T, g, K) given a struct type with a
+    member at each K (fn_0099e0a8: `FIELD(u32, g, 0)`, a manager
+    pointer), extern and defined in the file; each global alone and
+    all at once."""
+    out = []
+    names = [m.group(1) for d in decls for m in [re.fullmatch(r'extern char (g_\w+)\[\];', d)] if m]
+    done_d, done_c = decls, code
+    for g in names:
+        accs = [(m.group(1).strip(), int(m.group(2))) for m in re.finditer(rf'FIELD\(([\w ]+\*?), {g}, (\d+)\)', code)]
+        if not accs or re.search(rf'\b{g}\b(?!, \d+\))', re.sub(rf'FIELD\([\w ]+\*?, {g}, \d+\)', '', code)):
+            continue
+        r = _fm_struct(f'fg_{g}', accs)
+        if not r:
+            continue
+        sdecl, types = r
+        new = _fm_subst(code, g, g, types)
+        i = decls.index(f'extern char {g}[];')
+        for kw in ('extern ', ''):
+            d = decls[:i] + [sdecl, f'{kw}fg_{g} {g};'] + decls[i + 1:]
+            out.append((d, new))
+        j = done_d.index(f'extern char {g}[];')
+        done_d = done_d[:j] + [sdecl, f'extern fg_{g} {g};'] + done_d[j + 1:]
+        done_c = _fm_subst(done_c, g, g, types)
+    if len(out) > 2:
+        out.append((done_d, done_c))
+    return out
+
+
+_FN_OUTER = re.compile(r'FIELD\(([\w ]+\*?), FIELD\(u32, (a\d+|[tv]\d+|g_\w+), (\d+)\), (\d+)\)')
+
+
+def field_nested(decls, code):
+    """[(decls, code)] with a pointer loaded from a slot and read
+    through FIELD (`FIELD(T, FIELD(u32, B, K1), K2)`, the lift's
+    `B->p->x`) read as `FIELD(S*, B, K1)->f_K2`, S a struct with a
+    member at each K2: the loaded pointer gets a pointer type, its
+    accesses member types. Each slot alone and all at once."""
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', code.split('\n', 1)[0])
+    if not m0:
+        return []
+    slots = {}
+    for m in _FN_OUTER.finditer(code):
+        slots.setdefault((m.group(2), int(m.group(3))), []).append((m.group(1).strip(), int(m.group(4))))
+    out = []
+    all_d, all_c = decls, code
+    for n, ((b, k1), accs) in enumerate(slots.items()):
+        name = f'fn_{m0.group(1)}_s{n}'
+        r = _fm_struct(name, accs)
+        if not r:
+            continue
+        sdecl, types = r
+        inner = rf'FIELD\(u32, {re.escape(b)}, {k1}\)'
+
+        def sub(text):
+            text = re.sub(rf'FIELD\(([\w ]+\*?), {inner}, (\d+)\) = \([\w ]+\*?\)\(',
+                          lambda m: f'FIELD({name}*, {b}, {k1})->f_{int(m.group(2)):x} = ({types[int(m.group(2))]})(', text)
+            return re.sub(rf'FIELD\(([\w ]+\*?), {inner}, (\d+)\)',
+                          lambda m: f'FIELD({name}*, {b}, {k1})->f_{int(m.group(2)):x}' if m.group(1).strip() == types[int(m.group(2))]
+                          else f'(*({m.group(1).strip()}*)&FIELD({name}*, {b}, {k1})->f_{int(m.group(2)):x})', text)
+        out.append((decls + [sdecl], sub(code)))
+        all_d, all_c = all_d + [sdecl], sub(all_c)
+    if len(out) > 1:
+        out.append((all_d, all_c))
+    return out
+
+
 def all_typed_results(code, calls):
     """[(code, calls)]: lift.typed_results for every such callee at once
     (fn_002e4b94: two callees whose objects get virtual calls, each alone
@@ -6484,6 +6699,17 @@ def only_forms(decls, code, calls, address):
     if 'field_members' in ONLY:
         for d, v in field_members(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:2] + tail_flips(v)[:2]]
+    if 'counted_loops' in ONLY:
+        for v in counted_loops(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
+            forms += [(d, x, calls) for d, x in field_member_locals(decls, v, ('u32',))[-1:]]
+            forms += [(decls, x, calls) for x in tail_flips(v)[:2]]
+    if 'field_globals' in ONLY:
+        for d, v in field_globals(decls, code) + field_nested(decls, code):
+            forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
+        for d, v in field_members(decls, code)[-1:]:
+            for d2, v2 in field_globals(d, v)[-1:] + field_nested(d, v)[-1:]:
+                forms.append((d2, v2, calls))
     if 'field_member_words' in ONLY:
         for d, v in field_member_locals(decls, code, ('u32',)):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
@@ -6790,6 +7016,8 @@ def _forms(item):
     # A void* parameter's FIELD accesses as struct members (field_members).
     forms += [(d, v, calls) for d, v in field_members(decls, code)]
     forms += [(d, v, calls) for d, v in field_member_locals(decls, code)[-2:]]
+    forms += [(decls, v, calls) for v in counted_loops(code)]
+    forms += [(d, v, calls) for d, v in (field_globals(decls, code) + field_nested(decls, code))[-2:]]
     # A tail GCC copied into both branches written once (join_tails).
     for v in join_tails(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:2]]

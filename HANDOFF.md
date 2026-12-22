@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,785 match** (2026-12-22): Lark's counted_loops (+5) and
+  field_globals/field_nested (+7). Nothing lost.
 - **28,773 match** (2026-12-22, end of the night): main holds both
   sessions' work. Lark's last push (09:15) is merged in. Nothing from
   either side lost. Moss's night: 28,227 → 28,773 in Havok, Dinkumware STL
