@@ -38,6 +38,104 @@ tools.
   near-misses at 60%+ (+2). Nothing lost.
 - **28,785 match** (2026-12-22): Lark's counted_loops (+5) and
   field_globals/field_nested (+7). Nothing lost.
+- **28,939 match** (2026-12-22): hkpGravityGun(flag) C2/C1
+  0xf3cafc/0xf3cb74 (`: hkpFirstPersonGun(f) { if (f.m_finishing)
+  m_type = 3; }`, plus a default-built hkArray member) and the
+  hkpMountedBallGun(int) C2/C1 0xf3e90c/0xf3e97c (`m_type = 4; m_name =
+  ...; m_position.set(0, y, 0, 0)`) (+4). Still open in this unit:
+  - the hkpBallGun ctor 0xf3ba18/0xf3bc78 (608 bytes, an inlined
+    hkQueue setCapacity);
+  - the ball gun flag ctor 0xf3ac88/0xf3b118 (568 bytes);
+  - the gravity gun ctor 0xf3ca10/0xf3cbec (236 bytes): matched at
+    28,941 with the five scalars in the initializer list and
+    `m_type; m_name; vec.set(); vec.set();` in the body. An all-body
+    form stalled at 97%.
+- **28,935 match** (2026-12-22): the hkpFirstPersonGun C2/C1
+  0xf3bf28/0xf3bfd4 (`: m_type(0), m_name("FirstPersonGun"),
+  m_keyboardKey(113) {}`, then an hkArray) and the
+  hkpProjectileGun(world, destructionWorld) C2/C1 0xf3f4a0/0xf3f72c
+  (+4). They must be separate files: the base-constructor call has a
+  nop after it, so it is external. The gravity gun 0xf3ca10 (236
+  bytes, splatted vectors) and the mounted ball gun 0xf3e90c build on
+  these and are next.
+- **28,931 match** (2026-12-22): hkpSimulation(hkpWorld*) C2/C1
+  0xe22ed4/0xe232f8 (+2). Two separate zero registers meant two of the
+  zeros are floats. The non-zero floats are TOC constants whose values
+  are masked, so the file uses placeholders 1.0f and 2.0f.
+  tools/research/hill.py found the statement order. Still open:
+  - the tyremarks C2/C1 0xf575b0/0xf578cc (87%): the array's m_size
+    store lands last in the original;
+  - auto_00e37830 0xe3c668/0xe3c6a4 (three hkArrays plus m_12 = x;
+    27-33%): the zero and 0x80000000 registers are swapped.
+- **28,929 match** (2026-12-22): +4 small Havok functions:
+  - two hkpDeferredConstraintOwner helpers 0xe31a84/0xe31a98
+    (`m_48 = x;` then ±1 on a counter reached through a member struct,
+    which gives lwzu);
+  - the hkReferencedObject_11 C2/C1 0xf23834/0xf23a38. Only two levels
+    above hkReferencedObject, so its stores go through raw r3. The
+    body order is `{ m_8 = 0; }` after the hkArray member.
+- **28,925 match** (2026-12-22): the hkpMoppBvTreeShape D2/D1
+  destructors 0xd897e8/0xd89bf8 (+2). The inline destructors are
+  hkpSingleShapeContainer `{ if (m_childShape) removeReference }` and
+  hkpMoppBvTreeShapeBase `{ m_code->removeReference(); }`, both run
+  through two `destroy_` functions, so no D0 or vtable is emitted.
+  tools/research/pairs.py lists 182 unmatched C2/C1 and D2/D1 pairs
+  above 0xbd0000 (build/try/pairs.txt). hkBindingClassNameRegistry
+  0xd173d8/0xd174d8 is at 35%: its two string maps are built through
+  fn_01056a94 with r4 = bindings passed unconverted, and its loop
+  calls fn_01056a84.
+- **28,923 match** (2026-12-22): hkChainedClassNameRegistry(next)
+  0xcee8ac/0xceeb14 (+2). The chain is hkReferencedObject →
+  hkClassNameRegistry → hkDynamicClassNameRegistry { m_8(0) set there;
+  a 16-byte string-map member whose constructor calls the linker stub
+  fn_01056a94 } → own, `m_next(next) { if (m_next)
+  m_next->addReference(); }`. Still open:
+  - hkStdioStreamReader(const char*) 0xca48ec (49%): `&m_isOk` lives in
+    r28 across the fopen call, like an hkBool operator=, but the
+    registers stay swapped;
+  - 0xd16914/0xd171f0 (an array at 0, a fn_00cb8350 member at 12,
+    `m_24 = -1`): the array stores go through the zext pointer in the
+    original, and no member or base form reproduces that.
+- **28,921 match** (2026-12-22): three Havok C2/C1 constructor pairs
+  (+6):
+  - hkReferencedObject_6 0xca2288: `m_obj(obj) { if (obj) obj->fn_00c91500(); }`;
+  - hkStdioStreamWriter(const char*) 0xca939c: `m_handle(0)`, owns
+    = true, then `if (fname) m_handle = fn_00bcc110(fname, "wb")`;
+  - hkBufferedStreamWriter(hkStreamWriter*, int) 0xca84bc: in the body,
+    m_ownBuffer = true, then `if (s) s->addReference()`, then the
+    alignedAllocate(64, n, 27) buffer, m_bufSize = 0, m_bufCapacity = n
+    (in that order).
+- **28,915 match** (2026-12-22): three compressed-animation finish
+  functions (+3). The chain is hkReferencedObject → hkaAnimation → own,
+  with `if (f.m_finishing) handleEndian();` as an out-of-line member
+  call. Still open:
+  - hkpPointToPathConstraintData finish 0xdec434 (43%, 76% with
+    `__builtin_expect`): only the branch layout differs;
+  - hkReferencedObject_6 0xca2288/0xca22d8;
+  - the stream writers 0xca84bc/0xca8588 and 0xca939c/0xca9410;
+  - the ragdoll ones 0xdedc28/0xdeee64;
+  - hkpGenericConstraintData 0xe61da4/0xe62020.
+- **28,912 match** (2026-12-22): five constraint-data
+  `T(hkFinishLoadedObjectFlag)` constructors, C2/C1 each (+10). They
+  call fn_00e551d4, hkpBridgeConstraintAtom::init, twice. A function
+  that stores its base vptr through raw r3 (not the zext pointer) and
+  tests r4 is the constructor itself, not a finish function. The shape:
+  - `hkpBridgeAtoms(f) { if (f.m_finishing)
+    m_bridgeAtom.init(m_bridgeAtom.m_constraintData); }` as a member
+    at 12 or 16;
+  - the own body `if (f.m_finishing) m_atoms.m_bridgeAtom.init(this);`;
+  - the chain-data classes need an hkpConstraintChainData level.
+  See src/game/*_fctor.cpp.
+- **28,902 match** (2026-12-22): the hkpPlaneShape finish function
+  (+1): hkpShape → hkpHeightFieldShape { m_type = 25; } → own
+  { m_type = 28; }. Open, at fixed register or order differences:
+  - hkStatisticsCollector C2/C1 0xcd9ea8/0xcda0d4 (43%): the original
+    puts the vptrs in r8/r9, ours in r10/r11;
+  - the agent D2s 0xdbce4c/0xdbe2a8 and hkpMeshShape 0xd95b80 save
+    r27-r30 and never use them, which we can't reproduce;
+  - hkpConvexVerticesShape finish 0xd8e454/0xd8e974 has types
+    26, 17, then 6 when finishing. The 17 store goes through r3, not
+    the zext pointer; no chain of 3-5 levels fits.
 - **28,901 match** (2026-12-22): the call-free D2 destructors of
   hkpConvexPieceShape 0xddc7bc and hkpShapeCollection 0xd81b40 (+2).
   These have no D1 twin in the binary. Use a plain function that calls

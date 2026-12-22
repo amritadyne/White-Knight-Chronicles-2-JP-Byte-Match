@@ -105,6 +105,28 @@ src/game/hkpSimpleMeshShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpConvexPieceMeshShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpConvexPieceShape_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpShapeCollection_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpPlaneShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConstraintData_9_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpBallSocketChainData_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConstraintChainData_2_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConstraintChainData_4_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConstraintData_10_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkaDeltaCompressedAnimation_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkaSplineCompressedAnimation_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkaWaveletCompressedAnimation_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkReferencedObject_6_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkStdioStreamWriter_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkBufferedStreamWriter_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkChainedClassNameRegistry_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpMoppBvTreeShape_4_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpDeferredConstraintOwner_2.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkReferencedObject_11_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpSimulation_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpFirstPersonGun_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpProjectileGun_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpGravityGun_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpMountedBallGun_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpGravityGun_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).
