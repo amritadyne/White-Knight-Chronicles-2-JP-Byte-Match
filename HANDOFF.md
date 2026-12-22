@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,416 match** (2026-12-22): main (28,369: Moss's ptr_hoists,
+  stack_swaps, hand matches) merged with Lark's 28,388. Nothing lost.
 - **28,388 match** (2026-12-22): Lark's min_arity with other forms (+3).
   Nothing lost.
 - **28,385 match** (2026-12-22): Lark's min_arity (+38). Nothing lost.
