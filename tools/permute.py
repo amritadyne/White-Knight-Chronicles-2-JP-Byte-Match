@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import JOBS
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_flags, load_functions, load_units
-from lift import _call_spans, callee_name, EXTERN_PURE, EXTERN_NOTHROW, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, u32_objects, u32_voids, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
+from lift import _call_spans, callee_name, EXTERN_PURE, EXTERN_NOTHROW, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, u32_objects, u32_voids, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, may_throw, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -7533,6 +7533,7 @@ def install(found):
             for callees, keep in files:
                 if all(callees.get(t, c) == c for t, c in calls.items()) \
                         and not any(t in {a for a, *_ in keep} for t in calls) and address not in callees \
+                        and may_throw(decls, code) == may_throw(*keep[0][1:]) \
                         and len(set().union(defined_slots(decls), *(defined_slots(d) for _, d, _ in keep))) <= 1 \
                         and merge_slots(keep + [(address, decls, code)]) is not None:
                     callees.update(calls)
