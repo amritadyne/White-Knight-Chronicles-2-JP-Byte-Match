@@ -119,6 +119,8 @@ src/game/hkStdioStreamWriter_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkBufferedStreamWriter_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkChainedClassNameRegistry_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpMoppBvTreeShape_4_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpDeferredConstraintOwner_2.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkReferencedObject_11_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).

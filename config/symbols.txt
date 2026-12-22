@@ -425,3 +425,7 @@
 00ceeb14 ._ZN26hkChainedClassNameRegistryC1EPK19hkClassNameRegistry
 00d897e8 ._Z16destroy_00d897e8P18hkpMoppBvTreeShape
 00d89bf8 ._Z16destroy_00d89bf8P18hkpMoppBvTreeShape
+00e31a84 ._ZN12dco_00e31a842f0EPv
+00e31a98 ._ZN12dco_00e31a842f1EPv
+00f23834 ._ZN13ro11_00f23834C2Ev
+00f23a38 ._ZN13ro11_00f23834C1Ev

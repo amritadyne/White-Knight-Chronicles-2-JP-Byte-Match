@@ -25,6 +25,13 @@ tools.
 
 ## Current state
 
+- **28,929 match** (2026-12-22): +4 small Havok functions:
+  - two hkpDeferredConstraintOwner helpers 0xe31a84/0xe31a98
+    (`m_48 = x;` then ±1 on a counter reached through a member struct,
+    which gives lwzu);
+  - the hkReferencedObject_11 C2/C1 0xf23834/0xf23a38. Only two levels
+    above hkReferencedObject, so its stores go through raw r3. The
+    body order is `{ m_8 = 0; }` after the hkArray member.
 - **28,925 match** (2026-12-22): the hkpMoppBvTreeShape D2/D1
   destructors 0xd897e8/0xd89bf8 (+2). The inline destructors are
   hkpSingleShapeContainer `{ if (m_childShape) removeReference }` and
