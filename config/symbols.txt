@@ -441,3 +441,5 @@
 00f3e97c ._ZN17hkpMountedBallGunC1Ei
 00f3ca10 ._ZN13hkpGravityGunC2Ev
 00f3cbec ._ZN13hkpGravityGunC1Ev
+00dd3fe0 ._ZN31hkpCollisionFilterList_00dd3fe0C2Ev
+00dd405c ._ZN31hkpCollisionFilterList_00dd3fe0C1Ev

@@ -25,6 +25,20 @@ tools.
 
 ## Current state
 
+- **28,943 match** (2026-12-22): the hkpCollisionFilterList() C2/C1
+  0xdd3fe0/0xdd405c (+2): the base hkpCollisionFilter() is
+  out-of-line (call targets are masked, so it only needs a
+  declaration), plus an hkArray at 48. Stuck at 65-79% on scheduling
+  alone:
+  - the motor ctors hkpCallbackConstraintMotor(type, func)
+    0xe65b04/0xe65b54 and hkpSpringDamperConstraintMotor(k, d, max)
+    0xe65eac/0xe65fa0. They are three inline levels deep (the
+    hkReferencedObject and motor stores go through zext r9, the rest
+    through r3). The TOC load order and the derived-vptr store position
+    differ; hill.py over the body found nothing;
+  - the hkpBallGun ctor 0xf3ba18/0xf3bc78 (50%): the inline
+    hkThreadMemory free-list pop and hkQueue::setCapacity are written
+    (build/try/hc/bg_d2.cpp), and only register choice differs.
 - **28,939 match** (2026-12-22): hkpGravityGun(flag) C2/C1
   0xf3cafc/0xf3cb74 (`: hkpFirstPersonGun(f) { if (f.m_finishing)
   m_type = 3; }`, plus a default-built hkArray member) and the

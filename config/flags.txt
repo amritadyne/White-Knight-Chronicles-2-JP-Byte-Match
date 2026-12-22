@@ -127,6 +127,7 @@ src/game/hkpProjectileGun_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpGravityGun_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpMountedBallGun_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpGravityGun_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpCollisionFilterList_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).
