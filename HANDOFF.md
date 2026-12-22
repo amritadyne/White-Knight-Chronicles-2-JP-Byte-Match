@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,633 match** (2026-12-22): Moss's hkaAnimationControl destructors (+3).
 - **28,630 match** (2026-12-22): Moss's Havok hkArray-member destructors (+6).
 - **28,624 match** (2026-12-22): Moss's hkpBinaryAction setEntityA/B (+2).
 - **28,622 match** (2026-12-22): Moss's locale facet destructors as C++ (+8).
@@ -846,10 +847,11 @@ tools.
       (the D0 through Havok's class operator delete:
       `deallocateChunk(p, m_memSizeAndFlags, 59)`), the out-of-line
       hkaSkeletonMapperData destructor, and fn_00fc5c70/fn_00fc5d78.
-      **Lead:** the other callers of fn_01057194 (build a list with
-      the scan in this session's commit message; hkaAnimationControl
-      0xf99f40-0xf9a8b0, listener D0s 0xf470c8, 0xfe53a0) and every
-      Havok class whose destructor frees arrays.
+      hkaAnimationControl D1/D2/D0 (+3: the listener loop calling
+      controlDeletedCallback(this), operator delete class 60) too.
+      **Lead:** the other callers of fn_01057194 (listener D0s 0xf470c8,
+      0xfe53a0; vehicle instance 0xf49d58) and every Havok class whose
+      destructor frees arrays.
     - **Locale facet destructors (+8, src/game/*_facets.cpp).** The
       "two copies of `this`" of the facet destructors (fn_0102c074 and
       its family) come from a second inlined base: facet derives from

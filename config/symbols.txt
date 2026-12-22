@@ -125,3 +125,6 @@
 00f6f908 ._ZN17hkaSkeletonMapperD2Ev
 00f6f9f0 ._ZN17hkaSkeletonMapperD0Ev
 00f71ae8 ._ZN21hkaSkeletonMapperDataD1Ev
+00f99f40 ._ZN19hkaAnimationControlD1Ev
+00f9a8b0 ._ZN19hkaAnimationControlD2Ev
+00f9a758 ._ZN19hkaAnimationControlD0Ev
