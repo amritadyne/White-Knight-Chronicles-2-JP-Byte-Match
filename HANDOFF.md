@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,499 match** (2026-12-22): main (28,445: Moss's free-list
+  deleting destructors) merged with Lark's 28,487. Nothing lost.
 - **28,487 match** (2026-12-22): main (28,433: Moss's destructor
   families) merged with Lark's 28,474. Nothing lost.
 - **28,474 match** (2026-12-22): Lark's tree_switches (+6). Nothing lost.
@@ -272,7 +274,8 @@ tools.
     before it as a seventh argument). Alone, and as a static
     initializer's void_flips/member_stores forms (`min_arity_forms`).
     lift.fewer_args drops arguments of one key only, so it never met
-    the other forms. 4,184 variants; with flips, tail_flips, more orders,
+    the other forms (as a lifter step in lift.lift() it lost 9 and
+    gained 0: the permute form already has its gains). 4,184 variants; with flips, tail_flips, more orders,
     pure callees and the globals defined (ONLY mode) 15,550 more, +3.
     A lifter fix (choose the smaller
     arity when calls of one callee disagree) is the next step: it
