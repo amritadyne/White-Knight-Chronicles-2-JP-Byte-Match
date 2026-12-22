@@ -25,6 +25,16 @@ tools.
 
 ## Current state
 
+- **28,925 match** (2026-12-22): the hkpMoppBvTreeShape D2/D1
+  destructors 0xd897e8/0xd89bf8 (+2). The inline destructors are
+  hkpSingleShapeContainer `{ if (m_childShape) removeReference }` and
+  hkpMoppBvTreeShapeBase `{ m_code->removeReference(); }`, both run
+  through two `destroy_` functions, so no D0 or vtable is emitted.
+  tools/research/pairs.py lists 182 unmatched C2/C1 and D2/D1 pairs
+  above 0xbd0000 (build/try/pairs.txt). hkBindingClassNameRegistry
+  0xd173d8/0xd174d8 is at 35%: its two string maps are built through
+  fn_01056a94 with r4 = bindings passed unconverted, and its loop
+  calls fn_01056a84.
 - **28,923 match** (2026-12-22): hkChainedClassNameRegistry(next)
   0xcee8ac/0xceeb14 (+2). The chain is hkReferencedObject →
   hkClassNameRegistry → hkDynamicClassNameRegistry { m_8(0) set there;
