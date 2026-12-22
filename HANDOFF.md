@@ -252,7 +252,8 @@ tools.
     loads the first element with an update form (fn_004c98d8: `lfsu`,
     a vector passed as three floats after a virtual call; the pointer
     set before the call is 96%). 1,241 near-misses have the shape;
-    21,146 variants.
+    21,146 variants. The pointer set before the first statement that
+    reads the array and used by all later ones: 3,042 variants, 0.
   - **`tree_switches` (permute.py, +6).** A switch of three or more
     cases GCC lowers to a compare tree with `>`/`<` splits
     (fn_003e3460: cases 0-3 calling four virtuals, `if (X != 1) { if
