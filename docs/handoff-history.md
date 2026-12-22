@@ -18,6 +18,40 @@ Add a finished session's notes at the top of "Sessions".
 
 - **Fern (game code, 2026-12-22, from 29,038):** beam search, and a lifter
   that follows more shapes.
+  - **Squirrel 2.2.3 from its own source (+326 functions, 340 KB).** The
+    test `t & 0x8000000` and the constant 0x1000001 are `SQOBJECT_REF_COUNTED`
+    and `OT_NULL`; the program names version 2.2.3. SuperTux 0.3.3 bundles
+    2.2.4 (one bug fix later). 211 functions matched on the first compile;
+    then `<new>` with a `throw()` placement new (the null test) and an
+    out-of-line `operator delete(void*, void*)`, Dinkumware's inline
+    `<ctype.h>` tables, `_Setjmp`/`_Longjmp` (not known to GCC as special)
+    with a 544-byte buffer, counting allocators in `sqmem.cpp`, Shift-JIS pairs
+    in the lexer's strings, and `StartCall`'s 2.2.3 default parameters. The
+    parser is linked far away (0xc50000). The headers' declaration count
+    matters: one merged libc header lost two functions, and 15 unused
+    declarations in `sqvm.cpp` give `Execute` (009f4200, 22 KB) its stack
+    slots. 1 to 32 such declarations before 224 other near-misses: 0 solved.
+    `Compile` (00c5a19c) didn't react to anything.
+  - Library probes, nothing committed: GCC's runtime works the same way
+    (GPL, see HANDOFF.md); `dlmalloc` 2.8.3 needs Sony's configuration.
+  - **Classes with destructors** (landing pads): the callee must be able to
+    throw (`wkc2_may_throw`), a constant flag folds, vtable stores of the
+    compiler use alias set 0 (`may_alias` pointer), an extra branch before
+    `_Unwind_Resume` is an empty base's inline destructor. Exact by form:
+    009ad850, 00aecf9c, 009bb778, 0095cc4c, 00939130, 002312b0, 008c5848,
+    002d850c, 000e3644, 0020c374, 001f4330. Failed: 008cb380 (real C++
+    constructors too), 00ae7210 (r9 for r0 in the pad), iostream copies
+    (0083530c family).
+  - **Reference-counted handles** (`handle_objects`: acquire/release
+    00032e9c/00032f00 and 00b2df78/00b2decc; chain it with itself,
+    `new_objects` and `byval_returns`): 0020bf3c, 0020c0c4, 00b64044,
+    00af8680 and copies. GCC predicts "pointer is not null" only for a
+    pointer: a null test on a field typed `u32` puts the guarded block out of
+    line (`bne` to the end) where the original has `beq` around it.
+  - `hkgen.py` compiles 34,000 variants (15 minutes with 2 jobs) and found
+    nothing new after a game-code landing: leave it out of the cycle there.
+  - Stubs taking a struct by value didn't compile (asm constraint "r"); they
+    use "m" now.
   - **`tools/beam.py` + `tools/forms.py` (+565 on the first pass up to 128
     bytes).** Single source forms chained by an instruction-sequence
     distance. Small functions scored low because a fuzzy % compares word by

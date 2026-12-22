@@ -1044,6 +1044,12 @@ class Lifter:
                     return v
             raise Fail('red zone access')
         if base.ctype == 'frame':                                    # a local variable
+            for k, t, types in ((2, 'short', ('u16', 's16', 'short')), (3, 'u8', ('u8', 's8', 'char'))):
+                slot = self.slots.get(d - k, (None,))                # the low half or byte of a converted float (fn_003e38f8)
+                if slot[0] == 'fctiw' and ctype in types:
+                    v = Value(f'({t if k == 2 else ctype})({slot[1].text})', ctype)
+                    v.conv = True
+                    return v
             off = d - self.locals_base
             home = next((h for h in self.vhomes if h <= d < h + 16), None)
             if home is not None:                                     # a vector parameter's memory
@@ -6792,9 +6798,210 @@ def callee_address(key):
     return key if isinstance(key, int) else key[0]
 
 
+_DECL_LINE = re.compile(r'^    (?:(?:unsigned |signed |long |vector )*\w+\*?) (\w+)(?:\[\d+\])?(?: __attribute__.*)?;$')
+
+
+def render_dtor(address, decls, lines, at):
+    """render_base for a `    //based OFFSET DTOR` line: the function is the
+    virtual destructor of a class (the vtable store is the compiler's) with a
+    member at OFFSET whose destructor DTOR the landing pad runs (fn_00537cb4).
+    `cu_m` in the body is that member."""
+    offset, dtor = lines[at].split(' ', 6)[5:7]
+    offset = int(offset)
+    head = lines[0]
+    params = [x.strip() for x in head[head.index('(') + 1:head.rindex(')')].split(',')]
+    name = re.search(r'(\w+)$', params[0]).group(1)
+    a0 = params[0][:-len(name)].strip()
+    end = max(n for n, x in enumerate(lines) if x == '}')
+    after = [x.split('//after ')[1] for x in lines if x.startswith('    //after ')]
+    body = [x for x in lines[1:at] + lines[at + 1:end] if x.strip() != 'return;' and '//' not in x]
+    text0 = ' '.join(body)
+    text = re.sub(r'\bcu_m\b', '(&m)', re.sub(rf'\b{name}\b', f'(({a0})this)', ' '.join(x.strip() for x in body)))
+    tag, inline = f'{address:08x}', '__attribute__((always_inline))'
+    pad = f'char q[{offset - 4}]; ' if offset > 4 else ''
+    kind = 'void*' if 'cu_m->p = (void*)' in text0 or '(void*)(0)' in dtor else 'u32'
+    base = f'struct cub_{tag} {{ {kind} p; {inline} void rel() {{ {dtor} }} {inline} ~cub_{tag}() {{ rel(); }} }};'
+    # k, defined elsewhere, keeps GCC from writing the vtable here
+    full = f'struct cu_{tag} {{ virtual void k(); {pad}cub_{tag} m; {inline} virtual ~cu_{tag}() {{ {text} }} }};'
+    call = f'    {name}->cu_{tag}::~cu_{tag}();'
+    head = head.replace(params[0], f'cu_{tag}* {name}', 1)       # a cast would add a copy of the pointer
+    return list(decls) + [base, full], '\n'.join([head, call] + ['    ' + x for x in after] + lines[end:])
+
+
+def render_members(address, decls, lines, at):
+    """render_base for `    //basem VIRTUAL|OFFSET: CODE|...` (forms.member_dtors):
+    the function is a destructor; the members at the offsets (a base at 0)
+    have destructors that run CODE, in which `this` is the member."""
+    flag, *parts = lines[at].split(' ', 5)[5].split('|')
+    # `N+: CODE`: inside one more class with an empty base (fn_000e3644: its
+    # empty cleanup leaves a branch to _Unwind_Resume at the end)
+    wrapped = {int(x.split('+: ', 1)[0]) for x in parts if re.match(r'\d+\+: ', x)}
+    members = sorted((int(re.match(r'\d+', x).group(0)), x.split(': ', 1)[1]) for x in parts)
+    head = lines[0]
+    params = [x.strip() for x in head[head.index('(') + 1:head.rindex(')')].split(',')]
+    name = re.search(r'(\w+)$', params[0]).group(1)
+    a0 = params[0][:-len(name)].strip()
+    end = max(n for n, x in enumerate(lines) if x == '}')
+    after = [x.split('//after ')[1] for x in lines if x.startswith('    //after ')]
+    body = [x for x in lines[1:at] + lines[at + 1:end] if x.strip() != 'return;' and '//' not in x]
+    text = re.sub(rf'\b{name}\b', f'(({a0})this)', ' '.join(x.strip() for x in body))
+    tag, inline = f'{address:08x}', '__attribute__((always_inline))'
+    virtual = 'virtual ' if 'v' in flag else ''
+    out, fields, base = [], [], ''
+    now = 4 if virtual else 0
+    for n, (offset, code) in enumerate(members):
+        if offset == 0 and virtual:
+            out.append(f'struct cub{n}_{tag} {{ virtual void k(); {inline} virtual ~cub{n}_{tag}() {{ {code} }} }};')
+        else:
+            out.append(f'struct cub{n}_{tag} {{ {"void*" if "this->p = (void*)" in code else "int"} p; {inline} ~cub{n}_{tag}() {{ {code} }} }};')
+        if offset in wrapped:
+            out[-1] = out[-1].replace(f'cub{n}_{tag}', f'cui{n}_{tag}')
+            out.append(f'struct cub{n}_{tag} : cue_{tag} {{ cui{n}_{tag} a; {inline} ~cub{n}_{tag}() {{}} }};')
+        if offset == 0:
+            base = f' : cub{n}_{tag}'
+            now = 4
+            continue
+        if offset > now:
+            fields.append(f'char q{n}[{offset - now}];')
+        fields.append(f'cub{n}_{tag} m{n};')
+        now = offset + 4
+    if wrapped or 'e' in flag:
+        out.insert(0, f'struct cue_{tag} {{ {inline} ~cue_{tag}() {{}} }};')
+    if 'e' in flag and not base:
+        base = f' : cue_{tag}'
+    key = 'virtual void k(); ' if virtual else ''
+    out.append(f'struct cu_{tag}{base} {{ {key}{" ".join(fields)} {inline} {virtual}~cu_{tag}() {{ {text} }} }};')
+    head = head.replace(params[0], f'cu_{tag}* {name}', 1)
+    return list(decls) + out, '\n'.join([head, f'    {name}->cu_{tag}::~cu_{tag}();'] + ['    ' + x for x in after] + lines[end:])
+
+
+def render_ctors(address, decls, lines, at):
+    """render_base for `    //basec FLAG|OFFSET: CTOR ~ DTOR|...`
+    (forms.member_ctors): the function is a constructor; the members at the
+    offsets (a base at 0) are built by CTOR and destroyed by DTOR, both on
+    `this`. FLAG v: the class is polymorphic, its vtable store the compiler's;
+    e: with an empty base. `N+` as in render_members."""
+    flag, *parts = lines[at].split(' ', 5)[5].split('|')
+    head = lines[0]
+    params = [x.strip() for x in head[head.index('(') + 1:head.rindex(')')].split(',')]
+    names = [re.search(r'(\w+)$', x).group(1) for x in params]
+    ps, use = ', '.join(params), ', '.join(names)
+    end = max(n for n, x in enumerate(lines) if x == '}')
+    rest = lines[1:at] + lines[at + 1:end]
+    local = [x for x in rest if _DECL_LINE.match(x) and not x.startswith('    return ')]
+    body = [x for x in rest if x not in local]
+    ret = [body.pop()] if body and body[-1].startswith('    return') else []
+
+    def code(text):
+        own = [x.strip() for x in local if re.search(rf'\b{_DECL_LINE.match(x).group(1)}\b', text)]
+        return ' '.join(own + [text])
+
+    tag, inline = f'{address:08x}', '__attribute__((always_inline))'
+    out, fields, inits, now = [], [], [], 4 if 'v' in flag else 0
+    base = f' : cue_{tag}' if 'e' in flag else ''
+    if 'e' in flag or any(re.match(r'\d+\+: ', x) for x in parts):
+        out.append(f'struct cue_{tag} {{ {inline} cue_{tag}() {{}} {inline} ~cue_{tag}() {{}} }};')
+    for n, part in enumerate(parts):                       # in construction order
+        m = re.match(r'(\d+)(\+?): (.*) ~ (.*)$', part)
+        offset, name = int(m.group(1)), f'cub{n}_{tag}'
+        virtual = offset == 0 and 'v' in flag
+        inner = name.replace('cub', 'cui') if m.group(2) else name
+        out.append(f'struct {inner} {{ {"virtual void k();" if virtual else "int p;"} {inline} {inner}({ps}) {{ {code(m.group(3))} }} '
+                   f'{inline} {"virtual " if virtual else ""}~{inner}() {{ {m.group(4)} }} }};')
+        if inner != name:
+            out.append(f'struct {name} : cue_{tag} {{ {inner} a; {inline} {name}({ps}) : a({use}) {{}} {inline} ~{name}() {{}} }};')
+        if offset == 0:
+            base = f' : {name}'
+            inits.append(f'{name}({use})')
+            now = 4
+            continue
+        if offset > now:
+            fields.append(f'char q{n}[{offset - now}];')
+        fields.append(f'{name} m{n};')
+        inits.append(f'm{n}({use})')
+        now = offset + 4
+    key = f'virtual void k(); {inline} virtual ~cu_{tag}() {{}} ' if 'v' in flag else ''
+    out.append(f'struct cu_{tag}{base} {{ {key}{" ".join(fields)} static void* operator new(__SIZE_TYPE__, void* p) {{ return p; }} '
+               f'{inline} cu_{tag}({ps}){" : " + ", ".join(inits) if inits else ""} {{ {code(" ".join(x.strip() for x in body))} }} }};')
+    make = f'new ((void*)({names[0]})) cu_{tag}({use})'
+    if ret and re.search(rf'[(]{names[0]}[)]+;$', ret[0]):
+        last = [ret[0].replace(f'({names[0]})', f'({make})')]
+    else:
+        last = [f'    {make};'] + ret
+    return list(decls) + out, '\n'.join([head] + last + lines[end:])
+
+
+def render_base(address, decls, code):
+    """(decls, code) with a function whose body has a `    //base DTOR` line
+    (forms.base_objects) written as a constructor: the statements before the
+    line are the base class's constructor, DTOR its destructor (run by the
+    landing pad), those after it the derived class's, and the function builds
+    one in place at its first parameter. `//baset` uses `this` for it."""
+    lines = code.split('\n')
+    at = next((n for n, x in enumerate(lines) if x.startswith('    //base')), None)
+    if at is None:
+        return decls, code
+    this = lines[at].startswith('    //baset')
+    if lines[at].startswith('    //based'):
+        return render_dtor(address, decls, lines, at)
+    if lines[at].startswith('    //basec'):
+        return render_ctors(address, decls, lines, at)
+    if lines[at].startswith('    //basem'):
+        return render_members(address, decls, lines, at)
+    dtor = lines[at].split(' ', 5)[5] if lines[at].count(' ') > 4 else ''
+    offset = None                                          # `//baseo N DTOR`: a member at N instead of a base
+    if lines[at].startswith('    //baseo'):
+        offset, dtor = dtor.split(' ', 1)
+    head = lines[0]
+    params = [x.strip() for x in head[head.index('(') + 1:head.rindex(')')].split(',')]
+    names = [re.search(r'(\w+)$', x).group(1) for x in params]
+    a0 = params[0][:-len(names[0])].strip()
+    first = 1
+    while _DECL_LINE.match(lines[first]) and not lines[first].startswith('    return '):
+        first += 1
+    end = max(n for n, x in enumerate(lines) if x == '}')
+    local = lines[1:first]
+    one, two, ret = lines[first:at], lines[at + 1:end], []
+    if two and two[-1].startswith('    return'):
+        ret = [two.pop()]
+
+    def body(part):
+        text = '\n'.join(part)
+        own = [x.strip() for x in local if re.search(rf'\b{_DECL_LINE.match(x).group(1)}\b', text)]
+        if this:
+            text = re.sub(rf'\b{names[0]}\b', f'(({a0})this)', text)
+        return ' '.join(own + [x.strip() for x in text.split('\n') if '//' not in x])
+
+    ps, use, inline = ', '.join(params), ', '.join(names), '__attribute__((always_inline))'
+    tag = f'{address:08x}'
+    base = (f'struct cub_{tag} {{ {inline} cub_{tag}({ps}) {{ {body(one)} }} {inline} ~cub_{tag}() {{ {dtor} }} }};')
+    full = (f'struct cu_{tag} : cub_{tag} {{ static void* operator new(__SIZE_TYPE__, void* p) {{ return p; }} '
+            f'{inline} cu_{tag}({ps}) : cub_{tag}({use}) {{ {body(two)} }} }};')
+    if offset is not None:
+        base = (f'struct cub_{tag} {{ {inline} cub_{tag}({ps}) {{ {body(one).replace("cu_m", "this")} }} {inline} ~cub_{tag}() {{ {dtor} }} char q[4]; }};')
+        full = (f'struct cu_{tag} {{ char q[{offset}]; cub_{tag} m; static void* operator new(__SIZE_TYPE__, void* p) {{ return p; }} '
+                f'{inline} cu_{tag}({ps}) : m({use}) {{ {body(two)} }} }};')
+    make = f'new ((void*)({names[0]})) cu_{tag}({use})'
+    if ret and re.search(rf'[(]{names[0]}[)]+;$', ret[0]):
+        last = [ret[0].replace(f'({names[0]})', f'({make})')]
+    else:
+        last = [f'    {make};'] + ret
+    return list(decls) + [base, full], '\n'.join([head] + last + lines[end:])
+
+
+def may_throw(decls, code):
+    """Whether a function's same-file callees must be able to throw: it has an
+    object with a cleanup (a guard, forms.cleanup_objects, `new`), whose
+    landing pad GCC drops when nothing in its range throws."""
+    return ('\n    //base' in code or ') throw() {' in code.split('\n', 1)[0]
+            or re.search(r'^    guard_[0-9a-f]{8} _g;$', code, re.M) is not None
+            or any(re.match(r'struct (?:cub?|cui|nw)\d*_[0-9a-f]{8}', d) for d in decls))
+
+
 def file_text(header, callees, keep):
     """A source file: header comment lines, callee declarations (static
     placeholder stubs for callees in the same file) and the functions."""
+    keep = [(a, *render_base(a, decls, code)) if '\n    //base' in code else (a, decls, code) for a, decls, code in keep]
     text = header + ['#include "wkc2.h"']
     if any('BF64<' in code for _, _, code in keep):
         text.append('#include "wkc2_bf64.h"')     # only where used: see the header
@@ -6807,7 +7014,7 @@ def file_text(header, callees, keep):
     if bv:
         keep = [(a, [d for d in decls if not d.startswith('struct bv_')], c) for a, decls, c in keep]
         text += bv
-    guarded = any(re.search(r'^    guard_[0-9a-f]{8} _g;$', code, re.M) or ') throw() {' in code.split('\n', 1)[0] for _, _, code in keep)
+    guarded = any(may_throw(decls, code) for _, decls, code in keep)
     if guarded:
         text.append('void wkc2_may_throw(void);')
     for target, (rtype, types, local) in sorted(callees.items(), key=lambda kv: (callee_address(kv[0]), str(kv[0]))):
@@ -6821,7 +7028,7 @@ def file_text(header, callees, keep):
         # without a TOC slot. Placeholder until it is decompiled;
         # check.py ignores stub_* functions.
         params = ', '.join(f'{t} p{n}' for n, t in enumerate(types)) or 'void'
-        uses = ', '.join(f'"r"(p{n})' for n in range(len(types)))
+        uses = ', '.join(f'"{"m" if t.startswith("bv_") else "r"}"(p{n})' for n, t in enumerate(types))
         if rtype == 'void':
             body = f'__asm__ volatile ("" : : {uses});' if types else '__asm__ volatile ("");'
         else:

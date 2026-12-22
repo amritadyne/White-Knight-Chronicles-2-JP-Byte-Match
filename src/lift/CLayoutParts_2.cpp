@@ -53,6 +53,30 @@ int fn_0004e378(int a0, int a1, int a2) {
     return (int)(v0);
 }
 
+int fn_0004e7d0(int a0, int a1, int a2) {
+    void* t0;
+    int v0;
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
+    if ((int)(t0) != (int)(0)) {
+        v0 = (int)((int)(short)((short)(FIELD(float, t0, 8))));
+    } else {
+        v0 = (int)(0);
+    }
+    return (int)(v0);
+}
+
+int fn_0004e818(int a0, int a1, int a2) {
+    void* t0;
+    int v0;
+    t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
+    if ((int)(t0) != (int)(0)) {
+        v0 = (int)((int)(short)((short)(FIELD(float, t0, 4))));
+    } else {
+        v0 = (int)(0);
+    }
+    return (int)(v0);
+}
+
 int fn_0004e8d0(int a0, int a1, int a2, void* a3) {
     void* t0;
     int t1;

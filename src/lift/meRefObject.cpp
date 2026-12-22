@@ -4,13 +4,6 @@
 
 extern "C" {
 
-void* fn_00b2e4dc(int, int);
-
-void* fn_00b2e000(int a0) {
-    void* t0;
-    t0 = fn_00b2e4dc((int)(a0), (int)(16));
-    return (void*)(t0);
-}
 
 struct unk_00b2e094_g280;
 struct unk_00b2e094_g280 {

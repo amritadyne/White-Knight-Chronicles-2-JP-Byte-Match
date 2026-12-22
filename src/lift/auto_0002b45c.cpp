@@ -4,7 +4,10 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_0002b478(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+struct bv_u320_u324_u328_s12 { u32 f_0; u32 f_4; u32 f_8; };
+void wkc2_may_throw(void);
+static void __attribute__((noinline)) stub_0002b478(int p0, int p1) { wkc2_may_throw(); __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void* __attribute__((noinline)) stub_0002b9a0(bv_u320_u324_u328_s12 p0, int p1, int p2) { wkc2_may_throw(); void* r; __asm__ volatile ("" : "=r"(r) : "m"(p0), "r"(p1), "r"(p2)); return r; }
 
 extern char g_0002b45c_0[];
 void* fn_0002b45c(int a0) {
@@ -35,6 +38,24 @@ void fn_0002b6e0(int a0) {
         return;
     }
     (&g_0002b6e0_0)->f_12d4 = (u8)(0);
+}
+
+void* fn_0002ba04(int a0, bv_u320_u324_u328_s12 a1) throw() {
+    void* t0;
+    t0 = stub_0002b9a0((bv_u320_u324_u328_s12)(a1), (int)(a0), (int)(0));
+    return (void*)(t0);
+}
+
+void* fn_0002ba7c(int a0, int a1, bv_u320_u324_u328_s12 a2) throw() {
+    void* t0;
+    t0 = stub_0002b9a0((bv_u320_u324_u328_s12)(a2), (int)(a0), (int)(a1));
+    return (void*)(t0);
+}
+
+void* fn_0002baf8(int a0, bv_u320_u324_u328_s12 a1) throw() {
+    void* t0;
+    t0 = stub_0002b9a0((bv_u320_u324_u328_s12)(a1), (int)(a0), (int)(0));
+    return (void*)(t0);
 }
 
 }

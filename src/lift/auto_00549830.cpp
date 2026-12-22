@@ -4,11 +4,18 @@
 
 extern "C" {
 
+float fn_00396b40(int, int, int, int);
 int fn_003a22f8(u32, void*);
 static int __attribute__((noinline)) stub_005499e0(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_00549a84(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 void* fn_0054d84c(int);
 int fn_005a37e8(int);
+
+u8 fn_00549830(int a0, int a1) {
+    float t0;
+    t0 = fn_00396b40((int)(a0), (int)(a1), (int)(1), (int)(0));
+    return (u8)((u8)(t0 * 100.0f));
+}
 
 struct unk_00549874_g1520;
 struct unk_00549874_g1520_0;

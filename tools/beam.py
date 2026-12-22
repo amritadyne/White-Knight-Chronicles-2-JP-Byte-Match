@@ -65,7 +65,7 @@ FAST_FORMS = '''voided addr_arrays narrow_params args1 sorted_kinds common_temps
     defined_globals direct_copies hoist_args bitfield_inserts merge_branches hoist_args_b merge_ors member_inits
     float_zeros_b member_arrays_at sorted_floats signed_members long_returns pointer_walks element_addresses
     char_params memsets index_loops early_temps indexed_loops member_stores split_locals typed_results
-    sum_orders compounds loop_members cursor_types whole_structs operand_orders signed_wides swaps flips'''.split()
+    sum_orders compounds loop_members cursor_types whole_structs operand_orders signed_wides byte_casts wide_results narrow_copies pointer_nulls fall_offs joint_results clamped_calls cleanup_objects new_objects pad_guards base_objects member_objects virtual_dtors member_dtors member_ctors pad_layers vptr_stores handle_objects tagged_values swaps flips'''.split()
 FAR = float(os.environ.get('WKC2_BEAM_FAR') or 0.5)
 POLISH = int(os.environ.get('WKC2_BEAM_POLISH') or 45)   # a best score this low gets the wider search
 GROUP = 48                      # functions searched side by side

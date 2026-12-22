@@ -46,23 +46,6 @@ void fn_009bc5c4(unk_009bc5c4_a0* a0) {
     fn_009bcff8((void*)(a0));
 }
 
-struct unk_009bc5f4_gm33b8;
-struct unk_009bc5f4_gm33b8 {
-    char pad_0[2];
-    u16 f_2;
-};
-struct unk_009bc5f4_a0 {
-    void* f_0;
-};
-extern char g_009bc5f4_0[];
-extern char g_009bc5f4_1[];
-extern unk_009bc5f4_gm33b8 g_009bc5f4_2;
-void fn_009bc5f4(unk_009bc5f4_a0* a0) {
-    fn_009bd8a8((void*)(a0), (int)(5), (void*)(g_009bc5f4_0));
-    a0->f_0 = (void*)(g_009bc5f4_1);
-    (&g_009bc5f4_2)->f_2 = (u16)(0);
-}
-
 struct unk_009bc640_gm33b8;
 struct unk_009bc640_gm33b8 {
     char pad_0[2];

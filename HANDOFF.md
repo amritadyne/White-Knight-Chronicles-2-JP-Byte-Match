@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**30,679 of 51,929 functions match** (13.60% of the code, 1,254 units
+**31,226 of 51,929 functions match** (15.81% of the code, 1,338 units
 complete), 2026-12-22. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -54,6 +54,11 @@ By size, the unmatched game functions are 620 of up to 64 bytes, 1,471 of
    constructors, destructors and finish functions depend on the number of
    inheritance levels. One wrong level shows up as swapped registers.
 
+4. **Open-source libraries: compile the real source.** Squirrel 2.2.3
+   (`src/game/squirrel/`, `include/squirrel/README.md`) matched all but one of
+   its functions within an afternoon. `tools/research/libmap.py` compiles a library
+   and finds each function's address through the calls of those already exact.
+
 Exhausted, don't repeat: single and paired compiler flags over all
 near-misses, `randperm.py` below 80%, plain statement reordering, and a full
 permute straight after restricted runs (it adds about 1).
@@ -62,7 +67,22 @@ permute straight after restricted runs (it adds about 1).
 
 Grep the history for an address before you start on it.
 
+**Libraries with public source**
+- GCC 4.1.1's runtime (`libsupc++`, `unwind-dw2*.c`), 0xba7000-0xbc8000: a
+  rough configuration already gives 47 exact functions. Its source is GPL
+  (with the runtime exception), so **the maintainer has to decide** whether it
+  may be in this MIT repository; nothing of it is committed.
+- `dlmalloc` 2.8.3 (public domain; libffi ships it), 0xb9c4f0-0xba1074: Sony's
+  build has asserts on, lwmutex locks and extra checking functions.
+- Squirrel's last one: `SQCompiler::Compile` (00c5a19c, 2 words: bb-reorder
+  copies the loop test's load).
+
 **Game code**
+- **Landing pads**: about 2,000 unmatched game functions end in code that
+  calls `_Unwind_Resume` (0xbc80b0, 0xbc3340): they hold objects with
+  destructors. `forms.py` writes such classes (`cleanup_objects`,
+  `base_objects`, `member_objects`, `new_objects`, `handle_objects`).
+  Not solved: 008cb380 (an unused saved register).
 - `member_arrays_at` near-misses: 326 have the shape and 13 matched. Close:
   fn_0068b4c4 (97%), fn_003fa8b8 (92%, the compare's operand order),
   fn_005f242c (86%, a store scheduled late).
@@ -74,10 +94,6 @@ Grep the history for an address before you start on it.
   the body (fn_0099437c).
 - `ptr_hoists` has not run below 0xbd0000: 56 near-misses have the shape
   (11 of 15 matched in Havok).
-- Switches whose case bodies fall through.
-- 27 float getters (`lfs f1` last), most also need `member_arrays_at`
-  (fn_004279e8 matches by hand).
-- `randperm.py` on the 210 at 80%+ gave 4 in its first 12 minutes.
 - Factory functions, 8 at 96-99% (fn_0102eda0): one register in the landing
   pad; source in `docs/research/nearmiss_0102eda0.cpp`.
 
