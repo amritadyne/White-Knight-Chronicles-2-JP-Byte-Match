@@ -26,7 +26,11 @@ tools.
 ## Current state
 
 - **28,511 match** (2026-12-22): Lark's two record loops by hand (+2).
+- **28,513 match** (2026-12-22): main (28,509: Lark's fn_0062d5b8)
+  merged with Moss's 28,512. Nothing lost.
 - **28,509 match** (2026-12-22): Lark's fn_0062d5b8 by hand (+1).
+- **28,512 match** (2026-12-22): main (28,508: Lark's elem_ptrs) merged
+  with Moss's 28,449. Nothing lost.
 - **28,508 match** (2026-12-22): Lark's elem_ptrs (+9). Nothing lost.
 - **28,499 match** (2026-12-22): main (28,445: Moss's free-list
   deleting destructors) merged with Lark's 28,487. Nothing lost.
@@ -39,6 +43,12 @@ tools.
   Nothing lost.
 - **28,463 match** (2026-12-22): Lark's chain_switches (+47). Nothing
   lost.
+- **28,449 match** (2026-12-22): Moss's Havok timer macro (lift.py
+  timer_blocks, +1) and a vehicle wheel loop by hand (+1); permute.py
+  crash fix. Nothing lost.
+- **28,448 match** (2026-12-22): Moss's TLS-address and motion impulse
+  hand matches (+3); lift.py declares TLS extern for addis-to-scratch,
+  addi-to-saved (no change to the pruned lift). Nothing lost.
 - **28,445 match** (2026-12-22): Moss's free-list deleting destructors
   (+12, Havok collectors). Nothing lost.
 - **28,433 match** (2026-12-22): Moss's destructors with a conditional
@@ -613,6 +623,44 @@ tools.
       trivial destructor storing the same base vtable (a src/gen match).
       build/try/fr/flgen.py writes one. fn_00da8c98 stays at 80.56%:
       GCC loads the vtable into r0 later than the original.
+    - **TLS address held in a saved register, the addis in a scratch
+      one (fn_00c99748, +1).** `addis r9,r13,ha` / `addi r31,r9,lo`:
+      the variable must be `extern` as when the addis itself goes to
+      r14-r31 (the checker relaxes the initial-exec form). lift.py now
+      declares it extern in this case too: no match by itself (none of
+      the 207 such functions is in the pruned lift), but a better start
+      for the permuter (build/tls_miss.txt lists them, all but 4 above
+      0xbd0000). fn_00c99748 also needed the hook global declared as a
+      real function pointer (`extern void* (*g)(int, void*)`, the cast
+      through `FIELD(u32, g, 0)` allocates other registers) and its
+      local hkArray-like struct initialized as `= { 0, 0, 0x80000000u }`.
+    - **Motion impulse (fn_00dfe00c, fn_00dfef28, +2).** Lifted as one
+      vector expression; written with an hkVector4-like class
+      (`addMul4`, `setSub4`, `setCross`) it matches once the cross
+      product's permute masks are read inline in the expressions (held
+      in locals GCC loads them in the other order), the masks are
+      `extern const` (so they load before the first velocity store),
+      and the inverse inertia is read through a const accessor
+      (`getInv()`: its address is then the zero-extended this plus an
+      index register, as in the original).
+    - **Havok timers (HK_TIMER_BEGIN/END, +2).** 369 functions read the
+      time base with a plain `mftb` (not the SDK's retry loop): Havok's
+      monitor stream timers. lift.py now writes a plain `mftb` for them
+      (mftb_blocks marks the loop form with the Rc bit), and
+      timer_blocks turns each lifted block into `HK_TIMER(stream, name,
+      bytes)` from include/wkc2_hktimer.h (the lifted form re-reads the
+      stream end; the macro reads it once, as the original). fn_00de4a1c
+      matches from the lifter; fn_00f48a78 (vehicle wheel loop) by hand
+      with references to the two wheel vectors held across the calls.
+      Not yet handled (next lead, 300 functions, most do not lift yet):
+      the two-name begin (`HK_TIMER_BEGIN_LIST`, 16 bytes, two names
+      stored), a struct-typed thread-local (`(&tls)->f_0`), and blocks
+      where the stream pointer is read before the `if`. The macro must
+      stay out of wkc2.h: three more typedefs there swap operands in
+      fn_0001c894, fn_0097e664 and fn_00a9407c (see wkc2_bf64.h).
+    - **permute.py crash fixed.** The member_stores line of `_forms`
+      (8ae06cd) called tail_flips(None) for a function lifted as void:
+      a restricted run on such a function stopped the permute stage.
     - **Finish constructors (not solved).** Havok `T(hkFinishLoadedObjectFlag
       f)` constructors (29 lifts starting `a0->f_0 = g; if (a1 != 0)`):
       fn_00d9e774 gets to a 7-line diff with root (fields, the

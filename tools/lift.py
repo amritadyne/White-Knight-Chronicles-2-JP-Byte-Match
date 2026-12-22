@@ -2209,7 +2209,10 @@ class Lifter:
             if xo == 371 and w & 0x001FF800 == 0x000C4000:           # mftb (the SDK's __mftb() block)
                 name = f'v{len(self.vars)}'
                 self.vars.append(('unsigned long long', name))
-                self.stmts.append(f'__asm__ volatile ("1: mftb %0\\n\\tcmpwi 7, %0, 0\\n\\tbeq- 7, 1b" : "=r"({name}) : : "cr7");')
+                if w & 1:                                            # marked by mftb_blocks: the retry loop
+                    self.stmts.append(f'__asm__ volatile ("1: mftb %0\\n\\tcmpwi 7, %0, 0\\n\\tbeq- 7, 1b" : "=r"({name}) : : "cr7");')
+                else:                                                # a plain mftb (Havok's timers)
+                    self.stmts.append(f'__asm__ volatile ("mftb %0" : "=r"({name}));')
                 self.set(rt, Value(name, 'u64'))
                 return
             if xo == 4:                                              # tw: a literal asm trap (breakpoint)
@@ -3443,8 +3446,11 @@ class Lifter:
         # r14-r31,r13) is an extern __thread variable: GCC holds its GOT
         # load across calls, and the linker relaxes that to the addis. A
         # variable defined in the file has its addis recomputed each time.
-        ext = 'extern ' if any(w >> 26 == 15 and (w >> 16) & 31 == 13 and (w >> 21) & 31 >= 14
-                               for w in self.words) else ''
+        # The same when the addis goes to a scratch register and the addi
+        # puts the address in r14-r31 (fn_00c99748: addis r9 / addi r31,r9).
+        tp = {(w >> 21) & 31 for w in self.words if w >> 26 == 15 and (w >> 16) & 31 == 13}
+        ext = 'extern ' if any(r >= 14 for r in tp) or any(
+            w >> 26 == 14 and (w >> 21) & 31 >= 14 and (w >> 16) & 31 in tp - {0} for w in self.words) else ''
         decls += [f'{ext}__thread {self.tag(("t", d))} {n};' if ('t', d) in self.layouts else f'{ext}__thread char {n}[4];'
                   for d, n in self.tls.items()]
         for target in self.noreturn:                       # redeclared so GCC knows before the call
@@ -3592,15 +3598,80 @@ def thunk_types(words, result):
                for k, (rtype, types, local) in callees.items()}
     return decls, code, callees
 
+_TIMER = re.compile(
+    r'(?P<i>[ \t]+)if \(\(u32\)\(FIELD\(u32, FIELD\(u32, (?P<t>\w+), 0\), (?P<cap>\d+)\)\) > '
+    r'\(u32\)\(FIELD\(u32, FIELD\(u32, (?P=t), 0\), (?P<end>\d+)\)\)\) \{\n'
+    r'(?P<body>(?:(?P=i)    .*\n){6})'
+    r'(?P=i)\}\n')
+
+
+def timer_blocks(result):
+    """Havok's HK_TIMER_BEGIN/END: if the thread's monitor stream has room,
+    write the timer name and the time base (a plain mftb) at its end and
+    move the end on. Lifted, the end is read again for the move (GCC then
+    reloads it); written as the macro (include/wkc2_hktimer.h) it is read once, as
+    in the original. A thread-local used only for timers becomes a typed
+    pointer (as char[4], GCC zero-extends its address)."""
+    if result is None:
+        return result
+    decls, code, callees = result
+    if '"mftb %0"' not in code:
+        return result
+    dead, tls = set(), set()
+
+    def sub(m):
+        if (m['cap'], m['end']) != ('48', '16'):
+            return m.group(0)
+        t, end = re.escape(m['t']), 'FIELD\\(u32, FIELD\\(u32, %s, 0\\), 16\\)' % re.escape(m['t'])
+        body = [l.strip() for l in m['body'].splitlines()]
+        n = re.fullmatch(rf'FIELD\(void\*, {end}, 0\) = \(void\*\)\((\w+)\);', body[0])
+        a = re.fullmatch(r'__asm__ volatile \("mftb %0" : "=r"\((\w+)\)\);', body[1])
+        if not n or not a:
+            return m.group(0)
+        h = s_ = None
+        for l in body[2:4]:
+            x = re.fullmatch(rf'(\w+) = \(void\*\)\({end}\);', l)
+            y = re.fullmatch(rf'(\w+) = \(void\*\)\(FIELD\(u32, {t}, 0\)\);', l)
+            if x:
+                h = x[1]
+            elif y:
+                s_ = y[1]
+        if not h or not s_ or body[4] != f'FIELD(u32, {h}, 4) = (u32)({a[1]});':
+            return m.group(0)
+        k = re.fullmatch(rf'FIELD\(void\*, {s_}, 16\) = \(void\*\)\(\(char\*\){end} \+ (\d+)\);', body[5])
+        if not k or len(body) != 6:
+            return m.group(0)
+        dead.update((a[1], h, s_))
+        tls.add(m['t'])
+        return f"{m['i']}HK_TIMER(@{m['t']}@, {n[1]}, {k[1]});\n"
+    code = _TIMER.sub(sub, code)
+    if not tls:
+        return result
+    for v in dead:
+        if not re.search(rf'\b{v}\b', code.replace(f' {v};', '')):
+            code = re.sub(rf'\n[ \t]+[\w ]+\*? {v};(?=\n)', '', code)
+    out = []
+    for d in decls:
+        m = re.fullmatch(r'(extern )?__thread char (\w+)\[4\];', d)
+        if m and m[2] in tls and not re.search(rf'\b{m[2]}\b', re.sub(rf'@{m[2]}@', '', code)):
+            d = f'{m[1] or ""}__thread hk_mon_stream* {m[2]};'
+            code = code.replace(f'@{m[2]}@', f'*{m[2]}')
+        out.append(d)
+    code = re.sub(r'@(\w+)@', r'**(hk_mon_stream**)(\1)', code)
+    return out, code, callees
+
+
 def mftb_blocks(words):
     """words with the SDK's __mftb() loop (mftb rT; cmpwi cr7,rT,0;
-    beq- cr7,.-4) reduced to its mftb: the loop is inside the asm."""
+    beq- cr7,.-4) reduced to its mftb, marked with the Rc bit: the loop is
+    inside the asm. A plain mftb (Havok's timers) stays as it is."""
     words = list(words)
     for i in range(len(words) - 2):
         w = words[i]
         if w & 0xFC1FFFFF == 0x7C0C42E6:
             rt = (w >> 21) & 31
             if words[i + 1] == 0x2F800000 | rt << 16 and words[i + 2] == 0x41DEFFF8:
+                words[i] = w | 1                 # the Rc bit (invalid for mftb) marks the loop form
                 words[i + 1] = words[i + 2] = NOP
     return tuple(words)
 
@@ -4369,7 +4440,7 @@ def _lift(address, words, arity):
             return None
         global LAST
         LAST = second                          # for tools that need more than the source
-        return thunk_types(words, second.render())
+        return thunk_types(words, timer_blocks(second.render()))
     except RecursionError:
         return None
     except Fail as e:
@@ -5061,6 +5132,8 @@ def file_text(header, callees, keep):
     text = header + ['#include "wkc2.h"']
     if any('BF64<' in code for _, _, code in keep):
         text.append('#include "wkc2_bf64.h"')     # only where used: see the header
+    if any('HK_TIMER(' in code for _, _, code in keep):
+        text.append('#include "wkc2_hktimer.h"')  # only where used: see the header
     text += ['', 'extern "C" {', '']
     bv = []                                       # structs passed by value: before the callees that take them
     for _, decls, _ in keep:
