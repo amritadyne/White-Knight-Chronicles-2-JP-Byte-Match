@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,961 match** (2026-12-22): main (28,941: Moss's Havok gun
+  constructors) merged with Lark's 28,921. Nothing lost.
 - **28,921 match** (2026-12-22): main (28,901: Moss's Havok finish
   functions and D2 destructors) merged with Lark's 28,899, counted_below
   (+2) and the newer forms on the Havok near-misses below 60% (+3).
