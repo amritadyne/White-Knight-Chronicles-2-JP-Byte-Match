@@ -2174,6 +2174,44 @@ CALL = re.compile(r'\b(?:fn|stub)_[0-9a-f]{8}\(')
 DECL = re.compile(r'\s+[\w ]+\*? \w+;')
 
 
+RECEIVER = re.compile(r'\(\((\w+)\*\)\((FIELD\(u32, (a\d+), \d+\)|(a\d+)->f_[0-9a-f]+)\)\)->(vf\d+)\(')
+
+
+def hoist_receivers(code):
+    """[code] with the objects of virtual calls read from parameters
+    (`((T*)(FIELD(u32, aN, 0)))->vf5()`) loaded into locals at the start
+    of the body: the original reads them all before the first call
+    (fn_00e754bc: two shapes' vf5, the second's object loaded before the
+    first call). [] when no such read follows a call."""
+    lines = code.split('\n')
+    body = lines[1:-1]
+    k = 0
+    while k < len(body) and DECL.fullmatch(body[k]):
+        k += 1
+    found, seen_call, late = {}, False, False
+    for l in body[k:]:
+        for m in RECEIVER.finditer(l):
+            prm = m.group(3) or m.group(4)
+            if re.search(rf'^\s+{prm} = ', code, re.M):
+                return []
+            key = (m.group(1), m.group(2))
+            if key not in found:
+                found[key] = f'o{len(found)}'
+                late = late or seen_call
+        seen_call = seen_call or bool(CALL.search(l) or '->vf' in l)
+    if not late or len(found) > 6:
+        return []
+    names = {f'o{n}' for n in range(len(found))}
+    if any(re.search(rf'\b{n}\b', code) for n in names):
+        return []
+    text = '\n'.join(body[k:])
+    for (t, e), n in found.items():
+        text = text.replace(f'(({t}*)({e}))->', f'{n}->')
+    decls = [f'    {t}* {n};' for (t, _), n in found.items()]
+    loads = [f'    {n} = ({t}*)({e});' for (t, e), n in found.items()]
+    return ['\n'.join([lines[0]] + body[:k] + decls + loads + text.split('\n') + [lines[-1]])]
+
+
 def _call_args(line):
     """[(start, end)] of the top-level arguments of the first call in line."""
     m = CALL.search(line)
@@ -3170,6 +3208,37 @@ def null_stores(code):
     if len(places) > 1:
         out += [apply([p]) for p in places]
     return out
+
+def null_tests(decls, code):
+    """[(decls, code)] with a u32 member tested against zero declared void*
+    and the test written on the pointer (p->f_X != 0): GCC predicts a
+    pointer non-null and lays the blocks out as the original (fn_00377b70:
+    the global's member, then the original's branch to the shared tail).
+    Its stores become void* stores. FIELD(u32, ...) tests as FIELD(void*,
+    ...) too. Each member alone (up to four), then all."""
+    base = r'(?:[^()]|\([^()]*\))*?'
+    test = re.compile(rf'\(int\)\(({base}(?:->|\.)(f_[0-9a-f]+))\) ([!=]=) \(int\)\(0\)')
+    fields = []
+    for m in test.finditer(code):
+        f = m.group(2)
+        if f not in fields and any(re.search(rf'^    u32 {f};$', d, re.M) for d in decls):
+            fields.append(f)
+    ftest = re.compile(r'\(int\)\((FIELD\()u32(, [^;]*?, -?\d+\))\) ([!=]=) \(int\)\(0\)')
+    out = []
+    for sub in [[f] for f in fields[:4]] + ([fields] if len(fields) > 1 else []):
+        d2, c2 = list(decls), code
+        for f in sub:
+            d2 = [re.sub(rf'^    u32 {f};$', f'    void* {f};', d, flags=re.M) for d in d2]
+            c2 = re.sub(rf'\(int\)\(({base}(?:->|\.){f})\) ([!=]=) \(int\)\(0\)', r'(\1) \2 0', c2)
+            c2 = re.sub(rf'((?:->|\.){f}) = \(u32\)\(', r'\1 = (void*)(', c2)
+        out.append((d2, c2))
+    fc = ftest.sub(r'(\1void*\2) \3 0', code)
+    if fc != code:
+        out.append((decls, fc))
+        if out[:-1]:
+            out.append((out[-2][0], ftest.sub(r'(\1void*\2) \3 0', out[-2][1])))
+    return out
+
 
 def bool_tests(decls, code):
     """[(decls, code)] with a u8 member that the function only tests
@@ -5455,9 +5524,13 @@ def only_forms(decls, code, calls, address):
     if 'local_vtables' in ONLY:
         for d, v, c in local_vtables(decls, code, calls):
             forms += [(d, x, c) for x in [v] + reorders(v)[:2]]
+    if 'hoist_receivers' in ONLY:
+        for v in hoist_receivers(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
     if 'bitfield_inserts' in ONLY:
         for d, v in bitfield_inserts(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
+            forms += [(d, v, c) for c in pure_stubs(calls)]
     if 'narrow_nonzero_tests' in ONLY:
         for v in narrow_nonzero_tests(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
@@ -5488,6 +5561,10 @@ def only_forms(decls, code, calls, address):
             # arguments as the original, then a reorder of the byte stores)
             for c2 in valued_voids(v, c):
                 forms += [(d2, x, c2) for x in [v] + reorders(v)[:8]]
+    if 'null_tests' in ONLY:
+        for d2, v in null_tests(decls, code):
+            forms += [(d2, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
+            forms += [(d2, v, c) for c in pure_stubs(calls) + valued_voids(v, calls)]
     if 'bool_tests' in ONLY:
         for d2, v in bool_tests(decls, code):
             forms += [(d2, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:2]]
@@ -5682,12 +5759,17 @@ def _forms(item):
     # A parameter indexed as an array member (param_arrays).
     for d, v in param_arrays(decls, code):
         forms += [(d, v, calls)]
+    # Objects of virtual calls read before the first call (hoist_receivers).
+    for v in hoist_receivers(code):
+        forms += [(decls, v, calls)]
     # A local object with a vtable as a class (local_vtables).
     for d, v, c in local_vtables(decls, code, calls):
         forms += [(d, v, c)]
     # Bits inserted into a word as a bit field store (bitfield_inserts).
     for d, v in bitfield_inserts(decls, code):
         forms += [(d, v, calls)]
+        # with the callees pure (fn_005ac690: stdu before the argument mr)
+        forms += [(d, v, c) for c in pure_stubs(calls)]
     # Narrow callee parameters declared u32 (wide_narrow_args).
     for v, c in wide_narrow_args(code, calls):
         forms += [(decls, v, c)]
@@ -5702,6 +5784,9 @@ def _forms(item):
         forms += [(d2, x, c) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
         for c2 in valued_voids(v, c):
             forms += [(d2, x, c2) for x in [v] + reorders(v)[:4]]
+    # Words tested against zero as pointers (null_tests).
+    for d2, v in null_tests(decls, code):
+        forms += [(d2, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
     # Bytes only tested against zero as bool members (bool_tests).
     for d2, v in bool_tests(decls, code):
         forms += [(d2, x, calls) for x in [v] + reorders(v)[:2]]
