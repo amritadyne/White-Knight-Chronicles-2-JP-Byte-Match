@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,570 match** (2026-12-22): Moss's Dinkumware STL functions by hand (+4).
 - **28,566 match** (2026-12-22): Moss's hkpBoxMotion constructors by hand (+2).
 - **28,564 match** (2026-12-22): Moss's hkSmallArray reserve by hand (+2).
 - **28,562 match** (2026-12-22): Moss's clone.py on hand files (+1) and
@@ -746,6 +747,19 @@ tools.
       f[4]; }` filled in x, y, z, w order and assigned as a vector, then
       the motion type byte. A struct with a setAll() member gives
       another store order.
+    - **Dinkumware STL by hand (+4, auto_010285c0).** The C++ library
+      is Dinkumware's (streambuf pointers held through pointers:
+      `*_IPnext`, `*_IPend`; 16-bit wide characters). Written as its
+      source they match: ostreambuf_iterator::operator= and
+      istreambuf_iterator::_Peek (the inline sputc/sgetc, and
+      `traits::eq_int_type(traits::eof(), x)` as inline functions: a
+      plain `x == -1` lays the blocks out differently), ctype::_Do_narrow
+      style loop (fn_01028f0c), collate::do_hash (rotate by 8). Open:
+      ctype::do_narrow of one character (fn_01028fcc, 85%: the
+      _Cvtvec members are passed as two arguments, the first
+      zero-extended, from a pointer GCC forms with lwzu), do_widen
+      (fn_01029050), the virtual-base thunks and basic_ios destructors
+      at 0x1029204-0x102934c.
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset
