@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.212% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,895 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.214% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,897 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -15036,14 +15036,13 @@
 <rect x="928.47" y="100.99" width="2.66" height="3.83" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="928.47" y="103.05" width="2.66" height="1.78" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpTriSampledHeightFieldBvTreeShape: 7.23% matched, 7.23% fuzzy, 332 bytes</title>
+<g><title>hkpTriSampledHeightFieldBvTreeShape: 38.55% matched, 38.55% fuzzy, 332 bytes</title>
 <rect x="931.13" y="100.99" width="2.33" height="3.83" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="931.13" y="104.55" width="2.33" height="0.28" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="931.13" y="103.35" width="2.33" height="1.48" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpTriSampledHeightFieldCollection: 22.12% matched, 22.12% fuzzy, 416 bytes</title>
+<g><title>hkpTriSampledHeightFieldCollection: 50.96% matched, 50.96% fuzzy, 416 bytes</title>
 <rect x="928.47" y="104.83" width="4.99" height="2.24" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="928.47" y="106.57" width="4.99" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="928.47" y="106.57" width="4.99" height="0.50" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="928.47" y="105.93" width="4.99" height="1.14" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpBvShape: 41.11% matched, 41.11% fuzzy, 360 bytes</title>
 <rect x="928.47" y="107.07" width="2.43" height="3.98" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

@@ -25,6 +25,12 @@ tools.
 
 ## Current state
 
+- **28,897 match** (2026-12-22): the TriSampledHeightField collection
+  and BvTree finish functions (+2). The r0/r9 swap there was statement
+  order inside the base's `if (finishing)` block: write the type
+  first, e.g. `{ m_type = 7; m_collectionType = 3; }` and
+  `{ m_type = 8; m_bvTreeType = 2; }`. The convex-shape two-type
+  swap has only one statement per level, so it is still open.
 - **28,895 match** (2026-12-22): the compressed and storage
   sampled-heightfield finish functions (+2). The chain is
   hkpHeightFieldShape(flag) { m_type = 25; } (unconditional), then
