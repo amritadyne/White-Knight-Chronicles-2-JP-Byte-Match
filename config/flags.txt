@@ -117,6 +117,7 @@ src/game/hkaWaveletCompressedAnimation_finish.cpp -O2 -fno-strict-aliasing -fno-
 src/game/hkReferencedObject_6_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkStdioStreamWriter_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkBufferedStreamWriter_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkChainedClassNameRegistry_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).

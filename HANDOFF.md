@@ -25,6 +25,18 @@ tools.
 
 ## Current state
 
+- **28,923 match** (2026-12-22): hkChainedClassNameRegistry(next)
+  0xcee8ac/0xceeb14 (+2). The chain is hkReferencedObject →
+  hkClassNameRegistry → hkDynamicClassNameRegistry { m_8(0) set there;
+  a 16-byte string-map member whose constructor calls the linker stub
+  fn_01056a94 } → own, `m_next(next) { if (m_next)
+  m_next->addReference(); }`. Still open:
+  - hkStdioStreamReader(const char*) 0xca48ec (49%): `&m_isOk` lives in
+    r28 across the fopen call, like an hkBool operator=, but the
+    registers stay swapped;
+  - 0xd16914/0xd171f0 (an array at 0, a fn_00cb8350 member at 12,
+    `m_24 = -1`): the array stores go through the zext pointer in the
+    original, and no member or base form reproduces that.
 - **28,921 match** (2026-12-22): three Havok C2/C1 constructor pairs
   (+6):
   - hkReferencedObject_6 0xca2288: `m_obj(obj) { if (obj) obj->fn_00c91500(); }`;
