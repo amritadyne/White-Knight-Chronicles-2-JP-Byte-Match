@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.307% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">29,015 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.310% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">29,017 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -14613,9 +14613,9 @@
 <rect x="741.33" y="293.19" width="2.82" height="2.63" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="741.33" y="293.19" width="2.82" height="2.63" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkMemoryResourceContainer_3: 62.50% matched, 62.50% fuzzy, 576 bytes</title>
+<g><title>hkMemoryResourceContainer_3: 100.00% matched, 100.00% fuzzy, 576 bytes</title>
 <rect x="738.92" y="295.81" width="5.24" height="2.95" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="738.92" y="296.92" width="5.24" height="1.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="738.92" y="295.81" width="5.24" height="2.95" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkMemoryResourceHandle_3: 100.00% matched, 100.00% fuzzy, 376 bytes</title>
 <rect x="738.92" y="298.76" width="3.12" height="3.24" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -14641,8 +14641,10 @@
 <rect x="747.51" y="295.60" width="1.20" height="2.14" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="747.51" y="295.60" width="1.20" height="2.14" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkMemoryResourceHandle_6: 0.00% matched, 0.00% fuzzy, 724 bytes</title>
+<g><title>hkMemoryResourceHandle_6: 33.15% matched, 33.15% fuzzy, 724 bytes</title>
 <rect x="744.15" y="297.74" width="4.56" height="4.27" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="744.15" y="300.59" width="4.56" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="744.15" y="300.59" width="4.56" height="1.41" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkMemoryResourceContainer_6: 0.00% matched, 0.00% fuzzy, 772 bytes</title>
 <rect x="748.71" y="245.35" width="2.85" height="7.28" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

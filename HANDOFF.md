@@ -25,6 +25,14 @@ tools.
 
 ## Current state
 
+- **29,017 match** (2026-12-22): two more hkMemoryResource methods (+2):
+  - the container's remove-resource 0xd129fc (indexOf, then
+    `removeAtAndCopy` and removeReference). An `mr r6,r4` appears only
+    when the array holds a derived type and the call does
+    `indexOf(static_cast<Derived*>(h))`;
+  - the handle's clear-links 0xd132f0 needs **-O3**: its branch
+    targets carry alignment nops, which -O2 never emits. When a diff is
+    only extra nops at labels, try -O3 or -falign-labels=8.
 - **29,015 match** (2026-12-22): two hkMemoryResource methods (+2):
   - addExternalLink 0xd12b70: `ExternalLink& l =
     m_references.expandOne();` (expandOne calls the inline
