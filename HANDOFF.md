@@ -275,6 +275,16 @@ tools.
     in B moves the stores: B ends at its last field instead. These are the
     hkp collectors passed to Havok queries (hkpCdBodyPairCollector,
     hkpListAgent, hkpSymmetricAgentFlipCollector).
+  - `hoist_receivers` (permute.py, +1 of 131): objects of virtual calls
+    read from parameters (`((T*)(FIELD(u32, aN, 0)))->vf5()`) loaded into
+    locals at the top of the body (fn_00e754bc: the second object loaded
+    before the first call). The other 130 differ elsewhere.
+  - Not solved: the Havok static initializers fn_00d9ea00, fn_00d8ceb0
+    and 4 more (72-75%): a local written through a clrldi copy of its
+    address (an inline function's `this`), read back as u32 and copied to
+    a global. An inline `init()` writing all three fields through
+    `FIELD(T, this, K)` after the fn_00c92cd0 call gives 66%: the stores
+    now go through r9, but their order and the global's stores differ.
   - Havok-range delta group "lacks lwz, stw" (30, e.g. fn_00e4df30,
     fn_00e4df4c): two vtable stores at 0 through r3 (no clrldi) and one at
     8. fn_00e4df4c is multiple inheritance, `struct X : R, B` with R's

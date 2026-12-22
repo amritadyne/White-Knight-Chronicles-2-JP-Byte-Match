@@ -2174,6 +2174,44 @@ CALL = re.compile(r'\b(?:fn|stub)_[0-9a-f]{8}\(')
 DECL = re.compile(r'\s+[\w ]+\*? \w+;')
 
 
+RECEIVER = re.compile(r'\(\((\w+)\*\)\((FIELD\(u32, (a\d+), \d+\)|(a\d+)->f_[0-9a-f]+)\)\)->(vf\d+)\(')
+
+
+def hoist_receivers(code):
+    """[code] with the objects of virtual calls read from parameters
+    (`((T*)(FIELD(u32, aN, 0)))->vf5()`) loaded into locals at the start
+    of the body: the original reads them all before the first call
+    (fn_00e754bc: two shapes' vf5, the second's object loaded before the
+    first call). [] when no such read follows a call."""
+    lines = code.split('\n')
+    body = lines[1:-1]
+    k = 0
+    while k < len(body) and DECL.fullmatch(body[k]):
+        k += 1
+    found, seen_call, late = {}, False, False
+    for l in body[k:]:
+        for m in RECEIVER.finditer(l):
+            prm = m.group(3) or m.group(4)
+            if re.search(rf'^\s+{prm} = ', code, re.M):
+                return []
+            key = (m.group(1), m.group(2))
+            if key not in found:
+                found[key] = f'o{len(found)}'
+                late = late or seen_call
+        seen_call = seen_call or bool(CALL.search(l) or '->vf' in l)
+    if not late or len(found) > 6:
+        return []
+    names = {f'o{n}' for n in range(len(found))}
+    if any(re.search(rf'\b{n}\b', code) for n in names):
+        return []
+    text = '\n'.join(body[k:])
+    for (t, e), n in found.items():
+        text = text.replace(f'(({t}*)({e}))->', f'{n}->')
+    decls = [f'    {t}* {n};' for (t, _), n in found.items()]
+    loads = [f'    {n} = ({t}*)({e});' for (t, e), n in found.items()]
+    return ['\n'.join([lines[0]] + body[:k] + decls + loads + text.split('\n') + [lines[-1]])]
+
+
 def _call_args(line):
     """[(start, end)] of the top-level arguments of the first call in line."""
     m = CALL.search(line)
@@ -5486,6 +5524,9 @@ def only_forms(decls, code, calls, address):
     if 'local_vtables' in ONLY:
         for d, v, c in local_vtables(decls, code, calls):
             forms += [(d, x, c) for x in [v] + reorders(v)[:2]]
+    if 'hoist_receivers' in ONLY:
+        for v in hoist_receivers(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
     if 'bitfield_inserts' in ONLY:
         for d, v in bitfield_inserts(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
@@ -5717,6 +5758,9 @@ def _forms(item):
     # A parameter indexed as an array member (param_arrays).
     for d, v in param_arrays(decls, code):
         forms += [(d, v, calls)]
+    # Objects of virtual calls read before the first call (hoist_receivers).
+    for v in hoist_receivers(code):
+        forms += [(decls, v, calls)]
     # A local object with a vtable as a class (local_vtables).
     for d, v, c in local_vtables(decls, code, calls):
         forms += [(d, v, c)]
