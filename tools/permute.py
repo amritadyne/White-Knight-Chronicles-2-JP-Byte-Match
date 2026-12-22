@@ -4107,6 +4107,93 @@ def counted_loops_below(code):
     return out
 
 
+_MA_SIZES = {'u8': 1, 's8': 1, 'char': 1, 'signed char': 1, 'u16': 2, 's16': 2, 'short': 2,
+             'u32': 4, 'int': 4, 'float': 4, 'void*': 4, 'u64': 8, 'double': 8}
+
+
+def _ma_split(text, sep):
+    """text split at `sep` where the paren depth is 0."""
+    out, depth, start, k = [], 0, 0, 0
+    while k < len(text):
+        ch = text[k]
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+        elif depth == 0 and text.startswith(sep, k):
+            out.append(text[start:k])
+            k += len(sep)
+            start = k
+            continue
+        k += 1
+    out.append(text[start:])
+    return out
+
+
+def _ma_close(text, i):
+    """Index just past the parenthesis closing the one at text[i]."""
+    depth = 0
+    for k in range(i, len(text)):
+        depth += text[k] == '('
+        depth -= text[k] == ')'
+        if depth == 0:
+            return k + 1
+    return None
+
+
+def member_arrays_at(decls, code):
+    """[(decls, code)] with `FIELD(T, B + (int)(((u32)(i) << s) + K1),
+    K2)`, T of size 1 << s, read as a member array: `((S*)B)->t[i]`, S
+    with `T t[]` at K1 + K2. GCC then splits the offset itself (the
+    sign-extended index takes most of it, the load's displacement the
+    rest: fn_004279e8, `addi 2288; extsw; add; lfs f1,12`), where the
+    lift's sum folds into one. Index as (int) and as the lift has it."""
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', code.split('\n', 1)[0])
+    if not m0:
+        return []
+    out = []
+    for kind in ('int', 'keep'):
+        new_decls, text, n, pos = list(decls), code, 0, 0
+        while True:
+            i = text.find('FIELD(', pos)
+            if i < 0:
+                break
+            j = _ma_close(text, i + 5)
+            if j is None:
+                break
+            args = _ma_split(text[i + 6:j - 1], ', ')
+            pos = i + 6
+            if len(args) != 3 or not args[2].isdigit():
+                continue
+            t = args[0].strip()
+            parts = _ma_split(args[1], ' + ')
+            if len(parts) != 2 or t not in _MA_SIZES:
+                continue
+            base, off = parts
+            mo = re.fullmatch(r'\(int\)\(\(\(u32\)(\(.+\)) << ([123])\) \+ (\d+)\)', off)
+            if not mo or _MA_SIZES[t] != 1 << int(mo.group(2)):
+                continue
+            idx = mo.group(1)
+            if _ma_close(idx, 0) != len(idx):
+                continue
+            mb = re.fullmatch(r'\(int\)(\(.+\))|\(char\*\)(.+)', base)
+            if not mb:
+                continue
+            b = mb.group(1) or mb.group(2)
+            k = int(mo.group(3)) + int(args[2])
+            name = f'ma_{m0.group(1)}_{n}'
+            n += 1
+            pad = f'char pad_0[{k}]; ' if k else ''
+            new_decls.append(f'struct {name} {{ {pad}{t} t[1]; }};')
+            ix = f'(int){idx}' if kind == 'int' else f'(u32){idx}'
+            rep = f'((({name}*)({b}))->t[{ix}])'
+            text = text[:i] + rep + text[j:]
+            pos = i + len(rep)
+        if n:
+            out.append((new_decls, text))
+    return out
+
+
 def all_typed_results(code, calls):
     """[(code, calls)]: lift.typed_results for every such callee at once
     (fn_002e4b94: two callees whose objects get virtual calls, each alone
@@ -6801,6 +6888,12 @@ def only_forms(decls, code, calls, address):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
             forms += [(d, x, calls) for d, x in field_member_locals(decls, v, ('u32',))[-1:]]
             forms += [(decls, x, calls) for x in tail_flips(v)[:2]]
+    if 'member_arrays_at' in ONLY:
+        for d, v in member_arrays_at(decls, code):
+            forms += [(d, x, calls) for x in [v] + reorders(v)[:2] + tail_flips(v)[:2]]
+            forms += [(d2, x, calls) for d2, x in field_member_locals(d, v)[-1:] + field_members(d, v)[-1:]]
+            vd = voided(v)
+            forms += [(d, vd, calls)] if vd else []
     if 'counted_below' in ONLY:
         for v in counted_loops_below(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + tail_flips(v)[:1]]
@@ -7125,6 +7218,7 @@ def _forms(item):
     forms += [(decls, v, calls) for v in counted_loops(code)]
     forms += [(decls, v, calls) for v in counted_loops_unsigned(code)]
     forms += [(decls, v, calls) for v in counted_loops_below(code)]
+    forms += [(d, v, calls) for d, v in member_arrays_at(decls, code)]
     forms += [(d, v, calls) for d, v in counted_loops_records(decls, code)]
     forms += [(d, v, calls) for d, v in (field_globals(decls, code) + field_nested(decls, code))[-2:]]
     # A tail GCC copied into both branches written once (join_tails).

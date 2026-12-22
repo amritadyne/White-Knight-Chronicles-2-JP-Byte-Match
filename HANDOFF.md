@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **28,982 match** (2026-12-22): Lark's member_arrays_at (+13), the
+  lifter's float results loaded through r3, four by hand and four from
+  randperm. Nothing lost.
 - **28,961 match** (2026-12-22): main (28,941: Moss's Havok gun
   constructors) merged with Lark's 28,921. Nothing lost.
 - **28,921 match** (2026-12-22): main (28,901: Moss's Havok finish
@@ -577,6 +580,35 @@ tools.
     sign-extended int index to the pointer and keeps 16 in the `lbz`;
     array members, 2-D arrays, char* f_0 and FIELD all fold the 16
     (22-44%).
+  - **`member_arrays_at` (permute.py, +13).** `FIELD(T, B + (int)(((u32)(i)
+    << s) + K1), K2)` with sizeof(T) == 1 << s read as a member array,
+    `((S*)B)->t[(int)i]` with `T t[]` at K1 + K2. The original's
+    `addi K1; extsw; add; lfs K2` is GCC splitting the member's offset
+    itself (a sign-extended index carries most of it, the displacement
+    the rest; fn_004279e8 with t at 2300: 2288 + 12, fn_00048d4c at 292:
+    288 + 4). Written with the offset in the index, as the lift has it,
+    GCC folds it into one. 326 near-misses have the shape; 2,158
+    variants. A byte array keeps the whole offset in the index
+    (`lbzx`), so deltas group 7 (fn_00570e24, `lbz r3,16(r9)` after
+    `addi 3152`) is still open.
+  - **Lifter: a float result loaded through r3 (fn_00aa7820).** The last
+    `lfs f1,K(r3)` before `blr` made r3 only the address, but the lift
+    returned it (r3 was fresh). lift.py's load() now drops r3 from the
+    fresh registers when f1 is loaded from it (as a load based on r3
+    already does for words). 27 unmatched functions end that way.
+  - **By hand:** fn_009e2ed4 (SQCollectable_7: a void function, the lift
+    read the dead r3 as a result; a counted loop), the three 72-byte
+    record float getters fn_00aa7820/44/68 (auto_00aa7460).
+  - **randperm** on the 214 game-code near-misses at 80%+ (12 minutes
+    before it was stopped for a tool change; resumes from
+    build/randperm/state.pkl): fn_006142b0, fn_00422e6c, fn_0003f364,
+    fn_0081fd54.
+  - **Dead ends (2).** fn_003faa20, fn_00396054 (`if (a1 <= 3) store a1;
+    else store 0`, the 0 in r4): ternaries, `a1 = 0`, inline setters,
+    u8/u32/int parameters, a switch: all 10-78%. fn_00198640 (search
+    loop over 160-byte records returning the index): int/u32 returns
+    worse. fn_007c8db4: `long long a5` passed on takes it from 21% to
+    75% (wide_params already makes it); left: prologue order.
   - **Next leads:** the 82 counted-loop near-misses that still miss
     (`python3 tools/research/find_shape.py` with the step regex above);
     loops whose bound is read once (`i != n`, fn_00487e30) and loops

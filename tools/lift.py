@@ -2563,6 +2563,8 @@ class Lifter:
         if op in (48, 50):
             self.fpr[rt] = v
             self.ffresh.add(rt)
+            if rt == 1 and base is self.gpr[3]:
+                self.fresh.discard(3)           # r3 as the float result's address, not a result (fn_00aa7820)
         else:
             self.set(rt, v)
 
