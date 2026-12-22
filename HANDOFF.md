@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,753 match** (2026-12-22): Moss's hkpCollisionFilter constructors (+2).
 - **28,751 match** (2026-12-22): Moss's hkObjectCopier constructors (+2).
 - **28,749 match** (2026-12-22): Moss's hkpFastMeshShape destructors (+2).
 - **28,747 match** (2026-12-22): Moss's hkpListShape destructors (+3).
@@ -978,6 +979,12 @@ tools.
       with `~hkpMeshShape() {}` inline. hkObjectCopier C2/C1 (+2):
       `m_byteSwap(m_layoutIn.m_littleEndian != m_layoutOut.m_littleEndian)`
       compares the copied members, not the arguments.
+      hkpCollisionFilter C2/C1 (+2): four interface bases, each
+      secondary vptr an `addi` from the primary (+48/+68/+96/+116 give
+      10/3/5/3 slots); each interface needs one out-of-line non-pure
+      virtual as its key function, or its vtable and dtors are emitted.
+      Its subclasses (hkpGroupFilter, hkpCollisionFilterList,
+      hkpNullCollisionFilter: see build/try/thk.txt) are next.
       hkpConvexTransformShape D0/D1 (0xd8cd08/0xd8cda8, with an
       hkpSingleShapeContainer member) stay at 90-93%: only the register of
       the last vtable load differs (r7 vs r8); hkpConvexTranslateShape

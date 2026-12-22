@@ -207,3 +207,5 @@
 00ddcb04 ._ZThn16_N16hkpFastMeshShapeD0Ev
 00d0456c ._ZN14hkObjectCopierC2ERKN17hkStructureLayout11LayoutRulesES3_i
 00d045e0 ._ZN14hkObjectCopierC1ERKN17hkStructureLayout11LayoutRulesES3_i
+00dd358c ._ZN18hkpCollisionFilterC2Ev
+00dd35e8 ._ZN18hkpCollisionFilterC1Ev
