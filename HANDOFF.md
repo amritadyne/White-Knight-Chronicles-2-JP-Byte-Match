@@ -25,6 +25,15 @@ tools.
 
 ## Current state
 
+- **28,899 match** (2026-12-22): the hkpSimpleMeshShape and
+  hkpConvexPieceMeshShape finish functions (+2). They use the same
+  collection base as the TriSampled collection, own
+  `if (finishing) m_type = 23/7`, and 3/4 own virtuals. Still open:
+  - hkpMeshShape 0xd96118/0xd96528: a loop over the subparts that sets
+    a byte at +17 to 1 when it is 0;
+  - hkpMoppBvTreeShape 0xd89e10: a vector copy when finishing == 1;
+  - the sphere two-type chain: 192 combinations of level bodies, none
+    above 75%.
 - **28,897 match** (2026-12-22): the TriSampledHeightField collection
   and BvTree finish functions (+2). The r0/r9 swap there was statement
   order inside the base's `if (finishing)` block: write the type
