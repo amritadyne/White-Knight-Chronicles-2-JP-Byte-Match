@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,734 match** (2026-12-22): Moss's two listener destructor families (+5).
 - **28,729 match** (2026-12-22): Moss's hkpMeshShape and hkpSimpleMeshShape destructors (+4).
 - **28,725 match** (2026-12-22): Moss's hkSimpleLocalFrame destructors (+3).
 - **28,722 match** (2026-12-22): Moss's vector `_Buy` with the copy ctor out of line (+3).
@@ -952,8 +953,12 @@ tools.
       out-of-line override in hkpShapeCollection (key function, no new
       slot) AND an inline `virtual ~hkpShapeContainer() {}`. The thunks
       the file emits are mapped in symbols.txt; src/gen matches them
-      too (counted once). The listener D0s (0xf470c8/0xfe53a0) may
-      need the same pair of changes.
+      too (counted once). The same pair of changes matched the
+      listener destructors (0xf470a4-0xf47128, 0xfe53a0/0xfe5400, +5):
+      `virtual ~hkpListener() {}` inline plus an out-of-line virtual in
+      both the class and the interface. **Lead:** every Havok class with
+      an interface base (listeners, shape containers, actions) whose
+      destructors are unmatched.
       hkSimpleLocalFrame D0/D2/D1 (+3: `const int numChildren =
       m_children.getSize()` hoisted before the removeReference loop;
       free routine fn_00c8f930 in this copy of the Havok base).
