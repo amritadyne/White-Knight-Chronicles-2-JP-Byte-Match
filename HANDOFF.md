@@ -25,6 +25,21 @@ tools.
 
 ## Current state
 
+- Open hkMemoryResource leads (2026-12-22):
+  - **hkMemoryResourceHandle::removeExternalLink 0xd13108, 98.73%** with
+    `-O2 -fno-tree-ter`. The ExternalLink has to be
+    `{ char* m_memberName; char* m_externalId; union { struct { u8 a;
+    u8 b; } f; u16 both; }; }`, so the removeAt struct copy uses
+    lhz/sth. The loop is `strCmp(m_references[i].m_memberName, name) ==
+    0`, then a reference to the element, the two owned frees, and
+    `removeAt(i); return;`. Left over: one `add r9,r29,r9` operand order
+    in the loop. At plain -O2 only the removeAt shift order differs
+    (78%).
+  - findContainerByName(name, prev) 0xd12e70, best 30%. The prev search
+    is a ctr loop of size+1 with bdz. Not-found returns 0; found starts
+    the name search at index+1.
+  - setName 0xd13244: 95%.
+  - 0xd11f88 (988 bytes), 0xd12368 (964) and 0xd133e0 (364): not viewed.
 - **29,017 match** (2026-12-22): two more hkMemoryResource methods (+2):
   - the container's remove-resource 0xd129fc (indexOf, then
     `removeAtAndCopy` and removeReference). An `mr r6,r4` appears only
