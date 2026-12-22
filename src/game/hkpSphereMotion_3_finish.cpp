@@ -1,0 +1,32 @@
+#include "wkc2.h"
+
+struct hkFinishLoadedObjectFlag { int m_finishing; };
+inline void* operator new(unsigned int, void* p) { return p; }
+struct hkBaseObject {
+    virtual ~hkBaseObject() {}
+    virtual void __first_virtual();   // out of line elsewhere: the vtable is not emitted here
+};
+struct hkReferencedObject : hkBaseObject {
+    u16 m_memSizeAndFlags;
+    u16 m_referenceCount;
+    hkReferencedObject() { m_referenceCount = 1; }
+    hkReferencedObject(hkFinishLoadedObjectFlag) {}
+    virtual ~hkReferencedObject() {}
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+};
+struct hkpMotion : hkReferencedObject {
+    u8 pad[286 - 8];
+    s16 m_gravityFactor;
+    hkpMotion(hkFinishLoadedObjectFlag flag) : hkReferencedObject(flag) { if (flag.m_finishing) m_gravityFactor = 0x3f80; }
+    virtual void k0();
+};
+struct m_00dff0c0_0 : hkpMotion {
+    m_00dff0c0_0(hkFinishLoadedObjectFlag flag) : hkpMotion(flag) {}
+    virtual void k1();
+};
+void finishLoadedObject_00dff0c0(void* p, int finishing)
+{
+    hkFinishLoadedObjectFlag f;
+    f.m_finishing = finishing;
+    new (p) m_00dff0c0_0(f);
+}

@@ -25,6 +25,14 @@ tools.
 
 ## Current state
 
+- **28,884 match** (2026-12-22): Moss's 7 hkpMotion and 1
+  hkpMultiRayShape finish functions (+8). The hkpMotion(flag)
+  constructor does `if (flag.m_finishing) m_gravityFactor = 1.0 half`
+  (sth 0x3f80 at 286). The chain depth is the vptr store count minus 1
+  (build/try/hc/fingen.py). hkpShape(flag) does
+  `if (flag.m_finishing) m_type = 0`, then each level sets its own type.
+  Two-type shape chains (e.g. hkpSphereShape 0xd93924: 17 then 1)
+  stay at 75%, with only r0/r9 swapped.
 - **28,876 match** (2026-12-22): Moss's 12 Havok finish-loading
   functions (+12): the 24-byte "two vptr stores" functions in
   hkp*Motor / *Action / vehicle units. They are hkClass

@@ -81,6 +81,13 @@ src/game/hkpSpringAction_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpVehicleInstance_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpVehicleLinearCastBatchingManager_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpVehicleRayCastBatchingManager_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpBoxMotion_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpCharacterMotion_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpFixedRigidMotion_2_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpKeyframedRigidMotion_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpSphereMotion_3_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpThinBoxMotion_2_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpMultiRayShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).
