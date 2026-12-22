@@ -25,6 +25,19 @@ tools.
 
 ## Current state
 
+- **28,955 match** (2026-12-22): +8 Havok filter functions:
+  - the hkpCollisionFilter_3 ctor 0xf291b4/0xf2952c: like the
+    entity filter, but with a child pointer at 52 and `if (child)
+    addReference`;
+  - the hkpConstraintCollisionFilter ctor 0xf014e0/0xf01824
+    (`: hkpPairCollisionFilter(child) { m_type = 6; }`) and its D2/D1
+    0xf01488/0xf01b18, where the hkpConstraintListener at 64 restores
+    its own vptr before the out-of-line base destructor is called;
+  - the hkpPairCollisionFilter D2/D1 0xf0225c/0xf02608 (`if (m_childFilter)
+    removeReference`, the out-of-line hkPointerMap dtor at 48, then
+    the inline base destructors).
+  All the destructors use the destroy_ trick. The four extra primary
+  virtuals belong to the constraint filter, not to the pair filter.
 - **28,947 match** (2026-12-22): two more filter ctors on the same
   out-of-line hkpCollisionFilter() (+4). The base is 48 bytes.
   - hkpDisableEntityCollisionFilter 0xf2afd4/0xf2b158: an
