@@ -103,6 +103,8 @@ src/game/hkpTriSampledHeightFieldCollection_finish.cpp -O2 -fno-strict-aliasing 
 src/game/hkpTriSampledHeightFieldBvTreeShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpSimpleMeshShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpConvexPieceMeshShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConvexPieceShape_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpShapeCollection_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).

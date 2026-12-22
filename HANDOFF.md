@@ -25,6 +25,13 @@ tools.
 
 ## Current state
 
+- **28,901 match** (2026-12-22): the call-free D2 destructors of
+  hkpConvexPieceShape 0xddc7bc and hkpShapeCollection 0xd81b40 (+2).
+  These have no D1 twin in the binary. Use a plain function that calls
+  the inline destructor by its qualified name:
+  `void destroy_X(T* p) { p->T::~T(); }`, with a key-function virtual
+  declared before the inline destructor. This emits exactly one
+  function: no D1, D0 or thunks.
 - **28,899 match** (2026-12-22): the hkpSimpleMeshShape and
   hkpConvexPieceMeshShape finish functions (+2). They use the same
   collection base as the TriSampled collection, own
