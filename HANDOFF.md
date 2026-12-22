@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,464 match** (2026-12-22): Lark's chain_switches variants (+1).
+  Nothing lost.
 - **28,463 match** (2026-12-22): Lark's chain_switches (+47). Nothing
   lost.
 - **28,416 match** (2026-12-22): main (28,369: Moss's ptr_hoists,
@@ -229,9 +231,16 @@ tools.
     cases' blocks in source order (fn_002f3e54: a message handler,
     case 104 and case 2001; 26% as the lift writes it). Only `!=`
     chains of two or more cases on one side-effect-free value, the
-    first chain of a function. 1,507 variants. Bigger switches (a
-    binary compare tree, `X > C` splits) and `==` chains are the next
-    step.
+    first chain of a function. 1,507 variants; with the default inside
+    the switch and the cases reversed, +1 (fn_002e4f3c goes 93.6% ->
+    95.7% with the default inside, left over: argument clrldi order).
+    Tried without a gain: an inner `if (X == C) { body } default` as a
+    case (481 variants, 0); switches for cases sharing one body
+    (fn_00425b14, 70% vs the lift's 90%: GCC sorts a switch's compare
+    tree by value) or setting one value (fn_00755e48, fn_00019714: 0-6%
+    vs 75%). Of the 786 nested `!=` chains still unmatched, 501 get a
+    form; the rest have else-blocks or shared bodies. 172 more are
+    `!=` then `==`; their bodies don't end in returns (fn_008d9ebc).
   - **`min_arity` (permute.py, +38).** When the lift declares a callee
     at two arities (fn_X and fn_X_2: the arity finder saw different
     register counts at its calls), every call gets the fewest

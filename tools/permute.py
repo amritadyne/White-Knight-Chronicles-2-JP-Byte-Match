@@ -3431,6 +3431,15 @@ def chain_switches(code):
                 sw2 += ['    ' + b[4 * k:] for b in body[:-1]] + [f'{ind}    break;']
             sw2.append(f'{ind}}}')
             out.append('\n'.join(lines[:i] + sw2 + dflt + lines[end + 1:]))
+        # the default inside the switch, and the cases in reverse order
+        sw3 = sw[:-1] + [f'{ind}default:'] + ['    ' + d for d in dflt] + [f'{ind}}}']
+        out.append('\n'.join(lines[:i] + sw3 + lines[end + 1:]))
+        sw4 = [sw[0]]
+        for k in range(len(cases) - 1, -1, -1):
+            c, body = cases[k]
+            sw4 += [f'{ind}case {c}:'] + ['    ' + b[4 * k:] for b in body]
+        sw4.append(f'{ind}}}')
+        out.append('\n'.join(lines[:i] + sw4 + dflt + lines[end + 1:]))
         break
     return out
 
