@@ -467,6 +467,20 @@ tools.
       constants stored to the parameter area (hkClass constructor
       fn_00c92cd0 in fn_00d81b68, fn_00d88cec, fn_00d9e3f8). 24 near-
       misses have such calls, all at or above 0xbd0000; 3 match.
+    - **Float record writers fn_00fe5890, fn_00ff1740 (+2,
+      src/game/flags).** Read the output pointer `*a3` once and take
+      `float* p = &a1->f_10` once (the original's `lfsu`), then build
+      with `-O2 -fno-strict-aliasing` (keeps the `*a3` store last).
+    - **Leads not solved:** fn_00c999c0 (allocator then vtable and two
+      u16 stores; the original stores f_4 before the vtable through the
+      unextended return register, no permutation of the three stores
+      gives it); fn_00c16198 (read `a0->f_4` once: 72%, the original
+      keeps `lwz`, not `lwzu`); fn_01027304 (destructor with `throw()`;
+      only the epilogue `mtlr`/`addi r1` order differs); fn_00dfdcac
+      getVtable family member: storing f_0, f_4, f_8, f_c in order
+      leaves only the last two stores scheduled after the epilogue
+      (no -fno-sched flag fixes it); uskCMemory_CChain_2 push
+      (fn_00bd0c80, build/try/ch/cls.h is a class sketch, 8%).
     - **Effect array release (src/game/CParticleEffectDrawManager_5_arr.cpp,
       +2).** Cache the heap pointer and walk a local element pointer;
       clear the array pointer before the count.

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 11.638% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,369 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 11.640% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,371 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -17787,9 +17787,9 @@
 <rect x="880.87" y="421.44" width="4.55" height="8.65" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="880.87" y="429.11" width="4.55" height="0.97" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpNullBroadPhaseListener_2: 3.54% matched, 3.54% fuzzy, 2,036 bytes</title>
+<g><title>hkpNullBroadPhaseListener_2: 8.84% matched, 8.84% fuzzy, 2,036 bytes</title>
 <rect x="885.42" y="421.44" width="6.32" height="8.65" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="885.42" y="429.78" width="6.32" height="0.31" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="885.42" y="429.32" width="6.32" height="0.76" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_00fe5938: 0.03% matched, 0.10% fuzzy, 15,444 bytes</title>
 <rect x="869.74" y="430.08" width="22.01" height="18.85" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -17806,9 +17806,9 @@
 <rect x="869.74" y="448.93" width="21.88" height="26.65" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="869.74" y="475.55" width="21.88" height="0.02" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_00ff0a50: 0.74% matched, 0.74% fuzzy, 4,884 bytes</title>
+<g><title>auto_00ff0a50: 2.95% matched, 2.95% fuzzy, 4,884 bytes</title>
 <rect x="891.62" y="448.93" width="8.10" height="16.20" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="891.62" y="465.02" width="8.10" height="0.12" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="891.62" y="464.66" width="8.10" height="0.48" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_00ff1d68: 0.00% matched, 0.00% fuzzy, 1,676 bytes</title>
 <rect x="891.62" y="465.14" width="8.10" height="5.56" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

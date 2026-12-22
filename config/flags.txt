@@ -179,6 +179,8 @@ src/game/flags/fn_00fcd98c.cpp -O2 -fno-strict-aliasing
 src/game/flags/fn_00fce4d0.cpp -O2 -fno-strict-aliasing
 src/game/flags/fn_00fdde38.cpp -O1
 src/game/flags/fn_00fe2b6c.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00fe5890.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00ff1740.cpp -O2 -fno-strict-aliasing
 src/game/flags/fn_0003fedc.cpp -O2 -fno-tree-sra
 src/game/flags/fn_00127868.cpp -O2 -fno-optimize-sibling-calls
 src/game/flags/fn_00129d10.cpp -O2 -fno-cse-follow-jumps
