@@ -42,7 +42,7 @@ struct unk_000f4340_a1 {
 };
 int fn_000f4340(void* a0, unk_000f4340_a1* a1) {
     void* t0;
-    if (a1 == 0) {
+    if ((u32)(a1) == (u32)(0)) {
         return (int)(-1);
     }
     t0 = stub_000f42a8((void*)(a0), (int)((int)a1->f_0));

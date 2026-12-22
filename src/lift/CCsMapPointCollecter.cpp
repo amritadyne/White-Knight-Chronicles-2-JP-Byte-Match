@@ -12,7 +12,7 @@ struct unk_00545c0c_a2 {
     u32 f_0;
 };
 void fn_00545c0c(int a0, unk_00545c0c_a1* a1, unk_00545c0c_a2* a2) {
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         a1->f_0 = (u32)(0);
     }
     if ((int)(a2) == (int)(0)) {

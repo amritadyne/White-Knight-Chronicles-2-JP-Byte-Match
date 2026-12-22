@@ -28,7 +28,7 @@ struct unk_000491a8_a0 {
 };
 u16 fn_000491a8(unk_000491a8_a0* a0) {
     a0->f_c = (u16)(a0->f_c + 1);
-    return (u16)((u16)a0->f_c);
+    return (u16)((u16)(u32)(a0)->f_c);
 }
 
 void fn_00049b5c(int a0, int a1, int a2, int a3) {

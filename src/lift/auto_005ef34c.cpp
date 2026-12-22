@@ -121,7 +121,7 @@ struct unk_005f2e04_a0 {
 extern unk_005f2e04_g2344 g_005f2e04_0;
 void fn_005f2e04(unk_005f2e04_a0* a0) {
     fn_0037e658((u32)((&g_005f2e04_0)->f_0->f_6c->f_8));
-    a0->f_11b0 = (u64)(((((unsigned long long)(((((unsigned long long)(a0->f_11b0) << 42) | ((unsigned long long)(a0->f_11b0) >> 22)) & 0x3fffffffffffffffULL)) << 22) | ((unsigned long long)(((((unsigned long long)(a0->f_11b0) << 42) | ((unsigned long long)(a0->f_11b0) >> 22)) & 0x3fffffffffffffffULL)) >> 42)) & 0xffffffffffffffffULL));
+    a0->f_11b0 = (u64)((unsigned long long)(a0->f_11b0) & 0xffffffffffcfffffULL);
 }
 
 struct unk_005f2e54_g2344;

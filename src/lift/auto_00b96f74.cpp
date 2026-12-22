@@ -13,7 +13,7 @@ struct unk_00b97634_a0 {
 };
 void fn_00b97634(unk_00b97634_a0* a0) {
     int t0;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         t0 = fn_00b9c3b0((u32)(a0->f_44));
     }
 }
@@ -24,7 +24,7 @@ struct unk_00b976b0_a0 {
 };
 void fn_00b976b0(unk_00b976b0_a0* a0) {
     int t0;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         t0 = fn_00b9c3f4((u32)(a0->f_44));
     }
 }

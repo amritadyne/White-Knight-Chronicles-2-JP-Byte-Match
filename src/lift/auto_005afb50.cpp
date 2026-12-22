@@ -134,7 +134,7 @@ struct unk_005b004c_a1 {
 };
 void* fn_005b004c(int a0, unk_005b004c_a1* a1) {
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         v0 = (int)((int)(signed char)(a1->f_e));
     } else {
         v0 = (int)(0);
@@ -162,7 +162,7 @@ struct unk_005b00c4_a1 {
 };
 void* fn_005b00c4(int a0, unk_005b00c4_a1* a1) {
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         v0 = (int)((int)(signed char)(a1->f_6));
     } else {
         v0 = (int)(0);
@@ -400,7 +400,7 @@ struct unk_005b03f8_a1 {
     u32 f_8;
 };
 void* fn_005b03f8(unk_005b03f8_a0* a0, unk_005b03f8_a1* a1) {
-    if (a1 == 0) {
+    if ((u32)(a1) == (u32)(0)) {
         return (void*)(0);
     }
     if ((int)(a1->f_4) == (int)(0)) {
@@ -419,7 +419,7 @@ struct unk_005b042c_a1 {
     u32 f_8;
 };
 void* fn_005b042c(unk_005b042c_a0* a0, unk_005b042c_a1* a1) {
-    if (a1 == 0) {
+    if ((u32)(a1) == (u32)(0)) {
         return (void*)(0);
     }
     if ((int)(a1->f_1) == (int)(0)) {

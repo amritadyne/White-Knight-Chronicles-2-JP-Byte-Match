@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**30,045 of 51,929 functions match** (13.17% of the code, 1,241 units
+**30,517 of 51,929 functions match** (13.47% of the code, 1,254 units
 complete), 2026-12-22. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -95,6 +95,19 @@ Grep the history for an address before you start on it.
 - Reflection files (`tools/hkrefl.py -v`): 24 of 93 left: a constructor
   called out of line (0xe013ac), a default value read from another global
   (0xdec488, 0xc94920), float members (0xf25cd8).
+- **C++ library, 0x101c000-0x1058000** (`python3 tools/research/unm.py
+  101c000 1058000` lists what is left, about 85). It is Dinkumware's source, so
+  write the published shape at plain `-O2` with `include/wkc2_xstring.h`.
+  Not tried yet: `_Endwrite` 10264c0/1029e3c, `_Getint` 102dda8/104beb8,
+  `_Getifld`/`_Getffld` 1045e98/1043160/103d110/103933c, `_Iput` 103c018,
+  wide numpunct init 1032698, money code 104b6ac/104e458, 1054970.
+  Close: moneypunct init 104a720 (98.5%, two saves swapped), its wide
+  _Getcat 1033270 (93%), collate do_compare 1031774/104f17c (84%).
+- `beam.py` on unmatched functions over 128 bytes stopped at 0xdea1a8 (+22):
+  run it from there up.
+- **Unsolved templates are in `docs/research/hk_leads/`** (37 files; the first
+  lines name the addresses, most have copies). Copy one to `build/try/hk/`
+  and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
 - hkMemoryResource: removeExternalLink 0xd13108 (98.7%), setName 0xd13244
   (95%), findContainerByName 0xd12e70 (30%).
 - Library units that only match at `-O3`: when the only difference is nops at

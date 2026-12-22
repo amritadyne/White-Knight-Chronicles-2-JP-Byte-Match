@@ -25,7 +25,7 @@ int fn_000fa5b0(u32);
 void fn_00111070(u32);
 int fn_002171d4(void*, void*, int);
 void* fn_002919b8(u32, void*);
-int fn_002a340c(void*, float);
+float fn_002a340c(void*, float);
 void* fn_002aeebc(u32);
 int fn_002aeef8(u32, void*);
 void fn_002af514(u32);
@@ -60,7 +60,7 @@ int fn_0033367c(void*);
 int fn_00333a98(u32);
 int fn_00333e4c(void*);
 int fn_00333eac(void*, void*, void*, int);
-void fn_00334ab0(u32, void*, int, int, int);
+int fn_00334ab0(u32, void*, int, int, int);
 static void* __attribute__((noinline)) stub_00336408(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
 static void __attribute__((noinline)) stub_003372e8_2(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_003372e8(u32 p0) { __asm__ volatile ("" : : "r"(p0)); }
@@ -1396,7 +1396,7 @@ int fn_0033fa94(unk_0033fa94_a0* a0) {
     void* t0;
     float t1;
     void* t2;
-    int t3;
+    float t3;
     t0 = fn_0003f9e4_4((void*)(a0));
     t1 = fn_0003fa18((void*)((&a0->f_8)));
     t2 = fn_002919b8((u32)((&g_0033fa94_0)->f_0->f_a0), (void*)(t0));

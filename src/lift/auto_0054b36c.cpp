@@ -26,7 +26,7 @@ extern char g_0054baa8_2[];
 extern char g_0054baa8_3[];
 extern char g_0054baa8_4[];
 void* fn_0054baa8(int a0) {
-    switch (a0) {
+    switch ((a0)) {
     case 1:
     case 2:
     case 3:

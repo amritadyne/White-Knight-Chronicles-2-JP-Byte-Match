@@ -64,7 +64,7 @@ struct unk_00a1523c_a2 {
     u8 f_0;
 };
 u32 fn_00a1523c(unk_00a1523c_a0* a0, unk_00a1523c_a1* a1, unk_00a1523c_a2* a2) {
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         if ((int)(a1) != (int)(0)) {
             if ((int)(a2) != (int)(0)) {
                 a0->f_0 = (u8)(3);

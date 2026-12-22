@@ -8,6 +8,25 @@ int fn_0022ebf4(u8);
 void fn_0026a190(void*);
 void* fn_003a33e8(u32, int, int, int, int, int);
 
+struct unk_0023b560_gm4170;
+struct unk_0023b560_gm4170_0;
+struct unk_0023b560_gm4170_0_6c;
+struct unk_0023b560_gm4170_0_6c_8;
+struct unk_0023b560_gm4170 {
+    unk_0023b560_gm4170_0* f_0;
+};
+struct unk_0023b560_gm4170_0 {
+    char pad_0[108];
+    unk_0023b560_gm4170_0_6c* f_6c;
+};
+struct unk_0023b560_gm4170_0_6c {
+    char pad_0[8];
+    unk_0023b560_gm4170_0_6c_8* f_8;
+};
+struct unk_0023b560_gm4170_0_6c_8 {
+    char pad_0[268];
+    u32 f_10c;
+};
 struct unk_0023b560_vc0 {
     virtual void vf0();
     virtual void vf1();
@@ -17,11 +36,11 @@ struct unk_0023b560_vc0 {
     virtual void vf5();
     virtual int vf6(void*, int);
 };
-extern char g_0023b560_0[];
+extern unk_0023b560_gm4170 g_0023b560_0;
 void* fn_0023b560(void* a0, int a1, int a2, int a3, int a4, int a5) {
     void* t0;
     int t1;
-    t0 = fn_003a33e8((u32)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_0023b560_0, 0), 108), 8), 268)), (int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5));
+    t0 = fn_003a33e8((u32)((&g_0023b560_0)->f_0->f_6c->f_8->f_10c), (int)(a1), (int)(a2), (int)(a3), (int)(a4), (int)(a5));
     if ((int)(t0) != (int)(0)) {
         t1 = ((unk_0023b560_vc0*)(t0))->vf6((void*)(a0), (int)(3));
     }

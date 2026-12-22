@@ -52,7 +52,7 @@ struct unk_0004322c_a1 {
 };
 int fn_0004322c(int a0, unk_0004322c_a1* a1) {
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         a1->f_14 = (u8)(1);
         v0 = (int)(1);
     } else {

@@ -28,7 +28,7 @@ struct unk_00a65bb8_a0 {
 };
 int fn_00a65bb8(unk_00a65bb8_a0* a0) {
     int v0;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         v0 = (int)(a0->f_0->f_0);
     } else {
         v0 = (int)(0);
@@ -46,7 +46,7 @@ struct unk_00a65bd4_a0 {
 };
 void* fn_00a65bd4(unk_00a65bd4_a0* a0) {
     int v0;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         v0 = (int)(a0->f_0->f_4);
     } else {
         v0 = (int)(0);
@@ -65,7 +65,7 @@ struct unk_00a65bf0_a0 {
 void* fn_00a65bf0(unk_00a65bf0_a0* a0) {
     int v0;
     int v1;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         if ((int)(a0->f_0) != (int)(0)) {
             v0 = (int)(a0->f_0->f_10);
         } else {

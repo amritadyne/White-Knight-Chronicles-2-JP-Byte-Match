@@ -70,7 +70,7 @@ void* fn_002af3cc(void* a0, int a1, void* a2) {
     int t6;
     int t7;
     int t8;
-    switch (a1) {
+    switch ((a1)) {
     case 1:
         t0 = fn_003df738((void*)(a0), (void*)(a2));
         return (void*)((u32)(t0) & 0xff);

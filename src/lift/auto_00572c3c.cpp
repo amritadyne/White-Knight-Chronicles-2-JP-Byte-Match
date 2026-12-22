@@ -73,6 +73,7 @@ static int __attribute__((noinline)) stub_00570e68(void* p0, void* p1, void* p2)
 static void __attribute__((noinline)) stub_00570e8c(void* p0, void* p1, void* p2, u16 p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
 static void __attribute__((noinline)) stub_00570eb0(void* p0, void* p1, void* p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static void __attribute__((noinline)) stub_00570ee8(void* p0, void* p1, void* p2, float p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
+static void __attribute__((noinline)) stub_00570f1c(void* p0, void* p1, float p2, float p3, float p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
 static void __attribute__((noinline)) stub_00570f40(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_00570f80(void* p0, void* p1, float p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static void __attribute__((noinline)) stub_00570fc0(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
@@ -911,6 +912,15 @@ void fn_00577418(int a0, int a1, int a2) {
         stub_005718d0_2((int)(a0), (int)(a1), (void*)((int)(v0) * 1), (void*)(v12));
         v12 = (int)((char*)v12 + 12);
     }
+}
+
+struct unk_00577934_a2 {
+    vec f_0;
+};
+void fn_00577934(void* a0, int a1, unk_00577934_a2* a2) {
+    void* t0;
+    t0 = fn_0055e9bc((int)(a1));
+    stub_00570f1c((void*)(a0), (void*)(t0), (float)(vec_extract(a2->f_0, 0)), (float)(vec_extract(a2->f_0, 1)), (float)(vec_extract(a2->f_0, 2)));
 }
 
 u8 fn_00577b5c(void* a0, int a1) {

@@ -11,7 +11,7 @@ struct unk_00b604a0_a1 {
     virtual void vf1();
     virtual void vf2();
     virtual int vf3(int);
-    virtual int vf4(void);
+    virtual float vf4(void);
     virtual void vf5();
     virtual int vf6(void);
     virtual int vf7(void);
@@ -29,7 +29,7 @@ int fn_00b604a0(void* a0, unk_00b604a0_a1* a1) {
     int t0;
     int t1;
     int t2;
-    int t4;
+    float t4;
     int t5;
     int t6;
     char l[8] __attribute__((aligned(8)));

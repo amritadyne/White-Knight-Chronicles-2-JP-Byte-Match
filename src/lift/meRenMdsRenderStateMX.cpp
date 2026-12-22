@@ -7,7 +7,7 @@ extern "C" {
 
 extern char g_00b482c4_0[];
 u32 fn_00b482c4(int a0) {
-    switch (a0) {
+    switch ((a0)) {
     case 1:
         return (u32)((u32)(1) & 0x7);
         break;
@@ -34,7 +34,7 @@ u32 fn_00b482c4(int a0) {
 
 extern char g_00b48380_0[];
 u32 fn_00b48380(int a0) {
-    switch (a0) {
+    switch ((a0)) {
     case 2:
         return (u32)((u32)(2) & 0x7);
         break;
@@ -61,7 +61,7 @@ u32 fn_00b48380(int a0) {
 
 extern char g_00b48400_0[];
 u32 fn_00b48400(int a0) {
-    switch (a0) {
+    switch ((a0)) {
     case 1:
         return (u32)((u32)(512) & (u32)(519));
         break;
@@ -91,7 +91,7 @@ u32 fn_00b48400(int a0) {
 
 extern char g_00b4850c_0[];
 u32 fn_00b4850c(int a0) {
-    switch (a0) {
+    switch ((a0)) {
     case 2:
         return (u32)((u32)(1) & (u32)(33551));
         break;

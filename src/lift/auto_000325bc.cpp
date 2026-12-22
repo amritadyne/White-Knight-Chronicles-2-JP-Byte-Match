@@ -96,6 +96,10 @@ int fn_0003273c(unk_0003273c_a0* a0) {
     return (int)(0);
 }
 
+void fn_00032810(int a0) {
+    stub_0003273c((int)(a0));
+}
+
 void fn_00032814(int a0) {
     stub_0003273c((int)(a0));
 }
@@ -114,6 +118,10 @@ int fn_0003283c(unk_0003283c_a0* a0) {
         t0 = stub_00032818((void*)(a0->f_38));
     }
     return (int)(0);
+}
+
+void fn_00032978(int a0) {
+    stub_00032870((int)(a0));
 }
 
 void fn_0003297c(int a0) {

@@ -55,7 +55,7 @@ struct unk_0002d3dc_a1 {
     u32 f_10;
 };
 int fn_0002d3dc(unk_0002d3dc_a0* a0, unk_0002d3dc_a1* a1) {
-    if (a1 == 0) {
+    if ((u32)(a1) == (u32)(0)) {
         return (int)(1);
     }
     a0->f_20 = (void*)(a1);

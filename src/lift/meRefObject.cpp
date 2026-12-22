@@ -4,12 +4,7 @@
 
 extern "C" {
 
-void fn_00b2e380(int, int);
 void* fn_00b2e4dc(int, int);
-
-void fn_00b2dfdc(int a0, int a1) {
-    fn_00b2e380((int)(a0), (int)(a1));
-}
 
 void* fn_00b2e000(int a0) {
     void* t0;

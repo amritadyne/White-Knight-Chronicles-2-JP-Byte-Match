@@ -110,7 +110,7 @@ struct unk_0055e980_a0 {
 };
 u8 fn_0055e980(unk_0055e980_a0* a0) {
     a0->f_434 = (u8)((u32)((u32)(a0->f_434) & 0xfffffff0) | (u32)(((u32)(a0->f_434) & 0xf) + 1));
-    return (u8)((u8)a0->f_434);
+    return (u8)((u8)(u32)(a0)->f_434);
 }
 
 int fn_0055e9a4(int a0, int a1) {

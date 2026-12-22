@@ -106,7 +106,7 @@ struct unk_005cf240_a1 {
 };
 int fn_005cf240(void* a0, unk_005cf240_a1* a1) {
     int t0;
-    if (a1 == 0) {
+    if ((u32)(a1) == (u32)(0)) {
         return (int)(0);
     }
     t0 = stub_005cf124((void*)(a0), (u32)(a1->f_10));

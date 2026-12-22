@@ -5,6 +5,36 @@
 extern "C" {
 
 
+struct unk_00d8cfa0_l;
+struct unk_00d8cfa0_l {
+    union { float v_float; vec v_vec; } f_0;
+};
+struct unk_00d8cfa0_a0 {
+    char pad_0[24];
+    u32 f_18;
+    char pad_1c[4];
+    vec f_20;
+};
+struct unk_00d8cfa0_a1 {
+    vec f_0;
+};
+struct unk_00d8cfa0_vc0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual float vf4(void);
+};
+float fn_00d8cfa0(unk_00d8cfa0_a0* a0, unk_00d8cfa0_a1* a1) {
+    float t0;
+    unk_00d8cfa0_l l;
+    vector float v0;
+    t0 = ((unk_00d8cfa0_vc0*)(a0->f_18))->vf4();
+    v0 = vec_madd(a1->f_0, a0->f_20, (vector float){0, 0, 0, 0});
+    l.f_0.v_vec = vec_add(vec_add(v0, vec_sld(v0, v0, 8)), vec_sld(v0, v0, 4));
+    return (float)(t0 + l.f_0.v_float);
+}
+
 struct unk_00d8d178_a0 {
     char pad_0[24];
     u32 f_18;

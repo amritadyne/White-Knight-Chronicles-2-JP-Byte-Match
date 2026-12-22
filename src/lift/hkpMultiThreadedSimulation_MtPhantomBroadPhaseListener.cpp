@@ -40,7 +40,7 @@ int fn_00e2af24(void* a0, unk_00e2af24_a1* a1) {
     int t11;
     int t12;
     int t13;
-    switch (a1->f_0) {
+    switch ((a1->f_0)) {
     case 0:
         t0 = fn_00e33d68((u32)(a1->f_14), (void*)(a0), (void*)(a1));
         return (int)(t0);

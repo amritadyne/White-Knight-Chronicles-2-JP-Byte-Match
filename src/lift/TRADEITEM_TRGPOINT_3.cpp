@@ -19,7 +19,7 @@ struct unk_00c47c20_a2 {
 };
 extern char g_00c47c20_0[];
 void* fn_00c47c20(int a0, int a1, unk_00c47c20_a2* a2) {
-    switch (a1) {
+    switch ((a1)) {
     case 1:
         return (void*)((&a2->f_1c4));
         break;

@@ -64,7 +64,7 @@ struct unk_00ade7c4_a0 {
     u64 f_20;
 };
 void* fn_00ade7c4(unk_00ade7c4_a0* a0) {
-    return (void*)((u32)(a0->f_20) ^ (u32)((int)(a0->f_20 >> 32)));
+    return (void*)((unsigned long long)(a0->f_20) ^ (unsigned long long)((int)(a0->f_20 >> 32)));
 }
 
 int fn_00ade7d8(int a0, int a1) {

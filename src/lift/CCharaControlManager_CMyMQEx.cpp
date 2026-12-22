@@ -135,7 +135,7 @@ int fn_00292768(unk_00292768_a0* a0, void* a1, void* a2) {
     int t1;
     unk_00292768_l l;
     int v1;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         a0->f_24 = (void*)(a1);
         a0->f_28 = (u32)(0);
         l.f_0 = (void*)(a1);

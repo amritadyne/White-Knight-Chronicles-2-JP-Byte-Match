@@ -22,7 +22,7 @@ struct unk_000f38d8_a1 {
 };
 void* fn_000f38d8(int a0, unk_000f38d8_a1* a1) {
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         v0 = (int)(a1->f_c);
     } else {
         v0 = (int)(0);
@@ -36,7 +36,7 @@ struct unk_000f38f0_a1 {
 };
 int fn_000f38f0(int a0, unk_000f38f0_a1* a1) {
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         v0 = (int)(((u32)(a1->f_18) >> 5) & 0x1);
     } else {
         v0 = (int)(0);

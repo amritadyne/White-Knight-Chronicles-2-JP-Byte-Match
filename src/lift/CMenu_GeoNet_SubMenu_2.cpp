@@ -34,17 +34,17 @@ struct unk_006fb018_a2 {
 };
 int fn_006fb018(unk_006fb018_a0* a0, int a1, unk_006fb018_a2* a2) {
     void* t1;
-    int v2;
+    int v1;
     if ((int)(a2) != (int)(0)) {
         fn_0004dfc8((void*)(a2), (u32)(a2->f_194), (int)(89), (int)(1), (int)(0));
         a0->f_1fc = (u8)(0);
         t1 = a0->vf15();
         a0->f_200 = (u32)((int)(short)(FIELD(u16, t1, 2)));
-        v2 = (int)(1);
+        v1 = (int)(1);
     } else {
-        v2 = (int)(5);
+        v1 = (int)(5);
     }
-    return (int)(v2);
+    return (int)(v1);
 }
 
 }

@@ -17,6 +17,14 @@ int fn_003368cc(void* a0) {
     return (int)(1);
 }
 
+struct unk_00336910_gm1b80;
+struct unk_00336910_gm1b80_0;
+struct unk_00336910_gm1b80 {
+    unk_00336910_gm1b80_0* f_0;
+};
+struct unk_00336910_gm1b80_0 {
+    u32 f_0;
+};
 struct unk_00336910_vc0 {
     virtual void vf0();
     virtual void vf1();
@@ -69,17 +77,17 @@ struct unk_00336910_vc0 {
     virtual void vf48();
     virtual void* vf49(void*);
 };
-extern char g_00336910_0[];
+extern unk_00336910_gm1b80 g_00336910_0;
 void* fn_00336910(void* a0) {
     void* t0;
     void* t1;
     if ((int)(a0) == (int)(0)) {
         return (void*)(0);
     }
-    if ((int)(FIELD(u32, FIELD(u32, g_00336910_0, 0), 0)) == (int)(0)) {
+    if ((int)((&g_00336910_0)->f_0->f_0) == (int)(0)) {
         return (void*)(0);
     }
-    t0 = fn_002e4124((void*)(FIELD(u32, FIELD(u32, g_00336910_0, 0), 0)));
+    t0 = fn_002e4124((void*)((&g_00336910_0)->f_0->f_0));
     if ((int)(t0) == (int)(0)) {
         return (void*)(0);
     }

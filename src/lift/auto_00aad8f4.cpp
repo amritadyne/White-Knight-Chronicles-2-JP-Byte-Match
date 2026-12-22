@@ -42,7 +42,7 @@ struct unk_00aaf2ac_a0 {
     u32 f_4;
 };
 int fn_00aaf2ac(unk_00aaf2ac_a0* a0, int a1) {
-    if (a0 == 0) {
+    if ((u32)(a0) == (u32)(0)) {
         return (int)(-1);
     }
     if ((int)(a1) < (int)(0)) {

@@ -14,7 +14,7 @@ struct unk_0032eb6c_a2 {
 };
 void fn_0032eb6c(unk_0032eb6c_a0* a0, int a1, unk_0032eb6c_a2* a2) {
     a0->f_0 = (u32)(0);
-    if (a2 == 0) {
+    if ((u32)(a2) == (u32)(0)) {
         return;
     }
     a2->f_4 = (u32)(65536);

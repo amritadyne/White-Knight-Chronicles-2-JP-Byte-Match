@@ -7,6 +7,25 @@ extern "C" {
 void* fn_0044a004(void*, void*);
 void* fn_0044a13c(void*, void*);
 
+struct unk_003b97c8_gm14b4;
+struct unk_003b97c8_gm14b4_0;
+struct unk_003b97c8_gm14b4_0_6c;
+struct unk_003b97c8_gm14b4_0_6c_8;
+struct unk_003b97c8_gm14b4 {
+    unk_003b97c8_gm14b4_0* f_0;
+};
+struct unk_003b97c8_gm14b4_0 {
+    char pad_0[108];
+    unk_003b97c8_gm14b4_0_6c* f_6c;
+};
+struct unk_003b97c8_gm14b4_0_6c {
+    char pad_0[8];
+    unk_003b97c8_gm14b4_0_6c_8* f_8;
+};
+struct unk_003b97c8_gm14b4_0_6c_8 {
+    char pad_0[96];
+    u32 f_60;
+};
 struct unk_003b97c8_a0 {
     virtual void vf0();
     virtual void vf1();
@@ -290,17 +309,36 @@ struct unk_003b97c8_a0 {
     virtual void vf279();
     virtual void* vf280(void);
 };
-extern char g_003b97c8_0[];
+extern unk_003b97c8_gm14b4 g_003b97c8_0;
 void* fn_003b97c8(unk_003b97c8_a0* a0) {
     void* t0;
     void* t1;
     u32 v0;
-    v0 = (u32)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_003b97c8_0, 0), 108), 8), 96));
+    v0 = (u32)((&g_003b97c8_0)->f_0->f_6c->f_8->f_60);
     t0 = a0->vf280();
     t1 = fn_0044a004((void*)(v0), (void*)(t0));
     return (void*)(t1);
 }
 
+struct unk_003b9914_gm14b4;
+struct unk_003b9914_gm14b4_0;
+struct unk_003b9914_gm14b4_0_6c;
+struct unk_003b9914_gm14b4_0_6c_8;
+struct unk_003b9914_gm14b4 {
+    unk_003b9914_gm14b4_0* f_0;
+};
+struct unk_003b9914_gm14b4_0 {
+    char pad_0[108];
+    unk_003b9914_gm14b4_0_6c* f_6c;
+};
+struct unk_003b9914_gm14b4_0_6c {
+    char pad_0[8];
+    unk_003b9914_gm14b4_0_6c_8* f_8;
+};
+struct unk_003b9914_gm14b4_0_6c_8 {
+    char pad_0[96];
+    u32 f_60;
+};
 struct unk_003b9914_a0 {
     virtual void vf0();
     virtual void vf1();
@@ -580,12 +618,12 @@ struct unk_003b9914_a0 {
     virtual void vf275();
     virtual void* vf276(void);
 };
-extern char g_003b9914_0[];
+extern unk_003b9914_gm14b4 g_003b9914_0;
 void* fn_003b9914(unk_003b9914_a0* a0) {
     void* t0;
     void* t1;
     u32 v0;
-    v0 = (u32)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_003b9914_0, 0), 108), 8), 96));
+    v0 = (u32)((&g_003b9914_0)->f_0->f_6c->f_8->f_60);
     t0 = a0->vf276();
     t1 = fn_0044a13c((void*)(v0), (void*)(t0));
     return (void*)(t1);

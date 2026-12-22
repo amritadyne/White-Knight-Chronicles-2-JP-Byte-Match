@@ -8,6 +8,15 @@ void* fn_00238b28(void*, void*);
 int fn_00bc2f10_2(void*, void*, int);
 int fn_00bc2f10(void*, int, int);
 
+struct unk_003aa3fc_gm14b8;
+struct unk_003aa3fc_gm14b8_0;
+struct unk_003aa3fc_gm14b8 {
+    unk_003aa3fc_gm14b8_0* f_0;
+};
+struct unk_003aa3fc_gm14b8_0 {
+    char pad_0[156];
+    u32 f_9c;
+};
 struct unk_003aa3fc_a0 {
     virtual void vf0();
     virtual void vf1();
@@ -18,13 +27,13 @@ struct unk_003aa3fc_a0 {
     virtual void vf6();
     virtual void* vf7(int);
 };
-extern char g_003aa3fc_0[];
+extern unk_003aa3fc_gm14b8 g_003aa3fc_0;
 int fn_003aa3fc(unk_003aa3fc_a0* a0) {
     void* t0;
     void* t1;
     u32 v0;
     int v1;
-    v0 = (u32)(FIELD(u32, FIELD(u32, g_003aa3fc_0, 0), 156));
+    v0 = (u32)((&g_003aa3fc_0)->f_0->f_9c);
     t0 = a0->vf7((int)(3));
     t1 = fn_00238b28((void*)(v0), (void*)(t0));
     if ((int)(t1) != (int)(0)) {

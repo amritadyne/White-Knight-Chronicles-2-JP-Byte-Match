@@ -11,7 +11,7 @@ struct unk_00826b34_a0 {
 };
 extern char g_00826b34_0[];
 int fn_00826b34(unk_00826b34_a0* a0) {
-    switch (a0->f_9) {
+    switch ((a0->f_9)) {
     case 2:
         return (int)(95);
         break;
@@ -48,7 +48,7 @@ struct unk_00826c68_a0 {
 };
 extern char g_00826c68_0[];
 int fn_00826c68(unk_00826c68_a0* a0) {
-    switch (a0->f_9) {
+    switch ((a0->f_9)) {
     case 1:
     case 2:
     case 3:
@@ -95,7 +95,7 @@ struct unk_00826ed8_a0 {
 };
 extern char g_00826ed8_0[];
 int fn_00826ed8(unk_00826ed8_a0* a0) {
-    switch (a0->f_9) {
+    switch ((a0->f_9)) {
     case 6:
         return (int)(26);
         break;
@@ -142,7 +142,7 @@ struct unk_008270b8_a0 {
 };
 extern char g_008270b8_0[];
 int fn_008270b8(unk_008270b8_a0* a0) {
-    switch (a0->f_9) {
+    switch ((a0->f_9)) {
     case 1:
         return (int)(89);
         break;

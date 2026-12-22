@@ -62,6 +62,19 @@ int fn_00a9ca30(int a0) {
     return (int)(v0);
 }
 
+extern char g_00a9ccd8_0[];
+float fn_00a9ccd8(int a0) {
+    void* t0;
+    t0 = stub_00a9c84c((int)(a0), (void*)(g_00a9ccd8_0));
+    if ((int)(t0) != (int)(0)) {
+        if (FIELD(float, t0, 52) != 0.0f) {
+            return (float)(FIELD(float, t0, 48) / FIELD(float, t0, 52));
+        }
+        return (float)(1.0f);
+    }
+    return (float)(0.0f);
+}
+
 extern char g_00a9cd84_0[];
 int fn_00a9cd84(int a0) {
     void* t0;

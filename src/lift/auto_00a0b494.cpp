@@ -56,7 +56,7 @@ struct unk_00a0b620_a1 {
     u32 f_40c;
 };
 u32 fn_00a0b620(unk_00a0b620_a0* a0, unk_00a0b620_a1* a1) {
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         a0->f_0 = (u32)(256);
         if ((int)(a1) != (int)(0)) {
             a0->f_0 = (u32)(a1->f_40c);
@@ -72,7 +72,7 @@ struct unk_00a0b7e4_a0 {
 };
 u32 fn_00a0b7e4(unk_00a0b7e4_a0* a0, int a1) {
     int v0;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         a0->f_40c = (u32)(a1);
         v0 = (int)(0);
     } else {

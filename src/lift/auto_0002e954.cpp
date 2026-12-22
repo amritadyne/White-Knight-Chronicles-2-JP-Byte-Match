@@ -20,7 +20,7 @@ struct unk_0002eac0_a1 {
 };
 int fn_0002eac0(int a0, unk_0002eac0_a1* a1, int a2, int a3, int a4, int a5) {
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         a1->f_4 = (u32)(a5);
         a1->f_0 = (u32)((u32)((u32)((u32)((u32)((u32)((((u32)((((u32)(a1->f_0) << 28) | ((u32)(a1->f_0) >> 4)) & 0x1fffffff) << 4) | ((u32)((((u32)(a1->f_0) << 28) | ((u32)(a1->f_0) >> 4)) & 0x1fffffff) >> 28)) & 0xffffffff) | (u32)(((u32)(a2) << 1) & 0xe)) & 0xf) | (u32)((u32)(a3) << 4)) & 0xfffffffe) | (u32)((u32)(a4) & 0x1));
         v0 = (int)(0);
@@ -185,7 +185,7 @@ struct unk_00030690_a1 {
     u32 f_4;
 };
 int fn_00030690(int a0, unk_00030690_a1* a1) {
-    if (a1 == 0) {
+    if ((u32)(a1) == (u32)(0)) {
         return (int)(0);
     }
     if ((int)(a1->f_4) == (int)(-1)) {
@@ -200,7 +200,7 @@ struct unk_000306b4_a1 {
     u32 f_4;
 };
 int fn_000306b4(int a0, unk_000306b4_a1* a1) {
-    if (a1 == 0) {
+    if ((u32)(a1) == (u32)(0)) {
         return (int)(0);
     }
     if ((int)(a1->f_4) == (int)(0)) {

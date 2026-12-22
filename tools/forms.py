@@ -1,6 +1,7 @@
 """Source forms for tools/beam.py (and tools/permute.py's WKC2_PERM_ONLY):
 each takes the lifted (decls, code[, calls[, address]]) and returns
 [(decls, code[, calls])], or [code], one step away. FORMS lists them."""
+import itertools
 import re
 import struct
 
@@ -11,7 +12,7 @@ FORMS = ['addr_arrays', 'typed_vars', 'dead_args', 'common_temps', 'swap_adds', 
          'far_moves', 'merged_arrays', 'pointer_records', 'char_globals', 'sorted_floats',
          'file_arrays', 'signed_members', 'direct_copies', 'const_members', 'all_orders', 'volatile_counts',
          'same_structs', 'member_types',
-         'lead_args', 'sub_temps', 'u32_modulos', 'copy_structs']
+         'lead_args', 'sub_temps', 'u32_modulos', 'copy_structs', 'rerolled_arrays', 'guard_loops', 'local_tables', 'record_walks', 'early_temps', 'gcm_reserve', 'vec_swaps', 'vec_zero', 'vec_steps']
 
 _AA_TOK = re.compile(r'\s*(0x[0-9a-fA-F]+|\d+\.\d*(?:e[-+]?\d+)?f?|\d+|[A-Za-z_]\w*|->|<<|>>|<=|>=|==|!=|&&|\|\||\+\+|--|.)', re.S)
 _AA_BIN = {'*': 10, '/': 10, '%': 10, '+': 9, '-': 9, '<<': 8, '>>': 8, '<': 7, '>': 7, '<=': 7, '>=': 7, '==': 6, '!=': 6,
@@ -175,7 +176,7 @@ def _aa_nodes(code):
         if r:
             out.append((m.start(), j, args[0].strip(), r[0], r[1], r[2], int(args[2])))
     spans = [(a, b) for a, b, *_ in out]
-    for m in re.finditer(r'\((?:void|char)\*\)\((?=\(char\*\)|\(int\)\()', code):
+    for m in re.finditer(r'\((?:void|char)\*\)\((?=\(*\(char\*\)|\(*\(int\)\()', code):
         j = _close(code, m.end() - 1)
         if not j or any(a <= m.start() < b for a, b in spans):
             continue
@@ -207,6 +208,13 @@ def _aa_addr(text):
             if len(terms) == 1 and terms[0][0] == 1 and base is a and _aa_strip(b)[0] == 'leaf' and c == 0 and False:
                 continue
             return text[x[1]:x[2]], c, terms
+    # (scaled index + base) + constant: the one unscaled name is the base
+    # (fn_0038f5d8).
+    c, terms = _aa_linear(text, n)
+    names = [t for k, t in terms if k == 1 and re.fullmatch(r'\(*(?:\(int\)|\(u32\))?\(?a\d+\)*', t.strip())]
+    rest = _aa_merge([(k, t) for k, t in terms if not (k == 1 and t in names[:1])])
+    if len(names) == 1 and rest and all(k > 1 for k, _ in rest):
+        return re.search(r'a\d+', names[0]).group(0), c, rest
     return None
 
 
@@ -447,6 +455,17 @@ def relifts(address, W, first):
     words = struct.unpack(f'>{size // 4}I', W['orig'].read(address, size))
     base = W['arity']
     out = []
+    if 'vec_' in first[1]:                             # every vector operation in a variable, in the original's order
+        import lift as L_
+        keep, L_.VEC_LONG = L_.VEC_LONG, 0
+        try:
+            r = lift(address, words, base)
+        except Exception:
+            r = None
+        finally:
+            L_.VEC_LONG = keep
+        if r and r[1] != first[1]:
+            out.append(('vec_vars', r))
     # a parameter shifted as a 64-bit value is a u8 or u16: only those can't
     # overflow 32 bits (fn_005e8bf0, rldicr r4,r4,2,61)
     wide = set(re.findall(r'\(unsigned long long\)\((a\d)\) <<', first[1]))
@@ -1546,4 +1565,566 @@ def copy_structs(decls, code):
     if n:
         v = '\n'.join(ls)
         out += [(decls, v), (decls, _by_offset(v))]
+    return out
+
+
+_ROLL_TOKEN = re.compile(r'(?:->|\.)f_[0-9a-f]+|\b\d+\b(?!\.)')
+
+
+def _roll_types(decls, code):
+    """{pointer name: {offset: type}} of the lifted structs' variables."""
+    tags = dict(t for t in map(_members, decls) if t)
+    out = {}
+    for tag, name in re.findall(r'\b(\w+)\* (\w+)(?=[;,)])', code):
+        if tag in tags:
+            out[name] = {off: m[0] for off, m in tags[tag].items()}
+    return out
+
+
+def _roll_line(lines, var, types):
+    """One line for lines[n], n = var: equal but for numbers in arithmetic
+    progression. None if they are not."""
+    parts = [_ROLL_TOKEN.split(x) for x in lines]
+    if any(p != parts[0] for p in parts[1:]):
+        return None
+    toks = [_ROLL_TOKEN.findall(x) for x in lines]
+    out, rolled = parts[0][0], False
+    for k in range(len(toks[0])):
+        col = [t[k] for t in toks]
+        if len(set(col)) == 1:
+            out += col[0] + parts[0][k + 1]
+            continue
+        member = col[0][0] in '-.'
+        if member != (not col[0][0].isdigit()) or any(c.split('f_')[0] != col[0].split('f_')[0] for c in col if member):
+            return None
+        vals = [int(c.split('f_')[1], 16) if member else int(c) for c in col]
+        step = vals[1] - vals[0]
+        if any(b - a != step for a, b in zip(vals, vals[1:])):
+            return None
+        rolled = True
+        if member:
+            m = re.search(r'\b(\w+)$', out)
+            if col[0].startswith('.') or not m or m.group(1) not in types:
+                return None
+            fields = types[m.group(1)]
+            ty = {fields.get(v) for v in vals}
+            if len(ty) != 1 or None in ty:
+                return None
+            ty, name = ty.pop(), m.group(1)
+            size = 4 if ty.endswith('*') else _AA_SIZE[ty]
+            out = out[:m.start()]
+            if out.endswith('&'):
+                return None
+            out += (f'(({ty}*)((char*){name} + {vals[0]}))[{var}{"" if step == size else f" * {step // size}"}]'
+                    if step % size == 0 else f'FIELD({ty}, (char*){name} + {var} * {step}, {vals[0]})')
+        else:
+            by = var if step == 1 else f'{var} * {step}' if step > 0 else f'{var} * ({step})'
+            out += f'({by})' if vals[0] == 0 else f'({vals[0]} + {by})'
+        out += parts[0][k + 1]
+    return out if rolled else None
+
+
+def reroll_loops(decls, code):
+    """[code] with statements that repeat with numbers in arithmetic
+    progression written as the loop GCC unrolled: it computes the addresses
+    in front of a branch then (fn_0039accc, s->x[n][i] = v for n < 3)."""
+    lines = code.split('\n')
+    types = _roll_types(decls, code)
+    simple = [bool(re.match(r'^ +[^ {}].*;$', x)) and not re.match(r'^ +(?:return|break|continue|goto|[\w ]+\*? \w+;)', x) for x in lines]
+    found = []
+    for i in range(1, len(lines)):
+        for size in (1, 2, 3, 4):
+            blocks = 1
+            var = f'n{i}'
+            while all(simple[i:i + size * (blocks + 1)]) and i + size * (blocks + 1) <= len(lines) and blocks < 16:
+                got = [_roll_line([lines[i + j + size * b] for b in range(blocks + 1)], var, types)
+                       or (lines[i + j] if len({lines[i + j + size * b] for b in range(blocks + 1)}) == 1 else None)
+                       for j in range(size)]
+                if any(g is None for g in got):
+                    break
+                blocks += 1
+            if blocks < 2:
+                continue
+            body = [_roll_line([lines[i + j + size * b] for b in range(blocks)], var, types) or lines[i + j] for j in range(size)]
+            if body == lines[i:i + size]:
+                continue
+            pad = re.match(' *', lines[i]).group(0)
+            found.append((size * blocks, i, [f'{pad}for (int {var} = 0; {var} < {blocks}; {var}++) {{',
+                                             *('    ' + b for b in body), pad + '}']))
+    out = []
+    for n, i, new in sorted(found, key=lambda f: -f[0])[:12]:
+        out.append('\n'.join(lines[:i] + new + lines[i + n:]))
+    # every place at once, the longest first
+    taken, rest = set(), []
+    for n, i, new in sorted(found, key=lambda f: -f[0]):
+        if not taken & set(range(i, i + n)):
+            taken |= set(range(i, i + n))
+            rest.append((n, i, new))
+    if len(rest) > 1:
+        y = lines[:]
+        for n, i, new in sorted(rest, key=lambda f: -f[1]):
+            y[i:i + n] = new
+        out.insert(0, '\n'.join(y))
+    return out
+
+
+def guard_loops(code):
+    """[code] with a counted loop's bound tested before the loop's variables
+    are set: `if (n == 0) return R;` in front (R what follows the loop), or
+    the loop inside `if (n != 0)` (fn_0001416c)."""
+    lines = code.split('\n')
+    out = []
+    for i, x in enumerate(lines):
+        m = re.match(r'^( *)for \((v\d+) = 0; (\(u32\)|\(int\))?\(?\2\)? < (.+); \2\+\+\) \{$', x)
+        if not m or re.fullmatch(r'\(?\d+\)?', m.group(4).replace('(int)', '').replace('(u32)', '')):
+            continue
+        pad, bound = m.group(1), m.group(4)
+        try:
+            end = next(k for k in range(i + 1, len(lines)) if lines[k] == pad + '}')
+        except StopIteration:
+            continue
+        inside = '\n'.join(lines[i:end])
+        top = i
+        while top > 1 and (q := re.match(r'^ +(v\d+) = .*;$', lines[top - 1])) and re.search(rf'\b{q.group(1)}\b', inside) \
+                and q.group(1) not in bound:
+            top -= 1
+        zero = '==' if '(u32)' in (m.group(3) or '') + bound else '<='
+        for op in dict.fromkeys((zero, '==')):
+            test = f'(int)({bound}) {op} 0'
+            nxt = lines[end + 1] if end + 1 < len(lines) else ''
+            ret = nxt.strip() if nxt.startswith(pad + 'return') else 'return;' if nxt == '}' else None
+            if ret:
+                out.append('\n'.join(lines[:top] + [f'{pad}if ({test}) {{', f'{pad}    {ret}', pad + '}'] + lines[top:]))
+            body = ['    ' + y for y in lines[top:end + 1]]
+            test = f'(int)({bound}) {"!=" if op == "==" else ">"} 0'
+            out.append('\n'.join(lines[:top] + [f'{pad}if ({test}) {{'] + body + [pad + '}'] + lines[end + 1:]))
+    return out
+
+
+def local_tables(decls, code):
+    """[(decls, code)]: a local struct filled word by word from a constant
+    and read by index, as a local array copied whole (fn_005cd418,
+    `float l[8] = {...}; return l[i];`)."""
+    m = re.search(r'^    (unk_\w+_l) l;$', code, re.M) or re.search(r'^    (char) l\[(\d+)\] __attribute__\(\(aligned\(8\)\)\);$', code, re.M)
+    uses = re.findall(r'FIELD\((\w+\*?), \(char\*\)&l \+ ', code)
+    if not m or not uses or len(set(uses)) != 1:
+        return []
+    ty = uses[0]
+    size = _AA_SIZE.get(ty)
+    d = next((d for d in decls if d.startswith(f'struct {m.group(1)} {{')), None)
+    if size is None or d is None:
+        return []
+    fields = _members(d)
+    if fields is None or not fields[1]:
+        return []
+    last = max(fields[1])
+    total = last + _AA_SIZE.get(fields[1][last][0], 4)
+    tag = 'lt_' + m.group(1)[4:]
+    lines, copies = code.split('\n'), {}
+    for k, x in enumerate(lines):
+        q = re.match(r'^    l\.f_([0-9a-f]+) = \([\w*]+\)\((.*)->f_([0-9a-f]+)\);$', x)
+        if q:
+            copies[int(q.group(1), 16)] = (k, q.group(2), int(q.group(3), 16))
+    if len(copies) != len(fields[1]) or len({(b, s - o) for o, (_, b, s) in copies.items()}) != 1:
+        return []
+    base, delta = next(iter({(b, s - o) for o, (_, b, s) in copies.items()}))
+    first = min(k for k, *_ in copies.values())
+    drop = {k for k, *_ in copies.values()}
+    src = f'(char*){base} + {delta}' if delta else base
+    lines[first] = f'    l = *({tag}*)({src});'
+    text = '\n'.join(x for k, x in enumerate(lines) if k == first or k not in drop)
+    text = text.replace(f'    {m.group(0).strip()}', f'    {tag} l;', 1)
+    decl = f'struct {tag} {{ {ty} x[{total // size}]; }};'
+    out = []
+
+    def access(t):
+        def rep(q):
+            off = int(q.group('off'))
+            if off % size:
+                return q.group(0)
+            idx = q.group('i')
+            s = re.fullmatch(r'\(int\)\(\(u32\)\((.*)\) << (\d+)\)', idx)
+            w = re.fullmatch(r'\(unsigned long long\)\((.*)\) << (\d+)', idx)
+            s = s or w
+            if s and 1 << int(s.group(2)) == size:
+                idx = f'(int)({s.group(1)})'
+            elif size != 1:
+                return q.group(0)
+            return f'l.x[{idx}{f" + {off // size}" if off else ""}]'
+        return re.sub(rf'FIELD\({re.escape(ty)}, \(char\*\)&l \+ \(int\)\((?P<i>.*?)\), (?P<off>\d+)\)', rep, t)
+    out.append((decls + [decl], access(text)))
+    # initialized where it is declared
+    if out[0][1].index(f'    l = *({tag}*)') > 0:
+        y = out[0][1].split('\n')
+        k = next(i for i, x in enumerate(y) if x.startswith(f'    l = *({tag}*)'))
+        init = y.pop(k).strip()[4:-1]
+        k = y.index(f'    {tag} l;')
+        y[k] = f'    {tag} l = {init};'
+        out.append((decls + [decl], '\n'.join(y)))
+    return out
+
+
+def rerolled_arrays(decls, code):
+    """[(decls, code)]: reroll_loops, alone and with its accesses written as
+    member arrays (either step alone looks worse than the start)."""
+    out = []
+    for c in reroll_loops(decls, code)[:4]:
+        out.append((decls, c))
+        out += addr_arrays(decls, c)[:3] + merged_arrays(decls, c)[:3]
+    from permute import voided
+    for d, c in out[:]:
+        for v in filter(None, [voided(c)]):
+            out += [(d, v)] + addr_arrays(d, v)[:1] + merged_arrays(d, v)[:1]
+    return out
+
+
+def record_walks(decls, code):
+    """[(decls, code)]: a variable stepped by the size of a record and only
+    read through or returned, declared as a pointer to that record
+    (fn_0001416c: `R* r; ... r->id ... r++`)."""
+    out, nd, text = [], list(decls), code
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', code.split('\n', 1)[0])
+    if not m0:
+        return []
+    for ty, v in re.findall(r'^    (void\*|char\*|u32|int) (v\d+);$', code, re.M):
+        steps = {int(s) for s in re.findall(rf'^ +{v} = \([\w*]+\)\((?:\(char\*\))?{v} \+ (\d+)\);$', code, re.M)}
+        if len(steps) != 1:
+            continue
+        step = steps.pop()
+        fields = {}
+        for t, off in re.findall(rf'FIELD\(([\w ]+\*?), {v}, (\d+)\)', code):
+            if fields.setdefault(int(off), t) != t:
+                fields = None
+                break
+        if not fields or step < 2 or any(t not in _AA_SIZE and not t.endswith('*') for t in fields.values()):
+            continue
+        size = {o: _AA_SIZE.get(t, 4) for o, t in fields.items()}
+        spans = sorted(size.items())
+        if any(a + n > b for (a, n), (b, _) in zip(spans, spans[1:])) or spans[-1][0] + spans[-1][1] > step \
+                or any(o % n for o, n in spans):
+            continue
+        tag = f'rw_{m0.group(1)}_{v}'
+        body, at = [], 0
+        for o, n in spans:
+            if o > at:
+                body.append(f'char q{at}[{o - at}];')
+            body.append(f'{fields[o]} r{o};')
+            at = o + n
+        if step > at:
+            body.append(f'char q{at}[{step - at}];')
+        if max(size.values()) > 1 and step % max(size.values()):
+            continue
+        t = text.replace(f'    {ty} {v};\n', f'    {tag}* {v};\n', 1)
+        t = re.sub(rf'^( +){v} = \([\w*]+\)\((?:\(char\*\))?{v} \+ {step}\);$', rf'\1{v}++;', t, flags=re.M)
+        t = re.sub(rf'FIELD\([\w ]+\*?, {v}, (\d+)\)', rf'{v}->r\1', t)
+        t = re.sub(rf'^( +){v} = \([\w*]+\)\((.*)\);$', rf'\1{v} = ({tag}*)(\2);', t, flags=re.M)
+        nd = nd + [f'struct {tag} {{ {" ".join(body)} }};']
+        text = t
+        out.append((nd, text))
+        if t.startswith('void* fn_') and f'return (void*)({v});' in t:      # returned as what it is
+            t = re.sub(r'^( +)return \(void\*\)\((.*)\);$', rf'\1return ({tag}*)(\2);', t, flags=re.M)
+            out.append((nd, tag + t[4:]))
+    return out[::-1]
+
+
+def early_temps(code):
+    same = re.sub(r'\(\(u32\)\((a\d+(?: \+ -?\d+)?)\) & (0xffff|0xff)\)',
+                  lambda m: f'({"u8" if m.group(2) == "0xff" else "u16"})({m.group(1)})', code)
+    return ([] if same == code else _early_temps(same)) + _early_temps(code)
+
+
+def _early_temps(code):
+    """[code]: a narrowed parameter expression used on several paths,
+    (u8)(a1 + -1), computed once at the top (fn_0039accc)."""
+    lines = code.split('\n')
+    head = lines[0]
+    params = set(re.findall(r'\b(a\d+)(?=[,)])', head))
+    exprs = {}
+    for m in re.finditer(r'\((u8|u16|int|short|signed char)\)\(', code):
+        j = _close(code, m.end() - 1)
+        if not j:
+            continue
+        e = code[m.start():j]
+        names = set(re.findall(r'\b[A-Za-z_]\w*\b', e)) - _AA_TYPE
+        if names and names <= params and (m.group(1) != 'int' or re.search(r'[-+*&]|<<|>>', e)):
+            exprs.setdefault((m.group(1), e), []).append(m.start())
+    top = 1
+    while top < len(lines) and re.match(r'^    [\w ]+\*? \w+(?:\[\d+\])?;$', lines[top]):
+        top += 1
+    many = [(t, e) for (t, e), at in exprs.items() if len(at) > 1]
+    if not many:
+        return []
+    out = []
+    small = [(t, e) for t, e in many if t in ('u8', 'u16') and not re.search(r'\((?:u8|u16)\)\(', e[4:])]
+    sets = ([small] if small and small != many else []) + [many] + ([[x] for x in many[:6]] if len(many) > 1 else [])
+    for use in sets:
+        body, decl, n = '\n'.join(lines[top:]), [], int(_fresh(code)[1:-1])
+        for t, e in sorted(use, key=lambda x: -len(x[1])):
+            if body.count(e) < 2:
+                continue
+            body = body.replace(e, f'c{n}_')
+            decl.append(f'    {t} c{n}_ = {e};')
+            n += 1
+        if decl:
+            out.append('\n'.join(lines[:top] + decl + [body]))
+    return out
+
+
+_GCM_CALL = re.compile(r'^    (t\d+) = \(\(int \(\*\)\(void\*, int\)\)\(FIELD\(u32, (.+), 12\)\)\)'
+                       r'\(\(void\*\)\((\w+)\), \(int\)\((\d+)\)\);$')
+
+
+def gcm_reserve(decls, code):
+    for a, b in re.findall(r'^ +(v\d+) = \(void\*\)\((v\d+)\);$', code, re.M):      # one pointer under two names
+        if len(re.findall(rf'^ +{a} = ', code, re.M)) == 1 and len(re.findall(rf'^ +{b} = ', code, re.M)) == 1:
+            code = re.sub(rf'^ +{a} = .*\n|^    [\w*]+ {a};\n', '', code, flags=re.M)
+            code = re.sub(rf'\b{a}\b', b, code)
+    out = _gcm_reserve(decls, code)
+    # Members read through pointers, not words turned into pointers (no clrldi).
+    more = [(d, y) for d, x in out if (y := re.sub(r'\bFIELD\((\w[\w ]*\*?), FIELD\(u32, ', r'FIELD(\1, FIELD(char*, ', x)) != x]
+    return more + out
+
+
+def _gcm_reserve(decls, code):
+    """[(decls, code)]: libgcm's inline command functions (fn_00b816a8, 180
+    functions use them): room for n words is made in the command buffer by
+    its callback, the words are written, then the buffer's end moves on.
+
+        if (c->cur + n > c->end) { if (c->cb(c, n) != 0) return; }
+        u32* p = c->cur; p[0] = ...; p[1] = ...; c->cur = p + n;
+
+    The lift has everything behind the test twice (GCC shares it)."""
+    lines = code.split('\n')
+    at = next((k for k, x in enumerate(lines) if _GCM_CALL.match(x)), None)
+    if at is None or at + 4 > len(lines):
+        return []
+    t, _, ctx, n = _GCM_CALL.match(lines[at]).groups()
+    n = int(n)
+    if not re.fullmatch(rf'    if \(\(int\)\({t}\) != \(int\)\(0\)\) \{{', lines[at + 1]) or lines[at + 3] != '    }':
+        return []
+    top = next((k for k, x in enumerate(lines[:at]) if re.match(rf'^    if \(\(u32\)\(FIELD\(u32, .+, 8\) \+ {4 * n}\) <= \(u32\)\(FIELD\(u32, .+, 4\)\)\) \{{$', x)), None)
+    if top is None:
+        return []
+    end = next((k for k in range(top + 1, at) if lines[k] == '    }'), None)
+    if end is None:
+        return []
+    tail = lines[at + 4:]
+    if not tail or tail[-1] != '}':
+        return []
+    tail = tail[:-1]
+    if tail and re.match(r'^    return\b', tail[-1]):
+        tail = tail[:-1]
+    if any(re.search(r'\breturn\b', x) or re.search(rf'\b{t}\b', x) for x in tail):
+        return []
+    holds = lines[end + 1:at]
+    # The buffer's pointer, the words and its new value.
+    ptr, words, rest, more = None, {}, [], {}
+    for x in tail:
+        m = re.fullmatch(rf'    (v\d+) = \([\w*]+\)\(FIELD\(u32, {ctx}, 8\)\);', x)
+        if m and ptr is None:
+            ptr = m.group(1)
+            continue
+        if re.fullmatch(rf'    FIELD\([\w*]+, {ctx}, 8\) = .* \+ {4 * n}\);', x):
+            continue
+        m = re.fullmatch(rf'    (v\d+) = \([\w*]+\)\(\(char\*\)FIELD\(u32, {ctx}, 8\) \+ (\d+)\);', x)
+        if m:                                          # the next command's words
+            more[m.group(1)] = int(m.group(2))
+            continue
+        m = re.fullmatch(rf'    FIELD\(void\*, {ctx}, 8\) = \(void\*\)\((.*)\);', x)
+        if m and sum(map(int, re.findall(r' \+ (\d+)', m.group(1)))) == 4 * n:
+            continue
+        m = re.fullmatch(r'    FIELD\((\w[\w ]*\*?), (v\d+), (\d+)\) = (.*);', x)
+        if m and m.group(2) in more and ptr:
+            words[more[m.group(2)] + int(m.group(3))] = (m.group(1), m.group(4))
+        elif m and m.group(2) == ptr:
+            words[int(m.group(3))] = (m.group(1), m.group(4))
+        else:
+            rest.append(x)
+    if ptr is None or not words or any(o % 4 or o >= 4 * n for o in words) or any(re.search(rf'\b{ptr}\b', x) for x in rest):
+        return []
+    # Floats stored as words: through a union (l) in the lift, a helper here.
+    bits = False
+    todo, rest, val, at_l = rest, [], {}, None
+    order_l = []
+    for x in tail:                                     # in the lift's order: writes and reads of the slot
+        m = re.fullmatch(r'    l\.(f_[0-9a-f]+)(?:\.v_float)? = (.*);', x)
+        if m:
+            at_l = val[m.group(1)] = m.group(2)
+            order_l.append(x)
+            continue
+        m = re.fullmatch(r'    (v\d+) = \(u32\)\((l\.(f_[0-9a-f]+)(?:\.v_u32)?|FIELD\(u32, &l, (\d+)\))\);', x)
+        if m and m.group(3) in val:
+            val[m.group(1)] = val[m.group(3)]
+            order_l.append(x)
+    if val and all(x in order_l or not re.search(r'\bl\b', x) for x in todo):
+        for x in todo:
+            if x not in order_l:
+                rest.append(x)
+        for o, (ty, v) in list(words.items()):
+            m = re.fullmatch(r'\(u32\)\((?:(v\d+)|l\.(f_[0-9a-f]+)(?:\.v_u32)?)\)', v)
+            if m and (m.group(1) or m.group(2)) in val:
+                words[o] = (ty, f'gcm_bits({val[m.group(1) or m.group(2)]})')
+                bits = True
+        lines = [x for x in lines if not bits or not re.fullmatch(r'    \w+ l;', x)]
+        if bits:
+            at = next(k for k, x in enumerate(lines) if _GCM_CALL.match(x))
+            top -= 1
+    else:
+        rest = todo
+    head = lines[:top]
+    first = re.sub(r'^\S.*? (fn_[0-9a-f]{8}\()', r'void \1', head[0], count=1)
+    used = '\n'.join(holds + rest + [v for _, v in words.values()] + head[1:])
+    keep = [x for x in head[1:] if not (m := re.fullmatch(r'    [\w ]+\*? ([tv]\d+);', x))
+            or len(re.findall(rf'\b{m.group(1)}\b', used)) > 1]
+    decl = ['struct gcm_ctx { u32* begin; u32* end; u32* cur; int (*cb)(gcm_ctx*, u32); };']
+    if bits:
+        decl.append('union gcm_word { float f; u32 u; };')
+        decl.append('static inline u32 gcm_bits(float x) { gcm_word w; w.f = x; return w.u; }')
+    nd = [d for d in decls if not d.startswith('struct gcm_ctx')] + decl
+    c = [f'    gcm_ctx* c_ = (gcm_ctx*)({ctx});']
+    heads = [(first, keep, holds + c)]
+    if ctx[0] == 'a':                                  # the parameter is the context
+        h = re.sub(rf'[\w ]+\*? {ctx}(?=[,)])', f'gcm_ctx* {ctx}' if f'({ctx[0]}' in first else f' gcm_ctx* {ctx}', first)
+        h = re.sub(r'\( +', '(', re.sub(r'(?<=[(,])[\w *]*gcm_ctx\*', ' gcm_ctx*', h))
+        body_ = [re.sub(rf'\b{ctx}\b', f'(void*){ctx}', x) for x in holds]
+        heads.insert(0, (h, keep, body_ + [f'    gcm_ctx* c_ = {ctx};']))
+    else:                                              # read as a pointer to it: no clrldi
+        k = next((k for k, x in enumerate(holds) if x.startswith(f'    {ctx} = ')), None)
+        m = k is not None and re.fullmatch(rf'    {ctx} = \([\w*]+\)\((.*)\);', holds[k])
+        if m and not any(re.search(rf'\b{ctx}\b', x) for x in rest + holds[k + 1:] + [v for _, v in words.values()]) \
+                and re.search(r'(?:->f_[0-9a-f]+|FIELD\(u32, .*\))$', m.group(1)):
+            kept = [x for x in keep if not re.fullmatch(rf'    [\w*]+ {ctx};', x)]
+            mine = f'    gcm_ctx* c_ = *(gcm_ctx**)&({m.group(1)});'
+            heads.insert(0, (first, kept, [mine] + holds[:k] + holds[k + 1:]))
+            heads.insert(1, (first, kept, holds[:k] + [mine] + holds[k + 1:]))
+    room = [f'    if (c_->cur + {n} > c_->end) {{', f'        if (c_->cb(c_, {n}) != 0) {{', '            return;',
+            '        }', '    }']
+
+    def store(o):
+        ty, v = words[o]
+        return f'    p_[{o // 4}] = {v};' if ty == 'u32' else f'    *({ty}*)&p_[{o // 4}] = {v};'
+    order = sorted(words)
+    seen = list(words)
+    out = []
+    # Parameters of the inline function, read in the other order.
+    for h, k_, s_ in heads[:]:
+        mine = [x for x in s_ if 'c_ = ' in x]
+        other = [x for x in s_ if 'c_ = ' not in x]
+        if len(other) > 1:
+            heads.append((h, k_, mine + other[::-1]))
+            heads.append((h, k_, other[::-1] + mine))
+    if heads and 2 < len(holds) <= 6 and all(re.match(r'    v\d+ = ', x) for x in holds):
+        h, k_, s_ = heads[0]                           # the parameters in any order
+        mine = [x for x in s_ if 'c_ = ' in x]
+        other = [x for x in s_ if 'c_ = ' not in x]
+        for q in itertools.islice(itertools.permutations(other), 120):
+            out.append('\n'.join([h] + k_ + mine + list(q) + room + rest + ['    u32* p_ = c_->cur;']
+                                 + [store(o) for o in order] + [f'    c_->cur = p_ + {n};', '}']))
+    if more:                                           # several commands: the buffer's pointer moves on after each
+        cuts = sorted({v // 4 for v in more.values()} | {n})
+        body, base = [], 0
+        for c1 in cuts:
+            body += [f'    p_ = c_->cur;'] if base else ['    u32* p_ = c_->cur;']
+            for o in order:
+                if base <= o // 4 < c1:
+                    body.append(store(o).replace(f'p_[{o // 4}]', f'p_[{o // 4 - base}]'))
+            body.append(f'    c_->cur = p_ + {c1 - base};')
+            base = c1
+        for h, k_, s_ in heads:
+            out.append('\n'.join([h] + k_ + s_ + room + rest + body + ['}']))
+    for body in ([store(o) for o in order], [store(o) for o in reversed(order)], [store(o) for o in seen]):
+        for after in (True, False):
+            step = [f'    c_->cur = p_ + {n};']
+            for h, k_, s_ in heads:
+                x = '\n'.join([h] + k_ + s_ + room + rest + ['    u32* p_ = c_->cur;']
+                              + (body + step if after else step + body) + ['}'])
+                if x not in out:
+                    out.insert(0, x) if h is heads[0][0] and after and not out else out.append(x)
+    return [(nd, x) for x in out]
+
+
+_VZERO = '(vector float){0, 0, 0, 0}'
+
+
+def vec_swaps(code):
+    """[code]: the operands of one commutative vector operation swapped, or
+    of all of one kind (fn_000bc0e0, vec_xor(v, mask))."""
+    out, every = [], {}
+    for m in re.finditer(r'\bvec_(add|xor|or|and|max|min|madd|nmsub|cmpeq)\(', code):
+        j = _close(code, m.end() - 1)
+        if not j:
+            continue
+        args = _top_split(code[m.end():j - 1])
+        if len(args) != (3 if m.group(1) in ('madd', 'nmsub') else 2) or args[0].strip() == args[1].strip():
+            continue
+        new = [args[1].strip(), args[0].strip(), *(a.strip() for a in args[2:])]
+        out.append(code[:m.start()] + f'vec_{m.group(1)}({", ".join(new)})' + code[j:])
+        every[m.group(1)] = every.get(m.group(1), 0) + 1
+        if len(out) >= 24:
+            break
+    return out
+
+
+def vec_zero(code):
+    """[code]: one variable holding the zero vector, for every use, for all
+    but stores, or for the stores alone."""
+    if code.count(_VZERO) < 2:
+        return []
+    lines = code.split('\n')
+    top = 1
+    while top < len(lines) and re.match(r'^    [\w ]+\*? \w+(?:\[\d+\])?;$', lines[top]):
+        top += 1
+    out = []
+    for kind in ('all', 'values', 'stores'):
+        body = []
+        for x in lines[top:]:
+            store = x.rstrip().endswith(f'= {_VZERO};')
+            body.append(x.replace(_VZERO, 'z_') if kind == 'all' or (kind == 'stores') == store else x)
+        if 'z_' in '\n'.join(body):
+            c = '\n'.join(lines[:top] + [f'    vector float z_ = {_VZERO};'] + body)
+            if c not in out:
+                out.append(c)
+    return out
+
+
+def vec_steps(code):
+    """[code]: every nested vector operation in a variable of its own,
+    innermost first, as the inline functions of a vector library do; the
+    first argument's steps first, or the last's."""
+    out = []
+    for back in (False, True):
+        lines, n, done = [], int(_fresh(code)[1:-1]), False
+        text = code
+        for x in text.split('\n'):
+            pad = re.match(r' *', x).group(0)
+            if 'vec_' not in x or re.match(r'\s*(?:while|for|\}|do)\b', x) or '&&' in x or '||' in x or not x.endswith(';'):
+                lines.append(x)
+                continue
+            guard = 0
+            while guard < 60:
+                guard += 1
+                found = []
+                for m in re.finditer(r'\bvec_(?!all_|any_|ste|st\b|extract|lde)\w+\(', x):
+                    j = _close(x, m.end() - 1)
+                    if j and 'vec_' not in x[m.end():j] and m.start() > len(pad) and not re.fullmatch(r'\s*c\d+_ = ', x[:m.start()]):
+                        found.append((m.start(), j))
+                found = [f for f in found if not re.fullmatch(r'\s*[\w>.\-]+ = ', x[:f[0]]) or f[1] != len(x) - 1]
+                if not found:
+                    break
+                i, j = found[-1 if back else 0]
+                e = x[i:j]
+                if e.startswith('vec_c'):
+                    pre = re.search(r'\(vector float\)$', x[:i])
+                    if not pre:
+                        break
+                    i = pre.start()
+                    e = x[i:j]
+                lines.append(f'{pad}vector float c{n}_ = {e};')
+                x = x.replace(e, f'c{n}_')
+                n += 1
+                done = True
+            lines.append(x)
+        c = '\n'.join(lines)
+        if done and c not in out:
+            out.append(c)
     return out

@@ -13,7 +13,7 @@ struct unk_0043ecf8_a1 {
 int fn_0043ecf8(void* a0, unk_0043ecf8_a1* a1) {
     int t0;
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         t0 = stub_0043ec64((void*)(a0), (u32)(a1->f_4));
         v0 = (int)((u32)(t0) & 0xff);
     } else {

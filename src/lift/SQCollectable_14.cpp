@@ -12,7 +12,7 @@ struct unk_00a58474_gm2590 {
 extern unk_00a58474_gm2590 g_00a58474_0;
 extern char g_00a58474_1[];
 void fn_00a58474(void* a0) {
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         (&g_00a58474_0)->f_0 = (void*)(a0);
         return;
     }

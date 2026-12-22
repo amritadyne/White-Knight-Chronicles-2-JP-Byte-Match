@@ -49,7 +49,7 @@ struct unk_00526fbc_a1 {
 };
 void* fn_00526fbc(int a0, unk_00526fbc_a1* a1) {
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         v0 = (int)(a1->f_8);
     } else {
         v0 = (int)(0);

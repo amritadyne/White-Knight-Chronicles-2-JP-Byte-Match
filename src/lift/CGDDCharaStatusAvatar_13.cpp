@@ -6,6 +6,25 @@ extern "C" {
 
 void* fn_00438f0c(void*, void*);
 
+struct unk_003b6a08_gm14b4;
+struct unk_003b6a08_gm14b4_0;
+struct unk_003b6a08_gm14b4_0_6c;
+struct unk_003b6a08_gm14b4_0_6c_8;
+struct unk_003b6a08_gm14b4 {
+    unk_003b6a08_gm14b4_0* f_0;
+};
+struct unk_003b6a08_gm14b4_0 {
+    char pad_0[108];
+    unk_003b6a08_gm14b4_0_6c* f_6c;
+};
+struct unk_003b6a08_gm14b4_0_6c {
+    char pad_0[8];
+    unk_003b6a08_gm14b4_0_6c_8* f_8;
+};
+struct unk_003b6a08_gm14b4_0_6c_8 {
+    char pad_0[68];
+    u32 f_44;
+};
 struct unk_003b6a08_a0 {
     virtual void vf0();
     virtual void vf1();
@@ -292,12 +311,12 @@ struct unk_003b6a08_a0 {
     virtual void vf282();
     virtual void* vf283(void);
 };
-extern char g_003b6a08_0[];
+extern unk_003b6a08_gm14b4 g_003b6a08_0;
 void* fn_003b6a08(unk_003b6a08_a0* a0) {
     void* t0;
     void* t1;
     u32 v0;
-    v0 = (u32)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_003b6a08_0, 0), 108), 8), 68));
+    v0 = (u32)((&g_003b6a08_0)->f_0->f_6c->f_8->f_44);
     t0 = a0->vf283();
     t1 = fn_00438f0c((void*)(v0), (void*)(t0));
     return (void*)(t1);

@@ -6,6 +6,25 @@ extern "C" {
 
 int fn_003fccc8(u32, int);
 
+struct unk_003b76a4_gm14b4;
+struct unk_003b76a4_gm14b4_0;
+struct unk_003b76a4_gm14b4_0_6c;
+struct unk_003b76a4_gm14b4_0_6c_8;
+struct unk_003b76a4_gm14b4 {
+    unk_003b76a4_gm14b4_0* f_0;
+};
+struct unk_003b76a4_gm14b4_0 {
+    char pad_0[108];
+    unk_003b76a4_gm14b4_0_6c* f_6c;
+};
+struct unk_003b76a4_gm14b4_0_6c {
+    char pad_0[8];
+    unk_003b76a4_gm14b4_0_6c_8* f_8;
+};
+struct unk_003b76a4_gm14b4_0_6c_8 {
+    char pad_0[272];
+    u32 f_110;
+};
 struct unk_003b76a4_a0 {
     virtual void vf0();
     virtual void vf1();
@@ -282,12 +301,12 @@ struct unk_003b76a4_a0 {
     virtual void vf272();
     virtual int vf273(void);
 };
-extern char g_003b76a4_0[];
+extern unk_003b76a4_gm14b4 g_003b76a4_0;
 int fn_003b76a4(unk_003b76a4_a0* a0) {
     int t0;
     int t1;
     t0 = a0->vf273();
-    t1 = fn_003fccc8((u32)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_003b76a4_0, 0), 108), 8), 272)), (int)(0));
+    t1 = fn_003fccc8((u32)((&g_003b76a4_0)->f_0->f_6c->f_8->f_110), (int)(0));
     return (int)((int)((u32)(__builtin_abs((int)((u32)(t0) ^ (u32)(t1))) + -1) >> 31));
 }
 
