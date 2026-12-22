@@ -484,6 +484,9 @@ def main():
                 twin = name[:-4] + 'D1Ev' if name.endswith(('D2Ev', 'D0Ev')) else None
                 if twin in symbols:
                     continue
+                # Likewise a C2 constructor whose C1 is mapped: the original kept one copy.
+                if 'C2E' in name and name.replace('C2E', 'C1E', 1) in symbols:
+                    continue
                 if not src.relative_to(ROOT).as_posix().startswith(('src/gen/', 'src/cls/', 'src/usa/', 'src/hk/')):   # generated files carry extra
                     problems.append(f'{src.relative_to(ROOT)}: {name} is not in config/symbols.txt')
                 continue                  # compiler-made variants (D0/D2 destructors)

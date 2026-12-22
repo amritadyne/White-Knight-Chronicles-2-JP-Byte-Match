@@ -181,3 +181,6 @@
 00e4df30 ._ZN15unk_00e4ded0_a0D1Ev
 00e4dec8 ._ZThn8_N15unk_00e4ded0_a0D0Ev
 00e4df28 ._ZThn8_N15unk_00e4ded0_a0D1Ev
+00e4df4c ._ZN33hkpEntityEntityBroadPhaseListenerC1EP8hkpWorld
+00e4df7c ._ZN33hkpEntityEntityBroadPhaseListenerD1Ev
+00e4df74 ._ZThn8_N33hkpEntityEntityBroadPhaseListenerD1Ev
