@@ -31,6 +31,96 @@ tools.
   near-misses at 60%+ (+2). Nothing lost.
 - **28,785 match** (2026-12-22): Lark's counted_loops (+5) and
   field_globals/field_nested (+7). Nothing lost.
+- **28,884 match** (2026-12-22): Moss's 7 hkpMotion and 1
+  hkpMultiRayShape finish functions (+8). The hkpMotion(flag)
+  constructor does `if (flag.m_finishing) m_gravityFactor = 1.0 half`
+  (sth 0x3f80 at 286). The chain depth is the vptr store count minus 1
+  (build/try/hc/fingen.py). hkpShape(flag) does
+  `if (flag.m_finishing) m_type = 0`, then each level sets its own type.
+  Two-type shape chains (e.g. hkpSphereShape 0xd93924: 17 then 1)
+  stay at 75%, with only r0/r9 swapped.
+- **28,876 match** (2026-12-22): Moss's 12 Havok finish-loading
+  functions (+12): the 24-byte "two vptr stores" functions in
+  hkp*Motor / *Action / vehicle units. They are hkClass
+  `finishLoadedObject(void* p, int finishing)` functions:
+  `hkFinishLoadedObjectFlag f; f.m_finishing = finishing; new (p) T(f);`.
+  They need:
+  - Havok's placement `operator new(size, void*)` without `throw()`
+    (with `throw()` you get a null check);
+  - a chain of three classes above hkReferencedObject, each with a
+    flag constructor and a key function.
+  The other finish functions (e.g. 0xe5cfac/0xd897e8, which have a
+  `finishing` branch) are probably the same idea with bodies.
+- **28,864 match** (2026-12-22): Moss's four D2/D1 pairs that release
+  one member (+8): hkpKeyframedRigidMotion and three constraint-data
+  classes. They were generated with an intermediate level between the
+  own class and hkReferencedObject (build/try/hc/dt_*_L1.cpp). The
+  class names are placeholders; build/try/hc/shape2.py finds this
+  shape.
+- **28,856 match** (2026-12-22): **the r30/r31 swap is solved** (+10).
+  The 3-level Havok destructors that ended at 87-94% had one
+  inheritance level too few:
+  - the stream reader needs an extra hkSeekableStreamReader level;
+  - the convex shapes need hkpSphereRepShape between hkpConvexShape and
+    hkpShape.
+  The extra level changes which base vptr is loaded first. That
+  matched: the stream reader 0xca4b54, hkpConvexVerticesShape,
+  hkpConvexTransformShape, hkpConvexTranslateShape and
+  hkpConvexTransformShapeBase (D1/D0 or D2/D1 each). Try an extra
+  level whenever the two base vptr stores after a call take the wrong
+  registers.
+- **28,846 match** (2026-12-22): Moss's hkpHingeConstraintData,
+  hkpMoppBvTreeShape and stream reader/writer constructors (+10).
+  - Out-of-line callees are declared with an asm name, e.g.
+    `hkUFloat8::operator=(const float&) __asm__("fn_00cb71f4")`.
+  - The thread memory is `extern __thread` with an `f_0` pointer.
+  - hkpMoppBvTreeShape inlines hkpMoppBvTreeShapeBase(type, code),
+    whose `addReference` call keeps its vptr store.
+- **28,836 match** (2026-12-22): Moss's hkpRotationalConstraintData,
+  hkpPointToPlaneConstraintData, hkpBvShape and
+  hkpConvexTransformShapeBase constructors (+8).
+  - Identity: hkMatrix3::setIdentity through `getColumn(i)`
+    (`(&m_col0)[i]`): zero all three columns, then set the diagonal.
+  - hkpSingleShapeContainer(s[, ref]) calls `addReference()`
+    (fn_00c91ca4); the header is build/try/hc/ssc_head.cpp.
+  - Not matched:
+    - hkpTransformShape(child, transform) 0xde7744: 67%, scheduling
+      only;
+    - hkpBoxShape 0xd8a830: 39%, the min of the extents;
+    - the hkpSpringDamperConstraintMotor ctors 0xe65eac/0xe65ef8:
+      79%/48%, store order;
+    - hkpCallbackConstraintMotor 0xe65b04: 50%.
+- **28,828 match** (2026-12-22): Moss's hkpBvTreeAgent, hkpPhantomAgent,
+  hkpStiffSpringConstraintData and hkpPulleyConstraintData constructors
+  (+8).
+  - Constraint data: atoms are structs with a `u16 m_type` set by the
+    atom's constructor, inside an `Atoms` struct aligned to 16. The
+    vectors are set with `setZero4()` in declaration order.
+  - `hkVector4::setAll(x)` is a union lane store, then `vec_splat(q, 0)`.
+  - The header is build/try/hc/hkv5_head.cpp.
+- **28,820 match** (2026-12-22): Moss's hkpConvexPieceShape,
+  hkpMultiSphereShape, hkpPlaneShape (both) and hkpReportContactMgr
+  constructors (+10). For the vector maths, use `<altivec.h>`:
+  - `vec_madd(a, b, z)` with `const hkQuadReal z = {0,0,0,0}` gives the
+    `vxor` zero;
+  - Havok's 0.5 vector is a non-const extern, which the original
+    reloads after each store;
+  - `dot3` reads lane 0 through a union.
+  The header is in build/try/hc/hkv3_head.cpp.
+- **28,810 match** (2026-12-22): Moss's hkMemoryResourceHandle,
+  hkpShapeCollection and hkpCapsuleShape constructors (+6).
+  hkpShapeCollection's hkpShapeContainer vptr is an `addi` +60, which
+  needs 13 primary slots (8 dummy virtuals). hkpCapsuleShape needs
+  hkVector4 with a user-defined member `operator=`. Without it GCC
+  folds `&m_vertexA` into the offsets.
+- **28,804 match** (2026-12-22): Moss's Havok vehicle default
+  constructors (+8): analog driver input, brake, steering and
+  transmission, all C2/C1 pairs. They have the hkpSphereShape shape:
+  `hkReferencedObject() { m_referenceCount = 1; }` is stored through the
+  zero-extended `this`. Members are assigned in the body in declaration
+  order; hkArray members are constructed first, with
+  `m_capacityAndFlags(0x80000000)`. The remaining ones are listed in
+  build/try/dctor.txt (build/try/hc/dctor_scan.py).
 - **28,796 match** (2026-12-22): Moss's twins from a looser scan (+6):
   two me* resource-destructor pairs (vector at 0x14/0x18) and two
   hkpFixedBuffer*Collector free-list D0s. The scan
