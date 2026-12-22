@@ -59,12 +59,34 @@ Add a finished session's notes at the top of "Sessions".
     0;` is read off the branch target. The member before the pointer is
     an integer, not a pointer: its type decides which block goes last. A
     `bl` without `nop` needs a noinline definition in the file.
+  - **Third batch, pairs of copies (+70).** What decided them:
+    - *Levels*: a member stored through the zext'd `this` belongs to the
+      second class of the chain (hkReferencedObject <- A <- A2 <- B), one
+      through the first plain copy to A2; the dead vtable stores of the
+      levels between don't show in the code (de2b80, e65768, e612e8).
+    - A destructor that doesn't match as `B::~B() {}` can match as a
+      function `void f(B* p) { p->~B(); }` (d1696c).
+    - An array and a hkCriticalSection destroyed at `addi r3,this,N`
+      each, with one frame slot more: they are members of one struct
+      (cf2a48, cf251c).
+    - `ia != sb` compiled as `xor; addi -1; xori`: `(a == b) ? false :
+      true` (d7db58). `neg; rldicl; xori`: `!b2(x)` with `bool b2(hkBool b)
+      { return b.m_bool != 0; }` (e57368).
+    - `indexOf(x) != -1` inlined into a jump: a plain loop returning
+      true/false in the caller, over `const Array& a = s->a` (dff4e8).
+    - removeAt: `n--; int k = n; int* e = d; e[i] = e[k];` (ef6060).
+    - `fsel` min/max: a macro with double temporaries and `asm("fsel")`,
+      result returned as float (dfdedc, dfdf1c, dfeca4).
+    - `&a - &b` not folded: both addresses in integer variables (e5cc4c).
   - Not matched: CChain push bd0c80 ×8 / bd1a2c / bd041c (96%: the
     original keeps second copies of `this` and the node in r11/r7 for the
     stored values), pool init c15c70 ×12 (one `add` with swapped
     operands), c4c950 ×6 (place of `std r0`), phantom broadphase
     listeners e2b108/e2b228 ×8, setLinearVelocity df6978 ×4, c494e0 ×4,
-    ca48ec ×2, e73f0c ×3, bf45fc ×2, cf1eec ×4.
+    ca48ec ×2, e73f0c ×3, bf45fc ×2, cf1eec ×4; constraint atoms
+    e65b04/e65cd0/e65eac/e65ef8 ×8 (schedule of the float stores),
+    e6d448 ×2, e57e78 ×2, e4e170 ×2, c87690 ×2 (one register more),
+    d8b168 ×2 (vmaddfp operand order), cba820 ×2, dd4e60 ×2.
 
 - **29,603 match** (2026-12-22, Fern): beam search over source forms
   (`tools/beam.py`) with new forms (`tools/forms.py`), first pass over the
