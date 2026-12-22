@@ -18,6 +18,7 @@ static int __attribute__((noinline)) stub_00413f0c(void* p0) { int r; __asm__ vo
 static int __attribute__((noinline)) stub_00413f7c(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_00413fec(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_0041405c(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static void* __attribute__((noinline)) stub_00415bb4(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
 static int __attribute__((noinline)) stub_00415e90(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_00415f08(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_00416d78(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
@@ -499,6 +500,60 @@ int fn_00419384(void) {
     }
     t0 = stub_0041405c((void*)((&g_00419384_0)->f_0->f_6c->f_8->f_128));
     return (int)(t0);
+}
+
+float fn_00419ce0(void) {
+    void* t0;
+    t0 = stub_00415bb4();
+    if ((int)(t0) != (int)(0)) {
+        return (float)((float)(int)(FIELD(u8, t0, 5)) / 100.0f);
+    }
+    return (float)(1.0f);
+}
+
+float fn_00419d38(void) {
+    void* t0;
+    t0 = stub_00415bb4();
+    if ((int)(t0) != (int)(0)) {
+        return (float)((float)(int)(FIELD(u8, t0, 4)) / 100.0f);
+    }
+    return (float)(1.0f);
+}
+
+float fn_00419d90(void) {
+    void* t0;
+    t0 = stub_00415bb4();
+    if ((int)(t0) != (int)(0)) {
+        return (float)((float)(int)(FIELD(u8, t0, 6)) / 100.0f);
+    }
+    return (float)(1.0f);
+}
+
+float fn_00419de8(void) {
+    void* t0;
+    t0 = stub_00415bb4();
+    if ((int)(t0) != (int)(0)) {
+        return (float)((float)(int)(FIELD(u8, t0, 3)) / 100.0f);
+    }
+    return (float)(1.0f);
+}
+
+float fn_00419e40(void) {
+    void* t0;
+    t0 = stub_00415bb4();
+    if ((int)(t0) != (int)(0)) {
+        return (float)((float)(int)(FIELD(u8, t0, 2)) / 100.0f);
+    }
+    return (float)(1.0f);
+}
+
+float fn_00419e98(void) {
+    void* t0;
+    t0 = stub_00415bb4();
+    if ((int)(t0) != (int)(0)) {
+        return (float)((float)(int)(FIELD(u8, t0, 1)) / 100.0f);
+    }
+    return (float)(1.0f);
 }
 
 extern char g_0041af7c_0[];

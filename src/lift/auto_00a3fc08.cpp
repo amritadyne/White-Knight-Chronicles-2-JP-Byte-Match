@@ -33,7 +33,7 @@ struct unk_00a400d0_a0 {
 };
 u32 fn_00a400d0(unk_00a400d0_a0* a0, int a1) {
     int v0;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         a0->f_0 = (u8)(a1);
         v0 = (int)(0);
     } else {
@@ -47,7 +47,7 @@ struct unk_00a40114_a0 {
 };
 u32 fn_00a40114(unk_00a40114_a0* a0, int a1) {
     int v0;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         a0->f_0 = (u8)(a1);
         v0 = (int)(0);
     } else {

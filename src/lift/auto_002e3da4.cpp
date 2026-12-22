@@ -57,6 +57,7 @@ static void __attribute__((noinline)) stub_002f0b64(void* p0, int p1, int p2, in
 static void __attribute__((noinline)) stub_002f0cc8(void* p0, int p1, int p2, int p3, int p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
 int fn_003205dc(void*);
 int fn_003240e0(void*);
+int fn_0049d298(void*, float, float, float, float);
 void fn_00509a2c(u32, int);
 int fn_00509ef8(void*, int);
 int fn_00bc3920(u32, int, int);
@@ -1128,6 +1129,22 @@ void* fn_002e9830(void) {
         v0 = (int)(0);
     }
     return (void*)(v0);
+}
+
+struct unk_002e9998_a1 {
+    char pad_0[48];
+    u32 f_30;
+};
+int fn_002e9998(int a0, unk_002e9998_a1* a1, vector float q0) {
+    int t0;
+    if ((int)(a1) != (int)(0)) {
+        if ((int)(((u32)(a1->f_30) >> 21) & 0x1) != (int)(0)) {
+            return (int)(0);
+        }
+        t0 = fn_0049d298((void*)(a1), (float)(vec_extract(q0, 0)), (float)(vec_extract(q0, 1)), (float)(vec_extract(q0, 2)), (float)(0.0f));
+        return (int)((int)((u32)(t0) & 0xff));
+    }
+    return (int)(0);
 }
 
 struct unk_002ea57c_gm23bc;

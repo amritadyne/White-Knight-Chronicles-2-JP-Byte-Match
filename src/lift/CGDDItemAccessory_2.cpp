@@ -10,7 +10,7 @@ static int __attribute__((noinline)) stub_003e88f0(int p0, int p1, int p2, int p
 static int __attribute__((noinline)) stub_003e895c(int p0, int p1, int p2, int p3, int p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
 static void* __attribute__((noinline)) stub_003ea758_2(int p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static void* __attribute__((noinline)) stub_003ea758(void* p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
-static void __attribute__((noinline)) stub_003eaf54(int p0, int p1, int p2, int p3, int p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
+static int __attribute__((noinline)) stub_003eaf54(int p0, int p1, int p2, int p3, int p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
 static int __attribute__((noinline)) stub_003eb6a4(int p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 
 int fn_003e8920(int a0, int a1, u32 a2, int a3) {

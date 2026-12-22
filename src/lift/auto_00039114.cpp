@@ -120,7 +120,7 @@ struct unk_00039ae8_a0 {
 };
 int fn_00039ae8(unk_00039ae8_a0* a0) {
     int v0;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         v0 = (int)(a0->f_4);
     } else {
         v0 = (int)(0);

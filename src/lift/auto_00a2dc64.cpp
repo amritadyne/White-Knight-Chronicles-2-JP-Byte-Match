@@ -26,7 +26,7 @@ struct unk_00a2e4b0_a1 {
     u32 f_404;
 };
 u32 fn_00a2e4b0(unk_00a2e4b0_a0* a0, unk_00a2e4b0_a1* a1) {
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         a0->f_0 = (u32)(256);
         if ((int)(a1) != (int)(0)) {
             a0->f_0 = (u32)(a1->f_404);

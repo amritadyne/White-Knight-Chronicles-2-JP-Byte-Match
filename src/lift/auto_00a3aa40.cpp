@@ -11,7 +11,7 @@ struct unk_00a3c0e0_a0 {
 };
 u32 fn_00a3c0e0(unk_00a3c0e0_a0* a0, int a1) {
     int v0;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         a0->f_18 = (u32)(a1);
         v0 = (int)(0);
     } else {

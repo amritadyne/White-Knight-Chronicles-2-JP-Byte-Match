@@ -29,7 +29,7 @@ extern char g_00ada0fc_14[];
 extern char g_00ada0fc_15[];
 void* fn_00ada0fc(int a0, int a1) {
     int v0;
-    switch (a1) {
+    switch ((a1)) {
     case 14:
         v0 = (int)(g_00ada0fc_1);
         break;

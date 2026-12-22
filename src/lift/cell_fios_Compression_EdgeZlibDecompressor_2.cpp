@@ -9,6 +9,16 @@ void* fn_010565a4(u32, u32, void*, int);
 void* fn_010565b4(int);
 void* fn_010565c4(void);
 
+#include "wkc2_ppu.h"
+struct unk_00bd40f4_a1 {
+    char pad_0[40];
+    u32 f_28;
+};
+int fn_00bd40f4(int a0, unk_00bd40f4_a1* a1) {
+    __lwsync();
+    return (int)((int)((u32)(__builtin_abs((int)(a1->f_28)) + -1) >> 31));
+}
+
 struct unk_00bd4170_a0 {
     char pad_0[128];
     u8 f_80;

@@ -12,7 +12,7 @@ static void* __attribute__((noinline)) stub_000383e8(void* p0, void* p1) { void*
 
 void* fn_00038268(void* a0) {
     int v0;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         v0 = (int)(a0);
     } else {
         v0 = (int)(0);

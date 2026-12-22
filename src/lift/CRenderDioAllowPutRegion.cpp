@@ -47,6 +47,20 @@ void* fn_0093cc18(int a0) {
     return (void*)(t0);
 }
 
+struct unk_0093da80_gm4938;
+struct unk_0093da80_gm4938_0;
+struct unk_0093da80_gm4938_0_68;
+struct unk_0093da80_gm4938 {
+    unk_0093da80_gm4938_0* f_0;
+};
+struct unk_0093da80_gm4938_0 {
+    char pad_0[104];
+    unk_0093da80_gm4938_0_68* f_68;
+};
+struct unk_0093da80_gm4938_0_68 {
+    char pad_0[40];
+    u32 f_28;
+};
 struct unk_0093da80_a0 {
     char pad_0[8];
     u32 f_8;
@@ -63,14 +77,14 @@ struct unk_0093da80_vc0 {
     virtual void vf6();
     virtual void* vf7(void);
 };
-extern char g_0093da80_0[];
+extern unk_0093da80_gm4938 g_0093da80_0;
 void fn_0093da80(unk_0093da80_a0* a0) {
     void* t0;
     if ((int)(a0->f_709c) != (int)(0)) {
         if ((int)(a0->f_8) == (int)(0)) {
             return;
         }
-        t0 = ((unk_0093da80_vc0*)(FIELD(u32, FIELD(u32, FIELD(u32, g_0093da80_0, 0), 104), 40)))->vf7();
+        t0 = ((unk_0093da80_vc0*)((&g_0093da80_0)->f_0->f_68->f_28))->vf7();
         stub_0093d900((void*)(a0), (void*)(t0));
         fn_00bcc180((void*)(a0));
         return;

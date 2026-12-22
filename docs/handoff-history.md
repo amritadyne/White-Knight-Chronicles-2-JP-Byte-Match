@@ -16,6 +16,64 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern (game code, 2026-12-22, from 29,038):** beam search, and a lifter
+  that follows more shapes.
+  - **`tools/beam.py` + `tools/forms.py` (+565 on the first pass up to 128
+    bytes).** Single source forms chained by an instruction-sequence
+    distance. Small functions scored low because a fuzzy % compares word by
+    word: one inserted instruction ruins it. Most needed two or three forms
+    at once, which `permute.py` never combined.
+  - **Lifter (+100 without any search).** Loops whose first test is peeled,
+    paths relaid without `goto`, 64-bit logic and divisions, `subfe`/`adde`
+    truth values, indexed vector loads, AltiVec compares, shifts and
+    conversions, vectors passed to calls, paths without a return value
+    (fall off the end, fn_004017fc), `long long` for mixed 32/64-bit
+    results (fn_003e2a70), int or float call results told apart by what the
+    caller reads next (`result_read`), a float before an int argument
+    (fn_00bc36f0(float, int)).
+  - **A file that does not compile used to lose every function in it** when
+    the error was in a stub or a compiler crash: `blamed()` in lift.py now
+    finds the function by line number (000c005c, 00279738, 00280360 and
+    00badac4 were lost that way).
+  - **GCC crash `compare_values, tree-vrp.c:415`:** a pointer plus an offset
+    compared with a constant. Write the sum with `(int)p + n`; a loop
+    counter must not be cast to `char*`.
+  - **Vector library idioms:** an element is read with `vec_extract(v, n)`
+    (`stvewx` + `lfsx`, fn_0001b2c0); a float in all four elements is
+    `(vector float){x, x, x, x}` in an inline function (`vsplat` in
+    wkc2_ppu.h): `lvlx` from the TOC for a constant, `stfs; lvewx; vspltw` for a
+    variable. Each vector operation in a variable of its own, in the
+    original's order, matches far more often than one nested expression
+    (`relifts`: vec_vars; fn_0015bba0, fn_00b567b0). `vsldoi v,v,v,0` is
+    `vec_sld(v, v, 0)` (fn_004105f8).
+  - **RSX command writers (libgcm inline functions, 180 functions):**
+    `if (c->cur + n > c->end) { if (c->cb(c, n) != 0) return; }` then
+    `p = c->cur; p[0] = ..; c->cur = p + n;` (form `gcm_reserve`). The
+    values are read before the reserve. Left: those that pack bits
+    (fn_00b82818, distance 8), and commands inside functions that return a
+    value (fn_00b48770, fn_00b55e88: the command has to be an inline
+    function).
+  - **`include/wkc2.h` must not change.** Any declaration added there shifts
+    GCC's internal numbering and breaks matches in unrelated files (0001c894
+    0023a748 0067b5a8 0097e664 00a48694 were lost that way). Helpers that
+    need the PPU intrinsics live in `include/wkc2_ppu.h`, included only by
+    the files that use them.
+  - **Lifter, second round (2,916 functions below 0xbd0000 lift now that did
+    not):** jumps out of loops as `goto` (`GOTOS`), blocks several paths
+    share lifted once (`SHARE`), both only when the plain and relaid lifts
+    fail (0096176c is lost otherwise); frames over 32 KB; lwarx/stwcx, sync,
+    fsel, fsqrts, stwbrx intrinsics; recursion; one vtable slot called with
+    two signatures.
+  - **Helper names per function:** two functions installed in one file that
+    both bring `gcm_ctx` or `wkc2_bfi_*` do not compile together, and the
+    prune loop never settles; `beam.py` now renames them on installing.
+  - Other forms: a `for` loop with its first test peeled over a record
+    pointer (`guard_loops` + `record_walks`, fn_0001416c), a constant table
+    copied to the stack (`local_tables`, fn_005cd418), byte indices computed
+    first (`early_temps`, fn_0039895c).
+  - **Not solved:** fn_00a68978 (33 copies, 140), fn_00291148 (a `clrldi` on the return
+    path, 19), fn_00571440 (78), fn_0017e438 (vector register choice, 50),
+    fn_00271f64 and fn_00267084 (order of vector clears, 138 and 169).
 - **Briar (Havok, 2026-12-22, from 29,038):** real C++ for groups of
   identical functions.
   - **Reflection files (tools/hkrefl.py, src/hkrefl/, +69).** A file's

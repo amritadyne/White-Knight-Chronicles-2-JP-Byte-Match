@@ -13,7 +13,7 @@ struct unk_00bddcbc_a0 {
     u32 f_24;
 };
 void fn_00bddcbc(unk_00bddcbc_a0* a0) {
-    stub_000b96e8((u16)((u16)a0->f_24), (u16)((u16)((int)(a0->f_4) - (int)(a0->f_24))));
+    stub_000b96e8((u16)((u16)(u32)(a0)->f_24), (u16)((u16)((int)(a0->f_4) - (int)(a0->f_24))));
 }
 
 }

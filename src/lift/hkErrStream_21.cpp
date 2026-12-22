@@ -4,7 +4,6 @@
 
 extern "C" {
 
-void fn_00ed2b78(void*, int, int, int);
 void fn_00ed48e8(void*, int, int, int);
 void fn_00ed57b8(void*, int, int, int, int, int);
 void fn_00ef2bdc(void*);
@@ -31,11 +30,6 @@ void fn_00ec8b00(void* a0, void* a1, void* a2) {
     fn_00ef2bdc((void*)((&l)));
     fn_00ef4040((void*)((&l)), (void*)(a0), (void*)(a1), (void*)(a2));
     fn_00ef2c0c((void*)((&l)));
-}
-
-void fn_00ec8b80(int a0, int a1, int a2) {
-    char l[112] __attribute__((aligned(8)));
-    fn_00ed2b78((void*)((&l)), (int)(a0), (int)(a1), (int)(a2));
 }
 
 void fn_00ec8c78(int a0, int a1, int a2, int a3, int a4) {

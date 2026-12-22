@@ -11,6 +11,25 @@ static int __attribute__((noinline)) stub_00609ad8(void* p0) { int r; __asm__ vo
 void* fn_00bc7b00(u32, int);
 void fn_00bc7cd0(void*, void*, u8, void*, void*, void*);
 
+struct unk_00609ad8_g2934;
+struct unk_00609ad8_g2934_0;
+struct unk_00609ad8_g2934_0_6c;
+struct unk_00609ad8_g2934_0_6c_8;
+struct unk_00609ad8_g2934 {
+    unk_00609ad8_g2934_0* f_0;
+};
+struct unk_00609ad8_g2934_0 {
+    char pad_0[108];
+    unk_00609ad8_g2934_0_6c* f_6c;
+};
+struct unk_00609ad8_g2934_0_6c {
+    char pad_0[8];
+    unk_00609ad8_g2934_0_6c_8* f_8;
+};
+struct unk_00609ad8_g2934_0_6c_8 {
+    char pad_0[272];
+    u32 f_110;
+};
 struct unk_00609ad8_a0 {
     char pad_0[42];
     u16 f_2a;
@@ -31,23 +50,23 @@ struct unk_00609ad8_vc0 {
     virtual void vf6();
     virtual void* vf7(int);
 };
-extern char g_00609ad8_0[];
+extern unk_00609ad8_g2934 g_00609ad8_0;
 void* fn_00609ad8(unk_00609ad8_a0* a0) {
     void* t0;
     void* t1;
     void* t2;
     void* t3;
     u32 v0;
-    if ((int)(FIELD(u32, FIELD(u32, g_00609ad8_0, 0), 108)) == (int)(0)) {
+    if ((int)((&g_00609ad8_0)->f_0->f_6c) == (int)(0)) {
         return (void*)(0);
     }
-    if ((int)(FIELD(u32, FIELD(u32, FIELD(u32, g_00609ad8_0, 0), 108), 8)) == (int)(0)) {
+    if ((int)((&g_00609ad8_0)->f_0->f_6c->f_8) == (int)(0)) {
         return (void*)(0);
     }
-    if ((int)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_00609ad8_0, 0), 108), 8), 272)) == (int)(0)) {
+    if ((int)((&g_00609ad8_0)->f_0->f_6c->f_8->f_110) == (int)(0)) {
         return (void*)(0);
     }
-    v0 = (u32)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_00609ad8_0, 0), 108), 8), 272));
+    v0 = (u32)((&g_00609ad8_0)->f_0->f_6c->f_8->f_110);
     t0 = fn_00bc7b00((u32)(a0->f_4d4), (int)(0));
     if ((int)(t0) == (int)(0)) {
         return (void*)(0);

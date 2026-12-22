@@ -24,16 +24,16 @@ extern unk_00216118_gm48c0 g_00216118_0;
 int fn_00216118(void* a0, int a1) {
     int t0;
     unk_00216118_gm48c0_1fc* v0;
-    int v3;
+    int v2;
     if ((int)(a1) > (int)(0)) {
         v0 = (unk_00216118_gm48c0_1fc*)((&g_00216118_0)->f_1fc);
         t0 = fn_00041b4c((void*)(a0));
         v0->f_d4 = (u32)((u32)((((u32)((((u32)(v0->f_d4) << 30) | ((u32)(v0->f_d4) >> 2)) & 0x7fffffff) << 2) | ((u32)((((u32)(v0->f_d4) << 30) | ((u32)(v0->f_d4) >> 2)) & 0x7fffffff) >> 30)) & 0xffffffff) | (u32)(((u32)(-__builtin_abs((int)(t0))) >> 30) & 0x2));
-        v3 = (int)(1);
+        v2 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v2);
 }
 
 struct unk_00216188_gm48c0;
@@ -112,16 +112,16 @@ extern unk_002165fc_gm48c0 g_002165fc_0;
 int fn_002165fc(void* a0, int a1) {
     int t0;
     unk_002165fc_gm48c0_1fc* v0;
-    int v3;
+    int v2;
     if ((int)(a1) > (int)(0)) {
         v0 = (unk_002165fc_gm48c0_1fc*)((&g_002165fc_0)->f_1fc);
         t0 = fn_00041b4c((void*)(a0));
         v0->f_d4 = (u32)((u32)((((u32)((((u32)(v0->f_d4) << 20) | ((u32)(v0->f_d4) >> 12)) & 0x7fffffff) << 12) | ((u32)((((u32)(v0->f_d4) << 20) | ((u32)(v0->f_d4) >> 12)) & 0x7fffffff) >> 20)) & 0xffffffff) | (u32)(((u32)(-__builtin_abs((int)(t0))) >> 20) & 0x800));
-        v3 = (int)(1);
+        v2 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v2);
 }
 
 struct unk_0021666c_gm48c0;
@@ -175,16 +175,16 @@ extern unk_00216740_gm48c0 g_00216740_0;
 int fn_00216740(void* a0, int a1) {
     int t0;
     unk_00216740_gm48c0_1fc* v0;
-    int v3;
+    int v2;
     if ((int)(a1) > (int)(0)) {
         v0 = (unk_00216740_gm48c0_1fc*)((&g_00216740_0)->f_1fc);
         t0 = fn_00041b4c((void*)(a0));
         v0->f_d4 = (u32)((u32)((((u32)((((u32)(v0->f_d4) << 10) | ((u32)(v0->f_d4) >> 22)) & 0x7fffffff) << 22) | ((u32)((((u32)(v0->f_d4) << 10) | ((u32)(v0->f_d4) >> 22)) & 0x7fffffff) >> 10)) & 0xffffffff) | (u32)(((u32)(-__builtin_abs((int)(t0))) >> 10) & 0x200000));
-        v3 = (int)(1);
+        v2 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v2);
 }
 
 struct unk_002167b0_gm48c0;

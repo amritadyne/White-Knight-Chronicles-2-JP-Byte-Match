@@ -48,7 +48,7 @@ struct unk_003186cc_a2 {
     u8 f_0;
 };
 u32 fn_003186cc(unk_003186cc_a0* a0, unk_003186cc_a1* a1, unk_003186cc_a2* a2) {
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         a1->f_0 = (u32)(0);
     }
     if ((int)(a2) != (int)(0)) {

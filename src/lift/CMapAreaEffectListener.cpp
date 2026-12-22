@@ -21,7 +21,7 @@ struct unk_002de564_a5 {
     u16 f_0;
 };
 void fn_002de564(void* a0, unk_002de564_a1* a1, unk_002de564_a2* a2, unk_002de564_a3* a3, unk_002de564_a4* a4, unk_002de564_a5* a5) {
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         a1->f_0 = FIELD(float, a0, 0);
     }
     if ((int)(a2) != (int)(0)) {

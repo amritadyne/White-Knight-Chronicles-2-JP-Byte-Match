@@ -39,4 +39,40 @@ void fn_00683158(int a0, int a1, int a2, int a3) {
     stub_00682d20((int)(a0), (int)(a1), (int)(a2), (int)(1), (int)(a3));
 }
 
+struct unk_00683cf8_a0_c4;
+struct unk_00683cf8_a0_24;
+struct unk_00683cf8_a0_c4 {
+    u32 f_0;
+};
+struct unk_00683cf8_a0_24 {
+    char pad_0[6680];
+    u8 f_1a18;
+};
+struct unk_00683cf8_a0 {
+    char pad_0[36];
+    unk_00683cf8_a0_24* f_24;
+    char pad_28[2];
+    u16 f_2a;
+    char pad_2c[148];
+    u32 f_c0;
+    unk_00683cf8_a0_c4* f_c4;
+    char pad_c8[36];
+    u16 f_ec;
+};
+void fn_00683cf8(unk_00683cf8_a0* a0) {
+    int v0;
+    unk_00683cf8_a0_24* v7;
+    if ((int)((int)(short)(a0->f_ec)) <= (int)(0)) {
+        return;
+    }
+    for (v0 = 0; v0 < (int)((int)(short)(a0->f_ec)); v0++) {
+        if ((int)(FIELD(u32, (char*)a0->f_c4 + (int)((u32)((int)(v0) * 1) << 2), 0)) == (int)(a0->f_c0)) {
+            a0->f_2a = (u16)((int)(v0) * 1);
+            v7 = (unk_00683cf8_a0_24*)(a0->f_24);
+            v7->f_1a18 = (u8)((int)(v0) * 1);
+            return;
+        }
+    }
+}
+
 }

@@ -8,7 +8,7 @@ static void* __attribute__((noinline)) stub_00956528(int p0, int p1) { void* r; 
 static void __attribute__((noinline)) stub_00956cb4(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 int fn_00bc8b80(int, void*, int);
 int fn_00bcc760(u32, u32, u32, int);
-int fn_00bcc770(u32);
+int fn_00bcc770(u32, int, int);
 
 extern char g_00957af8_0[];
 void fn_00957af8(int a0) {
@@ -70,9 +70,9 @@ struct unk_00957c68_gm4390_0_6c_8 {
     u32 f_114;
 };
 extern unk_00957c68_gm4390 g_00957c68_0;
-int fn_00957c68(void) {
+int fn_00957c68(int a0, int a1, int a2) {
     int t0;
-    t0 = fn_00bcc770((u32)((&g_00957c68_0)->f_0->f_6c->f_8->f_114));
+    t0 = fn_00bcc770((u32)((&g_00957c68_0)->f_0->f_6c->f_8->f_114), (int)(a1), (int)(a2));
     return (int)((int)((u32)(-__builtin_abs((int)(t0))) >> 31));
 }
 

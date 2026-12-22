@@ -12,6 +12,19 @@ static void* __attribute__((noinline)) stub_0097fec0(int p0) { void* r; __asm__ 
 static int __attribute__((noinline)) stub_0097ff54(int p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static int __attribute__((noinline)) stub_0097fff4(int p0, u32 p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 
+int fn_0097fa98(vector float q0, vector float q1) {
+    if (!(vec_all_gt((vector unsigned int)((vector float)vec_cmpeq(vec_splat(q0, 0), vec_splat(q1, 0))), (vector unsigned int)((vector float){0, 0, 0, 0})))) {
+        return (int)(0);
+    }
+    if (!vec_all_gt((vector unsigned int)((vector float)vec_cmpeq(vec_splat(q0, 1), vec_splat(q1, 1))), (vector unsigned int)((vector float){0, 0, 0, 0}))) {
+        return (int)(0);
+    }
+    if (!vec_all_gt((vector unsigned int)((vector float)vec_cmpeq(vec_splat(q0, 2), vec_splat(q1, 2))), (vector unsigned int)((vector float){0, 0, 0, 0}))) {
+        return (int)(0);
+    }
+    return (int)((vec_all_gt((vector unsigned int)((vector float)vec_cmpeq(vec_splat(q0, 3), vec_splat(q1, 3))), (vector unsigned int)((vector float){0, 0, 0, 0}))));
+}
+
 struct unk_0097fc54_a0 {
     char pad_0[24];
     u32 f_18;

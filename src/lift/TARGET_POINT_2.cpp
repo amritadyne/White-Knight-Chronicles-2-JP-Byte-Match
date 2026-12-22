@@ -16,7 +16,7 @@ struct unk_00310d60_a1 {
 };
 int fn_00310d60(void* a0, unk_00310d60_a1* a1) {
     int t0;
-    if (a1 == 0) {
+    if ((u32)(a1) == (u32)(0)) {
         return (int)(0);
     }
     t0 = stub_00310ab4((void*)(a0), (u16)(a1->f_4), (u32)(a1->f_0));

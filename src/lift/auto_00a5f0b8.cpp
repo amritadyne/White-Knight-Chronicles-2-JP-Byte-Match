@@ -12,7 +12,7 @@ struct unk_00a612f0_a0 {
     u32 f_10;
 };
 void* fn_00a612f0(unk_00a612f0_a0* a0, int a1) {
-    if (a0 == 0) {
+    if ((u32)(a0) == (u32)(0)) {
         return (void*)(0);
     }
     if ((u32)(a0->f_8) <= (u32)(a1)) {

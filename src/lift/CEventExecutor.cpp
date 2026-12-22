@@ -28,7 +28,7 @@ void fn_0003fab4(void*, u8);
 void fn_0003facc_2(float);
 void fn_0003facc(void*, float);
 void* fn_000e1ec8(void);
-int fn_000e2284(void*, int, float);
+float fn_000e2284(void*, int, float);
 int fn_000e2c40(void*);
 void fn_000e3324(void*);
 int fn_000e3750(void);
@@ -94,7 +94,7 @@ int fn_004e22cc(void) {
 
 int fn_004e266c(void) {
     void* t0;
-    int t1;
+    float t1;
     t0 = fn_000e1ec8();
     if ((int)(t0) != (int)(0)) {
         t1 = fn_000e2284((void*)(t0), (int)(0), (float)(0.0f));
@@ -104,7 +104,7 @@ int fn_004e266c(void) {
 
 int fn_004e26b0(void) {
     void* t0;
-    int t1;
+    float t1;
     t0 = fn_000e1ec8();
     if ((int)(t0) != (int)(0)) {
         t1 = fn_000e2284((void*)(t0), (int)(1), (float)(0.0f));

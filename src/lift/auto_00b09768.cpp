@@ -16,7 +16,7 @@ extern char g_00b0ae68_7[];
 extern char g_00b0ae68_8[];
 extern char g_00b0ae68_9[];
 void* fn_00b0ae68(int a0) {
-    switch (a0 + -6) {
+    switch ((a0 + -6)) {
     case 0:
         return (void*)(g_00b0ae68_1);
         break;

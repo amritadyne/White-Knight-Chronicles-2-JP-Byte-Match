@@ -9,7 +9,7 @@ void fn_0004fbe4(void*, u32, int, float, float, int);
 void fn_0004fe48_2(void*, u32, u32);
 void fn_0004fe48(void*, u32, int);
 int fn_0004fff4(void*, u32, u32);
-void fn_000501c4(void*, u32, u32, int, int, int);
+void fn_000501c4(void*, u32, u32, int, float, int, float);
 
 struct unk_00694828_a1 {
     char pad_0[404];
@@ -56,12 +56,12 @@ struct unk_0069615c_a1 {
     char pad_0[404];
     u32 f_194;
 };
-void fn_0069615c(unk_0069615c_a0* a0, unk_0069615c_a1* a1, int a2, float f0, int a4) {
+void fn_0069615c(unk_0069615c_a0* a0, unk_0069615c_a1* a1, int a2, float f0, int a4, float f1) {
     u32 v0;
     unk_0069615c_a0_a0_10c4* v1;
     v0 = (u32)(a1->f_194);
     v1 = (unk_0069615c_a0_a0_10c4*)(a0->f_a0->f_10c4);
-    fn_000501c4((void*)(a1), (u32)(v0), (u32)(a0->f_a0->f_10c4->f_3c), (int)(a2), (int)(a4), (int)(a4));
+    fn_000501c4((void*)(a1), (u32)(v0), (u32)(a0->f_a0->f_10c4->f_3c), (int)(a2), (float)(f0), (int)(a4), (float)(f1));
     v1->f_28 = (u32)((u32)(v1->f_28) | 0x4000000);
     fn_0004fe48_2((void*)(a1), (u32)(v0), (u32)(v1->f_3c));
     fn_0004fbe4_2((void*)(a1), (u32)(v0), (u32)(v1->f_3c), (float)(1.0f), (float)(f0 * 0.800000011920929f), (int)(a4));

@@ -76,7 +76,9 @@ struct unk_00e552f8_a5 {
     vec f_0;
 };
 void fn_00e552f8(unk_00e552f8_a0* a0, unk_00e552f8_a1* a1, int a2, int a3, int a4, unk_00e552f8_a5* a5) {
-    a5->f_0 = vec_add(a5->f_0, vec_sub(a0->f_20, vec_madd(a0->f_20, vec_splat(vec_add(vec_add(vec_madd(a0->f_20, a1->f_10, (vector float){0, 0, 0, 0}), vec_sld(vec_madd(a0->f_20, a1->f_10, (vector float){0, 0, 0, 0}), vec_madd(a0->f_20, a1->f_10, (vector float){0, 0, 0, 0}), 8)), vec_sld(vec_madd(a0->f_20, a1->f_10, (vector float){0, 0, 0, 0}), vec_madd(a0->f_20, a1->f_10, (vector float){0, 0, 0, 0}), 4)), 0), (vector float){0, 0, 0, 0})));
+    vector float v0;
+    v0 = vec_madd(a0->f_20, a1->f_10, (vector float){0, 0, 0, 0});
+    a5->f_0 = vec_add(a5->f_0, vec_sub(a0->f_20, vec_madd(a0->f_20, vec_splat(vec_add(vec_add(v0, vec_sld(v0, v0, 8)), vec_sld(v0, v0, 4)), 0), (vector float){0, 0, 0, 0})));
 }
 
 }

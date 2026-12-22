@@ -37,4 +37,27 @@ void fn_00d93104(int a0, unk_00d93104_a1* a1) {
     a1->f_0 = (vector float){0, 0, 0, 0};
 }
 
+struct unk_00d9336c_l;
+struct unk_00d9336c_l {
+    union { float v_float; vec v_vec; } f_0;
+};
+struct unk_00d9336c_a0 {
+    char pad_0[16];
+    float f_10;
+};
+struct unk_00d9336c_a1 {
+    char pad_0[48];
+    vec f_30;
+};
+struct unk_00d9336c_a3 {
+    vec f_0;
+    vec f_10;
+};
+void fn_00d9336c(unk_00d9336c_a0* a0, unk_00d9336c_a1* a1, float f0, unk_00d9336c_a3* a3) {
+    unk_00d9336c_l l;
+    l.f_0.v_float = a0->f_10 + f0;
+    a3->f_0 = vec_sub(a1->f_30, vec_splat(l.f_0.v_vec, 0));
+    a3->f_10 = vec_add(a1->f_30, vec_splat(l.f_0.v_vec, 0));
+}
+
 }

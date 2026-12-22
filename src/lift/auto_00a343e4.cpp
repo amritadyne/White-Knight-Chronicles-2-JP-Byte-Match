@@ -19,7 +19,7 @@ struct unk_00a34968_a0 {
 u32 fn_00a34968(unk_00a34968_a0* a0) {
     int t0;
     int t1;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         t0 = fn_00a3fc08((u32)(a0->f_0), (u32)(a0->f_8));
         if ((int)(t0) != (int)(0)) {
             return (u32)((u32)(20) & (u32)(23));
@@ -83,7 +83,7 @@ u32 fn_00a37668(unk_00a37668_a0* a0) {
     int t0;
     unk_00a37668_l l;
     int v0;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         t0 = fn_00a3e6e0((void*)((&l)));
         a0->f_8 = l.f_18;
         a0->f_c = l.f_1c;

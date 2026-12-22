@@ -83,10 +83,10 @@ pointer_params typed_results u32_objects u32_voids'''.split()
 
 
 def _install(found):
-    """P.install, with each function's helper (forms.volatile_counts) under a
-    name of its own: two in one file would clash."""
+    """P.install, with each function's helpers (wkc2_count_up, gcm_ctx ...)
+    under names of its own: two in one file would clash."""
     def own(a, x):
-        return x.replace('wkc2_count_up', f'count_up_{a:08x}')
+        return re.sub(r'\b(gcm_\w+|wkc2_(?!ppu\b)\w+)\b(?!\.h)', lambda m: f'{m.group(1)}_{a:08x}', x)
     P.install({a: (None, [own(a, d) for d in decls], own(a, code), calls)
                for a, (decls, code, calls) in sorted(found.items())})
 

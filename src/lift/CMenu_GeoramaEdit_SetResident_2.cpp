@@ -22,7 +22,7 @@ int fn_00918884(unk_00918884_a0* a0, unk_00918884_a1* a1) {
     u32 v0;
     int v2;
     int v14;
-    int v31;
+    int v30;
     if ((int)(a1) != (int)(0)) {
         v0 = (u32)(a1->f_194);
         if ((int)(a0->f_80) != (int)(0)) {
@@ -34,11 +34,11 @@ int fn_00918884(unk_00918884_a0* a0, unk_00918884_a1* a1) {
                 fn_00bc89e0((void*)(a1), (void*)(v0), (void*)((char*)a0->f_7c + (int)(v14) * 1));
             }
         }
-        v31 = (int)(1);
+        v30 = (int)(1);
     } else {
-        v31 = (int)(0);
+        v30 = (int)(0);
     }
-    return (int)(v31);
+    return (int)(v30);
 }
 
 struct unk_00918954_a0 {

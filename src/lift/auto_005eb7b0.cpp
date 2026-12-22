@@ -420,14 +420,14 @@ struct unk_005ebdd8_a1 {
 };
 int fn_005ebdd8(int a0, unk_005ebdd8_a1* a1) {
     int t0;
-    int v2;
+    int v1;
     if ((int)(a1) != (int)(0)) {
         t0 = a1->vf126((int)(3));
-        v2 = (int)((u32)(-(int)((u32)(t0) & (u32)(108))) >> 31);
+        v1 = (int)((u32)(-(int)((u32)(t0) & (u32)(108))) >> 31);
     } else {
-        v2 = (int)(1);
+        v1 = (int)(1);
     }
-    return (int)(v2);
+    return (int)(v1);
 }
 
 struct unk_005ebe40_g2344;

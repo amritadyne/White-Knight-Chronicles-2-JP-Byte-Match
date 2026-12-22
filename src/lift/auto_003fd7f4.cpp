@@ -8,6 +8,25 @@ void* fn_003a0ba8(void*, void*);
 static int __attribute__((noinline)) stub_003fa824(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 void* fn_00bc3e60(void*, void*, void*, int);
 
+struct unk_003fdfe4_gm1114;
+struct unk_003fdfe4_gm1114_0;
+struct unk_003fdfe4_gm1114_0_6c;
+struct unk_003fdfe4_gm1114_0_6c_8;
+struct unk_003fdfe4_gm1114 {
+    unk_003fdfe4_gm1114_0* f_0;
+};
+struct unk_003fdfe4_gm1114_0 {
+    char pad_0[108];
+    unk_003fdfe4_gm1114_0_6c* f_6c;
+};
+struct unk_003fdfe4_gm1114_0_6c {
+    char pad_0[8];
+    unk_003fdfe4_gm1114_0_6c_8* f_8;
+};
+struct unk_003fdfe4_gm1114_0_6c_8 {
+    char pad_0[268];
+    u32 f_10c;
+};
 struct unk_003fdfe4_vc0 {
     virtual void vf0();
     virtual void vf1();
@@ -18,7 +37,7 @@ struct unk_003fdfe4_vc0 {
     virtual void vf6();
     virtual void* vf7(int);
 };
-extern char g_003fdfe4_0[];
+extern unk_003fdfe4_gm1114 g_003fdfe4_0;
 extern char g_003fdfe4_1[];
 extern char g_003fdfe4_2[];
 void* fn_003fdfe4(void* a0, void* a1) {
@@ -26,10 +45,10 @@ void* fn_003fdfe4(void* a0, void* a1) {
     void* t1;
     int t2;
     void* t3;
-    if ((int)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_003fdfe4_0, 0), 108), 8), 268)) == (int)(0)) {
+    if ((int)((&g_003fdfe4_0)->f_0->f_6c->f_8->f_10c) == (int)(0)) {
         return (void*)(0);
     }
-    t0 = fn_003a0ba8((void*)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_003fdfe4_0, 0), 108), 8), 268)), (void*)(a1));
+    t0 = fn_003a0ba8((void*)((&g_003fdfe4_0)->f_0->f_6c->f_8->f_10c), (void*)(a1));
     if ((int)(t0) == (int)(0)) {
         return (void*)(0);
     }

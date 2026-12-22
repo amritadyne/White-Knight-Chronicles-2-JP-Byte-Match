@@ -11,6 +11,24 @@ void fn_01056bf4(int, void*);
 void fn_01056c04(int, void*);
 void fn_01056c14(int, void*);
 
+struct unk_00dfce28_a0 {
+    virtual void vf0();
+    virtual void vf1();
+    virtual void vf2();
+    virtual void vf3();
+    virtual void vf4();
+    virtual void vf5(float);
+};
+void fn_00dfce28(unk_00dfce28_a0* a0, float f0) {
+    float v0;
+    if (f0 != 0.0f) {
+        v0 = (float)(1.0f / f0);
+    } else {
+        v0 = (float)(0.0f);
+    }
+    a0->vf5((float)(v0));
+}
+
 struct unk_00dfcedc_a0 {
     char pad_0[80];
     u8 f_50;

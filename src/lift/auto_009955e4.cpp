@@ -87,6 +87,19 @@ int fn_00995ae4(void* a0) {
     return (int)(1);
 }
 
+int fn_00995b54(void* a0) {
+    void* t0;
+    float v0;
+    t0 = stub_009944d4();
+    if ((int)(FIELD(u32, (int)(FIELD(u32, t0, 4)) + (int)(FIELD(u32, t0, 24)), 4)) != (int)(0)) {
+        v0 = (float)(FIELD(float, FIELD(u32, (int)(FIELD(u32, t0, 4)) + (int)(FIELD(u32, t0, 24)), 4), 76));
+    } else {
+        v0 = (float)(0.0f);
+    }
+    fn_00bcd2c0((void*)(a0), (float)(v0));
+    return (int)(1);
+}
+
 int fn_00995bbc(void* a0) {
     void* t0;
     int v1;

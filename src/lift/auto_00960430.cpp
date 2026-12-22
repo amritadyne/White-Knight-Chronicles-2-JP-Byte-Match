@@ -49,6 +49,41 @@ int fn_00961760(unk_00961760_a0* a0, int a1) {
     return (int)(1);
 }
 
+int fn_0096176c(void* a0, int a1) {
+    u32 v1;
+    u32 v2;
+    void* v3;
+    if ((int)(FIELD(u32, a0, 0)) != (int)(0)) {
+        v1 = (u32)(FIELD(u32, a0, 0));
+        for (;;) {
+            if ((int)(FIELD(u32, v1, 40)) == (int)(a1)) {
+                v2 = (u32)(FIELD(u32, v1, 4));
+                if ((int)(FIELD(u32, v1, 0)) != (int)(0)) {
+                    v3 = (void*)(FIELD(u32, v1, 0));
+                    FIELD(u32, v3, 4) = (u32)(v2);
+                    if ((int)(v2) != (int)(0)) {
+                        FIELD(void*, v2, 0) = (void*)(v3);
+                        return (int)(1);
+                    }
+                    return (int)(1);
+                } else {
+                    FIELD(void*, a0, 0) = (void*)(v2);
+                    if ((int)(v2) != (int)(0)) {
+                        FIELD(void*, v2, 0) = (void*)(FIELD(u32, v1, 0));
+                        return (int)(1);
+                    }
+                    return (int)(1);
+                }
+            }
+            v1 = (u32)(FIELD(u32, v1, 4));
+            if ((int)(v1) == (int)(0)) {
+                break;
+            }
+        }
+    }
+    return (int)(0);
+}
+
 struct unk_00961884_a0 {
     char pad_0[96];
     u32 f_60;

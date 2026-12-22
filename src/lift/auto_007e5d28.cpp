@@ -6,6 +6,25 @@ extern "C" {
 
 void* fn_003a1854(u32, u16);
 
+struct unk_007e6574_g7370;
+struct unk_007e6574_g7370_0;
+struct unk_007e6574_g7370_0_6c;
+struct unk_007e6574_g7370_0_6c_8;
+struct unk_007e6574_g7370 {
+    unk_007e6574_g7370_0* f_0;
+};
+struct unk_007e6574_g7370_0 {
+    char pad_0[108];
+    unk_007e6574_g7370_0_6c* f_6c;
+};
+struct unk_007e6574_g7370_0_6c {
+    char pad_0[8];
+    unk_007e6574_g7370_0_6c_8* f_8;
+};
+struct unk_007e6574_g7370_0_6c_8 {
+    char pad_0[268];
+    u32 f_10c;
+};
 struct unk_007e6574_vc0 {
     virtual void vf0();
     virtual void vf1();
@@ -328,14 +347,14 @@ struct unk_007e6574_vc0 {
     virtual void vf318();
     virtual void* vf319(void);
 };
-extern char g_007e6574_0[];
+extern unk_007e6574_g7370 g_007e6574_0;
 void* fn_007e6574(int a0, int a1) {
     void* t0;
     void* t1;
     if ((u32)(a1) > (u32)(2)) {
         return (void*)(0);
     }
-    t0 = fn_003a1854((u32)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_007e6574_0, 0), 108), 8), 268)), (u16)((u16)a1));
+    t0 = fn_003a1854((u32)((&g_007e6574_0)->f_0->f_6c->f_8->f_10c), (u16)((u16)a1));
     if ((int)(t0) == (int)(0)) {
         return (void*)(0);
     }
