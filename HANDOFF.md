@@ -25,6 +25,20 @@ tools.
 
 ## Current state
 
+- **28,836 match** (2026-12-22): Moss's hkpRotationalConstraintData,
+  hkpPointToPlaneConstraintData, hkpBvShape and
+  hkpConvexTransformShapeBase constructors (+8).
+  - Identity: hkMatrix3::setIdentity through `getColumn(i)`
+    (`(&m_col0)[i]`): zero all three columns, then set the diagonal.
+  - hkpSingleShapeContainer(s[, ref]) calls `addReference()`
+    (fn_00c91ca4); the header is build/try/hc/ssc_head.cpp.
+  - Not matched:
+    - hkpTransformShape(child, transform) 0xde7744: 67%, scheduling
+      only;
+    - hkpBoxShape 0xd8a830: 39%, the min of the extents;
+    - the hkpSpringDamperConstraintMotor ctors 0xe65eac/0xe65ef8:
+      79%/48%, store order;
+    - hkpCallbackConstraintMotor 0xe65b04: 50%.
 - **28,828 match** (2026-12-22): Moss's hkpBvTreeAgent, hkpPhantomAgent,
   hkpStiffSpringConstraintData and hkpPulleyConstraintData constructors
   (+8).
