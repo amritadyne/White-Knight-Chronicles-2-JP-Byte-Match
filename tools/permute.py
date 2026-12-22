@@ -2923,6 +2923,105 @@ def wide_mixed_params(code, calls, limit=4):
     return out[:limit]
 
 
+def wide_ptr_args(code, calls, limit=4):
+    """[(code, calls)] with an int callee parameter that some call passes a
+    pointer (`(int)(t2)`, t2 a void*) declared long long and those pointers
+    passed as u32: the original zero-extends the pointer (clrldi) and
+    passes its int arguments as they are (fn_003fcb74: stub(a0, a1) and
+    stub(a0, vf7()), `clrldi r4,r3,32` where ours has extsw). Each
+    parameter alone, then all."""
+    head, _, body = code.partition('\n')
+    ptrs = set(re.findall(r'\b\w+ ?\*+ ?(\w+)(?=[,;)=])', head + '\n' + '\n'.join(
+        l for l in body.split('\n') if re.match(r'^    [\w:]+ ?\*+ ?\w+;$', l))))
+    if not ptrs:
+        return []
+    names = {key: callee_name(key, local) for key, (_, _, local) in calls.items()}
+    found = []
+    for key, fname in names.items():
+        rtype, types, local = calls[key]
+        spans = _call_spans(body, fname)
+        for i, ty in enumerate(types):
+            if ty != 'int':
+                continue
+            if any(len(args) > i and re.fullmatch(r'\(int\)\((\w+)\)', args[i])
+                   and re.fullmatch(r'\(int\)\((\w+)\)', args[i]).group(1) in ptrs for _, _, args in spans):
+                found.append((key, i))
+    if not found:
+        return []
+    sets = [[x] for x in found] + ([found] if len(found) > 1 else [])
+    out = []
+    for sel in sets:
+        new, text = dict(calls), body
+        for key, i in sel:
+            fname = names[key]
+            for st, en, args in reversed(_call_spans(text, fname)):
+                if len(args) <= i:
+                    continue
+                pm = re.fullmatch(r'\(int\)\((\w+)\)', args[i])
+                if pm and pm.group(1) in ptrs:
+                    a2 = list(args)
+                    a2[i] = f'(u32)({pm.group(1)})'
+                    text = text[:st] + f'{fname}({", ".join(a2)})' + text[en:]
+            rtype, types, local = new[key]
+            t2 = list(types)
+            t2[i] = 'long long'
+            new[key] = (rtype, tuple(t2) if isinstance(types, tuple) else t2, local)
+        out.append((head + '\n' + text, new))
+    return out[:limit]
+
+
+_GUARD_INC = re.compile(r'^(    )\(&(g_[0-9a-f]{8}_\d+)\)->f_0 = \(u64\)\(\(&\2\)->f_0 \+ 1\);$')
+
+
+def static_guards(code):
+    """(code, guards) with the lift's chain of template static member
+    guards in a static initializer (`G = G + 1; if (G != 1) { rest }
+    init; rest` at the top level, the rest copied) written as the source's
+    `if (++G == 1) { init }` blocks, or None (fn_00b84e20). guards: the
+    guard globals and the globals their blocks set."""
+    lines = code.split('\n')
+    starts = [i for i, l in enumerate(lines) if _GUARD_INC.match(l)]
+    if not starts:
+        return None
+    out, i, names = lines[:starts[0]], starts[0], set()
+    while i < len(lines):
+        m = _GUARD_INC.match(lines[i])
+        if not m:
+            if lines[i].strip() == 'return;' and i + 1 < len(lines) and lines[i + 1] == '}':
+                i += 1
+                continue
+            out.append(lines[i])
+            i += 1
+            continue
+        g = m.group(2)
+        if i + 1 >= len(lines) or lines[i + 1] != f'    if ((&{g})->f_0 != 1) {{':
+            return None
+        j = i + 2
+        depth = 1
+        while j < len(lines) and depth:
+            depth += lines[j].count('{') - lines[j].count('}')
+            j += 1
+        # lines[j-1] closes the if; the guarded statements follow, to the
+        # next guard or the end of the function
+        k = j
+        while k < len(lines) and not _GUARD_INC.match(lines[k]) and lines[k] != '}':
+            k += 1
+        body = [l for l in lines[j:k] if l.strip() != 'return;']
+        if not body or any(not l.startswith('    ') or l.startswith('     ') for l in body):
+            return None
+        names.add(g)
+        names |= set(re.findall(r'\bg_[0-9a-f]{8}_\d+\b', ' '.join(body)))
+        out += [f'    if (++(&{g})->f_0 == 1) {{'] + ['    ' + l for l in body] + ['    }']
+        i = k
+    return '\n'.join(out), names
+
+
+def defined_except(decls, names):
+    """defined_globals, but the globals in names stay extern."""
+    return [d if any(re.search(rf'\b{n};$', d) for n in names) else
+            re.sub(r'^extern (?!char )(\S.*\bg_[0-9a-f]{8}_\d+;)$', r'\1', d) for d in decls]
+
+
 def all_typed_results(code, calls):
     """[(code, calls)]: lift.typed_results for every such callee at once
     (fn_002e4b94: two callees whose objects get virtual calls, each alone
@@ -5571,6 +5670,16 @@ def only_forms(decls, code, calls, address):
     if 'hoist_receivers' in ONLY:
         for v in hoist_receivers(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'void_flips' in ONLY:
+        void = voided(code)
+        if void:
+            forms += [(d, v, calls) for v in tail_flips(void) for d in (decls, defined_globals(decls))]
+        sg = static_guards(void or code)
+        if sg:
+            forms += [(d, v, calls) for v in [sg[0]] + tail_flips(sg[0]) for d in (decls, defined_except(decls, sg[1]))]
+    if 'wide_ptr_args' in ONLY:
+        for v, c in wide_ptr_args(code, calls):
+            forms += [(decls, x, c) for x in [v] + reorders(v)[:2]]
     if 'bitfield_inserts' in ONLY:
         for d, v in bitfield_inserts(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
@@ -5605,6 +5714,10 @@ def only_forms(decls, code, calls, address):
             # arguments as the original, then a reorder of the byte stores)
             for c2 in valued_voids(v, c):
                 forms += [(d2, x, c2) for x in [v] + reorders(v)[:8]]
+            # with null_stores (fn_0043d9a0: a bool member set, a global
+            # pointer cleared, then a reorder of the stores)
+            for v2 in null_stores(v):
+                forms += [(d2, x, c) for x in [v2] + reorders(v2)[:8]]
     if 'null_tests' in ONLY:
         for d2, v in null_tests(decls, code):
             forms += [(d2, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
@@ -5817,6 +5930,9 @@ def _forms(item):
         forms += [(d, v, calls)]
         # with the callees pure (fn_005ac690: stdu before the argument mr)
         forms += [(d, v, c) for c in pure_stubs(calls)]
+    # Pointers passed zero-extended to a long long parameter (wide_ptr_args).
+    for v, c in wide_ptr_args(code, calls):
+        forms += [(decls, v, c)]
     # Narrow callee parameters declared u32 (wide_narrow_args).
     for v, c in wide_narrow_args(code, calls):
         forms += [(decls, v, c)]
@@ -5831,6 +5947,8 @@ def _forms(item):
         forms += [(d2, x, c) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
         for c2 in valued_voids(v, c):
             forms += [(d2, x, c2) for x in [v] + reorders(v)[:4]]
+        for v2 in null_stores(v):
+            forms += [(d2, x, c) for x in [v2] + reorders(v2)[:4]]
     # Words tested against zero as pointers (null_tests).
     for d2, v in null_tests(decls, code):
         forms += [(d2, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
@@ -5956,6 +6074,16 @@ def _forms(item):
     if defined != decls:
         forms += [(defined, v, calls) for v in ([code] + merge_ors(code) + tail_flips(code)[-1:] if big
                                                 else [code] + tail_flips(code) + flips(code))]
+    # Void, the file's globals defined, early returns as if/else (fn_008b3c80:
+    # static initialization and destruction, `if (a0 == 1) { if (a1 !=
+    # 65535) return; ctors } else ...`; the lift returns the last call's r3).
+    void = voided(code)
+    if void and defined != decls and not big:
+        forms += [(defined, v, calls) for v in tail_flips(void)]
+    # with template static members' guards as `if (++G == 1)` (static_guards)
+    sg = static_guards(void or code) if not big else None
+    if sg:
+        forms += [(defined_except(decls, sg[1]), v, calls) for v in [sg[0]] + tail_flips(sg[0])]
     return address, calls, forms
 
 
