@@ -241,6 +241,20 @@ tools.
     bitfield_inserts also writes `x | M` / `x & ~M` (M contiguous) as the
     field set to all ones / 0: +1 on 77 more (fn_0043f394; fn_005ac690's
     lwzu goes, 88%, its prologue order stays).
+  - **`local_vtables` (permute.py, +14 of 17).** A local whose vtable is
+    stored at f_0 and a base's vtable stored again as the last statement
+    (the base destructor's store; the derived one is dead): a class with
+    an inline virtual destructor (`struct B { virtual ~B() {} virtual void
+    lv_k(); }; struct L : B { fields }; L l; l.f_4 = ...; f(&l);`), with
+    the callees declared `throw()` (lift.EXTERN_NOTHROW), as otherwise a
+    landing pad runs the destructor. Each split of fields between B and L
+    is tried, B's constant stores in its inline constructor (fn_00dae944:
+    `f_4 = 0` there). lv_k is an undefined key function: without it the
+    vtables and the destructors are emitted in the object (check.py warns
+    about symbols not in config/symbols.txt). A trailing `char pad_` array
+    in B moves the stores: B ends at its last field instead. These are the
+    hkp collectors passed to Havok queries (hkpCdBodyPairCollector,
+    hkpListAgent, hkpSymmetricAgentFlipCollector).
   - Havok-range delta group "lacks lwz, stw" (30, e.g. fn_00e4df30,
     fn_00e4df4c): two vtable stores at 0 through r3 (no clrldi) and one at
     8. fn_00e4df4c is multiple inheritance, `struct X : R, B` with R's
