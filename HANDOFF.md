@@ -25,6 +25,10 @@ tools.
 
 ## Current state
 
+- **28,811 match** (2026-12-22): main (28,796: Moss's bitset methods,
+  me* resource and Havok collector twins) merged with Lark's 28,785,
+  counted_records (+1) and Lark's newer forms run on the 133 Havok
+  near-misses at 60%+ (+2). Nothing lost.
 - **28,785 match** (2026-12-22): Lark's counted_loops (+5) and
   field_globals/field_nested (+7). Nothing lost.
 - **28,796 match** (2026-12-22): Moss's twins from a looser scan (+6):
