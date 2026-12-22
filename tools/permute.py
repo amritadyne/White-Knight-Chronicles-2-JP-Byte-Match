@@ -3171,6 +3171,37 @@ def null_stores(code):
         out += [apply([p]) for p in places]
     return out
 
+def null_tests(decls, code):
+    """[(decls, code)] with a u32 member tested against zero declared void*
+    and the test written on the pointer (p->f_X != 0): GCC predicts a
+    pointer non-null and lays the blocks out as the original (fn_00377b70:
+    the global's member, then the original's branch to the shared tail).
+    Its stores become void* stores. FIELD(u32, ...) tests as FIELD(void*,
+    ...) too. Each member alone (up to four), then all."""
+    base = r'(?:[^()]|\([^()]*\))*?'
+    test = re.compile(rf'\(int\)\(({base}(?:->|\.)(f_[0-9a-f]+))\) ([!=]=) \(int\)\(0\)')
+    fields = []
+    for m in test.finditer(code):
+        f = m.group(2)
+        if f not in fields and any(re.search(rf'^    u32 {f};$', d, re.M) for d in decls):
+            fields.append(f)
+    ftest = re.compile(r'\(int\)\((FIELD\()u32(, [^;]*?, -?\d+\))\) ([!=]=) \(int\)\(0\)')
+    out = []
+    for sub in [[f] for f in fields[:4]] + ([fields] if len(fields) > 1 else []):
+        d2, c2 = list(decls), code
+        for f in sub:
+            d2 = [re.sub(rf'^    u32 {f};$', f'    void* {f};', d, flags=re.M) for d in d2]
+            c2 = re.sub(rf'\(int\)\(({base}(?:->|\.){f})\) ([!=]=) \(int\)\(0\)', r'(\1) \2 0', c2)
+            c2 = re.sub(rf'((?:->|\.){f}) = \(u32\)\(', r'\1 = (void*)(', c2)
+        out.append((d2, c2))
+    fc = ftest.sub(r'(\1void*\2) \3 0', code)
+    if fc != code:
+        out.append((decls, fc))
+        if out[:-1]:
+            out.append((out[-2][0], ftest.sub(r'(\1void*\2) \3 0', out[-2][1])))
+    return out
+
+
 def bool_tests(decls, code):
     """[(decls, code)] with a u8 member that the function only tests
     against zero ((int)(p->f_X) == (int)(0), or !=) declared bool: GCC
@@ -5428,6 +5459,10 @@ def only_forms(decls, code, calls, address):
             # arguments as the original, then a reorder of the byte stores)
             for c2 in valued_voids(v, c):
                 forms += [(d2, x, c2) for x in [v] + reorders(v)[:8]]
+    if 'null_tests' in ONLY:
+        for d2, v in null_tests(decls, code):
+            forms += [(d2, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
+            forms += [(d2, v, c) for c in pure_stubs(calls) + valued_voids(v, calls)]
     if 'bool_tests' in ONLY:
         for d2, v in bool_tests(decls, code):
             forms += [(d2, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:2]]
@@ -5639,6 +5674,9 @@ def _forms(item):
         forms += [(d2, x, c) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
         for c2 in valued_voids(v, c):
             forms += [(d2, x, c2) for x in [v] + reorders(v)[:4]]
+    # Words tested against zero as pointers (null_tests).
+    for d2, v in null_tests(decls, code):
+        forms += [(d2, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
     # Bytes only tested against zero as bool members (bool_tests).
     for d2, v in bool_tests(decls, code):
         forms += [(d2, x, calls) for x in [v] + reorders(v)[:2]]
