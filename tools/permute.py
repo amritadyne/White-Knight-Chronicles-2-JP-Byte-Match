@@ -2253,6 +2253,83 @@ def hoist_receivers(code):
     return ['\n'.join([lines[0]] + body[:k] + decls + loads + text.split('\n') + [lines[-1]])]
 
 
+def stack_swaps(code):
+    """[code] with two pointer arguments a call passes on the stack (the
+    9th and later) swapped: the lift can mix up two constants stored to
+    the parameter area (fn_00d81b68: hkClass constructor fn_00c92cd0,
+    the 9th and 11th arguments). At most 6."""
+    lines = code.split('\n')
+    out = []
+    for i, l in enumerate(lines):
+        spans = _call_args(l)
+        if len(spans) < 10:
+            continue
+        args = [l[a:b] for a, b in spans]
+        ptrs = [k for k in range(8, len(args)) if args[k].strip().startswith('(void*)')]
+        for x, y in itertools.combinations(ptrs, 2):
+            new = list(args)
+            new[x], new[y] = args[y], args[x]
+            nl = l
+            for k in range(len(spans) - 1, -1, -1):
+                a, b = spans[k]
+                nl = nl[:a] + new[k] + nl[b:]
+            out.append('\n'.join(lines[:i] + [nl] + lines[i + 1:]))
+    return out[:6]
+
+
+PTR_TEST = re.compile(r'^(\s+)if \(\(int\)\((.+)\) (!=|==) \(int\)\(0\)\) \{$')
+
+
+def _sum_terms(x):
+    """(A, B, K) for x = `((int)(A) + (int)(B)) + K`, else None."""
+    m = re.fullmatch(r'(\(.+\)) \+ (-?\d+)', x)
+    if not m or _balanced(x, 0) != len(m.group(1)):
+        return None
+    inner = m.group(1)[1:-1]
+    if not inner.startswith('(int)('):
+        return None
+    end = _balanced(inner, 5)
+    if end is None or not inner[end:].startswith(' + (int)('):
+        return None
+    rest = inner[end + 3:]
+    if _balanced(rest, 5) != len(rest):
+        return None
+    return inner[6:end - 1], rest[6:-1], m.group(2)
+
+
+def ptr_hoists(code):
+    """[code] with a null test of an element address held in a char*
+    local: `if ((int)(((int)(A) + (int)(B)) + K) != (int)(0))`, the
+    address then passed on, is `char* pN = (char*)(B) + (int)(A) + K;
+    if (pN != 0)` with the uses of the address written pN (and with A
+    and B the other way round). As int arithmetic GCC folds the K into
+    the compare (`cmpwi rX,12`); the original tests the pointer itself
+    (fn_00bf4d04: the last of an array of 12-byte records)."""
+    lines = code.split('\n')
+    out = []
+    for i, l in enumerate(lines):
+        m = PTR_TEST.match(l)
+        if not m:
+            continue
+        x = m.group(2)
+        t = _sum_terms(x)
+        if not t:
+            continue
+        a, b, k = t
+        n = f'pp{i}'
+        if re.search(rf'\b{n}\b', code):
+            continue
+        tail = '\n'.join(lines[i + 1:])
+        if x not in tail:
+            continue
+        tail = tail.replace(f'(void*)({x})', f'(void*)({n})').replace(x, f'(int)({n})')
+        for base, idx in ((b, a), (a, b)):
+            head = lines[:i] + [f'{m.group(1)}char* {n} = (char*)({base}) + (int)({idx}) + {k};',
+                                f'{m.group(1)}if ({n} {m.group(3)} 0) {{']
+            out.append('\n'.join(head) + '\n' + tail)
+    return out[:4]
+
+
 def _call_args(line):
     """[(start, end)] of the top-level arguments of the first call in line."""
     m = CALL.search(line)
@@ -5920,6 +5997,12 @@ def only_forms(decls, code, calls, address):
     if 'default_params' in ONLY:
         for v in default_params(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
+    if 'stack_swaps' in ONLY:
+        for v in stack_swaps(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
+    if 'ptr_hoists' in ONLY:
+        for v in ptr_hoists(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
     if 'hoist_receivers' in ONLY:
         for v in hoist_receivers(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
@@ -6197,6 +6280,12 @@ def _forms(item):
         forms += [(d, v, calls)]
     # A parameter defaulted by a call (default_params).
     for v in default_params(code):
+        forms += [(decls, v, calls)]
+    # Pointer arguments on the stack the other way round (stack_swaps).
+    for v in stack_swaps(code):
+        forms += [(decls, v, calls)]
+    # Element addresses tested for null as pointers (ptr_hoists).
+    for v in ptr_hoists(code):
         forms += [(decls, v, calls)]
     # Objects of virtual calls read before the first call (hoist_receivers).
     for v in hoist_receivers(code):

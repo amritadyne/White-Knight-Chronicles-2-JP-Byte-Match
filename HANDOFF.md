@@ -30,6 +30,9 @@ tools.
 - **28,385 match** (2026-12-22): Lark's min_arity (+38). Nothing lost.
 - **28,347 match** (2026-12-22): Lark's void_flips with defined_objects
   (+6). Nothing lost.
+- **28,369 match** (2026-12-22): Moss's me* resource destructors (+12),
+  ptr_hoists (+11), stack_swaps (+3) and effect array release (+2)
+  merged with main's 28,341. Nothing lost.
 - **28,341 match** (2026-12-22): main (28,321: flag permute hits, full
   permute) merged with Lark's 28,333. Nothing lost.
 - **28,333 match** (2026-12-22): Lark's member_stores with runs of two
@@ -474,6 +477,58 @@ tools.
       `p->count--` (95.83%); what is left is one register (the
       decrement goes to r11, not back to r9). A file with both needs
       fn_00c1b200 first.
+    - **`ptr_hoists` (permute.py, +11).** `if ((int)(((int)(A) +
+      (int)(B)) + K) != (int)(0))` with the address then passed on is a
+      null test of a pointer: `char* pN = (char*)(B) + (int)(A) + K; if
+      (pN != 0)` and the uses written pN. As int arithmetic GCC folds K
+      into the compare (`cmpwi rX,12`). Both operand orders are tried.
+      71 near-misses have the shape, 56 of them below 0xbd0000 (Lark's
+      range: not run there; a restricted run on build/addrs_pt.txt
+      would measure them). Measured on the 15 Havok ones: 11 match
+      (smeResTexProjAnime_2 last-element calls).
+    - **`stack_swaps` (permute.py, +3).** Two pointer arguments a call
+      passes on the stack (9th and later) swapped: the lift mixes up two
+      constants stored to the parameter area (hkClass constructor
+      fn_00c92cd0 in fn_00d81b68, fn_00d88cec, fn_00d9e3f8). 24 near-
+      misses have such calls, all at or above 0xbd0000; 3 match.
+    - **Effect array release (src/game/CParticleEffectDrawManager_5_arr.cpp,
+      +2).** Cache the heap pointer and walk a local element pointer;
+      clear the array pointer before the count.
+    - **me* resource destructors (src/game/me*_res.cpp, +12: D2 and D0
+      of six units).** A pointer array member freed element by element
+      (keep `&data[i]` in a local: the original stores 0 through the
+      old address after the call reloads data), then two bases' vtable
+      stores, a buffer member, and an empty root whose inline destructor
+      calls fn_00b2e0b0 (an asm label on a destructor is ignored, so
+      call the C function); the D0 frees with a sized `operator
+      delete(void*, unsigned int)` on the root. The zeroing orders
+      decide it: data, cap, size in the array; ptr, size in the buffer.
+      D1 is mapped to the D2's address in config/symbols.txt.
+    - **Factory functions (8, fn_0102eda0 family, auto_0102b618 and
+      auto_010497f0): 98.81% / 96.43%.** `if (a0) { v = *a0; if (!v)
+      { p = fn_00bb3234(16); r = 0; if (p) r = new (p) D((u32)v); *a0 =
+      r; } } return 4;` with an inline base constructor (vtable,
+      f_4), a local 144-byte string object (fn_00bb247c/fn_00bb0f00) and
+      the two call results held in locals then stored f_c, f_8. Source
+      in docs/research/nearmiss_0102eda0.cpp (change the return value,
+      the two callees and the string global per function). Left: one
+      register in the landing pad (the original restores the base vtable
+      through the raw new pointer r29, ours through the clrldi copy
+      r28). Not fixed by: an empty grandparent with the out-of-line
+      destructor, a non-virtual or out-of-class inline base destructor,
+      a pointer member, a class operator new, flags.
+    - **hkOArchive array writers (fn_00ca1600 family: 4-byte elements
+      fn_00ca1600/00ca1428/00ca04a0; 8-byte fn_00ca11a8/00ca0678/
+      00ca0220).** Byte-swap through a 512-byte buffer; source in
+      docs/research/nearmiss_00ca1600.cpp. The last chunk's size is
+      `left % 512` computed once before the loop from the starting byte
+      count, and nbytes/count (512/128) are declared outside the loop and
+      overwritten only when `left < 512`. Everything matches but the swap
+      loop's induction variables: the original makes p0 from p3 (`addi
+      r9,r6,1` before `p3 += 4`), ours steps four pointers. (try.py
+      shows 29% because of the loop-alignment nop the original has;
+      check.py accepts that nop.) Tried: swap orders, index forms, an
+      unrolled inner loop, end pointers, u8, -fno-ivopts.
     - fn_00be2694 family (10 functions, 8%): ref-counted pair
       (key, Ref) put into a new 16-byte node. A C++ version (Ref with
       copy, assign and destructor; Node with operator new) gives 16%
