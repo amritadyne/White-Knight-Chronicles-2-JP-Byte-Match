@@ -201,3 +201,7 @@
 00d87398 ._ZN12hkpListShapeD2Ev
 00d87700 ._ZThn16_N12hkpListShapeD1Ev
 00d87608 ._ZThn16_N12hkpListShapeD0Ev
+00ddca30 ._ZN16hkpFastMeshShapeD1Ev
+00ddcb0c ._ZN16hkpFastMeshShapeD0Ev
+00ddca28 ._ZThn16_N16hkpFastMeshShapeD1Ev
+00ddcb04 ._ZThn16_N16hkpFastMeshShapeD0Ev
