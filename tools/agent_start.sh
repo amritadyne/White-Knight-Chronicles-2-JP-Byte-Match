@@ -23,6 +23,8 @@ fi
 if [ ! -f orig/EBOOT.elf ] || [ ! -d tools/ppu-gcc/bin ]; then
   sh tools/cloud_setup.sh || exit 1
 fi
+# Pushes to main run the GitHub build's check first (tools/hooks/pre-push).
+git config --get core.hooksPath > /dev/null || git config core.hooksPath tools/hooks
 mkdir -p build/start
 [ -f build/vtables.json ] || $PY tools/classes.py > /dev/null
 sh tools/research/unpruned.sh "$PY" > build/start/unpruned.txt 2>&1
