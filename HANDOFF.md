@@ -25,6 +25,18 @@ tools.
 
 ## Current state
 
+- **28,891 match** (2026-12-22): hkpNullCollisionFilter,
+  hkpGroupFilter and hkpCollisionFilterList finish functions (+3).
+  They use hkReferencedObject plus four filter interfaces at 8/12/16/20
+  (3/5/3/3 slots, with 6 primary dummies), and
+  `if (f.m_finishing) m_type = 1/2/3` at 32.
+  - **Pitfall:** a class with no virtual of its own emits its vtable,
+    destructors and thunks under its name. When that name is the real
+    class name, the copies override the real matched D0/D1, because
+    check.py keeps the last result per address. Give such a class an
+    out-of-line override as its key function, or a name of its own.
+  - Measure losses with `tools/research/matchset.py`, which reads the
+    last line per address, not with a grep of the MATCH lines.
 - **Moss's open leads (job 12, at 28,888).** The helpers are in
   tools/research (see README_hk.md).
   - Two-type shape finish functions stay at 61-75%, with only r0/r9
