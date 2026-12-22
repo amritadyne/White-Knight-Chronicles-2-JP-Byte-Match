@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**30,037 of 51,929 functions match** (13.15% of the code, 1,240 units
+**30,045 of 51,929 functions match** (13.17% of the code, 1,241 units
 complete), 2026-12-22. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
