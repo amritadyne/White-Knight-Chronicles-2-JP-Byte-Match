@@ -32,6 +32,9 @@ tools.
   Nothing lost.
 - **28,463 match** (2026-12-22): Lark's chain_switches (+47). Nothing
   lost.
+- **28,433 match** (2026-12-22): Moss's destructors with a conditional
+  body (+13: an auto unit, hkMemoryStreamReader, two Havok classes and
+  the stdio stream writer). Nothing lost.
 - **28,420 match** (2026-12-22): Moss's two float record writers and
   two hook calls (+4) merged with main's 28,416. Nothing lost.
 - **28,416 match** (2026-12-22): main (28,369: Moss's ptr_hoists,
@@ -541,6 +544,25 @@ tools.
       or `clrldi r3,...` before the call shows it); with the argument
       and `-O2 -fno-strict-aliasing` they match. Only these two such
       lifts exist above 0xbd0000.
+    - **Destructors with a conditional body (+5, src/game/*_dtor.cpp).**
+      The lift shows `vt = g0; if (c) { vt = g1; vt = g2; return; } call;
+      vt = g1; vt = g2;`: GCC copies the base destructors' vtable stores
+      into both paths. Written as C++: `Der::~Der() { if (c) call(); }`
+      with the callee declared `throw()` (no landing pad), above a chain
+      of bases whose root has the virtual destructor. The number of base
+      levels decides the stores: root <- empty <- Base(with dtor) <- Der
+      gives the root store through the zero-extended this (fn_00ca459c,
+      D1 fn_00ca4638, D0 fn_00ca46d4 freeing through the thread memory
+      with the u16 size at offset 4); root <- empty <- Der gives one base
+      store (fn_010290b4, D0 fn_01029170). Name the helper bases `stub_*`
+      so check.py skips their inline destructors. A deleting destructor
+      that frees through the thread memory: declare the `__thread`
+      variable `extern` and read the size as `FIELD(u16, p, 4)` (a cast
+      to the root class lets GCC move the load above the base vtable
+      stores). build/try/fr/dt3.py builds D2/D1/D0 over 6 hierarchies.
+      build/try/fr/dtgen.py
+      tries 8 hierarchies on one body. 19 such lifts above 0xbd0000
+      (build/addrs_dt.txt).
     - **Leads not solved:** fn_00c999c0 (allocator then vtable and two
       u16 stores; the original stores f_4 before the vtable through the
       unextended return register, no permutation of the three stores
