@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 11.593% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,323 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 11.598% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,334 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -11873,10 +11873,9 @@
 <g><title>smeResMaterialAnime_3: 0.00% matched, 0.00% fuzzy, 232 bytes</title>
 <rect x="625.66" y="534.03" width="1.04" height="5.97" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>smeResTexProjAnime_2: 0.64% matched, 0.64% fuzzy, 68,680 bytes</title>
+<g><title>smeResTexProjAnime_2: 2.05% matched, 2.05% fuzzy, 68,680 bytes</title>
 <rect x="626.70" y="482.53" width="32.10" height="57.47" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="626.70" y="539.63" width="32.10" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="626.70" y="539.63" width="32.10" height="0.37" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="626.70" y="538.82" width="32.10" height="1.18" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CNPCManager_CMyMQEx_4: 3.95% matched, 3.95% fuzzy, 23,488 bytes</title>
 <rect x="658.80" y="422.84" width="21.02" height="30.01" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

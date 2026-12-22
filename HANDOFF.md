@@ -392,6 +392,20 @@ tools.
       `p->count--` (95.83%); what is left is one register (the
       decrement goes to r11, not back to r9). A file with both needs
       fn_00c1b200 first.
+    - **`ptr_hoists` (permute.py, +11).** `if ((int)(((int)(A) +
+      (int)(B)) + K) != (int)(0))` with the address then passed on is a
+      null test of a pointer: `char* pN = (char*)(B) + (int)(A) + K; if
+      (pN != 0)` and the uses written pN. As int arithmetic GCC folds K
+      into the compare (`cmpwi rX,12`). Both operand orders are tried.
+      71 near-misses have the shape, 56 of them below 0xbd0000 (Lark's
+      range: not run there; a restricted run on build/addrs_pt.txt
+      would measure them). Measured on the 15 Havok ones: 11 match
+      (smeResTexProjAnime_2 last-element calls).
+    - Lead: three hkClass static initializers (fn_00d81b68, fn_00d88cec,
+      fn_00d9e3f8) match with the 9th and 11th arguments of fn_00c92cd0
+      swapped: the lifter mixes up two pointer constants passed on the
+      stack (build/try/bv/as.py tries every swap of void* stack
+      arguments; 3 of 24 such near-misses match).
     - **me* resource destructors (src/game/me*_res.cpp, +12: D2 and D0
       of six units).** A pointer array member freed element by element
       (keep `&data[i]` in a local: the original stores 0 through the
