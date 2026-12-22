@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **29,038 match** (2026-12-22): main (29,017: Moss's hkMemoryResource
+  functions) merged with Lark's 29,034. Nothing lost. Lark's last push.
 - **29,034 match** (2026-12-22): main (29,013: Moss's Havok
   constructors) merged with Lark's 28,982. Nothing lost. Lark's last
   commit (job 2 finished; leads in the lark-2 entry).
