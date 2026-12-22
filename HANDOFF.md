@@ -27,6 +27,21 @@ tools.
 
 - **28,785 match** (2026-12-22): Lark's counted_loops (+5) and
   field_globals/field_nested (+7). Nothing lost.
+- **28,796 match** (2026-12-22): Moss's twins from a looser scan (+6):
+  two me* resource-destructor pairs (vector at 0x14/0x18) and two
+  hkpFixedBuffer*Collector free-list D0s. The scan
+  (build/try/hc/twin2.py, output build/try/twins2.txt) masks every
+  D-form immediate as well as branches and the TOC, then compares
+  against matched functions. 27 of its 33 hits are below 0xbd0000 and
+  left for Lark: ten 308-byte twins of 0x42d50c (CMenu_GeoNet), and
+  0x43fb08/0x440a90, 0x76b540, 0x8828b4/0x889948, 0x2cd3e8/0x2cd460 and
+  others.
+- **28,790 match** (2026-12-22): Moss's 17 bitset `test`/`set` methods at
+  0x3deb84-0x3e21b4 (+17), game-side, plain -O2. They are a
+  std::bitset-style range check that throws `out_of_range` inline, with
+  the words in a struct reached through a member pointer. `set` with the
+  words at an offset needs an inline `put()` member on the word struct;
+  without it GCC folds the offset into the index.
 - **28,773 match** (2026-12-22, end of the night): main holds both
   sessions' work. Lark's last push (09:15) is merged in. Nothing from
   either side lost. Moss's night: 28,227 → 28,773 in Havok, Dinkumware STL
