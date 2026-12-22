@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **28,172 match** (2026-12-22): Lark's null_tests (+13) and
+  fn_00377b70 by hand (+1) merged with main's local_vtables (28,158).
+  Nothing lost.
 - **28,144 match** (2026-12-22): Lark's all_typed_results and
   valued_voids with reorders (+3) merged with Moss's bitfield constant
   bits (28,141). Nothing lost.
@@ -140,6 +143,23 @@ tools.
     two variables' assignments and declarations doesn't change it);
     fn_0003f364 (97%, `rlwinm 8,16,23` for `(short)(f_1 << 8 | f_2)`:
     ours masks 0xffffff00); fn_004a82d8 (registers all through).
+  - **`null_tests` (permute.py, +13).** A u32 member tested against zero
+    declared `void*` and the test written on the pointer (`p->f_X != 0`;
+    its stores become void* stores), and `FIELD(u32, ...)` tests as
+    `FIELD(void*, ...)`: GCC predicts a pointer non-null and lays the
+    blocks out as the original (fn_00457da4's family of 29 moves from 47%
+    to 62% with `void* f_10`; something else still places its `return 0`
+    block). Each member alone, then all; 80,050 variants on the game-code
+    near-misses. The same for pointer *variables* (`(int)(a1) != (int)(0)`
+    as `a1 != 0`, `null_var_tests`): 0 in 50,000 variants (half the run),
+    removed; the cast of a pointer variable doesn't change the prediction.
+  - **fn_00377b70 by hand (+1, src/game/auto_00373690.cpp):** one flag
+    for the two tail calls the lift wrote (`int f = 0; ... if (t0 &&
+    vf91()) f = 1; fn_0003b008(a0, f);`) and the global's member read as
+    a pointer. Its five siblings in the unit (fn_00373738, fn_00374304,
+    fn_003781ec, fn_00378c64, fn_00379c54: script callbacks that return
+    through fn_0003b008(a0, flag)) keep two calls in the original; not one
+    shape.
   - HANDOFF's lead fn_005b06e4 was already matched (src/perm, pure_stubs,
     cc7bef8); fn_0001f324 by Moss (moss-11).
   - Survey script (same-length near-misses below 0xbd0000 grouped by the
