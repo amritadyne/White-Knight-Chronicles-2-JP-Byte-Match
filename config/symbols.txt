@@ -196,3 +196,8 @@
 00e6d418 ._ZN15unk_00e6d3b8_a0D1Ev
 00e6d3b0 ._ZThn8_N15unk_00e6d3b8_a0D0Ev
 00e6d410 ._ZThn8_N15unk_00e6d3b8_a0D1Ev
+00d87708 ._ZN12hkpListShapeD1Ev
+00d87610 ._ZN12hkpListShapeD0Ev
+00d87398 ._ZN12hkpListShapeD2Ev
+00d87700 ._ZThn16_N12hkpListShapeD1Ev
+00d87608 ._ZThn16_N12hkpListShapeD0Ev

@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,747 match** (2026-12-22): Moss's hkpListShape destructors (+3).
 - **28,744 match** (2026-12-22): Moss's three more listener destructor pairs (+6).
 - **28,738 match** (2026-12-22): Moss's hkpEntityEntityBroadPhaseListener ctor and D1 (+2).
 - **28,736 match** (2026-12-22): Moss's hkpBroadPhaseBorderListener destructors (+2).
@@ -969,7 +970,11 @@ tools.
       0xbdcc38/0xbdcc98 and 0xbdd1b0/0xbdd210 with free 0xbc3c50 class
       21, game-side; 0xe6d3b8/0xe6d418). The scan for that D1 shape (28
       bytes, three TOC loads, stores at 0/8/0) is in build/try/lsn.txt;
-      a wider one for bigger interface classes is the next step. **Lead:** every Havok class with
+      a wider one for bigger interface classes is the next step.
+      hkpListShape D1/D2/D0 (+3) with the hkpMeshShape layout. The
+      thunk scan in build/try/thk.txt (79 unmatched functions after an
+      `addi r3,r3,-N; b` thunk) lists the hkpShapeCollection and
+      collision-filter classes left. **Lead:** every Havok class with
       an interface base (listeners, shape containers, actions) whose
       destructors are unmatched.
       hkSimpleLocalFrame D0/D2/D1 (+3: `const int numChildren =
