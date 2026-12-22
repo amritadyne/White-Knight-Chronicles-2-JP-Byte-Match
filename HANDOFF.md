@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,537 match** (2026-12-22): Moss's hkClass reflection methods by hand
+  (+14) and permute.member_inits (+2). Nothing lost.
 - **28,521 match** (2026-12-22): Moss's finish constructor by hand (+1).
 - **28,520 match** (2026-12-22): Moss's hkclsgen.py (Havok reflection
   static initializers, +2) and permute.wide_virtual_params (+1); lift.py
@@ -675,6 +677,31 @@ tools.
       one symbol or a string literal for both names, extern order: no
       change), but three orders over all 102 gave no new match, so the
       tool tries one.
+    - **hkClass, hkClassMember, hkClassEnum methods by hand (+14).**
+      The reflection classes' lookups lift badly (loops over hkArrays
+      and parent chains) but match at once written as the plain C++
+      loop: by-name searches with hkString::strCmp (fn_00c8701c) over
+      attributes, members, enums, packfile sections and the static
+      class-name registry; getInheritanceDepth, hasVtable, getEnum,
+      getMember (fn_00c92a38, fn_00c92b10: getNumX inlined, then a walk
+      up the parents) and hkClassEnum::getNameOfValue, whose hkResult
+      must be an enum (int gives a `& 1`). Files
+      src/game/hkReferencedObject_5_*.cpp (hkClass), hkBaseObject_6_*
+      (hkClassMember), auto_00c94a8c_attr (hkClassEnum),
+      hkBinaryPackfileReader_find, hkStaticClassNameRegistry_3_find.
+      Open: fn_00c93590 (a third parent walk with the first class
+      peeled; GCC threads my versions into two loops), fn_00c95134
+      (hkClassMember alignment by type, 53%: the original keeps -1 in
+      r3 with a shared extsw), fn_00cf31c0 (hkVersionRegistry, 72.5%:
+      the vtable read is scheduled before the third getName call), the
+      rest of these three units (0 to 7%, larger).
+    - **Member inits (permute.member_inits, +2).** Three or more constant
+      stores to one object's members, written as an inline init()
+      of a struct laid out at those offsets, which sets them in offset
+      order: GCC then hoists the constants as the original's inlined
+      constructor did (fn_00e643c8, fn_00e6442c; of 102 near-misses at
+      40% or more it matches 4, two in Lark's range, 0x3f82e4 and
+      0x3f85cc).
     - **Finish constructor by hand (fn_00d9576c, +1).** hkpFastMeshShape's
       hkFinishLoadedObjectFlag constructor: the original zero-extends
       `this` on entry and passes the flag on unextended, so `this` is a
