@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,598 match** (2026-12-22): Moss's filebuf/streambuf/ctype STL functions by hand (+6).
 - **28,592 match** (2026-12-22): Moss's istream/ostream destructors and thunks as C++ (+16).
 - **28,576 match** (2026-12-22): Moss's locale and streambuf destructors by hand (+5).
 - **28,571 match** (2026-12-22): Moss's wide string _Tidy by hand (+1).
@@ -795,6 +796,13 @@ tools.
       compiled D2 whose D1 is in config/symbols.txt. A key function
       to keep the vtable out of the file shifts the vtable offsets
       (8 lost).
+      **filebuf::sync, streambuf::uflow, ctype::do_scan_is/do_scan_not
+      (+6, char and wchar_t each)** match written as Dinkumware's source
+      (one `return a || b || c ? 0 : -1;`, `_Gninc()` bumping the two
+      64-bit counters). Open: the facet destructor family (8 functions,
+      0x102c074 to 0x104be00, 116/164/184 bytes: two copies of `this`),
+      fn_010249f0/fn_01027f48 (100 bytes: a struct built from three
+      globals, with r5-r7 spilled: an aggregate argument; 0-16%).
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset
