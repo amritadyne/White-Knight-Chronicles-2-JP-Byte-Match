@@ -25,8 +25,8 @@ tools.
 
 ## Current state
 
-- **28,418 match** (2026-12-22): Moss's two float record writers (+2)
-  merged with main's 28,416. Nothing lost.
+- **28,420 match** (2026-12-22): Moss's two float record writers and
+  two hook calls (+4) merged with main's 28,416. Nothing lost.
 - **28,416 match** (2026-12-22): main (28,369: Moss's ptr_hoists,
   stack_swaps, hand matches) merged with Lark's 28,388. Nothing lost.
 - **28,388 match** (2026-12-22): Lark's min_arity with other forms (+3).
@@ -499,6 +499,12 @@ tools.
       src/game/flags).** Read the output pointer `*a3` once and take
       `float* p = &a1->f_10` once (the original's `lfsu`), then build
       with `-O2 -fno-strict-aliasing` (keeps the `*a3` store last).
+    - **Indirect calls through a global hook (+2, src/game/flags):**
+      fn_00c90f40 and fn_00cc1ab0. The lift drops the argument of a
+      call through a function pointer read from a global (`mr r11,r3`
+      or `clrldi r3,...` before the call shows it); with the argument
+      and `-O2 -fno-strict-aliasing` they match. Only these two such
+      lifts exist above 0xbd0000.
     - **Leads not solved:** fn_00c999c0 (allocator then vtable and two
       u16 stores; the original stores f_4 before the vtable through the
       unextended return register, no permutation of the three stores

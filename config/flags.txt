@@ -118,6 +118,7 @@ src/game/flags/fn_00bce694.cpp -Os
 src/game/flags/fn_00bdd87c.cpp -O2 -fno-schedule-insns
 src/game/flags/fn_00bdd8ac.cpp -O2 -fno-schedule-insns
 src/game/flags/fn_00c8a2b8.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00c90f40.cpp -O2 -fno-strict-aliasing
 src/game/flags/fn_00c9ba5c.cpp -O2 -fno-strict-aliasing
 src/game/flags/fn_00c9f288.cpp -O2 -fno-strict-aliasing
 src/game/flags/fn_00ca21e8.cpp -O2 -fno-strict-aliasing
@@ -126,6 +127,7 @@ src/game/flags/fn_00ca927c.cpp -O2 -fno-strict-aliasing
 src/game/flags/fn_00ca9968.cpp -O2 -fno-strict-aliasing
 src/game/flags/fn_00ca9b08.cpp -O3
 src/game/flags/fn_00cba750.cpp -O2 -fno-strict-aliasing
+src/game/flags/fn_00cc1ab0.cpp -O2 -fno-strict-aliasing
 src/game/flags/fn_00cd9094.cpp -O2 -fno-strict-aliasing
 src/game/flags/fn_00cda604.cpp -O2 -fno-strict-aliasing
 src/game/flags/fn_00cdb060.cpp -O2 -fno-strict-aliasing
