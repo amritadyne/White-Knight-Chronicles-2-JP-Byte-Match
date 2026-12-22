@@ -3232,6 +3232,49 @@ def defined_objects(decls, code):
     return defined_except(decls, {n for n in re.findall(r'\b(g_[0-9a-f]{8}_\d+);$', '\n'.join(decls), re.M)} - passed)
 
 
+def min_arity(code, calls):
+    """The code with every call of a callee the lift declares with several
+    arities (fn_X and fn_X_2) given the fewest arguments, or None: the
+    extra ones are registers left set by earlier code (fn_0092df78: the
+    first of three calls takes the r9 of a copy before it as a seventh
+    argument)."""
+    groups = {}
+    for key, (rtype, types, local) in calls.items():
+        base = key[0] if isinstance(key, tuple) else key
+        groups.setdefault(base, []).append((len(types), key, list(types), local))
+    text = code
+    for base, ks in groups.items():
+        if len(ks) < 2:
+            continue
+        ks.sort(key=lambda x: x[0])
+        n0, k0, t0, l0 = ks[0]
+        small = callee_name(k0, l0)
+        for n, key, types, local in ks[1:]:
+            if types[:n0] != t0:
+                continue
+            name = callee_name(key, local)
+            for st, en, args in reversed(_call_spans(text, name)):
+                if len(args) != n:
+                    continue
+                text = text[:st] + f'{small}({", ".join(args[:n0])})' + text[en:]
+    return text if text != code else None
+
+
+def min_arity_forms(decls, code, calls):
+    """[(decls, code)]: min_arity, alone and as a static initializer's
+    void_flips / member_stores forms (fn_0092df78)."""
+    ma = min_arity(code, calls)
+    if not ma:
+        return []
+    out = [(decls, ma)]
+    mv = voided(ma) or (ma if ma.startswith('void ') else None)
+    if mv:
+        ds = list(dict.fromkeys(tuple(d) for d in (defined_globals(decls), defined_objects(decls, mv))))
+        for f in tail_flips(mv)[:1]:
+            out += [(list(d), x) for x in [f] + member_stores(f, 2) for d in ds]
+    return out
+
+
 def all_typed_results(code, calls):
     """[(code, calls)]: lift.typed_results for every such callee at once
     (fn_002e4b94: two callees whose objects get virtual calls, each alone
@@ -5889,6 +5932,9 @@ def only_forms(decls, code, calls, address):
         void = voided(code) or (code if code.startswith('void ') else None)
         for f in (tail_flips(void) if void else []):
             forms += [(d, v, calls) for v in member_stores(f, 2) for d in (defined_globals(decls), defined_objects(decls, void))]
+    if 'min_arity' in ONLY:
+        for d, v in min_arity_forms(decls, code, calls):
+            forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
     if 'join_tails' in ONLY:
         for v in join_tails(code):
             forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
@@ -6159,6 +6205,10 @@ def _forms(item):
     # (member_stores).
     for v in member_stores(code):
         forms += [(decls, v, calls)]
+    # A callee declared with several arities called with the fewest
+    # (min_arity), also as a static initializer.
+    if not big:
+        forms += [(d, v, calls) for d, v in min_arity_forms(decls, code, calls)]
     # A tail GCC copied into both branches written once (join_tails).
     for v in join_tails(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:2]]
