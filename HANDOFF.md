@@ -25,6 +25,15 @@ tools.
 
 ## Current state
 
+- **28,820 match** (2026-12-22): Moss's hkpConvexPieceShape,
+  hkpMultiSphereShape, hkpPlaneShape (both) and hkpReportContactMgr
+  constructors (+10). For the vector maths, use `<altivec.h>`:
+  - `vec_madd(a, b, z)` with `const hkQuadReal z = {0,0,0,0}` gives the
+    `vxor` zero;
+  - Havok's 0.5 vector is a non-const extern, which the original
+    reloads after each store;
+  - `dot3` reads lane 0 through a union.
+  The header is in build/try/hc/hkv3_head.cpp.
 - **28,810 match** (2026-12-22): Moss's hkMemoryResourceHandle,
   hkpShapeCollection and hkpCapsuleShape constructors (+6).
   hkpShapeCollection's hkpShapeContainer vptr is an `addi` +60, which
