@@ -27,7 +27,7 @@ struct unk_0076e13c_a1 {
     u32 f_194;
 };
 void fn_0076e13c(unk_0076e13c_a0* a0, unk_0076e13c_a1* a1, int a2) {
-    fn_0004e738((void*)(a1), (u32)(a1->f_194), (int)(1533), (int)((int)(short)((short)((float)(int)(a2) * a0->f_d6c + 0.5f))));
+    fn_0004e738((void*)(a1), (u32)(a1->f_194), (int)(1533), (int)((int)(short)((u16)((short)((float)(int)(a2) * a0->f_d6c + 0.5f)))));
 }
 
 struct unk_0076e19c_g6210;

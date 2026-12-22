@@ -42,7 +42,7 @@ struct unk_00049fd4_a0 {
     float f_8;
 };
 void fn_00049fd4(unk_00049fd4_a0* a0, int a1, int a2, int a3, int a4, int a5) {
-    stub_00049fb0((void*)(a0), (int)((int)(short)((u16)(a0->f_4))), (int)((int)(short)((u16)(a0->f_8))), (int)(a1), (int)(a2), (int)(a5), (int)(a4));
+    stub_00049fb0((void*)(a0), (int)((int)(short)((u16)((short)(a0->f_4)))), (int)((int)(short)((u16)((short)(a0->f_8)))), (int)(a1), (int)(a2), (int)(a5), (int)(a4));
 }
 
 struct unk_0004a030_a0 {

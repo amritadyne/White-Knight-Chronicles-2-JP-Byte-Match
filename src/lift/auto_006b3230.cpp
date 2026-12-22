@@ -1294,7 +1294,7 @@ struct unk_006beebc_g41f4_0 {
 };
 extern unk_006beebc_g41f4 g_006beebc_0;
 u16 fn_006beebc(void) {
-    return (u16)((u16)((&g_006beebc_0)->f_0->f_4));
+    return (u16)((u16)((short)((&g_006beebc_0)->f_0->f_4)));
 }
 
 struct unk_006bf9d8_a0 {

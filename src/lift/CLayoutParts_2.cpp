@@ -58,7 +58,7 @@ int fn_0004e7d0(int a0, int a1, int a2) {
     int v0;
     t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
-        v0 = (int)((int)(short)((short)(FIELD(float, t0, 8))));
+        v0 = (int)((int)(short)((u16)((short)(FIELD(float, t0, 8)))));
     } else {
         v0 = (int)(0);
     }
@@ -70,7 +70,7 @@ int fn_0004e818(int a0, int a1, int a2) {
     int v0;
     t0 = stub_0004ccf0((int)(a0), (int)(a1), (int)(a2));
     if ((int)(t0) != (int)(0)) {
-        v0 = (int)((int)(short)((short)(FIELD(float, t0, 4))));
+        v0 = (int)((int)(short)((u16)((short)(FIELD(float, t0, 4)))));
     } else {
         v0 = (int)(0);
     }

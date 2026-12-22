@@ -63,12 +63,12 @@ FAST_FORMS = '''voided addr_arrays narrow_params args1 sorted_kinds common_temps
     bool_stores goto_returns bool_tests member_bases global_arrays struct_return default_assigns offset_fields
     file_arrays typed_globals merged_arrays int_params guard_loops wide_consts local_pads member_helpers
     defined_globals direct_copies hoist_args bitfield_inserts merge_branches hoist_args_b merge_ors member_inits
-    float_zeros_b member_arrays_at sorted_floats signed_members long_returns pointer_walks element_addresses
+    float_zeros_b member_arrays_at sorted_floats signed_members long_returns null_returns guarded_fors swap_returns record_params products shared_latches word_params one_class range_tests guard_reads split_unions zero_args param_homes inplace_ifs short_returns pointer_members param_tables pointer_walks element_addresses
     char_params memsets index_loops early_temps indexed_loops member_stores split_locals typed_results
     sum_orders compounds loop_members cursor_types whole_structs operand_orders signed_wides byte_casts wide_results narrow_copies pointer_nulls fall_offs joint_results clamped_calls cleanup_objects new_objects pad_guards base_objects member_objects virtual_dtors member_dtors member_ctors pad_layers vptr_stores handle_objects tagged_values swaps flips'''.split()
 FAR = float(os.environ.get('WKC2_BEAM_FAR') or 0.5)
 POLISH = int(os.environ.get('WKC2_BEAM_POLISH') or 45)   # a best score this low gets the wider search
-GROUP = 48                      # functions searched side by side
+GROUP = int(os.environ.get("WKC2_BEAM_GROUP") or 48)                      # functions searched side by side
 OWN_FORMS = F.FORMS + (FH.FORMS if FH else [])
 ONLY = [n for n in os.environ.get('WKC2_BEAM_FORMS', '').split(',') if n]
 _W = {}
@@ -77,7 +77,7 @@ _W = {}
 # names, and what it returns from the types (see _apply).
 PERMUTE_FORMS = '''flips tail_flips shared_returns goto_returns float_returns fma_swaps abs_selects magic_divides
 element_addresses member_arrays member_bases member_addrs int_index_loops index_loops end_loops pointer_walks uint_params
-int_params merge_ors swaps pointer_tests voided struct_return inline_helpers inline_copies ctor_copies ctor_bases
+int_params merge_ors swaps pointer_tests pointer_compares voided struct_return inline_helpers inline_copies ctor_copies ctor_bases
 ctor_nested ctor_chain sorted_kinds byte_orders ctor_tails store_swaps sorted_stores held_stores memsets word_memsets
 hoist_loads default_params hoist_receivers stack_swaps ptr_hoists hoist_args hoist_args_b float_zeros float_zeros_b
 bool_bytes bool_fields wide_consts shift_mults bool_params offset_fields modulos wide_virtual_params member_inits

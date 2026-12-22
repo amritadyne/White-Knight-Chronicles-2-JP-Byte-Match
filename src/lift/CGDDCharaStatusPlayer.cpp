@@ -11982,7 +11982,7 @@ int fn_0039361c(unk_0039361c_a0* a0, float f0) {
     int v0;
     t0 = a0->vf47((int)(3));
     if ((int)(t0) != (int)(0)) {
-        t1 = a0->vf244((void*)(t0), (int)((int)(short)((short)(f0 * 10.0f))), (int)(8), (int)(0));
+        t1 = a0->vf244((void*)(t0), (int)((int)(short)((u16)((short)(f0 * 10.0f)))), (int)(8), (int)(0));
         v0 = (int)(t1);
     } else {
         v0 = (int)(-1);

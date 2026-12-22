@@ -251,7 +251,7 @@ void fn_0003a094(int a0, int a1) {
 }
 
 void fn_0003a09c(int a0, float f0) {
-    stub_0003a064((int)(a0), (int)((int)(short)((u16)(f0))));
+    stub_0003a064((int)(a0), (int)((int)(short)((u16)((short)(f0)))));
 }
 
 struct unk_0003a0b4_a0 {
@@ -293,7 +293,7 @@ void fn_0003a0e8(int a0, int a1) {
 }
 
 void fn_0003a0f0(int a0, float f0) {
-    stub_0003a0b4((int)(a0), (u16)((u16)(f0)));
+    stub_0003a0b4((int)(a0), (u16)((u16)((short)(f0))));
 }
 
 struct unk_0003a104_a0 {

@@ -18,6 +18,55 @@ Add a finished session's notes at the top of "Sessions".
 
 - **Fern (game code, 2026-12-22, from 29,038):** beam search, and a lifter
   that follows more shapes.
+  - **Static branch prediction decides the block layout.** Three source facts
+    feed it: `return NULL` in a function returning a pointer (not `return 0`
+    from an int one), null tests on pointer-typed members, and which epilogue
+    is copied. `null_returns` (00453c04 and 28 copies) turns the function into
+    a `void*` one, `pointer_members` (0047b6e0 and 10 copies) types the members
+    used as pointers.
+  - **Functions returning a float whose last path sets f1** were lifted as
+    `void`/`int` when r3 looked set. `lift.FLOAT_RESULT` is a second lift,
+    offered by `forms.relifts` when `FLOAT_HINT` says some path sets f1: 263
+    unmatched functions had one, 60 matched with it (005a9630, 00426f34,
+    00317494). `zero_args` drops the preloaded `0.0f` seen as a call's
+    argument (00424274, 003931a0), `split_unions` takes a bits/float slot out
+    of `l` (00a77af0), `param_homes` takes floats too (00a77ccc), `range_tests`
+    writes `(k - 3 & 0xff) <= 2` as two comparisons (0042438c).
+  - **Shapes the lifter copies from the machine code** where the source is
+    plainer, each a form in `tools/forms.py` now:
+    `shared_latches` (a loop's test and increments copied onto every path that
+    ends an iteration: about 4% of the unmatched functions; 0002cdd8,
+    0001d958, 00626cc4 from 545 to 88), `products` (`(x << 4) - (x << 2)` is
+    `x * 12`: 0047646c and 9 copies), `one_class` (a second class for the
+    same object because one call passes other types: 0038d748, 0038e974 and
+    copies), `swap_returns` (`if (C) { A; return; } B` the other way round),
+    `word_params` (a `void*` parameter only tested and passed on is a u32:
+    0043c2bc), `record_params` (a **typed** record pointer parameter, local or
+    member puts the base first in `add`; a cast `void*` never does: 002d4bc4,
+    0007dc20).
+  - By hand, in `src/game/`: `color_setters.cpp` (9; the vector is a union,
+    written as x to w and read as v[]), `block_readers.cpp` (10),
+    `script_flags.cpp` (9), `script_lists.cpp` (13).
+  - Tried without success: 0039021c and 11 copies (score 33: right code with
+    r27 and r28 exchanged; 1,400 type and order variants), 0039a088 and 7
+    copies (`if (k != 3) set(k) else for 3: set(i)`, array at +140+4; GCC
+    reduces our loop's index and not the original's), 0071240c.
+  - `param_tables`: the parameter tables of the script bindings (stub_006ac7a4),
+    84 matched: an aggregate whose members have constructors is cleared with
+    `stvx`, then the constructors' values are stored, zeros included. Left:
+    006b3d44, 006baaf8, 006b76f0, 006bafe8 and tables with more fields
+    (006b8270, 006b886c, 006b9570, 006ba604, 006bcd84, 006bd280, 006bd850,
+    006bdc74, 006bde78, 006be07c, 006bebc0, 006bfe14).
+  - `guard_reads`: a member read before the `if` and used inside it (0099fcec).
+    `inplace_ifs` + `short_returns`: 003e38f8 and 15 copies.
+  - `pointer_tests` was defined twice in permute.py, so the null-test form
+    never ran; the second is `pointer_compares` now.
+  - A big frame's call with no `nop` before the epilogue was named `fn_`
+    instead of `stub_` (0071a860 and 6 copies).
+  - 0xa0a7a8 to about 0xa5f000 is Sony's Medius networking library (`rt_*`,
+    v3.02), closed: no source to compare with.
+  - 00a68978 and 32 copies: only the scheduling of the stores differs; more
+    than 2,000 statement orders tried.
   - **Squirrel 2.2.3 from its own source (+326 functions, 340 KB).** The
     test `t & 0x8000000` and the constant 0x1000001 are `SQOBJECT_REF_COUNTED`
     and `OT_NULL`; the program names version 2.2.3. SuperTux 0.3.3 bundles

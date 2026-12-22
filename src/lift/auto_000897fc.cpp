@@ -4,8 +4,17 @@
 
 extern "C" {
 
+static void __attribute__((noinline)) stub_0008a2d4(int p0, int p1, int p2, int p3, int p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
+static void __attribute__((noinline)) stub_0008a2e8(int p0, float p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_0008a2f0(int p0, float p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_0008a568(int p0, void* p1, void* p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static void __attribute__((noinline)) stub_0008a5f8(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+
+void fn_0008a2f8(int a0) {
+    stub_0008a2d4((int)(a0), (int)(0), (int)(0), (int)(0), (int)(0));
+    stub_0008a2e8((int)(a0), (float)(0.0f));
+    stub_0008a2f0((int)(a0), (float)(0.0f));
+}
 
 struct unk_0008a568_a0 {
     char pad_0[304];

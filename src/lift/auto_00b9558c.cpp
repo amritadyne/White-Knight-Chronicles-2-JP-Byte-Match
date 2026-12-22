@@ -15,6 +15,11 @@ void* fn_00b95b54(void) {
     return (void*)((int)(signed char)((&g_00b95b54_0)->f_0));
 }
 
+__thread char tls_00b95b68_0[4];
+void* fn_00b95b68(void) {
+    return (void*)(tls_00b95b68_0);
+}
+
 void fn_00b95f10(int a0, int a1, int a2) {
     stub_00b95b78((int)(a0), (int)(a1), (int)(a2), (int)(0));
 }

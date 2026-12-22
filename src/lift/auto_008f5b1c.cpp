@@ -592,7 +592,7 @@ u16 fn_008f7ed8(int a0, void* a1) {
     float t1;
     t0 = fn_00bc81b0();
     t1 = fn_00bc81d0((void*)(t0), (void*)(a1), (int)(0));
-    return (u16)((short)(t1));
+    return (u16)((u16)((short)(t1)));
 }
 
 struct unk_008f7f2c_a0 {

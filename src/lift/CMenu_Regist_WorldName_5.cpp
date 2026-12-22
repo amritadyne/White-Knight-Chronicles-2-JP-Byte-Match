@@ -63,7 +63,7 @@ void fn_00704dbc(unk_00704dbc_a0* a0, unk_00704dbc_a1* a1) {
     t8 = fn_00073a50();
     t9 = fn_006ae4f0((u32)(a0->f_5b4), (u32)((&g_00704dbc_0)->f_a0));
     t10 = fn_0008bff8((void*)(t8), (void*)(t9), (int)(0));
-    t11 = fn_00048fe4((void*)(a1), (int)(0), (u16)((short)((&g_00704dbc_1)->f_0->f_4)), (void*)((int)(short)((int)(t10) + 32)));
+    t11 = fn_00048fe4((void*)(a1), (int)(0), (u16)((u16)((short)((&g_00704dbc_1)->f_0->f_4))), (void*)((int)(short)((int)(t10) + 32)));
     fn_0004e784((void*)(a1), (u32)(v0), (int)(704), (int)((int)(short)(t11)));
 }
 

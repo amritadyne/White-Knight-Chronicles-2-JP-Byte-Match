@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**31,226 of 51,929 functions match** (15.81% of the code, 1,338 units
+**31,562 of 51,929 functions match** (16.27% of the code, 1,343 units
 complete), 2026-12-22. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -42,18 +42,14 @@ By size, the unmatched game functions are 620 of up to 64 bytes, 1,471 of
    add the missing form to `forms.py`, run again.
 1. **Same-length survey, then a `permute.py` form.** Take near-misses as long
    as the original, group them by which instructions differ
-   (`tools/deltas.py`), solve one by hand, generalize. This gave most of
-   December's matches: pure_stubs +101, void_flips +58, shift_mults +56,
-   chain_switches +48, field_members +48, min_arity +41, bool_tests +30.
-   Forms that change types, declarations or control flow pay more than ones
-   that reorder statements.
+   (`tools/deltas.py`), solve one by hand, generalize. Forms that change
+   types, declarations or control flow pay more than reordered statements.
 2. **Copies of matched functions.** Compare bytes with registers and branch
    targets masked, matched against unmatched (`tools/clone.py`;
    `tools/research/twin2.py`). Check the TOC slots before mapping a copy.
 3. **Havok and library classes as real C++** (`tools/research/README_hk.md`):
    constructors, destructors and finish functions depend on the number of
    inheritance levels. One wrong level shows up as swapped registers.
-
 4. **Open-source libraries: compile the real source.** Squirrel 2.2.3
    (`src/game/squirrel/`, `include/squirrel/README.md`) matched all but one of
    its functions within an afternoon. `tools/research/libmap.py` compiles a library
@@ -84,14 +80,18 @@ Grep the history for an address before you start on it.
   `base_objects`, `member_objects`, `new_objects`, `handle_objects`).
   Not solved: 008cb380 (an unused saved register).
 - `member_arrays_at` near-misses: 326 have the shape and 13 matched. Close:
-  fn_0068b4c4 (97%), fn_003fa8b8 (92%, the compare's operand order),
-  fn_005f242c (86%, a store scheduled late).
+  fn_0068b4c4 (97%), fn_003fa8b8 (92%), fn_005f242c (86%).
 - Byte arrays at a large offset (deltas group 7, 48 functions, fn_00570e24):
   the original splits 3168 into 3152 + 16; ours gives `lbzx`.
-- Void functions the lift gives a return value from a dead r3 (fn_009e2ed4
-  by hand): try void and drop the temporaries that only feed the return.
-- Counted loops: 82 still miss; a bound read once (fn_00487e30), an `if` in
-  the body (fn_0099437c).
+- **Block layout comes from branch prediction**: GCC expects a pointer not to
+  be null. Whether a member, parameter or return value is a pointer or a u32
+  decides which block goes out of line. Forms: `null_returns`,
+  `pointer_members`, `word_params`.
+- Operand order of an address `add`: a typed record pointer puts the base first,
+  an inline accessor over an untyped base (`at(void* r, u32 i)`) the index
+  (`record_params` writes both; fn_002d4bc4, fn_0042ff94).
+- 12 copies of fn_0039021c and 33 of fn_00a68978 differ in one register swap or
+  in scheduling only: see the history before trying.
 - `ptr_hoists` has not run below 0xbd0000: 56 near-misses have the shape
   (11 of 15 matched in Havok).
 - Factory functions, 8 at 96-99% (fn_0102eda0): one register in the landing

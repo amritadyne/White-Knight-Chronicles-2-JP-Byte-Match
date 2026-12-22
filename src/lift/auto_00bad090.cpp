@@ -7,6 +7,10 @@ extern "C" {
 void fn_00bada68_2(void*);
 void fn_00bada68(int);
 
+void fn_00bada44(int a0) {
+    fn_00bada68((int)(a0));
+}
+
 void fn_00badaa0(int a0) {
     fn_00bada68((int)(a0));
 }

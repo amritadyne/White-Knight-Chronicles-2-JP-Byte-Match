@@ -59,7 +59,7 @@ void fn_00708c1c(unk_00708c1c_a0* a0, void* a1, void* a2, int a3) {
         t8 = fn_00073a50();
         t9 = fn_006ae4f0((u32)(a0->f_5b4), (u32)((&g_00708c1c_0)->f_6c));
         t10 = fn_0008bff8((void*)(t8), (void*)(t9), (int)(0));
-        t11 = fn_00048fe4((void*)(a1), (int)(0), (u16)((short)((&g_00708c1c_1)->f_0->f_4)), (void*)((int)(short)((int)(t10))));
+        t11 = fn_00048fe4((void*)(a1), (int)(0), (u16)((u16)((short)((&g_00708c1c_1)->f_0->f_4))), (void*)((int)(short)((int)(t10))));
         fn_0004e6c8((void*)(a1), (void*)(a2), (int)(773), (int)((int)(short)(t11)), (int)(200));
         fn_0004dc64((void*)(a1), (void*)(a2), (int)(707), (int)(2), (u16)((u16)((int)(t10) + 10)));
         t14 = fn_0004e784((void*)(a1), (void*)(a2), (int)(707), (int)(-5));
@@ -111,7 +111,7 @@ void fn_00708e04(unk_00708e04_a0* a0, void* a1, void* a2, int a3) {
         t8 = fn_00073a50();
         t9 = fn_006ae4f0((u32)(a0->f_5b4), (u32)((&g_00708e04_0)->f_68));
         t10 = fn_0008bff8((void*)(t8), (void*)(t9), (int)(0));
-        t11 = fn_00048fe4((void*)(a1), (int)(0), (u16)((short)((&g_00708e04_1)->f_0->f_4)), (void*)((int)(short)((int)(t10))));
+        t11 = fn_00048fe4((void*)(a1), (int)(0), (u16)((u16)((short)((&g_00708e04_1)->f_0->f_4))), (void*)((int)(short)((int)(t10))));
         fn_0004e6c8((void*)(a1), (void*)(a2), (int)(773), (int)((int)(short)(t11)), (int)(136));
         fn_0004dc64((void*)(a1), (void*)(a2), (int)(707), (int)(2), (u16)((u16)((int)(t10) + 10)));
         t14 = fn_0004e784((void*)(a1), (void*)(a2), (int)(707), (int)(-5));
@@ -162,7 +162,7 @@ void fn_00708fec(unk_00708fec_a0* a0, void* a1, void* a2, int a3) {
         t8 = fn_00073a50();
         t9 = fn_006ae4f0((u32)(a0->f_5b4), (u32)((&g_00708fec_0)->f_60));
         t10 = fn_0008bff8((void*)(t8), (void*)(t9), (int)(0));
-        t11 = fn_00048fe4((void*)(a1), (int)(0), (u16)((short)((&g_00708fec_1)->f_0->f_4)), (void*)((int)(short)((int)(t10))));
+        t11 = fn_00048fe4((void*)(a1), (int)(0), (u16)((u16)((short)((&g_00708fec_1)->f_0->f_4))), (void*)((int)(short)((int)(t10))));
         fn_0004e6c8((void*)(a1), (void*)(a2), (int)(773), (int)((int)(short)(t11)), (int)(264));
         fn_0004dc64((void*)(a1), (void*)(a2), (int)(707), (int)(2), (u16)((u16)((int)(t10) + 10)));
         t14 = fn_0004e784((void*)(a1), (void*)(a2), (int)(707), (int)(-5));

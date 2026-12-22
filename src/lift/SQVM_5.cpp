@@ -4,16 +4,7 @@
 
 extern "C" {
 
-void fn_009dde98(void*, int);
 void fn_00ac9418(void*);
-
-struct unk_00c5e8f8_a0 {
-    virtual void vf0(void);
-};
-void fn_00c5e8f8(unk_00c5e8f8_a0* a0) {
-    a0->vf0();
-    fn_009dde98((void*)(a0), (int)(168));
-}
 
 struct unk_00c5e978_a0 {
     char pad_0[64];

@@ -36,7 +36,7 @@ void fn_0064e17c(unk_0064e17c_a0* a0, unk_0064e17c_a1* a1) {
         v0 = (u32)(a1->f_194);
         stub_0064de14((void*)(a0), (void*)(a1));
         stub_0064ccc4((void*)(a0), (void*)(a1));
-        fn_0004e738((void*)(a1), (u32)(v0), (int)(75), (int)((int)(short)((short)((float)(int)((int)(short)(a0->f_2e)) * a0->f_180 + 0.5f))));
+        fn_0004e738((void*)(a1), (u32)(v0), (int)(75), (int)((int)(short)((u16)((short)((float)(int)((int)(short)(a0->f_2e)) * a0->f_180 + 0.5f)))));
         t3 = fn_005ff504((u32)(a0->f_24), (void*)(a1), (int)((int)(short)(a0->f_16e)), (int)(1000), (int)(0), (int)(0), (int)(0), (int)(1));
         for (v1 = 0; v1 < 10; v1++) {
             t4 = fn_00048e64((void*)(a1), (int)(68), (int)(500));

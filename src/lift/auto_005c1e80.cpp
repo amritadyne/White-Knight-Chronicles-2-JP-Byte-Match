@@ -42,7 +42,7 @@ void fn_005c1ecc(unk_005c1ecc_a0* a0, float f0) {
     int v1;
     if (!(f0 > 15.0f)) {
         if (!(f0 < -15.0f)) {
-            v0 = (int)((u16)(f0 * 100.0f));
+            v0 = (int)((u16)((short)(f0 * 100.0f)));
         } else {
             v0 = (int)(-1500);
         }

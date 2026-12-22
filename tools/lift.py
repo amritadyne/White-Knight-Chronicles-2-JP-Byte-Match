@@ -676,6 +676,14 @@ def loaded_address(v):
 RETURNS = None      # target -> whether the callee returns an integer (set by arity_finder)
 
 
+# FLOAT_RESULT: lift every return as returning f1 (a parameter, a call's float
+# result or a loaded value). For functions where some return path sets f1 but
+# r3 looks like the result (fn_00317494, fn_00426f34): FLOAT_HINT says which
+# addresses have such a path. forms.relifts asks for that version.
+FLOAT_RESULT = False
+FLOAT_HINT = {}
+
+
 class Lifter:
     def __init__(self, address, words, arity, preset=None, layouts=None, poly=None):
         self.address, self.words, self.arity = address, words, arity
@@ -1635,6 +1643,13 @@ class Lifter:
         return self.condition(bi >> 2, bi & 3, true)
 
     def emit_return(self):
+        if FLOAT_RESULT:
+            self.returns.append({'value': None, 'fresh': False, 'stmt': None, 'vvalue': None, 'fvalue': self.freg(1),
+                                 'fset': 1 in self.ffresh})
+            self.stmts.append(['return', len(self.returns) - 1])
+            self.ended = True
+            return
+        FLOAT_HINT[self.address] = FLOAT_HINT.get(self.address, False) or 1 in self.ffresh
         self.returns.append({'value': self.gpr[3], 'fresh': 3 in self.fresh, 'stmt': None,
                              'vvalue': self.vr[2] if 2 in self.vfresh else None,
                              'fvalue': self.fpr[1] if 1 in self.ffresh else None})
@@ -2614,7 +2629,7 @@ class Lifter:
         if w == 0x7C0802A6:                                          # mflr r0
             self.gpr[0] = Value('/*return address*/', 'lr')
             return
-        if w in (NOP, TOC_RESTORE, 0x7C0803A6):                      # nop, TOC restore, mtlr r0
+        if w in (NOP, TOC_RESTORE, 0x7C0803A6, 0x60210000):                      # nop, TOC restore, mtlr r0
             return
         if op == 62 and ra == 1:                                     # stdu r1 / std rX,d(r1)
             if w & 3 == 1 and rt == 1:
@@ -2721,6 +2736,13 @@ class Lifter:
             v.conv = True
             self.set(rt, v)
             return
+        if op in (34, 40, 42) and ra == 1:                           # its low byte or halfword (fn_003e38f8)
+            low = 3 if op == 34 else 2
+            f = next((self.slots[d - k] for k in (low, low + 4) if self.slots.get(d - k, (None,))[0] == 'fctiw'), None)
+            if f is not None:
+                text = {34: f'(u8)({f[1].text})', 40: f'(u16)((short)({f[1].text}))', 42: f'(short)({f[1].text})'}[op]
+                self.set(rt, Value(text, {34: 'u8', 40: 'u16', 42: 'int'}[op]))
+                return
         if op == 14 and rt == 1 and ra == 1:                         # frame pop
             return
         if op == 14 and ra == 1 and d < 0:                           # an address in the red zone:
@@ -5336,7 +5358,8 @@ def big_frame(words):
                     break
                 if (y >> 16) & 31 == 11 and y >> 26 in (50, 58) and s16(y & 0xFFFC) <= 16 or y & 0xFC1FFFFF == 0x7C0803A6:
                     w[j] = NOP
-            w[i] = NOP
+            # `bl` right before it has no nop: keep that visible (a same-file callee, fn_0071a860)
+            w[i] = 0x60210000 if i and w[i - 1] >> 26 == 18 and w[i - 1] & 3 == 1 else NOP
     return tuple(w), -value - LOCALS - 8 * saves
 
 
@@ -7169,7 +7192,7 @@ def main():
             # Definitions only: fn_<address>( on a line in column 0 that is not
             # a prototype (those end in ");").
             for line in src.read_text(encoding='utf-8').splitlines():
-                m = re.match(r'\S.*?\bfn_([0-9a-f]{8})\(', line)
+                m = re.match(r'[^\s{};=][^{};=]*?\bfn_([0-9a-f]{8})\(', line)     # not a call in a one-line struct
                 if m and not line.rstrip().endswith(');'):
                     elsewhere.add(int(m.group(1), 16))
     for extra in ('symbols_cls.txt', 'symbols_hk.txt'):                           # functions matched as C++ classes
