@@ -2840,3 +2840,30 @@ src/game/flags/O2_parammax_pending_list_length_1_CShaderParameter_0_000c42c0.cpp
 src/game/flags/O2_fno_tree_dce_auto_000f7d34_0_000f9308.cpp -O2 -fno-tree-dce
 src/game/flags/O2_fno_tree_dce_auto_001663d8_0_0016662c.cpp -O2 -fno-tree-dce
 src/game/flags/O2_fno_tree_dce_CCharacter_3_0_001594a8.cpp -O2 -fno-tree-dce
+src/game/hkt_setref.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_rmlist.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_boolcall.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_shapefin.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
+src/game/hkt_shapefin2.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
+src/game/hkt_shapefin3.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
+src/game/hkt_shapefin4.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
+src/game/hkt_ragfin.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
+src/game/hkt_mousefin.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
+src/game/hkt_chainfin_00dee6e0.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
+src/game/hkt_fire.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fire2.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fire3.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fire4.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fire4b.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fire4c.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fire5.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fire6.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fire7.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fire7b.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fire8.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fire9.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fire10.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fire10b.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fire11.cpp -O2 -fno-strict-aliasing -fno-exceptions
+# Havok reflection files (tools/hkrefl.py).
+src/hkrefl/*.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
