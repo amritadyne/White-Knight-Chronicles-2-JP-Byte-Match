@@ -509,3 +509,11 @@
 00de3018 ._ZN35hkpTriSampledHeightFieldBvTreeShapeD2Ev
 00de3018 ._ZN35hkpTriSampledHeightFieldBvTreeShapeD1Ev
 00de2f78 ._ZN35hkpTriSampledHeightFieldBvTreeShapeD0Ev
+00ddbb68 ._ZN23hkpConvexPieceMeshShapeD2Ev
+00ddb560 ._ZN23hkpConvexPieceMeshShapeD1Ev
+00ddbbec ._ZN23hkpConvexPieceMeshShapeD0Ev
+00ddb558 ._ZThn16_N23hkpConvexPieceMeshShapeD1Ev
+00ddbbe4 ._ZThn16_N23hkpConvexPieceMeshShapeD0Ev
+00d9fe9c ._ZN14hkObj_00d9ff68D2Ev
+00d9fe9c ._ZN14hkObj_00d9ff68D1Ev
+00d9ff68 ._ZN14hkObj_00d9ff68D0Ev

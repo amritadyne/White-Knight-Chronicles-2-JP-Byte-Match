@@ -25,6 +25,16 @@ tools.
 
 ## Current state
 
+- **28,977 match** (2026-12-22): +5 more destructors:
+  - hkpConvexPieceMeshShape D2/D1/D0 0xddbb68/0xddb560/0xddbbec. The
+    D1 is the one with a thunk in front of it;
+  - hkBaseObject_10 D0 0xd9ff68, with its single D2/D1 body 0xd9fe9c:
+    an hkRefPtr at 8 (`if (p) removeReference; p = 0;`), then hkArrays
+    at 16 and 28 (4- and 64-byte elements).
+  tools/research/d0scan.py lists the D0s still unmatched: the
+  hkpCollisionDispatcher, hkpStorageExtendedMeshShape and
+  hkpStorageMeshShape ones (364-496 bytes).
+  Also open: 0xd9fc18 (344 bytes) and 0xda0088.
 - **28,972 match** (2026-12-22): +11 Havok destructors, each written
   as an out-of-line virtual dtor declared after a key-function virtual:
   - the 0xf291b4 filter's D2/D1/D0 0xf297c0/0xf299e8/0xf298b8 (+10
@@ -36,8 +46,6 @@ tools.
     four extra primary virtuals;
   - hkpTriSampledHeightFieldBvTreeShape D0 0xde2f78, with its single
     D2/D1 body 0xde3018.
-  Still open from the D0 scan: hkpConvexPieceMeshShape 0xddbbec
-  (D2/D1 0xddb560/0xddbb68) and hkBaseObject_10 0xd9ff68.
 - **28,961 match** (2026-12-22): +5 Havok D0s (deleting dtors):
   hkpMoppBvTreeShape 0xd89b4c, hkpPairCollisionFilter 0xf02500,
   hkpShapeCollection 0xd81ad8, hkpConvexPieceShape 0xddc744 and
