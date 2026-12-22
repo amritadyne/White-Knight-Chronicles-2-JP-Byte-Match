@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.017% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,701 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.023% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,707 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -11532,10 +11532,9 @@
 <rect x="599.79" y="454.90" width="14.60" height="0.93" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="599.79" y="455.48" width="14.60" height="0.35" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CGameNetworkManager_CMyMQEx_2: 47.61% matched, 47.61% fuzzy, 11,696 bytes</title>
+<g><title>CGameNetworkManager_CMyMQEx_2: 52.94% matched, 52.94% fuzzy, 11,696 bytes</title>
 <rect x="599.79" y="455.83" width="14.60" height="21.51" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="599.79" y="467.10" width="14.60" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="599.79" y="467.10" width="14.60" height="10.24" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="599.79" y="465.96" width="14.60" height="11.39" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CSoundManager_CMyMQEx_4: 39.47% matched, 39.47% fuzzy, 2,564 bytes</title>
 <rect x="599.79" y="477.34" width="13.28" height="5.19" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -11765,9 +11764,9 @@
 <rect x="629.36" y="468.08" width="15.27" height="14.45" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="629.36" y="480.78" width="15.27" height="1.75" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpBroadPhaseCastCollector_2: 5.42% matched, 5.42% fuzzy, 7,232 bytes</title>
+<g><title>hkpBroadPhaseCastCollector_2: 9.85% matched, 9.85% fuzzy, 7,232 bytes</title>
 <rect x="644.62" y="454.90" width="14.17" height="13.70" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="644.62" y="467.87" width="14.17" height="0.74" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="644.62" y="467.26" width="14.17" height="1.35" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>smeMgFXLib_3: 0.00% matched, 0.00% fuzzy, 7,348 bytes</title>
 <rect x="644.62" y="468.61" width="14.17" height="13.92" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

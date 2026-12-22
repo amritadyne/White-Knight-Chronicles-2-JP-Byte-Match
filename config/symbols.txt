@@ -146,3 +146,9 @@
 00ca2398 ._ZN9hkOstreamC1EPKc
 00ca2238 ._ZN9hkOstreamD2Ev
 00ca29f0 ._ZN9hkOstreamD1Ev
+00be3814 ._ZNSt12unk_00be3814D1Ev
+00be38c8 ._ZNSt12unk_00be3814D0Ev
+00bd76f4 ._ZNSt12unk_00bd7668D1Ev
+00bd7668 ._ZNSt12unk_00bd7668D0Ev
+00bd77a8 ._ZNSt11logic_errorD0Ev
+00bd782c ._ZNSt11logic_errorD1Ev

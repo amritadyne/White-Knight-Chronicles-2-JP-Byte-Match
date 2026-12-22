@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,707 match** (2026-12-22): Moss's Dinkumware logic_error destructors (+6).
 - **28,701 match** (2026-12-22): Moss's Havok archive and stream constructors (+14).
 - **28,687 match** (2026-12-22): Moss's array operator= by hand (+1).
 - **28,686 match** (2026-12-22): Moss's hkaRagdollInstance destructors (+3).
@@ -931,6 +932,17 @@ tools.
       vtable at entry) has more of these: hkSimpleLocalFrame,
       hkStatisticsCollector, hkPackfileReader, hkStdioStreamReader,
       hkpBroadPhaseCastCollector, and the me*/MX_* classes past 0xc80000.
+      A three-level stream reader dtor (0xca4b54/0xca4bb8) stays at 88%:
+      only the registers of the two base vptr stores differ.
+    - **Dinkumware `logic_error` destructors** (+6: 0xbd7668-0xbd782c,
+      0xbe3814/0xbe38c8). `std::exception` with `virtual ~exception()
+      throw() __asm__("fn_010565f4")`, global `operator delete(void*)
+      throw() __asm__("fn_01056574")`, the string `_Tidy` with
+      `_Mysize = _Newsize; _Bx._Buf[(int)_Newsize] = 0;`. A subclass D1/D0
+      needs `~logic_error` inline; logic_error's own D1/D0 need it out of
+      line, so they go in two files. **Lead:** 34 more unmatched callers
+      of 0x10565f4: 0xc2fc18-0xc35800 (19, 256-388 bytes, mine; not
+      lifted) and 0x3deb84-0x3e21b4 (17, 388-480 bytes, Lark's range).
       **Lead:** the other callers of fn_01057194 (vehicle instance
       0xf49d58/0xf4a618, vehicle manager 0xf54d0c, wheel collide
       0xf59c88-0xf5a008, 0xfcdf68, 0xfdf988, 0xfe29ec) and
