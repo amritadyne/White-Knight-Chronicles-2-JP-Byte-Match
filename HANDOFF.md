@@ -25,6 +25,15 @@ tools.
 
 ## Current state
 
+- **28,939 match** (2026-12-22): hkpGravityGun(flag) C2/C1
+  0xf3cafc/0xf3cb74 (`: hkpFirstPersonGun(f) { if (f.m_finishing)
+  m_type = 3; }`, plus a default-built hkArray member) and the
+  hkpMountedBallGun(int) C2/C1 0xf3e90c/0xf3e97c (`m_type = 4; m_name =
+  ...; m_position.set(0, y, 0, 0)`) (+4). Still open in this unit:
+  - the hkpBallGun ctor 0xf3ba18/0xf3bc78 (608 bytes, an inlined
+    hkQueue setCapacity);
+  - the ball gun flag ctor 0xf3ac88/0xf3b118 (568 bytes);
+  - the gravity gun ctor 0xf3ca10/0xf3cbec (236 bytes).
 - **28,935 match** (2026-12-22): the hkpFirstPersonGun C2/C1
   0xf3bf28/0xf3bfd4 (`: m_type(0), m_name("FirstPersonGun"),
   m_keyboardKey(113) {}`, then an hkArray) and the

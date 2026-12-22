@@ -435,3 +435,7 @@
 00f3bfd4 ._ZN17hkpFirstPersonGunC1Ev
 00f3f4a0 ._ZN16hkpProjectileGunC2EP8hkpWorldS1_
 00f3f72c ._ZN16hkpProjectileGunC1EP8hkpWorldS1_
+00f3cafc ._ZN13hkpGravityGunC2E24hkFinishLoadedObjectFlag
+00f3cb74 ._ZN13hkpGravityGunC1E24hkFinishLoadedObjectFlag
+00f3e90c ._ZN17hkpMountedBallGunC2Ei
+00f3e97c ._ZN17hkpMountedBallGunC1Ei

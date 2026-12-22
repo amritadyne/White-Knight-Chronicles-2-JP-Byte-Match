@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.238% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,935 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.240% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,939 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -17119,9 +17119,9 @@
 <g><title>hkpGravityGun: 0.00% matched, 0.00% fuzzy, 836 bytes</title>
 <rect x="796.96" y="515.78" width="6.93" height="3.24" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpGravityGun_2: 23.13% matched, 23.13% fuzzy, 1,176 bytes</title>
+<g><title>hkpGravityGun_2: 43.54% matched, 43.54% fuzzy, 1,176 bytes</title>
 <rect x="796.96" y="519.02" width="6.93" height="4.56" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="796.96" y="522.52" width="6.93" height="1.05" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="796.96" y="521.59" width="6.93" height="1.98" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpClosestRayHitCollector_4: 0.00% matched, 0.00% fuzzy, 3,540 bytes</title>
 <rect x="785.59" y="523.58" width="11.13" height="8.55" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -17129,9 +17129,10 @@
 <g><title>hkpGravityGun_3: 0.00% matched, 0.00% fuzzy, 3,264 bytes</title>
 <rect x="785.59" y="532.12" width="11.13" height="7.88" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpMountedBallGun: 14.13% matched, 14.13% fuzzy, 2,264 bytes</title>
+<g><title>hkpMountedBallGun: 24.03% matched, 24.03% fuzzy, 2,264 bytes</title>
 <rect x="796.72" y="523.58" width="7.18" height="8.47" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="796.72" y="530.85" width="7.18" height="1.20" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="796.72" y="530.01" width="7.18" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="796.72" y="530.01" width="7.18" height="2.04" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpGunProjectile: 100.00% matched, 100.00% fuzzy, 104 bytes</title>
 <rect x="796.72" y="532.05" width="0.52" height="5.33" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
