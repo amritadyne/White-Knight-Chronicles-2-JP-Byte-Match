@@ -2174,6 +2174,47 @@ CALL = re.compile(r'\b(?:fn|stub)_[0-9a-f]{8}\(')
 DECL = re.compile(r'\s+[\w ]+\*? \w+;')
 
 
+def default_params(code):
+    """[code]: `if (aN != 0) { S(aN); return; } tK = F(...); S(tK);` as
+    `if (aN == 0) aN = F(...); S(aN);`: a parameter given a default by a
+    call, then one statement using it (fn_00cee780)."""
+    lines = code.split('\n')
+    head = re.match(r'^.*?\w+\((.*)\)(?: throw\(\))? \{$', lines[0])
+    if not head:
+        return []
+    types = dict((p.rsplit(' ', 1)[1], p.rsplit(' ', 1)[0]) for p in head.group(1).split(', ') if ' ' in p)
+    out = []
+    for i, l in enumerate(lines):
+        m = re.fullmatch(r'    if \(\(int\)\((a\d+)\) != \(int\)\(0\)\) \{', l)
+        if not m or i + 5 > len(lines):
+            continue
+        prm = m.group(1)
+        if prm not in types or re.search(rf'^\s+{prm} = ', code, re.M):
+            continue
+        k = i + 1
+        while k < len(lines) and lines[k].startswith('        '):
+            k += 1
+        branch = [x[4:] for x in lines[i + 1:k]]
+        if k >= len(lines) or lines[k] != '    }' or not branch or not branch[-1].startswith('    return'):
+            continue
+        tm = re.fullmatch(r'    (t\d+) = (.*);', lines[k + 1]) if k + 1 < len(lines) else None
+        if not tm:
+            continue
+        tmp = tm.group(1)
+        rest = lines[k + 2:-1]
+        if branch[-1] == '    return;':
+            branch = branch[:-1]
+        if [re.sub(rf'\b{prm}\b', tmp, x) for x in branch] != rest or not rest or tmp in tm.group(2):
+            continue
+        if sum(len(re.findall(rf'\b{tmp}\b', x)) for x in lines) != 2 + sum(len(re.findall(rf'\b{tmp}\b', x)) for x in rest):
+            continue                                       # tmp used elsewhere
+        new = (lines[:i] + [f'    if ((int)({prm}) == (int)(0)) {{', f'        {prm} = ({types[prm]})({tm.group(2)});', '    }']
+               + branch + [lines[-1]])
+        new = [x for x in new if not re.fullmatch(rf'    [\w ]+\*? {tmp};', x)]
+        out.append('\n'.join(new))
+    return out[:2]
+
+
 RECEIVER = re.compile(r'\(\((\w+)\*\)\((FIELD\(u32, (a\d+), \d+\)|(a\d+)->f_[0-9a-f]+)\)\)->(vf\d+)\(')
 
 
@@ -5493,6 +5534,9 @@ def only_forms(decls, code, calls, address):
     if 'local_vtables' in ONLY:
         for d, v, c in local_vtables(decls, code, calls):
             forms += [(d, x, c) for x in [v] + reorders(v)[:2]]
+    if 'default_params' in ONLY:
+        for v in default_params(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
     if 'hoist_receivers' in ONLY:
         for v in hoist_receivers(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
@@ -5723,6 +5767,9 @@ def _forms(item):
     # A parameter indexed as an array member (param_arrays).
     for d, v in param_arrays(decls, code):
         forms += [(d, v, calls)]
+    # A parameter defaulted by a call (default_params).
+    for v in default_params(code):
+        forms += [(decls, v, calls)]
     # Objects of virtual calls read before the first call (hoist_receivers).
     for v in hoist_receivers(code):
         forms += [(decls, v, calls)]

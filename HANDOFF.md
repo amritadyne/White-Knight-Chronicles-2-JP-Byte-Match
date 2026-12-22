@@ -255,6 +255,19 @@ tools.
     in B moves the stores: B ends at its last field instead. These are the
     hkp collectors passed to Havok queries (hkpCdBodyPairCollector,
     hkpListAgent, hkpSymmetricAgentFlipCollector).
+  - **Array move template (hand, src/game, +15).** Delta group "ours
+    extra b/bl x2, bc; lacks bclr x2" (fn_00bdae6c and 14 more, units
+    CSoundManager_CMyMQEx_4, uskCMemObj_3, CGameCharacter_5,
+    CClothParam_5): `template <class E> u32 move(E* d, const E* s, u32 n)`
+    with element sizes 2 to 96. It must be `if (d && s && d != s) { if (d
+    < s) { for (u32 i...) *d++ = *s++; } else { E* a = d + n - 1; const E*
+    b = s + n - 1; for (u32 i...) { *a = *b; a--; b--; } } return n; }
+    return 0;`: indexes (`d[i]`) or an int count lose the forward loop's
+    pointer increments or the `beq` (unsigned) count test, and `const E*
+    b` declared first swaps the registers.
+  - `default_params` (permute.py, +1, the only target): `if (aN != 0) {
+    S(aN); return; } tK = F(); S(tK);` as `if (aN == 0) aN = F(); S(aN);`
+    (fn_00cee780).
   - `hoist_receivers` (permute.py, +1 of 131): objects of virtual calls
     read from parameters (`((T*)(FIELD(u32, aN, 0)))->vf5()`) loaded into
     locals at the top of the body (fn_00e754bc: the second object loaded
