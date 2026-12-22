@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,603 match** (2026-12-22): Moss's slot find/set at -O3 (+2).
 - **28,601 match** (2026-12-22): Moss's small table functions, two at -O3 (+3).
 - **28,598 match** (2026-12-22): Moss's filebuf/streambuf/ctype STL functions by hand (+6).
 - **28,592 match** (2026-12-22): Moss's istream/ostream destructors and thunks as C++ (+16).
@@ -811,8 +812,10 @@ tools.
       src/game/auto_01016978_clear.cpp has its own flags line. Other
       library units may be -O3 too: worth a flag sweep of the
       0x1000000+ near-misses. fn_010144c0/fn_01014508 (find in 3 slots,
-      `(i<<1)&6` index): an if-chain gives 17%, loops 0% at -O2;
-      not tried at -O3.
+      +2) match at -O3 too: an inline `u8 find(const Slots*, u16)` loop
+      over `struct Slots { u16 s[3]; }` (a plain u16* loses the
+      zero-extended base), one function per file (together, the first
+      loses its form).
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset

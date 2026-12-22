@@ -6,9 +6,10 @@
 # first with -fno-ivopts and has no natural -O2 form yet.
 src/usa/game/CPostEffectManager.cpp -O2 -fno-ivopts
 
-# Two fully unrolled array clears of a library unit (the loop is unrolled
-# only at -O3; the unit's other functions match at -O2 so far).
+# Library functions with fully unrolled loops (unrolled only at -O3; their
+# units' other functions match at -O2 so far).
 src/game/auto_01016978_clear.cpp -O3
+src/game/auto_010140ec_slot*.cpp -O3
 
 # Functions that match only with other flags (flag sweep of 2026-12-13,
 # tools/research/flag_sweep.py): one file each. Scattered over 141 units, so
