@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,601 match** (2026-12-22): Moss's small table functions, two at -O3 (+3).
 - **28,598 match** (2026-12-22): Moss's filebuf/streambuf/ctype STL functions by hand (+6).
 - **28,592 match** (2026-12-22): Moss's istream/ostream destructors and thunks as C++ (+16).
 - **28,576 match** (2026-12-22): Moss's locale and streambuf destructors by hand (+5).
@@ -803,6 +804,15 @@ tools.
       0x102c074 to 0x104be00, 116/164/184 bytes: two copies of `this`),
       fn_010249f0/fn_01027f48 (100 bytes: a struct built from three
       globals, with r5-r7 spilled: an aggregate argument; 0-16%).
+      **auto_01016978 (+3):** a swap-with-last remove (fn_0102119c) and
+      two array clears (fn_01021140, fn_010211e8) that the original has
+      fully unrolled: they match only at -O3 (a pointer loop, stores
+      in the order m_count, f_20, m_dirty), so
+      src/game/auto_01016978_clear.cpp has its own flags line. Other
+      library units may be -O3 too: worth a flag sweep of the
+      0x1000000+ near-misses. fn_010144c0/fn_01014508 (find in 3 slots,
+      `(i<<1)&6` index): an if-chain gives 17%, loops 0% at -O2;
+      not tried at -O3.
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset
