@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,487 match** (2026-12-22): main (28,433: Moss's destructor
+  families) merged with Lark's 28,474. Nothing lost.
 - **28,474 match** (2026-12-22): Lark's tree_switches (+6). Nothing lost.
 - **28,468 match** (2026-12-22): main (28,420: Moss's hand matches)
   merged with Lark's 28,464. Nothing lost.
