@@ -25,6 +25,15 @@ tools.
 
 ## Current state
 
+- **28,931 match** (2026-12-22): hkpSimulation(hkpWorld*) C2/C1
+  0xe22ed4/0xe232f8 (+2). Two separate zero registers meant two of the
+  zeros are floats. The non-zero floats are TOC constants whose values
+  are masked, so the file uses placeholders 1.0f and 2.0f.
+  tools/research/hill.py found the statement order. Still open:
+  - the tyremarks C2/C1 0xf575b0/0xf578cc (87%): the array's m_size
+    store lands last in the original;
+  - auto_00e37830 0xe3c668/0xe3c6a4 (three hkArrays plus m_12 = x;
+    27-33%): the zero and 0x80000000 registers are swapped.
 - **28,929 match** (2026-12-22): +4 small Havok functions:
   - two hkpDeferredConstraintOwner helpers 0xe31a84/0xe31a98
     (`m_48 = x;` then ±1 on a counter reached through a member struct,
