@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,566 match** (2026-12-22): Lark's field_member_locals (+27).
+  Nothing lost.
 - **28,539 match** (2026-12-22): main (28,517: Moss's Havok timer
   functions) merged with Lark's 28,536. Nothing lost.
 - **28,536 match** (2026-12-22): Lark's field_members (+20). Nothing
@@ -265,8 +267,14 @@ tools.
     accesses and schedules like the original (fn_009abed4, a list push
     `if (l->head) n->next = l->head; l->head = n;`: 50% with FIELD,
     MATCH with a u32 member; a `void*` member is 75%). 1,007 game-code
-    near-misses have the shape; 2,763 variants. Next: the same for
-    FIELD on locals and on call results (`FIELD(u32, t0, 12)`).
+    near-misses have the shape; 2,763 variants.
+  - **`field_member_locals` (permute.py, +27).** The same for `void*`
+    locals (call results: `t0 = fn(...)` read as `FIELD(u32, t0,
+    12)`): the local declared a pointer to the struct, assignments
+    cast; one local at a time and all at once, also after
+    field_members. 22,104 variants. Next: locals the lift declares
+    `u32` (word-typed pointers; `kinds=('u32',)` is in the function
+    but not yet run).
   - **fn_00b4a48c, fn_00b4a524 by hand (src/game/meRenMdsTextureMX_3.cpp,
     +2).** A loop over 12-byte records from begin to begin + count: with
     typed pointers (`E12* p = ...; E12* end = p + n; for (; p != end;

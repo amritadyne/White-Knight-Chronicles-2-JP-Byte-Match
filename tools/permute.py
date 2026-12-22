@@ -3620,6 +3620,68 @@ def field_members(decls, code):
     return out
 
 
+def _fm_locals_one(decls, code, kinds=('void*',)):
+    """[(decls, code)]: field_members for `void*` locals (call results
+    and loaded pointers, `t0 = fn(...)` then `FIELD(u32, t0, 12)`): the
+    local declared as a pointer to the struct, every assignment to it
+    cast."""
+    first, rest = code.split('\n', 1)
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', first)
+    if not m0:
+        return []
+    out = []
+    kre = '|'.join(re.escape(k) for k in kinds)
+    for dm in re.finditer(rf'^    ({kre}) ([tv]\d+);$', rest, re.M):
+        p = dm.group(2)
+        acc = [(m.group(1).strip(), int(m.group(3))) for m in re.finditer(rf'FIELD\(([\w ]+\*?), ({p}), (\d+)\)', rest)]
+        if not acc or any(t not in _FM_SIZES for t, k in acc):
+            continue
+        offs = {}
+        for t, k in acc:
+            offs.setdefault(k, []).append(t)
+        if any(len({_FM_SIZES[t] for t in ts}) > 1 for ts in offs.values()):
+            continue
+        types = {k: ('u32' if _FM_SIZES[ts[0]] == 4 and all(t in ('u32', 'int', 'void*') for t in ts) else ts[0])
+                 for k, ts in offs.items()}
+        ks = sorted(types)
+        if any(a + _FM_SIZES[types[a]] > b for a, b in zip(ks, ks[1:])):
+            continue
+        name = f'fm_{m0.group(1)}_{p}'
+        fields, pos = [], 0
+        for k in ks:
+            if k > pos:
+                fields.append(f'    char pad_{pos:x}[{k - pos}];')
+            fields.append(f'    {types[k]} f_{k:x};')
+            pos = k + _FM_SIZES[types[k]]
+        sdecl = f'struct {name} {{\n' + '\n'.join(fields) + '\n};'
+        body = rest.replace(f'    {dm.group(1)} {p};\n', f'    {name}* {p};\n', 1)
+        body = re.sub(rf'^(\s*){p} = (.*);$', lambda m: f'{m.group(1)}{p} = ({name}*)({m.group(2)});', body, flags=re.M)
+        body = re.sub(rf'FIELD\(([\w ]+\*?), ({p}), (\d+)\) = \([\w ]+\*?\)\(',
+                      lambda m: f'{p}->f_{int(m.group(3)):x} = ({types[int(m.group(3))]})(', body)
+        body = re.sub(rf'FIELD\(([\w ]+\*?), ({p}), (\d+)\)',
+                      lambda m: f'{p}->f_{int(m.group(3)):x}' if m.group(1).strip() == types[int(m.group(3))]
+                      else f'(*({m.group(1).strip()}*)&{p}->f_{int(m.group(3)):x})', body)
+        out.append((decls + [sdecl], first + '\n' + body))
+    return out
+
+
+def field_member_locals(decls, code, kinds=('void*',)):
+    """[(decls, code)]: _fm_locals_one for each `void*` local accessed
+    through FIELD, one at a time and all at once (field_members for
+    locals: call results such as `t0 = fn(...)` read as `FIELD(u32, t0,
+    12)`; the local declared a pointer to the struct, assignments cast)."""
+    out = _fm_locals_one(decls, code, kinds)
+    if len(out) > 1:
+        d, c = decls, code
+        while True:
+            r = _fm_locals_one(d, c, kinds)
+            if not r:
+                break
+            d, c = r[0]
+        out.append((d, c))
+    return out
+
+
 def all_typed_results(code, calls):
     """[(code, calls)]: lift.typed_results for every such callee at once
     (fn_002e4b94: two callees whose objects get virtual calls, each alone
@@ -6309,6 +6371,12 @@ def only_forms(decls, code, calls, address):
     if 'field_members' in ONLY:
         for d, v in field_members(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:2] + tail_flips(v)[:2]]
+    if 'field_member_locals' in ONLY:
+        for d, v in field_member_locals(decls, code):
+            forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
+        for d, v in field_members(decls, code):
+            for d2, v2 in field_member_locals(d, v)[-1:]:
+                forms.append((d2, v2, calls))
     if 'elem_ptrs' in ONLY:
         for v in elem_ptrs(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
@@ -6603,6 +6671,7 @@ def _forms(item):
     forms += [(decls, v, calls) for v in elem_ptrs(code)[:4]]
     # A void* parameter's FIELD accesses as struct members (field_members).
     forms += [(d, v, calls) for d, v in field_members(decls, code)]
+    forms += [(d, v, calls) for d, v in field_member_locals(decls, code)[-2:]]
     # A tail GCC copied into both branches written once (join_tails).
     for v in join_tails(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:2]]
