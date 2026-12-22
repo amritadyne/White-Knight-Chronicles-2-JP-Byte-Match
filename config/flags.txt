@@ -16,6 +16,8 @@ src/game/hkaSkeletonMapper_2_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkErrStream_33_mapperdata.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkaAnimationControl_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkaRagdollInstance_2_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkIArchive_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkIArchive_streams.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).

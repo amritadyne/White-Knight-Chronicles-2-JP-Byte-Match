@@ -132,3 +132,17 @@
 00fc6fc0 ._ZN18hkaRagdollInstanceD2Ev
 00fc6e40 ._ZN18hkaRagdollInstanceD0Ev
 00fce400 ._ZN15unk_00fce400_a0aSERKS_
+00c9bda0 ._ZN10hkIArchiveC2EPKc6hkBool
+00c9be60 ._ZN10hkIArchiveC1EPKc6hkBool
+00c9bf7c ._ZN10hkIArchiveD2Ev
+00c9bfcc ._ZN10hkIArchiveD1Ev
+00c9c2f4 ._ZN9hkIstreamC2EPKc
+00c9c364 ._ZN9hkIstreamC1EPKc
+00c9c3d4 ._ZN9hkIstreamD2Ev
+00c9c5f0 ._ZN9hkIstreamD1Ev
+00c9f7c4 ._ZN10hkOArchiveC2EPKc6hkBool
+00c9f838 ._ZN10hkOArchiveC1EPKc6hkBool
+00ca2328 ._ZN9hkOstreamC2EPKc
+00ca2398 ._ZN9hkOstreamC1EPKc
+00ca2238 ._ZN9hkOstreamD2Ev
+00ca29f0 ._ZN9hkOstreamD1Ev

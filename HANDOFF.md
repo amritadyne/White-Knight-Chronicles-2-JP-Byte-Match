@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,701 match** (2026-12-22): Moss's Havok archive and stream constructors (+14).
 - **28,687 match** (2026-12-22): Moss's array operator= by hand (+1).
 - **28,686 match** (2026-12-22): Moss's hkaRagdollInstance destructors (+3).
 - **28,683 match** (2026-12-22): main (28,626) merged with Moss's 28,633.
@@ -921,7 +922,15 @@ tools.
       hkaRagdollInstance D1/D2/D0 (+3: removeReference loops over the
       bodies and constraints, operator delete class 14). An
       operator= freeing and reallocating `3*n+3` words (fn_00fce400,
-      +1) matches written plainly.
+      +1) matches written plainly. hkIArchive, hkIstream, hkOArchive
+      and hkOstream constructors and destructors (+14): the stream is
+      opened through `hkFileSystem::getInstance().openReader/openWriter`
+      (the singleton as `static hkFileSystem* s_instance __asm__(...)`),
+      hkBool as a struct with a `char` member (stb). The scan in
+      build/try/hkvt.txt (217 unmatched Havok-range functions that store a
+      vtable at entry) has more of these: hkSimpleLocalFrame,
+      hkStatisticsCollector, hkPackfileReader, hkStdioStreamReader,
+      hkpBroadPhaseCastCollector, and the me*/MX_* classes past 0xc80000.
       **Lead:** the other callers of fn_01057194 (vehicle instance
       0xf49d58/0xf4a618, vehicle manager 0xf54d0c, wheel collide
       0xf59c88-0xf5a008, 0xfcdf68, 0xfdf988, 0xfe29ec) and
