@@ -443,3 +443,7 @@
 00f3cbec ._ZN13hkpGravityGunC1Ev
 00dd3fe0 ._ZN31hkpCollisionFilterList_00dd3fe0C2Ev
 00dd405c ._ZN31hkpCollisionFilterList_00dd3fe0C1Ev
+00f2afd4 ._ZN31hkpDisableEntityCollisionFilterC2Ev
+00f2b158 ._ZN31hkpDisableEntityCollisionFilterC1Ev
+00f2c050 ._ZN23hkpGroupCollisionFilterC2Ev
+00f2c160 ._ZN23hkpGroupCollisionFilterC1Ev

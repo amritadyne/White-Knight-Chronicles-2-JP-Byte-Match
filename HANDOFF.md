@@ -25,6 +25,15 @@ tools.
 
 ## Current state
 
+- **28,947 match** (2026-12-22): two more filter ctors on the same
+  out-of-line hkpCollisionFilter() (+4). The base is 48 bytes.
+  - hkpDisableEntityCollisionFilter 0xf2afd4/0xf2b158: an
+    hkpEntityListener second base at 48, an hkArray at 52, and two
+    extra primary virtuals (the vtable offsets are +8).
+  - hkpGroupCollisionFilter 0xf2c050/0xf2c160: `m_noGroupCollisionEnabled
+    = true;` then a 32-step loop that zeroes the groups. The loop matches
+    only through an inline setter, `setGroup(i, 0)`: a plain
+    `m_collisionGroups[i] = 0` swaps the add operands.
 - **28,943 match** (2026-12-22): the hkpCollisionFilterList() C2/C1
   0xdd3fe0/0xdd405c (+2): the base hkpCollisionFilter() is
   out-of-line (call targets are masked, so it only needs a

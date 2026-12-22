@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.245% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,943 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.248% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,947 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -17057,14 +17057,13 @@
 <g><title>hkpPoweredChainMapper_2: 0.00% matched, 0.00% fuzzy, 4,444 bytes</title>
 <rect x="823.55" y="466.76" width="8.64" height="13.82" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpDisableEntityCollisionFilter_2: 5.21% matched, 5.21% fuzzy, 4,220 bytes</title>
+<g><title>hkpDisableEntityCollisionFilter_2: 11.47% matched, 11.47% fuzzy, 4,220 bytes</title>
 <rect x="832.19" y="466.76" width="8.20" height="13.82" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="832.19" y="479.86" width="8.20" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="832.19" y="479.86" width="8.20" height="0.72" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="832.19" y="478.99" width="8.20" height="1.58" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpGroupCollisionFilter_2: 8.63% matched, 8.63% fuzzy, 5,840 bytes</title>
+<g><title>hkpGroupCollisionFilter_2: 13.70% matched, 13.70% fuzzy, 5,840 bytes</title>
 <rect x="767.68" y="480.58" width="15.65" height="10.02" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="767.68" y="489.74" width="15.65" height="0.87" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="767.68" y="489.23" width="15.65" height="1.37" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpPhysicsSystemWithContacts_3: 67.58% matched, 67.58% fuzzy, 1,172 bytes</title>
 <rect x="783.33" y="480.58" width="4.42" height="7.13" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
