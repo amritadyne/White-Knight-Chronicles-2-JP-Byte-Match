@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **28,449 match** (2026-12-22): Moss's Havok timer macro (lift.py
+  timer_blocks, +1) and a vehicle wheel loop by hand (+1); permute.py
+  crash fix. Nothing lost.
 - **28,448 match** (2026-12-22): Moss's TLS-address and motion impulse
   hand matches (+3); lift.py declares TLS extern for addis-to-scratch,
   addi-to-saved (no change to the pruned lift). Nothing lost.
@@ -568,6 +571,24 @@ tools.
       and the inverse inertia is read through a const accessor
       (`getInv()`: its address is then the zero-extended this plus an
       index register, as in the original).
+    - **Havok timers (HK_TIMER_BEGIN/END, +2).** 369 functions read the
+      time base with a plain `mftb` (not the SDK's retry loop): Havok's
+      monitor stream timers. lift.py now writes a plain `mftb` for them
+      (mftb_blocks marks the loop form with the Rc bit), and
+      timer_blocks turns each lifted block into `HK_TIMER(stream, name,
+      bytes)` from include/wkc2_hktimer.h (the lifted form re-reads the
+      stream end; the macro reads it once, as the original). fn_00de4a1c
+      matches from the lifter; fn_00f48a78 (vehicle wheel loop) by hand
+      with references to the two wheel vectors held across the calls.
+      Not yet handled (next lead, 300 functions, most do not lift yet):
+      the two-name begin (`HK_TIMER_BEGIN_LIST`, 16 bytes, two names
+      stored), a struct-typed thread-local (`(&tls)->f_0`), and blocks
+      where the stream pointer is read before the `if`. The macro must
+      stay out of wkc2.h: three more typedefs there swap operands in
+      fn_0001c894, fn_0097e664 and fn_00a9407c (see wkc2_bf64.h).
+    - **permute.py crash fixed.** The member_stores line of `_forms`
+      (8ae06cd) called tail_flips(None) for a function lifted as void:
+      a restricted run on such a function stopped the permute stage.
     - **Finish constructors (not solved).** Havok `T(hkFinishLoadedObjectFlag
       f)` constructors (29 lifts starting `a0->f_0 = g; if (a1 != 0)`):
       fn_00d9e774 gets to a 7-line diff with root (fields, the

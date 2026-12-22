@@ -6471,8 +6471,8 @@ def _forms(item):
         if objects not in (decls, defined):
             forms += [(objects, v, calls) for v in tail_flips(code)]
         # with the members set in order (member_stores; fn_006ab0ec)
-        forms += [(d, v2, calls) for v in tail_flips(void)[:1] for v2 in member_stores(v, 2)
-                  for d in (defined, defined_objects(decls, void))]
+        forms += [(d, v2, calls) for v in tail_flips(code)[:1] for v2 in member_stores(v, 2)
+                  for d in (defined, objects)]
     # with template static members' guards as `if (++G == 1)` (static_guards)
     sg = static_guards(void or code) if not big else None
     if sg:
