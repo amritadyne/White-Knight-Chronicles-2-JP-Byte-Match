@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **28,433 match** (2026-12-22): Moss's destructors with a conditional
+  body (+13: an auto unit, hkMemoryStreamReader, two Havok classes and
+  the stdio stream writer). Nothing lost.
 - **28,420 match** (2026-12-22): Moss's two float record writers and
   two hook calls (+4) merged with main's 28,416. Nothing lost.
 - **28,416 match** (2026-12-22): main (28,369: Moss's ptr_hoists,
