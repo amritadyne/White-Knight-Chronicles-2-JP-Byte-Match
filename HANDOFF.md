@@ -25,6 +25,12 @@ tools.
 
 ## Current state
 
+- **28,773 match** (2026-12-22, end of the night): main holds both
+  sessions' work. Lark's last push (09:15) is merged in. Nothing from
+  either side lost. Moss's night: 28,227 → 28,773 in Havok, Dinkumware STL
+  and constructors/destructors by hand. Leads are under the hand-matching
+  notes: the Havok interface-base destructors, the r30/r31 swap in
+  3-level destructors, and twin scans in build/try/*.txt.
 - **28,773 match** (2026-12-22): Moss's hkpSphereShape constructors (+2).
 - **28,771 match** (2026-12-22): Moss's hkpTransformShape destructors (+2).
 - **28,769 match** (2026-12-22): Moss's hkStdioStreamWriter D1 (+1).
