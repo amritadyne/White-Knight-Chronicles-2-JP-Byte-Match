@@ -401,3 +401,4 @@
 00d95588 ._Z27finishLoadedObject_00d95588Pvi
 00ddc7bc ._Z16destroy_00ddc7bcP21hkpConvexPieceShape_d
 00d81b40 ._Z16destroy_00d81b40P20hkpShapeCollection_d
+00d974d0 ._Z27finishLoadedObject_00d974d0Pvi

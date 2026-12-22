@@ -25,6 +25,16 @@ tools.
 
 ## Current state
 
+- **28,902 match** (2026-12-22): the hkpPlaneShape finish function
+  (+1): hkpShape → hkpHeightFieldShape { m_type = 25; } → own
+  { m_type = 28; }. Open, at fixed register or order differences:
+  - hkStatisticsCollector C2/C1 0xcd9ea8/0xcda0d4 (43%): the original
+    puts the vptrs in r8/r9, ours in r10/r11;
+  - the agent D2s 0xdbce4c/0xdbe2a8 and hkpMeshShape 0xd95b80 save
+    r27-r30 and never use them, which we can't reproduce;
+  - hkpConvexVerticesShape finish 0xd8e454/0xd8e974 has types
+    26, 17, then 6 when finishing. The 17 store goes through r3, not
+    the zext pointer; no chain of 3-5 levels fits.
 - **28,901 match** (2026-12-22): the call-free D2 destructors of
   hkpConvexPieceShape 0xddc7bc and hkpShapeCollection 0xd81b40 (+2).
   These have no D1 twin in the binary. Use a plain function that calls

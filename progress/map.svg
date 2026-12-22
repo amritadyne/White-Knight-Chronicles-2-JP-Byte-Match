@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
 <text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.216% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,901 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,902 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -15006,9 +15006,9 @@
 <rect x="955.19" y="70.50" width="1.08" height="3.00" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="955.19" y="70.50" width="1.08" height="3.00" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpPlaneShape: 26.37% matched, 26.37% fuzzy, 364 bytes</title>
+<g><title>hkpPlaneShape: 43.96% matched, 43.96% fuzzy, 364 bytes</title>
 <rect x="952.40" y="73.49" width="3.87" height="2.52" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="952.40" y="75.35" width="3.87" height="0.67" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="952.40" y="74.91" width="3.87" height="1.11" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>_GLOBAL__N__ZN26hkpSampledHeightFieldShapeC2ERK30hkpSampledHeightFieldBaseCinfoNS_15HeightFieldTypeE_NearestHitCollector: 10.71% matched, 10.71% fuzzy, 112 bytes</title>
 <rect x="952.40" y="76.02" width="1.55" height="1.94" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
