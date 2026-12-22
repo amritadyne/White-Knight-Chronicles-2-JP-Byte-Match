@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,187 match** (2026-12-22): Lark's bool_stores with null_stores (+4)
+  and wide_ptr_args (+4). Nothing lost.
 - **28,179 match** (2026-12-22): Lark's bitfield_inserts with pure_stubs (+6,
   the fn_005ac690 family). Nothing lost.
 - **28,173 match** (2026-12-22): main's hoist_receivers (28,159) merged

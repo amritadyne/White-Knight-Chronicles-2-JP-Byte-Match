@@ -2882,6 +2882,53 @@ def wide_mixed_params(code, calls, limit=4):
     return out[:limit]
 
 
+def wide_ptr_args(code, calls, limit=4):
+    """[(code, calls)] with an int callee parameter that some call passes a
+    pointer (`(int)(t2)`, t2 a void*) declared long long and those pointers
+    passed as u32: the original zero-extends the pointer (clrldi) and
+    passes its int arguments as they are (fn_003fcb74: stub(a0, a1) and
+    stub(a0, vf7()), `clrldi r4,r3,32` where ours has extsw). Each
+    parameter alone, then all."""
+    head, _, body = code.partition('\n')
+    ptrs = set(re.findall(r'\b\w+ ?\*+ ?(\w+)(?=[,;)=])', head + '\n' + '\n'.join(
+        l for l in body.split('\n') if re.match(r'^    [\w:]+ ?\*+ ?\w+;$', l))))
+    if not ptrs:
+        return []
+    names = {key: callee_name(key, local) for key, (_, _, local) in calls.items()}
+    found = []
+    for key, fname in names.items():
+        rtype, types, local = calls[key]
+        spans = _call_spans(body, fname)
+        for i, ty in enumerate(types):
+            if ty != 'int':
+                continue
+            if any(len(args) > i and re.fullmatch(r'\(int\)\((\w+)\)', args[i])
+                   and re.fullmatch(r'\(int\)\((\w+)\)', args[i]).group(1) in ptrs for _, _, args in spans):
+                found.append((key, i))
+    if not found:
+        return []
+    sets = [[x] for x in found] + ([found] if len(found) > 1 else [])
+    out = []
+    for sel in sets:
+        new, text = dict(calls), body
+        for key, i in sel:
+            fname = names[key]
+            for st, en, args in reversed(_call_spans(text, fname)):
+                if len(args) <= i:
+                    continue
+                pm = re.fullmatch(r'\(int\)\((\w+)\)', args[i])
+                if pm and pm.group(1) in ptrs:
+                    a2 = list(args)
+                    a2[i] = f'(u32)({pm.group(1)})'
+                    text = text[:st] + f'{fname}({", ".join(a2)})' + text[en:]
+            rtype, types, local = new[key]
+            t2 = list(types)
+            t2[i] = 'long long'
+            new[key] = (rtype, tuple(t2) if isinstance(types, tuple) else t2, local)
+        out.append((head + '\n' + text, new))
+    return out[:limit]
+
+
 def all_typed_results(code, calls):
     """[(code, calls)]: lift.typed_results for every such callee at once
     (fn_002e4b94: two callees whose objects get virtual calls, each alone
@@ -5527,6 +5574,9 @@ def only_forms(decls, code, calls, address):
     if 'hoist_receivers' in ONLY:
         for v in hoist_receivers(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'wide_ptr_args' in ONLY:
+        for v, c in wide_ptr_args(code, calls):
+            forms += [(decls, x, c) for x in [v] + reorders(v)[:2]]
     if 'bitfield_inserts' in ONLY:
         for d, v in bitfield_inserts(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
@@ -5561,6 +5611,10 @@ def only_forms(decls, code, calls, address):
             # arguments as the original, then a reorder of the byte stores)
             for c2 in valued_voids(v, c):
                 forms += [(d2, x, c2) for x in [v] + reorders(v)[:8]]
+            # with null_stores (fn_0043d9a0: a bool member set, a global
+            # pointer cleared, then a reorder of the stores)
+            for v2 in null_stores(v):
+                forms += [(d2, x, c) for x in [v2] + reorders(v2)[:8]]
     if 'null_tests' in ONLY:
         for d2, v in null_tests(decls, code):
             forms += [(d2, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
@@ -5770,6 +5824,9 @@ def _forms(item):
         forms += [(d, v, calls)]
         # with the callees pure (fn_005ac690: stdu before the argument mr)
         forms += [(d, v, c) for c in pure_stubs(calls)]
+    # Pointers passed zero-extended to a long long parameter (wide_ptr_args).
+    for v, c in wide_ptr_args(code, calls):
+        forms += [(decls, v, c)]
     # Narrow callee parameters declared u32 (wide_narrow_args).
     for v, c in wide_narrow_args(code, calls):
         forms += [(decls, v, c)]
@@ -5784,6 +5841,8 @@ def _forms(item):
         forms += [(d2, x, c) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
         for c2 in valued_voids(v, c):
             forms += [(d2, x, c2) for x in [v] + reorders(v)[:4]]
+        for v2 in null_stores(v):
+            forms += [(d2, x, c) for x in [v2] + reorders(v2)[:4]]
     # Words tested against zero as pointers (null_tests).
     for d2, v in null_tests(decls, code):
         forms += [(d2, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
