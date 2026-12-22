@@ -360,8 +360,8 @@ tools.
     `for`, guard kept or dropped, and lets the pointer take the place of
     the local it is copied from (that copy is what cost the match: an
     extra `mr`).
-  - **`counted_records` (+1, and fn_0041831c, fn_0043f19c by the same
-    forms).** Variants of it: the loop test's operands swapped; the
+  - **`counted_variants` (ONLY name; +1, and fn_0041831c, fn_0043f19c
+    by the same forms).** Variants of counted_loops: the loop test's operands swapped; the
     counter declared `u32` when the test is unsigned (fn_0041831c); the
     FIELD accesses on the stepped pointer read through a cast to a
     record struct of the step's size, `((R16*)p)->c` (fn_0043f19c: with
@@ -373,10 +373,14 @@ tools.
   - **Newer forms on Havok (+2):** void_flips, member_stores,
     min_arity, chain_switches, tree_switches, elem_ptrs, field_members,
     field_member_locals, field_member_words, counted_loops,
-    counted_records, field_globals, join_tails, wide_ptr_args and
+    counted_variants (then still called counted_records, which also ran
+    the older counted_records form), field_globals, join_tails, wide_ptr_args and
     field_indexes on the 133 Havok near-misses at 60%+ of
     check_unpruned.log: 1,334 new variants (713 more tried before), 2
-    matches. Not yet run on the ~2,100 Havok near-misses below 60%.
+    matches; the same on the 1,924 below 60%: 49,360 variants, 3.
+  - **`counted_below` (+2):** a loop the lift tests `n != i` written
+    `(u32)i < (u32)n` with a u32 counter (fn_00964100); 280 variants
+    on all 13,865 near-misses.
   - **Dead ends.** FIELD on struct-typed parameters (220 near-misses)
     is mostly bitfield reads (`FIELD(BF8, a0, K).bN`): Moss's topic.
     fn_008d9ebc: `long long` a3/a4 removes the extsw (86% -> the

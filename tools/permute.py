@@ -4082,6 +4082,30 @@ def counted_loops_records(decls, code):
     return out
 
 
+def counted_loops_below(code):
+    """counted_loops whose test the lift writes `n != i` written
+    `(u32)i < (u32)n` with the counter declared u32 (fn_00964100: GCC
+    turns an unsigned `<` loop it can count into `!=`)."""
+    out = []
+    for v in counted_loops(code):
+        m = re.search(r'for \(([tv]\d+) = \(int\)\(0\); (.+); \1 = ', v)
+        if not m or f'    int {m.group(1)};\n' not in v:
+            continue
+        vi = m.group(1)
+        cond = m.group(2)
+        parts = None
+        if cond.endswith(f' != (int)({vi})'):
+            parts = cond[:-len(f' != (int)({vi})')]
+        elif cond.startswith(f'(int)({vi}) != '):
+            parts = cond[len(f'(int)({vi}) != '):]
+        if parts is None:
+            continue
+        n = re.sub(r'^\(int\)', '', parts)
+        w = v[:m.start(2)] + f'(u32)({vi}) < (u32){n}' + v[m.end(2):]
+        out.append(w.replace(f'    int {vi};\n', f'    u32 {vi};\n', 1))
+    return out
+
+
 def all_typed_results(code, calls):
     """[(code, calls)]: lift.typed_results for every such callee at once
     (fn_002e4b94: two callees whose objects get virtual calls, each alone
@@ -6776,7 +6800,11 @@ def only_forms(decls, code, calls, address):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
             forms += [(d, x, calls) for d, x in field_member_locals(decls, v, ('u32',))[-1:]]
             forms += [(decls, x, calls) for x in tail_flips(v)[:2]]
-    if 'counted_records' in ONLY:
+    if 'counted_below' in ONLY:
+        for v in counted_loops_below(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + tail_flips(v)[:1]]
+            forms += [(d, x, calls) for d, x in field_member_locals(decls, v, ('u32',))[-1:]]
+    if 'counted_variants' in ONLY:
         for v in counted_loops_swapped(code) + counted_loops_unsigned(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + tail_flips(v)[:1]]
         for d, v in counted_loops_records(decls, code):
@@ -7095,6 +7123,7 @@ def _forms(item):
     forms += [(d, v, calls) for d, v in field_member_locals(decls, code)[-2:]]
     forms += [(decls, v, calls) for v in counted_loops(code)]
     forms += [(decls, v, calls) for v in counted_loops_unsigned(code)]
+    forms += [(decls, v, calls) for v in counted_loops_below(code)]
     forms += [(d, v, calls) for d, v in counted_loops_records(decls, code)]
     forms += [(d, v, calls) for d, v in (field_globals(decls, code) + field_nested(decls, code))[-2:]]
     # A tail GCC copied into both branches written once (join_tails).
