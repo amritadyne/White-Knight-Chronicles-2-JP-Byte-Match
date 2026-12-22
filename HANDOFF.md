@@ -25,6 +25,12 @@ tools.
 
 ## Current state
 
+- **28,864 match** (2026-12-22): Moss's four D2/D1 pairs that release
+  one member (+8): hkpKeyframedRigidMotion and three constraint-data
+  classes. They were generated with an intermediate level between the
+  own class and hkReferencedObject (build/try/hc/dt_*_L1.cpp). The
+  class names are placeholders; build/try/hc/shape2.py finds this
+  shape.
 - **28,856 match** (2026-12-22): **the r30/r31 swap is solved** (+10).
   The 3-level Havok destructors that ended at 87-94% had one
   inheritance level too few:

@@ -65,6 +65,10 @@ src/game/hkpConvexVerticesShape_dtor.cpp -O2 -fno-strict-aliasing -fno-exception
 src/game/hkpConvexTransformShape_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpConvexTranslateShape_2_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpConvexTransformShapeBase_2_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpKeyframedRigidMotion_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConstraintData_4_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpPointToPathConstraintData_2_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConstraintData_7_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).

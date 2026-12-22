@@ -356,3 +356,11 @@
 00d8d8d8 ._ZN23hkpConvexTranslateShapeD1Ev
 00d8a434 ._ZN27hkpConvexTransformShapeBaseD1Ev
 00d8a394 ._ZN27hkpConvexTransformShapeBaseD0Ev
+00dfe884 ._ZN11dt_00dfe884D2Ev
+00dfe96c ._ZN11dt_00dfe884D1Ev
+00e57590 ._ZN11dt_00e57590D2Ev
+00e577c4 ._ZN11dt_00e57590D1Ev
+00e59ef4 ._ZN11dt_00e59ef4D2Ev
+00e5a348 ._ZN11dt_00e59ef4D1Ev
+00e5b074 ._ZN11dt_00e5b074D2Ev
+00e5b0d8 ._ZN11dt_00e5b074D1Ev
