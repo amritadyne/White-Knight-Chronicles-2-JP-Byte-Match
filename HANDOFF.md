@@ -401,11 +401,14 @@ tools.
       range: not run there; a restricted run on build/addrs_pt.txt
       would measure them). Measured on the 15 Havok ones: 11 match
       (smeResTexProjAnime_2 last-element calls).
-    - Lead: three hkClass static initializers (fn_00d81b68, fn_00d88cec,
-      fn_00d9e3f8) match with the 9th and 11th arguments of fn_00c92cd0
-      swapped: the lifter mixes up two pointer constants passed on the
-      stack (build/try/bv/as.py tries every swap of void* stack
-      arguments; 3 of 24 such near-misses match).
+    - **`stack_swaps` (permute.py, +3).** Two pointer arguments a call
+      passes on the stack (9th and later) swapped: the lift mixes up two
+      constants stored to the parameter area (hkClass constructor
+      fn_00c92cd0 in fn_00d81b68, fn_00d88cec, fn_00d9e3f8). 24 near-
+      misses have such calls, all at or above 0xbd0000; 3 match.
+    - **Effect array release (src/game/CParticleEffectDrawManager_5_arr.cpp,
+      +2).** Cache the heap pointer and walk a local element pointer;
+      clear the array pointer before the count.
     - **me* resource destructors (src/game/me*_res.cpp, +12: D2 and D0
       of six units).** A pointer array member freed element by element
       (keep `&data[i]` in a local: the original stores 0 through the

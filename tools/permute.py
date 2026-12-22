@@ -2253,6 +2253,30 @@ def hoist_receivers(code):
     return ['\n'.join([lines[0]] + body[:k] + decls + loads + text.split('\n') + [lines[-1]])]
 
 
+def stack_swaps(code):
+    """[code] with two pointer arguments a call passes on the stack (the
+    9th and later) swapped: the lift can mix up two constants stored to
+    the parameter area (fn_00d81b68: hkClass constructor fn_00c92cd0,
+    the 9th and 11th arguments). At most 6."""
+    lines = code.split('\n')
+    out = []
+    for i, l in enumerate(lines):
+        spans = _call_args(l)
+        if len(spans) < 10:
+            continue
+        args = [l[a:b] for a, b in spans]
+        ptrs = [k for k in range(8, len(args)) if args[k].strip().startswith('(void*)')]
+        for x, y in itertools.combinations(ptrs, 2):
+            new = list(args)
+            new[x], new[y] = args[y], args[x]
+            nl = l
+            for k in range(len(spans) - 1, -1, -1):
+                a, b = spans[k]
+                nl = nl[:a] + new[k] + nl[b:]
+            out.append('\n'.join(lines[:i] + [nl] + lines[i + 1:]))
+    return out[:6]
+
+
 PTR_TEST = re.compile(r'^(\s+)if \(\(int\)\((.+)\) (!=|==) \(int\)\(0\)\) \{$')
 
 
@@ -5720,6 +5744,9 @@ def only_forms(decls, code, calls, address):
     if 'default_params' in ONLY:
         for v in default_params(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
+    if 'stack_swaps' in ONLY:
+        for v in stack_swaps(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
     if 'ptr_hoists' in ONLY:
         for v in ptr_hoists(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
@@ -5974,6 +6001,9 @@ def _forms(item):
         forms += [(d, v, calls)]
     # A parameter defaulted by a call (default_params).
     for v in default_params(code):
+        forms += [(decls, v, calls)]
+    # Pointer arguments on the stack the other way round (stack_swaps).
+    for v in stack_swaps(code):
         forms += [(decls, v, calls)]
     # Element addresses tested for null as pointers (ptr_hoists).
     for v in ptr_hoists(code):
