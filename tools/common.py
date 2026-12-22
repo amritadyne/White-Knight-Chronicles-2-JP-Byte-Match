@@ -144,7 +144,7 @@ class Object:
                 for i in range(s['size'] // 24):
                     st_name, st_info, _, st_shndx, st_value, st_size = struct.unpack_from(
                         '>IBBHQQ', d, s['offset'] + i * 24)
-                    self.symbols.append(dict(name=string(strtab, st_name), type=st_info & 15,
+                    self.symbols.append(dict(name=string(strtab, st_name), type=st_info & 15, bind=st_info >> 4,
                                              section=st_shndx, value=st_value, size=st_size))
         self.relocations = {}   # section index -> [(offset, type, symbol)]
         for s in self.sections:

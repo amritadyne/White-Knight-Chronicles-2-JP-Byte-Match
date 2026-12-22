@@ -471,6 +471,7 @@ def main():
             continue
         obj = Object(obj_path)
         rel = src.relative_to(ROOT).as_posix()
+        weak = {s['name'] for s in obj.symbols if s['bind'] == 2}
         for name, section, start, size in obj.functions():
             if f'{rel}:{name}' in symbols:        # a name many files have (static initializers): mapped per file
                 name = f'{rel}:{name}'
@@ -489,6 +490,10 @@ def main():
                     continue
                 # Likewise a C2 constructor whose C1 is mapped: the original kept one copy.
                 if 'C2E' in name and name.replace('C2E', 'C1E', 1) in symbols:
+                    continue
+                # Any destructor of a class whose D0 is mapped, and the weak destructors GCC emits beside
+                # the vtable of an inline helper class: side products, not functions someone forgot to map.
+                if re.search(r'D[012]Ev$', name) and (name in weak or name[:-4] + 'D0Ev' in symbols):
                     continue
                 if not rel.startswith(('src/gen/', 'src/cls/', 'src/usa/', 'src/hk/', 'src/hkrefl/')):   # generated files carry extra
                     problems.append(f'{src.relative_to(ROOT)}: {name} is not in config/symbols.txt')
@@ -560,6 +565,8 @@ def main():
           f"({m['matchedCodePercent']:.4f}% of code, fuzzy {m['fuzzyMatchPercent']:.4f}%)")
     for p in problems:
         print('warning:', p)
+    if problems:
+        print(f'{len(problems)} problems: the GitHub build fails on these, so fix them before pushing')
     return 1 if any('compile failed' in p for p in problems) else 0
 
 
