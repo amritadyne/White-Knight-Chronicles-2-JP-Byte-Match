@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 11.895% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,557 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 11.901% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,562 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -2279,9 +2279,9 @@
 <rect x="120.56" y="512.55" width="0.14" height="9.25" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="120.56" y="512.55" width="0.14" height="9.25" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CScene_Event: 21.42% matched, 21.42% fuzzy, 15,724 bytes</title>
+<g><title>CScene_Event: 22.06% matched, 22.06% fuzzy, 15,724 bytes</title>
 <rect x="97.49" y="521.80" width="23.20" height="18.20" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="97.49" y="536.10" width="23.20" height="3.90" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="97.49" y="535.99" width="23.20" height="4.01" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CScene_Base_4: 100.00% matched, 100.00% fuzzy, 12 bytes</title>
 <rect x="120.70" y="302.18" width="11.30" height="0.03" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -14132,9 +14132,9 @@
 <rect x="768.95" y="179.64" width="8.13" height="3.30" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="768.95" y="179.64" width="8.13" height="3.30" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkBufferedStreamReader: 9.74% matched, 9.74% fuzzy, 3,244 bytes</title>
+<g><title>hkBufferedStreamReader: 26.76% matched, 26.76% fuzzy, 3,244 bytes</title>
 <rect x="777.08" y="123.30" width="7.10" height="12.27" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="777.08" y="134.38" width="7.10" height="1.20" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="777.08" y="132.29" width="7.10" height="3.28" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkMemoryStreamReader: 37.18% matched, 37.18% fuzzy, 1,700 bytes</title>
 <rect x="784.19" y="123.30" width="7.04" height="6.49" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -17598,9 +17598,9 @@
 <g><title>auto_00f9c950: 0.00% matched, 0.00% fuzzy, 2,148 bytes</title>
 <rect x="951.07" y="313.64" width="8.93" height="6.46" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_00f9d1b8: 0.56% matched, 0.56% fuzzy, 158,544 bytes</title>
+<g><title>auto_00f9d1b8: 0.78% matched, 0.78% fuzzy, 158,544 bytes</title>
 <rect x="898.99" y="320.10" width="61.01" height="69.80" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="898.99" y="389.52" width="61.01" height="0.39" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="898.99" y="389.36" width="61.01" height="0.55" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_00fc3d50: 0.00% matched, 0.00% fuzzy, 3,952 bytes</title>
 <rect x="898.99" y="389.90" width="12.19" height="8.71" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

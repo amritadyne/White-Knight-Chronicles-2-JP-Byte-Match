@@ -12,7 +12,7 @@ those constants changed. This tool:
    offsets and the immediates of li/addi/cmpwi/cmplwi/mulli/subfic/ori/andi
    masked;
 3. for each unmatched function with a matched sibling whose source is in
-   src/perm/ or src/lift/: copies that file's declarations and the
+   src/perm/, src/lift/ or src/game/: copies that file's declarations and the
    sibling's function, renames the address, and swaps each differing
    immediate's literal for the new value (in the function body, then in
    the whole text, then not at all);
@@ -143,7 +143,7 @@ def main():
                 defined.add(int(m.group(1), 16))
     # Templates: matched functions whose source is a generated file.
     source = {}
-    for d in ('perm', 'lift'):
+    for d in ('perm', 'lift', 'game'):
         for f in sorted((ROOT / 'src' / d).glob('*.cpp')):
             text = f.read_text(encoding='utf-8', errors='replace')
             for m in re.finditer(r'^\S.*?\bfn_([0-9a-f]{8})\([^\n]*[^;\n]$', text, re.M):

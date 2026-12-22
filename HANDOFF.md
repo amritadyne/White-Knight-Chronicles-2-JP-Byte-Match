@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,562 match** (2026-12-22): Moss's clone.py on hand files (+1) and
+  hkBufferedStreamReader, factorial and binomial by hand (+4).
 - **28,557 match** (2026-12-22): Moss's hkOstream, hkStreamReader and
   hkArray::swap by hand (+14).
 - **28,543 match** (2026-12-22): Moss's hkString by hand (+6).
@@ -718,6 +720,18 @@ tools.
       byte-identical unmatched functions after each hand match. Open:
       hkArray's `n <= capacity` check (fn_00cb7df0, 77.8%, compare
       operands reversed; also fn_00cb7c88, fn_00fcd73c).
+    - **clone.py takes src/game templates (+1).** A hand match's
+      byte-identical siblings (apart from relocations and immediates) are
+      cloned like the generated ones: it found fn_00318fa8 from Lark's
+      CScene_Game hand file.
+    - **hkBufferedStreamReader read and skip, factorial and binomial by
+      hand (+4).** read: copy what is buffered, advance, `left -= avail`,
+      then refill (vf13, nonzero is failure: return `n - left`). The
+      factorial is the table for n <= 10 and a loop from 11 (inline,
+      used three times by the binomial). Open in auto_00f9d1b8: the
+      hkVector4 add/sub (fn_00f9d848, fn_00f9d894, 16%: load order), a
+      knot test (fn_00f9d630: the original does not fold `[i + 1]`
+      into an offset), a minimum (loop-alignment nop).
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset
