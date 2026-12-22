@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,341 match** (2026-12-22): main (28,321: flag permute hits, full
+  permute) merged with Lark's 28,333. Nothing lost.
 - **28,333 match** (2026-12-22): Lark's member_stores with runs of two
   in static initializers (+11). Nothing lost.
 - **28,322 match** (2026-12-22): Lark's member_stores (+7) and
