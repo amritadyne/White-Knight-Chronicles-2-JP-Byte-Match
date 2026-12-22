@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,539 match** (2026-12-22): main (28,517: Moss's Havok timer
+  functions) merged with Lark's 28,536. Nothing lost.
 - **28,536 match** (2026-12-22): Lark's field_members (+20). Nothing
   lost.
 - **28,516 match** (2026-12-22): main (28,513: Moss's Havok timer
