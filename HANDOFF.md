@@ -34,6 +34,8 @@ tools.
   Nothing lost.
 - **28,463 match** (2026-12-22): Lark's chain_switches (+47). Nothing
   lost.
+- **28,445 match** (2026-12-22): Moss's free-list deleting destructors
+  (+12, Havok collectors). Nothing lost.
 - **28,433 match** (2026-12-22): Moss's destructors with a conditional
   body (+13: an auto unit, hkMemoryStreamReader, two Havok classes and
   the stdio stream writer). Nothing lost.
@@ -565,6 +567,33 @@ tools.
       build/try/fr/dtgen.py
       tries 8 hierarchies on one body. 19 such lifts above 0xbd0000
       (build/addrs_dt.txt).
+    - **Free-list deleting destructors (+12, src/game/*_d0.cpp,
+      deltas group "ours extra lwzx2,or/mr,rldiclx3", 144 bytes x13).**
+      Collector D0s whose delete pushes the object on a thread-memory
+      free list inline: `if (tm->m_lists[row].m_num < tm->m_max)
+      push(p); else onRowFull(tm, row, p, k)` (fn_00c8e590 with k=32,
+      fn_01057614 with k=2; the list sits at 40 + 8*row, m_max at 36).
+      Two keys: the operator delete sits on an empty polymorphic root
+      (`stub_*_b`, whose inline destructor's vtable store is the one
+      left); and the pointer is held as `u32 q = (u32)p`, pushed as
+      `(void*)q` and passed to a callee declared with an
+      `unsigned long long` parameter: with `void*`, GCC zero-extends p
+      (`clrldi`) in the call block, as for any pointer argument after a
+      branch. D2/D1 of each class are mapped in config/symbols.txt to a
+      trivial destructor storing the same base vtable (a src/gen match).
+      build/try/fr/flgen.py writes one. fn_00da8c98 stays at 80.56%:
+      GCC loads the vtable into r0 later than the original.
+    - **Finish constructors (not solved).** Havok `T(hkFinishLoadedObjectFlag
+      f)` constructors (29 lifts starting `a0->f_0 = g; if (a1 != 0)`):
+      fn_00d9e774 gets to a 7-line diff with root (fields, the
+      `if (f.m_finishing)` writes) <- empty <- Der and a vtable member
+      (build/try/fr/fcgen.py, fc_gen2.py), but the middle level's vtable
+      store goes through this, not the zero-extended copy. fn_00e5cfac
+      (deltas group of 8, member finish calls): 5-line diff, one vtable
+      store dropped and the call block laid out first
+      (build/try/fr/gcgen.py, 308 hierarchies). The stdio stream writer
+      constructor fn_00ca9410: 6 lines, the original reuses one `li 1`
+      for f_6, f_c and the call argument.
     - **Leads not solved:** fn_00c999c0 (allocator then vtable and two
       u16 stores; the original stores f_4 before the vtable through the
       unextended return register, no permutation of the three stores
