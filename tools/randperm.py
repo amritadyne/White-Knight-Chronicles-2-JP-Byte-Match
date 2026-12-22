@@ -275,7 +275,7 @@ def m_merge_decls(code, rng):
 
 
 # Whole-function forms of tools/permute.py taking (code), returning [code].
-FORMS = ['reorders', 'flips', 'tail_flips', 'swaps', 'merge_ors', 'pointer_tests', 'hoist_args', 'hoist_args_b',
+FORMS = ['reorders', 'flips', 'tail_flips', 'swaps', 'merge_ors', 'pointer_tests', 'pointer_compares', 'hoist_args', 'hoist_args_b',
          'hoist_loads', 'sorted_stores', 'store_swaps', 'fma_swaps', 'voided', 'wide_ops', 'xor_compares',
          'switch_types', 'return_types', 'branch_returns', 'shared_returns', 'memsets', 'word_memsets',
          'uint_params', 'int_params', 'nested_calls', 'vec_temps', 'abs_selects', 'magic_divides', 'expect_tests',

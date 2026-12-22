@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import JOBS
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_flags, load_functions, load_units
-from lift import _call_spans, callee_name, EXTERN_PURE, EXTERN_NOTHROW, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, u32_objects, u32_voids, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
+from lift import _call_spans, callee_name, EXTERN_PURE, EXTERN_NOTHROW, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, u32_objects, u32_voids, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, may_throw, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -2853,17 +2853,18 @@ def param_homes(decls, code, address, frame=None):
         if s < 0 or s % 8 or s // 8 >= len(params):
             continue
         k = s // 8
-        if not re.search(rf'\ba{k}$', params[k]):
+        n = re.search(r'\b([af]\d+)$', params[k])            # a float too: its own name (fn_00a77ccc)
+        if not n or n.group(1)[0] == 'a' and n.group(1) != f'a{k}':
             continue
-        homes[f] = (t, k)
+        homes[f] = (t, k, n.group(1))
     if not homes:
         return []
     new_body = body
-    for f, (t, k) in homes.items():
+    for f, (t, k, n) in homes.items():
         # drop the store of the parameter into the member, keep the rest
-        new_body = re.sub(rf'^    l\.{f} = \({re.escape(t)}\)\(a{k}\);\n', '', new_body, flags=re.M)
-        new_body = re.sub(rf'\bl\.{f}\b', f'a{k}', new_body)
-        params[k] = f'{t} a{k}'
+        new_body = re.sub(rf'^    l\.{f} = (?:\({re.escape(t)}\)\({n}\)|{n});\n', '', new_body, flags=re.M)
+        new_body = re.sub(rf'\bl\.{f}\b', n, new_body)
+        params[k] = f'{t} {n}'
     left = [f for _, f, _ in members if f not in homes]
     d2 = list(decls)
     if not any(re.search(rf'\bl\.{f}\b', new_body) for f in left) and not re.search(r'\(&l\)|\bl\b(?!\.)', new_body.replace('    unk_', '')):
@@ -5997,7 +5998,7 @@ def bf_narrow(code):
     return [(decls, new)] if decls else []
 
 
-def pointer_tests(code):
+def pointer_compares(code):
     """[code]: equality tests of a void* variable against an int-cast value,
     (int)(v3) != (int)(X), written as pointer tests, v3 != (void*)(X):
     GCC then orders the compare's operands as the original (cmpw r31,r30
@@ -7013,8 +7014,8 @@ def only_forms(decls, code, calls, address):
     if 'bf_narrow' in ONLY:
         for extra, v in bf_narrow(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
-    if 'pointer_tests' in ONLY:
-        for v in pointer_tests(code):
+    if 'pointer_compares' in ONLY:
+        for v in pointer_compares(code):
             forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     if 'char_params' in ONLY:
         for v in char_params(code):
@@ -7281,8 +7282,8 @@ def _forms(item):
     # 64-bit bit fields of up to 32 bits stored as unsigned int (bf_narrow).
     for extra, v in bf_narrow(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
-    # Equality tests of void* variables as pointer tests (pointer_tests).
-    for v in pointer_tests(code):
+    # Equality tests of void* variables as pointer tests (pointer_compares).
+    for v in pointer_compares(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     # int parameters used as bases declared char* (char_params).
     for v in char_params(code):
@@ -7533,6 +7534,7 @@ def install(found):
             for callees, keep in files:
                 if all(callees.get(t, c) == c for t, c in calls.items()) \
                         and not any(t in {a for a, *_ in keep} for t in calls) and address not in callees \
+                        and may_throw(decls, code) == may_throw(*keep[0][1:]) \
                         and len(set().union(defined_slots(decls), *(defined_slots(d) for _, d, _ in keep))) <= 1 \
                         and merge_slots(keep + [(address, decls, code)]) is not None:
                     callees.update(calls)
