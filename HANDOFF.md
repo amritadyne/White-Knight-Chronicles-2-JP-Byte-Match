@@ -25,6 +25,15 @@ tools.
 
 ## Current state
 
+- **28,418 match** (2026-12-22): Moss's two float record writers (+2)
+  merged with main's 28,416. Nothing lost.
+- **28,416 match** (2026-12-22): main (28,369: Moss's ptr_hoists,
+  stack_swaps, hand matches) merged with Lark's 28,388. Nothing lost.
+- **28,388 match** (2026-12-22): Lark's min_arity with other forms (+3).
+  Nothing lost.
+- **28,385 match** (2026-12-22): Lark's min_arity (+38). Nothing lost.
+- **28,347 match** (2026-12-22): Lark's void_flips with defined_objects
+  (+6). Nothing lost.
 - **28,369 match** (2026-12-22): Moss's me* resource destructors (+12),
   ptr_hoists (+11), stack_swaps (+3) and effect array release (+2)
   merged with main's 28,341. Nothing lost.
@@ -212,6 +221,25 @@ tools.
     voided, defined_globals and tail_flips was a form, never all three.
     Now the default forms add the voided code's tail_flips with the
     globals defined. 41,347 variants on the game-code near-misses.
+  - **`min_arity` (permute.py, +38).** When the lift declares a callee
+    at two arities (fn_X and fn_X_2: the arity finder saw different
+    register counts at its calls), every call gets the fewest
+    arguments: the extra ones are registers earlier code left set
+    (fn_0092df78: the first of three calls takes the r9 of a copy
+    before it as a seventh argument). Alone, and as a static
+    initializer's void_flips/member_stores forms (`min_arity_forms`).
+    lift.fewer_args drops arguments of one key only, so it never met
+    the other forms. 4,184 variants; with flips, tail_flips, more orders,
+    pure callees and the globals defined (ONLY mode) 15,550 more, +3.
+    A lifter fix (choose the smaller
+    arity when calls of one callee disagree) is the next step: it
+    would apply to every form at once.
+  - **void_flips with `defined_objects` (+6):** the static initializers
+    whose object is copied from a constant record (fn_00929bdc: `g.f_4 =
+    k.f_0`) match with only the object defined; also for functions the
+    lift writes void already. 24 of the 52 game-code initializers with
+    the `a0 == 1 / 65535` shape are left (fn_0092df78, fn_00244468,
+    fn_00658394 at 45-52%: longer bodies).
   - **`static_guards` (permute.py, +13).** Static initializers that also
     initialize template static members (fn_00b84e20 and 12 like it, mostly
     0xb0-0xb9 MX/me units): GCC guards each with `if (++guard == 1)` (a
