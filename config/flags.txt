@@ -2678,3 +2678,10 @@ src/game/flags/O2_fno_tree_dce_auto_002e3da4_0_002e59c8.cpp -O2 -fno-tree-dce
 src/game/flags/O2_fno_tree_ter_auto_001ac7a0_0_001ae480.cpp -O2 -fno-tree-ter
 src/game/flags/O2_fno_tree_ter_auto_00681624_0_0068179c.cpp -O2 -fno-tree-ter
 src/game/flags/Os_auto_005ab244_0_005ac098.cpp -Os
+src/game/flags/O2_parammax_pending_list_length_1_auto_00333c80_0_00333dd4.cpp -O2 --param max-pending-list-length=1
+src/game/flags/O2_parammax_pending_list_length_1_CMenu_GeoNet_Mail_Approval_2_0_0042829c.cpp -O2 --param max-pending-list-length=1
+src/game/flags/O2_parammax_pending_list_length_1_CMenu_GeoNet_Mail_Approval_2_1_00428c98.cpp -O2 --param max-pending-list-length=1
+src/game/flags/O2_parammax_pending_list_length_1_CShaderParameter_0_000c42c0.cpp -O2 --param max-pending-list-length=1
+src/game/flags/O2_fno_tree_dce_auto_000f7d34_0_000f9308.cpp -O2 -fno-tree-dce
+src/game/flags/O2_fno_tree_dce_auto_001663d8_0_0016662c.cpp -O2 -fno-tree-dce
+src/game/flags/O2_fno_tree_dce_CCharacter_3_0_001594a8.cpp -O2 -fno-tree-dce
