@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,569 match** (2026-12-22): main (28,520: Moss's hkclsgen.py,
+  wide_virtual_params) merged with Lark's 28,566. Nothing lost.
 - **28,566 match** (2026-12-22): Lark's field_member_locals (+27).
   Nothing lost.
 - **28,539 match** (2026-12-22): main (28,517: Moss's Havok timer
