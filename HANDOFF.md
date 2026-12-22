@@ -25,7 +25,9 @@ tools.
 
 ## Current state
 
-- **28,322 match** (2026-12-22): Lark's sorted_stores (+7) and
+- **28,333 match** (2026-12-22): Lark's member_stores with runs of two
+  in static initializers (+11). Nothing lost.
+- **28,322 match** (2026-12-22): Lark's member_stores (+7) and
   field_indexes (+2). Nothing lost.
 - **28,313 match** (2026-12-22): main (28,311) merged with Lark's
   join_tails (28,308). Nothing lost.
@@ -210,7 +212,8 @@ tools.
     static-initializer near-misses left are other shapes: struct copies
     from constant records (fn_0081231c), float members (fn_006ab0ec and
     five of 276 bytes, where the lift splits a record's TOC slots).
-  - **`sorted_stores` (permute.py, +7).** A run of 3+ stores to one
+  - **`member_stores` (permute.py, +18; first committed as a second
+    `sorted_stores`, which shadowed the Havok one: renamed).** A run of 3+ stores to one
     base's members (and the temporaries loaded for them just before)
     written in member order with the temporaries inlined: an initializer
     or constructor sets members in declaration order, the lift lists
@@ -218,13 +221,22 @@ tools.
     floats read through temporaries). With the static initializers'
     void_flips forms it needs `defined_objects`: only the globals whose
     address goes to a call (the objects) defined, the constant records
-    they copy from extern (defining every global is 69%). 17,312
-    variants. fn_0081231c (a 16-byte record copied into a 0x30 object)
+    they copy from extern (defining every global is 69%); there runs of
+    two count too (fn_009bcbbc: `f_4 = 0; f_6 = 0;` after the ctor
+    calls, +11). 25,767 variants in all. fn_0081231c (a 16-byte record copied into a 0x30 object)
     stays at 91.8% in every order a hill climb found.
   - **`field_indexes` (permute.py, +2).** `FIELD(T, (i << S) + base, D)`
     with 1 << S the size of T written as `((T*)(base))[i + D / size]`:
     GCC adds the index first (fn_002ccef4: `add r4,r4,r3` where the
     FIELD form gives `add r4,r3,r4`). 6,832 variants.
+  - **Check for shadowed names after adding a form.** permute.py is one
+    5,000-line module: a second `def` of a name replaces the first for
+    every caller, silently. Lark's `_call_args` (join_tails' helper,
+    pushed to main at 02:45) shadowed the existing one until 03:05,
+    when it became `_stmt_args`; a full permute between those times ran
+    the form at `_call_args`' callers with the wrong helper. A quick
+    check: `grep -oP '^def \w+' tools/permute.py | sort | uniq -d`
+    (pointer_tests is doubled on purpose or by an old accident).
   - **`join_tails` (permute.py, +2).** GCC copies a short tail (a call
     and the return) into both branches of an if; the lift writes both
     copies, and the first takes the other branch's hoisted argument

@@ -3061,7 +3061,7 @@ def join_tails(code):
             mb = [_CALL_STMT.match(x) for x in b]
             if not all(ma) or not all(mb) or any(x.group(1) != y.group(1) for x, y in zip(ma, mb)):
                 break
-            tail = [x if len(_call_args(x)) <= len(_call_args(y)) else y for x, y in zip(a, b)]
+            tail = [x if len(_stmt_args(x)) <= len(_stmt_args(y)) else y for x, y in zip(a, b)]
             then = lines[i + 1:close - 1 - k]
             rest = ['    ' + x if x else x for x in lines[close + 1:end - 1 - k]]
             cond = l[8:-3]
@@ -3077,7 +3077,7 @@ def join_tails(code):
     return out[:4]
 
 
-def _call_args(stmt):
+def _stmt_args(stmt):
     m = _CALL_STMT.match(stmt)
     if not m:
         return []
@@ -3174,8 +3174,8 @@ _SS_STORE = re.compile(r'^(\s+)(\(&g_[0-9a-f]{8}_\d+\)->|a\d+->|t\d+->)(f_[0-9a-
 _SS_TEMP = re.compile(r'^(\s+)([vt]\d+) = (.+);$')
 
 
-def sorted_stores(code):
-    """[code] with each run of three or more stores to members of one base
+def member_stores(code, least=3):
+    """[code] with each run of `least` or more stores to members of one base
     (and temporaries loaded for them just before) written in member order
     with the temporaries inlined: a constructor or an initializer sets the
     members in declaration order, the lift lists them as scheduled
@@ -3198,7 +3198,7 @@ def sorted_stores(code):
                 j += 1
                 continue
             break
-        if len(stores) >= 3:
+        if len(stores) >= least:
             offs = [int(s[1][2:], 16) for s in stores]
             if offs != sorted(offs) and len(set(offs)) == len(offs):
                 runs.append((i, j, temps, stores, base))
@@ -5883,12 +5883,12 @@ def only_forms(decls, code, calls, address):
     if 'field_indexes' in ONLY:
         for v in field_indexes(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
-    if 'sorted_stores' in ONLY:
-        for v in sorted_stores(code):
+    if 'member_stores' in ONLY:
+        for v in member_stores(code):
             forms += [(d, v, calls) for d in (decls, defined_globals(decls))]
-        void = voided(code)
+        void = voided(code) or (code if code.startswith('void ') else None)
         for f in (tail_flips(void) if void else []):
-            forms += [(d, v, calls) for v in sorted_stores(f) for d in (defined_globals(decls), defined_objects(decls, void))]
+            forms += [(d, v, calls) for v in member_stores(f, 2) for d in (defined_globals(decls), defined_objects(decls, void))]
     if 'join_tails' in ONLY:
         for v in join_tails(code):
             forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
@@ -6155,8 +6155,9 @@ def _forms(item):
     # A scaled index plus a base as an array element (field_indexes).
     for v in field_indexes(code):
         forms += [(decls, v, calls)]
-    # Stores to one base's members in member order (sorted_stores).
-    for v in sorted_stores(code):
+    # Stores to one base's members in member order, temporaries inlined
+    # (member_stores).
+    for v in member_stores(code):
         forms += [(decls, v, calls)]
     # A tail GCC copied into both branches written once (join_tails).
     for v in join_tails(code):
@@ -6311,8 +6312,8 @@ def _forms(item):
     void = voided(code)
     if void and defined != decls and not big:
         forms += [(defined, v, calls) for v in tail_flips(void)]
-        # with the members set in order (sorted_stores; fn_006ab0ec)
-        forms += [(d, v2, calls) for v in tail_flips(void)[:1] for v2 in sorted_stores(v)
+        # with the members set in order (member_stores; fn_006ab0ec)
+        forms += [(d, v2, calls) for v in tail_flips(void)[:1] for v2 in member_stores(v, 2)
                   for d in (defined, defined_objects(decls, void))]
     # with template static members' guards as `if (++G == 1)` (static_guards)
     sg = static_guards(void or code) if not big else None
