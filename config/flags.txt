@@ -10,6 +10,7 @@ src/usa/game/CPostEffectManager.cpp -O2 -fno-ivopts
 # counting calls of its constructors and destructors.
 src/game/hkpAction_3_binary.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpUnaryAction_2_unary.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpDashpotAction_3_setentity.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).

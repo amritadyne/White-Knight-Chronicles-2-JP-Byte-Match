@@ -117,3 +117,5 @@
 0104a67c ._ZN15unk_0104a67c_a0D1Ev
 0104ae08 ._ZN15unk_0104ae08_a0D1Ev
 0104be00 ._ZN15unk_0104be00_a0D1Ev
+01013510 ._ZN15hkpBinaryAction10setEntityAEP9hkpEntity
+01013444 ._ZN15hkpBinaryAction10setEntityBEP9hkpEntity

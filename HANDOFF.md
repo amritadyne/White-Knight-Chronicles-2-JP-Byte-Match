@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,624 match** (2026-12-22): Moss's hkpBinaryAction setEntityA/B (+2).
 - **28,622 match** (2026-12-22): Moss's locale facet destructors as C++ (+8).
 - **28,614 match** (2026-12-22): Moss's Havok actions as C++ with -fno-exceptions (+10), char collate hash (+1).
 - **28,603 match** (2026-12-22): Moss's slot find/set at -O3 (+2).
@@ -830,8 +831,12 @@ tools.
       for the island calls. Base classes get one declared, out-of-line
       virtual so their vtables and inline destructors stay out of the
       file. check.py ignores a compiled D0 or D2 whose D1 is mapped by
-      hand. **Lead:** every Havok constructor/destructor family with
-      reference counting is worth retrying as C++ with -fno-exceptions.
+      hand. hkpBinaryAction::setEntityA/B (+2, hkpDashpotAction_3 unit)
+      the same way. **Lead:** every Havok constructor/destructor family
+      with reference counting is worth retrying as C++ with
+      -fno-exceptions; the remaining callers of the reference stubs:
+      vehicle wheel collide (0xf59718-0xf5a008, 0xf5b724), vehicle
+      manager 0xf54ba4, ragdoll instance 0xfc6b90-0xfc6fc0, 0xfc5c70.
     - **Locale facet destructors (+8, src/game/*_facets.cpp).** The
       "two copies of `this`" of the facet destructors (fn_0102c074 and
       its family) come from a second inlined base: facet derives from
