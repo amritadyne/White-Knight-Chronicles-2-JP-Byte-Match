@@ -26,6 +26,8 @@ tools.
 ## Current state
 
 - **28,308 match** (2026-12-22): Lark's join_tails (+2). Nothing lost.
+- **28,311 match** (2026-12-22): Moss's free-list pops by hand (+5),
+  merged with main's 28,306. Nothing lost.
 - **28,306 match** (2026-12-22): main (28,227: classgen ternary tails)
   merged with Lark's 28,304. Nothing lost.
 - **28,304 match** (2026-12-22): Lark's static_guards, template static
@@ -382,6 +384,39 @@ tools.
     - fn_00d93058 (root stores f_8/f_c through the clrldi copy, float
       parameter): 33% at best.
     - Groups 6, 11-13 (hkArray locals, TLS thread memory) are hkgen's.
+    - **Havok static initializers with a getVtable tail (about 40: the
+      18 like fn_00d74aec, 8 like fn_00dfdcac, 12 like fn_00debca0, 4
+      like fn_00f2533c; 65-87%).** After the hkClass constructor
+      (fn_00c92cd0) a temporary's vtable is stored through a clrldi copy
+      of its address, read back and stored with three globals into a
+      16-byte static (f_0, f_c, f_4, f_8 in the original). Two fixes are
+      known: the locals struct must have the original's size (fn_00d74aec
+      needs 32 more bytes; fn_00debca0's pad_end[84] must be 68-76), and
+      the four stores in order f_0, f_8, f_4, f_c (87.76% on
+      fn_00d74aec). Left: GCC sinks the last stores past the epilogue's
+      `ld r0` where the original stores all four first. Not fixed by: an
+      inline constructor for the static (placement new, any member or
+      argument order), a class temporary with a real vtable or an inline
+      constructor, reading the vtable as void* or char*, defining the
+      static in the file, or storing g_1 (the hkClass name shares its TOC
+      slot with the static's f_0). The getVtable form with an out-of-line
+      constructor on an aligned buffer is solved (fn_00dee8e8 in src/perm).
+    - **Free-list pops (src/game/*_fl.cpp, 5 matched).** One template
+      over the item type; the store `e[nx].prev = s` comes before
+      `h->next = nx` (the other order gives an extra clrlwi, 79%). The
+      two in hkMyCylinderShape_3 (fn_00c1b140, fn_00c1b200, items 12 and
+      20 bytes) match with strict aliasing but that unit builds with
+      -fno-strict-aliasing: there `e = *p->list` must be read before
+      `p->count--` (95.83%); what is left is one register (the
+      decrement goes to r11, not back to r9). A file with both needs
+      fn_00c1b200 first.
+    - fn_00be2694 family (10 functions, 8%): ref-counted pair
+      (key, Ref) put into a new 16-byte node. A C++ version (Ref with
+      copy, assign and destructor; Node with operator new) gives 16%
+      with an asm barrier; the cleanup landing pads are laid out
+      differently (a partial-array destroy loop and fn_00bc3340).
+    - Dead end: `frame_pads` (a permuter form sizing the locals struct
+      to the frame): 1,314 variants on 106 Havok near-misses, 0 match.
   - classgen `ternary_tails` (+2, fn_00ca92b8, fn_00ca9350): a chain
     constructor ending `if (C) { a0->f = A; return; } a0->f = B;` written
     as `f = C ? A : B;`; with the if, GCC stores in each branch.
