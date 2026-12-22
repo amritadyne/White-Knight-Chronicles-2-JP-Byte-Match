@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.089% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,769 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.090% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,771 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -15788,10 +15788,9 @@
 <rect x="882.27" y="221.02" width="6.85" height="7.93" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="882.27" y="227.71" width="6.85" height="1.24" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpTransformShape_2: 8.42% matched, 8.42% fuzzy, 2,804 bytes</title>
+<g><title>hkpTransformShape_2: 18.69% matched, 18.69% fuzzy, 2,804 bytes</title>
 <rect x="889.12" y="221.02" width="9.50" height="7.93" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="889.12" y="228.28" width="9.50" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="889.12" y="228.28" width="9.50" height="0.67" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="889.12" y="227.47" width="9.50" height="1.48" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpCollisionAgent: 100.00% matched, 100.00% fuzzy, 16 bytes</title>
 <rect x="882.27" y="228.95" width="0.70" height="0.62" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

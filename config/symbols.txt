@@ -265,3 +265,5 @@
 00e4e0e0 ._ZN33hkpEntityEntityBroadPhaseListenerC2EP8hkpWorld
 00e4e110 ._ZN33hkpEntityEntityBroadPhaseListenerD0Ev
 00e4e108 ._ZThn8_N33hkpEntityEntityBroadPhaseListenerD0Ev
+00de6dfc ._ZN17hkpTransformShapeD1Ev
+00de76a4 ._ZN17hkpTransformShapeD0Ev
