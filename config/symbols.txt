@@ -177,3 +177,7 @@
 00fe5400 ._ZN15unk_00fe53a0_a0D1Ev
 00fe5398 ._ZThn8_N15unk_00fe53a0_a0D0Ev
 00fe53f8 ._ZThn8_N15unk_00fe53a0_a0D1Ev
+00e4ded0 ._ZN15unk_00e4ded0_a0D0Ev
+00e4df30 ._ZN15unk_00e4ded0_a0D1Ev
+00e4dec8 ._ZThn8_N15unk_00e4ded0_a0D0Ev
+00e4df28 ._ZThn8_N15unk_00e4ded0_a0D1Ev
