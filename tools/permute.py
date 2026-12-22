@@ -5893,9 +5893,9 @@ def only_forms(decls, code, calls, address):
         for v in join_tails(code):
             forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     if 'void_flips' in ONLY:
-        void = voided(code)
+        void = voided(code) or (code if code.startswith('void ') else None)
         if void:
-            forms += [(d, v, calls) for v in tail_flips(void) for d in (decls, defined_globals(decls))]
+            forms += [(d, v, calls) for v in tail_flips(void) for d in (decls, defined_globals(decls), defined_objects(decls, void))]
         sg = static_guards(void or code)
         if sg:
             forms += [(d, v, calls) for v in [sg[0]] + tail_flips(sg[0]) for d in (decls, defined_except(decls, sg[1]))]
@@ -6312,6 +6312,14 @@ def _forms(item):
     void = voided(code)
     if void and defined != decls and not big:
         forms += [(defined, v, calls) for v in tail_flips(void)]
+        objects = defined_objects(decls, void)
+        if objects != defined:
+            forms += [(objects, v, calls) for v in tail_flips(void)]
+    elif not void and code.startswith('void ') and not big:
+        # lifted void already: only the objects defined (fn_00929bdc)
+        objects = defined_objects(decls, code)
+        if objects not in (decls, defined):
+            forms += [(objects, v, calls) for v in tail_flips(code)]
         # with the members set in order (member_stores; fn_006ab0ec)
         forms += [(d, v2, calls) for v in tail_flips(void)[:1] for v2 in member_stores(v, 2)
                   for d in (defined, defined_objects(decls, void))]

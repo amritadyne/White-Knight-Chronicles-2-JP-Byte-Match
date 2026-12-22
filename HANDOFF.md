@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,347 match** (2026-12-22): Lark's void_flips with defined_objects
+  (+6). Nothing lost.
 - **28,341 match** (2026-12-22): main (28,321: flag permute hits, full
   permute) merged with Lark's 28,333. Nothing lost.
 - **28,333 match** (2026-12-22): Lark's member_stores with runs of two
@@ -209,6 +211,12 @@ tools.
     voided, defined_globals and tail_flips was a form, never all three.
     Now the default forms add the voided code's tail_flips with the
     globals defined. 41,347 variants on the game-code near-misses.
+  - **void_flips with `defined_objects` (+6):** the static initializers
+    whose object is copied from a constant record (fn_00929bdc: `g.f_4 =
+    k.f_0`) match with only the object defined; also for functions the
+    lift writes void already. 24 of the 52 game-code initializers with
+    the `a0 == 1 / 65535` shape are left (fn_0092df78, fn_00244468,
+    fn_00658394 at 45-52%: longer bodies).
   - **`static_guards` (permute.py, +13).** Static initializers that also
     initialize template static members (fn_00b84e20 and 12 like it, mostly
     0xb0-0xb9 MX/me units): GCC guards each with `if (++guard == 1)` (a
