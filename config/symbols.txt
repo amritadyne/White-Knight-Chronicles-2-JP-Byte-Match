@@ -613,10 +613,15 @@
 00ca2408 ._ZN10A_00ca2408C1EPv
 00ca3b4c ._ZN10A_00ca3b4cD1Ev
 00c996f4 src/game/hkt_sing_00c996f4.cpp:._Z41__static_initialization_and_destruction_0ii
+00c99738 src/game/hkt_sing_00c996f4.cpp:._GLOBAL__I_n_00c996f4
 00cf3040 src/game/hkt_sing_00cf3040.cpp:._Z41__static_initialization_and_destruction_0ii
+00cf3084 src/game/hkt_sing_00cf3040.cpp:._GLOBAL__I_n_00cf3040
 00fd3584 src/game/hkt_sing_00fd3584.cpp:._Z41__static_initialization_and_destruction_0ii
+00fd35c8 src/game/hkt_sing_00fd3584.cpp:._GLOBAL__I_n_00fd3584
 00fd372c src/game/hkt_sing_00fd372c.cpp:._Z41__static_initialization_and_destruction_0ii
+00fd3770 src/game/hkt_sing_00fd372c.cpp:._GLOBAL__I_n_00fd372c
 00fd3bc4 src/game/hkt_sing_00fd3bc4.cpp:._Z41__static_initialization_and_destruction_0ii
+00fd3c08 src/game/hkt_sing_00fd3bc4.cpp:._GLOBAL__I_n_00fd3bc4
 00c9bed4 ._ZN10A_00c9bed4C1EPvi6hkBool
 00c9c54c ._ZN10A_00c9c54cC1EPvi
 00c9c4b8 ._ZN10A_00c9c4b8C1EPv
@@ -718,3 +723,6 @@
 01024854 ._ZN11Fl_010248543pbfEi
 010285c0 ._ZN11Fl_010285c06setbufEPti
 01024e20 ._ZN11Fl_01024e206setbufEPhi
+01049ff0 ._ZN11Np_01049ff04initERK2L2
+01027304 ._ZN11Lb_01027304D0Ev
+010496a0 ._ZN2BsIcE6erasedEjj

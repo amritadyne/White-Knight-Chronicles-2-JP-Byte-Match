@@ -1,7 +1,10 @@
 name: Build
 
+# Not on agents' own branches: those hold unchecked backups, and the same commit
+# is built again when it reaches main.
 on:
   push:
+    branches: [main]
   pull_request:
 
 jobs:

@@ -171,6 +171,22 @@ Add a finished session's notes at the top of "Sessions".
     against `addi r27,r5,-2`) and 1026e74, seekpos 1026c7c/102a5f8 (0.048,
     copy order of the position), ~basic_filebuf 1027044 (0.092, base `this`
     in r30), numpunct _Init 1042f04 (0.007), _Initcvt 1025020 (0.122).
+    Then (30,055 before merging): append 104aec0, erase 10496a0, copy 105519c,
+    _Maklocstr<wchar_t> 102b834, punct init 1049ff0, moneypunct _Getcat
+    104a334, 104a184. **Adding a member to wkc2_xstring.h can break 102822c**
+    (it depends on the count of declarations): new ones go behind
+    `XS_TIDY_CALL`. Its memset is fn_00b9c180.
+    Not matched: moneypunct init 104a720 (0.008, `std r29`/`std r31` one slot
+    early; the pattern choice is a `?:` over a table indexed
+    `[pos + pre * 5 + sep * 10]`), 1033270 (0.027, order of the mbstate
+    zeroing), collate do_compare 1031774 (0.014) and 104f17c: the string
+    destructor calls `_Tidy` (102b77c / 10579a4) declared `throw()`, and the
+    last return tests `u32 k = n1 - n2; k == 0`, which stops jump threading;
+    left are the operand order of the second `n2 <= n` and one shared block.
+    do_transform 102f4b8/104ebb4 (0.386): the original keeps the inlined
+    loop's count (r28) apart from the outer one (`mr r31,r28`), ours merges
+    them; tried: separate variable, `break` for `return`, cstr(), both
+    declaration orders. Templates: docs/research/hk_leads/.
   - **Unused declarations can break a tie** (tools/research/ctx.py): 1024c60
     and 102c3b8 x4 (944 bytes) match only with some number of unused
     `extern int` or inline functions in front. It did nothing for any
@@ -179,6 +195,9 @@ Add a finished session's notes at the top of "Sessions".
   - **Zero is an int store**: `x = 0.0f` next to other constants is
     `li r0,0; stw`, so an "int" member set to 0 can be a float (f6bfbc,
     f96544).
+  - **beam.py over 1,136 unmatched functions above 128 bytes** (stopped at 768
+    after 2 hours): +22, about 1 in 35. It went by address and got as far
+    as 00dea1a8; larger addresses were not searched.
   - Not matched: CChain push bd0c80 ×8 / bd1a2c / bd041c (96%: the
     original keeps second copies of `this` and the node in r11/r7 for the
     stored values), pool init c15c70 ×12 (one `add` with swapped
