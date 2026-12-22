@@ -3012,6 +3012,56 @@ def wide_virtual_params(decls, code, limit=4):
     return out[:limit]
 
 
+_MEMBER_STORE = re.compile(r'^( +)(\w+|\(&g_\w+\))->f_([0-9a-f]+) = \((u32|int|u16|u8|void\*)\)\((-?\d+|0x[0-9a-f]+)\);$')
+_MI_SIZE = {'u32': 4, 'int': 4, 'void*': 4, 'u16': 2, 'u8': 1}
+
+
+def member_inits(decls, code, limit=4):
+    """[(decls, code)] with a run of three or more constant stores to
+    members of one object written as an inline member function of a
+    struct laid out at those offsets, which sets them in offset order:
+    GCC then sets the constants up as the original's inlined constructor
+    did (fn_00e643c8: the zero in r11, hoisted to the entry). Each run
+    alone, then all."""
+    lines = code.split('\n')
+    runs, i = [], 0
+    while i < len(lines):
+        m = _MEMBER_STORE.match(lines[i])
+        j = i
+        while m and j + 1 < len(lines):
+            n = _MEMBER_STORE.match(lines[j + 1])
+            if not n or n.group(1) != m.group(1) or n.group(2) != m.group(2):
+                break
+            j += 1
+        if m and j - i >= 2:
+            stores = [_MEMBER_STORE.match(l) for l in lines[i:j + 1]]
+            offs = [int(x.group(3), 16) for x in stores]
+            if len(set(offs)) == len(offs):
+                runs.append((i, j, stores))
+        i = j + 1
+    out = []
+    sel = [[r] for r in runs] + ([runs] if len(runs) > 1 else [])
+    for chosen in sel:
+        new, ds = list(lines), list(decls)
+        for i, j, stores in sorted(chosen, key=lambda r: -r[0]):
+            fields = sorted((int(x.group(3), 16), x.group(4), x.group(5)) for x in stores)
+            if any(o + _MI_SIZE[t] > o2 for (o, t, _), (o2, _, _) in zip(fields, fields[1:])):
+                break
+            tag = f'mi_{abs(hash((code.split(chr(10), 1)[0], i))) % 10**8:08d}'
+            body, pos = [], 0
+            for o, t, _ in fields:
+                if o > pos:
+                    body.append(f'char pad_{pos:x}[{o - pos}];')
+                body.append(f'{t} f_{o:x};')
+                pos = o + _MI_SIZE[t]
+            sets = ' '.join(f'f_{o:x} = ({t})({v});' for o, t, v in fields)
+            ds.append(f'struct {tag} {{ {" ".join(body)} void init() {{ {sets} }} }};')
+            new[i:j + 1] = [f'{stores[0].group(1)}(({tag}*)({stores[0].group(2)}))->init();']
+        else:
+            out.append((ds, '\n'.join(new)))
+    return out[:limit]
+
+
 def wide_mixed_params(code, calls, limit=4):
     """[(code, calls)] with an int parameter passed on to calls and also
     used elsewhere declared long long, as the callees' parameters there;
@@ -6849,6 +6899,9 @@ def _forms(item):
               + u32_voids(code, calls)]
     # an int parameter only passed on to virtual calls, as long long (fn_00dcc4fc)
     forms += [(d, c, calls) for d, c in wide_virtual_params(decls, code)]
+    # constant member stores as an inline init of a struct (fn_00e643c8)
+    for d, c in member_inits(decls, code):
+        forms += [(d, x, calls) for x in [c] + reorders(c)[:4]]
     for c, k in typed_results(code, calls) + all_typed_results(code, calls):
         forms += [(decls, x, k) for x in [c] + flips(c)[:4] + reorders(c)[:4]]
     unread = unread_results(code, calls)
