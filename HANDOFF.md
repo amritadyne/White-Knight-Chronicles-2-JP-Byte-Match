@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,768 match** (2026-12-22): Moss's listener C2 and D0 (+2).
 - **28,766 match** (2026-12-22): Moss's filter D2s and hkpGroupCollisionFilter (+5).
 - **28,761 match** (2026-12-22): Moss's hkpCollisionFilterList destructors (+2).
 - **28,759 match** (2026-12-22): Moss's hkpGroupFilter destructors (+2).
@@ -995,7 +996,11 @@ tools.
       lifted) are its methods. Their D2s (0xd7daa8, 0xdd47fc, 0xdd4268;
       same TOC slots as the D1s) and hkpGroupCollisionFilter D1/D0
       (0xf2c218/0xf2c2e0) were found by comparing normalized bytes with
-      the matched D1/D0 (+5).
+      the matched D1/D0 (+5). The same join over all matched functions
+      (build/try/twins.txt) found hkpEntityEntityBroadPhaseListener's
+      C2 and D0 (0xe4e0e0, 0xe4e110, +2); 0xc1b140 (twin of the
+      free-list pop 0xc1749c) compiles to 90-96%, and 0xca968c is a
+      twin of the generated hkStdioStreamWriter D2 0xca95dc.
       hkpConvexTransformShape D0/D1 (0xd8cd08/0xd8cda8, with an
       hkpSingleShapeContainer member) stay at 90-93%: only the register of
       the last vtable load differs (r7 vs r8); hkpConvexTranslateShape

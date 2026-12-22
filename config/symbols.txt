@@ -262,3 +262,6 @@
 00f2c2d0 ._ZThn12_N23hkpGroupCollisionFilterD0Ev
 00f2c210 ._ZThn8_N23hkpGroupCollisionFilterD1Ev
 00f2c2d8 ._ZThn8_N23hkpGroupCollisionFilterD0Ev
+00e4e0e0 ._ZN33hkpEntityEntityBroadPhaseListenerC2EP8hkpWorld
+00e4e110 ._ZN33hkpEntityEntityBroadPhaseListenerD0Ev
+00e4e108 ._ZThn8_N33hkpEntityEntityBroadPhaseListenerD0Ev
