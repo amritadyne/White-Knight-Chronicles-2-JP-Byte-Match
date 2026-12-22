@@ -88,6 +88,23 @@ src/game/hkpKeyframedRigidMotion_finish.cpp -O2 -fno-strict-aliasing -fno-except
 src/game/hkpSphereMotion_3_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpThinBoxMotion_2_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpMultiRayShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpBvShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpTransformShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpRemoveTerminalsMoppModifier_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpRejectChassisListener_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpNullCollisionFilter_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpGroupFilter_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpCollisionFilterList_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpVehicleLinearCastWheelCollide_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpVehicleRayCastWheelCollide_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpCompressedSampledHeightFieldShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpStorageSampledHeightFieldShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpTriSampledHeightFieldCollection_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpTriSampledHeightFieldBvTreeShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpSimpleMeshShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConvexPieceMeshShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConvexPieceShape_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpShapeCollection_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).

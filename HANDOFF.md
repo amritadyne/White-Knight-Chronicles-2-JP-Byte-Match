@@ -34,6 +34,83 @@ tools.
   near-misses at 60%+ (+2). Nothing lost.
 - **28,785 match** (2026-12-22): Lark's counted_loops (+5) and
   field_globals/field_nested (+7). Nothing lost.
+- **28,901 match** (2026-12-22): the call-free D2 destructors of
+  hkpConvexPieceShape 0xddc7bc and hkpShapeCollection 0xd81b40 (+2).
+  These have no D1 twin in the binary. Use a plain function that calls
+  the inline destructor by its qualified name:
+  `void destroy_X(T* p) { p->T::~T(); }`, with a key-function virtual
+  declared before the inline destructor. This emits exactly one
+  function: no D1, D0 or thunks.
+- **28,899 match** (2026-12-22): the hkpSimpleMeshShape and
+  hkpConvexPieceMeshShape finish functions (+2). They use the same
+  collection base as the TriSampled collection, own
+  `if (finishing) m_type = 23/7`, and 3/4 own virtuals. Still open:
+  - hkpMeshShape 0xd96118/0xd96528: a loop over the subparts that sets
+    a byte at +17 to 1 when it is 0;
+  - hkpMoppBvTreeShape 0xd89e10: a vector copy when finishing == 1;
+  - the sphere two-type chain: 192 combinations of level bodies, none
+    above 75%.
+- **28,897 match** (2026-12-22): the TriSampledHeightField collection
+  and BvTree finish functions (+2). The r0/r9 swap there was statement
+  order inside the base's `if (finishing)` block: write the type
+  first, e.g. `{ m_type = 7; m_collectionType = 3; }` and
+  `{ m_type = 8; m_bvTreeType = 2; }`. The convex-shape two-type
+  swap has only one statement per level, so it is still open.
+- **28,895 match** (2026-12-22): the compressed and storage
+  sampled-heightfield finish functions (+2). The chain is
+  hkpHeightFieldShape(flag) { m_type = 25; } (unconditional), then
+  hkpSampledHeightFieldShape(flag) { if finishing m_type = 13; }, then
+  own { if finishing m_b29 = 1/0; }.
+- **28,893 match** (2026-12-22): the vehicle linear-cast and ray-cast
+  wheel-collide finish functions (+2). Base
+  `hkpVehicleWheelCollide(flag) { if finishing m_type(u8 @9) = 0 }`,
+  with an hkpRejectChassisListener member (at 28 and 20) built from the
+  flag, then `m_type = 2/1`.
+- **28,891 match** (2026-12-22): hkpNullCollisionFilter,
+  hkpGroupFilter and hkpCollisionFilterList finish functions (+3).
+  They use hkReferencedObject plus four filter interfaces at 8/12/16/20
+  (3/5/3/3 slots, with 6 primary dummies), and
+  `if (f.m_finishing) m_type = 1/2/3` at 32.
+  - **Pitfall:** a class with no virtual of its own emits its vtable,
+    destructors and thunks under its name. When that name is the real
+    class name, the copies override the real matched D0/D1, because
+    check.py keeps the last result per address. Give such a class an
+    out-of-line override as its key function, or a name of its own.
+  - Measure losses with `tools/research/matchset.py`, which reads the
+    last line per address, not with a grep of the MATCH lines.
+- **Moss's open leads (job 12, at 28,888).** The helpers are in
+  tools/research (see README_hk.md).
+  - Two-type shape finish functions stay at 61-75%, with only r0/r9
+    swapped between the base type (17) and the own type: sphere
+    0xd93924, triangle 0xd953e8, box 0xd8af14, capsule 0xd8bcd8,
+    convex transform/translate 0xd8ce1c/0xd8d94c, multisphere
+    0xd96dd0, convex list 0xd9eae4. Tried:
+    - chain depths of 2-5;
+    - hkEnum and setType forms;
+    - out-of-class inline constructors.
+  - hkpListShape finish 0xd869f8/0xd86a78: 12%. The collection-level
+    stores go through r3, not the zext pointer, and the 7 and 9 type
+    stores both survive.
+  - 92-byte initializer triplet 0xe73f0c/0xe75368/0xe79f70:
+    - hill.py reaches 87%; only the `f_14 = 0` store is misplaced;
+    - a class with 6 vptr-only member objects reaches 52%;
+    - randperm (0.15 h) found nothing.
+  - Other unmatched entries in build/try/hkvt.txt and
+    tools/research/fincands-style scans: hkpShapeCollection 0xd81b40,
+    hkpConvexListAgent 0xdbce4c, hkpNullContactMgrFactory 0xe0bc4c,
+    the hkpGroupFilter/FilterList/NullFilter finishers 0xd7e3e8,
+    0xd7e618 and 0xd7e848 (156 bytes; vptr+48/68/96/116 secondary
+    bases), the mesh and heightfield shape finishers, and
+    hkpWorldObject 0xe1fdfc/0xe20258.
+- **28,888 match** (2026-12-22): two 20-byte finish functions (+2):
+  hkpRemoveTerminalsMoppModifier and hkpRejectChassisListener. They
+  are hkReferencedObject plus an interface base at offset 8, with 2
+  dummy virtuals so the secondary vptr is +32.
+- **28,886 match** (2026-12-22): hkpBvShape and hkpTransformShape
+  finish functions (+2), with an hkpSingleShapeContainer member built
+  as `m_childShape(flag)`. hkpConvexListShape 0xd9eae4 gets the
+  secondary vptr right with `hkEnum<hkpShapeType,u32>` and 17 dummy
+  virtuals, but has the same r0/r9 swap of its two type constants.
 - **28,884 match** (2026-12-22): Moss's 7 hkpMotion and 1
   hkpMultiRayShape finish functions (+8). The hkpMotion(flag)
   constructor does `if (flag.m_finishing) m_gravityFactor = 1.0 half`
