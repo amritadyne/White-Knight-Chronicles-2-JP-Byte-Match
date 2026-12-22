@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,729 match** (2026-12-22): Moss's hkpMeshShape and hkpSimpleMeshShape destructors (+4).
 - **28,725 match** (2026-12-22): Moss's hkSimpleLocalFrame destructors (+3).
 - **28,722 match** (2026-12-22): Moss's vector `_Buy` with the copy ctor out of line (+3).
 - **28,719 match** (2026-12-22): Moss's vector `_Buy` (+2).
@@ -943,6 +944,16 @@ tools.
       round. Implicit or explicit base dtors, throw() with exceptions
       on, -fno-regmove: no change. Solving it would match both and
       likely more 3-level Havok dtors.
+      hkpMeshShape and hkpSimpleMeshShape D1/D0 (+4): multiple
+      inheritance with hkpShapeContainer at +16. The own secondary vptr
+      is an `addi` from the primary (+80/+72 = 18/16 primary slots: pad
+      hkpShape with dummy virtuals until it fits); the base
+      hkpShapeCollection vptrs are separate TOC loads, which needs an
+      out-of-line override in hkpShapeCollection (key function, no new
+      slot) AND an inline `virtual ~hkpShapeContainer() {}`. The thunks
+      the file emits are mapped in symbols.txt; src/gen matches them
+      too (counted once). The listener D0s (0xf470c8/0xfe53a0) may
+      need the same pair of changes.
       hkSimpleLocalFrame D0/D2/D1 (+3: `const int numChildren =
       m_children.getSize()` hoisted before the removeReference loop;
       free routine fn_00c8f930 in this copy of the Havok base).

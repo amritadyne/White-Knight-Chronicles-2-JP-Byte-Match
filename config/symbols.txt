@@ -160,3 +160,11 @@
 00cd9348 ._ZN18hkSimpleLocalFrameD0Ev
 00cd9458 ._ZN18hkSimpleLocalFrameD2Ev
 00cd9548 ._ZN18hkSimpleLocalFrameD1Ev
+00d965f8 ._ZN12hkpMeshShapeD1Ev
+00d966cc ._ZN12hkpMeshShapeD0Ev
+00dd554c ._ZN18hkpSimpleMeshShapeD1Ev
+00dd5648 ._ZN18hkpSimpleMeshShapeD0Ev
+00d965f0 ._ZThn16_N12hkpMeshShapeD1Ev
+00d966c4 ._ZThn16_N12hkpMeshShapeD0Ev
+00dd5544 ._ZThn16_N18hkpSimpleMeshShapeD1Ev
+00dd5640 ._ZThn16_N18hkpSimpleMeshShapeD0Ev
