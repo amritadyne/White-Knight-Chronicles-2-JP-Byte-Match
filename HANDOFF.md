@@ -31,6 +31,57 @@ tools.
 - **28,982 match** (2026-12-22): Lark's member_arrays_at (+13), the
   lifter's float results loaded through r3, four by hand and four from
   randperm. Nothing lost.
+- Moss's last open leads (2026-12-22, end of job 12):
+  - **auto_00d2fe48 0xd31b10/0xd31b3c (44 bytes), 63.64%.** No vptr.
+    Stores: 0=-1, byte 4=1, 8=0, 12=0, bytes 16=0 and 17=0, with two
+    separate zero registers (r10 for the bytes, r11 for the words). All
+    720 body orders were tried with u8/bool and u32/void* types; the
+    best order is 0, 4, 16, 17, 8, 12. Next idea: a member sub-struct
+    with its own ctor at 8 or at 16.
+  - **hkStatisticsCollector_2 0xcd9ea8/0xcda0d4 (28 bytes), 42.86%.**
+    The two vptr stores and the 8=0 store appear once the base ctor
+    *body* sets `m_8 = 0` (base fields m_4 and m_8, derived adds
+    nothing). Left over: the original uses r8/r9 for the vptrs, ours
+    r10/r11. An extra empty level gives three stores.
+  - Unmatched ctor pairs in build/try/pairs.txt (153): small ones are
+    0xfdc5f8 hkpNullBroadPhaseListener (32 bytes: three vptrs at 256,
+    256 and 264 through stwu), 0xd8ce1c hkpConvexTransformShape (72),
+    0xd869f8 hkpListShape (128) and 0xd8a830 hkpBoxShape (132).
+- Open hkMemoryResource leads (2026-12-22):
+  - **hkMemoryResourceHandle::removeExternalLink 0xd13108, 98.73%** with
+    `-O2 -fno-tree-ter`. The ExternalLink has to be
+    `{ char* m_memberName; char* m_externalId; union { struct { u8 a;
+    u8 b; } f; u16 both; }; }`, so the removeAt struct copy uses
+    lhz/sth. The loop is `strCmp(m_references[i].m_memberName, name) ==
+    0`, then a reference to the element, the two owned frees, and
+    `removeAt(i); return;`. Left over: one `add r9,r29,r9` operand order
+    in the loop. At plain -O2 only the removeAt shift order differs
+    (78%).
+  - findContainerByName(name, prev) 0xd12e70, best 30%. The prev search
+    is a ctr loop of size+1 with bdz. Not-found returns 0; found starts
+    the name search at index+1.
+  - setName 0xd13244: 95%.
+  - 0xd11f88 (988 bytes), 0xd12368 (964) and 0xd133e0 (364): not viewed.
+- **29,017 match** (2026-12-22): two more hkMemoryResource methods (+2):
+  - the container's remove-resource 0xd129fc (indexOf, then
+    `removeAtAndCopy` and removeReference). An `mr r6,r4` appears only
+    when the array holds a derived type and the call does
+    `indexOf(static_cast<Derived*>(h))`;
+  - the handle's clear-links 0xd132f0 needs **-O3**: its branch
+    targets carry alignment nops, which -O2 never emits. When a diff is
+    only extra nops at labels, try -O3 or -falign-labels=8.
+- **29,015 match** (2026-12-22): two hkMemoryResource methods (+2):
+  - addExternalLink 0xd12b70: `ExternalLink& l =
+    m_references.expandOne();` (expandOne calls the inline
+    `_reserveMore` stub 0xc86620), two strDups, then `l.m_8 = true;
+    l.m_9 = true;`;
+  - the container's remove-child 0xd12930 (`indexOf`, then `if (index
+    > -1) removeAt`, then `removeReference`; the `>= 0` and `!= -1`
+    forms miss).
+  Still open: the handle's setName 0xd13244 (95%). The original stores
+  `name` itself (known to be zero) on an out-of-line null path, where
+  ours stores zeros before the branch; the if/else, ternary and
+  __builtin_expect forms all miss.
 - **29,013 match** (2026-12-22): hkMemoryResourceContainer(name) C2/C1
   0xd12ad4/0xd12d50 (+2), with the same four-level chain: `m_name =
   strDup(name); m_owned = true; m_parent = 0;` in the body, and two
