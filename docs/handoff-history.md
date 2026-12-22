@@ -89,6 +89,18 @@ Add a finished session's notes at the top of "Sessions".
     free function around the inlined body. _Mbstatet is {void*, u16, u16}
     zeroed by a constructor (1029050). tools/research/unm.py LO HI lists
     what is left in a range.
+    More of it (30,037): num_get do_get x20 (103af98, 103e4c8, 103f018...;
+    `%s x = stof(ac, &ep, getffld(..., io.getloc()), &er)` in ONE
+    expression, locale's copy constructor `throw()`), num_put x5 (103c8c4),
+    use_facet x6 (103491c, 10346e0, 103bdb0, 1039114: an empty class level
+    between facet and the class, `_Getcat(&_Psave)` inlined),
+    numpunct strings (1033670 x4), time_get (103014c, 102e780), pbackfail
+    (1024854, 1028004), xsputn/xsgetn (1024aac, 1024c60).
+  - **Unused declarations can break a tie** (tools/research/ctx.py): 1024c60
+    and 102c3b8 x4 (944 bytes) match only with some number of unused
+    `extern int` or inline functions in front. It did nothing for any
+    Havok near-miss or for the 62 closest beam.py leftovers, so it is worth
+    one run on standard-library near-misses only.
   - **Zero is an int store**: `x = 0.0f` next to other constants is
     `li r0,0; stw`, so an "int" member set to 0 can be a float (f6bfbc,
     f96544).
