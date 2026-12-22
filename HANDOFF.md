@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,463 match** (2026-12-22): Lark's chain_switches (+47). Nothing
+  lost.
 - **28,416 match** (2026-12-22): main (28,369: Moss's ptr_hoists,
   stack_swaps, hand matches) merged with Lark's 28,388. Nothing lost.
 - **28,388 match** (2026-12-22): Lark's min_arity with other forms (+3).
@@ -219,6 +221,17 @@ tools.
     voided, defined_globals and tail_flips was a form, never all three.
     Now the default forms add the voided code's tail_flips with the
     globals defined. 41,347 variants on the game-code near-misses.
+  - **`chain_switches` (permute.py, +47).** GCC lowers a small switch to
+    a compare chain, and the lift writes it nested: `if (X != C1) { if
+    (X != C2) { default } body2 } body1`. Written as `switch (X) { case
+    C1: body1 ... }` (with the cases returning, and with breaks and one
+    return when every body ends in the default's return) GCC keeps the
+    cases' blocks in source order (fn_002f3e54: a message handler,
+    case 104 and case 2001; 26% as the lift writes it). Only `!=`
+    chains of two or more cases on one side-effect-free value, the
+    first chain of a function. 1,507 variants. Bigger switches (a
+    binary compare tree, `X > C` splits) and `==` chains are the next
+    step.
   - **`min_arity` (permute.py, +38).** When the lift declares a callee
     at two arities (fn_X and fn_X_2: the arity finder saw different
     register counts at its calls), every call gets the fewest

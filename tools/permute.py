@@ -3352,6 +3352,89 @@ def min_arity_forms(decls, code, calls):
     return out
 
 
+_CS_IF = re.compile(r'^(\s*)if \((.+) != \(int\)\((-?\d+)\)\) \{$')
+
+
+def _cs_block_end(lines, i):
+    """The index of the line closing the block opened at lines[i]."""
+    depth = 0
+    for k in range(i, len(lines)):
+        depth += lines[k].count('{') - lines[k].count('}')
+        if depth == 0:
+            return k
+    return None
+
+
+def _cs_parse(lines, ind):
+    """(X, [(C, body)], default) of a chain `if (X != C1) { <chain or
+    default> } body1` at indentation ind, or None."""
+    if not lines:
+        return None
+    m = _CS_IF.match(lines[0])
+    if not m or m.group(1) != ind:
+        return None
+    close = _cs_block_end(lines, 0)
+    if close is None or lines[close] != ind + '}':
+        return None
+    body = lines[close + 1:]
+    if not body or not re.match(rf'^{ind}return\b', body[-1]):
+        return None
+    inner = lines[1:close]
+    sub = _cs_parse(inner, ind + '    ')
+    x, c = m.group(2), m.group(3)
+    if sub and sub[0] == x:
+        return x, [(c, body)] + sub[1], sub[2]
+    if not inner or not re.match(rf'^{ind}    return\b', inner[-1]):
+        return None
+    return x, [(c, body)], inner
+
+
+def chain_switches(code):
+    """[code] with a chain of `if (X != C1) { if (X != C2) { default }
+    body2 } body1` (GCC's compare tree for a small switch, as the lift
+    writes it) written as a switch: GCC then keeps the cases' order
+    (fn_002f3e54: switch on a message id, case 104 and case 2001). With
+    the cases returning, and, when every body ends in the default's
+    return, with breaks and one return after the switch. [] if none."""
+    lines = code.split('\n')
+    out = []
+    for i, l in enumerate(lines):
+        m = _CS_IF.match(l)
+        if not m:
+            continue
+        ind = m.group(1)
+        # the chain runs to the end of its enclosing block
+        end = i
+        while end + 1 < len(lines) and (lines[end + 1].startswith(ind) and lines[end + 1] != ind[:-4] + '}'):
+            end += 1
+        seg = lines[i:end + 1]
+        r = _cs_parse(seg, ind)
+        if not r or len(r[1]) < 2:
+            continue
+        x, cases, default = r
+        if re.search(r'\b(?:fn|stub)_[0-9a-f]{8}\(|->vf\d', x):
+            continue
+        depth = len(cases)                      # the default's extra indentation
+        dflt = [d[4 * depth:] for d in default]
+        sw = [f'{ind}switch ({x}) {{']
+        for k, (c, body) in enumerate(cases):
+            sw.append(f'{ind}case {c}:')
+            sw += ['    ' + b[4 * k:] for b in body]
+        sw.append(f'{ind}}}')
+        v1 = lines[:i] + sw + dflt + lines[end + 1:]
+        out.append('\n'.join(v1))
+        rets = {body[-1][len(ind) + 4 * k:].strip() for k, (c, body) in enumerate(cases)}
+        if len(rets) == 1 and dflt and dflt[-1].strip() in rets:
+            sw2 = [f'{ind}switch ({x}) {{']
+            for k, (c, body) in enumerate(cases):
+                sw2.append(f'{ind}case {c}:')
+                sw2 += ['    ' + b[4 * k:] for b in body[:-1]] + [f'{ind}    break;']
+            sw2.append(f'{ind}}}')
+            out.append('\n'.join(lines[:i] + sw2 + dflt + lines[end + 1:]))
+        break
+    return out
+
+
 def all_typed_results(code, calls):
     """[(code, calls)]: lift.typed_results for every such callee at once
     (fn_002e4b94: two callees whose objects get virtual calls, each alone
@@ -6029,6 +6112,12 @@ def only_forms(decls, code, calls, address):
             vm = voided(ma)
             if vm:
                 forms += [(decls, x, calls) for x in [vm] + tail_flips(vm)[:2]]
+    if 'chain_switches' in ONLY:
+        for v in chain_switches(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
+            ma = min_arity(v, calls)
+            if ma:
+                forms.append((decls, ma, calls))
     if 'join_tails' in ONLY:
         for v in join_tails(code):
             forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
@@ -6309,6 +6398,9 @@ def _forms(item):
     # (min_arity), also as a static initializer.
     if not big:
         forms += [(d, v, calls) for d, v in min_arity_forms(decls, code, calls)]
+    # A compare chain on one value as a switch (chain_switches).
+    for v in chain_switches(code):
+        forms += [(decls, v, calls)]
     # A tail GCC copied into both branches written once (join_tails).
     for v in join_tails(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:2]]
