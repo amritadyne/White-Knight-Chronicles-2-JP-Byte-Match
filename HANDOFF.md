@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,564 match** (2026-12-22): Moss's hkSmallArray reserve by hand (+2).
 - **28,562 match** (2026-12-22): Moss's clone.py on hand files (+1) and
   hkBufferedStreamReader, factorial and binomial by hand (+4).
 - **28,557 match** (2026-12-22): Moss's hkOstream, hkStreamReader and
@@ -732,6 +733,13 @@ tools.
       hkVector4 add/sub (fn_00f9d848, fn_00f9d894, 16%: load order), a
       knot test (fn_00f9d630: the original does not fold `[i + 1]`
       into an offset), a minimum (loop-alignment nop).
+    - **hkSmallArray reserve and reserveMore by hand (+2,
+      auto_00fcb048).** The memcpy (fn_00b90ec8) takes an unsigned
+      size (a clrldi); capacity flags 0x8000 (do not free), 0x4000
+      (locked), mask 0x3fff. Open there: hkUnionFind's find with path
+      compression (fn_00fcc858, registers), hkMatrix4::transpose
+      (fn_00fce688, 14%: the last three swaps form clrldi'd addresses
+      the original computes before the first).
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset
