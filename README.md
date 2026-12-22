@@ -37,7 +37,7 @@ redrawn from `progress/report.json` with every progress update.</sub>
   of v01.01's functions are unchanged in v01.15 apart from addresses.
 - **Code:** 51,929 functions in 17.0 MB of PowerPC code (not counting 3,232
   linker stubs), found by [`tools/find_functions.py`](tools/find_functions.py).
-  **29,038 match** (12.33% of the code; 1,141 units complete; 12 of them up to loop-alignment `nop`s, see HANDOFF):
+  **29,038 match** (12.33% of the code; 1,141 units complete; 12 of them up to loop-alignment `nop`s, `check.py --strict` leaves them out):
   - 8,678 small functions written by [`tools/gen_simple.py`](tools/gen_simple.py)
     from their instruction shape;
   - the rest lifted to C from their machine code by [`tools/lift.py`](tools/lift.py),
@@ -62,7 +62,8 @@ redrawn from `progress/report.json` with every progress update.</sub>
 - **Units:** 4,662, inferred by [`tools/make_units.py`](tools/make_units.py)
   (3,483 named after RTTI classes).
 
-See [HANDOFF.md](HANDOFF.md) for the first steps.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to get started and [HANDOFF.md](HANDOFF.md)
+for the open leads.
 
 ## Getting started
 

@@ -8,9 +8,11 @@ work for hours without supervision and without breaking things.
 
 ## Before anything else
 
-1. Read [HANDOFF.md](HANDOFF.md): the current state, binary facts and what
-   is open. Skim [docs/usa-handoff.md](docs/usa-handoff.md): compiler quirks
-   already solved (don't rediscover them).
+1. Read [HANDOFF.md](HANDOFF.md): the current state, open leads and binary
+   facts. It is short. **Don't read** `docs/handoff-history.md` (300 KB) or
+   [docs/usa-handoff.md](docs/usa-handoff.md) through: grep them for an
+   address, a form or a compiler quirk before you work on it, so you don't
+   repeat what was tried.
 2. Check the setup: `orig/EBOOT.elf` exists (the tools verify its SHA-1),
    the compiler is built (`tools/ppu-gcc/`), and Docker is running. If any is
    missing, ask the human: the agent cannot get the game files itself.
@@ -21,6 +23,7 @@ work for hours without supervision and without breaking things.
    (`gh auth` does not work there, and a plain clone fails with "could not
    read Username" until it is attached), then run `sh tools/cloud_setup.sh`.
    It must print the GCC 4.1.1 version line; on Linux no Docker is needed.
+   (`tools/agent_start.sh`, step 5, runs it for you when it is missing.)
    Never print, copy or commit anything from `orig/` or that repository.
 3. **Respect claims.** `git pull`, then read
    [config/claims.txt](config/claims.txt). Don't work on a unit or tool
@@ -34,7 +37,10 @@ work for hours without supervision and without breaking things.
    maintainer's coordinating session wants done next. Read it now and again
    (after `git pull`) before choosing each new job; an open job there comes
    before your own choice. Mark it taken, then done, in your commits.
-5. Find the baseline: `tail -1 build/check.log`, or run
+5. Find the baseline. In a new session run `sh tools/agent_start.sh` once, in
+   the background: it leaves the baseline (`build/check.log`), every
+   near-miss's score, the near-miss groups and a summary
+   (`build/start/summary.txt`). Otherwise `tail -1 build/check.log`, or
    `python tools/check.py -v > build/check.log` (a few minutes). Every claim
    of progress is measured against this number.
 
@@ -56,7 +62,10 @@ work for hours without supervision and without breaking things.
   2 minutes, `classgen.py` about 30 s, `port_usa.py` 10 s, `permute.py`
   11 minutes the first time (about 270,000 variants) and seconds after
   that, since variants tried before are skipped; the whole cycle below
-  about 4 minutes (times from 2026-12-12, 16 threads). Don't poll in a tight loop. If a compile ever looks stale,
+  about 4 minutes (times from 2026-12-12, 16 threads). Don't poll: start the
+  job in the background, do something else, and wait for its completion
+  notice. Every `sleep`-and-look costs a turn that re-reads your whole
+  conversation. If a compile ever looks stale,
   delete `build/obj/cache.json`; after a change to how the checker compares,
   delete `build/perm_tried.txt`.
 - **Sharing the machine:** set `WKC2_JOBS=4` (or any number) to cap the
@@ -158,14 +167,17 @@ starting from `python tools/lift_try.py <address>`. Put the result in
 `src/game/<unit>.cpp`. Choose functions that are close already (high
 percentage in `build/check.log`), or ones a human asked for. Give up on a
 function after a fair number of attempts and note what was tried in
-HANDOFF.md, rather than looping.
+`docs/handoff-history.md`, rather than looping.
 
 ## Finishing a piece of work
 
 - Remove your line from `config/claims.txt`, if you added one.
-- Update the numbers and the "Current state" section of HANDOFF.md and the
-  README status, so the next agent starts from the truth. Add what you
-  learned (patterns that worked, ones that didn't) to HANDOFF.md.
+- Update the number in HANDOFF.md and the README status with every push.
+- **Keep HANDOFF.md under 200 lines.** It holds only what the next agent
+  needs: open leads (add yours, delete the ones you closed), pitfalls and
+  what pays. What you did and what didn't work goes at the top of "Sessions"
+  in `docs/handoff-history.md`: one entry per session, with addresses and
+  form names so it can be found with grep.
 - Commit in the project's style: `N functions match: <what changed>` for
   progress commits, with the per-stage numbers in the body. Commit the
   regenerated `src/`, `config/` and `progress/` with the tool change that
