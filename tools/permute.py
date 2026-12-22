@@ -3520,6 +3520,35 @@ def tree_switches(code):
     return []
 
 
+_EP_ELEM = re.compile(r'\(\(([A-Za-z_][\w ]*)\*\)\(&(\w+(?:->f_[0-9a-f]+|\.f_[0-9a-f]+)+)\)\)\[(\d+)\]')
+
+
+def elem_ptrs(code):
+    """[code] with the elements of a member array read in one statement
+    (`X->f_N`, `((T*)(&X->f_N))[1]`, ...; the lift's view of a vector)
+    read through a pointer `T* p = &X->f_N;` set just before the
+    statement: GCC then keeps the base in a register and loads the first
+    element with an update form (fn_004c98d8: `lfsu`, a vector passed as
+    three floats after a call). [] if none."""
+    lines = code.split('\n')
+    out = []
+    seen = set()
+    for i, l in enumerate(lines):
+        for m in _EP_ELEM.finditer(l):
+            t, base = m.group(1).strip(), m.group(2)
+            if (i, base) in seen:
+                continue
+            seen.add((i, base))
+            name = f'ep_{len(out)}'
+            new = _EP_ELEM.sub(lambda x: f'{name}[{x.group(3)}]' if x.group(2) == base and x.group(1).strip() == t else x.group(0), l)
+            new = new.replace(f'({t})({base})', f'({t})({name}[0])')
+            ind = re.match(r'\s*', l).group(0)
+            if new.count(f'{name}[') < 2:
+                continue
+            out.append('\n'.join(lines[:i] + [f'{ind}{t}* {name} = ({t}*)(&{base});', new] + lines[i + 1:]))
+    return out
+
+
 def all_typed_results(code, calls):
     """[(code, calls)]: lift.typed_results for every such callee at once
     (fn_002e4b94: two callees whose objects get virtual calls, each alone
@@ -6206,6 +6235,11 @@ def only_forms(decls, code, calls, address):
     if 'tree_switches' in ONLY:
         for v in tree_switches(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
+    if 'elem_ptrs' in ONLY:
+        for v in elem_ptrs(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
+            for w in elem_ptrs(v):
+                forms.append((decls, w, calls))
     if 'join_tails' in ONLY:
         for v in join_tails(code):
             forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
@@ -6491,6 +6525,8 @@ def _forms(item):
         forms += [(decls, v, calls)]
     # A compare tree on one value as a switch (tree_switches).
     forms += [(decls, v, calls) for v in tree_switches(code)]
+    # A member array's elements read through a pointer (elem_ptrs).
+    forms += [(decls, v, calls) for v in elem_ptrs(code)[:4]]
     # A tail GCC copied into both branches written once (join_tails).
     for v in join_tails(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:2]]

@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,508 match** (2026-12-22): Lark's elem_ptrs (+9). Nothing lost.
 - **28,499 match** (2026-12-22): main (28,445: Moss's free-list
   deleting destructors) merged with Lark's 28,487. Nothing lost.
 - **28,487 match** (2026-12-22): main (28,433: Moss's destructor
@@ -237,6 +238,14 @@ tools.
     voided, defined_globals and tail_flips was a form, never all three.
     Now the default forms add the voided code's tail_flips with the
     globals defined. 41,347 variants on the game-code near-misses.
+  - **`elem_ptrs` (permute.py, +9).** A statement that reads several
+    elements of a member array (`X->f_N`, `((T*)(&X->f_N))[1]`, ...:
+    the lift's view of a vector) reads them through `T* p = &X->f_N;`
+    set just before the statement: GCC keeps the base in a register and
+    loads the first element with an update form (fn_004c98d8: `lfsu`,
+    a vector passed as three floats after a virtual call; the pointer
+    set before the call is 96%). 1,241 near-misses have the shape;
+    21,146 variants.
   - **`tree_switches` (permute.py, +6).** A switch of three or more
     cases GCC lowers to a compare tree with `>`/`<` splits
     (fn_003e3460: cases 0-3 calling four virtuals, `if (X != 1) { if
