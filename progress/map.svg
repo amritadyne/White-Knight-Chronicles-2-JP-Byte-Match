@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 11.773% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,425 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 11.778% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,430 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -17438,9 +17438,10 @@
 <rect x="853.97" y="315.98" width="14.69" height="14.44" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="853.97" y="329.90" width="14.69" height="0.51" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpVehicleRayCastWheelCollide_2: 6.20% matched, 6.20% fuzzy, 3,872 bytes</title>
+<g><title>hkpVehicleRayCastWheelCollide_2: 15.08% matched, 19.32% fuzzy, 3,872 bytes</title>
 <rect x="840.39" y="330.42" width="8.22" height="12.65" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="840.39" y="342.28" width="8.22" height="0.78" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="840.39" y="340.62" width="8.22" height="0.54" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="840.39" y="341.16" width="8.22" height="1.91" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkaAnimation_2: 70.48% matched, 70.48% fuzzy, 1,572 bytes</title>
 <rect x="848.61" y="330.42" width="5.10" height="8.29" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -17586,9 +17587,9 @@
 <rect x="898.99" y="302.01" width="18.59" height="18.10" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="898.99" y="319.17" width="18.59" height="0.93" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkaDefaultAnimatedReferenceFrame_2: 2.51% matched, 2.51% fuzzy, 8,760 bytes</title>
+<g><title>hkaDefaultAnimatedReferenceFrame_2: 8.36% matched, 8.36% fuzzy, 8,760 bytes</title>
 <rect x="917.58" y="302.01" width="13.00" height="18.10" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="917.58" y="319.65" width="13.00" height="0.45" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="917.58" y="318.59" width="13.00" height="1.51" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkaAnimationControl: 11.85% matched, 11.85% fuzzy, 13,804 bytes</title>
 <rect x="930.58" y="302.01" width="20.49" height="18.10" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
