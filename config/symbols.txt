@@ -439,3 +439,5 @@
 00f3cb74 ._ZN13hkpGravityGunC1E24hkFinishLoadedObjectFlag
 00f3e90c ._ZN17hkpMountedBallGunC2Ei
 00f3e97c ._ZN17hkpMountedBallGunC1Ei
+00f3ca10 ._ZN13hkpGravityGunC2Ev
+00f3cbec ._ZN13hkpGravityGunC1Ev

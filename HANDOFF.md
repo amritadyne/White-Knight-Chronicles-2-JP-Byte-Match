@@ -33,7 +33,10 @@ tools.
   - the hkpBallGun ctor 0xf3ba18/0xf3bc78 (608 bytes, an inlined
     hkQueue setCapacity);
   - the ball gun flag ctor 0xf3ac88/0xf3b118 (568 bytes);
-  - the gravity gun ctor 0xf3ca10/0xf3cbec (236 bytes).
+  - the gravity gun ctor 0xf3ca10/0xf3cbec (236 bytes): matched at
+    28,941 with the five scalars in the initializer list and
+    `m_type; m_name; vec.set(); vec.set();` in the body. An all-body
+    form stalled at 97%.
 - **28,935 match** (2026-12-22): the hkpFirstPersonGun C2/C1
   0xf3bf28/0xf3bfd4 (`: m_type(0), m_name("FirstPersonGun"),
   m_keyboardKey(113) {}`, then an hkArray) and the
