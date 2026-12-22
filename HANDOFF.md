@@ -25,6 +25,18 @@ tools.
 
 ## Current state
 
+- **28,856 match** (2026-12-22): **the r30/r31 swap is solved** (+10).
+  The 3-level Havok destructors that ended at 87-94% had one
+  inheritance level too few:
+  - the stream reader needs an extra hkSeekableStreamReader level;
+  - the convex shapes need hkpSphereRepShape between hkpConvexShape and
+    hkpShape.
+  The extra level changes which base vptr is loaded first. That
+  matched: the stream reader 0xca4b54, hkpConvexVerticesShape,
+  hkpConvexTransformShape, hkpConvexTranslateShape and
+  hkpConvexTransformShapeBase (D1/D0 or D2/D1 each). Try an extra
+  level whenever the two base vptr stores after a call take the wrong
+  registers.
 - **28,846 match** (2026-12-22): Moss's hkpHingeConstraintData,
   hkpMoppBvTreeShape and stream reader/writer constructors (+10).
   - Out-of-line callees are declared with an asm name, e.g.

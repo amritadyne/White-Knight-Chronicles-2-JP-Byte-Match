@@ -346,3 +346,13 @@
 00ca83f8 ._ZN22hkBufferedStreamWriterC1EPvi6hkBool
 00ca42c4 ._ZN20hkMemoryStreamReaderC2EPKviNS_10MemoryTypeE
 00ca44b8 ._ZN20hkMemoryStreamReaderC1EPKviNS_10MemoryTypeE
+00ca4b54 ._ZN12unk_00ca4b54D2Ev
+00ca4bb8 ._ZN12unk_00ca4b54D1Ev
+00d8eaa8 ._ZN22hkpConvexVerticesShapeD2Ev
+00d8eb80 ._ZN22hkpConvexVerticesShapeD1Ev
+00d8cd08 ._ZN23hkpConvexTransformShapeD0Ev
+00d8cda8 ._ZN23hkpConvexTransformShapeD1Ev
+00d8d838 ._ZN23hkpConvexTranslateShapeD0Ev
+00d8d8d8 ._ZN23hkpConvexTranslateShapeD1Ev
+00d8a434 ._ZN27hkpConvexTransformShapeBaseD1Ev
+00d8a394 ._ZN27hkpConvexTransformShapeBaseD0Ev

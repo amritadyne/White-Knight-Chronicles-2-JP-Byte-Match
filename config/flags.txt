@@ -60,6 +60,11 @@ src/game/hkpMoppBvTreeShape_5_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkBufferedStreamReader_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkBufferedStreamWriter_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkMemoryStreamReader_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkStdioStreamReader_5_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConvexVerticesShape_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConvexTransformShape_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConvexTranslateShape_2_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConvexTransformShapeBase_2_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).
