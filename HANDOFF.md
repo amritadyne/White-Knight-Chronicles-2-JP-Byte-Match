@@ -25,6 +25,10 @@ tools.
 
 ## Current state
 
+- **28,888 match** (2026-12-22): two 20-byte finish functions (+2):
+  hkpRemoveTerminalsMoppModifier and hkpRejectChassisListener. They
+  are hkReferencedObject plus an interface base at offset 8, with 2
+  dummy virtuals so the secondary vptr is +32.
 - **28,886 match** (2026-12-22): hkpBvShape and hkpTransformShape
   finish functions (+2), with an hkpSingleShapeContainer member built
   as `m_childShape(flag)`. hkpConvexListShape 0xd9eae4 gets the
