@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,388 match** (2026-12-22): Lark's min_arity with other forms (+3).
+  Nothing lost.
 - **28,385 match** (2026-12-22): Lark's min_arity (+38). Nothing lost.
 - **28,347 match** (2026-12-22): Lark's void_flips with defined_objects
   (+6). Nothing lost.
@@ -220,7 +222,9 @@ tools.
     before it as a seventh argument). Alone, and as a static
     initializer's void_flips/member_stores forms (`min_arity_forms`).
     lift.fewer_args drops arguments of one key only, so it never met
-    the other forms. 4,184 variants. A lifter fix (choose the smaller
+    the other forms. 4,184 variants; with flips, tail_flips, more orders,
+    pure callees and the globals defined (ONLY mode) 15,550 more, +3.
+    A lifter fix (choose the smaller
     arity when calls of one callee disagree) is the next step: it
     would apply to every form at once.
   - **void_flips with `defined_objects` (+6):** the static initializers

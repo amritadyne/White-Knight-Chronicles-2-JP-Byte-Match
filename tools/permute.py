@@ -5935,6 +5935,17 @@ def only_forms(decls, code, calls, address):
     if 'min_arity' in ONLY:
         for d, v in min_arity_forms(decls, code, calls):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
+        ma = min_arity(code, calls)
+        if ma:
+            # with other forms (a wider search than the default's)
+            forms += [(decls, x, calls) for x in dict.fromkeys(flips(ma)[:4] + tail_flips(ma) + reorders(ma)[2:10])]
+            forms += [(decls, ma, c) for c in pure_stubs(calls)]
+            defined = defined_globals(decls)
+            if defined != decls:
+                forms += [(defined, x, calls) for x in [ma] + tail_flips(ma)]
+            vm = voided(ma)
+            if vm:
+                forms += [(decls, x, calls) for x in [vm] + tail_flips(vm)[:2]]
     if 'join_tails' in ONLY:
         for v in join_tails(code):
             forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
