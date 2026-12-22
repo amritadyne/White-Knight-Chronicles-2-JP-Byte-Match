@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,511 match** (2026-12-22): Lark's two record loops by hand (+2).
 - **28,509 match** (2026-12-22): Lark's fn_0062d5b8 by hand (+1).
 - **28,508 match** (2026-12-22): Lark's elem_ptrs (+9). Nothing lost.
 - **28,499 match** (2026-12-22): main (28,445: Moss's free-list
@@ -239,6 +240,15 @@ tools.
     voided, defined_globals and tail_flips was a form, never all three.
     Now the default forms add the voided code's tail_flips with the
     globals defined. 41,347 variants on the game-code near-misses.
+  - **fn_00b4a48c, fn_00b4a524 by hand (src/game/meRenMdsTextureMX_3.cpp,
+    +2).** A loop over 12-byte records from begin to begin + count: with
+    typed pointers (`E12* p = ...; E12* end = p + n; for (; p != end;
+    ++p)`) it matches; the lift's u32 pointer stepped by `(char*)p +
+    12` compares the registers the other way round (97%), and `char*`
+    for both is 15%. Only these two near-misses have the begin/end
+    shape; 86 more step a u32 pointer beside a counter (`for (i = 0; i
+    < n; i++) f(&a[i])` in the source, presumably), where an indexed
+    or stepped typed loop by hand gave nothing (fn_00993dc8: 21-27%).
   - **fn_0062d5b8 by hand (src/game/auto_0062cc28.cpp, +1).** The lift's
     local block `l` (one u32 at f_8) is one pointer local, and
     fn_00044d28's fifth parameter is a u16: one call passes a virtual's
