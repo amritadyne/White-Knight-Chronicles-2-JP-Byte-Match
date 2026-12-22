@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.211% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,893 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.212% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,895 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -14998,9 +14998,9 @@
 <rect x="952.40" y="64.00" width="7.60" height="6.50" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="952.40" y="66.43" width="7.60" height="4.07" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpCompressedSampledHeightFieldShape: 7.69% matched, 7.69% fuzzy, 312 bytes</title>
+<g><title>hkpCompressedSampledHeightFieldShape: 34.62% matched, 34.62% fuzzy, 312 bytes</title>
 <rect x="952.40" y="70.50" width="2.80" height="3.00" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="952.40" y="73.26" width="2.80" height="0.23" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="952.40" y="72.46" width="2.80" height="1.04" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpHeightFieldShape: 100.00% matched, 100.00% fuzzy, 120 bytes</title>
 <rect x="955.19" y="70.50" width="1.08" height="3.00" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -15032,9 +15032,9 @@
 <rect x="928.47" y="77.96" width="31.53" height="23.04" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="928.47" y="100.62" width="31.53" height="0.37" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpStorageSampledHeightFieldShape: 24.21% matched, 24.21% fuzzy, 380 bytes</title>
+<g><title>hkpStorageSampledHeightFieldShape: 46.32% matched, 46.32% fuzzy, 380 bytes</title>
 <rect x="928.47" y="100.99" width="2.66" height="3.83" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="928.47" y="103.90" width="2.66" height="0.93" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="928.47" y="103.05" width="2.66" height="1.78" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpTriSampledHeightFieldBvTreeShape: 7.23% matched, 7.23% fuzzy, 332 bytes</title>
 <rect x="931.13" y="100.99" width="2.33" height="3.83" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

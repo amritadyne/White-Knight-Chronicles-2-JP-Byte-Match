@@ -25,6 +25,11 @@ tools.
 
 ## Current state
 
+- **28,895 match** (2026-12-22): the compressed and storage
+  sampled-heightfield finish functions (+2). The chain is
+  hkpHeightFieldShape(flag) { m_type = 25; } (unconditional), then
+  hkpSampledHeightFieldShape(flag) { if finishing m_type = 13; }, then
+  own { if finishing m_b29 = 1/0; }.
 - **28,893 match** (2026-12-22): the vehicle linear-cast and ray-cast
   wheel-collide finish functions (+2). Base
   `hkpVehicleWheelCollide(flag) { if finishing m_type(u8 @9) = 0 }`,

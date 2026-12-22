@@ -97,6 +97,8 @@ src/game/hkpGroupFilter_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpCollisionFilterList_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpVehicleLinearCastWheelCollide_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpVehicleRayCastWheelCollide_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpCompressedSampledHeightFieldShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpStorageSampledHeightFieldShape_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).
