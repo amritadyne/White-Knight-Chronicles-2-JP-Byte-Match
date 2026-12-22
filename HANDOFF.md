@@ -25,6 +25,17 @@ tools.
 
 ## Current state
 
+- **28,912 match** (2026-12-22): five constraint-data
+  `T(hkFinishLoadedObjectFlag)` constructors, C2/C1 each (+10). They
+  call fn_00e551d4, hkpBridgeConstraintAtom::init, twice. A function
+  that stores its base vptr through raw r3 (not the zext pointer) and
+  tests r4 is the constructor itself, not a finish function. The shape:
+  - `hkpBridgeAtoms(f) { if (f.m_finishing)
+    m_bridgeAtom.init(m_bridgeAtom.m_constraintData); }` as a member
+    at 12 or 16;
+  - the own body `if (f.m_finishing) m_atoms.m_bridgeAtom.init(this);`;
+  - the chain-data classes need an hkpConstraintChainData level.
+  See src/game/*_fctor.cpp.
 - **28,902 match** (2026-12-22): the hkpPlaneShape finish function
   (+1): hkpShape → hkpHeightFieldShape { m_type = 25; } → own
   { m_type = 28; }. Open, at fixed register or order differences:
