@@ -2844,6 +2844,20 @@ def wide_mixed_params(code, calls, limit=4):
     return out[:limit]
 
 
+def all_typed_results(code, calls):
+    """[(code, calls)]: lift.typed_results for every such callee at once
+    (fn_002e4b94: two callees whose objects get virtual calls, each alone
+    leaves the other's clrldi before li r6). [] when there are fewer than
+    two."""
+    n, cur = 0, (code, calls)
+    while n < 8:
+        nxt = [r for r in typed_results(*cur) if r[1] != cur[1]]
+        if not nxt:
+            break
+        cur, n = nxt[0], n + 1
+    return [cur] if n > 1 else []
+
+
 def valued_voids(code, calls):
     """[calls] with a callee the lift declared void (its result unread)
     declared to return int instead: each alone (at most four), then all.
@@ -5349,7 +5363,7 @@ def only_forms(decls, code, calls, address):
             forms += [(decls, v, c2) for c2 in pure_stubs(c)]
     if 'valued_voids' in ONLY:
         for c in valued_voids(code, calls):
-            forms += [(decls, x, c) for x in [code] + reorders(code)[:2]]
+            forms += [(decls, x, c) for x in [code] + reorders(code)[:8]]
     if 'byval_returns' in ONLY:
         for d, v, c in byval_returns(decls, code, calls):
             forms += [(d, x, c) for x in [v] + reorders(v)[:4]]
@@ -5453,7 +5467,7 @@ def only_forms(decls, code, calls, address):
     if 'u32_voids' in ONLY:
         forms += [(decls, c, k) for c, k in u32_voids(code, calls)]
     if 'typed_results' in ONLY:
-        for c, k in typed_results(code, calls):
+        for c, k in typed_results(code, calls) + all_typed_results(code, calls):
             forms += [(decls, x, k) for x in [c] + flips(c)[:4] + reorders(c)[:4]]
     return forms
 
@@ -5559,7 +5573,9 @@ def _forms(item):
         forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
     # Void callees declared with a value (valued_voids).
     for c in valued_voids(code, calls):
-        forms += [(decls, code, c)]
+        # with reorders: fn_003305ec, memset's li r4 before the clrldi and
+        # then the stores after it in the third order
+        forms += [(decls, x, c) for x in [code] + reorders(code)[:3]]
     # Globals read as arrays of records (global_arrays).
     for d2, v in global_arrays(decls, code):
         forms += [(d2, x, calls) for x in [v] + reorders(v)[:2]]
@@ -5683,7 +5699,7 @@ def _forms(item):
               + wide_returns(code, calls) + float_returns(code, calls) + wide_tests(code, calls) + builtin_calls(code, calls)
               + wide_passes(code, calls) + short_args(code, calls) + pointer_params(code, calls) + u32_objects(code, calls)
               + u32_voids(code, calls)]
-    for c, k in typed_results(code, calls):
+    for c, k in typed_results(code, calls) + all_typed_results(code, calls):
         forms += [(decls, x, k) for x in [c] + flips(c)[:4] + reorders(c)[:4]]
     unread = unread_results(code, calls)
     if unread is not None:
