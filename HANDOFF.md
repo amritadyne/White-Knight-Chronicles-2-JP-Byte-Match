@@ -25,6 +25,14 @@ tools.
 
 ## Current state
 
+- **28,935 match** (2026-12-22): the hkpFirstPersonGun C2/C1
+  0xf3bf28/0xf3bfd4 (`: m_type(0), m_name("FirstPersonGun"),
+  m_keyboardKey(113) {}`, then an hkArray) and the
+  hkpProjectileGun(world, destructionWorld) C2/C1 0xf3f4a0/0xf3f72c
+  (+4). They must be separate files: the base-constructor call has a
+  nop after it, so it is external. The gravity gun 0xf3ca10 (236
+  bytes, splatted vectors) and the mounted ball gun 0xf3e90c build on
+  these and are next.
 - **28,931 match** (2026-12-22): hkpSimulation(hkpWorld*) C2/C1
   0xe22ed4/0xe232f8 (+2). Two separate zero registers meant two of the
   zeros are floats. The non-zero floats are TOC constants whose values
