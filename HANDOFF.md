@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,686 match** (2026-12-22): Moss's hkaRagdollInstance destructors (+3).
 - **28,683 match** (2026-12-22): main (28,626) merged with Moss's 28,633.
   Nothing lost.
 - **28,633 match** (2026-12-22): Moss's hkaAnimationControl destructors (+3).
@@ -916,9 +917,15 @@ tools.
       hkaSkeletonMapperData destructor, and fn_00fc5c70/fn_00fc5d78.
       hkaAnimationControl D1/D2/D0 (+3: the listener loop calling
       controlDeletedCallback(this), operator delete class 60) too.
-      **Lead:** the other callers of fn_01057194 (listener D0s 0xf470c8,
-      0xfe53a0; vehicle instance 0xf49d58) and every Havok class whose
-      destructor frees arrays.
+      hkaRagdollInstance D1/D2/D0 (+3: removeReference loops over the
+      bodies and constraints, operator delete class 14).
+      **Lead:** the other callers of fn_01057194 (vehicle instance
+      0xf49d58/0xf4a618, vehicle manager 0xf54d0c, wheel collide
+      0xf59c88-0xf5a008, 0xfcdf68, 0xfce400, 0xfdf988, 0xfe29ec) and
+      every Havok class whose destructor frees arrays. The listener D0s
+      0xf470c8/0xfe53a0 (two vptrs, 50%): the original loads each vptr
+      from its own TOC slot; a class with an emitted or an external
+      vtable computes the second one with an addi.
     - **Locale facet destructors (+8, src/game/*_facets.cpp).** The
       "two copies of `this`" of the facet destructors (fn_0102c074 and
       its family) come from a second inlined base: facet derives from

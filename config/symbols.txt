@@ -128,3 +128,6 @@
 00f99f40 ._ZN19hkaAnimationControlD1Ev
 00f9a8b0 ._ZN19hkaAnimationControlD2Ev
 00f9a758 ._ZN19hkaAnimationControlD0Ev
+00fc6b90 ._ZN18hkaRagdollInstanceD1Ev
+00fc6fc0 ._ZN18hkaRagdollInstanceD2Ev
+00fc6e40 ._ZN18hkaRagdollInstanceD0Ev

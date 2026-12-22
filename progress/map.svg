@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.001% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,683 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.008% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,686 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -17615,11 +17615,13 @@
 <rect x="911.18" y="392.86" width="12.82" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
 <rect x="911.18" y="392.86" width="12.82" height="1.28" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkaRagdollInstance: 0.00% matched, 0.00% fuzzy, 3,696 bytes</title>
+<g><title>hkaRagdollInstance: 9.74% matched, 9.74% fuzzy, 3,696 bytes</title>
 <rect x="911.18" y="394.14" width="9.95" height="9.98" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="911.18" y="403.15" width="9.95" height="0.97" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkaRagdollInstance_2: 0.00% matched, 0.00% fuzzy, 1,068 bytes</title>
+<g><title>hkaRagdollInstance_2: 69.29% matched, 69.29% fuzzy, 1,068 bytes</title>
 <rect x="921.13" y="394.14" width="2.88" height="9.98" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="921.13" y="397.21" width="2.88" height="6.91" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkaRagdollInstance_3: 1.86% matched, 1.86% fuzzy, 16,128 bytes</title>
 <rect x="898.99" y="404.12" width="25.01" height="17.32" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
