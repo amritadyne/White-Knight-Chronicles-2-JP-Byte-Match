@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,626 match** (2026-12-22): main (28,576: Moss's Dinkumware STL
+  and locale destructors) merged with Lark's 28,587. Nothing lost.
 - **28,587 match** (2026-12-22): main (28,537: Moss's hkClass reflection
   methods, member_inits) merged with Lark's 28,569 and field_member_words
   (+1). Nothing lost.
@@ -189,7 +191,7 @@ tools.
   28,067 -> 28,132 on its own commits (+65), every form measured with a
   restricted run (`WKC2_PERM_ONLY`, `WKC2_PERM_ADDRS` = near-misses below
   0xbd0000), nothing lost at any step.
-  - **Lark at the finish (2026-12-22, 09:00 UTC): 28,158 -> 28,587 on
+  - **Lark at the finish (2026-12-22, 09:15 UTC): 28,158 -> 28,626 on
     main over the night, +268 of it from Lark's own steps.** Forms added since
     fafd0987 and in permute.py's default list, so a full permute runs
     them on Havok too: void_flips (+objects), static_guards,
