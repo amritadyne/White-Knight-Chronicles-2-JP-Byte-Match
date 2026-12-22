@@ -119,3 +119,9 @@
 0104be00 ._ZN15unk_0104be00_a0D1Ev
 01013510 ._ZN15hkpBinaryAction10setEntityAEP9hkpEntity
 01013444 ._ZN15hkpBinaryAction10setEntityBEP9hkpEntity
+00fc5c70 ._ZN15unk_00fc5c70_a0D1Ev
+00fc5d78 ._ZN15unk_00fc5c70_a0D2Ev
+00f6f0e0 ._ZN17hkaSkeletonMapperD1Ev
+00f6f908 ._ZN17hkaSkeletonMapperD2Ev
+00f6f9f0 ._ZN17hkaSkeletonMapperD0Ev
+00f71ae8 ._ZN21hkaSkeletonMapperDataD1Ev
