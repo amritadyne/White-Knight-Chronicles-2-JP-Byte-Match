@@ -936,8 +936,13 @@ tools.
       vtable at entry) has more of these: hkSimpleLocalFrame,
       hkStatisticsCollector, hkPackfileReader, hkStdioStreamReader,
       hkpBroadPhaseCastCollector, and the me*/MX_* classes past 0xc80000.
-      A three-level stream reader dtor (0xca4b54/0xca4bb8) stays at 88%:
-      only the registers of the two base vptr stores differ.
+      A three-level stream reader dtor (0xca4b54/0xca4bb8) stays at 88%,
+      and hkpConvexVerticesShape D2/D1 (0xd8eaa8/0xd8eb80) at 87%: the
+      same fault, the raw and the zero-extended copy of `this` (for
+      the inlined base dtors' vptr stores) get r30/r31 the other way
+      round. Implicit or explicit base dtors, throw() with exceptions
+      on, -fno-regmove: no change. Solving it would match both and
+      likely more 3-level Havok dtors.
       hkSimpleLocalFrame D0/D2/D1 (+3: `const int numChildren =
       m_children.getSize()` hoisted before the removeReference loop;
       free routine fn_00c8f930 in this copy of the Havok base).
