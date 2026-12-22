@@ -26,7 +26,7 @@ for p in [x for x in A if x.endswith('.cpp')]:
     def run(vs):
         tx = {i: tpl.subst(v.replace('//BODY\n', ''), a) for i, v in enumerate(vs)}
         return sorted((2 if isinstance(r, str) else tpl.score(Object(r), a, tpl.aliases(tx[i]))[2], i) for i, r in compile_texts(tx, fl).items())
-    r = run(vs[:400]); seen = [vs[i] for s, i in r if s <= r[0][0] + .002][:3]
+    r = run(vs[:4000]); seen = [vs[i] for s, i in r if s <= r[0][0] + .002][:3]
     if r[0][0] == 0 or r[0][0] > .3: print(p, 'skipped, best', r[0][0]); continue
     cand = []
     for v in seen:
