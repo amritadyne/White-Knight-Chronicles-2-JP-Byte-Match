@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,536 match** (2026-12-22): Lark's field_members (+20). Nothing
+  lost.
 - **28,516 match** (2026-12-22): main (28,513: Moss's Havok timer
   macro in the lifter) merged with Lark's 28,511. Nothing lost.
 - **28,511 match** (2026-12-22): Lark's two record loops by hand (+2).
@@ -252,6 +254,15 @@ tools.
     voided, defined_globals and tail_flips was a form, never all three.
     Now the default forms add the voided code's tail_flips with the
     globals defined. 41,347 variants on the game-code near-misses.
+  - **`field_members` (permute.py, +20).** A `void*` parameter the lift
+    reads and writes through `FIELD(T, aN, K)` gets a struct type with
+    a member at each offset (the first access's type, and u32 for all
+    word and pointer accesses): GCC's alias analysis sees member
+    accesses and schedules like the original (fn_009abed4, a list push
+    `if (l->head) n->next = l->head; l->head = n;`: 50% with FIELD,
+    MATCH with a u32 member; a `void*` member is 75%). 1,007 game-code
+    near-misses have the shape; 2,763 variants. Next: the same for
+    FIELD on locals and on call results (`FIELD(u32, t0, 12)`).
   - **fn_00b4a48c, fn_00b4a524 by hand (src/game/meRenMdsTextureMX_3.cpp,
     +2).** A loop over 12-byte records from begin to begin + count: with
     typed pointers (`E12* p = ...; E12* end = p + n; for (; p != end;

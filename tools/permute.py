@@ -3549,6 +3549,77 @@ def elem_ptrs(code):
     return out
 
 
+_FM_FIELD = re.compile(r'FIELD\(([\w ]+\*?), (a\d+), (\d+)\)')
+_FM_SIZES = {'u8': 1, 's8': 1, 'char': 1, 'signed char': 1, 'u16': 2, 's16': 2, 'short': 2,
+             'u32': 4, 's32': 4, 'int': 4, 'float': 4, 'void*': 4, 'u64': 8, 'double': 8,
+             'long long': 8, 'unsigned long long': 8}
+
+
+def field_members(decls, code):
+    """[(decls, code)] with a `void*` parameter read and written through
+    FIELD(T, aN, K) given a struct type with a member at each offset K:
+    GCC's alias analysis then sees member accesses (fn_009abed4: a list
+    push, `if (h->head) n->next = h->head; h->head = n;`, matches with a
+    u32 member where FIELD gives 50%). Each member has the type of the
+    offset's first access, or u32 for all its pointer and word
+    accesses; a write of another type stores through a cast. [] if an
+    offset is accessed with two sizes or members would overlap."""
+    first, rest = code.split('\n', 1)
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', first)
+    if not m0:
+        return []
+    out = []
+    for pm in re.finditer(r'\bvoid\* (a\d+)\b', first):
+        p = pm.group(1)
+        acc = [(m.group(1).strip(), int(m.group(3))) for m in _FM_FIELD.finditer(rest) if m.group(2) == p]
+        if not acc:
+            continue
+        offs = {}
+        ok = True
+        for t, k in acc:
+            if t not in _FM_SIZES:
+                ok = False
+                break
+            offs.setdefault(k, []).append(t)
+        if not ok or any(len({_FM_SIZES[t] for t in ts}) > 1 for ts in offs.values()):
+            continue
+        for mode in ('first', 'word'):
+            types = {}
+            for k, ts in offs.items():
+                t0 = ts[0]
+                if mode == 'word' and _FM_SIZES[t0] == 4 and all(t in ('u32', 'int', 'void*') for t in ts):
+                    t0 = 'u32'
+                types[k] = t0
+            ks = sorted(types)
+            if any(a + _FM_SIZES[types[a]] > b for a, b in zip(ks, ks[1:])):
+                break
+            name = f'fm_{m0.group(1)}_{p}'
+            fields, pos = [], 0
+            for k in ks:
+                if k > pos:
+                    fields.append(f'    char pad_{pos:x}[{k - pos}];')
+                fields.append(f'    {types[k]} f_{k:x};')
+                pos = k + _FM_SIZES[types[k]]
+            sdecl = f'struct {name} {{\n' + '\n'.join(fields) + '\n};'
+
+            def wr(m):
+                t, k = m.group(1).strip(), int(m.group(3))
+                return f'{p}->f_{k:x} = ({types[k]})('
+            body = re.sub(rf'FIELD\(([\w ]+\*?), ({p}), (\d+)\) = \([\w ]+\*?\)\(', wr, rest)
+
+            def rd(m):
+                t, k = m.group(1).strip(), int(m.group(3))
+                if m.group(2) != p:
+                    return m.group(0)
+                return f'{p}->f_{k:x}' if t == types[k] else f'(*({t}*)&{p}->f_{k:x})'
+            body = _FM_FIELD.sub(rd, body)
+            head = first[:pm.start()] + f'{name}* {p}' + first[pm.end():]
+            v = (decls + [sdecl], head + '\n' + body)
+            if v not in out:
+                out.append(v)
+    return out
+
+
 def all_typed_results(code, calls):
     """[(code, calls)]: lift.typed_results for every such callee at once
     (fn_002e4b94: two callees whose objects get virtual calls, each alone
@@ -6235,6 +6306,9 @@ def only_forms(decls, code, calls, address):
     if 'tree_switches' in ONLY:
         for v in tree_switches(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
+    if 'field_members' in ONLY:
+        for d, v in field_members(decls, code):
+            forms += [(d, x, calls) for x in [v] + reorders(v)[:2] + tail_flips(v)[:2]]
     if 'elem_ptrs' in ONLY:
         for v in elem_ptrs(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
@@ -6527,6 +6601,8 @@ def _forms(item):
     forms += [(decls, v, calls) for v in tree_switches(code)]
     # A member array's elements read through a pointer (elem_ptrs).
     forms += [(decls, v, calls) for v in elem_ptrs(code)[:4]]
+    # A void* parameter's FIELD accesses as struct members (field_members).
+    forms += [(d, v, calls) for d, v in field_members(decls, code)]
     # A tail GCC copied into both branches written once (join_tails).
     for v in join_tails(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:2]]
