@@ -28,6 +28,7 @@ import multiprocessing
 import os
 import pickle
 import re
+import signal
 import struct
 import sys
 import time
@@ -52,6 +53,19 @@ WIDTH = int(os.environ.get('WKC2_BEAM_WIDTH') or 3)
 DEPTH = int(os.environ.get('WKC2_BEAM_DEPTH') or 10)
 CAP = int(os.environ.get('WKC2_BEAM_CAP') or 12)
 HOURS = float(os.environ.get('WKC2_BEAM_HOURS') or 1e9)
+FORM_SECONDS = 5
+# WKC2_BEAM_FAST=1: only the forms most matches needed (a count over 869
+# matches: these cover about nine in ten), a third of the compiles.
+FAST = os.environ.get('WKC2_BEAM_FAST') == '1'
+FAST_FORMS = '''voided addr_arrays narrow_params args1 sorted_kinds common_temps typed_vars tail_flips
+    field_member_locals member_types store_swaps field_members member_arrays fewer_args null_tests record_walks
+    pointer_fields pure_stubs sorted_stores sub_temps uint_params const_members float_zeros same_structs bool_fields
+    bool_stores goto_returns bool_tests member_bases global_arrays struct_return default_assigns offset_fields
+    file_arrays typed_globals merged_arrays int_params guard_loops wide_consts local_pads member_helpers
+    defined_globals direct_copies hoist_args bitfield_inserts merge_branches hoist_args_b merge_ors member_inits
+    float_zeros_b member_arrays_at sorted_floats signed_members long_returns pointer_walks element_addresses
+    char_params memsets index_loops early_temps indexed_loops member_stores split_locals typed_results
+    sum_orders compounds loop_members cursor_types whole_structs operand_orders signed_wides swaps flips'''.split()
 FAR = float(os.environ.get('WKC2_BEAM_FAR') or 0.5)
 POLISH = int(os.environ.get('WKC2_BEAM_POLISH') or 45)   # a best score this low gets the wider search
 GROUP = 48                      # functions searched side by side
@@ -111,12 +125,23 @@ def _names(decls):
     return {m.group(1) for d in decls for m in [re.search(r'\b((?:unk|g|aa|ma|mr|l)_\w+)', d)] if m}
 
 
+def _too_long(*_):
+    raise TimeoutError
+
+
 def _apply(fn, decls, code, calls, address):
     """[(decls, code, calls)] of one form, whatever shape it returns."""
+    # A form that runs away (a regular expression on an odd function) would
+    # stop the whole round: it gets FORM_SECONDS.
+    old = signal.signal(signal.SIGALRM, _too_long)
+    signal.setitimer(signal.ITIMER_REAL, FORM_SECONDS)
     try:
         res = _call(fn, decls, code, calls, address)
     except Exception:
         return []
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
     if res is None:
         return []
     if isinstance(res, str) or isinstance(res, tuple):
@@ -152,7 +177,7 @@ def _apply(fn, decls, code, calls, address):
 def moves(decls, code, calls, address, polish=False):
     """[(form name, decls, code, calls)]: every version one step away."""
     out = []
-    for name in ONLY or PERMUTE_FORMS + LIFT_FORMS + OWN_FORMS:
+    for name in ONLY or (FAST_FORMS if FAST and not polish else PERMUTE_FORMS + LIFT_FORMS + OWN_FORMS):
         fn = getattr(F, name, None) or getattr(FH, name, None) or getattr(P, name, None) or getattr(L, name, None)
         if fn is None:
             continue
@@ -163,7 +188,7 @@ def moves(decls, code, calls, address, polish=False):
             cap = 150
         got = _apply(fn, decls, code, calls, address)[:cap]
         out += [(name, *v) for v in got]
-        if name in STRUCTURAL:                   # these rarely pay before the statements are in order
+        if name in STRUCTURAL and (polish or not FAST):                   # these rarely pay before the statements are in order
             out += [(f'{name}+reorders', d, x, k) for d, c, k in got[:8] for x in P.reorders(c)[:6]]
     if not ONLY:
         out += [('reorders', decls, c, calls) for c in P.reorders(code)[:200 if polish else 30]]

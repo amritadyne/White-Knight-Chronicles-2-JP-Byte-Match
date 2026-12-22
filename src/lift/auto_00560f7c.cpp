@@ -4,6 +4,10 @@
 
 extern "C" {
 
+void* fn_00431834(int);
+float fn_00432c14(int, u8);
+static int __attribute__((noinline)) stub_0055f034(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static void __attribute__((noinline)) stub_0056174c(void* p0, void* p1, float p2, void* p3, void* p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
 static int __attribute__((noinline)) stub_005622d4(int p0, int p1, int p2, void* p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
 static int __attribute__((noinline)) stub_005629e4(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void* __attribute__((noinline)) stub_00562e6c(int p0, int p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
@@ -30,6 +34,18 @@ int fn_005c6bdc(void*, void*, void*, int);
 void fn_005c7b18(void*, int);
 void fn_005c8510(void*, int);
 void fn_005c8ef0(void*, int, int);
+
+void fn_00561918(void* a0, int a1, void* a2, void* a3) {
+    void* t0;
+    int t1;
+    void* t2;
+    float t3;
+    t0 = fn_00431834((int)(a1));
+    t1 = stub_0055f034((void*)(t0));
+    t2 = fn_00431834((int)(a1));
+    t3 = fn_00432c14((int)(a1), (u8)((u8)t1));
+    stub_0056174c((void*)(a0), (void*)(t2), (float)(t3), (void*)(a2), (void*)(a3));
+}
 
 void fn_00561efc(int a0) {
     fn_005c4c6c((void*)(((int)(a0) + 131072) + -5964));

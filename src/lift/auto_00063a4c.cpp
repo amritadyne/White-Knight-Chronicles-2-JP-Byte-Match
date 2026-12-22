@@ -8,11 +8,11 @@ int fn_0003f9e4(void*);
 float fn_0003fa18(void*);
 void fn_0003fab4_2(void*, int);
 void fn_0003fab4(void*, u8);
-void fn_0003facc(void*);
+void fn_0003facc(void*, float);
 int fn_003d5124(u32, int);
 int fn_003d51fc(u32, int);
 int fn_003d52e0(u32, int);
-void fn_003d53c0(u32, int);
+float fn_003d53c0(u32, int);
 int fn_003de8c0(u32, void*);
 int fn_003df5b4(u32, int);
 
@@ -136,9 +136,10 @@ struct unk_00063b80_a0 {
 extern unk_00063b80_gm7a18 g_00063b80_0;
 int fn_00063b80(unk_00063b80_a0* a0) {
     int t0;
+    float t1;
     t0 = fn_0003f9e4((void*)(a0));
-    fn_003d53c0((u32)((&g_00063b80_0)->f_0->f_6c->f_8->f_108), (int)(t0));
-    fn_0003facc((void*)((&a0->f_8)));
+    t1 = fn_003d53c0((u32)((&g_00063b80_0)->f_0->f_6c->f_8->f_108), (int)(t0));
+    fn_0003facc((void*)((&a0->f_8)), (float)(t1));
     return (int)(0);
 }
 

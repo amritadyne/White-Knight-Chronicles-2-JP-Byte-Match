@@ -5,6 +5,10 @@
 extern "C" {
 
 int fn_00032e9c(u32);
+void fn_001af6c0(u32);
+int fn_001af8f4(u32);
+int fn_001afa20(u32);
+void fn_001afb94(u32);
 int fn_001afd90(u32);
 void fn_0020d198(u32, int, int);
 void fn_0020d270(u32);
@@ -40,6 +44,17 @@ void fn_00157a60(unk_00157a60_a0* a0) {
     fn_0020d270((u32)(a0->f_38));
 }
 
+void fn_00157b48(void* a0) {
+    if ((long long)((u32)(FIELD(u64, a0, 1008) >> 63)) != 0) {
+        if ((long long)((unsigned long long)(FIELD(u64, a0, 48)) & 0xf000000000000000ULL) != 2305843009213693952ll) {
+            fn_001afb94((u32)(FIELD(u32, a0, 52)));
+            return;
+        }
+        fn_001af6c0((u32)(FIELD(u32, a0, 52)));
+        return;
+    }
+}
+
 struct unk_00157bb4_a0 {
     char pad_0[52];
     u32 f_34;
@@ -48,8 +63,26 @@ struct unk_00157bb4_a0 {
 };
 void fn_00157bb4(unk_00157bb4_a0* a0) {
     int t0;
-    if ((u32)(a0->f_3f0 >> 63) != 0) {
+    if ((long long)((u32)(a0->f_3f0 >> 63)) != 0) {
         t0 = fn_001afd90((u32)(a0->f_34));
+    }
+}
+
+void fn_00157f50(void* a0) {
+    int t0;
+    if ((long long)((u32)(FIELD(u64, a0, 1008) >> 63)) != 0) {
+        if ((long long)((unsigned long long)(FIELD(u64, a0, 48)) & 0xf000000000000000ULL) != 2305843009213693952ll) {
+            t0 = fn_001afa20((u32)(FIELD(u32, a0, 52)));
+        }
+    }
+}
+
+void fn_00157fa0(void* a0) {
+    int t0;
+    if ((long long)((u32)(FIELD(u64, a0, 1008) >> 63)) != 0) {
+        if ((long long)((unsigned long long)(FIELD(u64, a0, 48)) & 0xf000000000000000ULL) != 2305843009213693952ll) {
+            t0 = fn_001af8f4((u32)(FIELD(u32, a0, 52)));
+        }
     }
 }
 

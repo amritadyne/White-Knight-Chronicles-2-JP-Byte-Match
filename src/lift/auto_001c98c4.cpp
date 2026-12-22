@@ -4,7 +4,62 @@
 
 extern "C" {
 
+int fn_00189ed4(u32);
 void fn_001c15a0(void*, u32, int, int);
+void* fn_001fe38c(u32);
+void* fn_002919b8(u32, u32);
+int fn_002a3664(void*, void*, u32, u32);
+
+struct unk_001c98c4_gm4d5c;
+struct unk_001c98c4_a0_8;
+struct unk_001c98c4_gm4d5c_0;
+struct unk_001c98c4_a0_8_0;
+struct unk_001c98c4_gm4d5c {
+    unk_001c98c4_gm4d5c_0* f_0;
+};
+struct unk_001c98c4_a0_8 {
+    unk_001c98c4_a0_8_0* f_0;
+};
+struct unk_001c98c4_gm4d5c_0 {
+    char pad_0[160];
+    u32 f_a0;
+};
+struct unk_001c98c4_a0_8_0 {
+    char pad_0[4];
+    u32 f_4;
+    char pad_8[40];
+    u64 f_30;
+};
+struct unk_001c98c4_a0 {
+    char pad_0[8];
+    unk_001c98c4_a0_8* f_8;
+    char pad_c[12];
+    u32 f_18;
+    u32 f_1c;
+    u32 f_20;
+};
+extern unk_001c98c4_gm4d5c g_001c98c4_0;
+int fn_001c98c4(unk_001c98c4_a0* a0) {
+    int t0;
+    void* t1;
+    void* t2;
+    unk_001c98c4_a0_8_0* v0;
+    if ((long long)((unsigned long long)(a0->f_8->f_0->f_30) & 0xf000000000000000ULL) != 1152921504606846976ll) {
+        return (int)(1);
+    }
+    v0 = (unk_001c98c4_a0_8_0*)(a0->f_8->f_0);
+    t0 = fn_00189ed4((u32)(a0->f_8->f_0->f_4));
+    if ((u32)((u32)(t0) & 0xffff) > (u32)(39)) {
+        return (int)(1);
+    }
+    t1 = fn_002919b8((u32)((&g_001c98c4_0)->f_0->f_a0), (u32)(v0->f_4));
+    if ((int)(t1) == (int)(0)) {
+        return (int)(1);
+    }
+    t2 = fn_001fe38c((u32)(a0->f_20));
+    fn_002a3664((void*)(t1), (void*)(t2), (u32)(a0->f_18), (u32)(a0->f_1c));
+    return (int)(1);
+}
 
 struct unk_001ca0bc_a0 {
     u32 f_0;

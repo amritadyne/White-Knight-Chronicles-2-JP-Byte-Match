@@ -71,7 +71,19 @@ Add a finished session's notes at the top of "Sessions".
     pointer (`guard_loops` + `record_walks`, fn_0001416c), a constant table
     copied to the stack (`local_tables`, fn_005cd418), byte indices computed
     first (`early_temps`, fn_0039895c).
-  - **Not solved:** fn_00a68978 (33 copies, 140), fn_00291148 (a `clrldi` on the return
+  - **Arguments past the eighth** (+75 straight from the lifter): stores at
+    112(r1), 120(r1).. before a call to a callee that doesn't show it reads
+    them are its 9th, 10th.. arguments, not locals (`outgoing`, `unknown_out`
+    in lift.py). Also: a float result still in f1 passed on to the next call
+    (fn_004e3d9c), 64-bit bit tests (fn_0043147c).
+  - **Fast mode**: `WKC2_BEAM_FAST=1` tries only the forms that usually
+    succeed (about 2 s a function instead of 15, finds 46 of 48). Search in
+    order of the first score / size: under 0.5 60% match, over 4 about 4%.
+  - New forms that solved groups: `fall_offs` (a path without its `return`,
+    fn_00291148), `joint_results` (the function's and its tail callee's
+    result type changed together, fn_00453c04, 29 copies), `loop_members`,
+    `cursor_types`, `wide_results`, `byte_casts`.
+  - **Not solved:** fn_00a68978 (33 copies, 140), (fn_00291148 is solved now; a `clrldi` on the return
     path, 19), fn_00571440 (78), fn_0017e438 (vector register choice, 50),
     fn_00271f64 and fn_00267084 (order of vector clears, 138 and 169).
 - **Briar (Havok, 2026-12-22, from 29,038):** real C++ for groups of

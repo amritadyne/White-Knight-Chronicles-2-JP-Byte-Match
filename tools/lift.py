@@ -418,6 +418,48 @@ def stack_args(words):
     return top + 1
 
 
+def outgoing(words):
+    """How many arguments past the eighth the function passes on the stack:
+    doublewords stored from 112(r1) up that it never reads back nor takes
+    the address of (fn_00a548bc: std r4,112(r1) before a call through a
+    pointer). 0 if none, or if a call does not follow each store."""
+    frame = next((-s16(w & 0xFFFC) for w in words[:12] if w >> 26 == 62 and w & 3 == 1 and (w >> 16) & 31 == 1
+                  and (w >> 21) & 31 == 1), 0)
+    if not frame:
+        return 0
+    stores, touched = {}, set()
+    for i, w in enumerate(words):
+        op, ra = w >> 26, (w >> 16) & 31
+        if op == 31 and 1 in (ra, (w >> 11) & 31) and (w >> 1) & 1023 not in (467, 339) and ((w >> 21) & 31) != 1:
+            if (w >> 1) & 1023 not in (0, 32):
+                touched.add(LOCALS)                         # an indexed access to the frame
+        if ra != 1:
+            continue
+        if op == 62 and w & 3 == 0:
+            stores.setdefault(s16(w & 0xFFFC), []).append(i)
+        elif op == 62:
+            continue
+        elif op == 58:
+            touched.add(s16(w & 0xFFFC))
+        elif op in (14, 15, 24, 21, 30) or 32 <= op <= 55:
+            touched.add(s16(w & 0xFFFF) // 8 * 8)
+    k = 0
+    low = min([d for d in touched if d >= LOCALS], default=frame)
+    while LOCALS + 8 * k < min(low, frame) and LOCALS + 8 * k in stores:
+        k += 1
+    if not k:
+        return 0
+    calls = [i for i, w in enumerate(words) if w >> 26 == 18 and w & 3 == 1 or w == 0x4E800421]
+    first = [stores[LOCALS + 8 * j] for j in range(k)]
+    if not calls or any(i > calls[-1] for x in first for i in x) or any(len(x) > len(calls) for x in first):
+        return 0
+    if any(14 <= (words[i] >> 21) & 31 and i < 12 and not any(
+            w >> 26 == 31 and (w >> 1) & 1023 == 444 and (w >> 16) & 31 == (words[i] >> 21) & 31 for w in words[:i])
+            for x in first for i in x):
+        return 0                                            # a register saved
+    return k
+
+
 class Reads(int):
     """An integer argument count that knows which registers are read: a
     position not read holds a float (fn_00bc36f0(float, int) reads f1, r4)."""
@@ -612,6 +654,7 @@ CR_STORED = True
 # Calls with more than eight integer arguments: the ninth on are stored to
 # the outgoing area at 112(r1), 120(r1), ... and the locals start after it
 # (static initializers, fn_00f5c1ec).
+OUTGOING = True                         # arguments past the eighth to a callee that does not show it reads them
 STACK_ARGS = True
 # The same for a member's address computed before a branch, and for any
 # if (not only an early return): `T* p = &a0->m; if (g) { f(p); g(p + 8); }`
@@ -1373,6 +1416,9 @@ class Lifter:
                 stored = {s16(w & 0xFFFC) for w in self.words if w >> 26 == 62 and w & 3 == 0 and (w >> 16) & 31 == 1}
                 if not any(LOCALS + 8 * j in stored for j in range(k)):
                     k = 0
+                if OUTGOING and not k:
+                    k = outgoing(self.words)
+                    self.unknown_out = k > 0
             self._locals_base = LOCALS + 8 * k
         return self._locals_base
 
@@ -1536,6 +1582,8 @@ class Lifter:
                      and CTYPES.get(getattr(v, 'ctype', None)) == 'void*' for t, v in ((at, a), (bt, b))]
             if sides[0] != sides[1]:                                 # against a counter or a constant
                 at, bt = f'(u32)({at})', f'(u32)({bt})'
+            if re.search(r' (?:&|\||\^|>>|<<) ', at) and not at.startswith('(char*)') and not at.startswith('(u32)((char*)'):
+                at = f'(long long)({at})'                     # a bit compared as 64 bits (fn_0043147c)
             return f'{at} {ops[bit, true]} {bt}'
         at = a.text
         if at.startswith('(char*)') and bt == '0':
@@ -3485,6 +3533,16 @@ class Lifter:
                     floats.append(self.fpr[k])
                     k += 1
                 passed = True
+        # The float result of the last call passed straight on in f1, alone or
+        # before one the caller sets: f(p, g(x), 1.0f) (fn_004e3d9c).
+        r1 = self.fpr[1]
+        if not floats and 1 not in self.ffresh and getattr(r1, 'float_result', False) and r1.call is not None \
+                and (nfloat >= 1 or 2 in self.ffresh) and self.gpr[3] is not None \
+                and self.gpr[3].call is not r1.call:
+            floats, k = [self.freg(1)], 2
+            while k in self.ffresh:
+                floats.append(self.fpr[k])
+                k += 1
         # The callee's reads give the count; registers the caller filled extend
         # it only while they run on without a gap (a lone r9 is scratch, not
         # a seventh argument).
@@ -3647,6 +3705,13 @@ class Lifter:
                 return args
         return args
 
+    def pending_out(self):
+        """How many outgoing stack arguments are stored for the next call."""
+        n = 0
+        while LOCALS + 8 * n in self.stackvals:
+            n += 1
+        return n
+
     def call(self, target, local=False):
         self.hold_loads()
         nargs, nfargs, complete = self.arity(target)
@@ -3655,6 +3720,8 @@ class Lifter:
             while 3 + k in self.fresh and 3 + k <= 10:
                 k += 1
             nargs = min(nargs, max(VARARGS[target], k))
+        if getattr(self, 'unknown_out', False) and nargs <= 8 and LOCALS in self.stackvals:
+            nargs, complete = 8 + self.pending_out(), False
         if nargs > 8 and self.locals_base == LOCALS:
             nargs = 8                                  # passed on from the caller's own stack arguments
         if nargs > 8:
@@ -3816,8 +3883,8 @@ class Lifter:
             c = Value(c.text, c.ctype, vt=('vptr', fp))
         if c is not None and c.vt is not None and c.vt[0] == 'vptr' and fp is not None and c.vt[1] is fp:
             # A call through a function pointer: word 0 of its descriptor.
-            args = self.gather_args(3)
-            while args and args[-1] is not None and len(args[-1].text) > 2 and args[-1].text in fp.text \
+            args = self.gather_args(3, 8 if self.stackvals else 0)
+            while not self.stackvals and args and args[-1] is not None and len(args[-1].text) > 2 and args[-1].text in fp.text \
                     and args[-1].ctype in ('addr', 'gaddr', 'ptr'):
                 args.pop()           # the address the pointer was read from, left in a register (fn_00a685a8)
             info = {'used': False, 'type': 'int', 'target': None, 'args': args, 'temp': f't{len(self.calls)}',
@@ -3839,12 +3906,17 @@ class Lifter:
                 info = {'used': False, 'type': 'int', 'target': None, 'args': args, 'temp': f't{len(self.calls)}',
                         'local': False, 'fptr': fp}
             else:
-                args = [this] + self.gather_args(4, gap=3)
-                while len(args) > 1 and args[-1] is not None and len(args[-1].text) > 2 \
+                args = [this] + self.gather_args(4, 7 if self.stackvals else 0, gap=3)
+                while not self.stackvals and len(args) > 1 and args[-1] is not None and len(args[-1].text) > 2 \
                         and args[-1].text in obj.text and args[-1].ctype in ('addr', 'gaddr', 'ptr'):
                     args.pop()       # the address the object was read from, left in a register
                 info = {'used': False, 'type': 'int', 'target': None, 'args': args, 'temp': f't{len(self.calls)}',
                         'local': False, 'virtual': (obj, slot)}
+        if self.stackvals:
+            n = self.pending_out()
+            if len(info['args']) != 8 or not n:
+                raise Fail('stack arguments')
+            info['args'] += [self.stackvals.pop(LOCALS + 8 * j) for j in range(n)]
         k = 2
         while k in self.vfresh and self.vr[k] is not None:           # vector arguments
             info['args'].append(self.vr[k])
