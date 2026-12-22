@@ -16,4 +16,3 @@
 # - Agents put "agent:" before the name of the person running them.
 #
 # unit or topic                       who                      claimed     note
-permute.py: field_members shapes, counted loops, fall-through switches; newer forms on Havok near-misses  agent:Lark  2026-12-22  game code; Havok only via permute forms

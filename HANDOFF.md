@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **29,034 match** (2026-12-22): main (29,013: Moss's Havok
+  constructors) merged with Lark's 28,982. Nothing lost. Lark's last
+  commit (job 2 finished; leads in the lark-2 entry).
 - **28,982 match** (2026-12-22): Lark's member_arrays_at (+13), the
   lifter's float results loaded through r3, four by hand and four from
   randperm. Nothing lost.
@@ -720,6 +723,28 @@ tools.
     loop over 160-byte records returning the index): int/u32 returns
     worse. fn_007c8db4: `long long a5` passed on takes it from 21% to
     75% (wide_params already makes it); left: prologue order.
+  - **Open leads at the finish (Lark, 14:30 UTC), best first:**
+    1. randperm on the game-code near-misses at 80%+ gave 4 in its first
+       12 minutes; resume it (`WKC2_RAND_ADDRS=build/rand_addrs.txt`
+       does not survive a new session: select unmatched game-code
+       functions at 80%+ of check_unpruned.log again).
+    2. member_arrays_at near-misses: fn_003fa8b8 (92%, a u32 return and
+       `if (i < n)`; left: the compare's operand order), fn_005f242c
+       (86%, the store of f_1160 is scheduled after the argument setup),
+       fn_0068b4c4 (97%); the other 300 with the shape after a full
+       permute.
+    3. Byte arrays at a large offset (deltas group 7, 48 functions, 18 of
+       36 bytes, fn_00570e24): the original splits 3168 into 3152 + 16
+       like the float case, but a byte array gives `lbzx`.
+    4. The lifter fix for float results makes 27 functions float
+       getters; most also need member_arrays_at (fn_00426f34,
+       fn_004279e8: a bounds check, then `t[572 + (u8)i]`; fn_004279e8
+       matches by hand as `if (a1 <= 16) i = (u8)a1; else i = 16;
+       return p->t[i]` with t at 2300).
+    5. Void functions the lift gives a return value from a dead r3
+       (fn_009e2ed4, matched by hand): phi temporaries in a loop that
+       only feed the return. A form that tries void and drops the dead
+       phis would find more.
   - **Next leads:** the 82 counted-loop near-misses that still miss
     (`python3 tools/research/find_shape.py` with the step regex above);
     loops whose bound is read once (`i != n`, fn_00487e30) and loops
