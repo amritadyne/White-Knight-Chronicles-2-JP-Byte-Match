@@ -25,6 +25,25 @@ tools.
 
 ## Current state
 
+- **28,369 match** (2026-12-22): Moss's me* resource destructors (+12),
+  ptr_hoists (+11), stack_swaps (+3) and effect array release (+2)
+  merged with main's 28,341. Nothing lost.
+- **28,341 match** (2026-12-22): main (28,321: flag permute hits, full
+  permute) merged with Lark's 28,333. Nothing lost.
+- **28,333 match** (2026-12-22): Lark's member_stores with runs of two
+  in static initializers (+11). Nothing lost.
+- **28,322 match** (2026-12-22): Lark's member_stores (+7) and
+  field_indexes (+2). Nothing lost.
+- **28,321 match** (2026-12-22, Warden on the PC): 839 near-misses at 60%+
+  permuted under 10 flag sets (+7: 4 `--param max-pending-list-length=1`,
+  3 `-fno-tree-dce`; the two Mail_Approval functions also match with
+  `-fno-strict-aliasing`; the other 7 sets gave 0) and a full permute with
+  the forms up to a4243a84 (+1). Merged with main's 28,313, nothing lost.
+  The forms are now measured well enough by restricted runs that a full
+  permute right after them adds almost nothing.
+- **28,313 match** (2026-12-22): main (28,311) merged with Lark's
+  join_tails (28,308). Nothing lost.
+- **28,308 match** (2026-12-22): Lark's join_tails (+2). Nothing lost.
 - **28,311 match** (2026-12-22): Moss's free-list pops by hand (+5),
   merged with main's 28,306. Nothing lost.
 - **28,306 match** (2026-12-22): main (28,227: classgen ternary tails)
@@ -205,6 +224,48 @@ tools.
     static-initializer near-misses left are other shapes: struct copies
     from constant records (fn_0081231c), float members (fn_006ab0ec and
     five of 276 bytes, where the lift splits a record's TOC slots).
+  - **`member_stores` (permute.py, +18; first committed as a second
+    `sorted_stores`, which shadowed the Havok one: renamed).** A run of 3+ stores to one
+    base's members (and the temporaries loaded for them just before)
+    written in member order with the temporaries inlined: an initializer
+    or constructor sets members in declaration order, the lift lists
+    them as scheduled (fn_006ab0ec: a static object's nine members,
+    floats read through temporaries). With the static initializers'
+    void_flips forms it needs `defined_objects`: only the globals whose
+    address goes to a call (the objects) defined, the constant records
+    they copy from extern (defining every global is 69%); there runs of
+    two count too (fn_009bcbbc: `f_4 = 0; f_6 = 0;` after the ctor
+    calls, +11). 25,767 variants in all. fn_0081231c (a 16-byte record copied into a 0x30 object)
+    stays at 91.8% in every order a hill climb found.
+  - **`field_indexes` (permute.py, +2).** `FIELD(T, (i << S) + base, D)`
+    with 1 << S the size of T written as `((T*)(base))[i + D / size]`:
+    GCC adds the index first (fn_002ccef4: `add r4,r4,r3` where the
+    FIELD form gives `add r4,r3,r4`). 6,832 variants.
+  - **Check for shadowed names after adding a form.** permute.py is one
+    5,000-line module: a second `def` of a name replaces the first for
+    every caller, silently. Lark's `_call_args` (join_tails' helper,
+    pushed to main at 02:45) shadowed the existing one until 03:05,
+    when it became `_stmt_args`; a full permute between those times ran
+    the form at `_call_args`' callers with the wrong helper. A quick
+    check: `grep -oP '^def \w+' tools/permute.py | sort | uniq -d`
+    (pointer_tests is doubled on purpose or by an old accident).
+  - **`join_tails` (permute.py, +2).** GCC copies a short tail (a call
+    and the return) into both branches of an if; the lift writes both
+    copies, and the first takes the other branch's hoisted argument
+    register as an extra argument (fn_008c156c: `if (c != 2) { f(&x, -1);
+    return 0; } g(&y, -1); f(&x); return 0;` is `if (c == 2) g(&y, -1);
+    f(&x); return 0;`). The early-return if's last 1-3 calls equal to the
+    function's last ones (same callee) become one copy after the if, the
+    copy with fewer arguments kept. 3,422 variants.
+  - Not solved: the fn_00457da4 family (188 bytes x 29, 47%):
+    `if (a0->f_4 == 0) return 0; if (f_8 == 0) ...; if (!fn(f_4)) return
+    0; return stub(...)`, the original places the shared `return 0`
+    right after the first test. Every member type (u32/int/void*/char*
+    for each of the three), `||`/`&&`, nesting, a variable result and an
+    inline helper don't change it; `-fno-guess-branch-probability` gives
+    91% and `__builtin_expect(a0->f_4 == 0, 1)` 97.9% (only the `bne`
+    hint bit differs). So the original predicts the first early return
+    as likely, weakly; what source does that is still open.
   - **`bitfield_inserts` with pure callees (+6):** the fn_005ac690
     family (`x |= bit` through the result of a same-file call; the bit
     field form gave lwz for lwzu, the pure callee puts stdu before the
