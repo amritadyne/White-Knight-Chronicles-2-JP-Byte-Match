@@ -25,6 +25,18 @@ tools.
 
 ## Current state
 
+- **28,876 match** (2026-12-22): Moss's 12 Havok finish-loading
+  functions (+12): the 24-byte "two vptr stores" functions in
+  hkp*Motor / *Action / vehicle units. They are hkClass
+  `finishLoadedObject(void* p, int finishing)` functions:
+  `hkFinishLoadedObjectFlag f; f.m_finishing = finishing; new (p) T(f);`.
+  They need:
+  - Havok's placement `operator new(size, void*)` without `throw()`
+    (with `throw()` you get a null check);
+  - a chain of three classes above hkReferencedObject, each with a
+    flag constructor and a key function.
+  The other finish functions (e.g. 0xe5cfac/0xd897e8, which have a
+  `finishing` branch) are probably the same idea with bodies.
 - **28,864 match** (2026-12-22): Moss's four D2/D1 pairs that release
   one member (+8): hkpKeyframedRigidMotion and three constraint-data
   classes. They were generated with an intermediate level between the

@@ -364,3 +364,15 @@
 00e5a348 ._ZN11dt_00e59ef4D1Ev
 00e5b074 ._ZN11dt_00e5b074D2Ev
 00e5b0d8 ._ZN11dt_00e5b074D1Ev
+00def954 ._Z27finishLoadedObject_00def954Pvi
+00defb90 ._Z27finishLoadedObject_00defb90Pvi
+00defcc8 ._Z27finishLoadedObject_00defcc8Pvi
+00defe00 ._Z27finishLoadedObject_00defe00Pvi
+00ef54e0 ._Z27finishLoadedObject_00ef54e0Pvi
+00ef5618 ._Z27finishLoadedObject_00ef5618Pvi
+00ef5750 ._Z27finishLoadedObject_00ef5750Pvi
+00ef59fc ._Z27finishLoadedObject_00ef59fcPvi
+00ef5b34 ._Z27finishLoadedObject_00ef5b34Pvi
+00f449e8 ._Z27finishLoadedObject_00f449e8Pvi
+00f45ac0 ._Z27finishLoadedObject_00f45ac0Pvi
+00f45bf0 ._Z27finishLoadedObject_00f45bf0Pvi
