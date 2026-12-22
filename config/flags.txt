@@ -2865,5 +2865,28 @@ src/game/hkt_fire9.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkt_fire10.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkt_fire10b.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkt_fire11.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fwd6.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_afree.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_afree2.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_aalloc.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_arc1.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_arc2.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_arc3.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_arc4.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_arc5.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_arcdtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_strncmp.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_sing_00c996f4.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
+src/game/hkt_sing_00cf3040.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
+src/game/hkt_sing_00fd3584.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
+src/game/hkt_sing_00fd372c.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
+src/game/hkt_sing_00fd3bc4.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
+src/game/hkt_arc1b.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_mot1.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_mot2.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_mot3.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_spusize.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_fread.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_trag.cpp -O2 -fno-strict-aliasing -fno-exceptions
 # Havok reflection files (tools/hkrefl.py).
 src/hkrefl/*.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors

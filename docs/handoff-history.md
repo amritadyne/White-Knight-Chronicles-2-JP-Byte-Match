@@ -43,6 +43,29 @@ Add a finished session's notes at the top of "Sessions".
     functions), tpl.py (one template, all copies, `@{a@|b@}` variants),
     tv.py (every variant's distance), dl.sh (one-line disassembly),
     fin_scan (unmatched finish/cleanup functions of the type infos).
+  - **Second batch of templates (+112).** Free-list pools (c15b14, c1b0a8
+    and their copies: item size decides the copy), pool constructors
+    (c177d4), archive constructors with thread-memory allocation (c9bcf8,
+    c9c250, c9c424, ca2408, ca26cc: `new` through `allocateChunk(n, 27)`,
+    a `hkBool` by value is passed with a plain `mr`), singleton nodes
+    (c996f4 ×5: the `(void**)&inst` cast makes GCC load that argument
+    first), motions (dfd524...), calcSizeForSpu (d8c134), transform
+    agents (dd0710).
+  - **Destructors built with exceptions (c46-c85, 31 matched, plain
+    -O2).** A landing pad that is only `bl _Unwind_Resume`, or a store
+    that isn't scheduled with the next statement, means the member derives
+    from a base with an empty destructor (`struct Al { ~Al() {} };`, an
+    allocator). `if (p) { free(p); p = 0; }` against `if (p) free(p); p =
+    0;` is read off the branch target. The member before the pointer is
+    an integer, not a pointer: its type decides which block goes last. A
+    `bl` without `nop` needs a noinline definition in the file.
+  - Not matched: CChain push bd0c80 ×8 / bd1a2c / bd041c (96%: the
+    original keeps second copies of `this` and the node in r11/r7 for the
+    stored values), pool init c15c70 ×12 (one `add` with swapped
+    operands), c4c950 ×6 (place of `std r0`), phantom broadphase
+    listeners e2b108/e2b228 ×8, setLinearVelocity df6978 ×4, c494e0 ×4,
+    ca48ec ×2, e73f0c ×3, bf45fc ×2, cf1eec ×4.
+
 - **29,603 match** (2026-12-22, Fern): beam search over source forms
   (`tools/beam.py`) with new forms (`tools/forms.py`), first pass over the
   unmatched functions of up to 128 bytes. The positional fuzzy % hid that

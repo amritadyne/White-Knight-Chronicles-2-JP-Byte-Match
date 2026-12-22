@@ -175,7 +175,8 @@ def one(p, args):
             t = re.sub(r'^// (as|flags:) .*\n', '', t, flags=re.M)
             (ROOT / 'src/game' / (n + '.cpp')).write_text(t, newline='\n')
             sp = ROOT / 'config/symbols.txt'; have = sp.read_text()
-            new = [f'{a} {s}' for s, a in sy if f'{a} {s}\n' not in have]
+            loc = lambda s: f'src/game/{n}.cpp:{s}' if s.startswith('._Z41') else s   # a file-local symbol: mapped per file
+            new = [f'{a} {loc(s)}' for s, a in sy if f'{a} {loc(s)}\n' not in have]
             if new: sp.write_text(have + '\n'.join(new) + '\n', newline='\n')
             fp = ROOT / 'config/flags.txt'; ft = fp.read_text(); line = f'src/game/{n}.cpp ' + ' '.join(flags)
             if line + '\n' not in ft and ' '.join(flags) != '-O2':
