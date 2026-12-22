@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **28,227 match** (2026-12-22 night, Moss): the array move template (+15,
+  hand), default_params (+1) and classgen ternary_tails (+2) on top of
+  main's 28,209. Nothing lost.
 - **28,209 match** (2026-12-22, Warden on the PC): full permute with every
   form up to fafd0987 on 16 threads (28,158 -> 28,189, 38 min), merged with
   Lark's and Moss's 28,179. Nothing lost.
@@ -292,6 +295,20 @@ tools.
     return 0;`: indexes (`d[i]`) or an int count lose the forward loop's
     pointer increments or the `beq` (unsigned) count test, and `const E*
     b` declared first swaps the registers.
+  - **Next leads (Havok range, 2026-12-22):**
+    - Delta group "lacks lwz, stw" (44): two-store constructors. The
+      28-byte ones (fn_00e4df30, fn_00bdcc98, 6 of them): a member object
+      with its own vtable at 8 between two stores at 0, 57% with
+      `R() { f_8 = g; }`, registers only. fn_00c9c2f4 (R with `f_6 = 1`,
+      X's `f_8 = g->vf4()`): 32%, the f_6 store scheduled after both
+      vtable stores where the original keeps source order.
+    - fn_00e4df4c: multiple inheritance, 70% (see above).
+    - fn_00c4cf6c family (12, "lacks or/mr"): the original keeps a1 in two
+      registers (stores through one, passes the other on); an inline
+      member function doing the stores makes it worse.
+    - fn_00d93058 (root stores f_8/f_c through the clrldi copy, float
+      parameter): 33% at best.
+    - Groups 6, 11-13 (hkArray locals, TLS thread memory) are hkgen's.
   - classgen `ternary_tails` (+2, fn_00ca92b8, fn_00ca9350): a chain
     constructor ending `if (C) { a0->f = A; return; } a0->f = B;` written
     as `f = C ? A : B;`; with the if, GCC stores in each branch.
