@@ -1,5 +1,9 @@
 #include "wkc2.h"
 
+extern "C" void fn_00c8f930(void* mem, void* p, int numBytes, int cls);
+struct tlsr { void* f_0; };
+extern __thread tlsr tls_00dd3664_0;
+
 struct hkBool {
     char m_bool;
     hkBool(bool b) { m_bool = b; }
@@ -14,6 +18,10 @@ struct hkReferencedObject : hkBaseObject {
     hkReferencedObject() { m_referenceCount = 1; }
     virtual ~hkReferencedObject() {}
     virtual void calcContentStatistics(void* collector, const void* cls) const;
+    void operator delete(void* p) {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        fn_00c8f930(tls_00dd3664_0.f_0, p, b->m_memSizeAndFlags, 40);
+    }
 };
 struct hkpCollidableCollidableFilter {
     virtual ~hkpCollidableCollidableFilter() {}
@@ -39,6 +47,7 @@ struct hkpCollisionFilter : hkReferencedObject, hkpCollidableCollidableFilter, h
     u32 m_type;
     u32 m_postpad[3];
     hkpCollisionFilter();
+    virtual ~hkpCollisionFilter();
     virtual void init(void* world);
     virtual void p1();
     virtual void p2();
@@ -50,3 +59,4 @@ hkpCollisionFilter::hkpCollisionFilter()
     : m_type(0)
 {
 }
+hkpCollisionFilter::~hkpCollisionFilter() {}

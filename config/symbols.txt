@@ -209,3 +209,13 @@
 00d045e0 ._ZN14hkObjectCopierC1ERKN17hkStructureLayout11LayoutRulesES3_i
 00dd358c ._ZN18hkpCollisionFilterC2Ev
 00dd35e8 ._ZN18hkpCollisionFilterC1Ev
+00dd3664 ._ZN18hkpCollisionFilterD0Ev
+00dd3714 ._ZN18hkpCollisionFilterD1Ev
+00dd3644 ._ZThn20_N18hkpCollisionFilterD0Ev
+00dd36f4 ._ZThn20_N18hkpCollisionFilterD1Ev
+00dd364c ._ZThn16_N18hkpCollisionFilterD0Ev
+00dd36fc ._ZThn16_N18hkpCollisionFilterD1Ev
+00dd3654 ._ZThn12_N18hkpCollisionFilterD0Ev
+00dd3704 ._ZThn12_N18hkpCollisionFilterD1Ev
+00dd365c ._ZThn8_N18hkpCollisionFilterD0Ev
+00dd370c ._ZThn8_N18hkpCollisionFilterD1Ev
