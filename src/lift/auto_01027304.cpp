@@ -7,9 +7,7 @@ extern "C" {
 void wkc2_may_throw(void);
 void fn_00b97634(u32);
 void fn_00b976b0(u32);
-void fn_00bada68(void*);
 void fn_00badb1c(void*);
-void fn_00bae268(void*);
 void fn_00bb6aa4(void*);
 void fn_00bb6acc(void*);
 
@@ -77,25 +75,6 @@ struct unk_01027bc8_a0 {
 };
 void fn_01027bc8(unk_01027bc8_a0* a0) {
     fn_00bb6acc((void*)((&a0->f_4)));
-}
-
-struct unk_01027bf4_a0 {
-    void* f_0;
-};
-extern char g_01027bf4_0[];
-void fn_01027bf4(unk_01027bf4_a0* a0) {
-    a0->f_0 = (void*)(g_01027bf4_0);
-    fn_00bae268((void*)(a0));
-    fn_00bada68((void*)(a0));
-}
-
-struct unk_01027c38_a0 {
-    void* f_0;
-};
-extern char g_01027c38_0[];
-void fn_01027c38(unk_01027c38_a0* a0) {
-    a0->f_0 = (void*)(g_01027c38_0);
-    fn_00bae268((void*)(a0));
 }
 
 }

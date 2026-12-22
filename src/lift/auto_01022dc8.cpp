@@ -7,8 +7,6 @@ extern "C" {
 void fn_00b97634(u32);
 void fn_00b976b0(u32);
 int fn_00b9aa60(int);
-void fn_00bada68(void*);
-void fn_00bae268(void*);
 
 int fn_01024148(void) {
     int t0;
@@ -70,25 +68,6 @@ int fn_01024464(int a0, int a1, int a2, int a3, int a4) {
         v0 = (int)((int)(a3) - (int)(a2));
     }
     return (int)(v0);
-}
-
-struct unk_0102447c_a0 {
-    void* f_0;
-};
-extern char g_0102447c_0[];
-void fn_0102447c(unk_0102447c_a0* a0) {
-    a0->f_0 = (void*)(g_0102447c_0);
-    fn_00bae268((void*)(a0));
-    fn_00bada68((void*)(a0));
-}
-
-struct unk_010244c0_a0 {
-    void* f_0;
-};
-extern char g_010244c0_0[];
-void fn_010244c0(unk_010244c0_a0* a0) {
-    a0->f_0 = (void*)(g_010244c0_0);
-    fn_00bae268((void*)(a0));
 }
 
 struct unk_010244f0_a0 {

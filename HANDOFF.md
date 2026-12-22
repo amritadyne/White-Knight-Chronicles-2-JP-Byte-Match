@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,592 match** (2026-12-22): Moss's istream/ostream destructors and thunks as C++ (+16).
 - **28,576 match** (2026-12-22): Moss's locale and streambuf destructors by hand (+5).
 - **28,571 match** (2026-12-22): Moss's wide string _Tidy by hand (+1).
 - **28,570 match** (2026-12-22): Moss's Dinkumware STL functions by hand (+4).
@@ -780,6 +781,20 @@ tools.
       _Lockit destructor must stay throwing. Open: _Getcat
       (fn_0102be94, 44%: `new` with a nothrow class operator new; the
       null path stores 0 in its own block), ctype narrow (fn_01028fcc).
+      **istream/ostream destructors (+16, src/game/*_ios.cpp):** the
+      complete and deleting destructors and their virtual thunks of
+      classes with `virtual basic_ios` all match as C++ (`struct X :
+      virtual basic_ios`, with an `int _Chcount` for the istream ones),
+      with ~ios_base out of line under its address
+      (`virtual ~ios_base() __asm__("fn_00bae268");`), basic_ios's
+      destructor inline and a class operator delete. The inline
+      basic_ios D0/D1 the file emits are the real ones (0x102447c,
+      0x10244c0, 0x1027bf4, 0x1027c38, mapped in config/symbols.txt, so
+      the lifter leaves them out). The original had no D2 (base-object)
+      destructors (the classes were inline); check.py now ignores a
+      compiled D2 whose D1 is in config/symbols.txt. A key function
+      to keep the vtable out of the file shifts the vtable offsets
+      (8 lost).
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset
