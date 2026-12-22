@@ -157,3 +157,6 @@
 00c2fc18 ._ZN7ivectorIiLi2EE4_BuyEj
 00c308b8 ._ZN7ivectorIjLi2EE4_BuyEj
 00c2fd68 ._ZN7ivectorI5rec28Li4EE4_BuyEj
+00cd9348 ._ZN18hkSimpleLocalFrameD0Ev
+00cd9458 ._ZN18hkSimpleLocalFrameD2Ev
+00cd9548 ._ZN18hkSimpleLocalFrameD1Ev

@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,725 match** (2026-12-22): Moss's hkSimpleLocalFrame destructors (+3).
 - **28,722 match** (2026-12-22): Moss's vector `_Buy` with the copy ctor out of line (+3).
 - **28,719 match** (2026-12-22): Moss's vector `_Buy` (+2).
 - **28,717 match** (2026-12-22): Moss's Dinkumware `_Xran` throw functions (+10).
@@ -937,6 +938,12 @@ tools.
       hkpBroadPhaseCastCollector, and the me*/MX_* classes past 0xc80000.
       A three-level stream reader dtor (0xca4b54/0xca4bb8) stays at 88%:
       only the registers of the two base vptr stores differ.
+      hkSimpleLocalFrame D0/D2/D1 (+3: `const int numChildren =
+      m_children.getSize()` hoisted before the removeReference loop;
+      free routine fn_00c8f930 in this copy of the Havok base).
+      hkpWorldCinfo's D1 (0xbdb3ac, three hkRefPtr members, built WITH
+      exceptions: it has landing pads) stays at 89%: the null stores are
+      scheduled after the next member's load in the original.
     - **Dinkumware `logic_error` destructors** (+6: 0xbd7668-0xbd782c,
       0xbe3814/0xbe38c8). `std::exception` with `virtual ~exception()
       throw() __asm__("fn_010565f4")`, global `operator delete(void*)
