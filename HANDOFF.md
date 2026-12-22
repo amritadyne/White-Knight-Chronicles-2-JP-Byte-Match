@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,308 match** (2026-12-22): Lark's join_tails (+2). Nothing lost.
 - **28,306 match** (2026-12-22): main (28,227: classgen ternary tails)
   merged with Lark's 28,304. Nothing lost.
 - **28,304 match** (2026-12-22): Lark's static_guards, template static
@@ -203,6 +204,23 @@ tools.
     static-initializer near-misses left are other shapes: struct copies
     from constant records (fn_0081231c), float members (fn_006ab0ec and
     five of 276 bytes, where the lift splits a record's TOC slots).
+  - **`join_tails` (permute.py, +2).** GCC copies a short tail (a call
+    and the return) into both branches of an if; the lift writes both
+    copies, and the first takes the other branch's hoisted argument
+    register as an extra argument (fn_008c156c: `if (c != 2) { f(&x, -1);
+    return 0; } g(&y, -1); f(&x); return 0;` is `if (c == 2) g(&y, -1);
+    f(&x); return 0;`). The early-return if's last 1-3 calls equal to the
+    function's last ones (same callee) become one copy after the if, the
+    copy with fewer arguments kept. 3,422 variants.
+  - Not solved: the fn_00457da4 family (188 bytes x 29, 47%):
+    `if (a0->f_4 == 0) return 0; if (f_8 == 0) ...; if (!fn(f_4)) return
+    0; return stub(...)`, the original places the shared `return 0`
+    right after the first test. Every member type (u32/int/void*/char*
+    for each of the three), `||`/`&&`, nesting, a variable result and an
+    inline helper don't change it; `-fno-guess-branch-probability` gives
+    91% and `__builtin_expect(a0->f_4 == 0, 1)` 97.9% (only the `bne`
+    hint bit differs). So the original predicts the first early return
+    as likely, weakly; what source does that is still open.
   - **`bitfield_inserts` with pure callees (+6):** the fn_005ac690
     family (`x |= bit` through the result of a same-file call; the bit
     field form gave lwz for lwzu, the pure callee puts stdu before the
