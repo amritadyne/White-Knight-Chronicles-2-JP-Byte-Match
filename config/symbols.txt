@@ -267,3 +267,5 @@
 00e4e108 ._ZThn8_N33hkpEntityEntityBroadPhaseListenerD0Ev
 00de6dfc ._ZN17hkpTransformShapeD1Ev
 00de76a4 ._ZN17hkpTransformShapeD0Ev
+00d93058 ._ZN14hkpSphereShapeC2Ef
+00d93870 ._ZN14hkpSphereShapeC1Ef

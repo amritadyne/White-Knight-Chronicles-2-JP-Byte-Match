@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,773 match** (2026-12-22): Moss's hkpSphereShape constructors (+2).
 - **28,771 match** (2026-12-22): Moss's hkpTransformShape destructors (+2).
 - **28,769 match** (2026-12-22): Moss's hkStdioStreamWriter D1 (+1).
 - **28,768 match** (2026-12-22): Moss's listener C2 and D0 (+2).
@@ -1010,7 +1011,11 @@ tools.
       (0xd8d838/0xd8d8d8) is likely the same, and so is
       hkpConvexTransformShapeBase (0xd8a434/0xd8a394, 88-94%).
       hkpTransformShape D1/D0 (0xde6dfc/0xde76a4, +2) with the same
-      member directly on hkpShape matches. The
+      member directly on hkpShape matches. hkpSphereShape C2/C1 (+2):
+      the base ctors written as Havok has them (hkpShape(type) sets
+      m_userData = 0 and m_type; hkpConvexShape(type, radius)).
+      hkStaticClassNameRegistry's ctors (0xcf1eec-0xcf1ff8) reach 73%:
+      the `m_ready` store is scheduled earlier in mine. The
       thunk scan in build/try/thk.txt (79 unmatched functions after an
       `addi r3,r3,-N; b` thunk) lists the hkpShapeCollection and
       collision-filter classes left. **Lead:** every Havok class with
