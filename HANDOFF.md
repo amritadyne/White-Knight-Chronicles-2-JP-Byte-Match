@@ -25,6 +25,20 @@ tools.
 
 ## Current state
 
+- **28,512 match** (2026-12-22): main (28,508: Lark's elem_ptrs) merged
+  with Moss's 28,449. Nothing lost.
+- **28,508 match** (2026-12-22): Lark's elem_ptrs (+9). Nothing lost.
+- **28,499 match** (2026-12-22): main (28,445: Moss's free-list
+  deleting destructors) merged with Lark's 28,487. Nothing lost.
+- **28,487 match** (2026-12-22): main (28,433: Moss's destructor
+  families) merged with Lark's 28,474. Nothing lost.
+- **28,474 match** (2026-12-22): Lark's tree_switches (+6). Nothing lost.
+- **28,468 match** (2026-12-22): main (28,420: Moss's hand matches)
+  merged with Lark's 28,464. Nothing lost.
+- **28,464 match** (2026-12-22): Lark's chain_switches variants (+1).
+  Nothing lost.
+- **28,463 match** (2026-12-22): Lark's chain_switches (+47). Nothing
+  lost.
 - **28,449 match** (2026-12-22): Moss's Havok timer macro (lift.py
   timer_blocks, +1) and a vehicle wheel loop by hand (+1); permute.py
   crash fix. Nothing lost.
@@ -232,6 +246,43 @@ tools.
     voided, defined_globals and tail_flips was a form, never all three.
     Now the default forms add the voided code's tail_flips with the
     globals defined. 41,347 variants on the game-code near-misses.
+  - **`elem_ptrs` (permute.py, +9).** A statement that reads several
+    elements of a member array (`X->f_N`, `((T*)(&X->f_N))[1]`, ...:
+    the lift's view of a vector) reads them through `T* p = &X->f_N;`
+    set just before the statement: GCC keeps the base in a register and
+    loads the first element with an update form (fn_004c98d8: `lfsu`,
+    a vector passed as three floats after a virtual call; the pointer
+    set before the call is 96%). 1,241 near-misses have the shape;
+    21,146 variants.
+  - **`tree_switches` (permute.py, +6).** A switch of three or more
+    cases GCC lowers to a compare tree with `>`/`<` splits
+    (fn_003e3460: cases 0-3 calling four virtuals, `if (X != 1) { if
+    (X > 1) {...} ... }`, 64% as the lift writes it). `_ts_tree` reads
+    `!=`, `==` and range tests on one value into leaves; the default
+    leaves must be one body. Cases in value order and in tree order,
+    the default after the switch or inside, and breaks when every case
+    ends in the default's return (558 variants, 0). 2,283 variants.
+    Not for the state machines (fn_007036a0 family, 248 bytes, 95%): a
+    switch gives 18% there; the original tests 1, 2, 3 in order (an
+    if-chain), not a tree.
+  - **`chain_switches` (permute.py, +47).** GCC lowers a small switch to
+    a compare chain, and the lift writes it nested: `if (X != C1) { if
+    (X != C2) { default } body2 } body1`. Written as `switch (X) { case
+    C1: body1 ... }` (with the cases returning, and with breaks and one
+    return when every body ends in the default's return) GCC keeps the
+    cases' blocks in source order (fn_002f3e54: a message handler,
+    case 104 and case 2001; 26% as the lift writes it). Only `!=`
+    chains of two or more cases on one side-effect-free value, the
+    first chain of a function. 1,507 variants; with the default inside
+    the switch and the cases reversed, +1 (fn_002e4f3c goes 93.6% ->
+    95.7% with the default inside, left over: argument clrldi order).
+    Tried without a gain: an inner `if (X == C) { body } default` as a
+    case (481 variants, 0); switches for cases sharing one body
+    (fn_00425b14, 70% vs the lift's 90%: GCC sorts a switch's compare
+    tree by value) or setting one value (fn_00755e48, fn_00019714: 0-6%
+    vs 75%). Of the 786 nested `!=` chains still unmatched, 501 get a
+    form; the rest have else-blocks or shared bodies. 172 more are
+    `!=` then `==`; their bodies don't end in returns (fn_008d9ebc).
   - **`min_arity` (permute.py, +38).** When the lift declares a callee
     at two arities (fn_X and fn_X_2: the arity finder saw different
     register counts at its calls), every call gets the fewest
@@ -240,7 +291,8 @@ tools.
     before it as a seventh argument). Alone, and as a static
     initializer's void_flips/member_stores forms (`min_arity_forms`).
     lift.fewer_args drops arguments of one key only, so it never met
-    the other forms. 4,184 variants; with flips, tail_flips, more orders,
+    the other forms (as a lifter step in lift.lift() it lost 9 and
+    gained 0: the permute form already has its gains). 4,184 variants; with flips, tail_flips, more orders,
     pure callees and the globals defined (ONLY mode) 15,550 more, +3.
     A lifter fix (choose the smaller
     arity when calls of one callee disagree) is the next step: it
