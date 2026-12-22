@@ -147,6 +147,23 @@ Add a finished session's notes at the top of "Sessions".
     free function around the inlined body. _Mbstatet is {void*, u16, u16}
     zeroed by a constructor (1029050). tools/research/unm.py LO HI lists
     what is left in a range.
+    More of it (30,045): num_get do_get x20 (103af98, 103e4c8, 103f018...;
+    `%s x = stof(ac, &ep, getffld(..., io.getloc()), &er)` in ONE
+    expression, locale's copy constructor `throw()`), num_put x5 (103c8c4),
+    use_facet x6 (103491c, 10346e0, 103bdb0, 1039114: an empty class level
+    between facet and the class, `_Getcat(&_Psave)` inlined),
+    numpunct strings (1033670 x4), time_get (103014c, 102e780), pbackfail
+    (1024854, 1028004), xsputn/xsgetn (1024aac, 1024c60), setbuf (1024e20,
+    10285c0), codecvt do_in/do_out/unshift/length (102822c, 1028998,
+    1028860, 1027614). Close: seekoff 102a7f0 (0.009, `addi r27,r27,-2`
+    against `addi r27,r5,-2`) and 1026e74, seekpos 1026c7c/102a5f8 (0.048,
+    copy order of the position), ~basic_filebuf 1027044 (0.092, base `this`
+    in r30), numpunct _Init 1042f04 (0.007), _Initcvt 1025020 (0.122).
+  - **Unused declarations can break a tie** (tools/research/ctx.py): 1024c60
+    and 102c3b8 x4 (944 bytes) match only with some number of unused
+    `extern int` or inline functions in front. It did nothing for any
+    Havok near-miss or for the 62 closest beam.py leftovers, so it is worth
+    one run on standard-library near-misses only.
   - **Zero is an int store**: `x = 0.0f` next to other constants is
     `li r0,0; stw`, so an "int" member set to 0 can be a float (f6bfbc,
     f96544).
