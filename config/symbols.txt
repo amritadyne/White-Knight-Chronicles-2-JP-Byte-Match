@@ -296,3 +296,11 @@
 00fe0008 ._ZN11fl_00fdfc00D1Ev
 00fe3dbc ._ZN11fl_00fe3dc8D2Ev
 00fe3dbc ._ZN11fl_00fe3dc8D1Ev
+00f53fb0 ._ZN34hkpVehicleDefaultAnalogDriverInputC2Ev
+00f53ff0 ._ZN34hkpVehicleDefaultAnalogDriverInputC1Ev
+00f53ae8 ._ZN22hkpVehicleDefaultBrakeC2Ev
+00f53b30 ._ZN22hkpVehicleDefaultBrakeC1Ev
+00f56a44 ._ZN25hkpVehicleDefaultSteeringC2Ev
+00f56a90 ._ZN25hkpVehicleDefaultSteeringC1Ev
+00f57170 ._ZN29hkpVehicleDefaultTransmissionC2Ev
+00f573b8 ._ZN29hkpVehicleDefaultTransmissionC1Ev

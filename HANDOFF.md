@@ -25,6 +25,14 @@ tools.
 
 ## Current state
 
+- **28,804 match** (2026-12-22): Moss's Havok vehicle default
+  constructors (+8): analog driver input, brake, steering and
+  transmission, all C2/C1 pairs. They have the hkpSphereShape shape:
+  `hkReferencedObject() { m_referenceCount = 1; }` is stored through the
+  zero-extended `this`. Members are assigned in the body in declaration
+  order; hkArray members are constructed first, with
+  `m_capacityAndFlags(0x80000000)`. The remaining ones are listed in
+  build/try/dctor.txt (build/try/hc/dctor_scan.py).
 - **28,796 match** (2026-12-22): Moss's twins from a looser scan (+6):
   two me* resource-destructor pairs (vector at 0x14/0x18) and two
   hkpFixedBuffer*Collector free-list D0s. The scan

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.148% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,796 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.151% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,804 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -17352,8 +17352,9 @@
 <g><title>hkpVehicleDefaultBrake_3: 0.00% matched, 0.00% fuzzy, 576 bytes</title>
 <rect x="840.39" y="305.25" width="3.84" height="4.03" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpVehicleBrake_3: 0.00% matched, 0.00% fuzzy, 144 bytes</title>
+<g><title>hkpVehicleBrake_3: 100.00% matched, 100.00% fuzzy, 144 bytes</title>
 <rect x="844.23" y="305.25" width="3.07" height="1.26" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="844.23" y="305.25" width="3.07" height="1.26" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpVehicleDefaultBrake_4: 100.00% matched, 100.00% fuzzy, 316 bytes</title>
 <rect x="844.23" y="306.51" width="3.07" height="2.77" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -17365,9 +17366,9 @@
 <g><title>hkpVehicleDriverInputAnalogStatus_2: 0.00% matched, 0.00% fuzzy, 164 bytes</title>
 <rect x="840.39" y="314.19" width="2.45" height="1.80" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpVehicleDefaultAnalogDriverInput_3: 9.17% matched, 9.17% fuzzy, 960 bytes</title>
+<g><title>hkpVehicleDefaultAnalogDriverInput_3: 22.50% matched, 22.50% fuzzy, 960 bytes</title>
 <rect x="842.84" y="309.28" width="4.46" height="5.78" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="842.84" y="314.53" width="4.46" height="0.53" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="842.84" y="313.76" width="4.46" height="1.30" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpVehicleDriverInputAnalogStatus_3: 100.00% matched, 100.00% fuzzy, 32 bytes</title>
 <rect x="842.84" y="315.06" width="0.94" height="0.92" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -17401,17 +17402,18 @@
 <rect x="855.18" y="308.09" width="7.87" height="7.89" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="855.18" y="315.22" width="7.87" height="0.76" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpVehicleDefaultSteering_2: 56.48% matched, 56.48% fuzzy, 864 bytes</title>
+<g><title>hkpVehicleDefaultSteering_2: 74.07% matched, 74.07% fuzzy, 864 bytes</title>
 <rect x="863.05" y="308.09" width="5.61" height="4.14" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="863.05" y="309.89" width="5.61" height="2.34" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="863.05" y="309.16" width="5.61" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="863.05" y="309.16" width="5.61" height="3.07" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpVehicleDefaultSuspension_2: 56.12% matched, 56.12% fuzzy, 784 bytes</title>
 <rect x="863.05" y="312.23" width="5.61" height="3.75" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="863.05" y="313.87" width="5.61" height="2.11" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpVehicleDefaultTransmission_2: 25.82% matched, 25.82% fuzzy, 1,704 bytes</title>
+<g><title>hkpVehicleDefaultTransmission_2: 38.97% matched, 38.97% fuzzy, 1,704 bytes</title>
 <rect x="840.39" y="315.98" width="9.06" height="5.05" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="840.39" y="319.73" width="9.06" height="1.30" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="840.39" y="319.06" width="9.06" height="1.97" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpTyremarksWheel_3: 54.55% matched, 54.55% fuzzy, 132 bytes</title>
 <rect x="849.46" y="315.98" width="4.51" height="0.79" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
