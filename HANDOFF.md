@@ -25,6 +25,16 @@ tools.
 
 ## Current state
 
+- **28,915 match** (2026-12-22): three compressed-animation finish
+  functions (+3). The chain is hkReferencedObject → hkaAnimation → own,
+  with `if (f.m_finishing) handleEndian();` as an out-of-line member
+  call. Still open:
+  - hkpPointToPathConstraintData finish 0xdec434 (43%, 76% with
+    `__builtin_expect`): only the branch layout differs;
+  - hkReferencedObject_6 0xca2288/0xca22d8;
+  - the stream writers 0xca84bc/0xca8588 and 0xca939c/0xca9410;
+  - the ragdoll ones 0xdedc28/0xdeee64;
+  - hkpGenericConstraintData 0xe61da4/0xe62020.
 - **28,912 match** (2026-12-22): five constraint-data
   `T(hkFinishLoadedObjectFlag)` constructors, C2/C1 each (+10). They
   call fn_00e551d4, hkpBridgeConstraintAtom::init, twice. A function

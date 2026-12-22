@@ -412,3 +412,6 @@
 00e61850 ._ZN11cd_00e6111cC1E24hkFinishLoadedObjectFlag
 00e656dc ._ZN11cd_00e656dcC2E24hkFinishLoadedObjectFlag
 00e65888 ._ZN11cd_00e656dcC1E24hkFinishLoadedObjectFlag
+00f5c158 ._Z27finishLoadedObject_00f5c158Pvi
+00f5c324 ._Z27finishLoadedObject_00f5c324Pvi
+00f6bbec ._Z27finishLoadedObject_00f6bbecPvi

@@ -111,6 +111,9 @@ src/game/hkpBallSocketChainData_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptio
 src/game/hkpConstraintChainData_2_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpConstraintChainData_4_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpConstraintData_10_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkaDeltaCompressedAnimation_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkaSplineCompressedAnimation_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkaWaveletCompressedAnimation_finish.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).
