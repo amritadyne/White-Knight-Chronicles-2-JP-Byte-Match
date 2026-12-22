@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,761 match** (2026-12-22): Moss's hkpCollisionFilterList destructors (+2).
 - **28,759 match** (2026-12-22): Moss's hkpGroupFilter destructors (+2).
 - **28,757 match** (2026-12-22): Moss's hkpNullCollisionFilter destructors (+2).
 - **28,755 match** (2026-12-22): Moss's hkpCollisionFilter destructors (+2).
@@ -988,9 +989,9 @@ tools.
       virtual as its key function, or its vtable and dtors are emitted.
       hkpNullCollisionFilter D0/D1 (+2) with `~hkpCollisionFilter() {}`
       inline; hkpGroupFilter D0/D1 (+2) the same with one more primary
-      virtual. hkpCollisionFilterList (see
-      build/try/thk.txt) are next: same base, start from
-      src/game/hkpNullCollisionFilter_2_dtor.cpp.
+      virtual; hkpCollisionFilterList D0/D1 (+2) with a removeReference
+      loop. The other filter-list functions (0xdd3978-0xdd3ea8, not
+      lifted) are its methods.
       hkpConvexTransformShape D0/D1 (0xd8cd08/0xd8cda8, with an
       hkpSingleShapeContainer member) stay at 90-93%: only the register of
       the last vtable load differs (r7 vs r8); hkpConvexTranslateShape

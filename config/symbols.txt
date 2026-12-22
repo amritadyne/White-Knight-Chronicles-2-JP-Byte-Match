@@ -239,3 +239,13 @@
 00d7e330 ._ZThn12_N14hkpGroupFilterD1Ev
 00d7e230 ._ZThn8_N14hkpGroupFilterD0Ev
 00d7e338 ._ZThn8_N14hkpGroupFilterD1Ev
+00dd4520 ._ZN22hkpCollisionFilterListD0Ev
+00dd4668 ._ZN22hkpCollisionFilterListD1Ev
+00dd4500 ._ZThn20_N22hkpCollisionFilterListD0Ev
+00dd4648 ._ZThn20_N22hkpCollisionFilterListD1Ev
+00dd4508 ._ZThn16_N22hkpCollisionFilterListD0Ev
+00dd4650 ._ZThn16_N22hkpCollisionFilterListD1Ev
+00dd4510 ._ZThn12_N22hkpCollisionFilterListD0Ev
+00dd4658 ._ZThn12_N22hkpCollisionFilterListD1Ev
+00dd4518 ._ZThn8_N22hkpCollisionFilterListD0Ev
+00dd4660 ._ZThn8_N22hkpCollisionFilterListD1Ev
