@@ -2,6 +2,9 @@
 
 struct hkFinishLoadedObjectFlag { int m_finishing; };
 inline void* operator new(unsigned int, void* p) { return p; }
+extern "C" void fn_00c8f930(void* mem, void* p, int numBytes, int cls);
+struct tlsr { void* f_0; };
+extern __thread tlsr tls_00f01a5c_0;
 struct hkBaseObject {
     virtual ~hkBaseObject() {}
     virtual void __first_virtual();   // out of line elsewhere: the vtable is not emitted here
@@ -13,6 +16,11 @@ struct hkReferencedObject : hkBaseObject {
     hkReferencedObject(hkFinishLoadedObjectFlag) {}
     virtual ~hkReferencedObject() {}
     virtual void calcContentStatistics(void* collector, const void* cls) const;
+    void operator delete(void* p)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        fn_00c8f930(tls_00f01a5c_0.f_0, p, b->m_memSizeAndFlags, 40);
+    }
 };
 template <typename T> struct hkArray {
     T* m_data;
@@ -66,13 +74,24 @@ struct hkpPairCollisionFilter_00f0225c : hkpCollisionFilter_00d7e618 {
 };
 struct hkpConstraintCollisionFilter_00f01488 : hkpPairCollisionFilter_00f0225c, hkpConstraintListener {
     hkpConstraintCollisionFilter_00f01488(const hkpCollisionFilter_00d7e618* childFilter);
-    ~hkpConstraintCollisionFilter_00f01488() {}
-    virtual void cf0();
+    virtual void cf0();   // first: the key function, so the vtable is not emitted here
+    virtual ~hkpConstraintCollisionFilter_00f01488();
 };
-// The D2 and D1 destructors (identical code) as plain functions that run the
-// inline destructor, so this file emits no vtable or D0.
-void destroy_00f01488(hkpConstraintCollisionFilter_00f01488* p) { p->hkpConstraintCollisionFilter_00f01488::~hkpConstraintCollisionFilter_00f01488(); }
-void destroy_00f01b18(hkpConstraintCollisionFilter_00f01488* p) { p->hkpConstraintCollisionFilter_00f01488::~hkpConstraintCollisionFilter_00f01488(); }
+hkpConstraintCollisionFilter_00f01488::~hkpConstraintCollisionFilter_00f01488() {}
+// as ._ZN37hkpConstraintCollisionFilter_00f01488D2Ev 00f01488
+// as ._ZN37hkpConstraintCollisionFilter_00f01488D1Ev 00f01b18
+// as ._ZN37hkpConstraintCollisionFilter_00f01488D0Ev 00f01a5c
+// The non-virtual thunks the out-of-line destructor emits.
+// as ._ZThn64_N37hkpConstraintCollisionFilter_00f01488D0Ev 00f01a34
+// as ._ZThn20_N37hkpConstraintCollisionFilter_00f01488D0Ev 00f01a3c
+// as ._ZThn16_N37hkpConstraintCollisionFilter_00f01488D0Ev 00f01a44
+// as ._ZThn12_N37hkpConstraintCollisionFilter_00f01488D0Ev 00f01a4c
+// as ._ZThn8_N37hkpConstraintCollisionFilter_00f01488D0Ev 00f01a54
+// as ._ZThn64_N37hkpConstraintCollisionFilter_00f01488D1Ev 00f01af0
+// as ._ZThn20_N37hkpConstraintCollisionFilter_00f01488D1Ev 00f01af8
+// as ._ZThn16_N37hkpConstraintCollisionFilter_00f01488D1Ev 00f01b00
+// as ._ZThn12_N37hkpConstraintCollisionFilter_00f01488D1Ev 00f01b08
+// as ._ZThn8_N37hkpConstraintCollisionFilter_00f01488D1Ev 00f01b10
 hkpConstraintCollisionFilter_00f01488::hkpConstraintCollisionFilter_00f01488(const hkpCollisionFilter_00d7e618* childFilter)
     : hkpPairCollisionFilter_00f0225c(childFilter)
 {

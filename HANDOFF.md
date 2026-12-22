@@ -25,6 +25,13 @@ tools.
 
 ## Current state
 
+- **28,956 match** (2026-12-22): the hkpConstraintCollisionFilter D0
+  0xf01a5c (+1). The destructor is now defined out of line (cf0
+  declared first as the key function), with hkReferencedObject's class
+  `operator delete` (`fn_00c8f930(tls, p, m_memSizeAndFlags, 40)`), so
+  the file emits D0, D1 and D2 plus 10 non-virtual thunks. The thunks
+  are mapped too: they were already matched as gen_ entries, and a
+  second name for an address is harmless.
 - **28,955 match** (2026-12-22): +8 Havok filter functions:
   - the hkpCollisionFilter_3 ctor 0xf291b4/0xf2952c: like the
     entity filter, but with a child pointer at 52 and `if (child)
