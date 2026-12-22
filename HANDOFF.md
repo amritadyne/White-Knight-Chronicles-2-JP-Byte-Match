@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,571 match** (2026-12-22): Moss's wide string _Tidy by hand (+1).
 - **28,570 match** (2026-12-22): Moss's Dinkumware STL functions by hand (+4).
 - **28,566 match** (2026-12-22): Moss's hkpBoxMotion constructors by hand (+2).
 - **28,564 match** (2026-12-22): Moss's hkSmallArray reserve by hand (+2).
@@ -759,7 +760,14 @@ tools.
       _Cvtvec members are passed as two arguments, the first
       zero-extended, from a pointer GCC forms with lwzu), do_widen
       (fn_01029050), the virtual-base thunks and basic_ios destructors
-      at 0x1029204-0x102934c.
+      at 0x1029204-0x102934c. basic_string<wchar_t>::_Tidy (fn_0102b77c,
+      auto_0102b618_tidy.cpp) matches with _Eos written out as
+      `_Mysize = n; _Bx._Buf[(int)n] = 0;` and the condition as one
+      `if (_Built && _BUF_SIZE <= _Myres)`. Facet destructors
+      (fn_0102c074, fn_0102c25c): the original keeps two copies of
+      `this` (the base one stores the last vtable); inline and
+      out-of-line virtual destructors, with and without throw() on the
+      free, gave one copy (14-17%).
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset
