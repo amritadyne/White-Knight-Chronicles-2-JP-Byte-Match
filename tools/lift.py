@@ -3443,8 +3443,11 @@ class Lifter:
         # r14-r31,r13) is an extern __thread variable: GCC holds its GOT
         # load across calls, and the linker relaxes that to the addis. A
         # variable defined in the file has its addis recomputed each time.
-        ext = 'extern ' if any(w >> 26 == 15 and (w >> 16) & 31 == 13 and (w >> 21) & 31 >= 14
-                               for w in self.words) else ''
+        # The same when the addis goes to a scratch register and the addi
+        # puts the address in r14-r31 (fn_00c99748: addis r9 / addi r31,r9).
+        tp = {(w >> 21) & 31 for w in self.words if w >> 26 == 15 and (w >> 16) & 31 == 13}
+        ext = 'extern ' if any(r >= 14 for r in tp) or any(
+            w >> 26 == 14 and (w >> 21) & 31 >= 14 and (w >> 16) & 31 in tp - {0} for w in self.words) else ''
         decls += [f'{ext}__thread {self.tag(("t", d))} {n};' if ('t', d) in self.layouts else f'{ext}__thread char {n}[4];'
                   for d, n in self.tls.items()]
         for target in self.noreturn:                       # redeclared so GCC knows before the call

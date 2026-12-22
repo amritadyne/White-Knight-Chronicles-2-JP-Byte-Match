@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **28,448 match** (2026-12-22): Moss's TLS-address and motion impulse
+  hand matches (+3); lift.py declares TLS extern for addis-to-scratch,
+  addi-to-saved (no change to the pruned lift). Nothing lost.
 - **28,445 match** (2026-12-22): Moss's free-list deleting destructors
   (+12, Havok collectors). Nothing lost.
 - **28,433 match** (2026-12-22): Moss's destructors with a conditional
@@ -545,6 +548,26 @@ tools.
       trivial destructor storing the same base vtable (a src/gen match).
       build/try/fr/flgen.py writes one. fn_00da8c98 stays at 80.56%:
       GCC loads the vtable into r0 later than the original.
+    - **TLS address held in a saved register, the addis in a scratch
+      one (fn_00c99748, +1).** `addis r9,r13,ha` / `addi r31,r9,lo`:
+      the variable must be `extern` as when the addis itself goes to
+      r14-r31 (the checker relaxes the initial-exec form). lift.py now
+      declares it extern in this case too: no match by itself (none of
+      the 207 such functions is in the pruned lift), but a better start
+      for the permuter (build/tls_miss.txt lists them, all but 4 above
+      0xbd0000). fn_00c99748 also needed the hook global declared as a
+      real function pointer (`extern void* (*g)(int, void*)`, the cast
+      through `FIELD(u32, g, 0)` allocates other registers) and its
+      local hkArray-like struct initialized as `= { 0, 0, 0x80000000u }`.
+    - **Motion impulse (fn_00dfe00c, fn_00dfef28, +2).** Lifted as one
+      vector expression; written with an hkVector4-like class
+      (`addMul4`, `setSub4`, `setCross`) it matches once the cross
+      product's permute masks are read inline in the expressions (held
+      in locals GCC loads them in the other order), the masks are
+      `extern const` (so they load before the first velocity store),
+      and the inverse inertia is read through a const accessor
+      (`getInv()`: its address is then the zero-extended this plus an
+      index register, as in the original).
     - **Finish constructors (not solved).** Havok `T(hkFinishLoadedObjectFlag
       f)` constructors (29 lifts starting `a0->f_0 = g; if (a1 != 0)`):
       fn_00d9e774 gets to a 7-line diff with root (fields, the
