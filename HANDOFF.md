@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **28,209 match** (2026-12-22, Warden on the PC): full permute with every
+  form up to fafd0987 on 16 threads (28,158 -> 28,189, 38 min), merged with
+  Lark's and Moss's 28,179. Nothing lost.
 - **28,179 match** (2026-12-22): Lark's bitfield_inserts with pure_stubs (+6,
   the fn_005ac690 family). Nothing lost.
 - **28,173 match** (2026-12-22): main's hoist_receivers (28,159) merged
