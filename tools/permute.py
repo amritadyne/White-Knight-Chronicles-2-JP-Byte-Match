@@ -3444,6 +3444,82 @@ def chain_switches(code):
     return out
 
 
+_TS_IF = re.compile(r'^(\s*)if \((.+) (==|!=|>|<|>=|<=) \(int\)\((-?\d+)\)\) \{$')
+
+
+def _ts_tree(lines, ind, x):
+    """The leaves [(value or None, body lines)] of a compare tree on x
+    filling a block at indentation ind (None: the default), or None."""
+    if not lines or not re.match(rf'^{ind}return\b', lines[-1]):
+        return None
+    m = _TS_IF.match(lines[0])
+    if m and m.group(1) == ind and m.group(2) == x:
+        close = _cs_block_end(lines, 0)
+        if close is None or lines[close] != ind + '}' or close + 1 >= len(lines):
+            return None
+        then, rest = lines[1:close], lines[close + 1:]
+        op, c = m.group(3), int(m.group(4))
+        if op == '!=':
+            a = _ts_tree(then, ind + '    ', x)
+            return a + [(c, [r[len(ind):] for r in rest])] if a is not None else None
+        if op == '==':
+            b = _ts_tree(rest, ind, x)
+            return [(c, [r[len(ind) + 4:] for r in then])] + b if b is not None else None
+        a, b = _ts_tree(then, ind + '    ', x), _ts_tree(rest, ind, x)
+        return a + b if a is not None and b is not None else None
+    if any(re.search(rf'^\s*if \({re.escape(x)} ', l) for l in lines):
+        return None
+    return [(None, [l[len(ind):] for l in lines])]
+
+
+def tree_switches(code):
+    """[code] with a compare tree on one value (GCC's lowering of a
+    switch of three or more cases: `!=` and `==` tests with `>`/`<`
+    splits, as the lift writes it) written as a switch, every leaf
+    returning (fn_003e3460: four cases calling four virtuals; 64% as
+    the lift writes it). The default leaves must be one body. Cases in
+    value order and in the tree's order; the default after the switch
+    or inside it. [] if none."""
+    lines = code.split('\n')
+    for i, l in enumerate(lines):
+        m = _TS_IF.match(l)
+        if not m:
+            continue
+        ind, x = m.group(1), m.group(2)
+        if re.search(r'\b(?:fn|stub)_[0-9a-f]{8}\(|->vf\d|\+\+|--', x):
+            continue
+        end = i
+        while end + 1 < len(lines) and lines[end + 1].startswith(ind) and lines[end + 1] != ind[:-4] + '}':
+            end += 1
+        leaves = _ts_tree(lines[i:end + 1], ind, x)
+        if not leaves:
+            continue
+        cases = [(c, b) for c, b in leaves if c is not None]
+        dflts = {'\n'.join(b) for c, b in leaves if c is None}
+        vals = [c for c, b in cases]
+        if len(cases) < 2 or len(set(vals)) != len(vals) or len(dflts) > 1:
+            continue
+        dflt = dflts.pop().split('\n') if dflts else []
+        out = []
+        for order in (sorted(cases, key=lambda cb: cb[0]), cases):
+            sw = [f'{ind}switch ({x}) {{']
+            for c, b in order:
+                sw += [f'{ind}case {c}:'] + [f'{ind}    {r}' for r in b]
+            after = [f'{ind}{r}' for r in dflt]
+            out.append('\n'.join(lines[:i] + sw + [f'{ind}}}'] + after + lines[end + 1:]))
+            if dflt:
+                inside = sw + [f'{ind}default:'] + [f'{ind}    {r}' for r in dflt] + [f'{ind}}}']
+                out.append('\n'.join(lines[:i] + inside + lines[end + 1:]))
+            if dflt and all(b[-1] == dflt[-1] for c, b in order):
+                # every case ends in the default's return: breaks
+                sw = [f'{ind}switch ({x}) {{']
+                for c, b in order:
+                    sw += [f'{ind}case {c}:'] + [f'{ind}    {r}' for r in b[:-1]] + [f'{ind}    break;']
+                out.append('\n'.join(lines[:i] + sw + [f'{ind}}}'] + after + lines[end + 1:]))
+        return list(dict.fromkeys(out))
+    return []
+
+
 def all_typed_results(code, calls):
     """[(code, calls)]: lift.typed_results for every such callee at once
     (fn_002e4b94: two callees whose objects get virtual calls, each alone
@@ -6127,6 +6203,9 @@ def only_forms(decls, code, calls, address):
             ma = min_arity(v, calls)
             if ma:
                 forms.append((decls, ma, calls))
+    if 'tree_switches' in ONLY:
+        for v in tree_switches(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:2]]
     if 'join_tails' in ONLY:
         for v in join_tails(code):
             forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
@@ -6410,6 +6489,8 @@ def _forms(item):
     # A compare chain on one value as a switch (chain_switches).
     for v in chain_switches(code):
         forms += [(decls, v, calls)]
+    # A compare tree on one value as a switch (tree_switches).
+    forms += [(decls, v, calls) for v in tree_switches(code)]
     # A tail GCC copied into both branches written once (join_tails).
     for v in join_tails(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:2]]

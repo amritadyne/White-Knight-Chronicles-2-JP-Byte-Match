@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,474 match** (2026-12-22): Lark's tree_switches (+6). Nothing lost.
 - **28,468 match** (2026-12-22): main (28,420: Moss's hand matches)
   merged with Lark's 28,464. Nothing lost.
 - **28,464 match** (2026-12-22): Lark's chain_switches variants (+1).
@@ -227,6 +228,17 @@ tools.
     voided, defined_globals and tail_flips was a form, never all three.
     Now the default forms add the voided code's tail_flips with the
     globals defined. 41,347 variants on the game-code near-misses.
+  - **`tree_switches` (permute.py, +6).** A switch of three or more
+    cases GCC lowers to a compare tree with `>`/`<` splits
+    (fn_003e3460: cases 0-3 calling four virtuals, `if (X != 1) { if
+    (X > 1) {...} ... }`, 64% as the lift writes it). `_ts_tree` reads
+    `!=`, `==` and range tests on one value into leaves; the default
+    leaves must be one body. Cases in value order and in tree order,
+    the default after the switch or inside, and breaks when every case
+    ends in the default's return (558 variants, 0). 2,283 variants.
+    Not for the state machines (fn_007036a0 family, 248 bytes, 95%): a
+    switch gives 18% there; the original tests 1, 2, 3 in order (an
+    if-chain), not a tree.
   - **`chain_switches` (permute.py, +47).** GCC lowers a small switch to
     a compare chain, and the lift writes it nested: `if (X != C1) { if
     (X != C2) { default } body2 } body1`. Written as `switch (X) { case
