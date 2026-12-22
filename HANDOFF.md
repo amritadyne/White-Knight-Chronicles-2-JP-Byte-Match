@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,759 match** (2026-12-22): Moss's hkpGroupFilter destructors (+2).
 - **28,757 match** (2026-12-22): Moss's hkpNullCollisionFilter destructors (+2).
 - **28,755 match** (2026-12-22): Moss's hkpCollisionFilter destructors (+2).
 - **28,753 match** (2026-12-22): Moss's hkpCollisionFilter constructors (+2).
@@ -986,7 +987,8 @@ tools.
       10/3/5/3 slots); each interface needs one out-of-line non-pure
       virtual as its key function, or its vtable and dtors are emitted.
       hkpNullCollisionFilter D0/D1 (+2) with `~hkpCollisionFilter() {}`
-      inline. hkpGroupFilter and hkpCollisionFilterList (see
+      inline; hkpGroupFilter D0/D1 (+2) the same with one more primary
+      virtual. hkpCollisionFilterList (see
       build/try/thk.txt) are next: same base, start from
       src/game/hkpNullCollisionFilter_2_dtor.cpp.
       hkpConvexTransformShape D0/D1 (0xd8cd08/0xd8cda8, with an
