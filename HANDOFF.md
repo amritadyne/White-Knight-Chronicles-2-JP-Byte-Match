@@ -516,7 +516,12 @@ tools.
       D1 fn_00ca4638, D0 fn_00ca46d4 freeing through the thread memory
       with the u16 size at offset 4); root <- empty <- Der gives one base
       store (fn_010290b4, D0 fn_01029170). Name the helper bases `stub_*`
-      so check.py skips their inline destructors. build/try/fr/dtgen.py
+      so check.py skips their inline destructors. A deleting destructor
+      that frees through the thread memory: declare the `__thread`
+      variable `extern` and read the size as `FIELD(u16, p, 4)` (a cast
+      to the root class lets GCC move the load above the base vtable
+      stores). build/try/fr/dt3.py builds D2/D1/D0 over 6 hierarchies.
+      build/try/fr/dtgen.py
       tries 8 hierarchies on one body. 19 such lifts above 0xbd0000
       (build/addrs_dt.txt).
     - **Leads not solved:** fn_00c999c0 (allocator then vtable and two
