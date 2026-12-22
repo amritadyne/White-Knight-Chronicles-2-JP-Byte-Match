@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,557 match** (2026-12-22): Moss's hkOstream, hkStreamReader and
+  hkArray::swap by hand (+14).
 - **28,543 match** (2026-12-22): Moss's hkString by hand (+6).
 - **28,537 match** (2026-12-22): Moss's hkClass reflection methods by hand
   (+14) and permute.member_inits (+2). Nothing lost.
@@ -705,6 +707,17 @@ tools.
       wrappers (fn_00c86b04, fn_00c86ff0, 82%: the original zero-extends
       the count before stdu), beginsWith (fn_00c874b8, 77.5%, registers
       only), asLowerCase and asUpperCase (loop-alignment nop).
+    - **hkOstream, hkStreamReader, hkArray::swap by hand (+14).** The
+      operator<< family (const char*, hkBool, the formatted numbers:
+      `char buf[10024]` and hkString::snprintf), printf (a va_list),
+      hkStreamReader::skip (`if (n == 0) break;`, then `return a1 -
+      left`), hkArray::swap (three loads into locals, then the stores;
+      hkAlgorithm-style swaps of each member do not match). The writer
+      is held in a local before the branch. Two of the swaps and four
+      operators are byte-identical copies in other units: look for
+      byte-identical unmatched functions after each hand match. Open:
+      hkArray's `n <= capacity` check (fn_00cb7df0, 77.8%, compare
+      operands reversed; also fn_00cb7c88, fn_00fcd73c).
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset

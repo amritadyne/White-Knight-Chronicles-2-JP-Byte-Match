@@ -1,0 +1,21 @@
+#include "wkc2.h"
+
+extern "C" {
+
+int fn_00c86adc(const char*);
+int fn_00c87090(char*, int, const char*, ...);
+struct hkStreamWriter {
+    virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4();
+    virtual int write(const void*, int);
+};
+struct hkOstream { void* vt; int m_ref; hkStreamWriter* m_writer; };
+struct hkBool { char m_bool; };
+extern char g_00ca3178_0[];
+hkOstream* fn_00ca3178(hkOstream* a0, int a1) {
+    char buf[10024];
+    fn_00c87090(buf, 10024, g_00ca3178_0, a1);
+    a0->m_writer->write(buf, fn_00c86adc(buf));
+    return a0;
+}
+
+}
