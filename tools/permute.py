@@ -5530,6 +5530,7 @@ def only_forms(decls, code, calls, address):
     if 'bitfield_inserts' in ONLY:
         for d, v in bitfield_inserts(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
+            forms += [(d, v, c) for c in pure_stubs(calls)]
     if 'narrow_nonzero_tests' in ONLY:
         for v in narrow_nonzero_tests(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4] + flips(v)[:4]]
@@ -5767,6 +5768,8 @@ def _forms(item):
     # Bits inserted into a word as a bit field store (bitfield_inserts).
     for d, v in bitfield_inserts(decls, code):
         forms += [(d, v, calls)]
+        # with the callees pure (fn_005ac690: stdu before the argument mr)
+        forms += [(d, v, c) for c in pure_stubs(calls)]
     # Narrow callee parameters declared u32 (wide_narrow_args).
     for v, c in wide_narrow_args(code, calls):
         forms += [(decls, v, c)]

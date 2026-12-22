@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,179 match** (2026-12-22): Lark's bitfield_inserts with pure_stubs (+6,
+  the fn_005ac690 family). Nothing lost.
 - **28,173 match** (2026-12-22): main's hoist_receivers (28,159) merged
   with Lark's 28,172. Nothing lost.
 - **28,172 match** (2026-12-22): Lark's null_tests (+13) and
