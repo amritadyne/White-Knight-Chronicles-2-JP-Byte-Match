@@ -392,6 +392,16 @@ tools.
       `p->count--` (95.83%); what is left is one register (the
       decrement goes to r11, not back to r9). A file with both needs
       fn_00c1b200 first.
+    - **me* resource destructors (src/game/me*_res.cpp, +12: D2 and D0
+      of six units).** A pointer array member freed element by element
+      (keep `&data[i]` in a local: the original stores 0 through the
+      old address after the call reloads data), then two bases' vtable
+      stores, a buffer member, and an empty root whose inline destructor
+      calls fn_00b2e0b0 (an asm label on a destructor is ignored, so
+      call the C function); the D0 frees with a sized `operator
+      delete(void*, unsigned int)` on the root. The zeroing orders
+      decide it: data, cap, size in the array; ptr, size in the buffer.
+      D1 is mapped to the D2's address in config/symbols.txt.
     - **Factory functions (8, fn_0102eda0 family, auto_0102b618 and
       auto_010497f0): 98.81% / 96.43%.** `if (a0) { v = *a0; if (!v)
       { p = fn_00bb3234(16); r = 0; if (p) r = new (p) D((u32)v); *a0 =
