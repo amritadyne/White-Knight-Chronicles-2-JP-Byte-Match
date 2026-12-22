@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,313 match** (2026-12-22): main (28,311) merged with Lark's
+  join_tails (28,308). Nothing lost.
 - **28,308 match** (2026-12-22): Lark's join_tails (+2). Nothing lost.
 - **28,311 match** (2026-12-22): Moss's free-list pops by hand (+5),
   merged with main's 28,306. Nothing lost.
