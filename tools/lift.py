@@ -3599,18 +3599,19 @@ def thunk_types(words, result):
     return decls, code, callees
 
 _TIMER = re.compile(
-    r'(?P<i>[ \t]+)if \(\(u32\)\(FIELD\(u32, FIELD\(u32, (?P<t>\w+), 0\), (?P<cap>\d+)\)\) > '
-    r'\(u32\)\(FIELD\(u32, FIELD\(u32, (?P=t), 0\), (?P<end>\d+)\)\)\) \{\n'
-    r'(?P<body>(?:(?P=i)    .*\n){6})'
-    r'(?P=i)\}\n')
+    r'(?P<i>[ \t]+)if \(\(u32\)\(FIELD\(u32, (?P<s>FIELD\(u32, (?P<t>\w+), 0\)|\(&(?P<t2>\w+)\)->f_0), 48\)\) > '
+    r'\(u32\)\(FIELD\(u32, (?P=s), 16\)\)\) \{\n'
+    r'(?P<body>(?:(?P=i)    .*\n){5,10}?)'
+    r'(?P=i)\}(?: else \{\n(?P<els>(?:(?P=i)    .*\n){1,3}?)(?P=i)\})?\n')
 
 
 def timer_blocks(result):
-    """Havok's HK_TIMER_BEGIN/END: if the thread's monitor stream has room,
-    write the timer name and the time base (a plain mftb) at its end and
-    move the end on. Lifted, the end is read again for the move (GCC then
-    reloads it); written as the macro (include/wkc2_hktimer.h) it is read once, as
-    in the original. A thread-local used only for timers becomes a typed
+    """Havok's HK_TIMER_BEGIN/END (and HK_TIMER_BEGIN_LIST, two names, 16
+    bytes): if the thread's monitor stream has room, write the timer's
+    name and the time base (a plain mftb) at its end and move the end on.
+    Lifted, the end is read again for the move (GCC then reloads it);
+    written as the macro (include/wkc2_hktimer.h) it is read once, as in
+    the original. A thread-local used only for timers becomes a typed
     pointer (as char[4], GCC zero-extends its address)."""
     if result is None:
         return result
@@ -3620,30 +3621,40 @@ def timer_blocks(result):
     dead, tls = set(), set()
 
     def sub(m):
-        if (m['cap'], m['end']) != ('48', '16'):
-            return m.group(0)
-        t, end = re.escape(m['t']), 'FIELD\\(u32, FIELD\\(u32, %s, 0\\), 16\\)' % re.escape(m['t'])
-        body = [l.strip() for l in m['body'].splitlines()]
-        n = re.fullmatch(rf'FIELD\(void\*, {end}, 0\) = \(void\*\)\((\w+)\);', body[0])
-        a = re.fullmatch(r'__asm__ volatile \("mftb %0" : "=r"\((\w+)\)\);', body[1])
-        if not n or not a:
-            return m.group(0)
-        h = s_ = None
-        for l in body[2:4]:
-            x = re.fullmatch(rf'(\w+) = \(void\*\)\({end}\);', l)
-            y = re.fullmatch(rf'(\w+) = \(void\*\)\(FIELD\(u32, {t}, 0\)\);', l)
-            if x:
+        t = m['t'] or m['t2']
+        S, end = re.escape(m['s']), re.escape(f"FIELD(u32, {m['s']}, 16)")
+        names, mftb, h, last, rest = {}, None, None, None, []
+        for l in (x.strip() for x in m['body'].splitlines()):
+            if (x := re.fullmatch(rf'FIELD\(void\*, {end}, (0|12)\) = \(void\*\)\((\w+)\);', l)):
+                names[x[1]] = x[2]
+            elif (x := re.fullmatch(r'__asm__ volatile \("mftb %0" : "=r"\((\w+)\)\);', l)):
+                mftb = x[1]
+            elif (x := re.fullmatch(rf'(\w+) = \(void\*\)\({end}\);', l)):
                 h = x[1]
-            elif y:
-                s_ = y[1]
-        if not h or not s_ or body[4] != f'FIELD(u32, {h}, 4) = (u32)({a[1]});':
+            elif re.fullmatch(rf'(\w+) = \(void\*\)\({S}\);', l):
+                dead.add(l.split(' ')[0])
+            elif mftb and h and l == f'FIELD(u32, {h}, 4) = (u32)({mftb});':
+                pass
+            elif (x := re.fullmatch(rf'FIELD\(void\*, (\w+), 16\) = \(void\*\)\(\(char\*\){end} \+ (\d+)\);', l)):
+                last = x[2]
+            else:
+                rest.append(l)
+        # if (room) { timer; X } else { X }: X after the timer (GCC's tail merge)
+        els = [x.strip() for x in (m['els'] or '').splitlines()]
+        if rest != els:
             return m.group(0)
-        k = re.fullmatch(rf'FIELD\(void\*, {s_}, 16\) = \(void\*\)\(\(char\*\){end} \+ (\d+)\);', body[5])
-        if not k or len(body) != 6:
+        if not mftb or not h or last is None or '0' not in names:
             return m.group(0)
-        dead.update((a[1], h, s_))
-        tls.add(m['t'])
-        return f"{m['i']}HK_TIMER(@{m['t']}@, {n[1]}, {k[1]});\n"
+        n = 16 if '12' in names else 12
+        if last != str(n):
+            return m.group(0)
+        dead.update((mftb, h))
+        tls.add(t)
+        stream = f'@{t}@' if m['t'] else f'**(hk_mon_stream**)&{m["s"]}'
+        after = ''.join(f"{m['i']}{x}\n" for x in els)
+        if '12' in names:
+            return f"{m['i']}HK_TIMER_LIST({stream}, {names['0']}, {names['12']});\n" + after
+        return f"{m['i']}HK_TIMER({stream}, {names['0']}, {n});\n" + after
     code = _TIMER.sub(sub, code)
     if not tls:
         return result
@@ -5132,7 +5143,7 @@ def file_text(header, callees, keep):
     text = header + ['#include "wkc2.h"']
     if any('BF64<' in code for _, _, code in keep):
         text.append('#include "wkc2_bf64.h"')     # only where used: see the header
-    if any('HK_TIMER(' in code for _, _, code in keep):
+    if any('HK_TIMER' in code for _, _, code in keep):
         text.append('#include "wkc2_hktimer.h"')  # only where used: see the header
     text += ['', 'extern "C" {', '']
     bv = []                                       # structs passed by value: before the callees that take them

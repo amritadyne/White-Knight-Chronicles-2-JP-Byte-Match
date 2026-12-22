@@ -30,6 +30,8 @@ tools.
 - **28,516 match** (2026-12-22): main (28,513: Moss's Havok timer
   macro in the lifter) merged with Lark's 28,511. Nothing lost.
 - **28,511 match** (2026-12-22): Lark's two record loops by hand (+2).
+- **28,517 match** (2026-12-22): Moss's timer-function hand matches
+  (+3) and more timer block shapes in lift.py. Nothing lost.
 - **28,513 match** (2026-12-22): main (28,509: Lark's fn_0062d5b8)
   merged with Moss's 28,512. Nothing lost.
 - **28,509 match** (2026-12-22): Lark's fn_0062d5b8 by hand (+1).
@@ -671,6 +673,24 @@ tools.
       where the stream pointer is read before the `if`. The macro must
       stay out of wkc2.h: three more typedefs there swap operands in
       fn_0001c894, fn_0097e664 and fn_00a9407c (see wkc2_bf64.h).
+    - **Timer hand matches (+3).** fn_00de5930 (hkpConvexListShape
+      castRay: for each key from getFirstKey/getNextKey, getChildShape
+      into a 256-byte buffer, then the child's castRay with a 16-byte
+      input), fn_00e51ae8 (hkpSimpleConstraintContactMgr: clear an
+      8-byte pair array, `p[i].a = 0; p[i].b = 0;` in that order),
+      fn_00dcc4fc (hkpBvAgent: an int parameter passed on to a virtual
+      call unextended, so `long long`; permute.wide_params does this
+      for direct calls only: a lead for virtual calls). timer_blocks
+      also handles HK_TIMER_LIST (two names, 16 bytes), struct-typed
+      thread-locals and `if (room) { timer; X } else { X }`.
+    - **Timer leads not solved:** fn_00e36c38 (an hkArray-like local
+      built through a zero-extended pointer; constructor, u32 pointer
+      casts tried: 21%), fn_00e520d8 (two thread-locals 12 bytes apart
+      share one held `addis`; one struct, defined or extern: 13%),
+      fn_00fdf7b0 (batch query loop, 14%: register allocation and a
+      loop-alignment `nop`), fn_00e073ec (local raycaster object with a
+      two-level destructor), fn_0105652c (the original has no `nop`
+      after the final `bl __cxa_call_unexpected`).
     - **permute.py crash fixed.** The member_stores line of `_forms`
       (8ae06cd) called tail_flips(None) for a function lifted as void:
       a restricted run on such a function stopped the permute stage.
