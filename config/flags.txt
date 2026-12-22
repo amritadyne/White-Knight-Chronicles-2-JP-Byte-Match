@@ -28,6 +28,7 @@ src/game/hkpEntityEntityBroadPhaseListener_dtor.cpp -O2 -fno-strict-aliasing -fn
 src/game/hkpPhantomBroadPhaseListener_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpListShape_2_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpFastMeshShape_2_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkObjectCopier_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).

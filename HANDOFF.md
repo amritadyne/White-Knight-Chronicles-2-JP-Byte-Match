@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,751 match** (2026-12-22): Moss's hkObjectCopier constructors (+2).
 - **28,749 match** (2026-12-22): Moss's hkpFastMeshShape destructors (+2).
 - **28,747 match** (2026-12-22): Moss's hkpListShape destructors (+3).
 - **28,744 match** (2026-12-22): Moss's three more listener destructor pairs (+6).
@@ -974,7 +975,13 @@ tools.
       a wider one for bigger interface classes is the next step.
       hkpListShape D1/D2/D0 (+3) with the hkpMeshShape layout;
       hkpFastMeshShape D1/D0 (+2) as an empty subclass of hkpMeshShape
-      with `~hkpMeshShape() {}` inline. The
+      with `~hkpMeshShape() {}` inline. hkObjectCopier C2/C1 (+2):
+      `m_byteSwap(m_layoutIn.m_littleEndian != m_layoutOut.m_littleEndian)`
+      compares the copied members, not the arguments.
+      hkpConvexTransformShape D0/D1 (0xd8cd08/0xd8cda8, with an
+      hkpSingleShapeContainer member) stay at 90-93%: only the register of
+      the last vtable load differs (r7 vs r8); hkpConvexTranslateShape
+      (0xd8d838/0xd8d8d8) is likely the same. The
       thunk scan in build/try/thk.txt (79 unmatched functions after an
       `addi r3,r3,-N; b` thunk) lists the hkpShapeCollection and
       collision-filter classes left. **Lead:** every Havok class with

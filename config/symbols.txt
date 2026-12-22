@@ -205,3 +205,5 @@
 00ddcb0c ._ZN16hkpFastMeshShapeD0Ev
 00ddca28 ._ZThn16_N16hkpFastMeshShapeD1Ev
 00ddcb04 ._ZThn16_N16hkpFastMeshShapeD0Ev
+00d0456c ._ZN14hkObjectCopierC2ERKN17hkStructureLayout11LayoutRulesES3_i
+00d045e0 ._ZN14hkObjectCopierC1ERKN17hkStructureLayout11LayoutRulesES3_i
