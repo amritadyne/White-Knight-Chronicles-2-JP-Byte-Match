@@ -25,6 +25,15 @@ tools.
 
 ## Current state
 
+- **28,921 match** (2026-12-22): three Havok C2/C1 constructor pairs
+  (+6):
+  - hkReferencedObject_6 0xca2288: `m_obj(obj) { if (obj) obj->fn_00c91500(); }`;
+  - hkStdioStreamWriter(const char*) 0xca939c: `m_handle(0)`, owns
+    = true, then `if (fname) m_handle = fn_00bcc110(fname, "wb")`;
+  - hkBufferedStreamWriter(hkStreamWriter*, int) 0xca84bc: in the body,
+    m_ownBuffer = true, then `if (s) s->addReference()`, then the
+    alignedAllocate(64, n, 27) buffer, m_bufSize = 0, m_bufCapacity = n
+    (in that order).
 - **28,915 match** (2026-12-22): three compressed-animation finish
   functions (+3). The chain is hkReferencedObject → hkaAnimation → own,
   with `if (f.m_finishing) handleEndian();` as an out-of-line member

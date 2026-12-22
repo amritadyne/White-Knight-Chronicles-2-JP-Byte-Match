@@ -415,3 +415,9 @@
 00f5c158 ._Z27finishLoadedObject_00f5c158Pvi
 00f5c324 ._Z27finishLoadedObject_00f5c324Pvi
 00f6bbec ._Z27finishLoadedObject_00f6bbecPvi
+00ca2288 ._ZN11hk_00ca2288C2EP11hkRefTarget
+00ca22d8 ._ZN11hk_00ca2288C1EP11hkRefTarget
+00ca939c ._ZN19hkStdioStreamWriterC2EPKc
+00ca9410 ._ZN19hkStdioStreamWriterC1EPKc
+00ca84bc ._ZN22hkBufferedStreamWriterC2EP14hkStreamWriteri
+00ca8588 ._ZN22hkBufferedStreamWriterC1EP14hkStreamWriteri
