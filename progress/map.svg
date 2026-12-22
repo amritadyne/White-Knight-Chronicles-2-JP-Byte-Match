@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.255% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,956 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.260% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,961 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -14851,9 +14851,9 @@
 <rect x="879.67" y="169.68" width="9.44" height="1.57" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="879.67" y="169.68" width="9.44" height="1.57" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpShapeCollection: 15.28% matched, 15.28% fuzzy, 4,136 bytes</title>
+<g><title>hkpShapeCollection: 17.60% matched, 17.60% fuzzy, 4,136 bytes</title>
 <rect x="879.67" y="171.25" width="9.44" height="11.77" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="879.67" y="181.22" width="9.44" height="1.80" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="879.67" y="180.94" width="9.44" height="2.07" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpExtendedMeshShape: 16.19% matched, 16.19% fuzzy, 3,880 bytes</title>
 <rect x="889.11" y="169.68" width="7.81" height="13.34" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -14910,9 +14910,9 @@
 <rect x="912.78" y="89.60" width="1.64" height="3.53" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="912.78" y="89.60" width="1.64" height="3.53" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpMoppBvTreeShape_5: 51.41% matched, 51.41% fuzzy, 1,276 bytes</title>
+<g><title>hkpMoppBvTreeShape_5: 64.89% matched, 64.89% fuzzy, 1,276 bytes</title>
 <rect x="914.42" y="85.87" width="6.11" height="5.61" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="914.42" y="88.59" width="6.11" height="2.88" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="914.42" y="87.84" width="6.11" height="3.64" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpRemoveTerminalsMoppModifier: 35.44% matched, 35.44% fuzzy, 316 bytes</title>
 <rect x="914.42" y="91.48" width="5.13" height="1.65" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -14958,9 +14958,10 @@
 <rect x="905.84" y="114.64" width="0.93" height="8.62" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="905.84" y="114.64" width="0.93" height="8.62" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpConvexVerticesShape: 6.52% matched, 6.52% fuzzy, 14,716 bytes</title>
+<g><title>hkpConvexVerticesShape: 8.24% matched, 8.24% fuzzy, 14,716 bytes</title>
 <rect x="906.78" y="93.13" width="21.69" height="18.22" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="906.78" y="110.16" width="21.69" height="1.19" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="906.78" y="109.85" width="21.69" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="906.78" y="109.85" width="21.69" height="1.50" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpCylinderShape: 5.43% matched, 5.43% fuzzy, 6,552 bytes</title>
 <rect x="906.78" y="111.35" width="14.78" height="11.91" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -15708,9 +15709,9 @@
 <rect x="874.48" y="199.78" width="7.31" height="11.61" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="874.48" y="210.06" width="7.31" height="1.32" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpConvexPieceShape: 13.97% matched, 13.97% fuzzy, 2,892 bytes</title>
+<g><title>hkpConvexPieceShape: 17.84% matched, 17.84% fuzzy, 2,892 bytes</title>
 <rect x="881.79" y="183.02" width="8.90" height="8.73" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="881.79" y="190.52" width="8.90" height="1.22" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="881.79" y="190.19" width="8.90" height="1.56" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpFastMeshShape_2: 58.24% matched, 58.24% fuzzy, 1,044 bytes</title>
 <rect x="881.79" y="191.74" width="8.90" height="3.15" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -16948,9 +16949,10 @@
 <rect x="766.48" y="522.46" width="1.20" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
 <rect x="766.48" y="522.46" width="1.20" height="0.18" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpPairCollisionFilter_2: 30.98% matched, 30.98% fuzzy, 2,092 bytes</title>
+<g><title>hkpPairCollisionFilter_2: 42.07% matched, 42.07% fuzzy, 2,092 bytes</title>
 <rect x="746.80" y="522.63" width="11.09" height="5.07" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="746.80" y="526.13" width="11.09" height="1.57" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="746.80" y="525.57" width="11.09" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="746.80" y="525.57" width="11.09" height="2.13" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkErrStream_29: 0.31% matched, 0.31% fuzzy, 5,080 bytes</title>
 <rect x="746.80" y="527.70" width="11.09" height="12.30" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

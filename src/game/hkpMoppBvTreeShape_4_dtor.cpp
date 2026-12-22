@@ -26,6 +26,9 @@ struct hkVector4 {
     void mul4(const hkVector4& a) { const hkQuadReal z = {0, 0, 0, 0}; m_quad = vec_madd(a.m_quad, m_quad, z); }
     float& operator()(int i) { return ((float*)&m_quad)[i]; }
 };
+extern "C" void fn_00c8f930(void* mem, void* p, int numBytes, int cls);
+struct tlsr_d0 { void* f_0; };
+extern __thread tlsr_d0 tls_00d89b4c_0;
 struct hkBaseObject {
     virtual ~hkBaseObject() {}
     virtual void __first_virtual();   // out of line elsewhere: the vtable is not emitted here
@@ -36,6 +39,11 @@ struct hkReferencedObject : hkBaseObject {
     hkReferencedObject() { m_referenceCount = 1; }
     virtual ~hkReferencedObject() {}
     virtual void calcContentStatistics(void* collector, const void* cls) const;
+    void operator delete(void* p)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        fn_00c8f930(tls_00d89b4c_0.f_0, p, b->m_memSizeAndFlags, 40);
+    }
     void addReference() const __asm__("fn_00c91ca4");
     void removeReference() const __asm__("fn_00c922e8");
 };
@@ -110,9 +118,8 @@ struct hkpMoppBvTreeShape : hkpMoppBvTreeShapeBase {
     hkpSingleShapeContainer m_child;
     hkpMoppBvTreeShape(const hkpShapeCollection* collection, const hkpMoppCode* code);
     virtual void getAabb() const;
-    virtual ~hkpMoppBvTreeShape() {}
+    virtual ~hkpMoppBvTreeShape();
 };
+hkpMoppBvTreeShape::~hkpMoppBvTreeShape() {}
 // The D2 and D1 destructors (identical code): plain functions that run the
 // inline destructor, so this file emits no D0 or vtable.
-void destroy_00d897e8(hkpMoppBvTreeShape* p) { p->hkpMoppBvTreeShape::~hkpMoppBvTreeShape(); }
-void destroy_00d89bf8(hkpMoppBvTreeShape* p) { p->hkpMoppBvTreeShape::~hkpMoppBvTreeShape(); }

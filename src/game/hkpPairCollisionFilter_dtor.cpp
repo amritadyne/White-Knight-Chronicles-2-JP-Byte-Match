@@ -2,6 +2,9 @@
 
 struct hkFinishLoadedObjectFlag { int m_finishing; };
 inline void* operator new(unsigned int, void* p) { return p; }
+extern "C" void fn_00c8f930(void* mem, void* p, int numBytes, int cls);
+struct tlsr_d0 { void* f_0; };
+extern __thread tlsr_d0 tls_00f02500_0;
 struct hkBaseObject {
     virtual ~hkBaseObject() {}
     virtual void __first_virtual();   // out of line elsewhere: the vtable is not emitted here
@@ -13,6 +16,11 @@ struct hkReferencedObject : hkBaseObject {
     hkReferencedObject(hkFinishLoadedObjectFlag) {}
     virtual ~hkReferencedObject() {}
     virtual void calcContentStatistics(void* collector, const void* cls) const;
+    void operator delete(void* p)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        fn_00c8f930(tls_00f02500_0.f_0, p, b->m_memSizeAndFlags, 40);
+    }
     void removeReference() const __asm__("fn_00c922e8");
 };
 template <typename T> struct hkArray {
@@ -62,15 +70,15 @@ struct hkPointerMap_00f0225c {
 struct hkpPairCollisionFilter_00f0225c : hkpCollisionFilter_00d7e618 {
     hkPointerMap_00f0225c m_disabledPairs;
     const hkpCollisionFilter_00d7e618* m_childFilter;
-    ~hkpPairCollisionFilter_00f0225c() {
+    virtual void cf0();   // key function: keeps the vtable out of this file
+    virtual ~hkpPairCollisionFilter_00f0225c();
+};
+hkpPairCollisionFilter_00f0225c::~hkpPairCollisionFilter_00f0225c()
+{
     if (m_childFilter)
     {
         m_childFilter->removeReference();
     }
 }
-    virtual void cf0();   // key function: keeps the vtable out of this file
-};
 // The D2 and D1 destructors (identical code) as plain functions that run the
 // inline destructor, so this file emits no vtable or D0.
-void destroy_00f0225c(hkpPairCollisionFilter_00f0225c* p) { p->hkpPairCollisionFilter_00f0225c::~hkpPairCollisionFilter_00f0225c(); }
-void destroy_00f02608(hkpPairCollisionFilter_00f0225c* p) { p->hkpPairCollisionFilter_00f0225c::~hkpPairCollisionFilter_00f0225c(); }

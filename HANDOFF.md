@@ -25,6 +25,23 @@ tools.
 
 ## Current state
 
+- **28,961 match** (2026-12-22): +5 Havok D0s (deleting dtors):
+  hkpMoppBvTreeShape 0xd89b4c, hkpPairCollisionFilter 0xf02500,
+  hkpShapeCollection 0xd81ad8, hkpConvexPieceShape 0xddc744 and
+  hkpConvexVerticesShape 0xd8ec58. tools/research/d0conv.py turns a
+  destroy_ file into an out-of-line virtual destructor, declared last so
+  the key function stays first, with the class operator delete. It also
+  maps D2/D1/D0 and the thunks; tools/research/hk_reinst.sh installs
+  the result over the old file. Where the binary has a single D2/D1
+  body (abstract classes), map D1 to the D2 address.
+  tools/research/callers.py lists unmatched callers of given addresses.
+  Open D0+D2+D1 triplets:
+  - hkpConvexPieceMeshShape 0xddbbec (D2/D1 0xddb560/0xddbb68);
+  - hkpTriSampledHeightFieldBvTreeShape 0xde2f78 (0xde2b80/0xde2c14);
+  - hkpTriSampledHeightFieldCollection 0xde4884 (0xde4744/0xde47e0);
+  - hkpBvShape 0xde4e38 (0xde4d18/0xde4da8);
+  - the 0xf291b4 filter's D0 0xf298b8;
+  - hkBaseObject_10 0xd9ff68.
 - **28,956 match** (2026-12-22): the hkpConstraintCollisionFilter D0
   0xf01a5c (+1). The destructor is now defined out of line (cf0
   declared first as the key function), with hkReferencedObject's class

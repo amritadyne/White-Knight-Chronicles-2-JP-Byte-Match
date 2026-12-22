@@ -25,6 +25,11 @@ struct hkReferencedObject : hkBaseObject {
     u16 m_referenceCount;
     virtual ~hkReferencedObject() {}
     virtual void calcContentStatistics(void* collector, const void* cls) const;
+    void operator delete(void* p)
+    {
+        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
+        fn_00c8f930(tls_00d8eaa8_0.f_0, p, b->m_memSizeAndFlags, 40);
+    }
     void removeReference() const __asm__("fn_00c922e8");
 };
 struct hkVector4 { float v[4]; } __attribute__((aligned(16)));
