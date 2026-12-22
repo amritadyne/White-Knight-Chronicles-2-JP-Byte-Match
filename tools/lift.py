@@ -4449,6 +4449,9 @@ class _ExternPure(str):
 
 
 EXTERN_PURE = _ExternPure('xpure')
+# an extern callee declared throw() (permute.local_vtables: no landing
+# pad for the destructor of a local object with a vtable)
+EXTERN_NOTHROW = _ExternPure('xnothrow')
 
 
 def callee_name(key, local):
@@ -5072,7 +5075,7 @@ def file_text(header, callees, keep):
         if not local:
             # an extern declared pure (permute.pure_stubs, fn_005c6e08: the
             # argument setup is then scheduled before the prologue's stdu)
-            pure = ' __attribute__((pure))' if local == EXTERN_PURE else ''
+            pure = ' __attribute__((pure))' if local == EXTERN_PURE else ' throw()' if local == EXTERN_NOTHROW else ''
             text.append(f'{rtype} {callee_name(target, False)}({", ".join(types) if types else "void"}){pure};')
             continue
         # A callee in the same source file: GCC calls static functions

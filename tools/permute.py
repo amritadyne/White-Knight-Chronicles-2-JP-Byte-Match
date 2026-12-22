@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check import _compiler_digest, _headers_digest, compare, compile_texts, reloc_masks
 from common import JOBS
 from common import BUILD, CFLAGS, ROOT, Object, Original, load_flags, load_functions, load_units
-from lift import _call_spans, callee_name, EXTERN_PURE, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, u32_objects, u32_voids, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
+from lift import _call_spans, callee_name, EXTERN_PURE, EXTERN_NOTHROW, SIZES, arity_finder, fewer_args, file_text, int_args, wide_params, pointer_params, typed_results, u32_objects, u32_voids, wide_returns, wide_tests, builtin_calls, wide_passes, short_args, lift, passed_results, short_name, unread_results
 
 PERM = ROOT / 'src' / 'perm'
 WORK = BUILD / 'perm'
@@ -5133,6 +5133,63 @@ def bitfield_clears(decls, code):
 BF_INSERT = re.compile(r'^(\s+)(.+?) = \(u32\)\((.+) \| \(u32\)\(\(\(u32\)\((.+)\) << (\d+)\) & (0x[0-9a-f]+)\)\);$')
 
 
+def local_vtables(decls, code, calls):
+    """[(decls, code, calls)]: a local object whose vtable is stored first
+    and a base's stored again as the last statement (the base destructor's
+    store, the derived one's dropped as dead) as a class with an inline
+    virtual destructor, its other fields assigned as before; the callees
+    declared throw(), so no landing pad runs the destructor (fn_00dae9a0:
+    `L l; l.f_4 = ...; f(..., &l);`, the Havok-range functions that pass a
+    hkp collector to a query)."""
+    addr = re.search(r' fn_([0-9a-f]{8})\(', code.split('\n', 1)[0])
+    if not addr or '_g;' in code or any(local for _, _, local in calls.values()):
+        return []
+    tag = f'unk_{addr.group(1)}_l'
+    decl = next((d for d in decls if d.startswith(f'struct {tag} {{\n    void* f_0;\n')), None)
+    lines = code.split('\n')
+    if not decl or f'    {tag} l;' not in lines:
+        return []
+    first = [i for i, l in enumerate(lines) if re.fullmatch(r'    l\.f_0 = \(void\*\)\((g_\w+|\(&g_\w+\))\);', l)]
+    last = [i for i, l in enumerate(lines) if re.fullmatch(r'    \(&l\)->f_0 = \(void\*\)\((g_\w+|\(&g_\w+\))\);', l)]
+    if len(first) != 1 or len(last) != 1 or first[0] > last[0] or lines[first[0]][11:] == lines[last[0]][15:]:
+        return []
+    rest = lines[last[0] + 1:]
+    if not all(l == '}' or l.startswith('    return ') for l in rest):
+        return []
+    body = '\n'.join(l for i, l in enumerate(lines) if i not in (first[0], last[0]))
+    if 'l.f_0' in body or '(&l)->f_0' in body:
+        return []
+    name = f'lv_{addr.group(1)}'
+    fields = decl.split('\n')[2:-1]                  # without the closing };
+    body = body.replace(f'    {tag} l;', f'    {name} l;', 1)
+    c2 = {k: (r, t, EXTERN_NOTHROW) for k, (r, t, _) in calls.items()}
+    out = []
+    # The first k fields in the base, their constant stores in its inline
+    # constructor (fn_00dae944: `f_4 = 0` there, the store then scheduled
+    # as the original's).
+    cuts = [k for k in range(len(fields)) if k == 0 or not fields[k].strip().startswith('char pad_')]
+    for k in cuts[:4]:
+        base, own, b = fields[:k], fields[k:], body
+        while base and base[-1].strip().startswith('char pad_'):
+            base = base[:-1]                        # tail padding instead: a pad array there moves the stores
+        sets = []
+        for f in base:
+            fm = re.search(r'\b(f_[0-9a-f]+);$', f)
+            st = fm and re.search(rf'^    l\.{fm.group(1)} = (\([\w ]+\)\((-?[\d.e+x]+f?)\)|-?[\d.e+]+f?);\n', b, re.M)
+            if st:
+                sets.append(f'{fm.group(1)} = {st.group(1)};')
+                b = b.replace(st.group(0), '', 1)
+        ctor = f' {name}_b() {{ {" ".join(sets)} }}' if sets else ''
+        if k and not sets:
+            continue
+        # lv_k: an undefined key function, so the vtables stay extern and
+        # the inline destructors are not emitted here.
+        d2 = list(decls) + [f'struct {name}_b {{\n    virtual ~{name}_b() {{}}\n    virtual void lv_k();\n' + ''.join(x + '\n' for x in base) + (f'   {ctor}\n' if ctor else '') + '};',
+                            f'struct {name} : {name}_b {{\n    virtual void lv_k();\n' + '\n'.join(own) + '\n};']
+        out.append((d2, b, c2))
+    return out
+
+
 BF_CONST = re.compile(r'^(\s+)(.+?) = \(u32\)\(\(u32\)\((.+)\) ([|&]) (0x[0-9a-f]+)\);$')
 
 
@@ -5381,6 +5438,9 @@ def only_forms(decls, code, calls, address):
     if 'param_arrays' in ONLY:
         for d, v in param_arrays(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
+    if 'local_vtables' in ONLY:
+        for d, v, c in local_vtables(decls, code, calls):
+            forms += [(d, x, c) for x in [v] + reorders(v)[:2]]
     if 'bitfield_inserts' in ONLY:
         for d, v in bitfield_inserts(decls, code):
             forms += [(d, x, calls) for x in [v] + reorders(v)[:2]]
@@ -5606,6 +5666,9 @@ def _forms(item):
     # A parameter indexed as an array member (param_arrays).
     for d, v in param_arrays(decls, code):
         forms += [(d, v, calls)]
+    # A local object with a vtable as a class (local_vtables).
+    for d, v, c in local_vtables(decls, code, calls):
+        forms += [(d, v, c)]
     # Bits inserted into a word as a bit field store (bitfield_inserts).
     for d, v in bitfield_inserts(decls, code):
         forms += [(d, v, calls)]
