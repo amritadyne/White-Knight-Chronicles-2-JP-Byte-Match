@@ -39,6 +39,16 @@ tools.
 - **28,516 match** (2026-12-22): main (28,513: Moss's Havok timer
   macro in the lifter) merged with Lark's 28,511. Nothing lost.
 - **28,511 match** (2026-12-22): Lark's two record loops by hand (+2).
+- **28,576 match** (2026-12-22): Moss's locale and streambuf destructors by hand (+5).
+- **28,571 match** (2026-12-22): Moss's wide string _Tidy by hand (+1).
+- **28,570 match** (2026-12-22): Moss's Dinkumware STL functions by hand (+4).
+- **28,566 match** (2026-12-22): Moss's hkpBoxMotion constructors by hand (+2).
+- **28,564 match** (2026-12-22): Moss's hkSmallArray reserve by hand (+2).
+- **28,562 match** (2026-12-22): Moss's clone.py on hand files (+1) and
+  hkBufferedStreamReader, factorial and binomial by hand (+4).
+- **28,557 match** (2026-12-22): Moss's hkOstream, hkStreamReader and
+  hkArray::swap by hand (+14).
+- **28,543 match** (2026-12-22): Moss's hkString by hand (+6).
 - **28,537 match** (2026-12-22): Moss's hkClass reflection methods by hand
   (+14) and permute.member_inits (+2). Nothing lost.
 - **28,521 match** (2026-12-22): Moss's finish constructor by hand (+1).
@@ -758,6 +768,81 @@ tools.
       r3 with a shared extsw), fn_00cf31c0 (hkVersionRegistry, 72.5%:
       the vtable read is scheduled before the third getName call), the
       rest of these three units (0 to 7%, larger).
+    - **hkString by hand (+6, src/game/auto_00c868d4_*.cpp).** atof,
+      snprintf (va_list from `__builtin_va_list`; the size parameter of
+      the callee must be unsigned int), strLwr and strUpr (the
+      conversion as an inline toLower/toUpper of a char, indexing
+      `s[i]`), endsWith (`m_data[start + i]`), lastIndexOf (the end
+      clamped with an `if`, not `?:`). Open: strNcmp and strNcasecmp
+      wrappers (fn_00c86b04, fn_00c86ff0, 82%: the original zero-extends
+      the count before stdu), beginsWith (fn_00c874b8, 77.5%, registers
+      only), asLowerCase and asUpperCase (loop-alignment nop).
+    - **hkOstream, hkStreamReader, hkArray::swap by hand (+14).** The
+      operator<< family (const char*, hkBool, the formatted numbers:
+      `char buf[10024]` and hkString::snprintf), printf (a va_list),
+      hkStreamReader::skip (`if (n == 0) break;`, then `return a1 -
+      left`), hkArray::swap (three loads into locals, then the stores;
+      hkAlgorithm-style swaps of each member do not match). The writer
+      is held in a local before the branch. Two of the swaps and four
+      operators are byte-identical copies in other units: look for
+      byte-identical unmatched functions after each hand match. Open:
+      hkArray's `n <= capacity` check (fn_00cb7df0, 77.8%, compare
+      operands reversed; also fn_00cb7c88, fn_00fcd73c).
+    - **clone.py takes src/game templates (+1).** A hand match's
+      byte-identical siblings (apart from relocations and immediates) are
+      cloned like the generated ones: it found fn_00318fa8 from Lark's
+      CScene_Game hand file.
+    - **hkBufferedStreamReader read and skip, factorial and binomial by
+      hand (+4).** read: copy what is buffered, advance, `left -= avail`,
+      then refill (vf13, nonzero is failure: return `n - left`). The
+      factorial is the table for n <= 10 and a loop from 11 (inline,
+      used three times by the binomial). Open in auto_00f9d1b8: the
+      hkVector4 add/sub (fn_00f9d848, fn_00f9d894, 16%: load order), a
+      knot test (fn_00f9d630: the original does not fold `[i + 1]`
+      into an offset), a minimum (loop-alignment nop).
+    - **hkSmallArray reserve and reserveMore by hand (+2,
+      auto_00fcb048).** The memcpy (fn_00b90ec8) takes an unsigned
+      size (a clrldi); capacity flags 0x8000 (do not free), 0x4000
+      (locked), mask 0x3fff. Open there: hkUnionFind's find with path
+      compression (fn_00fcc858, registers), hkMatrix4::transpose
+      (fn_00fce688, 14%: the last three swaps form clrldi'd addresses
+      the original computes before the first).
+    - **hkpBoxMotion constructors by hand (+2).** Base constructor, the
+      vtable, then the inertia set through a local `union { vec v; float
+      f[4]; }` filled in x, y, z, w order and assigned as a vector, then
+      the motion type byte. A struct with a setAll() member gives
+      another store order.
+    - **Dinkumware STL by hand (+4, auto_010285c0).** The C++ library
+      is Dinkumware's (streambuf pointers held through pointers:
+      `*_IPnext`, `*_IPend`; 16-bit wide characters). Written as its
+      source they match: ostreambuf_iterator::operator= and
+      istreambuf_iterator::_Peek (the inline sputc/sgetc, and
+      `traits::eq_int_type(traits::eof(), x)` as inline functions: a
+      plain `x == -1` lays the blocks out differently), ctype::_Do_narrow
+      style loop (fn_01028f0c), collate::do_hash (rotate by 8). Open:
+      ctype::do_narrow of one character (fn_01028fcc, 85%: the
+      _Cvtvec members are passed as two arguments, the first
+      zero-extended, from a pointer GCC forms with lwzu), do_widen
+      (fn_01029050), the virtual-base thunks and basic_ios destructors
+      at 0x1029204-0x102934c. basic_string<wchar_t>::_Tidy (fn_0102b77c,
+      auto_0102b618_tidy.cpp) matches with _Eos written out as
+      `_Mysize = n; _Bx._Buf[(int)n] = 0;` and the condition as one
+      `if (_Built && _BUF_SIZE <= _Myres)`. Facet destructors
+      (fn_0102c074, fn_0102c25c): the original keeps two copies of
+      `this` (the base one stores the last vtable); inline and
+      out-of-line virtual destructors, with and without throw() on the
+      free, gave one copy (14-17%).
+      locale::~locale (fn_0102b6a4) and the two streambuf destructors
+      (D1 fn_01025444 / D0 fn_01024540, D1 fn_01027a7c / D0 fn_01029804;
+      `delete _Plocale` and a _Mutex member) match as real C++ classes
+      (symbols in config/symbols.txt): `_Locimp* _Ptr` with _Locimp
+      derived from facet (a plain facet* loses the second register),
+      _Decref taking the _Lockit inside, `delete _Ptr->_Decref()`, the
+      free (fn_00bada68) and the mutex destructor (fn_00bb6af4) declared
+      throw() so the only landing pad is the throw() filter. The
+      _Lockit destructor must stay throwing. Open: _Getcat
+      (fn_0102be94, 44%: `new` with a nothrow class operator new; the
+      null path stores 0 in its own block), ctype narrow (fn_01028fcc).
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset
