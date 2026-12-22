@@ -47,6 +47,10 @@ src/game/hkpConvexPieceShape_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpMultiSphereShape_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpReportContactMgr_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpPlaneShape_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpBvTreeAgent_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpPhantomAgent_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpStiffSpringConstraintData_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpPulleyConstraintData_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).

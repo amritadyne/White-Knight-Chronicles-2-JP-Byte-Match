@@ -25,6 +25,14 @@ tools.
 
 ## Current state
 
+- **28,828 match** (2026-12-22): Moss's hkpBvTreeAgent, hkpPhantomAgent,
+  hkpStiffSpringConstraintData and hkpPulleyConstraintData constructors
+  (+8).
+  - Constraint data: atoms are structs with a `u16 m_type` set by the
+    atom's constructor, inside an `Atoms` struct aligned to 16. The
+    vectors are set with `setZero4()` in declaration order.
+  - `hkVector4::setAll(x)` is a union lane store, then `vec_splat(q, 0)`.
+  - The header is build/try/hc/hkv5_head.cpp.
 - **28,820 match** (2026-12-22): Moss's hkpConvexPieceShape,
   hkpMultiSphereShape, hkpPlaneShape (both) and hkpReportContactMgr
   constructors (+10). For the vector maths, use `<altivec.h>`:

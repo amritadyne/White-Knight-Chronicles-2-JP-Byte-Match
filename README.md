@@ -37,7 +37,7 @@ redrawn from `progress/report.json` with every progress update.</sub>
   of v01.01's functions are unchanged in v01.15 apart from addresses.
 - **Code:** 51,929 functions in 17.0 MB of PowerPC code (not counting 3,232
   linker stubs), found by [`tools/find_functions.py`](tools/find_functions.py).
-  **28,820 match** (12.16% of the code; 1,123 units complete; 12 of them up to loop-alignment `nop`s, see HANDOFF):
+  **28,828 match** (12.17% of the code; 1,124 units complete; 12 of them up to loop-alignment `nop`s, see HANDOFF):
   - 8,678 small functions written by [`tools/gen_simple.py`](tools/gen_simple.py)
     from their instruction shape;
   - the rest lifted to C from their machine code by [`tools/lift.py`](tools/lift.py),
