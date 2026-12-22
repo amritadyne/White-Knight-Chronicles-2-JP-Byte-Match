@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **28,520 match** (2026-12-22): Moss's hkclsgen.py (Havok reflection
+  static initializers, +2) and permute.wide_virtual_params (+1); lift.py
+  types struct thread-locals used by timers. Nothing lost.
 - **28,517 match** (2026-12-22): Moss's timer-function hand matches
   (+3) and more timer block shapes in lift.py. Nothing lost.
 - **28,513 match** (2026-12-22): main (28,509: Lark's fn_0062d5b8)
@@ -650,6 +653,27 @@ tools.
       where the stream pointer is read before the `if`. The macro must
       stay out of wkc2.h: three more typedefs there swap operands in
       fn_0001c894, fn_0097e664 and fn_00a9407c (see wkc2_bf64.h).
+    - **Havok reflection static initializers (tools/hkclsgen.py, +2,
+      src/hkcls/).** A reflection file's static initializer constructs
+      its hkClass objects (fn_00c92cd0, 13 arguments) and 16-byte type
+      infos. The lifter's four type-info stores come out in another
+      order; a placement new of a struct with a constructor gives the
+      original's (fn_00eff294: f_c, f_0, f_8, f_4), and the member,
+      enum and default arrays passed to hkClass must be defined in the
+      file, each in its own section (extern, GCC swaps the registers of
+      the two stack arguments; in one section it reaches them from one
+      TOC slot plus offsets). permute_all.sh runs it after hkgen;
+      `--dry` lists each function's best form in
+      build/hkclsgen_dry.txt. 102 candidates, 2 match; 52 are at 70 to
+      95%. Open: the getVtable form (a local object's vtable read back:
+      fn_00d7d550, fn_00ef5a60 at 87 to 92%, the vtable in r8 where the
+      original has r0), and fn_00d1fd3c (95%, first type info: an
+      r28/r29 swap).
+    - **Virtual-call wide parameters (permute.wide_virtual_params, +1).**
+      An int parameter only passed on to virtual calls becomes long long
+      there and in the virtual's declaration (fn_00f3f360; fn_00dcc4fc
+      by hand). 34 near-misses at 40% or more have the shape, most in
+      Lark's range (0x3xxxxx, 85 to 94%, other differences remain).
     - **Timer hand matches (+3).** fn_00de5930 (hkpConvexListShape
       castRay: for each key from getFirstKey/getNextKey, getChildShape
       into a 256-byte buffer, then the child's castRay with a 16-byte

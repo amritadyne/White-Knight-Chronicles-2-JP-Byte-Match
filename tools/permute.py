@@ -2949,6 +2949,69 @@ def modulos(code):
     return [new] if new != code else []
 
 
+def _vcall_args(body, at):
+    """The argument strings of the call whose '(' is at body[at], or None."""
+    depth, start, args = 0, at + 1, []
+    for j in range(at, len(body)):
+        c = body[j]
+        if c == '(':
+            depth += 1
+        elif c == ')':
+            depth -= 1
+            if depth == 0:
+                tail = body[start:j].strip()
+                return args + [tail] if tail or args else args
+        elif c == ',' and depth == 1:
+            args.append(body[start:j].strip())
+            start = j + 1
+    return None
+
+
+def wide_virtual_params(decls, code, limit=4):
+    """[(decls, code)] with an int parameter that the function only passes
+    on to virtual calls declared long long, in the function and in every
+    declaration of that virtual taking an int there: the original passes
+    the register on as it came (mr where ours has extsw, fn_00dcc4fc).
+    lift.wide_params does this for direct calls. Each parameter alone,
+    then all."""
+    m = re.match(r'^(.*?\w+\()(.*?)(\)(?: throw\(\))? \{)$', code.split('\n', 1)[0])
+    if not m or not m.group(2) or m.group(2) == 'void' or '->vf' not in code:
+        return []
+    params = [x.strip() for x in m.group(2).split(',')]
+    body = code.split('\n', 1)[1]
+    found = {}
+    for k, prm in enumerate(params):
+        pm = re.fullmatch(r'(int|u32) (a\d+)', prm)
+        if not pm:
+            continue
+        ty, name = pm.groups()
+        uses = []
+        for cm in re.finditer(r'->(vf\d+)\(', body):
+            args = _vcall_args(body, cm.end() - 1) or []
+            uses += [(cm.group(1), i) for i, a in enumerate(args) if a == f'({ty})({name})']
+        if uses and len(uses) == len(re.findall(rf'\b{name}\b', body)):
+            found[k] = uses
+    sets = [[k] for k in found] + ([list(found)] if len(found) > 1 else [])
+    out = []
+    for sel in sets:
+        ps, text, ds = list(params), body, list(decls)
+        for k in sel:
+            ty, name = params[k].split()
+            ps[k] = f'long long {name}'
+            text = text.replace(f'({ty})({name})', name)
+            for vf, i in set(found[k]):
+                def widen(dm, i=i):
+                    types = [t.strip() for t in dm.group(3).split(',')]
+                    if i >= len(types) or types[i] not in ('int', 'u32'):
+                        return dm.group(0)
+                    types[i] = 'long long'
+                    return f'{dm.group(1)}{dm.group(2)}({", ".join(types)});'
+                ds = [re.sub(rf'(virtual [\w*]+ )({vf})\(([^)]*)\);', widen, d) for d in ds]
+        if ds != list(decls):
+            out.append((ds, '\n'.join([m.group(1) + ', '.join(ps) + m.group(3), text])))
+    return out[:limit]
+
+
 def wide_mixed_params(code, calls, limit=4):
     """[(code, calls)] with an int parameter passed on to calls and also
     used elsewhere declared long long, as the callees' parameters there;
@@ -6634,6 +6697,8 @@ def _forms(item):
               + wide_returns(code, calls) + float_returns(code, calls) + wide_tests(code, calls) + builtin_calls(code, calls)
               + wide_passes(code, calls) + short_args(code, calls) + pointer_params(code, calls) + u32_objects(code, calls)
               + u32_voids(code, calls)]
+    # an int parameter only passed on to virtual calls, as long long (fn_00dcc4fc)
+    forms += [(d, c, calls) for d, c in wide_virtual_params(decls, code)]
     for c, k in typed_results(code, calls) + all_typed_results(code, calls):
         forms += [(decls, x, k) for x in [c] + flips(c)[:4] + reorders(c)[:4]]
     unread = unread_results(code, calls)
