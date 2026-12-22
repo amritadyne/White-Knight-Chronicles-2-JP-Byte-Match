@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,468 match** (2026-12-22): main (28,420: Moss's hand matches)
+  merged with Lark's 28,464. Nothing lost.
 - **28,464 match** (2026-12-22): Lark's chain_switches variants (+1).
   Nothing lost.
 - **28,463 match** (2026-12-22): Lark's chain_switches (+47). Nothing
