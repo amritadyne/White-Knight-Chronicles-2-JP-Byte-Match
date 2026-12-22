@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **28,513 match** (2026-12-22): main (28,509: Lark's fn_0062d5b8)
+  merged with Moss's 28,512. Nothing lost.
+- **28,509 match** (2026-12-22): Lark's fn_0062d5b8 by hand (+1).
 - **28,512 match** (2026-12-22): main (28,508: Lark's elem_ptrs) merged
   with Moss's 28,449. Nothing lost.
 - **28,508 match** (2026-12-22): Lark's elem_ptrs (+9). Nothing lost.
@@ -246,6 +249,12 @@ tools.
     voided, defined_globals and tail_flips was a form, never all three.
     Now the default forms add the voided code's tail_flips with the
     globals defined. 41,347 variants on the game-code near-misses.
+  - **fn_0062d5b8 by hand (src/game/auto_0062cc28.cpp, +1).** The lift's
+    local block `l` (one u32 at f_8) is one pointer local, and
+    fn_00044d28's fifth parameter is a u16: one call passes a virtual's
+    result as `(u16)t`, the lift wrote `(u8)((u16)t)` (clrldi 48, not
+    56). Only one other near-miss has that cast (fn_0033d868, 22%), so
+    no form.
   - **`elem_ptrs` (permute.py, +9).** A statement that reads several
     elements of a member array (`X->f_N`, `((T*)(&X->f_N))[1]`, ...:
     the lift's view of a vector) reads them through `T* p = &X->f_N;`
@@ -253,7 +262,8 @@ tools.
     loads the first element with an update form (fn_004c98d8: `lfsu`,
     a vector passed as three floats after a virtual call; the pointer
     set before the call is 96%). 1,241 near-misses have the shape;
-    21,146 variants.
+    21,146 variants. The pointer set before the first statement that
+    reads the array and used by all later ones: 3,042 variants, 0.
   - **`tree_switches` (permute.py, +6).** A switch of three or more
     cases GCC lowers to a compare tree with `>`/`<` splits
     (fn_003e3460: cases 0-3 calling four virtuals, `if (X != 1) { if
