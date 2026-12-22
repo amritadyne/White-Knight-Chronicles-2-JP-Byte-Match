@@ -16,6 +16,58 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Briar (Havok, 2026-12-22, from 29,038):** real C++ for groups of
+  identical functions.
+  - **Reflection files (tools/hkrefl.py, src/hkrefl/, +69).** A file's
+    static initializer is `__static_initialization_and_destruction_0(int,
+    int)` made from global `const hkClass XClass(...)` and `const
+    hkTypeInfo XTypeInfo("X", finish, cleanup, getVtable())` objects. The
+    tool reads the arguments from the original and writes that source.
+    Two keys: **-fno-section-anchors** (each global gets its own TOC
+    slot, as in the original) and the number of inheritance levels of the
+    class getVtable() placement-news into a union. Shapes set `m_type`
+    in an intermediate class too (a dead store that still moves
+    registers). config/symbols.txt maps a name many files share as
+    `<address> <path>:<symbol>`.
+  - **Finish functions with two type constants (solved, +7).** hkpShape
+    { if (finishing) m_type = 0; } <- (level) <- hkpConvexShape { 17 } or
+    hkpSphereRepShape { 26 } <- own type; an hkpSingleShapeContainer
+    member belongs to a level of its own (src/game/hkt_shapefin*.cpp).
+  - **World callbacks (src/game/hkt_fire*.cpp, +43 of 480 bytes).** A
+    timer around each listener, then cleanupNullPointers. The cleanup
+    takes `hkArray<void*>&` through a reinterpret_cast: with the same
+    template instance GCC shares one variable for both sizes. Timer names
+    are string literals. `i < m_size` or `m_size > i` in
+    removeAtAndCopy decides the compare's operand order.
+  - tools/research: hkgroups.py (groups of identical unmatched
+    functions), tpl.py (one template, all copies, `@{a@|b@}` variants),
+    tv.py (every variant's distance), dl.sh (one-line disassembly),
+    fin_scan (unmatched finish/cleanup functions of the type infos).
+- **29,603 match** (2026-12-22, Fern): beam search over source forms
+  (`tools/beam.py`) with new forms (`tools/forms.py`), first pass over the
+  unmatched functions of up to 128 bytes. The positional fuzzy % hid that
+  most of the "under 40%" ones are one or two source forms away.
+  Compiler facts behind the forms:
+  - `addr_arrays`: `s->x[i]` is `addi (off & ~15); extsw; add; load (off & 15)`;
+    pointer arithmetic gives `add; clrldi` instead. An offset that is not a
+    multiple of 16 in the first part is a constant in the index
+    (`x[i - 1]`). `merged_arrays`: several arrays of one object must be in
+    one struct (alias sets decide the schedule, fn_000cfc70).
+  - `narrow_params`: `rldicr rN,rN,2,61` of an index is a u8/u16 parameter.
+  - `file_arrays`: `extsw; add; lwz BIG(r)` unsplit is a static array of the
+    same file (fn_0054bbec, fn_00827490).
+  - `typed_globals`: `g.x[i]` on a typed extern gives `add r9,idx,g`
+    (fn_00aa7544); `char_globals`: `extern char g[]; g + 1024` needs no
+    clrldi (fn_00127168).
+  - `volatile_counts`: a volatile count gives the dead re-read (fn_000c4990).
+  - `same_structs`, `direct_copies`: copies between two objects of one
+    struct type keep load/store order (fn_0096a99c).
+  - `lead_args`: `li r5,-1` before a call is a dead constant argument; a
+    callee that takes only floats may get the caller's a0 first (fn_00c2ca58).
+  - `signed_members`: `*s == 0 || *s == '-'` on `signed char` (fn_0001a280).
+  Not solved: fn_0006a300's group (float and int members, one move), fn_002aa88c,
+  fn_003faa20/fn_00396054 (`li r4,0; stb r4` in a duplicated tail),
+  fn_006accb4, fn_00049160, fn_00410d44.
 - **29,038 match** (2026-12-22): main (29,017: Moss's hkMemoryResource
   functions) merged with Lark's 29,034. Nothing lost. Lark's last push.
 - **29,034 match** (2026-12-22): main (29,013: Moss's Havok
