@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,722 match** (2026-12-22): Moss's vector `_Buy` with the copy ctor out of line (+3).
 - **28,719 match** (2026-12-22): Moss's vector `_Buy` (+2).
 - **28,717 match** (2026-12-22): Moss's Dinkumware `_Xran` throw functions (+10).
 - **28,707 match** (2026-12-22): Moss's Dinkumware logic_error destructors (+6).
@@ -947,14 +948,15 @@ tools.
       with the string copy ctor inline (`_Tidy(); assign(r, 0, npos)`),
       `_Tidy` declared `throw()` (without it GCC adds a terminate
       filter), and `out_of_range : logic_error` (with logic_error alone
-      the final vptr store is lost). `vector<T>::_Buy` for two 4-byte
-      types (0xc32468, 0xc343dc, +2) with `_Xlen` inlined; instantiate
+      the final vptr store is lost). `vector<T>::_Buy` (+5: 0xc32468,
+      0xc343dc with the string copy ctor inline; 0xc2fc18, 0xc308b8,
+      0xc2fd68 with it out of line, the last for a 28-byte T and
+      allocation kind 4) with `_Xlen` inlined; instantiate
       only `_Buy` (`template bool ivector<int>::_Buy(unsigned int);`),
-      since instantiating the class emits the inline members too. **Lead:** 5 more unmatched callers
-      of 0x10565f4 in that unit (0xc2fc18, 0xc2fd68, 0xc308b8 at 336-344
-      bytes: vector `_Buy` like 0xc32468 but with an out-of-line copy
-      ctor 0xc2fbd0) and 17 in
-      0x3deb84-0x3e21b4 (388-480 bytes, Lark's range).
+      since instantiating the class emits the inline members too.
+      **Lead:** 17 more unmatched callers of 0x10565f4 at
+      0x3deb84-0x3e21b4 (388-480 bytes, Lark's range): likely the same
+      `_Buy`/`_Xran` shapes, see src/game/CLogicStoneManager_CMyMQEx_3_*.cpp.
       **Lead:** the other callers of fn_01057194 (vehicle instance
       0xf49d58/0xf4a618, vehicle manager 0xf54d0c, wheel collide
       0xf59c88-0xf5a008, 0xfcdf68, 0xfdf988, 0xfe29ec) and

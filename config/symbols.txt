@@ -154,3 +154,6 @@
 00bd782c ._ZNSt11logic_errorD1Ev
 00c32468 ._ZN7ivectorIiE4_BuyEj
 00c343dc ._ZN7ivectorIjE4_BuyEj
+00c2fc18 ._ZN7ivectorIiLi2EE4_BuyEj
+00c308b8 ._ZN7ivectorIjLi2EE4_BuyEj
+00c2fd68 ._ZN7ivectorI5rec28Li4EE4_BuyEj

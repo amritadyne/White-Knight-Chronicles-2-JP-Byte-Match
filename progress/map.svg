@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.042% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,719 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.048% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,722 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -12702,10 +12702,9 @@
 <rect x="689.76" y="496.03" width="8.67" height="13.55" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="689.76" y="499.63" width="8.67" height="9.96" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CLogicStoneManager_CMyMQEx_3: 8.74% matched, 8.74% fuzzy, 44,880 bytes</title>
+<g><title>CLogicStoneManager_CMyMQEx_3: 11.01% matched, 11.01% fuzzy, 44,880 bytes</title>
 <rect x="658.80" y="509.59" width="39.64" height="30.41" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="658.80" y="537.34" width="39.64" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="658.80" y="537.34" width="39.64" height="2.66" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="658.80" y="536.65" width="39.64" height="3.35" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>C_mmp_LogicStonePos_2: 100.00% matched, 100.00% fuzzy, 676 bytes</title>
 <rect x="698.44" y="482.52" width="4.00" height="4.54" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
