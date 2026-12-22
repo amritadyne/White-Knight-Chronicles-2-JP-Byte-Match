@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **29,005 match** (2026-12-22): Moss's branch (28,985) merged with
+  main (28,961, Lark's merge). Nothing lost.
 - **28,985 match** (2026-12-22): four ctor pairs (+8):
   - hkpGunProjectile(gun, body) 0xf3f8e4/0xf3f948: an
     hkpContactListener at 8, five extra primary virtuals, and
@@ -111,6 +113,21 @@ tools.
   - the hkpBallGun ctor 0xf3ba18/0xf3bc78 (50%): the inline
     hkThreadMemory free-list pop and hkQueue::setCapacity are written
     (build/try/hc/bg_d2.cpp), and only register choice differs.
+- **28,961 match** (2026-12-22): main (28,941: Moss's Havok gun
+  constructors) merged with Lark's 28,921. Nothing lost.
+- **28,921 match** (2026-12-22): main (28,901: Moss's Havok finish
+  functions and D2 destructors) merged with Lark's 28,899, counted_below
+  (+2) and the newer forms on the Havok near-misses below 60% (+3).
+  Nothing lost.
+- **28,899 match** (2026-12-22): main (28,884: Moss's Havok finish
+  functions and destructors) merged with Lark's 28,811 (job 2, see the
+  lark-2 entry). Nothing lost.
+- **28,811 match** (2026-12-22): main (28,796: Moss's bitset methods,
+  me* resource and Havok collector twins) merged with Lark's 28,785,
+  counted_records (+1) and Lark's newer forms run on the 133 Havok
+  near-misses at 60%+ (+2). Nothing lost.
+- **28,785 match** (2026-12-22): Lark's counted_loops (+5) and
+  field_globals/field_nested (+7). Nothing lost.
 - **28,939 match** (2026-12-22): hkpGravityGun(flag) C2/C1
   0xf3cafc/0xf3cb74 (`: hkpFirstPersonGun(f) { if (f.m_finishing)
   m_type = 3; }`, plus a default-built hkArray member) and the
@@ -594,6 +611,67 @@ tools.
   again; a cloud session starts without one, so restrict its permute
   with `WKC2_PERM_ADDRS`.
 
+<!-- lark-2 -->
+- Cloud session "Lark", 2026-12-22, job 2 (Warden: more field_members
+  shapes, counted loops, fall-through switches, the newer forms on
+  Havok). From main at 28,773. Every form measured with a restricted run
+  (`WKC2_PERM_ONLY`, `WKC2_PERM_ADDRS`), nothing lost at any step.
+  Helpers kept in tools/research/: `try_form.py` (compile a form's
+  variants on a few addresses before adding it to permute.py),
+  `find_shape.py` (near-misses whose lifted code matches a regex),
+  `unpruned.sh` (the unpruned check permute.py and deltas.py read) and
+  `lost.sh` (lost and new between two check logs).
+  - **`counted_loops` (permute.py, +5).** The lift writes a counted loop
+    over records as a guarded do/while: counter `vI = vI + 1`, pointer
+    `vP = (u32)((char*)vP + S)`, the bound re-read at the end of the
+    body. The original's source is `u32 p = a0->f_4; for (i = 0; i <
+    n; i++) { f((void*)p); p += 32; }` (fn_00993dc8). The form writes the
+    `for`, guard kept or dropped, and lets the pointer take the place of
+    the local it is copied from (that copy is what cost the match: an
+    extra `mr`).
+  - **`counted_variants` (ONLY name; +1, and fn_0041831c, fn_0043f19c
+    by the same forms).** Variants of counted_loops: the loop test's operands swapped; the
+    counter declared `u32` when the test is unsigned (fn_0041831c); the
+    FIELD accesses on the stepped pointer read through a cast to a
+    record struct of the step's size, `((R16*)p)->c` (fn_0043f19c: with
+    FIELD, GCC folds the offset into the pointer, `addi r31,r29,8`).
+  - **`field_globals`, `field_nested` (+7 together).** An `extern char
+    g[]` read through `FIELD(T, g, K)` given a struct type (extern and
+    defined variants); `FIELD(T, FIELD(u32, B, K1), K2)` read as
+    `FIELD(S*, B, K1)->f_K2`.
+  - **Newer forms on Havok (+2):** void_flips, member_stores,
+    min_arity, chain_switches, tree_switches, elem_ptrs, field_members,
+    field_member_locals, field_member_words, counted_loops,
+    counted_variants (then still called counted_records, which also ran
+    the older counted_records form), field_globals, join_tails, wide_ptr_args and
+    field_indexes on the 133 Havok near-misses at 60%+ of
+    check_unpruned.log: 1,334 new variants (713 more tried before), 2
+    matches; the same on the 1,924 below 60%: 49,360 variants, 3.
+  - **`counted_below` (+2):** a loop the lift tests `n != i` written
+    `(u32)i < (u32)n` with a u32 counter (fn_00964100); 280 variants
+    on all 13,865 near-misses.
+  - **Dead ends.** FIELD on struct-typed parameters (220 near-misses)
+    is mostly bitfield reads (`FIELD(BF8, a0, K).bN`): Moss's topic.
+    fn_008d9ebc: `long long` a3/a4 removes the extsw (86% -> the
+    argument setup per branch is all that is left); a switch gives 23%.
+    fn_0099437c (counted loop with an `if` in the body, 25%): the
+    original sets up the call's arguments before the `if`; for/do-while,
+    record casts, `+= (x < 0)`, a copy at the top of the body all stay
+    at 25-44%. fn_00487e30 (record loop, bound read once): record cast
+    and `v13 != v1` give 80.5%; the original moves the register restores
+    above the final `stb`; return types don't help. deltas group 7
+    (48 functions, 18 of 36 bytes, fn_00570e24): `return (s8)
+    p->f_0[a1 * 204 + a2 + 3152 + 16]` where the original adds the
+    sign-extended int index to the pointer and keeps 16 in the `lbz`;
+    array members, 2-D arrays, char* f_0 and FIELD all fold the 16
+    (22-44%).
+  - **Next leads:** the 82 counted-loop near-misses that still miss
+    (`python3 tools/research/find_shape.py` with the step regex above);
+    loops whose bound is read once (`i != n`, fn_00487e30) and loops
+    with an `if` in the body (fn_0099437c); the remaining Havok
+    near-misses below 60% with the forms listed; deltas.py groups 1
+    (182 near-misses, ours has an extra `mr`) and 2 (120, ours lacks an
+    `addi`; its example fn_00654e84 is a bitfield rotate).
 <!-- lark-1 -->
 - Cloud session "Lark", 2026-12-21, first job (Warden: game code below
   0xbd0000; the fn_005c6e08 group, the same-length survey, hand leads).
