@@ -5147,6 +5147,9 @@ def bitfield_clears(decls, code):
 BF_INSERT = re.compile(r'^(\s+)(.+?) = \(u32\)\((.+) \| \(u32\)\(\(\(u32\)\((.+)\) << (\d+)\) & (0x[0-9a-f]+)\)\);$')
 
 
+BF_CONST = re.compile(r'^(\s+)(.+?) = \(u32\)\(\(u32\)\((.+)\) ([|&]) (0x[0-9a-f]+)\);$')
+
+
 def bitfield_inserts(decls, code):
     """[(decls, code)]: the lift's insert of a value into bits of a word
     (x = clear(x) | ((v << S) & M), M contiguous from bit S) written as a
@@ -5169,6 +5172,25 @@ def bitfield_inserts(decls, code):
             continue
         k = 32 - sh - w
         spots.append((i, f'{m.group(1)}(({tag}_{k}_{w}*)&({lhs}))->b = {v};', (k, w)))
+    # Constant bits set or cleared: x | M as the field of M set to all
+    # ones, x & ~M as it set to 0 (fn_005ac690: the or through a bit field
+    # gives lwz where the lift's gives lwzu).
+    for i, l in enumerate(lines):
+        m = BF_CONST.match(l)
+        if not m or m.group(3) != m.group(2):
+            continue
+        c = int(m.group(5), 16)
+        mask = c if m.group(4) == '|' else ~c & 0xffffffff
+        if not mask or mask == 0xffffffff:
+            continue
+        sh = (mask & -mask).bit_length() - 1
+        w = (mask >> sh).bit_length()
+        if mask >> sh != (1 << w) - 1:
+            continue
+        k = 32 - sh - w
+        val = (1 << w) - 1 if m.group(4) == '|' else 0
+        spots.append((i, f'{m.group(1)}(({tag}_{k}_{w}*)&({m.group(2)}))->b = {val};', (k, w)))
+    spots.sort()
     if not spots:
         return []
     def make(chosen):

@@ -222,6 +222,20 @@ tools.
     `x = clear(x) | ((v << S) & M)` as a bit field store `((bf*)&x)->b = v`
     (fn_0013cd14). Careful: permute.py already has a `member_arrays(code)`
     (records in member arrays); a second def of that name shadows it.
+    bitfield_inserts also writes `x | M` / `x & ~M` (M contiguous) as the
+    field set to all ones / 0: +1 on 77 more (fn_0043f394; fn_005ac690's
+    lwzu goes, 88%, its prologue order stays).
+  - Havok-range delta group "lacks lwz, stw" (30, e.g. fn_00e4df30,
+    fn_00e4df4c): two vtable stores at 0 through r3 (no clrldi) and one at
+    8. fn_00e4df4c is multiple inheritance, `struct X : R, B` with R's
+    inline constructor setting `ref = 1` (that keeps R's vtable store) and
+    the store at 8 X's secondary vtable (`&vt + 32`: R needs 5 virtuals
+    for the offset): 70%, only the order of X's vtable store and `c = a`
+    left (init list, c in B: no better). fn_00e4df30 (`f_8` another
+    global): R with `R() { f_8 = g; }` or a member with a vtable gives
+    57%, registers only (r7 for r11).
+  - Dead end: unsigned_args for `void*` parameters too (u32 instead):
+    14,561 variants on 2,597 near-misses, 0 match. Not kept.
   - Not solved: the 32-byte two-vtable constructors with no member
     stores (16 functions, delta group "lacks lwz, rldicl, stw", e.g.
     fn_00f45ac0: the first vtable through the clrldi copy). An empty inline
