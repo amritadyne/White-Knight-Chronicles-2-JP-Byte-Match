@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,521 match** (2026-12-22): Moss's finish constructor by hand (+1).
 - **28,520 match** (2026-12-22): Moss's hkclsgen.py (Havok reflection
   static initializers, +2) and permute.wide_virtual_params (+1); lift.py
   types struct thread-locals used by timers. Nothing lost.
@@ -674,6 +675,12 @@ tools.
       one symbol or a string literal for both names, extern order: no
       change), but three orders over all 102 gave no new match, so the
       tool tries one.
+    - **Finish constructor by hand (fn_00d9576c, +1).** hkpFastMeshShape's
+      hkFinishLoadedObjectFlag constructor: the original zero-extends
+      `this` on entry and passes the flag on unextended, so `this` is a
+      u32 and the flag a struct `{ int m_finishing; }` passed by value
+      (to the base constructor too). The same rewrite on the 10 other
+      Havok near-misses with that entry and an int a1 matched none.
     - **Virtual-call wide parameters (permute.wide_virtual_params, +1).**
       An int parameter only passed on to virtual calls becomes long long
       there and in the virtual's declaration (fn_00f3f360; fn_00dcc4fc
