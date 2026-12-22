@@ -37,7 +37,7 @@ UPDATE = {33, 35, 41, 43, 49, 51, 37, 39, 45, 53, 55}   # lwzu lbzu lhzu lhau lf
 INDEXED = {23: 32, 87: 34, 279: 40, 343: 42, 535: 48, 599: 50, 151: 36, 215: 38, 407: 44, 663: 52, 727: 54}
 STORES = {36: 'u32', 38: 'u8', 44: 'u16', 52: 'float', 54: 'double', 62: 'u64'}
 CTYPES = {'ptr': 'void*', 'addr': 'void*', 'gaddr': 'void*', 'u32': 'u32', 'u8': 'u8', 'u16': 'u16',
-          's16': 's16', 'u64': 'u64', 'int': 'int', 'float': 'float', 'double': 'double', 'vec': 'vector float'}
+          's16': 's16', 'u64': 'u64', 's64': 'long long', 'int': 'int', 'float': 'float', 'double': 'double', 'vec': 'vector float'}
 BLR, NOP, TOC_RESTORE = 0x4E800020, 0x60000000, 0xE8410028
 MAX_WORDS = 384
 
@@ -542,6 +542,7 @@ RETURNS = None      # target -> whether the callee returns an integer (set by ar
 class Lifter:
     def __init__(self, address, words, arity, preset=None, layouts=None, poly=None):
         self.address, self.words, self.arity = address, words, arity
+        self.visited = set()                               # blocks lifted (run checks that none was lost)
         self.stackvals = {}               # outgoing stack arguments: frame offset -> value
         self.preset = preset or {}
         self.layouts = layouts or {}      # access path -> {offset: type} (second pass)
@@ -1017,6 +1018,8 @@ class Lifter:
         self.region(0, None)
         if not self.ended:
             raise Fail('falls off the end')
+        if not self.switches and self.reach_all(0) - self.visited - set(range(n, n + 2)):
+            raise Fail('blocks lost')
         return self
 
     def return_path(self, b):
@@ -1350,6 +1353,7 @@ class Lifter:
 
     def run_block(self, b):
         """Execute block b up to its terminator; return (kind, data)."""
+        self.visited.add(b)
         end = self.block_end(b)
         self.block_loads = set()                  # registers whose last write in the block is a load
         self.block_addrs = set()                  # ... a member address (addi), after the block's last call
@@ -1800,7 +1804,6 @@ class Lifter:
                 block_last = self.block_end(b) - 1
                 if data == header and block_last == self.loops[header]:
                     self.latch_cond = 'always'         # the unconditional latch: end of the body
-                    self.stmts += self.loop_updates()
                     self.ended = True
                     return
                 self.stmts += self.loop_updates()
@@ -1884,6 +1887,10 @@ class Lifter:
             if self.ended:
                 return
             b = join
+        if b is not None and b != stop and b >= len(self.words) and self.stmts and isinstance(self.stmts[-1], dict) \
+                and self.stmts[-1].get('target') is not None:
+            self.noreturn.add(self.stmts[-1]['target'])   # the function ends in a call: it never returns (fn_00bc2cb4)
+            self.ended = True
 
     def step(self, w, i):
         self.cur = i
@@ -1904,14 +1911,22 @@ class Lifter:
                 self.cr[crf] = (v, str(w & 0xFFFF), 'pointer' if l64 else 'unsigned')
             else:
                 self.cr[crf] = (v, str(d), 'pointer' if l64 else 'signed')
-            if l64:
+            if l64 and d != 0 and v.origin is None and any(v is a for a in self.args.values()) \
+                    and v.ctype not in ('ptr', 'addr'):
+                v.ctype = 's64'               # an enum or a long long parameter (fn_0038f5d8)
+            elif l64 and v.ctype not in ('u64', 's64'):
                 self.pointer(v)               # a 64-bit compare is a pointer test
             return
         if op == 31 and ((w >> 1) & 0x3FF) in (0, 32):               # cmp / cmpl
             l64 = (w >> 21) & 1
             crf = (w >> 23) & 7
             kind = 'pointer' if l64 else ('signed' if ((w >> 1) & 0x3FF) == 0 else 'unsigned')
-            self.cr[crf] = (self.reg(ra), self.reg(rb), kind)
+            va, vb = self.reg(ra), self.reg(rb)
+            if l64:                                                  # a parameter compared with a 64-bit value
+                for x, y in ((va, vb), (vb, va)):
+                    if x.ctype in ('u64', 's64') and y.ctype == 'int' and any(y is a for a in self.args.values()):
+                        y.ctype = x.ctype
+            self.cr[crf] = (va, vb, kind)
             self.compared |= {ra, rb}
             return
         if op == 15 and ra != 0:                                     # addis rD,rA,imm
@@ -3227,6 +3242,10 @@ class Lifter:
             elif isinstance(getattr(x, 'text', None), str):
                 texts.append(x.text)                # a call's argument: a read
         walk(self.stmts, set())
+        for r in self.returns:                      # the returned values are reads too (fn_000d65f8)
+            v = r['value'] if valued else r['vvalue'] if vvalued else r['fvalue'] if fvalued else None
+            if v is not None:
+                texts.append(f'return {v.text};')
         named = set()
         infos = list(self.calls.values()) + seen_calls
         if any(not info['used'] and re.search(rf'\b{info["temp"]}\b', t)
@@ -3276,6 +3295,9 @@ class Lifter:
                 if 'void*' in tys and all(t == 'void*' or t == 'int' and re.fullmatch(r'-?\d+', a[i].text)
                                           for t, a in zip(tys, calls)):
                     pointer_params.setdefault(target, set()).add(i)
+        if 'BDNZ' in repr(self.stmts):
+            raise Fail('bdnz that is not a latch')
+
         def lines(stmts, indent):
             out = []
             pad = '    ' * indent
@@ -3726,7 +3748,434 @@ def vtable_loads(words):
     return out
 
 
+def _unpeel(words, blocks, order, succs):
+    """GCC copies a loop's first test in front of the loop and enters it
+    behind the test, at the step and its bdnz (fn_0001416c). Where the block
+    in front of the loop ends with the instructions and the branch of the
+    block the bdnz leads to, let it go there instead."""
+    def way(b):                                       # where an edge leads: a plain return is one place
+        body, term = blocks[b]
+        return 'ret' if term[0] == 'ret' and len(body) == 1 else b
+
+    def branch(b):                                    # {(condition, taken?): where}
+        t = blocks[b][1]
+        if t[0] not in ('cond', 'condret') or (t[1] >> 21) & 0x14 != 4:
+            return None
+        sense = (t[1] >> 24) & 1
+        yes, no = (way(t[2]), way(t[3])) if t[0] == 'cond' else ('ret', way(t[2]))
+        return (t[1] >> 16) & 31, *((yes, no) if sense else (no, yes))
+
+    def same(p, mine, sig):
+        if mine is None or mine[0] != sig[0]:
+            return False
+        for x, y in zip(mine[1:], sig[1:]):
+            if x == y:
+                continue
+            # In front of the loop the counter is still 0: li r3,0 again,
+            # then on where the loop's own way out leads (fn_002810e0).
+            if x == 'ret' or blocks[x][1] != ['goto', y] or not blocks[x][0] \
+                    or any(words[i] >> 26 != 14 or (words[i] >> 16) & 31 or words[i] not in [words[j] for j in blocks[p][0]]
+                           for i in blocks[x][0]):
+                return False
+        return True
+
+    for h in order:                                   # h: the step, with the bdnz to b
+        body, term = blocks[h]
+        if term[0] != 'cond' or (term[1] >> 21) & 0x16 != 0x10:
+            continue
+        b = term[2]
+        sig = branch(b)
+        if b == h or sig is None or h not in succs(b) or not blocks[b][0]:
+            continue
+        for p in order:
+            if p in (b, h) or h not in succs(p) or not same(p, branch(p), sig):
+                continue
+            mine, want = blocks[p][0], [words[i] for i in blocks[b][0]]
+            moved, stay, k, give = [], [], len(want) - 1, None
+            for i in reversed(mine):
+                if k >= 0 and (words[i] == want[k] or sig[0] & 3 == 2 and _swapped_compare(words[i]) == want[k]):
+                    moved.append(i)
+                    k -= 1
+                elif k == 0 and words[i] >> 26 in (32, 34, 40, 42) and words[i] & 0xFFE0FFFF == want[0] & 0xFFE0FFFF \
+                        and (words[i] >> 16) & 31 and (want[0] >> 16) & 31:
+                    # The copy reads through another address register: hand
+                    # its value to the loop's (fn_004b1350).
+                    moved.append(i)
+                    give = ((words[i] >> 16) & 31, (want[0] >> 16) & 31)
+                    k -= 1
+                elif k >= 0:
+                    stay.append(i)
+                    x = words[i]
+                    if x >> 26 in (18, 36, 38, 40, 42, 44, 45, 47, 52, 54, 62) or x >> 26 == 31 and not _simple31(x):
+                        break
+                else:
+                    stay.append(i)
+            if k >= 0:
+                continue
+            ok = True
+            for m in moved:                           # each moved behind the later ones that stay
+                for i in stay:
+                    if i > m:
+                        a, c = _use(words[m]), _use(words[i])
+                        if a is None or c is None or a[1] in c[0] or c[1] is not None and (c[1] in a[0] or c[1] == a[1]):
+                            ok = False
+            if ok:
+                blocks[p][0] = sorted(stay)
+                if give is not None:                  # mr
+                    words.append(0x7C000378 | give[0] << 21 | give[1] << 16 | give[0] << 11)
+                    blocks[p][0].append(len(words) - 1)
+                blocks[p][1] = ['goto', b]
+
+
+def _use(x):
+    if x >> 26 == 31 and (x >> 1) & 0x3FF == 467:        # mtctr, mtlr
+        return [(x >> 21) & 31], None
+    return register_use(x)
+
+
+def _swapped_compare(x):
+    if x >> 26 == 31 and (x >> 1) & 0x3FF in (0, 32):
+        return x & 0xFFE007FF | (x >> 11 & 31) << 16 | (x >> 16 & 31) << 11
+    return None
+
+
+def _simple31(x):
+    """An op-31 word without a memory access."""
+    xo = (x >> 1) & 0x3FF
+    return xo in (0, 32, 28, 40, 104, 124, 235, 266, 316, 339, 444, 467, 824, 826, 922, 954, 986, 24, 536, 792)
+
+
+def relayout(words):
+    """words with the basic blocks reordered so that every loop is one run
+    of blocks, its header first and its one latch last, an if's parts come
+    before their join, and code that leaves a loop on its way to the exit
+    (if (x) { ...; break; }) stands inside it. GCC's block reordering moves
+    such parts behind the function's return, and duplicates a counted loop's
+    bdnz at the end of each path; the source has neither. None if nothing
+    changes or the shape is not handled (jump tables, irreducible loops)."""
+    n, given = len(words), words
+    words = list(words)
+    if n > 4000:
+        return None
+    # The blocks: {start: (body words' range, terminator, successors)}.
+    starts = {0}
+    for i, x in enumerate(words):
+        op = x >> 26
+        if op == 16:
+            if x & 3:
+                return None
+            t = i + (s16(x & 0xFFFC) >> 2)
+            if not 0 <= t < n or i + 1 >= n:
+                return None
+            starts |= {t, i + 1}
+        elif op == 18 and not x & 1:
+            if x & 2:
+                return None
+            t = i + (branch_target(0, x) >> 2)
+            if 0 <= t < n:
+                starts.add(t)
+            starts.add(i + 1)
+        elif op == 19 and (x >> 1) & 0x3FF in (16, 528) and x != 0x4E800421:
+            if (x >> 1) & 0x3FF == 528 or x & 1:
+                return None
+            starts.add(i + 1)
+    order = sorted(s for s in starts if s < n)
+    blocks = {}
+    for k, b in enumerate(order):
+        end = order[k + 1] if k + 1 < len(order) else n
+        x = words[end - 1]
+        op = x >> 26
+        body = list(range(b, end))
+        if op == 16:
+            term = ['cond', x, end - 1 + (s16(x & 0xFFFC) >> 2), end]
+            body.pop()
+        elif op == 18 and not x & 1:
+            t = end - 1 + (branch_target(0, x) >> 2)
+            term = ['goto', t] if 0 <= t < n else ['tail']
+            if term[0] == 'goto':
+                body.pop()
+        elif x == BLR:
+            term = ['ret']
+        elif op == 19 and (x >> 1) & 0x3FF == 16:
+            if end >= n:
+                return None
+            term = ['condret', x, end]
+            body.pop()
+        else:
+            if end >= n:
+                return None
+            term = ['goto', end]
+        blocks[b] = [body, term]
+
+    def succs(b):
+        t = blocks[b][1]
+        return t[2:] if t[0] == 'cond' else [t[1]] if t[0] == 'goto' else [t[2]] if t[0] == 'condret' else []
+
+    def retarget(b, old, new):
+        t = blocks[b][1]
+        for k in range(2 if t[0] in ('cond', 'condret') else 1, len(t)):
+            if t[k] == old:
+                t[k] = new
+
+    for b in order:                                   # through blocks that only branch on
+        for s in set(succs(b)):
+            t, k = s, 0
+            while not blocks[t][0] and blocks[t][1][0] == 'goto' and k < 8:
+                t, k = blocks[t][1][1], k + 1
+            if t != s:
+                retarget(b, s, t)
+
+    def closure(roots, stop=()):
+        seen, work = set(), [r for r in roots if r not in stop]
+        while work:
+            b = work.pop()
+            if b in seen:
+                continue
+            seen.add(b)
+            work += [s for s in succs(b) if s not in seen and s not in stop]
+        return seen
+    _unpeel(words, blocks, order, succs)
+    live = closure([0])
+    for b in live:                                    # a tail call or return shares its block's words
+        if blocks[b][1][0] == 'cond' and blocks[b][1][2] == blocks[b][1][3]:
+            return None
+    dead = [b for b in order if b not in live and blocks[b][0]]
+    # Dominators.
+    post, seen = [], set()
+    work = [(0, iter(succs(0)))]
+    seen.add(0)
+    while work:
+        b, it = work[-1]
+        for s in it:
+            if s not in seen:
+                seen.add(s)
+                work.append((s, iter(succs(s))))
+                break
+        else:
+            post.append(b)
+            work.pop()
+    rpo = post[::-1]
+    preds = {b: [] for b in live}
+    for b in live:
+        for s in succs(b):
+            preds[s].append(b)
+    dom = {b: set(live) for b in live}
+    dom[0] = {0}
+    changed = True
+    while changed:
+        changed = False
+        for b in rpo[1:]:
+            new = set.intersection(*(dom[p] for p in preds[b])) | {b}
+            if new != dom[b]:
+                dom[b], changed = new, True
+    place = {b: k for k, b in enumerate(rpo)}
+    loops = {}
+    for b in rpo:
+        for s in succs(b):
+            if s in dom[b]:
+                body, work = loops.setdefault(s, {s}), [b]
+                while work:
+                    x = work.pop()
+                    if x not in body:
+                        body.add(x)
+                        work += preds[x]
+            elif place[s] <= place[b]:
+                return None                           # irreducible
+    if 0 in loops:
+        return None
+    extra = [n + 1]                                   # ids of new blocks
+
+    def fresh(body, term):
+        blocks[extra[0]] = [body, term]
+        extra[0] += 1
+        return extra[0] - 1
+
+    key = {b: b for b in blocks}                      # the original place, for ties
+    shape = {}                                        # header: (nodes, latch, exit)
+    for h in sorted(loops, key=lambda h: len(loops[h])):
+        body = set(loops[h])
+        for h2, (nodes2, _, e2) in shape.items():
+            if h2 in body:
+                body |= nodes2
+                if e2 is not None and blocks[e2][1][1] in body:
+                    body.add(e2)
+        back = [b for b in body if h in succs(b)]
+        counted = [b for b in back if blocks[b][1][0] == 'cond' and (blocks[b][1][1] >> 21) & 0x16 == 0x10]
+        outs = {s for b in body for s in succs(b) if s not in body}
+        exit_ = None
+        if counted:
+            if len(counted) != len(back) or len({blocks[b][1][3] for b in counted}) != 1:
+                return None
+            exit_ = blocks[counted[0]][1][3]
+            if exit_ in body:
+                return None
+        # What only the loop reaches, before the exit, belongs into it.
+
+        def absorbed(e):
+            got = set()
+            after = closure([e], ()) if e is not None else set()
+            for c in outs - {e}:
+                part = closure([c], (e,)) - body
+                if part & after or any(h not in dom.get(b, ()) for b in part):
+                    continue
+                if any(b in part and p not in body and p not in part for p in blocks if p in live or p > n for b in succs(p)):
+                    continue
+                if any(s in body for b in part for s in succs(b)):
+                    continue
+                got |= part
+            return got
+        if exit_ is None and outs:
+            single = [b for b in back if blocks[b][1][0] == 'cond']
+            latch_out = {s for b in single for s in succs(b) if s != h}
+
+            def ends_only(c):                         # a way out that only returns, no loops
+                part = closure([c])
+                return not part & set(shape) and not part & set(loops) and len(part) <= 6
+            exit_ = max(outs, key=lambda e: (len(outs & (absorbed(e) | {c for c in outs - {e} if ends_only(c)})),
+                                             not ends_only(e), e in latch_out, e))
+        body |= absorbed(exit_)
+        inner = set()
+        for h2, (nodes2, _, _) in shape.items():
+            if h2 != h and h2 in body:
+                inner |= nodes2
+                body |= nodes2
+        ends = [b for b in back if b not in inner and all(s == h or s not in body for s in succs(b))]
+        if len(back) == 1 and ends:
+            latch = back[0]
+        elif counted:
+            latch = fresh([], ['cond', blocks[counted[0]][1][1], h, exit_])
+            for b in counted:
+                blocks[b][1] = ['goto', latch]
+        else:
+            latch = fresh([], ['goto', h])
+            for b in back:
+                retarget(b, h, latch)
+        key[latch] = key.get(latch, max(body))
+        body.add(latch)
+        if exit_ is not None:                         # one block right behind the loop
+            out = fresh([], ['goto', exit_])
+            key[out] = latch
+            for b in body:
+                retarget(b, exit_, out)
+            exit_ = out
+        shape[h] = (body, latch, exit_)
+        for h2, (nodes2, l2, e2) in shape.items():    # an enclosing loop owns the inner one's exit block
+            if h2 != h and h2 in body and e2 is not None:
+                body.add(e2)
+
+    out, state = [], set()
+
+    def arrange(nodes, first, last):
+        """nodes in order: topological, by original place among the ready."""
+        tops = [h for h in shape if h in nodes and h != first]
+        owner = {}
+        for h in sorted(tops, key=lambda h: -len(shape[h][0])):
+            if h in owner:
+                continue
+            for b in shape[h][0] | ({shape[h][2]} if shape[h][2] is not None else set()):
+                owner.setdefault(b, h)
+        own = lambda b: owner.get(b, b)
+        items = {own(b) for b in nodes}
+        inside = {}
+        for b in nodes:
+            inside.setdefault(own(b), []).append(b)
+        need = {i: set() for i in items}
+        for b in nodes:
+            for s in succs(b):
+                if s in nodes and own(s) != own(b) and s != first:
+                    need[own(s)].add(own(b))
+        ready = []
+        left = set(items)
+        while left:
+            free = [i for i in left if not need[i] & left and (i != own(last) or len(left) == 1)] if last is not None \
+                else [i for i in left if not need[i] & left]
+            if not free:
+                raise Fail('layout')
+            i = first if first in free else min(free, key=lambda i: key.get(i, i))
+            left.discard(i)
+            if i in shape and i != first:
+                nodes2, latch2, exit2 = shape[i]
+                arrange(nodes2, i, latch2)
+                if exit2 is not None:
+                    out.append(exit2)
+            else:
+                out.append(i)
+    try:
+        every = set(live)
+        for nodes, latch, e in shape.values():
+            every |= nodes | ({e} if e is not None else set())
+        arrange(every, 0, None)
+    except (Fail, RecursionError):
+        return None
+    if len(out) != len(set(out)) or set(out) != every:
+        return None
+    # The code: each block, then the branches its terminator needs here.
+    code, begins = [], {}
+    seq = out + dead
+    for k, b in enumerate(seq):
+        begins[b] = len(code)
+        after = seq[k + 1] if k + 1 < len(seq) else None
+        body, term = blocks[b]
+        code += [('w', i) for i in body]
+        if term[0] == 'goto':
+            if term[1] != after:
+                code.append(('b', term[1]))
+        elif term[0] == 'cond':
+            _, x, t, f = term
+            if f == after:
+                code.append(('c', x, t))
+            elif t == after and (x >> 21) & 0x14 == 4:
+                code.append(('c', x ^ (8 << 21), f))
+            else:
+                code += [('c', x, t), ('b', f)]
+        elif term[0] == 'condret':
+            code.append(('r', term[1]))
+            if term[2] != after:
+                code.append(('b', term[2]))
+    new = []
+    for i, c in enumerate(code):
+        if c[0] == 'w':
+            x = words[c[1]]
+            if x >> 26 == 18:                          # bl, or a tail call: the same target from here
+                x = x & 0xFC000003 | (branch_target(0, x) + 4 * (c[1] - i)) & 0x3FFFFFC
+        elif c[0] == 'r':
+            x = c[1]
+        elif c[0] == 'b':
+            x = 0x48000000 | 4 * (begins[c[1]] - i) & 0x3FFFFFC
+        else:
+            x = c[1] & 0xFFFF0003 | 4 * (begins[c[2]] - i) & 0xFFFC
+        new.append(x)
+    return tuple(new) if new != list(given) else None
+
+
+LAYOUT_FAILS = ('branch out of a loop body', 'jump into a loop body', 'return path loops back', 'bdnz that',
+                'if without a join', 'falls off the end', 'too much duplicated', 'counted while loop',
+                'counted loop body never', 'BO ', 'bdz outside', 'blocks lost')
+
+
 def _lift_any(address, words, arity):
+    """Lift; if the block layout stopped it, lift again with the blocks in
+    source order (relayout)."""
+    global WHY
+    why, probe = WHY, Counter()
+    WHY = probe
+    try:
+        r = _lift_shapes(address, words, arity)
+        if r is None and any(k.startswith(LAYOUT_FAILS) for k in probe):
+            new = relayout(words)
+            if new is not None:
+                WHY = Counter()
+                r = _lift_shapes(address, new, arity)
+                if WHY:
+                    probe = Counter({f'{k} (relaid)': c for k, c in WHY.items()})
+    finally:
+        WHY = why
+    if why is not None and r is None:
+        why.update(probe)
+    return r
+
+
+def _lift_shapes(address, words, arity):
     """Lift; a function failing on a jump into a loop body is lifted again
     with those loops rotated (rotated_loops)."""
     global WHY
