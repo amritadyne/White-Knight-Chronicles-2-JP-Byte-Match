@@ -25,6 +25,18 @@ tools.
 
 ## Current state
 
+- **29,015 match** (2026-12-22): two hkMemoryResource methods (+2):
+  - addExternalLink 0xd12b70: `ExternalLink& l =
+    m_references.expandOne();` (expandOne calls the inline
+    `_reserveMore` stub 0xc86620), two strDups, then `l.m_8 = true;
+    l.m_9 = true;`;
+  - the container's remove-child 0xd12930 (`indexOf`, then `if (index
+    > -1) removeAt`, then `removeReference`; the `>= 0` and `!= -1`
+    forms miss).
+  Still open: the handle's setName 0xd13244 (95%). The original stores
+  `name` itself (known to be zero) on an out-of-line null path, where
+  ours stores zeros before the branch; the if/else, ternary and
+  __builtin_expect forms all miss.
 - **29,013 match** (2026-12-22): hkMemoryResourceContainer(name) C2/C1
   0xd12ad4/0xd12d50 (+2), with the same four-level chain: `m_name =
   strDup(name); m_owned = true; m_parent = 0;` in the body, and two
