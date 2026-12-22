@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,306 match** (2026-12-22): main (28,227: classgen ternary tails)
+  merged with Lark's 28,304. Nothing lost.
 - **28,304 match** (2026-12-22): Lark's static_guards, template static
   members in static initializers (+13). Nothing lost.
 - **28,291 match** (2026-12-22): main (28,225: the PC's full permute,
