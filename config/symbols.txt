@@ -131,3 +131,4 @@
 00fc6b90 ._ZN18hkaRagdollInstanceD1Ev
 00fc6fc0 ._ZN18hkaRagdollInstanceD2Ev
 00fc6e40 ._ZN18hkaRagdollInstanceD0Ev
+00fce400 ._ZN15unk_00fce400_a0aSERKS_
