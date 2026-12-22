@@ -29,6 +29,8 @@ tools.
   Nothing lost.
 - **28,463 match** (2026-12-22): Lark's chain_switches (+47). Nothing
   lost.
+- **28,420 match** (2026-12-22): Moss's two float record writers and
+  two hook calls (+4) merged with main's 28,416. Nothing lost.
 - **28,416 match** (2026-12-22): main (28,369: Moss's ptr_hoists,
   stack_swaps, hand matches) merged with Lark's 28,388. Nothing lost.
 - **28,388 match** (2026-12-22): Lark's min_arity with other forms (+3).
@@ -515,6 +517,26 @@ tools.
       constants stored to the parameter area (hkClass constructor
       fn_00c92cd0 in fn_00d81b68, fn_00d88cec, fn_00d9e3f8). 24 near-
       misses have such calls, all at or above 0xbd0000; 3 match.
+    - **Float record writers fn_00fe5890, fn_00ff1740 (+2,
+      src/game/flags).** Read the output pointer `*a3` once and take
+      `float* p = &a1->f_10` once (the original's `lfsu`), then build
+      with `-O2 -fno-strict-aliasing` (keeps the `*a3` store last).
+    - **Indirect calls through a global hook (+2, src/game/flags):**
+      fn_00c90f40 and fn_00cc1ab0. The lift drops the argument of a
+      call through a function pointer read from a global (`mr r11,r3`
+      or `clrldi r3,...` before the call shows it); with the argument
+      and `-O2 -fno-strict-aliasing` they match. Only these two such
+      lifts exist above 0xbd0000.
+    - **Leads not solved:** fn_00c999c0 (allocator then vtable and two
+      u16 stores; the original stores f_4 before the vtable through the
+      unextended return register, no permutation of the three stores
+      gives it); fn_00c16198 (read `a0->f_4` once: 72%, the original
+      keeps `lwz`, not `lwzu`); fn_01027304 (destructor with `throw()`;
+      only the epilogue `mtlr`/`addi r1` order differs); fn_00dfdcac
+      getVtable family member: storing f_0, f_4, f_8, f_c in order
+      leaves only the last two stores scheduled after the epilogue
+      (no -fno-sched flag fixes it); uskCMemory_CChain_2 push
+      (fn_00bd0c80, build/try/ch/cls.h is a class sketch, 8%).
     - **Effect array release (src/game/CParticleEffectDrawManager_5_arr.cpp,
       +2).** Cache the heap pointer and walk a local element pointer;
       clear the array pointer before the count.
