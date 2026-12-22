@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.210% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,891 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.211% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,893 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -17299,10 +17299,9 @@
 <rect x="830.42" y="495.32" width="2.05" height="2.20" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="830.42" y="495.32" width="2.05" height="2.20" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpVehicleLinearCastWheelCollide: 39.58% matched, 39.58% fuzzy, 192 bytes</title>
+<g><title>hkpVehicleLinearCastWheelCollide: 100.00% matched, 100.00% fuzzy, 192 bytes</title>
 <rect x="826.95" y="497.52" width="2.31" height="2.23" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="826.95" y="498.87" width="2.31" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="826.95" y="498.87" width="2.31" height="0.88" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="826.95" y="497.52" width="2.31" height="2.23" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpVehicleWheelCollide_2: 100.00% matched, 100.00% fuzzy, 88 bytes</title>
 <rect x="826.95" y="499.75" width="2.31" height="1.02" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -17316,9 +17315,9 @@
 <rect x="829.27" y="500.60" width="3.21" height="0.17" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="829.27" y="500.60" width="3.21" height="0.17" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpVehicleRayCastWheelCollide: 21.30% matched, 21.30% fuzzy, 432 bytes</title>
+<g><title>hkpVehicleRayCastWheelCollide: 48.15% matched, 48.15% fuzzy, 432 bytes</title>
 <rect x="820.92" y="500.77" width="3.71" height="3.13" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="820.92" y="503.24" width="3.71" height="0.67" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="820.92" y="502.39" width="3.71" height="1.51" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpRejectChassisListener: 62.22% matched, 62.22% fuzzy, 540 bytes</title>
 <rect x="820.92" y="503.90" width="3.71" height="3.91" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

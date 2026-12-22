@@ -25,6 +25,11 @@ tools.
 
 ## Current state
 
+- **28,893 match** (2026-12-22): the vehicle linear-cast and ray-cast
+  wheel-collide finish functions (+2). Base
+  `hkpVehicleWheelCollide(flag) { if finishing m_type(u8 @9) = 0 }`,
+  with an hkpRejectChassisListener member (at 28 and 20) built from the
+  flag, then `m_type = 2/1`.
 - **28,891 match** (2026-12-22): hkpNullCollisionFilter,
   hkpGroupFilter and hkpCollisionFilterList finish functions (+3).
   They use hkReferencedObject plus four filter interfaces at 8/12/16/20

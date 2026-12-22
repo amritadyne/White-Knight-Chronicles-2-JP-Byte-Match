@@ -391,3 +391,5 @@
 00d7e848 ._Z27finishLoadedObject_00d7e848Pvi
 00d7e3e8 ._Z27finishLoadedObject_00d7e3e8Pvi
 00d7e618 ._Z27finishLoadedObject_00d7e618Pvi
+00f46c20 ._Z27finishLoadedObject_00f46c20Pvi
+00f46eb4 ._Z27finishLoadedObject_00f46eb4Pvi
