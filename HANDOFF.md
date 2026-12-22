@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,173 match** (2026-12-22): main's hoist_receivers (28,159) merged
+  with Lark's 28,172. Nothing lost.
 - **28,172 match** (2026-12-22): Lark's null_tests (+13) and
   fn_00377b70 by hand (+1) merged with main's local_vtables (28,158).
   Nothing lost.
