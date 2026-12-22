@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **28,587 match** (2026-12-22): main (28,537: Moss's hkClass reflection
+  methods, member_inits) merged with Lark's 28,569 and field_member_words
+  (+1). Nothing lost.
 - **28,569 match** (2026-12-22): main (28,520: Moss's hkclsgen.py,
   wide_virtual_params) merged with Lark's 28,566. Nothing lost.
 - **28,566 match** (2026-12-22): Lark's field_member_locals (+27).
@@ -176,6 +179,31 @@ tools.
   28,067 -> 28,132 on its own commits (+65), every form measured with a
   restricted run (`WKC2_PERM_ONLY`, `WKC2_PERM_ADDRS` = near-misses below
   0xbd0000), nothing lost at any step.
+  - **Lark at the finish (2026-12-22, 09:00 UTC): 28,158 -> 28,587 on
+    main over the night, +268 of it from Lark's own steps.** Forms added since
+    fafd0987 and in permute.py's default list, so a full permute runs
+    them on Havok too: void_flips (+objects), static_guards,
+    member_stores, min_arity, chain_switches, tree_switches, elem_ptrs,
+    field_members, field_member_locals. Leads, best first:
+    1. **More `field_members` shapes** (+48 from two forms): FIELD on
+       globals, on `(void*)` casts of other locals, and on parameters
+       typed as a lift struct (a mixed u32/void* view of one slot).
+    2. **Loops with a strength-reduced pointer beside a counter** (86
+       near-misses; `v13 = (u32)((char*)v13 + 32)` with `v12 + 1`): the
+       begin/end kind matched by hand with typed pointers; the counted
+       kind didn't (fn_00993dc8). Needs the right source idiom.
+    3. **Switches GCC lowers to compare chains whose bodies fall
+       through** (172 `!=`/`==` chains, fn_008d9ebc, 86%) and the state
+       machines that are if-chains (fn_007036a0 family, 95%).
+    4. Close singles, each a few tries in: fn_001aa390 (a u16 index
+       temporary gives 96.7%; left: where `std r30` goes), fn_0063c184
+       (`&((E728*)v0)[idx].f_120` gives 95.9%; left: add order),
+       fn_00a7a138 (a temporary fixes the load order, the compare's
+       operands stay swapped), fn_002e4f3c (95.7% with the default
+       inside the switch; left: argument clrldi order), the fn_00399a10
+       family (12 x 160 bytes: long long params give 90%; left: an
+       r27/r28 swap), fn_009b2e60 family (3, 82%: case order a switch
+       can't give).
   - **`pure_stubs` for extern callees (+8).** fn_005c6e08 and three
     copies (`li r5,8` before `stdu`): the library compare it calls
     (fn_00bc2fd0, strncmp-like, `abs(r) - 1 >> 31` is `r == 0`) declared
@@ -280,9 +308,9 @@ tools.
     locals (call results: `t0 = fn(...)` read as `FIELD(u32, t0,
     12)`): the local declared a pointer to the struct, assignments
     cast; one local at a time and all at once, also after
-    field_members. 22,104 variants. Next: locals the lift declares
-    `u32` (word-typed pointers; `kinds=('u32',)` is in the function
-    but not yet run).
+    field_members. 22,104 variants.
+  - **`field_member_words` (+1):** field_member_locals for locals the
+    lift declares `u32` (`kinds=('u32',)`), 2,728 variants.
   - **fn_00b4a48c, fn_00b4a524 by hand (src/game/meRenMdsTextureMX_3.cpp,
     +2).** A loop over 12-byte records from begin to begin + count: with
     typed pointers (`E12* p = ...; E12* end = p + n; for (; p != end;
