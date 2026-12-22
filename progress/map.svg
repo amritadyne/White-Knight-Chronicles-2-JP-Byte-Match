@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.176% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,836 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.189% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,846 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -14135,14 +14135,13 @@
 <rect x="768.95" y="179.64" width="8.13" height="3.30" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="768.95" y="179.64" width="8.13" height="3.30" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkBufferedStreamReader: 26.76% matched, 26.76% fuzzy, 3,244 bytes</title>
+<g><title>hkBufferedStreamReader: 39.33% matched, 39.33% fuzzy, 3,244 bytes</title>
 <rect x="777.08" y="123.30" width="7.10" height="12.27" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="777.08" y="132.29" width="7.10" height="3.28" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="777.08" y="130.75" width="7.10" height="4.83" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkMemoryStreamReader: 37.18% matched, 37.18% fuzzy, 1,700 bytes</title>
+<g><title>hkMemoryStreamReader: 64.00% matched, 64.00% fuzzy, 1,700 bytes</title>
 <rect x="784.19" y="123.30" width="7.04" height="6.49" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="784.19" y="127.38" width="7.04" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="784.19" y="127.38" width="7.04" height="2.41" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="784.19" y="125.64" width="7.04" height="4.15" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkStdioStreamReader: 100.00% matched, 100.00% fuzzy, 180 bytes</title>
 <rect x="784.19" y="129.79" width="1.82" height="2.66" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -14279,8 +14278,10 @@
 <g><title>hkMemoryTrackStreamWriter_7: 0.00% matched, 0.00% fuzzy, 724 bytes</title>
 <rect x="791.23" y="135.02" width="9.14" height="2.13" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkBufferedStreamWriter: 0.00% matched, 0.00% fuzzy, 3,572 bytes</title>
+<g><title>hkBufferedStreamWriter: 10.97% matched, 10.97% fuzzy, 3,572 bytes</title>
 <rect x="791.23" y="137.14" width="9.14" height="10.49" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="791.23" y="146.48" width="9.14" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="791.23" y="146.48" width="9.14" height="1.15" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkCrc32StreamWriter: 50.81% matched, 50.81% fuzzy, 496 bytes</title>
 <rect x="800.37" y="135.02" width="5.18" height="2.57" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -14911,9 +14912,9 @@
 <rect x="912.78" y="89.60" width="1.64" height="3.53" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="912.78" y="89.60" width="1.64" height="3.53" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpMoppBvTreeShape_5: 7.21% matched, 7.21% fuzzy, 1,276 bytes</title>
+<g><title>hkpMoppBvTreeShape_5: 40.44% matched, 40.44% fuzzy, 1,276 bytes</title>
 <rect x="914.42" y="85.87" width="6.11" height="5.61" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="914.42" y="91.07" width="6.11" height="0.40" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="914.42" y="89.21" width="6.11" height="2.27" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpRemoveTerminalsMoppModifier: 29.11% matched, 29.11% fuzzy, 316 bytes</title>
 <rect x="914.42" y="91.48" width="5.13" height="1.65" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -16465,9 +16466,9 @@
 <rect x="754.00" y="302.01" width="6.14" height="3.24" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="754.00" y="303.77" width="6.14" height="1.47" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpHingeConstraintData_2: 40.62% matched, 40.62% fuzzy, 1,024 bytes</title>
+<g><title>hkpHingeConstraintData_2: 100.00% matched, 100.00% fuzzy, 1,024 bytes</title>
 <rect x="754.00" y="305.24" width="6.14" height="4.48" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="754.00" y="307.90" width="6.14" height="1.82" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="754.00" y="305.24" width="6.14" height="4.48" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_00e56b18: 6.51% matched, 6.51% fuzzy, 1,904 bytes</title>
 <rect x="745.94" y="309.72" width="7.78" height="6.57" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

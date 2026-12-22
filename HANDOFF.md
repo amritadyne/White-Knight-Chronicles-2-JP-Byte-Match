@@ -25,6 +25,13 @@ tools.
 
 ## Current state
 
+- **28,846 match** (2026-12-22): Moss's hkpHingeConstraintData,
+  hkpMoppBvTreeShape and stream reader/writer constructors (+10).
+  - Out-of-line callees are declared with an asm name, e.g.
+    `hkUFloat8::operator=(const float&) __asm__("fn_00cb71f4")`.
+  - The thread memory is `extern __thread` with an `f_0` pointer.
+  - hkpMoppBvTreeShape inlines hkpMoppBvTreeShapeBase(type, code),
+    whose `addReference` call keeps its vptr store.
 - **28,836 match** (2026-12-22): Moss's hkpRotationalConstraintData,
   hkpPointToPlaneConstraintData, hkpBvShape and
   hkpConvexTransformShapeBase constructors (+8).
