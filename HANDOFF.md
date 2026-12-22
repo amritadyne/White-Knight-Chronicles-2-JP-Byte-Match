@@ -25,6 +25,30 @@ tools.
 
 ## Current state
 
+- **Moss's open leads (job 12, at 28,888).** The helpers are in
+  tools/research (see README_hk.md).
+  - Two-type shape finish functions stay at 61-75%, with only r0/r9
+    swapped between the base type (17) and the own type: sphere
+    0xd93924, triangle 0xd953e8, box 0xd8af14, capsule 0xd8bcd8,
+    convex transform/translate 0xd8ce1c/0xd8d94c, multisphere
+    0xd96dd0, convex list 0xd9eae4. Tried:
+    - chain depths of 2-5;
+    - hkEnum and setType forms;
+    - out-of-class inline constructors.
+  - hkpListShape finish 0xd869f8/0xd86a78: 12%. The collection-level
+    stores go through r3, not the zext pointer, and the 7 and 9 type
+    stores both survive.
+  - 92-byte initializer triplet 0xe73f0c/0xe75368/0xe79f70:
+    - hill.py reaches 87%; only the `f_14 = 0` store is misplaced;
+    - a class with 6 vptr-only member objects reaches 52%;
+    - randperm (0.15 h) found nothing.
+  - Other unmatched entries in build/try/hkvt.txt and
+    tools/research/fincands-style scans: hkpShapeCollection 0xd81b40,
+    hkpConvexListAgent 0xdbce4c, hkpNullContactMgrFactory 0xe0bc4c,
+    the hkpGroupFilter/FilterList/NullFilter finishers 0xd7e3e8,
+    0xd7e618 and 0xd7e848 (156 bytes; vptr+48/68/96/116 secondary
+    bases), the mesh and heightfield shape finishers, and
+    hkpWorldObject 0xe1fdfc/0xe20258.
 - **28,888 match** (2026-12-22): two 20-byte finish functions (+2):
   hkpRemoveTerminalsMoppModifier and hkpRejectChassisListener. They
   are hkReferencedObject plus an interface base at offset 8, with 2
