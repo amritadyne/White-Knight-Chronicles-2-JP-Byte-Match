@@ -78,6 +78,20 @@ Add a finished session's notes at the top of "Sessions".
     - `fsel` min/max: a macro with double temporaries and `asm("fsel")`,
       result returned as float (dfdedc, dfdf1c, dfeca4).
     - `&a - &b` not folded: both addresses in integer variables (e5cc4c).
+  - **C++ library, 0x101c000-0x1058000 (include/wkc2_xstring.h).** The
+    locale and string code is Dinkumware's <xstring>/<xlocale>, so the
+    published source shape matches almost at once (102c820 _Grow, 102d400
+    assign, 102cb70 append, 102d790 x5, _Getcat 102bca0 x8, 1033820).
+    Built with exceptions (plain -O2). `operator delete` must be declared
+    `throw()`, or landing pads and one branch hint differ; `operator new`
+    is `throw()` too in _Getcat. A member function matches as a real
+    member (`template <> Ws& Ws::assignd(...)` under `// as`), not as a
+    free function around the inlined body. _Mbstatet is {void*, u16, u16}
+    zeroed by a constructor (1029050). tools/research/unm.py LO HI lists
+    what is left in a range.
+  - **Zero is an int store**: `x = 0.0f` next to other constants is
+    `li r0,0; stw`, so an "int" member set to 0 can be a float (f6bfbc,
+    f96544).
   - Not matched: CChain push bd0c80 ×8 / bd1a2c / bd041c (96%: the
     original keeps second copies of `this` and the node in r11/r7 for the
     stored values), pool init c15c70 ×12 (one `add` with swapped

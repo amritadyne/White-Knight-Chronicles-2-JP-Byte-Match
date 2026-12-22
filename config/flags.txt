@@ -2933,5 +2933,25 @@ src/game/hkt_d_rev.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkt_d_rmq_00ef6060.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkt_d_rmq_00f99e08.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkt_d_mx2.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_r2.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_r4.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_r5.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_r7.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_op.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_zl.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_mat_00f6bfbc.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_mat_00f6c050.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_ini.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_ck.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_cst.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_arg.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_arg2.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_lp.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_lp2.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_ab.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_s1.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_s2.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_e_dm.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkt_f_sys.cpp -O2 -fno-strict-aliasing -fno-exceptions
 # Havok reflection files (tools/hkrefl.py).
 src/hkrefl/*.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
