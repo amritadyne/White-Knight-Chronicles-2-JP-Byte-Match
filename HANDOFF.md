@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **28,291 match** (2026-12-22): main (28,225: the PC's full permute,
+  the array move template, default_params) merged with Lark's 28,245.
+  Nothing lost.
 - **28,245 match** (2026-12-22): Lark's void_flips, game-code static
   initializers (+58). Nothing lost.
 - **28,187 match** (2026-12-22): Lark's bool_stores with null_stores (+4)
