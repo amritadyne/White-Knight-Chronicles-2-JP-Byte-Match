@@ -3856,14 +3856,14 @@ def counted_loops(code):
                 rereads[mb.group(1)] = mb.group(2)
                 continue
             keep.append(b)
-        if step is None or not re.search(rf'\b{vi}\b', cond):
+        c2 = cond
+        for v, e in rereads.items():
+            c2 = re.sub(rf'\b{v}\b', lambda _, e=e: e, c2)
+        if step is None or not re.search(rf'\b{vi}\b', c2):
             continue
         rest = '\n'.join(keep)
         if any(re.search(rf'\b{v}\b', rest) for v in rereads) or re.search(rf'\b{vi}\b', rest):
             continue
-        c2 = cond
-        for v, e in rereads.items():
-            c2 = re.sub(rf'\b{v}\b', lambda _: e, c2)
         src = mp.group(2)
         mq = re.fullmatch(r'v\d+', src)
         loop = [lines[i - 1],
@@ -3888,6 +3888,7 @@ def counted_loops(code):
                                      + lines[j + 2:]).replace(f'{vi} = (int)({vi} + 1)) {{', f'{vi}++) {{', 1))
         if short:
             out = out + [o.replace(f'{vi} = (int)({vi} + 1)', f'{vi} = (short)({vi} + 1)') for o in out[-3:]]
+            out = out + [o.replace(f'    int {vi};\n', f'    short {vi};\n', 1) for o in out[-3:]]
     res = []
     for o in out:
         res.append(o)
