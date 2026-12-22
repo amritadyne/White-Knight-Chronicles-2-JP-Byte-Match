@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,744 match** (2026-12-22): Moss's three more listener destructor pairs (+6).
 - **28,738 match** (2026-12-22): Moss's hkpEntityEntityBroadPhaseListener ctor and D1 (+2).
 - **28,736 match** (2026-12-22): Moss's hkpBroadPhaseBorderListener destructors (+2).
 - **28,734 match** (2026-12-22): Moss's two listener destructor families (+5).
@@ -964,7 +965,11 @@ tools.
       the thunk before each). hkpEntityEntityBroadPhaseListener ctor and
       D1 (0xe4df4c, 0xe4df7c, +2). tools/check.py now also skips an
       unmapped C2 constructor whose C1 is mapped (the original keeps
-      one copy, as with D1/D2). **Lead:** every Havok class with
+      one copy, as with D1/D2). Three more listener pairs (+6:
+      0xbdcc38/0xbdcc98 and 0xbdd1b0/0xbdd210 with free 0xbc3c50 class
+      21, game-side; 0xe6d3b8/0xe6d418). The scan for that D1 shape (28
+      bytes, three TOC loads, stores at 0/8/0) is in build/try/lsn.txt;
+      a wider one for bigger interface classes is the next step. **Lead:** every Havok class with
       an interface base (listeners, shape containers, actions) whose
       destructors are unmatched.
       hkSimpleLocalFrame D0/D2/D1 (+3: `const int numChildren =

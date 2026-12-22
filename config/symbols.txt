@@ -184,3 +184,15 @@
 00e4df4c ._ZN33hkpEntityEntityBroadPhaseListenerC1EP8hkpWorld
 00e4df7c ._ZN33hkpEntityEntityBroadPhaseListenerD1Ev
 00e4df74 ._ZThn8_N33hkpEntityEntityBroadPhaseListenerD1Ev
+00bdcc38 ._ZN15unk_00bdcc38_a0D0Ev
+00bdcc98 ._ZN15unk_00bdcc38_a0D1Ev
+00bdcc30 ._ZThn8_N15unk_00bdcc38_a0D0Ev
+00bdcc90 ._ZThn8_N15unk_00bdcc38_a0D1Ev
+00bdd1b0 ._ZN15unk_00bdd1b0_a0D0Ev
+00bdd210 ._ZN15unk_00bdd1b0_a0D1Ev
+00bdd1a8 ._ZThn8_N15unk_00bdd1b0_a0D0Ev
+00bdd208 ._ZThn8_N15unk_00bdd1b0_a0D1Ev
+00e6d3b8 ._ZN15unk_00e6d3b8_a0D0Ev
+00e6d418 ._ZN15unk_00e6d3b8_a0D1Ev
+00e6d3b0 ._ZThn8_N15unk_00e6d3b8_a0D0Ev
+00e6d410 ._ZThn8_N15unk_00e6d3b8_a0D1Ev
