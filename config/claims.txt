@@ -16,4 +16,3 @@
 # - Agents put "agent:" before the name of the person running them.
 #
 # unit or topic                       who                      claimed     note
-permute.py: game-code survey forms  agent:Lark               2026-12-21  below 0xbd0000; extern pure_stubs, survey groups
