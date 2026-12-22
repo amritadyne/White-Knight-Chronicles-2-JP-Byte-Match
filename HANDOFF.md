@@ -25,6 +25,15 @@ tools.
 
 ## Current state
 
+- **29,007 match** (2026-12-22): hkpConstraintInstance(priority) C2/C1
+  0xdea0f0/0xdea14c (+2). The hkSmallArray m_listeners has no
+  constructor: it is set in the body after the scalars, through a
+  pointer (`hkSmallArray<void*>* l = &m_listeners; l->init();`), and
+  init() stores capacity, size, data in that order. The scalar order is
+  from hill.py. Still stuck, on register numbering only:
+  - hkpPhysicsSystem() 0xe6d448/0xe6da60 (64%: four hkArrays plus
+    name, userData, active; r10 and r11 swapped);
+  - the tyremarks 0xf575b0. No hkArray constructor form helps either.
 - **29,005 match** (2026-12-22): Moss's branch (28,985) merged with
   main (28,961, Lark's merge). Nothing lost.
 - **28,985 match** (2026-12-22): four ctor pairs (+8):

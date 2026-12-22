@@ -525,3 +525,5 @@
 00f26670 ._ZN16hkpDashpotActionC1EP9hkpEntityS1_j
 00f260b0 ._ZN23hkpAngularDashpotActionC2EP9hkpEntityS1_j
 00f26108 ._ZN23hkpAngularDashpotActionC1EP9hkpEntityS1_j
+00dea0f0 ._ZN21hkpConstraintInstanceC2Ei
+00dea14c ._ZN21hkpConstraintInstanceC1Ei
