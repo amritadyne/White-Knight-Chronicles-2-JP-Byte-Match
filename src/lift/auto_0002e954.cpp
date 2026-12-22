@@ -113,6 +113,16 @@ void fn_0002f99c(unk_0002f99c_a0* a0, int a1) {
     a0->f_89 = (u8)(a1);
 }
 
+struct unk_0002f9b8_a0 {
+    char pad_0[36];
+    u32 f_24;
+    char pad_28[4];
+    u32 f_2c;
+};
+void* fn_0002f9b8(unk_0002f9b8_a0* a0) {
+    return (void*)((int)(a0->f_24) - (int)(a0->f_2c));
+}
+
 struct unk_0002fde0_a0 {
     char pad_0[64];
     u32 f_40;

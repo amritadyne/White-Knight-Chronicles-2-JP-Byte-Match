@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**29,038 of 51,929 functions match** (12.33% of the code, 1,141 units
+**29,603 of 51,929 functions match** (12.53% of the code, 1,158 units
 complete), 2026-12-22. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -26,14 +26,20 @@ What is left, by how close the lifted code gets (functions, KB of code;
 
 | Area | 80%+ | 60-80% | 40-60% | under 40% | does not lift |
 | --- | --- | --- | --- | --- | --- |
-| Game, below 0xbd0000 | 210 (44) | 425 (87) | 860 (172) | 10,795 (3,362) | 6,443 (6,688) |
-| Havok and libraries | 26 (6) | 98 (24) | 70 (11) | 1,826 (561) | 2,138 (3,607) |
+| Game, below 0xbd0000 | 198 (43) | 397 (85) | 805 (169) | 10,387 (3,339) | 6,437 (6,688) |
+| Havok and libraries | 26 (6) | 98 (24) | 67 (10) | 1,772 (556) | 2,139 (3,608) |
 
-By size, the unmatched game functions are 911 of up to 64 bytes, 2,309 of
+By size, the unmatched game functions are 620 of up to 64 bytes, 1,471 of
 65-128, 5,186 of 129-256, 5,015 of 257-512 and 5,312 larger.
 
 ## What pays
 
+0. **Beam search** (`tools/beam.py`, forms in `tools/forms.py`): chains single
+   source forms, steered by an instruction-sequence distance, so forms that
+   each fix one part of a function find each other. The fuzzy % is misleading:
+   one inserted instruction ruins it, and many functions "under 40%" are one
+   form away. Look at what remains with `--show OUT ADDR`, solve one by hand,
+   add the missing form to `forms.py`, run again.
 1. **Same-length survey, then a `permute.py` form.** Take near-misses as long
    as the original, group them by which instructions differ
    (`tools/deltas.py`), solve one by hand, generalize. This gave most of
@@ -129,6 +135,7 @@ python tools/find_functions.py [--write]  # function starts and sizes -> config/
 python tools/port_usa.py [--write]  # USA source that compiles to JP functions -> src/usa/, config/symbols_usa.txt
 python tools/source_paths.py    # source paths in the data -> the functions/units that load them (build/source_paths.txt)
 python tools/lift_try.py <addr>  # lift one function to build/try/f_<addr>.cpp and diff it (start of any hand match)
+python tools/beam.py ADDRS|LO-HI -o OUT  # beam search over source forms -> src/perm/ (or --show / --install)
 python tools/deltas.py build/nearmiss_check.log [N]  # near-misses grouped by instruction difference (see AGENTS.md)
 ```
 
