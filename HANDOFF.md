@@ -392,6 +392,31 @@ tools.
       `p->count--` (95.83%); what is left is one register (the
       decrement goes to r11, not back to r9). A file with both needs
       fn_00c1b200 first.
+    - **Factory functions (8, fn_0102eda0 family, auto_0102b618 and
+      auto_010497f0): 98.81% / 96.43%.** `if (a0) { v = *a0; if (!v)
+      { p = fn_00bb3234(16); r = 0; if (p) r = new (p) D((u32)v); *a0 =
+      r; } } return 4;` with an inline base constructor (vtable,
+      f_4), a local 144-byte string object (fn_00bb247c/fn_00bb0f00) and
+      the two call results held in locals then stored f_c, f_8. Source
+      in docs/research/nearmiss_0102eda0.cpp (change the return value,
+      the two callees and the string global per function). Left: one
+      register in the landing pad (the original restores the base vtable
+      through the raw new pointer r29, ours through the clrldi copy
+      r28). Not fixed by: an empty grandparent with the out-of-line
+      destructor, a non-virtual or out-of-class inline base destructor,
+      a pointer member, a class operator new, flags.
+    - **hkOArchive array writers (fn_00ca1600 family: 4-byte elements
+      fn_00ca1600/00ca1428/00ca04a0; 8-byte fn_00ca11a8/00ca0678/
+      00ca0220).** Byte-swap through a 512-byte buffer; source in
+      docs/research/nearmiss_00ca1600.cpp. The last chunk's size is
+      `left % 512` computed once before the loop from the starting byte
+      count, and nbytes/count (512/128) are declared outside the loop and
+      overwritten only when `left < 512`. Everything matches but the swap
+      loop's induction variables: the original makes p0 from p3 (`addi
+      r9,r6,1` before `p3 += 4`), ours steps four pointers. (try.py
+      shows 29% because of the loop-alignment nop the original has;
+      check.py accepts that nop.) Tried: swap orders, index forms, an
+      unrolled inner loop, end pointers, u8, -fno-ivopts.
     - fn_00be2694 family (10 functions, 8%): ref-counted pair
       (key, Ref) put into a new 16-byte node. A C++ version (Ref with
       copy, assign and destructor; Node with operator new) gives 16%
