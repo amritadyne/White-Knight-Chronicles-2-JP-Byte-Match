@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
 <text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 11.400% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,225 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,227 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -14278,10 +14278,10 @@
 <rect x="800.37" y="135.02" width="5.18" height="2.57" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="800.37" y="136.28" width="5.18" height="1.31" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkStdioStreamWriter: 16.70% matched, 16.70% fuzzy, 1,940 bytes</title>
+<g><title>hkStdioStreamWriter: 24.54% matched, 24.54% fuzzy, 1,940 bytes</title>
 <rect x="800.37" y="137.59" width="5.18" height="10.05" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="800.37" y="145.96" width="5.18" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="800.37" y="145.96" width="5.18" height="1.68" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="800.37" y="145.17" width="5.18" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="800.37" y="145.17" width="5.18" height="2.47" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkSpuJobThreadPool: 24.62% matched, 24.62% fuzzy, 1,316 bytes</title>
 <rect x="805.55" y="123.30" width="7.57" height="4.67" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

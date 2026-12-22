@@ -196,6 +196,19 @@ def chain_splits(code, vtable_globals):
     return [dict(x) for x in dict.fromkeys(tuple(sorted(x.items())) for x in out)]
 
 
+TERNARY_TAIL = re.compile(r'    if \((.+)\) \{\n        (a0->f_[0-9a-f]+) = (.+);\n        return;\n    \}\n    \2 = (.+);\n\}$')
+
+
+def ternary_tails(code):
+    """code with a final `if (C) { a0->f = A; return; } a0->f = B;` as
+    `a0->f = (C) ? A : B;` (fn_00ca92b8: the if gives a branch per store,
+    the original selects the value and stores once), or None."""
+    m = TERNARY_TAIL.search(code)
+    if not m:
+        return None
+    return code[:m.start()] + f'    {m.group(2)} = ({m.group(1)}) ? ({m.group(3)}) : ({m.group(4)});\n}}'
+
+
 def chain_constructor(address, decls, code, vtable_globals, calls, levels, hidden, split=True):
     """(decls, code, class name, calls) of a constructor that stores N >= 2
     vtables with no calls: a root class and N - 2 middle classes with
@@ -991,6 +1004,10 @@ def main():
         if vtable_globals and not cleanup:
             candidates += [chain_constructor(address, decls, code, vtable_globals, calls, r, h, sp)
                            for r in chain_splits(code, vtable_globals)[:6] for sp in (True, False) for h in range(2)]
+            tcode = ternary_tails(code)
+            if tcode:
+                candidates += [chain_constructor(address, decls, tcode, vtable_globals, calls, r, h, True)
+                               for r in chain_splits(tcode, vtable_globals)[:3] for h in range(2)]
         for c, made in enumerate(candidates):
             if made is None:
                 continue

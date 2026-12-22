@@ -292,6 +292,9 @@ tools.
     return 0;`: indexes (`d[i]`) or an int count lose the forward loop's
     pointer increments or the `beq` (unsigned) count test, and `const E*
     b` declared first swaps the registers.
+  - classgen `ternary_tails` (+2, fn_00ca92b8, fn_00ca9350): a chain
+    constructor ending `if (C) { a0->f = A; return; } a0->f = B;` written
+    as `f = C ? A : B;`; with the if, GCC stores in each branch.
   - `default_params` (permute.py, +1, the only target): `if (aN != 0) {
     S(aN); return; } tK = F(); S(tK);` as `if (aN == 0) aN = F(); S(aN);`
     (fn_00cee780).
