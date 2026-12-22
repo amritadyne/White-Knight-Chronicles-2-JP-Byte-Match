@@ -326,6 +326,20 @@ tools.
       static in the file, or storing g_1 (the hkClass name shares its TOC
       slot with the static's f_0). The getVtable form with an out-of-line
       constructor on an aligned buffer is solved (fn_00dee8e8 in src/perm).
+    - **Free-list pops (src/game/*_fl.cpp, 5 matched).** One template
+      over the item type; the store `e[nx].prev = s` comes before
+      `h->next = nx` (the other order gives an extra clrlwi, 79%). The
+      two in hkMyCylinderShape_3 (fn_00c1b140, fn_00c1b200, items 12 and
+      20 bytes) match with strict aliasing but that unit builds with
+      -fno-strict-aliasing: there `e = *p->list` must be read before
+      `p->count--` (95.83%); what is left is one register (the
+      decrement goes to r11, not back to r9). A file with both needs
+      fn_00c1b200 first.
+    - fn_00be2694 family (10 functions, 8%): ref-counted pair
+      (key, Ref) put into a new 16-byte node. A C++ version (Ref with
+      copy, assign and destructor; Node with operator new) gives 16%
+      with an asm barrier; the cleanup landing pads are laid out
+      differently (a partial-array destroy loop and fn_00bc3340).
     - Dead end: `frame_pads` (a permuter form sizing the locals struct
       to the frame): 1,314 variants on 106 Havok near-misses, 0 match.
   - classgen `ternary_tails` (+2, fn_00ca92b8, fn_00ca9350): a chain
