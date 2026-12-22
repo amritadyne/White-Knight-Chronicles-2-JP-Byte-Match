@@ -25,7 +25,7 @@ if [ ! -f orig/EBOOT.elf ] || [ ! -d tools/ppu-gcc/bin ]; then
 fi
 mkdir -p build/start
 [ -f build/vtables.json ] || $PY tools/classes.py > /dev/null
-sh tools/research/unpruned.sh "$PY"
+sh tools/research/unpruned.sh "$PY" > build/start/unpruned.txt 2>&1
 $PY tools/deltas.py build/check_unpruned.log > build/start/deltas.txt 2>&1
 $PY tools/nearmiss.py build/check_unpruned.log > build/start/nearmiss.txt 2>&1
 git checkout -q -- src config progress && git clean -fdq src/lift
