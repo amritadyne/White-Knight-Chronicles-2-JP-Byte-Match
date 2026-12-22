@@ -152,3 +152,5 @@
 00bd7668 ._ZNSt12unk_00bd7668D0Ev
 00bd77a8 ._ZNSt11logic_errorD0Ev
 00bd782c ._ZNSt11logic_errorD1Ev
+00c32468 ._ZN7ivectorIiE4_BuyEj
+00c343dc ._ZN7ivectorIjE4_BuyEj
