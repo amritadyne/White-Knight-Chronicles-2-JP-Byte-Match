@@ -25,6 +25,22 @@ tools.
 
 ## Current state
 
+- Moss's last open leads (2026-12-22, end of job 12):
+  - **auto_00d2fe48 0xd31b10/0xd31b3c (44 bytes), 63.64%.** No vptr.
+    Stores: 0=-1, byte 4=1, 8=0, 12=0, bytes 16=0 and 17=0, with two
+    separate zero registers (r10 for the bytes, r11 for the words). All
+    720 body orders were tried with u8/bool and u32/void* types; the
+    best order is 0, 4, 16, 17, 8, 12. Next idea: a member sub-struct
+    with its own ctor at 8 or at 16.
+  - **hkStatisticsCollector_2 0xcd9ea8/0xcda0d4 (28 bytes), 42.86%.**
+    The two vptr stores and the 8=0 store appear once the base ctor
+    *body* sets `m_8 = 0` (base fields m_4 and m_8, derived adds
+    nothing). Left over: the original uses r8/r9 for the vptrs, ours
+    r10/r11. An extra empty level gives three stores.
+  - Unmatched ctor pairs in build/try/pairs.txt (153): small ones are
+    0xfdc5f8 hkpNullBroadPhaseListener (32 bytes: three vptrs at 256,
+    256 and 264 through stwu), 0xd8ce1c hkpConvexTransformShape (72),
+    0xd869f8 hkpListShape (128) and 0xd8a830 hkpBoxShape (132).
 - Open hkMemoryResource leads (2026-12-22):
   - **hkMemoryResourceHandle::removeExternalLink 0xd13108, 98.73%** with
     `-O2 -fno-tree-ter`. The ExternalLink has to be
