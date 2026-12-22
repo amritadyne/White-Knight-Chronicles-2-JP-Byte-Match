@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,576 match** (2026-12-22): Moss's locale and streambuf destructors by hand (+5).
 - **28,571 match** (2026-12-22): Moss's wide string _Tidy by hand (+1).
 - **28,570 match** (2026-12-22): Moss's Dinkumware STL functions by hand (+4).
 - **28,566 match** (2026-12-22): Moss's hkpBoxMotion constructors by hand (+2).
@@ -768,6 +769,17 @@ tools.
       `this` (the base one stores the last vtable); inline and
       out-of-line virtual destructors, with and without throw() on the
       free, gave one copy (14-17%).
+      locale::~locale (fn_0102b6a4) and the two streambuf destructors
+      (D1 fn_01025444 / D0 fn_01024540, D1 fn_01027a7c / D0 fn_01029804;
+      `delete _Plocale` and a _Mutex member) match as real C++ classes
+      (symbols in config/symbols.txt): `_Locimp* _Ptr` with _Locimp
+      derived from facet (a plain facet* loses the second register),
+      _Decref taking the _Lockit inside, `delete _Ptr->_Decref()`, the
+      free (fn_00bada68) and the mutex destructor (fn_00bb6af4) declared
+      throw() so the only landing pad is the throw() filter. The
+      _Lockit destructor must stay throwing. Open: _Getcat
+      (fn_0102be94, 44%: `new` with a nothrow class operator new; the
+      null path stores 0 in its own block), ctype narrow (fn_01028fcc).
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset
