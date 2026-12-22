@@ -479,8 +479,10 @@ def main():
             elif name in symbols:
                 address = symbols[name]
             else:
-                twin = name[:-4] + 'D1Ev' if name.endswith('D2Ev') else None   # a base-object destructor the original
-                if twin in symbols:                                              # never had (its classes were inline)
+                # A D2 or D0 destructor of a hand-written class whose D1 is mapped: the D2 the original
+                # never had (its classes were inline), the D0 matched elsewhere or not compared yet.
+                twin = name[:-4] + 'D1Ev' if name.endswith(('D2Ev', 'D0Ev')) else None
+                if twin in symbols:
                     continue
                 if not src.relative_to(ROOT).as_posix().startswith(('src/gen/', 'src/cls/', 'src/usa/', 'src/hk/')):   # generated files carry extra
                     problems.append(f'{src.relative_to(ROOT)}: {name} is not in config/symbols.txt')

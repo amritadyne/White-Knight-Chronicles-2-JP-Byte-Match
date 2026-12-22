@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,614 match** (2026-12-22): Moss's Havok actions as C++ with -fno-exceptions (+10), char collate hash (+1).
 - **28,603 match** (2026-12-22): Moss's slot find/set at -O3 (+2).
 - **28,601 match** (2026-12-22): Moss's small table functions, two at -O3 (+3).
 - **28,598 match** (2026-12-22): Moss's filebuf/streambuf/ctype STL functions by hand (+6).
@@ -816,6 +817,22 @@ tools.
       over `struct Slots { u16 s[3]; }` (a plain u16* loses the
       zero-extended base), one function per file (together, the first
       loses its form).
+    - **Havok actions as C++ with -fno-exceptions (+10).** The Havok
+      libraries were built without exceptions: hkpBinaryAction and
+      hkpUnaryAction constructors, destructors, setEntity and
+      getEntities (src/game/hkpAction_3_binary.cpp,
+      hkpUnaryAction_2_unary.cpp) match as real classes only with
+      `-fno-exceptions` (own flags lines), the reference counting
+      through `__asm__("fn_01057274")`-labelled members, hkpWorld
+      attach/detach likewise, `if (a || b)` around the two
+      addReference calls (as GCC lays out Havok's code), getWorld()
+      for the island calls. Base classes get one declared, out-of-line
+      virtual so their vtables and inline destructors stay out of the
+      file. check.py ignores a compiled D0 or D2 whose D1 is mapped by
+      hand. **Lead:** every Havok constructor/destructor family with
+      reference counting (and the facet destructors' "two copies of
+      this", which may be the same EH effect) is worth retrying with
+      -fno-exceptions.
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset

@@ -99,3 +99,13 @@
 0102447c ._ZN9basic_iosD0Ev
 01027c38 ._ZN11basic_ios_wD1Ev
 01027bf4 ._ZN11basic_ios_wD0Ev
+010138d4 ._ZN15hkpBinaryActionC2EP9hkpEntityS1_j
+01013974 ._ZN15hkpBinaryActionC1EP9hkpEntityS1_j
+010136ec ._ZN15hkpBinaryActionD2Ev
+0101383c ._ZN15hkpBinaryActionD1Ev
+01013a14 ._ZN14hkpUnaryAction11getEntitiesER7hkArrayIP9hkpEntityE
+01013ac8 ._ZN14hkpUnaryActionC2EP9hkpEntityj
+01013c38 ._ZN14hkpUnaryActionC1EP9hkpEntityj
+01013b78 ._ZN14hkpUnaryAction9setEntityEP9hkpEntity
+01013cb0 ._ZN14hkpUnaryActionD2Ev
+01013d28 ._ZN14hkpUnaryActionD1Ev
