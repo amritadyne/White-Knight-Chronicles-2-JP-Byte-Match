@@ -25,6 +25,18 @@ tools.
 
 ## Current state
 
+- **28,321 match** (2026-12-22, Warden on the PC): 839 near-misses at 60%+
+  permuted under 10 flag sets (+7: 4 `--param max-pending-list-length=1`,
+  3 `-fno-tree-dce`; the two Mail_Approval functions also match with
+  `-fno-strict-aliasing`; the other 7 sets gave 0) and a full permute with
+  the forms up to a4243a84 (+1). Merged with main's 28,313, nothing lost.
+  The forms are now measured well enough by restricted runs that a full
+  permute right after them adds almost nothing.
+- **28,313 match** (2026-12-22): main (28,311) merged with Lark's
+  join_tails (28,308). Nothing lost.
+- **28,308 match** (2026-12-22): Lark's join_tails (+2). Nothing lost.
+- **28,311 match** (2026-12-22): Moss's free-list pops by hand (+5),
+  merged with main's 28,306. Nothing lost.
 - **28,306 match** (2026-12-22): main (28,227: classgen ternary tails)
   merged with Lark's 28,304. Nothing lost.
 - **28,304 match** (2026-12-22): Lark's static_guards, template static
@@ -203,6 +215,23 @@ tools.
     static-initializer near-misses left are other shapes: struct copies
     from constant records (fn_0081231c), float members (fn_006ab0ec and
     five of 276 bytes, where the lift splits a record's TOC slots).
+  - **`join_tails` (permute.py, +2).** GCC copies a short tail (a call
+    and the return) into both branches of an if; the lift writes both
+    copies, and the first takes the other branch's hoisted argument
+    register as an extra argument (fn_008c156c: `if (c != 2) { f(&x, -1);
+    return 0; } g(&y, -1); f(&x); return 0;` is `if (c == 2) g(&y, -1);
+    f(&x); return 0;`). The early-return if's last 1-3 calls equal to the
+    function's last ones (same callee) become one copy after the if, the
+    copy with fewer arguments kept. 3,422 variants.
+  - Not solved: the fn_00457da4 family (188 bytes x 29, 47%):
+    `if (a0->f_4 == 0) return 0; if (f_8 == 0) ...; if (!fn(f_4)) return
+    0; return stub(...)`, the original places the shared `return 0`
+    right after the first test. Every member type (u32/int/void*/char*
+    for each of the three), `||`/`&&`, nesting, a variable result and an
+    inline helper don't change it; `-fno-guess-branch-probability` gives
+    91% and `__builtin_expect(a0->f_4 == 0, 1)` 97.9% (only the `bne`
+    hint bit differs). So the original predicts the first early return
+    as likely, weakly; what source does that is still open.
   - **`bitfield_inserts` with pure callees (+6):** the fn_005ac690
     family (`x |= bit` through the result of a same-file call; the bit
     field form gave lwz for lwzu, the pure callee puts stdu before the
@@ -364,6 +393,39 @@ tools.
     - fn_00d93058 (root stores f_8/f_c through the clrldi copy, float
       parameter): 33% at best.
     - Groups 6, 11-13 (hkArray locals, TLS thread memory) are hkgen's.
+    - **Havok static initializers with a getVtable tail (about 40: the
+      18 like fn_00d74aec, 8 like fn_00dfdcac, 12 like fn_00debca0, 4
+      like fn_00f2533c; 65-87%).** After the hkClass constructor
+      (fn_00c92cd0) a temporary's vtable is stored through a clrldi copy
+      of its address, read back and stored with three globals into a
+      16-byte static (f_0, f_c, f_4, f_8 in the original). Two fixes are
+      known: the locals struct must have the original's size (fn_00d74aec
+      needs 32 more bytes; fn_00debca0's pad_end[84] must be 68-76), and
+      the four stores in order f_0, f_8, f_4, f_c (87.76% on
+      fn_00d74aec). Left: GCC sinks the last stores past the epilogue's
+      `ld r0` where the original stores all four first. Not fixed by: an
+      inline constructor for the static (placement new, any member or
+      argument order), a class temporary with a real vtable or an inline
+      constructor, reading the vtable as void* or char*, defining the
+      static in the file, or storing g_1 (the hkClass name shares its TOC
+      slot with the static's f_0). The getVtable form with an out-of-line
+      constructor on an aligned buffer is solved (fn_00dee8e8 in src/perm).
+    - **Free-list pops (src/game/*_fl.cpp, 5 matched).** One template
+      over the item type; the store `e[nx].prev = s` comes before
+      `h->next = nx` (the other order gives an extra clrlwi, 79%). The
+      two in hkMyCylinderShape_3 (fn_00c1b140, fn_00c1b200, items 12 and
+      20 bytes) match with strict aliasing but that unit builds with
+      -fno-strict-aliasing: there `e = *p->list` must be read before
+      `p->count--` (95.83%); what is left is one register (the
+      decrement goes to r11, not back to r9). A file with both needs
+      fn_00c1b200 first.
+    - fn_00be2694 family (10 functions, 8%): ref-counted pair
+      (key, Ref) put into a new 16-byte node. A C++ version (Ref with
+      copy, assign and destructor; Node with operator new) gives 16%
+      with an asm barrier; the cleanup landing pads are laid out
+      differently (a partial-array destroy loop and fn_00bc3340).
+    - Dead end: `frame_pads` (a permuter form sizing the locals struct
+      to the frame): 1,314 variants on 106 Havok near-misses, 0 match.
   - classgen `ternary_tails` (+2, fn_00ca92b8, fn_00ca9350): a chain
     constructor ending `if (C) { a0->f = A; return; } a0->f = B;` written
     as `f = C ? A : B;`; with the if, GCC stores in each branch.

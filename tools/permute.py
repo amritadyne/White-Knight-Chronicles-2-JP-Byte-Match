@@ -3022,6 +3022,75 @@ def defined_except(decls, names):
             re.sub(r'^extern (?!char )(\S.*\bg_[0-9a-f]{8}_\d+;)$', r'\1', d) for d in decls]
 
 
+_CALL_STMT = re.compile(r'^(?:\w+ = )?(fn_[0-9a-f]{8}|stub_[0-9a-f]{8})(?:_\d+)?\((.*)\);$')
+
+
+def join_tails(code):
+    """[code] with an early-return if whose last statements are the same
+    calls and return as the function's end written as an if (or if/else)
+    before one copy of that tail: GCC copies a short tail into both
+    branches, and the lift writes both copies, the second taking a stale
+    argument register as an extra argument (fn_008c156c: `if (c != 2) {
+    f(&x, -1); return 0; } g(&y, -1); f(&x); return 0;` is `if (c == 2)
+    g(&y, -1); f(&x); return 0;`). The copy with fewer arguments is
+    kept. [] if none."""
+    lines = code.split('\n')
+    if len(lines) < 6 or lines[-1] != '}':
+        return []
+    out = []
+    end = len(lines) - 1          # index of the closing brace
+    ret = lines[end - 1]
+    if not re.fullmatch(r'    return(?: .+)?;', ret):
+        return []
+    for i, l in enumerate(lines[1:end], 1):
+        if not re.fullmatch(r'    if \(.*\) \{', l):
+            continue
+        depth, j = 1, i + 1
+        while j < end and depth:
+            depth += lines[j].count('{') - lines[j].count('}')
+            j += 1
+        close = j - 1             # lines[close] == '    }'
+        if lines[close] != '    }' or lines[close - 1] != '    ' + ret:
+            continue
+        for k in (1, 2, 3):
+            a = [x[8:] for x in lines[close - 1 - k:close - 1]]
+            b = [x[4:] for x in lines[end - 1 - k:end - 1]]
+            if any(x.startswith(' ') for x in a + b) or close - 1 - k <= i or end - 1 - k <= close:
+                break
+            ma = [_CALL_STMT.match(x) for x in a]
+            mb = [_CALL_STMT.match(x) for x in b]
+            if not all(ma) or not all(mb) or any(x.group(1) != y.group(1) for x, y in zip(ma, mb)):
+                break
+            tail = [x if len(_call_args(x)) <= len(_call_args(y)) else y for x, y in zip(a, b)]
+            then = lines[i + 1:close - 1 - k]
+            rest = ['    ' + x if x else x for x in lines[close + 1:end - 1 - k]]
+            cond = l[8:-3]
+            if then and rest:
+                body = [l] + then + ['    } else {'] + rest + ['    }']
+            elif rest:
+                body = [f'    if (!({cond})) {{'] + rest + ['    }']
+            elif then:
+                body = [l] + then + ['    }']
+            else:
+                body = []
+            out.append('\n'.join(lines[:i] + body + ['    ' + x for x in tail] + [ret, '}']))
+    return out[:4]
+
+
+def _call_args(stmt):
+    m = _CALL_STMT.match(stmt)
+    if not m:
+        return []
+    depth, args, cur = 0, [], ''
+    for ch in m.group(2):
+        if ch == ',' and depth == 0:
+            args.append(cur); cur = ''
+            continue
+        depth += (ch == '(') - (ch == ')')
+        cur += ch
+    return args + ([cur] if cur.strip() else [])
+
+
 def all_typed_results(code, calls):
     """[(code, calls)]: lift.typed_results for every such callee at once
     (fn_002e4b94: two callees whose objects get virtual calls, each alone
@@ -5670,6 +5739,9 @@ def only_forms(decls, code, calls, address):
     if 'hoist_receivers' in ONLY:
         for v in hoist_receivers(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'join_tails' in ONLY:
+        for v in join_tails(code):
+            forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
     if 'void_flips' in ONLY:
         void = voided(code)
         if void:
@@ -5930,6 +6002,9 @@ def _forms(item):
         forms += [(d, v, calls)]
         # with the callees pure (fn_005ac690: stdu before the argument mr)
         forms += [(d, v, c) for c in pure_stubs(calls)]
+    # A tail GCC copied into both branches written once (join_tails).
+    for v in join_tails(code):
+        forms += [(decls, x, calls) for x in [v] + flips(v)[:2]]
     # Pointers passed zero-extended to a long long parameter (wide_ptr_args).
     for v, c in wide_ptr_args(code, calls):
         forms += [(decls, v, c)]
