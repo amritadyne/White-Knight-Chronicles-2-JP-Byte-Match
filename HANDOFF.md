@@ -28,6 +28,117 @@ tools.
 - **28,982 match** (2026-12-22): Lark's member_arrays_at (+13), the
   lifter's float results loaded through r3, four by hand and four from
   randperm. Nothing lost.
+- **29,013 match** (2026-12-22): hkMemoryResourceContainer(name) C2/C1
+  0xd12ad4/0xd12d50 (+2), with the same four-level chain: `m_name =
+  strDup(name); m_owned = true; m_parent = 0;` in the body, and two
+  default-built hkArrays.
+- **29,011 match** (2026-12-22): the flag ctors of hkMemoryResourceContainer
+  0xd12ce8/0xd12fd0 and hkMemoryResourceHandle 0xd12df0/0xd13038 (+4).
+  Two vptr stores survive here, which takes a chain of hkReferencedObject
+  → hkResourceBase → hkResourceContainer/Handle → own: with one fewer
+  level both stores are dropped.
+  - The container loop `m_children[i]->m_parent = this`.
+  - The handle loop needs a reference, `ExternalLink& l = m_references[i];
+    l.m_8 = 0; l.m_9 = 0;`.
+  Also open: hkMemoryResourceContainer_3 0xd12ad4 (calls 0xc87a30), and
+  0xf6bfbc (148 bytes: four copies of one global vector plus floats).
+- **29,007 match** (2026-12-22): hkpConstraintInstance(priority) C2/C1
+  0xdea0f0/0xdea14c (+2). The hkSmallArray m_listeners has no
+  constructor: it is set in the body after the scalars, through a
+  pointer (`hkSmallArray<void*>* l = &m_listeners; l->init();`), and
+  init() stores capacity, size, data in that order. The scalar order is
+  from hill.py. Still stuck, on register numbering only:
+  - hkpPhysicsSystem() 0xe6d448/0xe6da60 (64%: four hkArrays plus
+    name, userData, active; r10 and r11 swapped);
+  - the tyremarks 0xf575b0. No hkArray constructor form helps either.
+- **29,005 match** (2026-12-22): Moss's branch (28,985) merged with
+  main (28,961, Lark's merge). Nothing lost.
+- **28,985 match** (2026-12-22): four ctor pairs (+8):
+  - hkpGunProjectile(gun, body) 0xf3f8e4/0xf3f948: an
+    hkpContactListener at 8, five extra primary virtuals, and
+    `m_body->addReference()`;
+  - hkpCharacterContext(manager, state) 0xeff490/0xeff504: the scalars
+    are in the initializer list, the three floats in the body in the
+    order hill.py found;
+  - hkpDashpotAction and hkpAngularDashpotAction 0xf26614/0xf26670 and
+    0xf260b0/0xf26108: `: hkpBinaryAction(a, b, userData)`, a linker
+    stub call (our nop against the original's TOC restore is accepted),
+    floats first, then the setZero4/setIdentity calls. setIdentity
+    loads an extern global vector.
+- **28,977 match** (2026-12-22): +5 more destructors:
+  - hkpConvexPieceMeshShape D2/D1/D0 0xddbb68/0xddb560/0xddbbec. The
+    D1 is the one with a thunk in front of it;
+  - hkBaseObject_10 D0 0xd9ff68, with its single D2/D1 body 0xd9fe9c:
+    an hkRefPtr at 8 (`if (p) removeReference; p = 0;`), then hkArrays
+    at 16 and 28 (4- and 64-byte elements).
+  tools/research/d0scan.py lists the D0s still unmatched: the
+  hkpCollisionDispatcher, hkpStorageExtendedMeshShape and
+  hkpStorageMeshShape ones (364-496 bytes).
+  Also open: 0xd9fc18 (344 bytes) and 0xda0088.
+- **28,972 match** (2026-12-22): +11 Havok destructors, each written
+  as an out-of-line virtual dtor declared after a key-function virtual:
+  - the 0xf291b4 filter's D2/D1/D0 0xf297c0/0xf299e8/0xf298b8 (+10
+    thunks). It matched with the callee-saved registers that are saved
+    but never used, so that oddity follows from the source;
+  - hkpBvShape D2/D1/D0 0xde4d18/0xde4da8/0xde4e38;
+  - hkpTriSampledHeightFieldCollection 0xde47e0/0xde4744/0xde4884:
+    `m_heightfield->removeReference()`, an hkArray<u16> member, and
+    four extra primary virtuals;
+  - hkpTriSampledHeightFieldBvTreeShape D0 0xde2f78, with its single
+    D2/D1 body 0xde3018.
+- **28,961 match** (2026-12-22): +5 Havok D0s (deleting dtors):
+  hkpMoppBvTreeShape 0xd89b4c, hkpPairCollisionFilter 0xf02500,
+  hkpShapeCollection 0xd81ad8, hkpConvexPieceShape 0xddc744 and
+  hkpConvexVerticesShape 0xd8ec58. tools/research/d0conv.py turns a
+  destroy_ file into an out-of-line virtual destructor, declared last so
+  the key function stays first, with the class operator delete. It also
+  maps D2/D1/D0 and the thunks; tools/research/hk_reinst.sh installs
+  the result over the old file. Where the binary has a single D2/D1
+  body (abstract classes), map D1 to the D2 address.
+  tools/research/callers.py lists unmatched callers of given addresses.
+- **28,956 match** (2026-12-22): the hkpConstraintCollisionFilter D0
+  0xf01a5c (+1). The destructor is now defined out of line (cf0
+  declared first as the key function), with hkReferencedObject's class
+  `operator delete` (`fn_00c8f930(tls, p, m_memSizeAndFlags, 40)`), so
+  the file emits D0, D1 and D2 plus 10 non-virtual thunks. The thunks
+  are mapped too: they were already matched as gen_ entries, and a
+  second name for an address is harmless.
+- **28,955 match** (2026-12-22): +8 Havok filter functions:
+  - the hkpCollisionFilter_3 ctor 0xf291b4/0xf2952c: like the
+    entity filter, but with a child pointer at 52 and `if (child)
+    addReference`;
+  - the hkpConstraintCollisionFilter ctor 0xf014e0/0xf01824
+    (`: hkpPairCollisionFilter(child) { m_type = 6; }`) and its D2/D1
+    0xf01488/0xf01b18, where the hkpConstraintListener at 64 restores
+    its own vptr before the out-of-line base destructor is called;
+  - the hkpPairCollisionFilter D2/D1 0xf0225c/0xf02608 (`if (m_childFilter)
+    removeReference`, the out-of-line hkPointerMap dtor at 48, then
+    the inline base destructors).
+  All the destructors use the destroy_ trick. The four extra primary
+  virtuals belong to the constraint filter, not to the pair filter.
+- **28,947 match** (2026-12-22): two more filter ctors on the same
+  out-of-line hkpCollisionFilter() (+4). The base is 48 bytes.
+  - hkpDisableEntityCollisionFilter 0xf2afd4/0xf2b158: an
+    hkpEntityListener second base at 48, an hkArray at 52, and two
+    extra primary virtuals (the vtable offsets are +8).
+  - hkpGroupCollisionFilter 0xf2c050/0xf2c160: `m_noGroupCollisionEnabled
+    = true;` then a 32-step loop that zeroes the groups. The loop matches
+    only through an inline setter, `setGroup(i, 0)`: a plain
+    `m_collisionGroups[i] = 0` swaps the add operands.
+- **28,943 match** (2026-12-22): the hkpCollisionFilterList() C2/C1
+  0xdd3fe0/0xdd405c (+2): the base hkpCollisionFilter() is
+  out-of-line (call targets are masked, so it only needs a
+  declaration), plus an hkArray at 48. Stuck at 65-79% on scheduling
+  alone:
+  - the motor ctors hkpCallbackConstraintMotor(type, func)
+    0xe65b04/0xe65b54 and hkpSpringDamperConstraintMotor(k, d, max)
+    0xe65eac/0xe65fa0. They are three inline levels deep (the
+    hkReferencedObject and motor stores go through zext r9, the rest
+    through r3). The TOC load order and the derived-vptr store position
+    differ; hill.py over the body found nothing;
+  - the hkpBallGun ctor 0xf3ba18/0xf3bc78 (50%): the inline
+    hkThreadMemory free-list pop and hkQueue::setCapacity are written
+    (build/try/hc/bg_d2.cpp), and only register choice differs.
 - **28,961 match** (2026-12-22): main (28,941: Moss's Havok gun
   constructors) merged with Lark's 28,921. Nothing lost.
 - **28,921 match** (2026-12-22): main (28,901: Moss's Havok finish

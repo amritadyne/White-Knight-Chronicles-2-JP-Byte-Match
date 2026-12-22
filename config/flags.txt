@@ -127,6 +127,26 @@ src/game/hkpProjectileGun_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpGravityGun_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpMountedBallGun_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpGravityGun_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpCollisionFilterList_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpDisableEntityCollisionFilter_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpGroupCollisionFilter_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpCollisionFilter_3_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConstraintCollisionFilter_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpPairCollisionFilter_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpCollisionFilter_3_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpBvShape_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpTriSampledHeightFieldCollection_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpTriSampledHeightFieldBvTreeShape_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConvexPieceMeshShape_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkBaseObject_10_dtor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpGunProjectile_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpCharacterContext_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpDashpotAction_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpAngularDashpotAction_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConstraintInstance_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkMemoryResourceContainer_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkMemoryResourceHandle_fctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkMemoryResourceContainer_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).
