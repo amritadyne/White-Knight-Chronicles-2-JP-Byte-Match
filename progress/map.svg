@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.135% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,790 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.148% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,796 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -13490,8 +13490,9 @@
 <rect x="777.49" y="93.48" width="3.61" height="7.20" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="777.49" y="93.48" width="3.61" height="7.20" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>meResMdsMeshes_3: 0.00% matched, 0.00% fuzzy, 968 bytes</title>
+<g><title>meResMdsMeshes_3: 100.00% matched, 100.00% fuzzy, 968 bytes</title>
 <rect x="781.10" y="93.48" width="3.61" height="7.20" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="781.10" y="93.48" width="3.61" height="7.20" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>meResTexProj_2: 0.00% matched, 0.00% fuzzy, 428 bytes</title>
 <rect x="777.49" y="100.68" width="2.21" height="5.19" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -13514,8 +13515,9 @@
 <g><title>meResTexProjAnimeClip: 0.00% matched, 0.00% fuzzy, 468 bytes</title>
 <rect x="797.84" y="93.48" width="3.23" height="3.90" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>meResAnimeClip_4: 0.00% matched, 0.00% fuzzy, 968 bytes</title>
+<g><title>meResAnimeClip_4: 100.00% matched, 100.00% fuzzy, 968 bytes</title>
 <rect x="794.72" y="97.37" width="6.34" height="4.10" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="794.72" y="97.37" width="6.34" height="4.10" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>meResCameraAnimeClip_2: 0.00% matched, 0.00% fuzzy, 496 bytes</title>
 <rect x="801.06" y="93.48" width="4.90" height="2.72" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -17735,10 +17737,9 @@
 <g><title>auto_00fdf1b0: 0.00% matched, 0.00% fuzzy, 2,004 bytes</title>
 <rect x="845.48" y="468.54" width="7.65" height="7.04" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpFixedBufferCdPointCollector: 1.83% matched, 1.83% fuzzy, 4,592 bytes</title>
+<g><title>hkpFixedBufferCdPointCollector: 4.97% matched, 4.97% fuzzy, 4,592 bytes</title>
 <rect x="853.12" y="447.54" width="9.48" height="13.02" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="853.12" y="460.32" width="9.48" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="853.12" y="460.32" width="9.48" height="0.24" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="853.12" y="459.91" width="9.48" height="0.65" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkCpuWorldLinearCastCollector: 9.51% matched, 9.51% fuzzy, 1,640 bytes</title>
 <rect x="862.60" y="447.54" width="7.14" height="6.17" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -17783,9 +17784,9 @@
 <g><title>hkKdTreeCpuBroadphaseCastCollector_4: 0.00% matched, 0.00% fuzzy, 1,124 bytes</title>
 <rect x="861.46" y="471.93" width="8.28" height="3.65" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpFixedBufferRayHitCollector: 5.24% matched, 5.24% fuzzy, 1,680 bytes</title>
+<g><title>hkpFixedBufferRayHitCollector: 13.81% matched, 13.81% fuzzy, 1,680 bytes</title>
 <rect x="869.74" y="421.44" width="5.22" height="8.65" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="869.74" y="429.63" width="5.22" height="0.45" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="869.74" y="428.89" width="5.22" height="1.19" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkCpuWorldRayCastCollector: 13.49% matched, 13.49% fuzzy, 1,156 bytes</title>
 <rect x="874.96" y="421.44" width="5.91" height="5.25" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

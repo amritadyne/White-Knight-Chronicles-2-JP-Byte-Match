@@ -286,3 +286,13 @@
 003e1df4 ._ZN13bits_003e1df43setEib
 003e1fd4 ._ZN13bits_003e1fd43setEib
 003e21b4 ._ZN13bits_003e21b43setEib
+00c74ce8 ._ZN12res_00c74ce8D1Ev
+00c74b18 ._ZN12res_00c74ce8D0Ev
+00c774d8 ._ZN12res_00c774d8D1Ev
+00c77308 ._ZN12res_00c774d8D0Ev
+00fdfc00 ._ZN11fl_00fdfc00D0Ev
+00fe3dc8 ._ZN11fl_00fe3dc8D0Ev
+00fe0008 ._ZN11fl_00fdfc00D2Ev
+00fe0008 ._ZN11fl_00fdfc00D1Ev
+00fe3dbc ._ZN11fl_00fe3dc8D2Ev
+00fe3dbc ._ZN11fl_00fe3dc8D1Ev
