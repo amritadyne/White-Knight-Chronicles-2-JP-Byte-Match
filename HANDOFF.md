@@ -25,6 +25,9 @@ tools.
 
 ## Current state
 
+- **28,144 match** (2026-12-22): Lark's all_typed_results and
+  valued_voids with reorders (+3) merged with Moss's bitfield constant
+  bits (28,141). Nothing lost.
 - **28,140 match** (2026-12-21 night): Lark's bool_tests (+30), extern
   pure_stubs, global_arrays, wide_mixed_params and bool_stores with
   valued_voids (65 in all, see the lark-1 entry) merged with Moss's
@@ -124,6 +127,19 @@ tools.
     fn_009b2e60 (four copies, 82%): the `== -1` arm is the fall-through in
     the original; flips, if/else and a switch don't reproduce it.
     fn_00084f94: wide a0 fixes the extsw but swaps r30/r31.
+  - **`all_typed_results` (+1)**: lift.typed_results for every callee at
+    once (fn_002e4b94: two callees whose objects get virtual calls).
+    **`valued_voids` with reorders (+2)**: up to eight reorders in
+    restricted runs, three in the default cycle (fn_003305ec,
+    fn_00321930: memset's `li r4`, then the stores in the third order;
+    75,671 variants for +2, so not more). Dead end: bool_params for bytes
+    passed on (`(u8)((u8)aN)`) or tested (`(u32)(aN) & 0xff`), as bool or
+    u8, with wide_params: 11,183 variants, 0.
+  - Looked at, not solved: fn_00b4a48c (97%, cmpw operands swapped in a
+    do-while's test; swapping the source operands or the order of the
+    two variables' assignments and declarations doesn't change it);
+    fn_0003f364 (97%, `rlwinm 8,16,23` for `(short)(f_1 << 8 | f_2)`:
+    ours masks 0xffffff00); fn_004a82d8 (registers all through).
   - HANDOFF's lead fn_005b06e4 was already matched (src/perm, pure_stubs,
     cc7bef8); fn_0001f324 by Moss (moss-11).
   - Survey script (same-length near-misses below 0xbd0000 grouped by the
