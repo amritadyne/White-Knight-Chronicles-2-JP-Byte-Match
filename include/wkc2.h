@@ -22,6 +22,10 @@ typedef vector float       vec;   /* 16 bytes, 16-byte aligned */
 struct BF8 { bool b7 : 1; bool b6 : 1; bool b5 : 1; bool b4 : 1; bool b3 : 1; bool b2 : 1; bool b1 : 1; bool b0 : 1; };
 #endif
 
+/* A float in all four elements of a vector: a constant is read with lvlx from
+ * the TOC, a variable goes through the stack (lvewx). */
+static inline vector float vsplat(float x) { return (vector float){x, x, x, x}; }
+
 /* A field at a byte offset, for code whose structures are not recovered yet. */
 #define FIELD(type, base, offset) (*(type*)((char*)(base) + (offset)))
 
