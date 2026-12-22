@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,543 match** (2026-12-22): Moss's hkString by hand (+6).
 - **28,537 match** (2026-12-22): Moss's hkClass reflection methods by hand
   (+14) and permute.member_inits (+2). Nothing lost.
 - **28,521 match** (2026-12-22): Moss's finish constructor by hand (+1).
@@ -695,6 +696,15 @@ tools.
       r3 with a shared extsw), fn_00cf31c0 (hkVersionRegistry, 72.5%:
       the vtable read is scheduled before the third getName call), the
       rest of these three units (0 to 7%, larger).
+    - **hkString by hand (+6, src/game/auto_00c868d4_*.cpp).** atof,
+      snprintf (va_list from `__builtin_va_list`; the size parameter of
+      the callee must be unsigned int), strLwr and strUpr (the
+      conversion as an inline toLower/toUpper of a char, indexing
+      `s[i]`), endsWith (`m_data[start + i]`), lastIndexOf (the end
+      clamped with an `if`, not `?:`). Open: strNcmp and strNcasecmp
+      wrappers (fn_00c86b04, fn_00c86ff0, 82%: the original zero-extends
+      the count before stdu), beginsWith (fn_00c874b8, 77.5%, registers
+      only), asLowerCase and asUpperCase (loop-alignment nop).
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset
