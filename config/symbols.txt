@@ -304,3 +304,9 @@
 00f56a90 ._ZN25hkpVehicleDefaultSteeringC1Ev
 00f57170 ._ZN29hkpVehicleDefaultTransmissionC2Ev
 00f573b8 ._ZN29hkpVehicleDefaultTransmissionC1Ev
+00d12748 ._ZN22hkMemoryResourceHandleC2Ev
+00d12c94 ._ZN22hkMemoryResourceHandleC1Ev
+00d80e70 ._ZN18hkpShapeCollectionC2Eii
+00d812e0 ._ZN18hkpShapeCollectionC1Eii
+00d8b2e8 ._ZN15hkpCapsuleShapeC2ERK9hkVector4S2_f
+00d8b4d0 ._ZN15hkpCapsuleShapeC1ERK9hkVector4S2_f

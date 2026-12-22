@@ -25,6 +25,12 @@ tools.
 
 ## Current state
 
+- **28,810 match** (2026-12-22): Moss's hkMemoryResourceHandle,
+  hkpShapeCollection and hkpCapsuleShape constructors (+6).
+  hkpShapeCollection's hkpShapeContainer vptr is an `addi` +60, which
+  needs 13 primary slots (8 dummy virtuals). hkpCapsuleShape needs
+  hkVector4 with a user-defined member `operator=`. Without it GCC
+  folds `&m_vertexA` into the offsets.
 - **28,804 match** (2026-12-22): Moss's Havok vehicle default
   constructors (+8): analog driver input, brake, steering and
   transmission, all C2/C1 pairs. They have the hkpSphereShape shape:

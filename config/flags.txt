@@ -40,6 +40,9 @@ src/game/hkpVehicleDefaultAnalogDriverInput_3_ctor.cpp -O2 -fno-strict-aliasing 
 src/game/hkpVehicleBrake_3_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpVehicleDefaultSteering_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkpVehicleDefaultTransmission_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkMemoryResourceHandle_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpShapeCollection_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
+src/game/hkpCapsuleShape_2_ctor.cpp -O2 -fno-strict-aliasing -fno-exceptions
 
 # Library functions with fully unrolled loops (unrolled only at -O3; their
 # units' other functions match at -O2 so far).
