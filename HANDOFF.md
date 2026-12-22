@@ -25,6 +25,7 @@ tools.
 
 ## Current state
 
+- **28,622 match** (2026-12-22): Moss's locale facet destructors as C++ (+8).
 - **28,614 match** (2026-12-22): Moss's Havok actions as C++ with -fno-exceptions (+10), char collate hash (+1).
 - **28,603 match** (2026-12-22): Moss's slot find/set at -O3 (+2).
 - **28,601 match** (2026-12-22): Moss's small table functions, two at -O3 (+3).
@@ -830,9 +831,16 @@ tools.
       virtual so their vtables and inline destructors stay out of the
       file. check.py ignores a compiled D0 or D2 whose D1 is mapped by
       hand. **Lead:** every Havok constructor/destructor family with
-      reference counting (and the facet destructors' "two copies of
-      this", which may be the same EH effect) is worth retrying with
-      -fno-exceptions.
+      reference counting is worth retrying as C++ with -fno-exceptions.
+    - **Locale facet destructors (+8, src/game/*_facets.cpp).** The
+      "two copies of `this`" of the facet destructors (fn_0102c074 and
+      its family) come from a second inlined base: facet derives from
+      `_Facet_base`, each inlined base destructor gets its own copy.
+      With that, `delete[]` of each string member through a nothrow
+      `operator delete[]` labelled fn_00bada44, and an empty derived
+      (_byname) class for the 184-byte ones, all 8 match. Generally: a
+      destructor that keeps extra copies of `this` has that many
+      inlined base destructors.
     - **Member inits (permute.member_inits, +2).** Three or more constant
       stores to one object's members, written as an inline init()
       of a struct laid out at those offsets, which sets them in offset
