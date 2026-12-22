@@ -25,6 +25,11 @@ tools.
 
 ## Current state
 
+- **28,886 match** (2026-12-22): hkpBvShape and hkpTransformShape
+  finish functions (+2), with an hkpSingleShapeContainer member built
+  as `m_childShape(flag)`. hkpConvexListShape 0xd9eae4 gets the
+  secondary vptr right with `hkEnum<hkpShapeType,u32>` and 17 dummy
+  virtuals, but has the same r0/r9 swap of its two type constants.
 - **28,884 match** (2026-12-22): Moss's 7 hkpMotion and 1
   hkpMultiRayShape finish functions (+8). The hkpMotion(flag)
   constructor does `if (flag.m_finishing) m_gravityFactor = 1.0 half`
