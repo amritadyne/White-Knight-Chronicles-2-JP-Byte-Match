@@ -25,6 +25,8 @@ tools.
 
 ## Current state
 
+- **28,322 match** (2026-12-22): Lark's sorted_stores (+7) and
+  field_indexes (+2). Nothing lost.
 - **28,313 match** (2026-12-22): main (28,311) merged with Lark's
   join_tails (28,308). Nothing lost.
 - **28,308 match** (2026-12-22): Lark's join_tails (+2). Nothing lost.
@@ -208,6 +210,21 @@ tools.
     static-initializer near-misses left are other shapes: struct copies
     from constant records (fn_0081231c), float members (fn_006ab0ec and
     five of 276 bytes, where the lift splits a record's TOC slots).
+  - **`sorted_stores` (permute.py, +7).** A run of 3+ stores to one
+    base's members (and the temporaries loaded for them just before)
+    written in member order with the temporaries inlined: an initializer
+    or constructor sets members in declaration order, the lift lists
+    them as scheduled (fn_006ab0ec: a static object's nine members,
+    floats read through temporaries). With the static initializers'
+    void_flips forms it needs `defined_objects`: only the globals whose
+    address goes to a call (the objects) defined, the constant records
+    they copy from extern (defining every global is 69%). 17,312
+    variants. fn_0081231c (a 16-byte record copied into a 0x30 object)
+    stays at 91.8% in every order a hill climb found.
+  - **`field_indexes` (permute.py, +2).** `FIELD(T, (i << S) + base, D)`
+    with 1 << S the size of T written as `((T*)(base))[i + D / size]`:
+    GCC adds the index first (fn_002ccef4: `add r4,r4,r3` where the
+    FIELD form gives `add r4,r3,r4`). 6,832 variants.
   - **`join_tails` (permute.py, +2).** GCC copies a short tail (a call
     and the return) into both branches of an if; the lift writes both
     copies, and the first takes the other branch's hoisted argument

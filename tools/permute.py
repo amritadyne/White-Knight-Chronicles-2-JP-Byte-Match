@@ -3091,6 +3091,147 @@ def _call_args(stmt):
     return args + ([cur] if cur.strip() else [])
 
 
+_ELEM_SIZE = {'u8': 1, 's8': 1, 'char': 1, 'bool': 1, 'u16': 2, 's16': 2, 'short': 2, 'u32': 4, 's32': 4,
+              'int': 4, 'float': 4, 'void*': 4, 'u64': 8, 's64': 8, 'double': 8, 'long long': 8}
+
+
+def _top_terms(text):
+    """The terms of a top-level sum a + b (+ ...), or [text]."""
+    out, depth, last = [], 0, 0
+    k = 0
+    while k < len(text):
+        ch = text[k]
+        if ch == '(':
+            depth += 1
+        elif ch == ')':
+            depth -= 1
+        elif depth == 0 and text.startswith(' + ', k):
+            out.append(text[last:k])
+            last = k + 3
+            k += 3
+            continue
+        k += 1
+    return out + [text[last:]]
+
+
+def field_indexes(code):
+    """[code] with FIELD(T, scaled index + base, D) (D a multiple of T's
+    size, the index scaled by it) written as an array element,
+    ((T*)(base))[i + D / size]: GCC then adds the index to the base in
+    that order (fn_002ccef4: `add r4,r4,r3` where the FIELD form gives
+    `add r4,r3,r4`). Every such place, then each alone (up to 4)."""
+    spots = []
+    for m in re.finditer(r'FIELD\(((?:\w+ )?\w+\*?), ', code):
+        start = m.start() + len('FIELD')
+        end = _balanced(code, start)
+        if end is None:
+            continue
+        ty = m.group(1)
+        size = _ELEM_SIZE.get(ty)
+        if not size:
+            continue
+        inner = code[m.end():end - 1]
+        # inner is "<base expr>, D": the last top-level comma
+        depth, comma = 0, None
+        for k, ch in enumerate(inner):
+            depth += (ch == '(') - (ch == ')')
+            if ch == ',' and depth == 0:
+                comma = k
+        if comma is None:
+            continue
+        expr, d = inner[:comma], inner[comma + 1:].strip()
+        if not re.fullmatch(r'\d+', d) or int(d) % size:
+            continue
+        terms = _top_terms(expr)
+        if len(terms) != 2:
+            continue
+        for n in (0, 1):
+            t = terms[n]
+            if t.startswith('(int)(') and _balanced(t, 5) == len(t):
+                t = t[5:]
+            si = _scaled_index(t)
+            if not si or si[1] != size or (size == 1 and not re.fullmatch(r'\(?a\d+\)?|\(?[tv]\d+\)?', si[0])):
+                continue
+            base = terms[1 - n]
+            k = int(d) // size
+            idx = si[0] if not k else f'{si[0]} + {k}'
+            spots.append((m.start(), end, f'(({ty}*)({base}))[{idx}]'))
+            break
+    if not spots:
+        return []
+    def make(chosen):
+        text = code
+        for s, e, new in sorted(chosen, reverse=True):
+            text = text[:s] + new + text[e:]
+        return text
+    out = [make(spots)]
+    if len(spots) > 1:
+        out += [make([x]) for x in spots[:4]]
+    return out
+
+
+_SS_STORE = re.compile(r'^(\s+)(\(&g_[0-9a-f]{8}_\d+\)->|a\d+->|t\d+->)(f_[0-9a-f]+) = (.+);$')
+_SS_TEMP = re.compile(r'^(\s+)([vt]\d+) = (.+);$')
+
+
+def sorted_stores(code):
+    """[code] with each run of three or more stores to members of one base
+    (and temporaries loaded for them just before) written in member order
+    with the temporaries inlined: a constructor or an initializer sets the
+    members in declaration order, the lift lists them as scheduled
+    (fn_006ab0ec: a static object's nine members, floats read through
+    temporaries). Every run, then each alone (up to 4). [] if none."""
+    lines = code.split('\n')
+    runs, i = [], 0
+    while i < len(lines):
+        j, temps, stores, base = i, {}, [], None
+        while j < len(lines):
+            m = _SS_STORE.match(lines[j])
+            if m and (base is None or m.group(2) == base) and (not stores or m.group(1) == stores[0][0]):
+                base = m.group(2)
+                stores.append((m.group(1), m.group(3), m.group(4)))
+                j += 1
+                continue
+            t = _SS_TEMP.match(lines[j])
+            if t and not stores and '(' in t.group(3) and not re.search(r'\bfn_|\bstub_|->vf', t.group(3)):
+                temps[t.group(2)] = (j, t.group(3))
+                j += 1
+                continue
+            break
+        if len(stores) >= 3:
+            offs = [int(s[1][2:], 16) for s in stores]
+            if offs != sorted(offs) and len(set(offs)) == len(offs):
+                runs.append((i, j, temps, stores, base))
+        i = max(j, i + 1)
+    if not runs:
+        return []
+
+    def make(chosen):
+        new = list(lines)
+        for i, j, temps, stores, base in sorted(chosen, key=lambda r: -r[0]):
+            after = '\n'.join(lines[j:])
+            inl = {v: load for v, (_, load) in temps.items() if not re.search(rf'\b{v}\b', after)
+                   and sum(len(re.findall(rf'\b{v}\b', e)) for _, _, e in stores) == 1}
+            body = []
+            for ind, f, e in sorted(stores, key=lambda s: int(s[1][2:], 16)):
+                for v, load in inl.items():
+                    e = re.sub(rf'\b{v}\b', f'({load})', e)
+                body.append(f'{ind}{base}{f} = {e};')
+            keep = [lines[k] for v, (k, _) in sorted(temps.items(), key=lambda x: x[1][0]) if v not in inl]
+            new[i:j] = keep + body
+        return '\n'.join(new)
+    out = [make(runs)] + ([make([r]) for r in runs[:4]] if len(runs) > 1 else [])
+    return list(dict.fromkeys(x for x in out if x != code))
+
+
+def defined_objects(decls, code):
+    """defined_globals for the globals whose address the code passes to a
+    call (a static initializer's objects), the others kept extern (its
+    constant records: fn_006ab0ec)."""
+    passed = set(re.findall(r'\(void\*\)\(\(&(?:\(&)?(g_[0-9a-f]{8}_\d+)', code))
+    return defined_except(decls, {n for n in re.findall(r'\b(g_[0-9a-f]{8}_\d+);$', '\n'.join(decls), re.M)} - passed)
+
+
 def all_typed_results(code, calls):
     """[(code, calls)]: lift.typed_results for every such callee at once
     (fn_002e4b94: two callees whose objects get virtual calls, each alone
@@ -5739,6 +5880,15 @@ def only_forms(decls, code, calls, address):
     if 'hoist_receivers' in ONLY:
         for v in hoist_receivers(code):
             forms += [(decls, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'field_indexes' in ONLY:
+        for v in field_indexes(code):
+            forms += [(decls, x, calls) for x in [v] + reorders(v)[:2] + flips(v)[:2]]
+    if 'sorted_stores' in ONLY:
+        for v in sorted_stores(code):
+            forms += [(d, v, calls) for d in (decls, defined_globals(decls))]
+        void = voided(code)
+        for f in (tail_flips(void) if void else []):
+            forms += [(d, v, calls) for v in sorted_stores(f) for d in (defined_globals(decls), defined_objects(decls, void))]
     if 'join_tails' in ONLY:
         for v in join_tails(code):
             forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
@@ -6002,6 +6152,12 @@ def _forms(item):
         forms += [(d, v, calls)]
         # with the callees pure (fn_005ac690: stdu before the argument mr)
         forms += [(d, v, c) for c in pure_stubs(calls)]
+    # A scaled index plus a base as an array element (field_indexes).
+    for v in field_indexes(code):
+        forms += [(decls, v, calls)]
+    # Stores to one base's members in member order (sorted_stores).
+    for v in sorted_stores(code):
+        forms += [(decls, v, calls)]
     # A tail GCC copied into both branches written once (join_tails).
     for v in join_tails(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:2]]
@@ -6155,6 +6311,9 @@ def _forms(item):
     void = voided(code)
     if void and defined != decls and not big:
         forms += [(defined, v, calls) for v in tail_flips(void)]
+        # with the members set in order (sorted_stores; fn_006ab0ec)
+        forms += [(d, v2, calls) for v in tail_flips(void)[:1] for v2 in sorted_stores(v)
+                  for d in (defined, defined_objects(decls, void))]
     # with template static members' guards as `if (++G == 1)` (static_guards)
     sg = static_guards(void or code) if not big else None
     if sg:
