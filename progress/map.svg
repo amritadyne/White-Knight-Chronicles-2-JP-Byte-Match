@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.277% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">28,977 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 12.281% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">28,985 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -16895,10 +16895,9 @@
 <rect x="719.79" y="540.00" width="27.01" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
 <rect x="719.79" y="540.00" width="27.01" height="0.00" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpCharacterContext: 29.98% matched, 29.98% fuzzy, 1,748 bytes</title>
+<g><title>hkpCharacterContext: 43.25% matched, 43.25% fuzzy, 1,748 bytes</title>
 <rect x="746.80" y="507.87" width="5.03" height="9.33" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="746.80" y="514.41" width="5.03" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="746.80" y="514.41" width="5.03" height="2.80" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="746.80" y="513.17" width="5.03" height="4.04" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpCharacterState: 100.00% matched, 100.00% fuzzy, 108 bytes</title>
 <rect x="751.84" y="507.87" width="4.90" height="0.59" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -17014,13 +17013,13 @@
 <rect x="823.55" y="435.97" width="8.45" height="9.50" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="823.55" y="443.27" width="8.45" height="2.20" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpAngularDashpotAction_2: 12.04% matched, 12.04% fuzzy, 1,828 bytes</title>
+<g><title>hkpAngularDashpotAction_2: 21.66% matched, 21.66% fuzzy, 1,828 bytes</title>
 <rect x="823.55" y="445.47" width="8.45" height="5.81" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="823.55" y="450.58" width="8.45" height="0.70" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="823.55" y="450.02" width="8.45" height="1.26" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpDashpotAction_2: 12.38% matched, 12.38% fuzzy, 1,228 bytes</title>
+<g><title>hkpDashpotAction_2: 27.36% matched, 27.36% fuzzy, 1,228 bytes</title>
 <rect x="832.00" y="435.97" width="8.39" height="3.93" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="832.00" y="439.42" width="8.39" height="0.49" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="832.00" y="438.83" width="8.39" height="1.08" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpMotorAction_2: 11.70% matched, 11.70% fuzzy, 1,436 bytes</title>
 <rect x="832.00" y="439.90" width="8.39" height="4.60" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -17153,8 +17152,9 @@
 <rect x="797.33" y="537.38" width="3.40" height="2.62" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="797.33" y="537.38" width="3.40" height="2.62" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpGunProjectile_2: 0.00% matched, 0.00% fuzzy, 308 bytes</title>
+<g><title>hkpGunProjectile_2: 64.94% matched, 64.94% fuzzy, 308 bytes</title>
 <rect x="800.74" y="537.38" width="3.16" height="2.62" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="800.74" y="538.30" width="3.16" height="1.70" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpProjectileGun_3: 6.52% matched, 6.52% fuzzy, 3,376 bytes</title>
 <rect x="803.89" y="480.58" width="12.59" height="7.20" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

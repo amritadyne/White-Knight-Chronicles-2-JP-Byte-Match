@@ -25,6 +25,18 @@ tools.
 
 ## Current state
 
+- **28,985 match** (2026-12-22): four ctor pairs (+8):
+  - hkpGunProjectile(gun, body) 0xf3f8e4/0xf3f948: an
+    hkpContactListener at 8, five extra primary virtuals, and
+    `m_body->addReference()`;
+  - hkpCharacterContext(manager, state) 0xeff490/0xeff504: the scalars
+    are in the initializer list, the three floats in the body in the
+    order hill.py found;
+  - hkpDashpotAction and hkpAngularDashpotAction 0xf26614/0xf26670 and
+    0xf260b0/0xf26108: `: hkpBinaryAction(a, b, userData)`, a linker
+    stub call (our nop against the original's TOC restore is accepted),
+    floats first, then the setZero4/setIdentity calls. setIdentity
+    loads an extern global vector.
 - **28,977 match** (2026-12-22): +5 more destructors:
   - hkpConvexPieceMeshShape D2/D1/D0 0xddbb68/0xddb560/0xddbbec. The
     D1 is the one with a thunk in front of it;
