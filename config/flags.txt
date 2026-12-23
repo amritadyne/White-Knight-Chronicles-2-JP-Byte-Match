@@ -8,6 +8,15 @@ src/usa/game/CPostEffectManager.cpp -O2 -fno-ivopts
 
 # Havok built without exceptions: no landing pads around the reference
 # counting calls of its constructors and destructors.
+src/game/hkpShapeCollectionAgent_process.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkpShapeCollectionAgent_closest.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkpShapeCollectionAgent_cast.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkpShapeCollectionAgent_penetrations.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkpShapeCollectionAgent_cleanup.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkpMultiSphereAgent_cleanup.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkpMultiSphereAgent_closest.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkpMultiSphereAgent_penetrations.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkpMultiSphereAgent_cast.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkBufferedStreamReader_refill.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkBufferedStreamWriter_seek.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkpBvAgent_closest.cpp -O3 -fno-strict-aliasing -fno-exceptions

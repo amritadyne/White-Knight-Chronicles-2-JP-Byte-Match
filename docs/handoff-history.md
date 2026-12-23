@@ -16,6 +16,21 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Warden (Havok agents from fnv_decomp, second batch, 2026-12-23): 9 of 9.**
+  00db3740, 00db3920, 00db3de8, 00db42e0, 00db47a8 (hkpShapeCollectionAgent),
+  00dc1cf0, 00dc17e0, 00dc2958, 00dc0ee8 (hkpMultiSphereAgent). Recipes:
+  - **Copying an hkTransform** (`addi rN,rB,16`+`clrldi`, four lvx, then four
+    stvx): `hkVector4* d = &c0; const hkVector4* s = &o.c0; hkVector4 x = s[0],
+    y = s[1], z = s[2], w = s[3]; d[0] = x; d[1] = y; d[2] = z; d[3] = w;`
+    Reads of its columns go through `(&c0)[i]` too. Direct members give 43%.
+    Worth trying on the unsolved fn_0018fa30 family.
+  - Agent arrays: `hkArray<P>& ar = t->agents; P* e = ar.d; int m = ar.n;`,
+    pointer before count, one `i < m` loop; the entry steps at the loop's end.
+  - A zero vector as `vxor`: `(vector float){0.0f, 0.0f, 0.0f, 0.0f}`;
+    vec_splat_u32(0) gives vspltisw.
+  - The register of a destructor's vtable store (r7 against r11) counts the
+    empty base classes: hkpSphereShape has five below it (hkBaseObject,
+    hkReferencedObject, hkpShape, hkpSphereRepShape, hkpConvexShape).
 - **Warden (Havok from a reference, fnv_decomp, 2026-12-23): 10 of 13 exact.**
   Trial: the public Fallout: New Vegas decompilation (CC0, PC, MSVC x86) holds
   Havok 7.1.0; ours is 6.6.0. Pair functions by class (RTTI vtables,
