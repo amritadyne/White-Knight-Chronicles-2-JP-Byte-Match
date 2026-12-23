@@ -60,6 +60,42 @@ Add a finished session's notes at the top of "Sessions".
     `record_search.cpp`, `flag_sets.cpp`, `wrapping_counters.cpp`,
     `named_records.cpp`. The tools find functions by scanning for
     `fn_...(`, so no macros that define functions.
+  - **Families of copies by hand (from 31,797).** Grouping the unmatched
+    functions by loosely masked words and solving one per group pays best for
+    the small ones: about 60 files in `src/game/`, 2 to 23 copies each.
+    What the source turned out to be:
+    - An array at a **multiple of 16 inside its struct** has its offset folded
+      into the index (`addi` twice or `lbzx`); in the original the array sits in
+      a nested struct at another offset: `struct rows { u8 f_0; u8 v[]; }`
+      (`byte_tables_wide.cpp` 0039a23c, `slot_entries.cpp` 003907b0,
+      `slot_entries_short.cpp` 0038e72c).
+    - `lfs f1` before the first branch and again after a call: the function
+      returns 0.0f early, the constant is no argument. `clrldi r3,r0,59`:
+      it returns an enum of 5 bits.
+    - Unread argument `mr r9,r3` at entry: `this` passed on. A field compared,
+      passed on and preloaded is a pointer member.
+    - A small inline helper with an early return gives a separate `mr r0,rN`
+      result (`key_tables.cpp`); `static inline bool has(x)` moves the
+      `if (!has(x)) return 0` block; an inline `is_free()` keeps a shared exit
+      (`slot_starts.cpp`).
+    - Two words copied with `lwz/stwu/lwz/stw`: `*to++ = *from++; *to = *from;`
+      (`pair_copies.cpp`). Repeated stores that survive: volatile registers
+      (`register_clears.cpp`).
+    - Arguments by `const pair&` and two inline constructors: base through
+      `clrldi`, derived through the plain pointer (`list_iterators.cpp`).
+    - `k & 0xff` twice as `extsh` twice: an int parameter cast to short at each
+      use (`side_entries.cpp`).
+  - Lifter: locals that lie in a leaf's red zone (`leaf_frame`), `alloca`,
+    split tests, peeled loops and more switch shapes; forms `loop_conditions`,
+    `single_copies` and the switch forms. An `addi rX,r1,-N` base below the
+    locals is tried both ways (00d9336c, 00f47f00).
+  - Not solved: 003d7e18 (4; a shared tail placed at the end, not in the first
+    branch), 0083f9ec (4; `& 1` of a bool), 00077458 and 000777f4, 002f3324
+    (5), 009b0474 (5), 00a9d53c, 0031aa48, 00197d38, 0019a15c, 0067a21c,
+    00ae7210, 00b51b40 (4; vtable constant kept in a register over the landing
+    pad), 004f3160 (6; four floats through the stack, 198), 0003fc70 (3; last
+    store), 00c5e950 (9; `beq-` with `cntlzw`), 00cda660, 00cf1eec, 00cd9ea8
+    (vtable stores through two copies of `this`).
   - Given up: 00a68978 (33 copies, prologue order only), 000ba014 and
     000ba088 (last float stored first), 00a440d0, 00a1389c, 00ac8978, the
     00a9d53c clamps, 003e9ae4 (register choice), 006aae98, 00702cac and

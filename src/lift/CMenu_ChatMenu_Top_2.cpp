@@ -5,10 +5,25 @@
 extern "C" {
 
 static int __attribute__((noinline)) stub_00805974(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static float __attribute__((noinline)) stub_00805af8(void* p0) { float r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
 int fn_00805a5c(int a0) {
     stub_00805974((int)(a0));
     return (int)(1);
+}
+
+struct unk_00805bd8_a0 {
+    char pad_0[12232];
+    u32 f_2fc8;
+    u32 f_2fcc;
+};
+void* fn_00805bd8(unk_00805bd8_a0* a0, int a1) {
+    float t0;
+    u32 v0;
+    v0 = (u32)(a0->f_2fc8);
+    t0 = stub_00805af8((void*)(a0));
+    a0->f_2fcc = (u32)((int)(v0) / (int)((int)(t0)));
+    return (void*)((int)(v0) + (int)((int)((-t0) * (float)(int)(a1 + 1))));
 }
 
 }

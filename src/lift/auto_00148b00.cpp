@@ -4,6 +4,7 @@
 
 extern "C" {
 
+static void __attribute__((noinline)) stub_001496cc(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
 static void __attribute__((noinline)) stub_00149b7c(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 void fn_01058728(void);
 void fn_010587e8(void*, void*);
@@ -26,6 +27,65 @@ void fn_001496cc(unk_001496cc_a0* a0) {
         return;
     }
     fn_010587e8((void*)(g_001496cc_0), (void*)(a0));
+}
+
+struct unk_0014971c_a0 {
+    u32 f_0;
+    char pad_4[4];
+    u32 f_8;
+};
+struct unk_0014971c_a1 {
+    u32 f_0;
+};
+extern char g_0014971c_0[];
+void fn_0014971c(unk_0014971c_a0* a0, unk_0014971c_a1* a1) {
+    if ((u32)(a1) == (u32)(0)) {
+        return;
+    }
+    if ((int)(a0->f_0) != (int)(2)) {
+        return;
+    }
+    if ((u32)(a1->f_0) > (u32)(6)) {
+        return;
+    }
+    switch ((a1->f_0)) {
+    case 0:
+        a0->f_8 = (u32)(2);
+        stub_001496cc((void*)(a0));
+        return;
+        break;
+    case 6:
+        a0->f_8 = (u32)(6);
+        stub_001496cc((void*)(a0));
+        return;
+        break;
+    case 5:
+        a0->f_0 = (u32)(3);
+        return;
+        break;
+    case 4:
+        a0->f_8 = (u32)(4);
+        stub_001496cc((void*)(a0));
+        return;
+        break;
+    case 3:
+        a0->f_8 = (u32)(5);
+        stub_001496cc((void*)(a0));
+        return;
+        break;
+    case 2:
+        a0->f_8 = (u32)(3);
+        stub_001496cc((void*)(a0));
+        return;
+        break;
+    case 1:
+        a0->f_8 = (u32)(1);
+        stub_001496cc((void*)(a0));
+        return;
+        break;
+    default:
+        break;
+    }
 }
 
 void fn_001497e4(void) {

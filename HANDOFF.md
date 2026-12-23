@@ -5,7 +5,7 @@ Read this first; it is short on purpose. Everything older is in
 for an address or a form name, don't read it.** The rules are in
 [AGENTS.md](AGENTS.md).
 
-_Last updated: 2026-12-22._
+_Last updated: 2026-12-23._
 
 ## What this is
 
@@ -18,8 +18,8 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**31,797 of 51,929 functions match** (16.48% of the code, 1,344 units
-complete), 2026-12-22. Update this number and the README's with every push.
+**32,168 of 51,929 functions match** (16.84% of the code, 1,355 units
+complete), 2026-12-23. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
 `python3 tools/research/remaining.py` prints it again):
@@ -81,8 +81,8 @@ Grep the history for an address before you start on it.
   Not solved: 008cb380 (an unused saved register).
 - `member_arrays_at` near-misses: 326 have the shape and 13 matched. Close:
   fn_0068b4c4 (97%), fn_003fa8b8 (92%), fn_005f242c (86%).
-- Byte arrays at a large offset (deltas group 7, 48 functions, fn_00570e24):
-  the original splits 3168 into 3152 + 16; ours gives `lbzx`.
+- Byte arrays at a large offset (deltas group 7, 48 functions, fn_00570e24): the original splits 3168 into 3152 + 16; ours gives `lbzx`. Put the array in
+  a nested struct at another offset than a multiple of 16 (`byte_tables_wide.cpp`).
 - **Block layout comes from branch prediction**: GCC expects a pointer not to
   be null. Whether a member, parameter or return value is a pointer or a u32
   decides which block goes out of line. Forms: `null_returns`,

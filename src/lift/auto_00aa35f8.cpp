@@ -92,4 +92,29 @@ int fn_00aa4cd0(unk_00aa4cd0_a0* a0, unk_00aa4cd0_a1* a1) {
     return (int)((int)(a0->f_4) - (int)(a1->f_4));
 }
 
+extern char g_00aa4f48_0[];
+int fn_00aa4f48(int a0, int a1, int a2, int a3, int a4, u32 a5) {
+    if ((int)(a5) >= (int)(0)) {
+        switch ((a0 + -3)) {
+        case 0:
+            return (int)((u32)((int)(a5) / (int)((u32)(a1) << 4)) * 28);
+            break;
+        case 2:
+            return (int)((u32)((int)(a5) / (int)((u32)(a1) << 2)) * 6);
+            break;
+        case 3:
+            return (int)((u32)((int)(a5) / (int)(a3)) * 1536);
+            break;
+        case 13:
+        case 14:
+            return (int)((int)(a5) / (int)((u32)(a1) << 2));
+            break;
+        default:
+            return (int)((int)(a5) / (int)((u32)(a1) << 1));
+            break;
+        }
+    }
+    return (int)((int)a5);
+}
+
 }

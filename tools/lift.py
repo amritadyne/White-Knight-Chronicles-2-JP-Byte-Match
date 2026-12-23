@@ -1344,6 +1344,7 @@ class Lifter:
     def switch_region(self, b, default, stop):
         """Lift the switch whose table block starts at b (default: the block
         its bounds check sends other values to); return the block after it."""
+        before = self.snapshot()                       # the default leaves above the table's block (fn_003e335c)
         kind, last = self.run_block(b)
         if kind != 'switch':
             raise Fail('switch block')
@@ -1363,7 +1364,10 @@ class Lifter:
             join = stop
         for t in targets:
             if t != join and any(o in self.successors(t) for o in set(targets) - {t, join}):
-                raise Fail('switch fall-through')
+                # A short shared end is written out for each case: GCC joins
+                # them again (fn_00aa5014).
+                if sum(self.block_end(x) - x for x in self.successors(t) - (self.successors(join) if join is not None else set())) > 24:
+                    raise Fail('switch fall-through')
         start = self.snapshot()
         outer, states, cases = self.stmts, [], []
         for t in sorted(groups):                         # GCC lays case bodies out in source order
@@ -1375,7 +1379,7 @@ class Lifter:
             states.append((self.snapshot(), body))
             cases.append((groups[t], body))
         default_body = []
-        self.restore(start)
+        self.restore(before if default is not None else start)
         if default is not None and default != join:
             self.stmts = default_body
             self.region(default, join)
@@ -1383,7 +1387,7 @@ class Lifter:
         self.stmts = outer
         self.stmts.append(['switch', value.text, cases, default_body])
         if join is None:
-            if not all(st[4] for st, _ in states):
+            if not all(st[4] for st, _ in (states if default is not None else states[:-1])):
                 raise Fail('switch without a join does not return')
             self.ended = True
             return None
@@ -1499,11 +1503,16 @@ class Lifter:
         if shift is None:
             raise Fail('indirect branch')
         bound = next((k for k in range(shift - 1, max(shift - 12, -1), -1) if w[k] >> 26 == 10), None)
+        if bound is None:                              # the compare above a jump to here (fn_0006cee4)
+            top = next((k for k in range(shift, max(shift - 12, 0), -1) if w[k - 1] >> 26 in (18, 19) and not w[k - 1] & 1), None)
+            ways = [k for k in range(n) if w[k] >> 26 == 16 and _branch_t(k, w[k]) == top] if top is not None else []
+            if len(ways) == 1:
+                bound = next((k for k in range(ways[0] - 1, max(ways[0] - 8, -1), -1) if w[k] >> 26 == 10), None)
         targets = []
         for j in range(i + 1, n):
             e = w[j] - (1 << 32) if w[j] & 0x80000000 else w[j]
             t = i + 1 + e // 4
-            if e <= 0 or e % 4 or not i < t < n:
+            if e == 0 or e % 4 or not 0 <= t < n or t <= i and (bound is None or len(targets) > w[bound] & 0xFFFF):
                 break
             targets.append(t)
         if bound is not None:
@@ -1551,7 +1560,7 @@ class Lifter:
 
     def snapshot(self):
         return (dict(self.gpr), dict(self.fpr), set(self.fresh), dict(self.cr), self.ended, set(self.ffresh),
-                dict(self.vr), set(self.vfresh), set(self.pclob))
+                dict(self.vr), set(self.vfresh), set(self.pclob), set(self.fargs), set(self.vargs))
 
     def restore(self, state):
         self.gpr, self.fpr, self.fresh, self.cr, self.ended = (_Regs(state[0]), dict(state[1]), set(state[2]),
@@ -1560,6 +1569,12 @@ class Lifter:
         self.ffresh = set(state[5])
         self.vr, self.vfresh = dict(state[6]), set(state[7])
         self.pclob = set(state[8])
+        for j in self.fargs:                           # first read on the other path (fn_00207c74)
+            if j not in state[9] and self.fpr.get(j) is None:
+                self.fpr[j] = self.fargs[j]
+        for j in self.vargs:
+            if j not in state[10] and self.vr.get(j) is None:
+                self.vr[j] = self.vargs[j]
 
     def condition(self, crf, bit, true):
         """The C condition for a bit of field crf (true: the bit set); bit may
@@ -2469,6 +2484,13 @@ class Lifter:
         op = w >> 26
         rt, ra, rb = (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31
         d = s16(w & 0xFFFF)
+        if op == 1:                                                  # alloca_frame's pseudo word
+            name = f'v{len(self.vars)}'
+            self.vars.append(('void*', name))
+            self.stmts.append(f'{name} = __builtin_alloca({self.reg(ra).text});')
+            v = Value(name, 'void*')
+            self.set(rt, Value(f'(char*){name} + {d}', 'void*') if d else v)
+            return
         if op in (10, 11):                                           # cmpli / cmpi
             l64 = (w >> 21) & 1
             crf = (w >> 23) & 7
@@ -2646,6 +2668,9 @@ class Lifter:
                     self.gpr[rt] is None or rt in self.byval_of and self.gpr[rt] is self.args.get(rt)):
                 self.homes.add(rt)                                   # a parameter stored to its home slot
                 return
+            if w & 3 == 0 and rt >= 14 and self.gpr[rt] is not None and d < frame and d in self._lfds:
+                self.slots[d] = ('int64', self.reg(rt))              # one kept over a call (fn_00071f54)
+                return
             if w & 3 == 0 and (rt in (0, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12)) and d < frame \
                     and (self.gpr[rt] is not None or 3 <= rt <= 10 and d in self._lfds) \
                     and (self.gpr[rt] is None or self.gpr[rt].ctype != 'lr'):     # (a parameter not read before)
@@ -2666,7 +2691,7 @@ class Lifter:
                 return
             raise Fail('spill')
         if op == 58 and w & 3 == 0 and ra == 1:                      # ld rX,d(r1)
-            if self.slots.get(d, (None,))[0] == 'fctid' and (rt == 0 or 3 <= rt <= 12):
+            if self.slots.get(d, (None,))[0] == 'fctid':
                 f = self.slots[d][1]
                 v = Value(f'(u32)({f.text})', 'u32')                 # fctidz + clrldi: float to unsigned
                 v.conv = True
@@ -3322,11 +3347,14 @@ class Lifter:
             own = self.arity(self.address)[0]
             ins = []
             for r in range(3, 11):                                   # arguments: r3 up, no gaps
-                if self.gpr[r] is None and r - 3 >= own:
+                if self.gpr[r] is None and (r - 3 >= own or self.made_call or getattr(self, 'made_sc', False)):
+                    break
+                if num.text in ('104', '108', '141') and r > 3:      # unlock, signal, usleep: one argument
                     break
                 ins.append(r)
             for r in ins:
                 self.reg(r)
+            self.made_sc = True
             name = f'v{len(self.vars)}'
             self.vars.append(('unsigned long long', name))
             binds = ' '.join(f'register unsigned long long sc{r} __asm__("{r}") = (unsigned long long)({self.gpr[r].text});'
@@ -3634,6 +3662,8 @@ class Lifter:
                 break       # clobbered or never set: the callee's apparent read is not a real argument
             else:
                 args.append(self.reg(r))
+        if any(a is None for a in floats) and not any(a is None for a in args):
+            floats = [f for f in floats[:floats.index(None)]]    # clobbered: the callee's read is not an argument (fn_0009b044)
         if any(a is None for a in args + floats):
             raise Fail('float argument never set')
         return args + floats
@@ -5010,9 +5040,12 @@ def relayout(words):
             term = ['condret', x, end]
             body.pop()
         else:
-            if end >= n:
-                return None
-            term = ['goto', end]
+            if end >= n:                               # a call that never returns (_Unwind_Resume)
+                if not any(w >> 26 == 18 and w & 1 for w in words[max(b, n - 2):]):
+                    return None
+                term = ['tail']
+            else:
+                term = ['goto', end]
         blocks[b] = [body, term]
 
     def succs(b):
@@ -5258,6 +5291,7 @@ def relayout(words):
     return tuple(new) if new != list(given) else None
 
 
+PEELED_FAILS = ('jump into a loop body', 'branch out of a loop body', 'too much duplicated', 'return path loops back', 'if without a join')
 LAYOUT_FAILS = ('counted loop without', 'loop condition field', 'induction variable not', 'offset from an induction', 'if without a join', 'too much duplicated', 'branch out of a loop body', 'jump into a loop body', 'return path loops back', 'bdnz that',
                 'if without a join', 'falls off the end', 'too much duplicated', 'counted while loop',
                 'counted loop body never', 'BO ', 'bdz outside', 'blocks lost')
@@ -5269,6 +5303,7 @@ def _lift_any(address, words, arity):
     global WHY
     why, probe = WHY, Counter()
     WHY = probe
+    words = alloca_frame(words) or words
     try:
         r = _lift_shapes(address, words, arity)
         if r is None and any(k.startswith(LAYOUT_FAILS) for k in probe):
@@ -5291,6 +5326,37 @@ def _lift_any(address, words, arity):
                 SHARE = GOTOS = False
             if WHY:
                 probe = Counter({f'{k} (shared)': c for k, c in WHY.items()})
+        if r is None and any(k.startswith(('bdnz that', 'bdz outside', 'counted loop without', 'induction variable not')) for k in probe):
+            ws = unpeeled(words)
+            for w2 in (ws, ws and relayout(ws)):
+                if r is None and w2 is not None:
+                    WHY = Counter()
+                    r = _lift_shapes(address, w2, arity)
+            ws = register_counters(words)
+            try:
+                for GOTOS in (False, True):
+                    for w2 in (ws, ws and relayout(ws)):
+                        if r is None and w2 is not None:
+                            WHY = Counter()
+                            r = _lift_shapes(address, w2, arity)
+            finally:
+                GOTOS = False
+            if WHY and ws is not None:
+                probe = Counter({f'{k} (counter)': c for k, c in WHY.items()})
+        if r is None and any(k.startswith('condition field never set') for k in probe):
+            ws = split_tests(words)
+            for w2 in (ws, ws and relayout(ws)):
+                if r is None and w2 is not None:
+                    WHY = Counter()
+                    r = _lift_shapes(address, w2, arity)
+        if r is None and any(k.startswith(PEELED_FAILS) for k in probe):
+            ws, tries = unpeeled_tests(words), 0
+            while r is None and ws is not None and tries < 4:
+                for w2 in (ws, relayout(ws)):
+                    if r is None and w2 is not None:
+                        WHY = Counter()
+                        r = _lift_shapes(address, w2, arity)
+                ws, tries = unpeeled(ws) or unpeeled_tests(ws), tries + 1
         if r is None and any(w == 0x7C21016A for w in words[:12]):
             big = big_frame(words)
             if big is not None:
@@ -5299,13 +5365,16 @@ def _lift_any(address, words, arity):
                 r = _lift_shapes(address, big[0], arity)
                 if WHY:
                     probe = Counter({f'{k} (big frame)': c for k, c in WHY.items()})
-        if r is None and any(k.startswith(('red zone', 'address in the linkage')) for k in probe):
-            new = leaf_frame(words)
-            if new is not None:
-                WHY = Counter()
-                r = _lift_shapes(address, new, arity)
-                if WHY:
-                    probe = Counter({f'{k} (leaf)': c for k, c in WHY.items()})
+        if r is None and any(k.startswith(('red zone', 'address in the linkage', 'frame access in the linkage', 'stack load')) or ' read before it is set' in k
+                             for k in probe):
+            tried = None
+            for addresses in (False, True):                # an address may be a base below the locals (fn_00d9336c)
+                new = leaf_frame(words, addresses)
+                if r is None and new is not None and new != tried:
+                    WHY, tried = Counter(), new
+                    r = _lift_shapes(address, new, arity)
+                    if WHY:
+                        probe = Counter({f'{k} (leaf)': c for k, c in WHY.items()})
     finally:
         WHY = why
     if why is not None and r is None:
@@ -5364,26 +5433,35 @@ def big_frame(words):
     return tuple(w), -value - LOCALS - 8 * saves
 
 
-def leaf_frame(words):
+def leaf_frame(words, addresses=True):
     """A function without a frame keeps its locals below the stack pointer.
     Such words with the locals moved to where a frame would hold them, and
     stw rN,-32(r1) with them; None if there are none or it has a frame."""
-    low = 0
+    low, homes = 0, False
     for w in words:
         op, ra = w >> 26, (w >> 16) & 31
         if op == 62 and w & 3 == 1 and ra == 1 or op == 31 and ra == 1 and (w >> 1) & 0x3FF in (181, 183):
             return None
         if ra == 1 and (36 <= op <= 39 or op in (44, 52, 54) or op == 62):
             low = min(low, s16(w & 0xFFFF))
-    if not low:
+        if addresses and ra == 1 and op == 14 and (w >> 21) & 31 != 1:      # an address there (fn_005134c0)
+            low = min(low, s16(w & 0xFFFF))
+        if ra == 1 and (32 <= op <= 55 or op in (58, 62) or op == 14 and (w >> 21) & 31 != 1) and 48 <= s16(w & 0xFFFC) < 112:
+            homes = True                                                    # a parameter in its home slot (fn_0018acd4)
+    if not low and not homes:
         return None
     low = low // 16 * 16
-    out = []
+    size = LOCALS - low + 15 & ~15
+    if homes and any(w >> 26 == 18 and not 0 <= i + (branch_target(0, w) >> 2) < len(words) for i, w in enumerate(words)):
+        homes = False
+    out = [0xF8210001 | -size & 0xFFFC] if homes else []
     for w in words:
         op, ra = w >> 26, (w >> 16) & 31
         if ra == 1 and (op == 14 or 32 <= op <= 55 or op in (58, 62)):
             low2 = w & 3 if op in (58, 62) else 0
             d = s16(w & 0xFFFF) - low2
+            if homes and d >= 48:
+                w = w & 0xFFFF0000 | (d + size) & 0xFFFF | low2
             if d < 0:
                 w = w & 0xFFFF0000 | (d - low + LOCALS) & 0xFFFF | low2
         out.append(w)
@@ -5581,6 +5659,395 @@ def _branch_t(i, x):
     if x >> 26 == 18 and not x & 3:                   # b (not bl)
         return i + (branch_target(0, x) >> 2)
     return None
+
+
+def _rebuilt(words, code):
+    """The words of code: (old index, word, branch target as an old index or
+    None, whether it stands for that old index). Relative branches and calls
+    keep their targets."""
+    at = {}
+    for k, (i, x, t, mine) in enumerate(code):
+        if mine:
+            at.setdefault(i, k)
+    at[len(words)] = len(code)
+    out = []
+    for k, (i, x, t, mine) in enumerate(code):
+        if t is not None and t in at:
+            d = 4 * (at[t] - k)
+            x = x & 0xFFFF0003 | d & 0xFFFC if x >> 26 == 16 else x & 0xFC000003 | d & 0x3FFFFFC
+        elif x >> 26 == 18 and not x & 2:              # a call or a tail call: the same target from here
+            x = x & 0xFC000003 | (branch_target(0, x) + 4 * (i - k)) & 0x3FFFFFC
+        out.append(x)
+    return tuple(out)
+
+
+def _exit_kind(k, x):
+    """(kind, condition) of a conditional way out at k: bc or bclr."""
+    if x >> 26 == 16 and (x >> 21) & 0x14 in (0x04, 0x0C):
+        return (x >> 16) & 0x1FF                       # condition, not the hint
+    if x >> 26 == 19 and (x >> 1) & 0x3FF == 16 and (x >> 21) & 0x14 in (0x04, 0x0C):
+        return (x >> 16) & 0x1FF
+    return None
+
+
+def _steps(run):
+    """({register: step}) of the registers moved on by a constant once in
+    run (addi rX,rX,k or a load or store with update), None if one moves
+    twice."""
+    out = {}
+    for w in run:
+        r = (w >> 16) & 31
+        if w >> 26 == 14 and (w >> 21) & 31 == r or w >> 26 in (33, 35, 41, 43, 49, 51, 37, 39, 45):
+            if r in out or r == 0:
+                return None
+            out[r] = s16(w & 0xFFFF)
+    return out
+
+
+def _unpeeled_tail(words):
+    """unpeeled for the two layouts with a bdz: `mtctr n; test0; bdz X; H:
+    step; test; bdnz H` (fn_00587a88) and `test0; mtctr n; L: step; bdz X;
+    test; bc L`. {index: replacement code} for the first, None if neither."""
+    new = {}
+    for j, x in enumerate(words):
+        if x >> 26 != 16 or (x >> 21) & 0x16 != 0x12:
+            continue
+        i = next((k for k in range(j - 1, max(-1, j - 24), -1) if words[k] & 0xFC1FFFFF == 0x7C0903A6), None)
+        if i is None or any(words[k] >> 26 == 18 for k in range(i, j)):
+            continue
+        h = j + 1
+        l = next((k for k in range(h, min(h + 60, len(words))) if words[k] >> 26 == 16 and _branch_t(k, words[k]) == h
+                  and (words[k] >> 21) & 0x16 == 0x10), None)
+        if l is not None:
+            outs = [k for k in range(h, l) if _exit_kind(k, words[k]) is not None and not h <= (_branch_t(k, words[k]) or -1) <= l]
+            firsts = [k for k in range(i, j) if _exit_kind(k, words[k]) is not None]
+            steps = _steps(words[h:l])
+            if not outs or steps is None or [_exit_kind(k, words[k]) for k in firsts] != [_exit_kind(k, words[k]) for k in outs]:
+                continue
+            for q in firsts:
+                new[q] = [(q, NOP, None, True)]
+            new[j] = [(j, 0x38000000 | r << 21 | r << 16 | -d & 0xFFFF, None, n == 0) for n, (r, d) in enumerate(steps.items())] or [(j, NOP, None, True)]
+            continue
+        # the step first: L: step; bdz X; test; bc L
+        l = next((k for k in range(h, min(h + 60, len(words))) if words[k] >> 26 == 16 and (words[k] >> 21) & 0x14 in (4, 12)
+                  and i < _branch_t(k, words[k]) <= j), None)
+        if l is None:
+            continue
+        top = _branch_t(l, words[l])
+        if any(_branch_t(k, words[k]) is not None or words[k] >> 26 == 19 for k in range(i, j)):
+            continue
+        q = next((k for k in range(i - 1, max(-1, i - 24), -1) if words[k] >> 26 == 16), None)
+        steps = _steps(words[top:j])
+        if q is None or not steps or (words[q] >> 16) & 0x1F != (words[l] >> 16) & 0x1F:
+            continue
+        early = {r for r in steps for n, y in enumerate(words[top:j]) if r in ((y >> 16) & 31, (y >> 11) & 31)
+                 and not (y >> 26 == 14 and (y >> 21) & 31 == r) and not any(z >> 26 == 14 and (z >> 21) & 31 == r for z in words[top:top + n])}
+        pre = [0x38000000 | r << 21 | r << 16 | -steps[r] & 0xFFFF for r in early]
+        pre += [y for y in words[top:j] if not (y >> 26 == 14 and (y >> 21) & 31 == (y >> 16) & 31 and (y >> 16) & 31 not in early)]
+        new[q] = [(q, NOP, None, True)]
+        new[top] = [(top, w, None, False) for w in pre] + [(top, 0x48000000, h, False), (top, words[top], _branch_t(top, words[top]), True)]
+    return new
+
+
+def unpeeled(words):
+    """words with the first test of a counted search put back into its loop.
+    GCC takes the first pass out: test0; mtctr n; b M; H: test; M: step;
+    bdnz H. Entering at H instead, with the step run backwards and forwards
+    once (so that registers it derives are set), tests all n; the branch out
+    of test0 is dropped (fn_0028121c, fn_00aaaee8). None if there is none."""
+    if any(x >> 26 == 19 and (x >> 1) & 0x3FF == 528 and x != 0x4E800421 for x in words):
+        return None
+    new = _unpeeled_tail(words)
+    for i, x in enumerate(words):
+        if x & 0xFC1FFFFF != 0x7C0903A6:
+            continue
+        j = next((k for k in range(i + 1, min(i + 6, len(words))) if _branch_t(k, words[k]) is not None), None)
+        if j is None or words[j] >> 26 != 18 or j in new:
+            continue
+        m, h = _branch_t(j, words[j]), j + 1
+        l = next((k for k in range(m, min(m + 24, len(words))) if words[k] >> 26 in (16, 18, 19)), None) if m > h else None
+        if l is None or words[l] >> 26 != 16 or (words[l] >> 21) & 0x16 != 0x10 or _branch_t(l, words[l]) != h:
+            continue
+        outs = [k for k in range(h, m) if _exit_kind(k, words[k]) is not None and not h <= (_branch_t(k, words[k]) or -1) <= l]
+        if not outs:
+            continue
+        # the step backwards, then forwards
+        steps = [w for w in words[m:l] if w >> 26 == 14 and (w >> 21) & 31 == (w >> 16) & 31]
+        update = [w for w in words[h:m] if w >> 26 in (33, 35, 41, 43, 49, 51, 37, 39, 45)]
+        if len({(w >> 16) & 31 for w in steps + update}) != len(steps + update):
+            continue
+        # (only for a register the step reads before it moves it on, or that
+        # the body moves on itself)
+        back, again = [], []
+        for w in steps + update:
+            r = (w >> 16) & 31
+            early = w in update
+            for y in words[m:l]:
+                if y == w:
+                    break
+                early = early or r in ((y >> 16) & 31, (y >> 11) & 31)
+            if early:
+                back.append(0x38000000 | r << 21 | r << 16 | -s16(w & 0xFFFF) & 0xFFFF)
+                again.append(w)
+        again = back + [w for w in words[m:l] if w not in steps or w in again]
+        # the copies of the tests: the last branches before the loop, same kind
+        firsts, k = [], i
+        for o in outs[::-1]:
+            k = next((q for q in range(k - 1, max(-1, i - 40), -1) if q not in new and
+                      _exit_kind(q, words[q]) is not None and _exit_kind(q, words[q]) & 0x183 == _exit_kind(o, words[o]) & 0x183), None)
+            if k is None:
+                break
+            firsts.append(k)
+        if len(firsts) != len(outs):
+            continue
+        new[j] = [(j, w, None, n == 0) for n, w in enumerate(again)]
+        if not new[j]:
+            new[j] = [(j, NOP, None, True)]
+        for q in firsts:
+            new[q] = [(q, NOP, None, True)]
+    if not new:
+        return None
+    code = []
+    for i, x in enumerate(words):
+        code += new.get(i, [(i, x, _branch_t(i, x), True)])
+    return _rebuilt(words, code)
+
+
+def unpeeled_tests(words):
+    """words with the first test of a loop, which GCC repeats before it
+    (`test; bc X; H: step; test; bcn H; X:`), taken away: the loop is
+    entered at its own test (fn_005b48b8: a list whose first element is
+    looked at before the loop). None when there is no such loop."""
+    new = {}
+    for p in range(1, len(words) - 1):
+        x = words[p]
+        if x >> 26 != 16 or (x >> 21) & 0x14 not in (4, 12) or p in new:
+            continue
+        to, h = _branch_t(p, x), p + 1
+        if to is None or to <= h:
+            continue
+        for _ in range(4):                             # through branches to branches
+            if to < len(words) and words[to] >> 26 == 18 and not words[to] & 3 and 0 <= to + (branch_target(0, words[to]) >> 2) < len(words):
+                to += branch_target(0, words[to]) >> 2
+        best = None
+        for q in range(h, min(len(words), h + 400)):
+            y = words[q]
+            if y >> 26 == 16 and _branch_t(q, y) == h and (y >> 16) & 0x1F == (x >> 16) & 0x1F \
+                    and (y >> 21) & 0x1C == (x >> 21) & 0x1C ^ 8 and to > q:
+                k = more = 0                           # more: steps the first copy leaves out
+                got, steps = None, []
+                while p - 1 - k >= 0 and q - 1 - k - more >= h and p - 1 - k not in new:
+                    y = words[q - 1 - k - more]
+                    if words[p - 1 - k] == y and y >> 26 not in (16, 18, 19):
+                        k += 1
+                        got = q, k, more, list(steps)
+                    elif y >> 26 == 14 and (y >> 21) & 31 == (y >> 16) & 31 > 1:
+                        steps.append(0x38000000 | y & 0x03FF0000 | -y & 0xFFFF)
+                        more += 1
+                    else:
+                        break
+                if got and (best is None or got[1] > best[1]):
+                    best = got
+        if best:
+            q, k, more, steps = best
+            for i in range(p - k, p + 1):
+                new[i] = []
+            new[p - k] = [(p - k, w, None, n == 0) for n, w in enumerate(steps)] + [(p - k, 0x48000000, q - k - more, not steps)]
+            for i in range(p - k + 1, p + 1):
+                new[i] = [(i, 0x48000000, q - k - more, True)] if any(_branch_t(z, w) == i for z, w in enumerate(words)) else []
+    if not new:
+        return None
+    code = []
+    for i, x in enumerate(words):
+        code += new.get(i, [(i, x, _branch_t(i, x), True)])
+    return _rebuilt(words, code)
+
+
+def _sets_field(x, f):
+    """Whether the word x may set condition field f."""
+    op = x >> 26
+    if op in (10, 11) or op == 63 and (x >> 1) & 0x3FF in (0, 32) or op == 31 and (x >> 1) & 0x3FF in (0, 32):
+        return (x >> 23) & 7 == f
+    return f == 0 and (op in (13, 28, 29) or op in (20, 21, 23, 30, 31) and x & 1) or op == 19 and (x >> 1) & 0x3FF not in (16, 528, 150) \
+        or f == 6 and op == 4 or op == 18 and x & 1
+
+
+def alloca_frame(words):
+    """The words of a function that calls alloca (`stdux r0,r1,rN` moves the
+    stack pointer, r31 keeps the frame), as of one with a plain frame: r31's
+    accesses from r1, the epilogue's back chain gone, the size's rounding
+    undone, and the address of the memory as the pseudo word 1 << 26 |
+    rT << 21 | rSize << 16 | offset, which step turns into __builtin_alloca.
+    None when the function has none or the shape is another."""
+    n = len(words)
+    at = [i for i, w in enumerate(words) if w >> 26 == 31 and (w >> 1) & 0x3FF == 181 and (w >> 16) & 31 == 1]
+    top = next((i for i, w in enumerate(words[:3]) if w >> 16 == 0xF821 and w & 3 == 1), None)
+    if not at or top is None:
+        return None
+    size = -s16(words[top] & 0xFFFC)
+    out, extra = list(words), {}
+    fp = {(w >> 16) & 31 for w in words[:40] if w >> 26 == 31 and (w >> 1) & 0x3FF == 444 and (w >> 21) & 31 == 1 and (w >> 11) & 31 == 1}
+    fp = {r for r in fp if r >= 14}
+
+    def back(i, r):
+        """The index of the word above i that sets r, on the only way here."""
+        k = i
+        for _ in range(80):
+            if k and words[k - 1] >> 26 in (18, 19) and not words[k - 1] & 1 and (words[k - 1] >> 26 == 18 or words[k - 1] == BLR):
+                ways = [j for j, w in enumerate(words) if w >> 26 in (16, 18) and _branch_t(j, w) == k]
+                if len(ways) != 1 or ways[0] > k:
+                    return None
+                k = ways[0] + 1
+            k -= 1
+            if k < 0:
+                return None
+            w = words[k]
+            if w >> 26 in (16, 18, 19):
+                continue
+            if w >> 26 in (14, 15, 32, 33, 34, 35, 40, 41, 58) and (w >> 21) & 31 == r:
+                return k
+            if w >> 26 in (20, 21, 24, 28, 30) and (w >> 16) & 31 == r:
+                return k
+            if w >> 26 == 31 and ((w >> 21) & 31 == r and (w >> 1) & 0x1FF in (104, 266, 40, 235) or (w >> 16) & 31 == r and (w >> 1) & 0x3FF in (444, 28, 24)):
+                return k
+        return None
+
+    def moved(dst, src):
+        return NOP if dst == src else 0x7C000378 | src << 21 | dst << 16 | src << 11
+    for i in at:
+        rb = (words[i] >> 11) & 31
+        a = back(i, rb)
+        if a is None or words[a] >> 26 != 31 or (words[a] >> 1) & 0x3FF != 104:
+            return None
+        r1 = (words[a] >> 16) & 31
+        b = back(a, r1)
+        if b is None or words[b] >> 26 != 30:
+            return None
+        r2 = (words[b] >> 21) & 31
+        c = back(b, r2)
+        if c is None:
+            return None
+        if words[c] >> 26 == 30:
+            r3 = (words[c] >> 21) & 31
+            d = back(c, r3)
+        else:                                          # one rounding: rldicr rN,rN,0,59
+            r3, d = r2, c
+            c = None
+        if d is None or words[d] >> 26 != 14 or words[d] & 0xFFFF != 30 and words[d] & 0xFFFF != 15:
+            return None
+        base = (words[d] >> 16) & 31
+        out[d] = moved((words[d] >> 21) & 31, base) if base else 0x38000000 | words[d] & 0x03E00000
+        if c is not None:
+            out[c] = moved(r2, r3)
+        out[b], out[a], out[i] = moved(r1, r2), moved(rb, r1), NOP
+        chain = back(i, (words[i] >> 21) & 31)
+        if chain is not None and words[chain] >> 26 == 58:
+            out[chain] = NOP
+        e = next((k for k in range(i + 1, min(n, i + 60)) if words[k] >> 26 == 14 and (words[k] >> 16) & 31 == 1), None)
+        if e is None or any((w >> 21) & 31 == rb and w >> 26 in (14, 15, 32, 34, 58) for w in words[i + 1:e]):
+            return None
+        off = s16(words[e] & 0xFFFF) - LOCALS
+        if not 0 <= off < 1024:
+            return None
+        out[e] = 1 << 26 | (words[e] >> 21 & 31) << 21 | rb << 16 | off
+        extra[e] = True
+    for i, w in enumerate(words):
+        op, ra = w >> 26, (w >> 16) & 31
+        if out[i] != w:
+            continue
+        if ra in fp and op == 31 and (w >> 1) & 0x3FF == 444 and (w >> 21) & 31 == 1:
+            out[i] = NOP
+        elif ra in fp and (op == 14 or 32 <= op <= 55 or op in (58, 62)):
+            out[i] = w & ~(31 << 16) | 1 << 16
+        elif op == 58 and ra == 1 and w & 0xFFFF == 0 and any(x >> 26 == 31 and (x >> 1) & 0x3FF == 444 and (x >> 16) & 31 == 1
+                                                             for x in words[i:i + 32]):
+            r = (w >> 21) & 31                         # the way out: ld r11,0(r1); ..; mr r1,r11
+            out[i] = NOP
+            for k in range(i + 1, min(n, i + 40)):
+                x = words[k]
+                if x >> 26 == 31 and (x >> 1) & 0x3FF == 444 and (x >> 16) & 31 == 1:
+                    out[k] = 0x38210000 | size & 0xFFFF
+                    break
+                if (x >> 16) & 31 == r and (32 <= x >> 26 <= 55 or x >> 26 == 58):
+                    low = x & 3 if x >> 26 == 58 else 0
+                    out[k] = x & 0xFFE00000 | 1 << 16 | (s16(x & 0xFFFF) - low + size) & 0xFFFF | low
+    return tuple(out)
+
+
+def split_tests(words):
+    """words with a test that several paths share, each with its own compare
+    (`cmpwi cr7,r4,2; ble cr6,L; cmpwi cr7,r4,782; ..; L: beq cr7,X`), given
+    to every path: GCC merges the equal branches of a switch's tree
+    (fn_002f26e0). None if there is none."""
+    n = len(words)
+    into = {}
+    for i, x in enumerate(words):
+        t = _branch_t(i, x) if x >> 26 in (16, 18) and not (x >> 26 == 18 and x & 1) else None
+        if t is not None and 0 <= t < n:
+            into.setdefault(t, []).append(i)
+    new = {}
+    for j, x in enumerate(words):
+        if x >> 26 != 16 or (x >> 21) & 0x14 not in (4, 12) or j + 1 >= n:
+            continue
+        f, b = (x >> 18) & 7, j
+        while b not in into and b > 0 and j - b < 3 and not _sets_field(words[b - 1], f) and words[b - 1] >> 26 not in (16, 18, 19):
+            b -= 1
+        if b not in into or any(_sets_field(w, f) for w in words[b:j]):
+            continue
+        copy = [(k, words[k], None, False) for k in range(b, j)] + [(j, x & 0xFFFF0003, _branch_t(j, x), False), (j, 0x48000000, j + 1, False)]
+        for i in into[b]:
+            y = words[i]
+            if i >= b or i in new or y >> 26 == 16 and (y >> 21) & 0x14 not in (4, 12):
+                continue
+            new[i] = ([(i, y ^ (8 << 21), i + 1, True)] if y >> 26 == 16 else [])
+            new[i] += [(k, w, t, m or not new[i] and q == 0) for q, (k, w, t, m) in enumerate(copy)]
+            if y >> 26 != 16:
+                new[i] = [(i, *new[i][0][1:3], True)] + [(k, w, t, False) for k, w, t, m in new[i][1:]]
+    if not new:
+        return None
+    code = []
+    for i, x in enumerate(words):
+        code += new.get(i, [(i, x, _branch_t(i, x) if x >> 26 in (16, 18) else None, True)])
+    return _rebuilt(words, code)
+
+
+def register_counters(words):
+    """words with a loop counted in CTR counted in a free register instead:
+    mtctr rX -> mr rF,rX; bdnz H -> addi rF,rF,-1; cmpwi cr5,rF,0; bne cr5,H
+    (bdz likewise). For the loops the counted forms can't express: a search
+    whose first test was peeled off and that is entered at its step
+    (fn_0028121c). None if there is none, or no free register."""
+    if any(x >> 26 == 19 and (x >> 1) & 0x3FF == 528 for x in words):
+        return None                                    # bctr/bctrl: CTR is an address, or tables
+    count = [i for i, x in enumerate(words) if x >> 26 == 16 and (x >> 21) & 0x16 in (0x10, 0x12)]
+    sets = [i for i, x in enumerate(words) if x & 0xFC1FFFFF == 0x7C0903A6]
+    if not count or not sets:
+        return None
+    used = {f for x in words for f in ((x >> 21) & 31, (x >> 16) & 31, (x >> 11) & 31)}
+    free = [r for r in (12, 11, 10, 9, 8, 7, 6, 5, *range(30, 13, -1)) if r not in used]
+    if not free or any(x >> 26 in (10, 11) and (x >> 23) & 7 == 5 for x in words):
+        return None
+    r, code, at = free[0], [], {}
+    for i, x in enumerate(words):
+        at[i] = len(code)
+        if i in sets:
+            code.append((i, 0x7C000378 | ((x >> 21) & 31) << 21 | r << 16 | ((x >> 21) & 31) << 11, None))
+        elif i in count:
+            code += [(i, 0x38000000 | r << 21 | r << 16 | 0xFFFF, None), (i, 0x2C000000 | 5 << 23 | r << 16, None)]
+            zero = (x >> 21) & 0x16 == 0x12
+            code.append((i, 0x40000000 | (12 if zero else 4) << 21 | 22 << 16, _branch_t(i, x)))
+        else:
+            code.append((i, x, _branch_t(i, x)))
+    at[len(words)] = len(code)
+    out = []
+    for k, (i, x, t) in enumerate(code):
+        if t is not None and t in at:
+            d = 4 * (at[t] - k)
+            x = x & 0xFFFF0003 | d & 0xFFFC if x >> 26 == 16 else x & 0xFC000003 | d & 0x3FFFFFC
+        elif x >> 26 == 18 and not x & 2:              # a call or a tail call: the same target from here
+            x = x & 0xFC000003 | (branch_target(0, x) + 4 * (i - k)) & 0x3FFFFFC
+        out.append(x)
+    return tuple(out)
 
 
 def _falls_through(x):
