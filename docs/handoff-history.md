@@ -180,6 +180,43 @@ Add a finished session's notes at the top of "Sessions".
       M->recs; int k = M->cur;` as locals (00476d84 and 3 copies);
     - `clrldi ..,56; neg; rldicl ..,1,63` is `v != 0` in an inlined setter with
       a `long long` parameter (0043c92c).
+    - swapped registers of the argument and a record pointer: an `int` tested
+      against 0 gives no branch prediction, a pointer does, and the block
+      frequencies order the allocation: `int ok` -> `void* ok` (00479cc8);
+    - a byte zeroed ahead of a word store is a `bool`: a `u8` store may alias
+      the word and has to wait for it (00475b50);
+    - `c[i] = IV(a) / 255.0f; a++;` with the increment as its own statement
+      swaps three loop registers against `IV(a++)` (00522894 and 3 more);
+    - unused `extern int` declarations before the function flip the order of
+      two operands (14 of them: 004aac08).
+  - **GCC dump test** (the maintainer's question: do the scheduler and
+    register-allocation dumps, `-da -fsched-verbose=4`, predict the source
+    change?). The first 8 cases, with one written prediction each and a
+    handful of variants: **explained 8, improved by the prediction 3, matched
+    by the prediction 2, matched after a sweep 1.**
+    1. 00462968, sched2, `li` misses the slot next to a call: the callee is
+       pure. 184 -> 152, then matched with a sweep (5 copies).
+    2. 001f1e80, dom3, operand order follows SSA numbers: no single change
+       predicted. Not matched (8 after a sweep).
+    3. 0048590c (family of 9), sched1, `li ret,0` is speculative and sorts
+       after the parameter copy: a real `ret = 0` in the first block.
+       64 -> 161, not matched.
+    4. 00479cc8, greg, order of n and two pointers: block frequencies, a
+       pointer test for an int test. 97 -> 0, **matched**.
+    5. 00495dd4, greg, n and the address of the manager: the heap compared as
+       an int. No gain (a statement swap later: 113 -> 32).
+    6. 00475b50, sched2, byte store after a word store: `bool` for `u8`.
+       32 -> 0, **matched**.
+    7. 004309ac, sched2, a sum after the slot's address: a local for the sum.
+       39 -> 39 (`x = IV() * 4` later: 9).
+    8. 0043a4c4, sched1, tie between `li` and a load: order of two loads.
+       32 -> 32.
+    Register and dependence questions (4, 6) have a readable answer in the
+    dumps; ties by LUID (3, 7, 8) don't name a source change. Both rules that
+    worked were already forms (`null_tests`, `bool_fields`), so the cheap
+    general tool is a sweep of single member types, neighbouring statements
+    and split `a++` over hand-written near-misses: 11 of 70 improved, 1
+    matched at once and 5 more after one look.
     Not solved: `li r8,0` before `mr r11,r3` at the entry (004855cc 0048590c
     0042f2e4 0042f410 0042f9e8 00499c28 0049912c 0049923c 0049b050, all score
     64; the `li` must already be in the first block before `sched1`, and `ret
