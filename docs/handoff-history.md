@@ -16,6 +16,11 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Warden (PC, 2026-12-23):** `beam.py` now runs on Windows (no SIGALRM there:
+  a runaway form ends its worker and `_gather` drops the task). Random sample of
+  the unmatched functions with the forms of c6b48d6c, matched of searched:
+  16/192 up to 128 bytes (1 s each), 15/96 of 129-256 (3 s), 4/48 of 257-512
+  (7 s), 0/48 of 513-1536 (13 s). `tools/land.py` does a whole landing.
 - **Fern (game code, 2026-12-22, from 29,038):** beam search, and a lifter
   that follows more shapes.
   - **Static branch prediction decides the block layout.** Three source facts
@@ -226,6 +231,54 @@ Add a finished session's notes at the top of "Sessions".
   - **Not solved:** fn_00a68978 (33 copies, 140), (fn_00291148 is solved now; a `clrldi` on the return
     path, 19), fn_00571440 (78), fn_0017e438 (vector register choice, 50),
     fn_00271f64 and fn_00267084 (order of vector clears, 138 and 169).
+  - **Large functions from guessed source** (`src/game/resource_caches.cpp`,
+    16 copies of 1,216-1,248 bytes): a pool of entries in two linked lists plus
+    an index sorted by key; the same class is behind the 001f1c7c family, whose
+    lookup matched within minutes. What decided the last differences:
+    `__builtin_memset(this, 0, 6)` on a list of three u16 (the stores then
+    block the epilogue's reloads); a count parameter is `u32` when the call has
+    `clrldi rN,rN,47`, `int` when it has `extsw`; the free in an inline member
+    that builds the pool as a temporary flips two stack slots; compute an
+    entry's number before the `if (prev)`; `*(u16*)((u32)t + n * 2)` for the
+    order of an `add`; a `volatile` count with `int add() { return ++count; }`
+    leaves the dead reload.
+  - **A compare whose operands are only swapped** (`cmpw r29,r9; blt` against
+    `cmpw r9,r29; bgt`) follows SSA version numbers (`-fdump-tree-all` shows
+    them), so it depends on what was inlined and freed before it, sometimes on
+    the file's other functions: 00bfa6b8 and 00bf88e8 match or not with the
+    order of the functions. Unsolved that way: 00bf9a5c, 00bfbd44 and the
+    00bf5754 family (`docs/research/nearmiss_*.cpp`).
+  - `src/game/render_states.cpp`: 17 setters around 00b00000; words built from
+    bytes are a `union` of the word and a struct of bytes.
+  - Beam search over one function per group of copies (1,244 groups), then
+    `tools/clone.py`: 58 hits so far, 54 copies.
+  **Large functions by guessing (pilot, 2026-12-23).** The script commands
+  0x4ef468-0x508658 and the sorted caches 0x1f1c7c ff., 450-930 bytes, written
+  from the disassembly with one shared header of classes instead of from the
+  lift: 39 of about 65 written so far are exact (25 KB with the 14 cache functions of
+  `resource_caches.cpp` before them), 8 of 19 in one batch on the first draft.
+  A random sample above 512 bytes through the beam search gave 0 of 48.
+  What decides these functions:
+  - `__dynamic_cast` is 00bc3e60: write a real `dynamic_cast` (the call is
+    "pure", so its result is copied: `mr r9,r3`; no cast of a normal call
+    gives that copy). script_00503a10.
+  - Declare the callee with the exact pointer type it returns: a cast through
+    `void*` loses the copy `mr r0,r9` before a null test. script_004f6ea8.
+  - Members of a union (a vector as `x, y, z` and `f[3]`) have alias set 0:
+    stores stay before the epilogue's loads, and temporaries stay in memory
+    (`stfs` to the stack, then `lwz`/`stw`). script_00503a10.
+  - Operand order (`add`, `cmplw`) follows the DECL_UIDs, so the number of
+    declarations in the headers: `header_decls<N>`, N 1-479, about one N in 20
+    fixes one swap. script_0050655c (26), script_00504d84 (396).
+  - Bit flags read with `ld`: 32-bit bit-fields in a struct aligned to 8.
+  - Swapped registers of whole functions: the class variants of `find()`
+    (order of `lo`/`hi`, `entry_of(base, i)` as a static).
+  Recovered inline helpers, with an example each: name lookup
+  `named_cache::get(hash(s))` (script_005067b4), handle lookup that adds a
+  reference (cache_001f1c7c, cache_001f276c with an out-of-line add_ref),
+  `as_effect`/`as_actor` = null-safe `dynamic_cast` (script_00502b40,
+  script_004f7964), `model::play` (script_004f8c78), entry insert and evict of
+  a cache (resource_caches.cpp), quaternion or vector unions.
 - **Briar (Havok, 2026-12-22, from 29,038):** real C++ for groups of
   identical functions.
   - **Reflection files (tools/hkrefl.py, src/hkrefl/, +69).** A file's
