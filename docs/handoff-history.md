@@ -216,6 +216,20 @@ Add a finished session's notes at the top of "Sessions".
       the test ahead of the address arithmetic (0049e83c, 0048934c).
     - Clearing a field through a union member (`union { It* list; int li; }`, `r->li
       = 0`) keeps the stores in source order (0044e36c).
+    An optional last value is read into `int v = 0; if (n > 5) v = ...` and
+    stored after the other fields (0047a474). A list pointer is checked
+    through a record pointer before the entry is taken (00482928, 0047ccc4).
+    Degrees to radians is `* 0.01745329238474369f` (0043fda8). Five record
+    addresses set in both branches, then one body (0049e83c).
+  - A local copied word by word (stfs or stw to the stack, lwz, stw to the
+    record) is a **union** or a class with a constructor, not a plain struct:
+    `union { struct { int a, b, c; }; int v[3]; }` (00447aa0), `Quad(const
+    float*)` (00523050, 00523bb0).
+  - **std::string::assign(const char*) inlined** (002b5e4c and six copies,
+    664 bytes each): the Dinkumware shape of wkc2_xstring.h with the game's
+    own calls: grow 00bdf238, _Xran 01056604, operator delete 01056574, and
+    memcpy, memmove and strlen as the *builtins* renamed with `__asm__`, so a
+    move of length 0 disappears.
   - **GCC dump test** (the maintainer's question: do the scheduler and
     register-allocation dumps, `-da -fsched-verbose=4`, predict the source
     change?). The first 8 cases, with one written prediction each and a
