@@ -37,7 +37,7 @@ redrawn from `progress/report.json` with every progress update.</sub>
   of v01.01's functions are unchanged in v01.15 apart from addresses.
 - **Code:** 51,929 functions in 17.0 MB of PowerPC code (not counting 3,232
   linker stubs), found by [`tools/find_functions.py`](tools/find_functions.py).
-  **34,409 match** (20.06% of the code; 1,441 units complete; 12 of them up to loop-alignment `nop`s, `check.py --strict` leaves them out):
+  **34,411 match** (20.07% of the code; 1,441 units complete; 12 of them up to loop-alignment `nop`s, `check.py --strict` leaves them out):
   - 8,678 small functions written by [`tools/gen_simple.py`](tools/gen_simple.py)
     from their instruction shape;
   - the rest lifted to C from their machine code by [`tools/lift.py`](tools/lift.py),
@@ -128,3 +128,6 @@ built from Sony's published GPL source package, which keeps its own license.
 The Squirrel script engine in `src/game/squirrel/` and `include/squirrel/` is
 Alberto Demichelis's, altered, under
 [its own license](include/squirrel/COPYRIGHT).
+The logic and class layouts of some Havok functions were read with the help of
+the [Fallout: New Vegas decompilation](https://github.com/momusdigital/fnv_decomp)
+(CC0); those files in `src/game/` say so at the top. The code here is our own.
