@@ -74,10 +74,11 @@ Grep the history for an address before you start on it.
   copies the loop test's load).
 
 **Game code**
-- **Landing pads**: about 2,000 unmatched game functions end in code that
-  calls `_Unwind_Resume` (0xbc80b0, 0xbc3340): they hold objects with
-  destructors. `forms.py` writes such classes (`cleanup_objects`,
-  `base_objects`, `member_objects`, `new_objects`, `handle_objects`).
+- **Landing pads**: 1,400 unmatched functions call `_Unwind_Resume` (0xbc3340)
+  as they hold objects with destructors. Write the *class* with the handles of
+  `include/wkc2_ref.h` (a deleting destructor is `// as ._ZN1DD0Ev`; a callee in
+  the same file is a noinline stub with the body `stub_any();`, so that it may
+  throw), then change its offsets for the copies.
 - `member_arrays_at`: 326 have the shape, 13 matched. Close: fn_0068b4c4, fn_003fa8b8.
 - **Inlined vector maths** (1,400 functions, Sony vectormath and Havok): solve
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in

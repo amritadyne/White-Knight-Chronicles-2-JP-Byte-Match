@@ -230,6 +230,20 @@ Add a finished session's notes at the top of "Sessions".
     own calls: grow 00bdf238, _Xran 01056604, operator delete 01056574, and
     memcpy, memmove and strlen as the *builtins* renamed with `__asm__`, so a
     move of length 0 disappears.
+  - A test of bit 63 as `(u32)(x->f >> 63)` gives `rldicl; cmpdi` (001a2ed0,
+    001a30ac). A `u8` flag held in a `bool`, or an int id in a `u32`, decided
+    00496c8c and 00497084.
+  - **Destructors, constructors and handle setters written as classes** (about
+    1,400 unmatched functions call `_Unwind_Resume`, 00bc3340): written as
+    lifted C they never match, written as classes they match almost at once.
+    The recipe is in HANDOFF.md ("Landing pads"), the recovered classes in
+    `include/wkc2_ref.h`: `Res` (engine handle, release 00bc3740, addref
+    00bc37a0; 004d285c, setter 004d3d24), `Ref<N>` (reference-counted block of
+    N owned pointers; destructor 0052f048, setter 000cd308).
+    `int release() { --n; return n; }` gives the compare order of the inner
+    loop, an empty destructor in a *base* class the lone `_Unwind_Resume` at
+    the end, a handle passed by reference to an inline helper
+    (`play(G, Res(p))`, 000c39b0) the release after the call.
   - **GCC dump test** (the maintainer's question: do the scheduler and
     register-allocation dumps, `-da -fsched-verbose=4`, predict the source
     change?). The first 8 cases, with one written prediction each and a
