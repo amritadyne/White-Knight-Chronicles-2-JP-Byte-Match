@@ -1657,3 +1657,5 @@
 00de7744 ._ZN12unk_00de7744C1EPK18hkReferencedObjectRK11hkTransform
 00de7814 ._ZN12unk_00de7744C2EPK18hkReferencedObjectRK11hkTransform
 00e712f8 ._ZN12unk_00e71404D0Ev
+00cf3ee8 ._ZN12unk_00cf3ee8D1Ev
+00cf3fec ._ZN12unk_00cf3ee8D2Ev

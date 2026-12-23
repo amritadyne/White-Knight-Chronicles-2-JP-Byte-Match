@@ -21,7 +21,8 @@ Add a finished session's notes at the top of "Sessions".
   00e73058, 00e732d0, 00e737fc, 00e73904, 00e73a10, 00e73b10, 00e73d14 (the
   constraint builder: append a command number, an index and vectors, add to
   the sizes), 00e3c744/00e3cdf8, 00e712f8/00e71404/00e714f4 (destructors),
-  00de7744/00de7814 (constructors).
+  00de7744/00de7814 (constructors), 00cf3ee8/00cf3fec (destructors; landed after
+  the rest).
   - Array append: `d[n++] = t;` with a vector class that has its own
     `operator=` (a plain struct evaluates `n++` in another order).
   - A vector built from floats: `union { float f[4]; vf4 q; } u; ... v = u.q;`
@@ -36,6 +37,8 @@ Add a finished session's notes at the top of "Sessions".
   Open: 00e7281c, 00e729c8 (86%), 00e7348c, 00e73644 (89%): registers in the
   vector append, 200 forms; exact siblings have a call just before it.
   00e71f80 (98%, the last two flag stores swapped). 00f408c4/00f409a0 (55%).
+  00dea398/00dea688 (one instruction too many in the property loop; the type
+  compare is signed), 00e5f7e8/00e5f918 (45%: the loop counters step too early).
   Same file, not tried: 00e73f0c, 00e741a4, 00e74250.
 
 - **Warden (same-size pairs, 2026-12-23): 11 of 21 tried.** 128 neighbouring
