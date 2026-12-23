@@ -39,13 +39,9 @@ int fn_0043b178(Value* args) {
     }
     g_0043b178_0->count = fn_00041b4c(args);
     if (g_0043b178_0->count) {
-        if (g_0043b178_0->count == 0) {
-            g_0043b178_0->list = 0;
-        } else {
-            u32 size = g_0043b178_0->count * sizeof(Record);
-            g_0043b178_0->list = (Record*)fn_00031c3c(heap_ptr, size, 16, 0);
-            fn_00bc2f30(g_0043b178_0->list, 0, size);
-        }
+        u32 size = g_0043b178_0->count * sizeof(Record);
+        g_0043b178_0->list = (Record*)fn_00031c3c(heap_ptr, size, 16, 0);
+        fn_00bc2f30(g_0043b178_0->list, 0, size);
     }
     g_0043b178_0->cur = 0;
     Cur* c = &g_0043b178_0->c;

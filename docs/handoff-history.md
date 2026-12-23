@@ -139,26 +139,46 @@ Add a finished session's notes at the top of "Sessions".
     References instead of pointer parameters change nothing in scalar code.
     Results as `bool` in inline helpers: 0 exact of 80 shapes.
   - **The script commands** (about 565 open functions that read values with
-     int,  string,  float, and store
-    them in a list of records): by hand in ,
-    . What makes them match:
-    - the list allocator, an inlined helper:  (00478104 and about 60 more);
+    `fn_00041b4c` int, `fn_00041bd0` string, `fn_00041b94` float, and store
+    them in a list of records): by hand in `src/game/alloc_table_*`,
+    `read_fields_*`. What makes them match:
+    - the list allocator, an inlined helper: `u32 s = n * sizeof(T); list =
+      (T*)get(h, s); if (s) memset(list, 0, s);` (00478104 and about 60 more);
     - a member that gets the value last, before the epilogue, is a **union**
-      (): its store aliases everything, a plain
-       lets the scheduler move the epilogue loads above it (00428ce8,
-      004346c0, 0044c9b4, 004947e0); a  store does the same, a  or
+      (`union { int i; char c[4]; }`): its store aliases everything, a plain
+      `int` lets the scheduler move the epilogue loads above it (00428ce8,
+      004346c0, 0044c9b4, 004947e0); a `u8` store does the same, a `bool` or
       an enum member has its own alias class (00453200);
     - a part of a record chosen by state comes from an inlined accessor that
-      returns the part or 0:  (0045f554, 0045f8e8, 00461198); sign: an
+      returns the part or 0: `T* p = 0; switch (state) { case 12: case 13: p =
+      &r->part; } if (p) p->set(...)` (0045f554, 0045f8e8, 00461198); sign: an
       address with an offset is compared with 0;
-    -  as an inline accessor, or both
+    - `mode ? &m->a[m->i] : &m->b[m->j]` as an inline accessor, or both
       branches written out (0044c434, 0044ca60, 004505ec);
     - a null test GCC lays out as unlikely is a test of a pointer, not of an
       int (004b30f0: fn_0037a3c4 returns a pointer);
-    - no  of r3 before : the function returns ;
-    -  on a loop counter: it is a 64-bit integer (00450a14).
-  - **Forms:**  ( is , GCC duplicates short endings: 0046c11c) and
-     (a  function that ends without a return gives
+    - no `extsw` of r3 before `blr`: the function returns `bool`;
+    - `cmpdi` on a loop counter: it is a 64-bit integer (00450a14).
+    - a clamped count is `n > 29 ? 30 : n` in a local (0045a1f8);
+    - a value passed on without `extsw`/`clrldi` was kept as `u32`; `clrldi
+      ..,56` is a `u8` parameter (007ed258);
+    - a member stored from a call and typed as a pointer (`r->id =
+      fn_0003f3ec(s, s)`, a `void*`) lets the next `u32` load move above its
+      store (004856f4, 00485a34);
+    - a 64-bit one-bit field read through an inline `u8 bad() const` gives
+      `rldicl; cmpwi` and the known zero is reused later (001a2180, 001a2284);
+    - runs of zeros come out in another order than written, and one `bool`
+      among them changes it: try all orders, a few hundred compile in a
+      minute (00475e10, 004761dc);
+    - a state compared with `cmplwi` is a `u32` member (0045f9e0, 00461714).
+    Not solved: `li r8,0` before `mr r11,r3` at the entry (004855cc 0048590c
+    0042f2e4 0042f410 0042f9e8 00499c28 0049912c 0049923c 0049b050, all score
+    64; the `li` must already be in the first block before `sched1`, and `ret
+    = 0` at the top is propagated away), and an array offset that stays whole
+    (`lwz 68(r9)`) where we get `addi 48` and `20(r9)` (007e9580).
+  - **Forms:** `shared_tails` (`if (c) {A; T; return} B; T; return` is `if (c)
+    {A} else {B} T;`, GCC duplicates short endings: 0046c11c) and
+    `forgotten_returns` (a `bool` function that ends without a return gives
     back what its last call left in r3: 0045d908).
 - **Warden (PC, 2026-12-23):** `beam.py` now runs on Windows (no SIGALRM there:
   a runaway form ends its worker and `_gather` drops the task). Random sample of

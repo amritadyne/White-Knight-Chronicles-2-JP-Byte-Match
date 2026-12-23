@@ -20,7 +20,7 @@ struct Manager {
     Record* list;
 };
 
-extern Manager* g_0044e134_0;
+extern Manager* g_0044e250_0;
 
 extern "C" {
 int fn_00041b4c(Value*);
@@ -37,23 +37,23 @@ static inline void* get(void* heap_ptr, u32 size) {
 
 extern "C" {
 int fn_0044e250(Value* args) {
-    if (!g_0044e134_0->heap) {
+    if (!g_0044e250_0->heap) {
         return 0;
     }
-    g_0044e134_0->count = fn_00041b4c(args);
-    g_0044e134_0->cur = 0;
-    void* heap_ptr = fn_0037a39c(g_0044e134_0->heap, 0);
+    g_0044e250_0->count = fn_00041b4c(args);
+    g_0044e250_0->cur = 0;
+    void* heap_ptr = fn_0037a39c(g_0044e250_0->heap, 0);
     if (!heap_ptr) {
         return 0;
     }
-    if (g_0044e134_0->count) {
-        u32 size = g_0044e134_0->count * sizeof(Record);
-        g_0044e134_0->list = (Record*)get(heap_ptr, size);
+    if (g_0044e250_0->count) {
+        u32 size = g_0044e250_0->count * sizeof(Record);
+        g_0044e250_0->list = (Record*)get(heap_ptr, size);
         if (size) {
-            fn_00bc2f30(g_0044e134_0->list, 0, size);
+            fn_00bc2f30(g_0044e250_0->list, 0, size);
         }
     }
-    g_0044e134_0->ready = 0;
+    g_0044e250_0->ready = 0;
     return 1;
 }
 }
