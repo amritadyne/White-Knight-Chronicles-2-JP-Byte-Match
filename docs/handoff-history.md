@@ -226,6 +226,27 @@ Add a finished session's notes at the top of "Sessions".
   - **Not solved:** fn_00a68978 (33 copies, 140), (fn_00291148 is solved now; a `clrldi` on the return
     path, 19), fn_00571440 (78), fn_0017e438 (vector register choice, 50),
     fn_00271f64 and fn_00267084 (order of vector clears, 138 and 169).
+  - **Large functions from guessed source** (`src/game/resource_caches.cpp`,
+    16 copies of 1,216-1,248 bytes): a pool of entries in two linked lists plus
+    an index sorted by key; the same class is behind the 001f1c7c family, whose
+    lookup matched within minutes. What decided the last differences:
+    `__builtin_memset(this, 0, 6)` on a list of three u16 (the stores then
+    block the epilogue's reloads); a count parameter is `u32` when the call has
+    `clrldi rN,rN,47`, `int` when it has `extsw`; the free in an inline member
+    that builds the pool as a temporary flips two stack slots; compute an
+    entry's number before the `if (prev)`; `*(u16*)((u32)t + n * 2)` for the
+    order of an `add`; a `volatile` count with `int add() { return ++count; }`
+    leaves the dead reload.
+  - **A compare whose operands are only swapped** (`cmpw r29,r9; blt` against
+    `cmpw r9,r29; bgt`) follows SSA version numbers (`-fdump-tree-all` shows
+    them), so it depends on what was inlined and freed before it, sometimes on
+    the file's other functions: 00bfa6b8 and 00bf88e8 match or not with the
+    order of the functions. Unsolved that way: 00bf9a5c, 00bfbd44 and the
+    00bf5754 family (`docs/research/nearmiss_*.cpp`).
+  - `src/game/render_states.cpp`: 17 setters around 00b00000; words built from
+    bytes are a `union` of the word and a struct of bytes.
+  - Beam search over one function per group of copies (1,244 groups), then
+    `tools/clone.py`: 58 hits so far, 54 copies.
 - **Briar (Havok, 2026-12-22, from 29,038):** real C++ for groups of
   identical functions.
   - **Reflection files (tools/hkrefl.py, src/hkrefl/, +69).** A file's
