@@ -16,6 +16,11 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Warden (PC, 2026-12-23):** `beam.py` now runs on Windows (no SIGALRM there:
+  a runaway form ends its worker and `_gather` drops the task). Random sample of
+  the unmatched functions with the forms of c6b48d6c, matched of searched:
+  16/192 up to 128 bytes (1 s each), 15/96 of 129-256 (3 s), 4/48 of 257-512
+  (7 s), 0/48 of 513-1536 (13 s). `tools/land.py` does a whole landing.
 - **Fern (game code, 2026-12-22, from 29,038):** beam search, and a lifter
   that follows more shapes.
   - **Static branch prediction decides the block layout.** Three source facts

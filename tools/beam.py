@@ -21,6 +21,7 @@ differs, and the forms used; the best versions that did not match are
 kept beside it (.near; python tools/beam.py --show OUT ADDR...). A function already finished under the same
 forms is skipped.
 """
+import faulthandler
 import hashlib
 import inspect
 import json
@@ -129,19 +130,54 @@ def _too_long(*_):
     raise TimeoutError
 
 
+def _devnull():
+    if 'null' not in _W:
+        _W['null'] = open(os.devnull, 'w')
+    return _W['null']
+
+
+def _gather(pool, tasks):
+    """pool.imap(_moves, tasks), but a task whose worker died (Windows, see
+    _apply) gives [] once nothing has finished for half a minute."""
+    if hasattr(signal, 'SIGALRM'):
+        yield from pool.imap(_moves, tasks, chunksize=1)
+        return
+    jobs = [pool.apply_async(_moves, (t,)) for t in tasks]
+    ready, last = -1, time.time()
+    while ready < len(jobs) and time.time() - last < 30:
+        n = sum(j.ready() for j in jobs)
+        if n != ready:
+            ready, last = n, time.time()
+        time.sleep(0.05)
+    lost = [t[0] for j, t in zip(jobs, tasks) if not j.ready()]
+    if lost:
+        print('gave up on a runaway form for', ' '.join(f'{a:08x}' for a in lost), flush=True)
+    for j in jobs:
+        yield j.get() if j.ready() else []
+
+
 def _apply(fn, decls, code, calls, address):
     """[(decls, code, calls)] of one form, whatever shape it returns."""
     # A form that runs away (a regular expression on an odd function) would
     # stop the whole round: it gets FORM_SECONDS.
-    old = signal.signal(signal.SIGALRM, _too_long)
-    signal.setitimer(signal.ITIMER_REAL, FORM_SECONDS)
+    # Windows has no alarm signal: there the worker is ended, the pool starts
+    # another, and _gather drops the lost task.
+    alarm = hasattr(signal, 'SIGALRM')
+    if alarm:
+        old = signal.signal(signal.SIGALRM, _too_long)
+        signal.setitimer(signal.ITIMER_REAL, FORM_SECONDS)
+    else:
+        faulthandler.dump_traceback_later(2 * FORM_SECONDS, exit=True, file=_devnull())
     try:
         res = _call(fn, decls, code, calls, address)
     except Exception:
         return []
     finally:
-        signal.setitimer(signal.ITIMER_REAL, 0)
-        signal.signal(signal.SIGALRM, old)
+        if alarm:
+            signal.setitimer(signal.ITIMER_REAL, 0)
+            signal.signal(signal.SIGALRM, old)
+        else:
+            faulthandler.cancel_dump_traceback_later()
     if res is None:
         return []
     if isinstance(res, str) or isinstance(res, tuple):
@@ -412,7 +448,7 @@ def main():
                                 tasks.append((a, *b[4][1:], bool(st['polish'])))
                                 owner.append((a, b[4][0]))
                 items, info = {}, {}
-                for (a, trail), res in zip(owner, pool.imap(_moves, tasks, chunksize=1)):
+                for (a, trail), res in zip(owner, _gather(pool, tasks)):
                     st = state[a]
                     for name, d, c, k in res:
                         try:

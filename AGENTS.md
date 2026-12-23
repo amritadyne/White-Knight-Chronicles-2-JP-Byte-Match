@@ -193,6 +193,11 @@ function after a fair number of attempts and note what was tried in
 
 ## Finishing a piece of work
 
+- **Land with one command:** `python3 tools/land.py "what changed"`, in the
+  background, on a tree that holds only what should land. It commits, merges
+  main, rebuilds, checks that nothing is lost and nothing warns, fills in the
+  totals and pushes. Write the history entry and leads first; then read only
+  its last line (`LANDED ...` or `NOT LANDED: why`).
 - Remove your line from `config/claims.txt`, if you added one.
 - **Leave no `warning:` lines in `build/check.log`.** The GitHub build runs
   `check.py --compile-only` on every push and fails on each of them, and the
