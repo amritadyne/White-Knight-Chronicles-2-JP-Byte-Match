@@ -1,0 +1,18 @@
+extern "C" void stub_any();
+#include "wkc2.h"
+extern "C" void fn_00bcc290(void*, void*);
+inline void* operator new(unsigned int, void* p) throw() { return p; }
+inline void operator delete(void* a, void* b) { fn_00bcc290(a, b); }
+extern "C" { void fn_00b2decc(void*); void fn_00b2df78(void*); void fn_00b2e380(void*, u32); void fn_00b2f4a0(void*); void fn_00b2e6fc(void*); void* fn_00b2e4dc(u32, u32); void* fn_00b2e000(u32); void fn_00b2dfdc(void*, u32); void fn_00bc8580(void*, const void*, u32) throw(); int fn_00bc8710(const char*) throw(); void fn_00bc87a0(char*, const char*) throw(); }
+struct stub_C_00b147d4 { stub_C_00b147d4(); virtual ~stub_C_00b147d4(); void* operator new(unsigned int n) { return fn_00b2e000(n); } void operator delete(void* p, unsigned int n) { fn_00b2dfdc(p, n); } };
+struct Rx_00b147d4;
+struct Op_00b147d4 { Rx_00b147d4* p; Op_00b147d4(Rx_00b147d4* q) : p(q) { if (p) fn_00b2df78(p); } Op_00b147d4() : p(0) {} Op_00b147d4(const Op_00b147d4& o) : p(o.p) { if (p) fn_00b2df78(p); } ~Op_00b147d4() { if (p) { fn_00b2decc(p); p = 0; } } Op_00b147d4& operator=(const Op_00b147d4& o) { if (this != &o) { if (p) { fn_00b2decc(p); p = 0; } p = o.p; if (p) fn_00b2df78(p); } return *this; } };
+struct Of_00b147d4 { void* p; int n; Of_00b147d4(const Of_00b147d4& o) : p(o.p) { if (p) fn_00b2e6fc(p); n = o.n; } ~Of_00b147d4() { if (p) { fn_00b2f4a0(p); p = 0; } } };
+template <class T_00b147d4> struct Ar_00b147d4 { u32 cap; u32 n; T_00b147d4* d; Ar_00b147d4() : cap(0), n(0), d(0) {} ~Ar_00b147d4() { if (d) { for (u32 i = 0; i < n; i++) d[i].~T_00b147d4(); fn_00b2e380(d, cap * sizeof(T_00b147d4)); d = 0; cap = 0; n = 0; } } void rsv(u32 m) { if (cap > m) return; T_00b147d4* q = (T_00b147d4*)fn_00b2e4dc(m * sizeof(T_00b147d4), 16); fn_00bc8580(q, d, n * sizeof(T_00b147d4)); if (d) fn_00b2e380(d, cap * sizeof(T_00b147d4)); d = q; cap = m; } bool at(const T_00b147d4& x) { if (n >= cap) return false; new (&d[n]) T_00b147d4(x); n++; return true; } bool push(const T_00b147d4& x) { if (at(x)) return true; rsv(n + 4); return at(x); } void clr() { if (d) { for (u32 i = 0; i < n; i++) d[i].~T_00b147d4(); fn_00b2e380(d, cap * sizeof(T_00b147d4)); n = 0; d = 0; cap = 0; } } Ar_00b147d4& operator=(const Ar_00b147d4& o); T_00b147d4& operator[](int i) { return d[i]; } };
+template <class T_00b147d4> struct Pn_00b147d4 { T_00b147d4* p; u32 n; Pn_00b147d4() : p(0), n(0) {} ~Pn_00b147d4() { clr(); } void clr() { if (p) fn_00b2e380(p, n * sizeof(T_00b147d4)); p = 0; n = 0; } void rs(u32 m) { if (m == n) return; if (p) fn_00b2e380(p, n * sizeof(T_00b147d4)); p = 0; n = 0; if (m) { p = (T_00b147d4*)fn_00b2e4dc(m * sizeof(T_00b147d4), 16); n = m; } } T_00b147d4& operator[](int i) { return p[i]; } };
+template <int K> struct Kt_00b147d4 { char c[K]; };
+struct Bf_00b147d4 { u32 n; char* p; Bf_00b147d4() : n(0), p(0) {} static char* dup(const char* s, u32& n) { if (!s) return 0; int m = fn_00bc8710(s) + 1; char* q = (char*)fn_00b2e4dc(m, 8); if (!q) return 0; n = m; fn_00bc87a0(q, s); return q; } Bf_00b147d4(const char* s) : n(0) { p = dup(s, n); } ~Bf_00b147d4() { char* q = p; u32 m = n; if (q && m) fn_00b2e380(q, m); p = 0; n = 0; } };
+extern "C" { bool fn_00ae4d4c(void*, u16*, u16*, u16*); void fn_00ae4e2c(void*, u16); bool fn_00ae5020(void*, void*, int, u16, u16); }
+struct E_00b147d4 { float a, b, c, d; E_00b147d4(float x, float y, float z, float w) : a(x), b(y), c(z), d(w) {} };
+void f_00b147d4(void*, void* s, Ar_00b147d4<E_00b147d4>* out) { u16 a, b, c; while (fn_00ae4d4c(s, &a, &b, &c)) { if (a == 26) { float v[4]; if (fn_00ae5020(s, v, 4, b, c)) { out->push(E_00b147d4(v[0], v[1], v[2], v[3])); } } else fn_00ae4e2c(s, c); } }
+// as ._Z10f_00b147d4PvS_P11Ar_00b147d4I10E_00b147d4E 00b147d4

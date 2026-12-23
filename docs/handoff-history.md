@@ -94,6 +94,26 @@ Add a finished session's notes at the top of "Sessions".
   not started, access to that repository was not granted.)
 
   **O3 recipes:**
+  - **Declare the C library calls (strlen 00bc8710, strcpy 00bc87a0, memcpy
+    00bc8580, strcmp 00bc97a0) `throw()`** in code built with exceptions:
+    otherwise the call ends a basic block and scheduling differs (00b24904,
+    00c6ffa0). The same goes for the placement `operator new`, which then keeps
+    its null checks; add the matching `operator delete` when the cleanup calls
+    00bcc290 (00c60648).
+  - Inline helpers recovered: `push(x)` = `if (at(x)) return true; rsv(n + 4);
+    return at(x);` with `at` = `if (n >= cap) return false; new (&d[n]) T(x);
+    n++; return true;` (00b147d4); array `operator=` that allocates, copies,
+    clears, then takes the new block (00c60648); string member filled by a
+    static `dup(s)` (00b15768); lazy getter returning a handle by value
+    (00aed0c8, 00aece1c); setter through a temporary handle (00af8578).
+  - `n` reloaded after the element is stored: the element's copy constructor
+    writes through `int* p = (int*)this;` (00b20fdc, last word first).
+  - A `bl` without a nop is a call inside the file: define the callee as a
+    `static __attribute__((noinline))` function with C linkage. It also changes
+    the scheduling after the call. Give it a call that may throw, or the
+    caller loses its cleanup (00aee430, 00aefa9c).
+  - Four zero stores in an odd order: assign them in the constructor's body and
+    try the 24 orders (00b6c434).
   - **Destructor chains of the 00b2e0b0 class family** (about 110 functions in
     one afternoon, 00ae-00b7 and 00c5-00c8, all with exceptions on). Describe a
     class as levels from the base up, each a list of members, and try 0 to 3
