@@ -77,6 +77,25 @@ work for hours without supervision and without breaking things.
 - **Report numbers, not impressions.** "19,823 → 19,950 functions match",
   read from `check.py`, not "should help".
 
+## The 5-hour limit
+
+Being cut off in the middle of a step wastes what it cost. `python3
+tools/window.py` estimates how much of the limit is used (the coordinator
+gives it a real reading with `--set`). Run it along with another command
+about every 20 minutes and before starting anything long, and act on the
+phase it prints:
+
+- **WORK** (under 70%): work normally. Think as much as the problem needs.
+- **LANDING** (70%): finish the family you are on, then land what you have.
+  Start no new research, tool rewrite or long search.
+- **CHECKPOINT** (80%): short steps, no open-ended reasoning, no new attempts.
+  Push what is checked, back up the rest to your branch, and write the next
+  three steps with their files and addresses to `build/next.md`.
+- **PAUSE** (90%): stop your searches, run `python3 tools/window.py --wait` in
+  the background and end your turn. Its completion notice comes after the
+  reset: read `build/next.md` and carry on. If another notice wakes you
+  before that, end the turn at once.
+
 ## Two ways to make progress
 
 ### 1. Teach the tools a pattern (most matches per hour)
