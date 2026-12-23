@@ -8,7 +8,7 @@ import struct
 from permute import _close, _top_split
 
 FORMS = ['addr_arrays', 'value_returns', 'piece_copies', 'argument_cursors', 'typed_vars', 'dead_args', 'common_temps', 'swap_adds', 'narrow_params', 'swap_compares',
-         'default_assigns', 'split_ifs', 'typed_globals', 'merge_branches', 'ternaries', 'long_returns', 'null_returns', 'guarded_fors', 'rotated_whiles', 'peeled_lists', 'typed_returns', 'list_nodes', 'equalities', 'truth_nots', 'local_shifts', 'aligned_locals', 'single_copies', 'outer_fors', 'loop_conditions', 'case_values', 'case_splits', 'case_results', 'case_orders', 'switch_guards', 'count_params', 'walk_indexes', 'enum_states', 'bool_reads', 'far_members', 'record_bases', 'virtual_args', 'sc_clobbers', 'post_increments', 'case_switches', 'member_pointers', 'narrow_results', 'command_writes', 'wide_sums', 'param_kinds', 'struct_params', 'struct_args', 'drop_args', 'volatile_counts', 'block_copies', 'fewer_pointer_args', 'typed_cells', 'row_copies', 'tight_locals', 'one_moves', 'unread_args', 'state_returns', 'walked_fields', 'skewed_records', 'shared_addresses', 'peeled_searches', 'stepped_records', 'record_params', 'products', 'swap_returns', 'word_params', 'shared_latches', 'one_class', 'range_tests', 'split_unions', 'zero_args', 'guard_reads', 'inplace_ifs', 'short_returns', 'param_tables', 'pointer_members',
+         'default_assigns', 'split_ifs', 'typed_globals', 'merge_branches', 'ternaries', 'long_returns', 'null_returns', 'pointer_results', 'guarded_fors', 'rotated_whiles', 'peeled_lists', 'typed_returns', 'list_nodes', 'equalities', 'truth_nots', 'local_shifts', 'aligned_locals', 'single_copies', 'outer_fors', 'loop_conditions', 'case_values', 'case_splits', 'case_results', 'case_orders', 'switch_guards', 'count_params', 'walk_indexes', 'enum_states', 'bool_reads', 'far_members', 'record_bases', 'virtual_args', 'sc_clobbers', 'post_increments', 'case_switches', 'member_pointers', 'narrow_results', 'command_writes', 'wide_sums', 'param_kinds', 'struct_params', 'struct_args', 'drop_args', 'volatile_counts', 'block_copies', 'fewer_pointer_args', 'typed_cells', 'row_copies', 'tight_locals', 'one_moves', 'unread_args', 'state_returns', 'walked_fields', 'skewed_records', 'shared_addresses', 'peeled_searches', 'stepped_records', 'record_params', 'products', 'swap_returns', 'word_params', 'shared_latches', 'one_class', 'range_tests', 'split_unions', 'zero_args', 'guard_reads', 'inplace_ifs', 'short_returns', 'param_tables', 'pointer_members',
          'far_moves', 'merged_arrays', 'pointer_records', 'char_globals', 'sorted_floats',
          'file_arrays', 'signed_members', 'direct_copies', 'const_members', 'all_orders', 'volatile_counts',
          'same_structs', 'member_types',
@@ -2649,6 +2649,32 @@ def long_returns(code):
         bare = re.sub(r'\((?:int|u32)\)(?=\(?FIELD\(u64)', '', re.sub(rf'return \({re.escape(m.group(1))}\)\((?:\((?:int|u32)\))?', f'return ({t})(', rest))
         out += [h + '\n' + plain, h + '\n' + bare]
     return list(dict.fromkeys(out))
+
+
+def pointer_results(decls, code, calls):
+    """[(decls, code, calls)]: callees whose result is compared with 0
+    declared to return a pointer (fn_0037a3c4 in fn_0047c728 and 4 copies):
+    GCC predicts that a pointer isn't null, so the other branch moves out of
+    line; a cast in the test isn't enough. All of them, then each alone."""
+    from lift import callee_name
+    found = []
+    for key, (rtype, types, local) in calls.items():
+        if rtype not in ('int', 'u32'):
+            continue
+        name = callee_name(key, local)
+        temps = set(re.findall(rf'^ *(t\d+) = {re.escape(name)}\(', code, re.M))
+        if temps and any(re.search(rf'\((?:int|u32)\)\({v}\) [!=]= \(int\)\(0\)', code) for v in temps):
+            found.append((key, temps))
+    out = []
+    for sel in ([found] if len(found) > 1 else []) + [[f] for f in found[:6]]:
+        text, new = code, dict(calls)
+        for key, temps in sel:
+            new[key] = ('void*', *calls[key][1:])
+            for v in temps:
+                text = re.sub(rf'^( *)(?:int|u32) {v};$', rf'\1void* {v};', text, flags=re.M)
+                text = re.sub(rf'\((?:int|u32)\)\({v}\) ([!=]=) \(int\)\(0\)', rf'{v} \1 0', text)
+        out.append((decls, text, new))
+    return out
 
 
 def null_returns(decls, code, calls):

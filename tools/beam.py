@@ -60,7 +60,7 @@ FORM_SECONDS = 5
 # WKC2_BEAM_FAST=1: only the forms most matches needed (a count over 869
 # matches: these cover about nine in ten), a third of the compiles.
 FAST = os.environ.get('WKC2_BEAM_FAST') == '1'
-FAST_FORMS = '''voided value_returns piece_copies argument_cursors addr_arrays narrow_params args1 sorted_kinds common_temps typed_vars tail_flips
+FAST_FORMS = '''voided pointer_results value_returns piece_copies argument_cursors addr_arrays narrow_params args1 sorted_kinds common_temps typed_vars tail_flips
     field_member_locals member_types store_swaps field_members member_arrays fewer_args null_tests record_walks
     pointer_fields pure_stubs sorted_stores sub_temps uint_params const_members float_zeros same_structs bool_fields
     bool_stores goto_returns bool_tests member_bases global_arrays struct_return default_assigns offset_fields
