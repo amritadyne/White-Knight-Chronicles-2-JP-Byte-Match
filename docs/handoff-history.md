@@ -25,6 +25,20 @@ Add a finished session's notes at the top of "Sessions".
   smallest 70 (31,286 variants, 0 matches), because the source has loops
   over array classes; 98 matched by hand, most at the first or second try.
   **O3 recipes:**
+  - Destructor storing two vtables at the end: a chain `B0 { virtual ~B0() {} }`
+    / `RO : B0` (size, refs) / `X : RO { virtual ~X() {} }` / `T` (00d140f0,
+    00d14340, 00d15348); three bases stored last-first (00ef7218, 00ef7810).
+  - Pointer arrays with an owned element: `T*& e = d[i]; if (e) { free(e);
+    e = 0; }`, then `d = 0; cap = 0; n = 0;` (00c5fbc8, 00c7ae30, 00c81a78:
+    this range has exceptions on, so it is an `o3_` file, not `hklock_`).
+  - Pooled object: `operator delete` puts it on the thread free list or calls
+    fn_00c8e590 (00ca7ad0, 00ca7ea8, arrays of them 00caa438).
+  - Byte swap by 4 or 2 through four `char*` (00ca04a0, 00ca1428, 00ca17d8).
+  - Ring queue pop under a lock (00b34268, 00b340c4); print indentation inline
+    (00b1154c); hkArray operator= (00d117d0); setSize with its own growth rule
+    (00f48ea8); quicksort (00e6c538); union-find (00fcd290).
+  - Release, store, addRef over an array unswitches on the new value (00f29c78).
+  - A flag declared `bool` keeps its load across `u32` stores.
   - Array loops: take the array by reference first (`Ar<E>& a = t->a; int n =
     a.n; for (int i = 0; i < n; i++)` gives bdnz; `i < a.n` reloads the count).
     Destructor loops over `Hk<T>& b = a` too (00ca6ec0, 00e03b48).
