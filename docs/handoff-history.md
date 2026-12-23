@@ -255,7 +255,7 @@ Add a finished session's notes at the top of "Sessions".
   **Large functions by guessing (pilot, 2026-12-23).** The script commands
   0x4ef468-0x508658 and the sorted caches 0x1f1c7c ff., 450-930 bytes, written
   from the disassembly with one shared header of classes instead of from the
-  lift: 39 of about 65 written so far are exact (25 KB with the 14 cache functions of
+  lift: 73 of about 95 written so far are exact (25 KB with the 14 cache functions of
   `resource_caches.cpp` before them), 8 of 19 in one batch on the first draft.
   A random sample above 512 bytes through the beam search gave 0 of 48.
   What decides these functions:
@@ -273,12 +273,46 @@ Add a finished session's notes at the top of "Sessions".
   - Bit flags read with `ld`: 32-bit bit-fields in a struct aligned to 8.
   - Swapped registers of whole functions: the class variants of `find()`
     (order of `lo`/`hi`, `entry_of(base, i)` as a static).
+  - A missing `nop` after a `bl` means the callee is in the same file: a
+    `noinline` stand-in `stub_<address>`. script_0050818c.cpp.
+  - `mr r4,rA` before `mr r3,rB` swapped for the address of a global: the
+    parameter is an integer, `f((u32)&g_hasher, s)`. script_004fcb48.cpp.
+  - A block that calls an AltiVec builtin (`__builtin_altivec_vaddfp`) is
+    predicted not taken and moves out of line; `v + w` does not.
+  - `clrldi r9,r3,32` instead of `mr` after a call: the callee is declared
+    `int` and its result cast to a pointer.
+  - Stack slots of temporaries passed by value follow the nesting of the
+    inline functions they are in: one wrapper more or less reorders them
+    (cache insert 00bd4e7c: slots right with `release()` and `resize()` as
+    inline members; 135 left, operand orders and one second `clrlwi` of the
+    count. Its copies: 00bd579c 00bd60bc 00bec7f8).
   Recovered inline helpers, with an example each: name lookup
   `named_cache::get(hash(s))` (script_005067b4), handle lookup that adds a
   reference (cache_001f1c7c, cache_001f276c with an out-of-line add_ref),
   `as_effect`/`as_actor` = null-safe `dynamic_cast` (script_00502b40,
   script_004f7964), `model::play` (script_004f8c78), entry insert and evict of
-  a cache (resource_caches.cpp), quaternion or vector unions.
+  a cache (resource_caches.cpp), quaternion or vector unions, the next entry
+  with the same key `next_same(e)` (cache_002010bc), a handle found by name
+  (cache_001f3a1c).
+  - More facts from these functions:
+    - Ids: a pointer-typed id tested against null gives another block layout
+      than a u32; nested `if`s instead of early returns keep the shared
+      epilogue at the end (004fb3f8).
+    - `lwz` + `rldicl r0,r0,39,63` is a one-bit bit-field (`bool on : 1`)
+      tested directly, not through an accessor.
+    - `addi r9,r1,N; clrldi r9,r9,32; stfs`: a simd vector written through
+      `float* f = (float*)&v`.
+    - Next entry of a cache: `entry(indices()[e->at + 1])` (`lhz 2(r9)`).
+    - A 12-byte copy with `ld`/`std`: the containing struct is 16-aligned.
+    - Guard byte and key at one anchor: function-local `static u32 key =
+      hash("...")`.
+    - Animated value: `struct { T cur, from, to; tween tw; }`, started by
+      fn_005249a4(&tw).
+    - Same-file callees (no `nop`) are static stand-ins inside
+      `extern "C" { }`; a mangled `stub_` name makes the check warn.
+  - Close: 004fb3f8 (249, order of a vector sum), 00501b78 (80),
+    004f7ebc (193), 00508658 (8), 001f1e80 and 3 copies (8), 0004c184 (8),
+    00201534 (8), 004ff06c (constant 0.0 kept in f30).
 - **Briar (Havok, 2026-12-22, from 29,038):** real C++ for groups of
   identical functions.
   - **Reflection files (tools/hkrefl.py, src/hkrefl/, +69).** A file's

@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**32,387 of 51,929 functions match** (17.26% of the code, 1,358 units
+**32,425 of 51,929 functions match** (17.41% of the code, 1,359 units
 complete), 2026-12-23. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -86,7 +86,7 @@ Grep the history for an address before you start on it.
 - **Large functions, written instead of lifted** (`src/game/script_*.cpp`: the
   script commands, `int f(script_value* v, int n)`, 0x4ef468-0x508658, and
   `cache_*.cpp`): 160 unmatched functions inline the same sorted-cache
-  lookup; about 60 are left. Take a matched command and write the new tail.
+  lookup; about 30 are left. Take a matched command and write the new tail.
 - Block layout comes from branch prediction: a member, parameter or return
   value that is a pointer is expected not to be null, a u32 is not.
 - **Only an operand order differs** (`add`, `cmplw`): it follows the number of
