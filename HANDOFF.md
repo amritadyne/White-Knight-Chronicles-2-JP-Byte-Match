@@ -86,7 +86,7 @@ Grep the history for an address before you start on it.
 - **Large functions, written instead of lifted** (`src/game/script_*.cpp`: the
   script commands, `int f(script_value* v, int n)`, 0x4ef468-0x508658, and
   `cache_*.cpp`): 160 unmatched functions inline the same sorted-cache
-  lookup; about 60 are left. Take a matched command and write the new tail.
+  lookup; about 40 are left. Take a matched command and write the new tail.
 - Block layout comes from branch prediction: a member, parameter or return
   value that is a pointer is expected not to be null, a u32 is not.
 - **Only an operand order differs** (`add`, `cmplw`): it follows the number of
