@@ -265,6 +265,11 @@ Add a finished session's notes at the top of "Sessions".
       (000f18f4, 00be1670, 00be131c, 00be1b28).
     - `r = f(..) && g(..)`, a nested `if` and a `bool` local give three block
       layouts around the destructor: try all three (0024722c, 0056b5c0).
+    - A base class that only holds the array's element type turns the compare
+      of an array loop round (002a21d4); a local whose class has a virtual
+      base stores two vtables at its end (00159ab8).
+    - A block tested through a pointer field (`if (w->c)`) stays in line, an
+      `int` field moves it out of the way (000ac2e0).
     - Near, one source each: 00bdf03c (10 copies: `new RB(RI(k, a))`, the
       temporary keeps its `p = 0` and is reached through a register) and
       0068fa14 (6 relatives: two more copies of `this`).
