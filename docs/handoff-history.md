@@ -244,6 +244,22 @@ Add a finished session's notes at the top of "Sessions".
     loop, an empty destructor in a *base* class the lone `_Unwind_Resume` at
     the end, a handle passed by reference to an inline helper
     (`play(G, Res(p))`, 000c39b0) the release after the call.
+    134 functions in the first round (`src/game/dtor_*.cpp`), about 60 %
+    of them from the first draft. What decided the others:
+    - A copy of a class at other offsets: change the padding only.
+    - An empty class between a base and its derived class changes the
+      registers of the array loops (00c1b6f4).
+    - A placement new that tests its pointer is declared `throw()`
+      (003c7ca4); one that returns 0 is `if (m) return new (m) Q(a);
+      return 0;` (002d845c). `operator new` = 00bc3cc0 is not `throw()`.
+    - `throw Ex();` in a function declared `throw()` ends in 00bc33a0
+      (002d515c, 002d51d0).
+    - A name copied into a sysutil attribute is an inline `strcpy` (000375e0).
+    - Local objects: 00556538 / 00556554 (an accessor of 12 or 16 bytes),
+      returned by value from 00563dcc, 00552830 and 005526b4.
+    - A compare whose operands are swapped in the clean-up loop only: put the
+      element's destructor in a base class or behind an inline call (003893f4,
+      00808430).
   - **GCC dump test** (the maintainer's question: do the scheduler and
     register-allocation dumps, `-da -fsched-verbose=4`, predict the source
     change?). The first 8 cases, with one written prediction each and a
