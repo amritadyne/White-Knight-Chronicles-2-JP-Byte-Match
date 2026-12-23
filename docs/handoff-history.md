@@ -25,6 +25,9 @@ Add a finished session's notes at the top of "Sessions".
   Exact: 00ca3ec0, 00ca8654, 00ca88e0 (buffered streams), 00dcd810, 00dce35c
   (hkpBvAgent), 00f28c1c, 00f2694c, 00f261c8 (action clones), 00d133e0,
   00d1354c (resource container). 00ca8654 and 00ca88e0 matched on the first draft.
+  (00ca88e0 had just been landed by Fern's lock batch, so nine are new.)
+  Pitfall: the first matching line of config/flags.txt wins, and the broad
+  `src/*/hkpX_*.cpp` lines lack -fno-exceptions: put a file's own line above them.
   Not matched, one attempt series each: 00dcd51c (hkpBvAgent::linearCast: ours
   keeps the base collector's vtable in one more saved register), 00dcdae4
   (processCollision: same length, 56%, `in` is copied to a second register for
