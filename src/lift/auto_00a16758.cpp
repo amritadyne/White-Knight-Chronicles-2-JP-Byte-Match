@@ -10,7 +10,7 @@ extern char g_00a16758_0[];
 u32 fn_00a16758(void) {
     void* t0;
     t0 = fn_01058468();
-    switch (FIELD(u32, t0, 0) + -4) {
+    switch ((FIELD(u32, t0, 0) + -4)) {
     case 5:
         return (u32)((u32)(53047) & (u32)(53055));
         break;

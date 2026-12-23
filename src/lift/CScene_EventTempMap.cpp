@@ -57,7 +57,7 @@ struct unk_0031dee8_a2 {
     u8 f_0;
 };
 u32 fn_0031dee8(unk_0031dee8_a0* a0, unk_0031dee8_a1* a1, unk_0031dee8_a2* a2) {
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         a1->f_0 = (u32)(0);
     }
     if ((int)(a2) != (int)(0)) {
@@ -77,7 +77,7 @@ struct unk_0031df24_a3 {
     u8 f_0;
 };
 u32 fn_0031df24(unk_0031df24_a0* a0, int a1, unk_0031df24_a2* a2, unk_0031df24_a3* a3) {
-    if (a2 != 0) {
+    if ((u32)(a2) != (u32)(0)) {
         a2->f_0 = (u32)(0);
     }
     if ((int)(a3) != (int)(0)) {
@@ -97,7 +97,7 @@ struct unk_0031df50_a2 {
     u8 f_0;
 };
 u32 fn_0031df50(unk_0031df50_a0* a0, unk_0031df50_a1* a1, unk_0031df50_a2* a2) {
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         a1->f_0 = (u32)(0);
     }
     if ((int)(a2) != (int)(0)) {
@@ -117,7 +117,7 @@ struct unk_0031df8c_a6 {
     u8 f_0;
 };
 u32 fn_0031df8c(unk_0031df8c_a0* a0, int a1, int a2, int a3, int a4, unk_0031df8c_a5* a5, unk_0031df8c_a6* a6) {
-    if (a5 != 0) {
+    if ((u32)(a5) != (u32)(0)) {
         a5->f_0 = (u32)(0);
     }
     if ((int)(a6) != (int)(0)) {
@@ -137,7 +137,7 @@ struct unk_0031dfb8_a2 {
     u8 f_0;
 };
 u32 fn_0031dfb8(unk_0031dfb8_a0* a0, unk_0031dfb8_a1* a1, unk_0031dfb8_a2* a2) {
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         a1->f_0 = (u32)(0);
     }
     if ((int)(a2) != (int)(0)) {
@@ -157,7 +157,7 @@ struct unk_0031dfe4_a2 {
     u8 f_0;
 };
 u32 fn_0031dfe4(unk_0031dfe4_a0* a0, unk_0031dfe4_a1* a1, unk_0031dfe4_a2* a2) {
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         a1->f_0 = (u32)(0);
     }
     if ((int)(a2) != (int)(0)) {

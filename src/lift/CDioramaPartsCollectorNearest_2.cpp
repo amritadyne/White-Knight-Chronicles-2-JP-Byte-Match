@@ -12,7 +12,7 @@ struct unk_0094f7f8_a0 {
 };
 int fn_0094f7f8(unk_0094f7f8_a0* a0) {
     int v0;
-    if ((u32)(a0->f_b0 >> 63) != 0) {
+    if ((long long)((u32)(a0->f_b0 >> 63)) != 0) {
         v0 = (int)((int)((a0->f_b0 >> 62) & 0x1));
     } else {
         v0 = (int)(0);

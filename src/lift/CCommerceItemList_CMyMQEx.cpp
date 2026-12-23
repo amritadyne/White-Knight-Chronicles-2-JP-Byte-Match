@@ -35,7 +35,7 @@ struct unk_0014d01c_a0 {
 void fn_0014d01c(unk_0014d01c_a0* a0) {
     int t1;
     stub_0014ccec((void*)(a0));
-    if ((u32)(a0->f_110 >> 63) != 0) {
+    if ((long long)((u32)(a0->f_110 >> 63)) != 0) {
         t1 = fn_0105b1c8((void*)((&a0->f_120)));
         a0->f_110 = (u64)(((unsigned long long)(a0->f_110) & 0x7fffffffffffffffULL));
     }
@@ -51,7 +51,7 @@ struct unk_0014d090_a0 {
 void fn_0014d090(unk_0014d090_a0* a0) {
     int t1;
     stub_0014ccec((void*)(a0));
-    if ((u32)(a0->f_110 >> 63) != 0) {
+    if ((long long)((u32)(a0->f_110 >> 63)) != 0) {
         t1 = fn_0105b1c8((void*)((&a0->f_120)));
         a0->f_110 = (u64)(((unsigned long long)(a0->f_110) & 0x7fffffffffffffffULL));
     }

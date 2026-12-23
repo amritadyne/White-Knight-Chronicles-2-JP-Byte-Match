@@ -7,7 +7,7 @@ extern "C" {
 int fn_0003f9e4_2(void*);
 void* fn_0003f9e4(void*);
 int fn_0003fab4(void*, int);
-int fn_0003facc(void*);
+int fn_0003facc(void*, float);
 int fn_00048e64(void*, void*, void*);
 int fn_0004cffc(void*, void*, void*, u32);
 int fn_0004d484(void*, void*, void*);
@@ -16,7 +16,7 @@ int fn_0004d7d0(void*, void*, void*, void*);
 int fn_0004db20(void*, void*, void*);
 int fn_0004db50(void*, void*, void*);
 int fn_0004de8c(void*, void*, void*, void*);
-void fn_0004df8c(void*, void*, void*);
+float fn_0004df8c(void*, void*, void*);
 int fn_0004dfc8(void*, void*, void*, int, u32);
 int fn_0004e2b8(void*, void*, void*, void*);
 int fn_0004e620(void*, void*, void*, int);
@@ -295,6 +295,7 @@ extern unk_00062ef8_gm7a24 g_00062ef8_0;
 int fn_00062ef8(unk_00062ef8_a0* a0) {
     void* t0;
     void* t1;
+    float t2;
     int t3;
     void* v0;
     u32 v1;
@@ -303,8 +304,8 @@ int fn_00062ef8(unk_00062ef8_a0* a0) {
         v1 = (u32)((&g_00062ef8_0)->f_0);
         t0 = fn_0003f9e4((void*)(a0));
         t1 = fn_0003f9e4((void*)(v0));
-        fn_0004df8c((void*)(v1), (void*)(t0), (void*)(t1));
-        t3 = fn_0003facc((void*)((char*)v0 + 8));
+        t2 = fn_0004df8c((void*)(v1), (void*)(t0), (void*)(t1));
+        t3 = fn_0003facc((void*)((char*)v0 + 8), (float)(t2));
     }
     return (int)(0);
 }

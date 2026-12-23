@@ -7,7 +7,7 @@ extern "C" {
 
 extern char g_00280ca0_0[];
 u32 fn_00280ca0(int a0) {
-    switch (a0) {
+    switch ((a0)) {
     case 0:
         return (u32)((u32)(1) & 0x7);
         break;

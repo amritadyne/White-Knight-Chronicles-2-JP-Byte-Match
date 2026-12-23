@@ -53,7 +53,7 @@ extern unk_002132c0_gm48a8 g_002132c0_0;
 void* fn_002132c0(int a0, unk_002132c0_a1* a1) {
     int t0;
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         t0 = fn_00491a44((u32)((&g_002132c0_0)->f_0->f_6c->f_8->f_48), (u32)(a1->f_4), (int)(0), (int)(1));
         v0 = (int)(t0);
     } else {

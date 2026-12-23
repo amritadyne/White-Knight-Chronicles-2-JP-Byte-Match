@@ -75,7 +75,7 @@ extern char g_00cd9b2c_4[];
 extern char g_00cd9b2c_5[];
 extern char g_00cd9b2c_6[];
 void* fn_00cd9b2c(int a0) {
-    switch (a0) {
+    switch ((a0)) {
     case 0:
         return (void*)(g_00cd9b2c_1);
         break;

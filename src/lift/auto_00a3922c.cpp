@@ -96,7 +96,7 @@ struct unk_00a3a974_a0 {
 };
 u32 fn_00a3a974(unk_00a3a974_a0* a0, void* a1, void* a2) {
     int t0;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         if ((int)(a2) != (int)(0)) {
             if ((int)(a0->f_468) != (int)(0)) {
                 if ((int)((u32)(a0->f_42c) & 0x1) != (int)(0)) {

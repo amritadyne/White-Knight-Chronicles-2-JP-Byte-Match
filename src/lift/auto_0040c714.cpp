@@ -59,7 +59,7 @@ struct unk_0040ce7c_a1 {
 };
 int fn_0040ce7c(void* a0, unk_0040ce7c_a1* a1) {
     int t0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         if ((int)(a1->f_34) >= (int)(0)) {
             return (int)(0);
         }

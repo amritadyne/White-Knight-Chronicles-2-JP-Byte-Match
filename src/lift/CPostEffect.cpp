@@ -236,6 +236,30 @@ void fn_004bd7d4(unk_004bd7d4_a0* a0) {
     fn_00166cf8((u32)((&g_004bd7d4_0)->f_0->f_4), (void*)(a0));
 }
 
+struct unk_004be1b8_gm3fc;
+struct unk_004be1b8_gm404;
+struct unk_004be1b8_gm3fc_0;
+struct unk_004be1b8_gm404_0;
+struct unk_004be1b8_gm404_0_c;
+struct unk_004be1b8_gm3fc {
+    unk_004be1b8_gm3fc_0* f_0;
+};
+struct unk_004be1b8_gm404 {
+    unk_004be1b8_gm404_0* f_0;
+};
+struct unk_004be1b8_gm3fc_0 {
+    char pad_0[84];
+    u32 f_54;
+};
+struct unk_004be1b8_gm404_0 {
+    char pad_0[12];
+    unk_004be1b8_gm404_0_c* f_c;
+};
+struct unk_004be1b8_gm404_0_c {
+    char pad_0[332];
+    u32 f_14c;
+    u32 f_150;
+};
 struct unk_004be1b8_vc0 {
     virtual void vf0();
     virtual void vf1();
@@ -256,19 +280,19 @@ struct unk_004be1b8_vc1 {
     virtual void vf6();
     virtual void vf7(int);
 };
-extern char g_004be1b8_0[];
-extern char g_004be1b8_1[];
+extern unk_004be1b8_gm3fc g_004be1b8_0;
+extern unk_004be1b8_gm404 g_004be1b8_1;
 void fn_004be1b8(void) {
     u32 v0;
-    u32 v1;
-    v0 = (u32)(FIELD(u32, FIELD(u32, g_004be1b8_0, 0), 84));
-    v1 = (u32)(FIELD(u32, FIELD(u32, g_004be1b8_1, 0), 12));
+    unk_004be1b8_gm404_0_c* v1;
+    v0 = (u32)((&g_004be1b8_0)->f_0->f_54);
+    v1 = (unk_004be1b8_gm404_0_c*)((&g_004be1b8_1)->f_0->f_c);
     fn_000c3e50((u32)(v0), (int)(12), (u32)(16843009));
     fn_000c3fb0((u32)(v0));
     ((unk_004be1b8_vc0*)(v1))->vf7((int)(2));
     ((unk_004be1b8_vc1*)(v1))->vf7((int)(3));
-    fn_004ccf20((u32)(FIELD(u32, v1, 332)));
-    fn_004d4c3c((u32)(FIELD(u32, v1, 336)));
+    fn_004ccf20((u32)(v1->f_14c));
+    fn_004d4c3c((u32)(v1->f_150));
 }
 
 struct unk_004be288_gm404;
@@ -677,7 +701,7 @@ struct unk_004c5f70_a1 {
     u32 f_8;
 };
 int fn_004c5f70(unk_004c5f70_a0* a0, unk_004c5f70_a1* a1) {
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         if ((int)(a1->f_8) != (int)(a0->f_c)) {
             return (int)(0);
         }
@@ -697,7 +721,7 @@ struct unk_004c5fa8_a1 {
 };
 int fn_004c5fa8(unk_004c5fa8_a0* a0, unk_004c5fa8_a1* a1) {
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         a1->f_4 = (u8)(a0->f_8);
         v0 = (int)(1);
     } else {

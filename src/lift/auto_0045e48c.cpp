@@ -91,7 +91,7 @@ struct unk_0045e48c_a0 {
 };
 extern char g_0045e48c_0[];
 int fn_0045e48c(unk_0045e48c_a0* a0) {
-    switch (a0->f_0) {
+    switch ((a0->f_0)) {
     case 0:
         if ((int)(a0->f_4) == (int)(0)) {
             return (int)(0);
@@ -307,7 +307,7 @@ int fn_0045ec6c(unk_0045ec6c_a0* a0) {
     int t0;
     t0 = stub_0045e48c((u32)((&g_0045ec6c_0)->f_0));
     if ((int)((u32)(t0) & 0xff) != (int)(0)) {
-        switch (a0->f_0) {
+        switch ((a0->f_0)) {
         case 0:
             if ((int)(a0->f_4) == (int)(0)) {
                 return (int)(0);

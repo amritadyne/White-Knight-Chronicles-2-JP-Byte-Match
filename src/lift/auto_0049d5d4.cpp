@@ -29,7 +29,7 @@ struct unk_0049d5d4_a0 {
 };
 extern char g_0049d5d4_0[];
 void* fn_0049d5d4(unk_0049d5d4_a0* a0) {
-    switch (a0->f_103a) {
+    switch ((a0->f_103a)) {
     case 1:
         return (void*)(a0->f_8);
         break;

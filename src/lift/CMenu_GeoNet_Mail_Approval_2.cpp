@@ -284,6 +284,41 @@ int fn_0042d3b8(unk_0042d3b8_a0* a0, void* a1, void* a2, u32 a3) {
     return (int)(0);
 }
 
+struct unk_0042de44_gmc40;
+struct unk_0042de44_gmc40_0;
+struct unk_0042de44_gmc40 {
+    unk_0042de44_gmc40_0* f_0;
+};
+struct unk_0042de44_gmc40_0 {
+    char pad_0[2900];
+    u32 f_b54;
+    char pad_b58[2];
+    u16 f_b5a;
+};
+extern unk_0042de44_gmc40 g_0042de44_0;
+int fn_0042de44(int a0) {
+    float t0;
+    u32 v0;
+    u16 v1;
+    int v2;
+    int v3;
+    v0 = (u32)((&g_0042de44_0)->f_0->f_b54);
+    v1 = (u16)((&g_0042de44_0)->f_0->f_b5a);
+    t0 = fn_00041b94((int)(a0));
+    if (!(t0 > 10.0f)) {
+        if (!(t0 < -10.0f)) {
+            v2 = (int)((u8)(t0 * 10.0f));
+        } else {
+            v2 = (int)(-100);
+        }
+        v3 = (int)(v2);
+    } else {
+        v3 = (int)(100);
+    }
+    FIELD(u8, (int)((u32)((u32)(v1) & 0xffff) * 28) + (int)(v0), 26) = (u8)(v3);
+    return (int)(1);
+}
+
 struct unk_0042e03c_l;
 struct unk_0042e03c_l {
     u32 f_0;

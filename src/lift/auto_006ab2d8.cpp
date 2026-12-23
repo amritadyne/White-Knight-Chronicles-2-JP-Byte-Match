@@ -119,7 +119,7 @@ struct unk_006ab7e8_g41f4_0 {
 };
 extern unk_006ab7e8_g41f4 g_006ab7e8_0;
 u16 fn_006ab7e8(void) {
-    return (u16)((u16)((&g_006ab7e8_0)->f_0->f_8));
+    return (u16)((u16)((short)((&g_006ab7e8_0)->f_0->f_8)));
 }
 
 struct unk_006ab808_a0 {

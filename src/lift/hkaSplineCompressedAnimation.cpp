@@ -14,7 +14,7 @@ u8 fn_00f5c924(float f0, float f1, float f2) {
 }
 
 u16 fn_00f5c94c(float f0, float f1, float f2) {
-    return (u16)((u16)(((f2 - f0) / (f1 - f0)) * 65535.0f));
+    return (u16)((u16)((short)(((f2 - f0) / (f1 - f0)) * 65535.0f)));
 }
 
 }

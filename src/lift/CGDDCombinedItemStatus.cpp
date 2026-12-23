@@ -70,7 +70,7 @@ int fn_003c658c(int a0, unk_003c658c_a1* a1) {
     int v7;
     int v9;
     int v11;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         if ((int)((&g_003c658c_0)->f_0->f_6c) != (int)(0)) {
             if ((int)((&g_003c658c_0)->f_0->f_6c->f_8) != (int)(0)) {
                 if ((int)((&g_003c658c_0)->f_0->f_6c->f_8->f_108) != (int)(0)) {
@@ -116,7 +116,7 @@ struct unk_003c6ec8_a1 {
 };
 int fn_003c6ec8(unk_003c6ec8_a0* a0, unk_003c6ec8_a1* a1) {
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         a0->f_8->f_6 = (u16)(a1->f_54);
         v0 = (int)(1);
     } else {
@@ -149,6 +149,15 @@ int fn_003c6eec(unk_003c6eec_a0* a0, int a1) {
     return (int)(v1);
 }
 
+struct unk_003c7008_gm1370;
+struct unk_003c7008_gm1370_0;
+struct unk_003c7008_gm1370 {
+    unk_003c7008_gm1370_0* f_0;
+};
+struct unk_003c7008_gm1370_0 {
+    char pad_0[172];
+    u32 f_ac;
+};
 struct unk_003c7008_a0 {
     char pad_0[16];
     u8 f_10;
@@ -158,12 +167,12 @@ struct unk_003c7008_a0 {
 struct unk_003c7008_vc0 {
     virtual void vf0(void*);
 };
-extern char g_003c7008_0[];
+extern unk_003c7008_gm1370 g_003c7008_0;
 void fn_003c7008(unk_003c7008_a0* a0) {
     if ((int)(a0->f_78) != (int)(1)) {
         return;
     }
-    ((unk_003c7008_vc0*)(FIELD(u32, FIELD(u32, g_003c7008_0, 0), 172)))->vf0((void*)((&a0->f_10)));
+    ((unk_003c7008_vc0*)((&g_003c7008_0)->f_0->f_ac))->vf0((void*)((&a0->f_10)));
     a0->f_78 = (u32)(2);
 }
 

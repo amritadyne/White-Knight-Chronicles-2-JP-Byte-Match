@@ -51,18 +51,18 @@ extern unk_003ec5b4_gm1208 g_003ec5b4_0;
 int fn_003ec5b4(void* a0, void* a1, void* a2, unk_003ec5b4_a3* a3) {
     void* t0;
     int t1;
-    int v1;
+    int v0;
     if ((int)(a3) != (int)(0)) {
         a3->f_0 = (u32)(0);
     }
     t0 = fn_004695c8((u32)((&g_003ec5b4_0)->f_0->f_6c->f_8->f_4c), (void*)(a1), (int)(1));
     if ((int)(t0) != (int)(0)) {
         t1 = stub_003e89c8((void*)(a0), (void*)(t0), (void*)(a2), (void*)(a3));
-        v1 = (int)((u32)(t1) & 0xff);
+        v0 = (int)((u32)(t1) & 0xff);
     } else {
-        v1 = (int)(0);
+        v0 = (int)(0);
     }
-    return (int)(v1);
+    return (int)(v0);
 }
 
 }

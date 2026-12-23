@@ -24,7 +24,7 @@ struct unk_009809a0_a1 {
 };
 void* fn_009809a0(int a0, unk_009809a0_a1* a1) {
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         v0 = (int)(a1->f_8);
     } else {
         v0 = (int)(0);
@@ -49,7 +49,7 @@ struct unk_009809ec_a1 {
 int fn_009809ec(int a0, unk_009809ec_a1* a1, int a2) {
     int v1;
     int v2;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         if ((int)(a1->f_0) != (int)(0)) {
             ((BF64<3, 1>*)(&a1->f_0->f_548))->b = a2;
             v1 = (int)(1);
@@ -74,7 +74,7 @@ struct unk_00980a20_a1 {
 int fn_00980a20(int a0, unk_00980a20_a1* a1) {
     int v1;
     int v2;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         if ((int)(a1->f_0) != (int)(0)) {
             v1 = (int)((int)((a1->f_0->f_548 >> 60) & 0x1));
         } else {

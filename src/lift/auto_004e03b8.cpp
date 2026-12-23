@@ -179,6 +179,14 @@ int fn_004e10c4(void* a0) {
     return (int)(1);
 }
 
+struct unk_004e11c4_g404;
+struct unk_004e11c4_g404_0;
+struct unk_004e11c4_g404 {
+    unk_004e11c4_g404_0* f_0;
+};
+struct unk_004e11c4_g404_0 {
+    u32 f_0;
+};
 struct unk_004e11c4_vc0 {
     virtual void vf0();
     virtual void vf1();
@@ -203,14 +211,14 @@ struct unk_004e11c4_vc0 {
     virtual void vf20();
     virtual void* vf21(int, int, int);
 };
-extern char g_004e11c4_0[];
+extern unk_004e11c4_g404 g_004e11c4_0;
 void* fn_004e11c4(void) {
     void* t0;
     void* t1;
-    if ((int)(FIELD(u32, FIELD(u32, g_004e11c4_0, 0), 0)) == (int)(0)) {
+    if ((int)((&g_004e11c4_0)->f_0->f_0) == (int)(0)) {
         return (void*)(0);
     }
-    t0 = fn_002e3f84((void*)(FIELD(u32, FIELD(u32, g_004e11c4_0, 0), 0)));
+    t0 = fn_002e3f84((void*)((&g_004e11c4_0)->f_0->f_0));
     if ((int)(t0) == (int)(0)) {
         return (void*)(0);
     }

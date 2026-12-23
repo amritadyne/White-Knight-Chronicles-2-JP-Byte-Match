@@ -13,6 +13,27 @@ static void __attribute__((noinline)) stub_003d4270(void* p0, void* p1) { __asm_
 static void __attribute__((noinline)) stub_003d4520(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 void* fn_0043911c(void*, void*);
 
+struct unk_003d3dc0_gm12b8;
+struct unk_003d3dc0_gm12b8_0;
+struct unk_003d3dc0_gm12b8_0_6c;
+struct unk_003d3dc0_gm12b8_0_6c_8;
+struct unk_003d3dc0_gm12b8 {
+    unk_003d3dc0_gm12b8_0* f_0;
+};
+struct unk_003d3dc0_gm12b8_0 {
+    char pad_0[108];
+    unk_003d3dc0_gm12b8_0_6c* f_6c;
+};
+struct unk_003d3dc0_gm12b8_0_6c {
+    char pad_0[8];
+    unk_003d3dc0_gm12b8_0_6c_8* f_8;
+};
+struct unk_003d3dc0_gm12b8_0_6c_8 {
+    char pad_0[68];
+    u32 f_44;
+    char pad_48[196];
+    u32 f_10c;
+};
 struct unk_003d3dc0_a2 {
     u8 f_0;
 };
@@ -68,15 +89,15 @@ struct unk_003d3dc0_vc1 {
     virtual void vf15();
     virtual void* vf16(int);
 };
-extern char g_003d3dc0_0[];
+extern unk_003d3dc0_gm12b8 g_003d3dc0_0;
 int fn_003d3dc0(int a0, int a1, unk_003d3dc0_a2* a2) {
     void* t0;
     int t1;
     void* t2;
     void* t3;
     u32 v0;
-    v0 = (u32)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_003d3dc0_0, 0), 108), 8), 68));
-    t0 = fn_003a0ba0((u32)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_003d3dc0_0, 0), 108), 8), 268)));
+    v0 = (u32)((&g_003d3dc0_0)->f_0->f_6c->f_8->f_44);
+    t0 = fn_003a0ba0((u32)((&g_003d3dc0_0)->f_0->f_6c->f_8->f_10c));
     if ((int)(t0) != (int)(0)) {
         t1 = ((unk_003d3dc0_vc0*)(t0))->vf30();
         if ((int)((u32)(t1) & 0xff) == (int)(0)) {

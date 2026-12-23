@@ -4,8 +4,14 @@
 
 extern "C" {
 
+float fn_000c3668(void*);
 void fn_000c3918(void*);
+void fn_000d223c(void*, float, float, float, float);
+void fn_000d225c(void*, float, float, float, float);
+void fn_000d5154(void*, vector float);
+void fn_000d6678(void*, float);
 void fn_000d8d8c(void*);
+void fn_000d92bc(void*, void*, void*, u8, int);
 
 struct unk_000d9830_a0 {
     char pad_0[8];
@@ -14,6 +20,23 @@ struct unk_000d9830_a0 {
 void fn_000d9830(unk_000d9830_a0* a0) {
     fn_000d8d8c((void*)((&a0->f_8)));
     fn_000c3918((void*)(a0));
+}
+
+#include "wkc2_ppu.h"
+struct unk_000d9874_a0 {
+    char pad_0[8];
+    u8 f_8;
+    char pad_9[31];
+    u8 f_28;
+};
+void fn_000d9874(unk_000d9874_a0* a0, void* a1, void* a2, int a3) {
+    float t0;
+    t0 = fn_000c3668((void*)(a0));
+    fn_000d6678((void*)((&a0->f_28)), (float)(t0));
+    fn_000d223c((void*)((&a0->f_28)), (float)(0.0f), (float)(0.0f), (float)(1.0f), (float)(1.0f));
+    fn_000d225c((void*)((&a0->f_28)), (float)(0.0f), (float)(0.0f), (float)(1.0f), (float)(1.0f));
+    fn_000d5154((void*)((&a0->f_28)), (vector float)(vsplat(1.0f)));
+    fn_000d92bc((void*)((&a0->f_8)), (void*)(a1), (void*)(a2), (u8)((u8)a3), (int)(1));
 }
 
 }

@@ -23,8 +23,8 @@ struct unk_0097a1c4_a1 {
 int fn_0097a1c4(unk_0097a1c4_a0* a0, unk_0097a1c4_a1* a1, int a2) {
     int t2;
     u32 v0;
-    int v5;
-    int v8;
+    int v4;
+    int v6;
     if ((int)(a0) != (int)(0)) {
         if ((int)(a1) != (int)(0)) {
             fn_0096b78c((void*)(a0));
@@ -35,15 +35,15 @@ int fn_0097a1c4(unk_0097a1c4_a0* a0, unk_0097a1c4_a1* a1, int a2) {
             if ((int)(a2) != (int)(0)) {
                 a0->f_c = (u32)(v0);
             }
-            v5 = (int)(1);
+            v4 = (int)(1);
         } else {
-            v5 = (int)(0);
+            v4 = (int)(0);
         }
-        v8 = (int)(v5);
+        v6 = (int)(v4);
     } else {
-        v8 = (int)(0);
+        v6 = (int)(0);
     }
-    return (int)(v8);
+    return (int)(v6);
 }
 
 }

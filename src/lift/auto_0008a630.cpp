@@ -5,6 +5,7 @@
 extern "C" {
 
 static void __attribute__((noinline)) stub_0008a6a4(int p0, float p1, float p2, float p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
+static void* __attribute__((noinline)) stub_0008a7fc(void* p0, int p1, int p2) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 
 void fn_0008a6dc(int a0, float f0, float f1) {
     stub_0008a6a4((int)(a0), (float)(f0), (float)(f1), (float)(f1));
@@ -34,6 +35,22 @@ void fn_0008a744(unk_0008a744_a0* a0, unk_0008a744_a1* a1, unk_0008a744_a2* a2, 
     a2->f_0 = (u16)(a0->f_1c2);
     a3->f_0 = (u16)(a0->f_1c4);
     a4->f_0 = (u16)(a0->f_1c6);
+}
+
+struct unk_0008ad1c_a0 {
+    char pad_0[428];
+    float f_1ac;
+};
+float fn_0008ad1c(unk_0008ad1c_a0* a0, int a1, int a2) {
+    void* t0;
+    float v0;
+    t0 = stub_0008a7fc((void*)(a0), (int)(a1), (int)(a2));
+    if ((int)(t0) != (int)(0)) {
+        v0 = (float)((float)(int)((int)FIELD(u32, t0, 8)) * a0->f_1ac);
+    } else {
+        v0 = (float)(0.0f);
+    }
+    return (float)(v0);
 }
 
 }

@@ -25,15 +25,15 @@ struct unk_0079628c_a0 {
 };
 int fn_0079628c(unk_0079628c_a0* a0, int a1, void* a2, void* a3) {
     int t1;
-    int v2;
+    int v1;
     if ((int)(a2) != (int)(0)) {
         stub_00795d88((void*)(a0), (void*)(a2), (void*)(a3));
         t1 = stub_00795a5c((void*)(a0), (void*)(a2));
-        v2 = (int)((((u32)(__builtin_abs((int)((u32)(a0->f_409c8->f_397c) ^ 0x2d)) + -1) >> 30) & 0x2) + 1);
+        v1 = (int)((((u32)(__builtin_abs((int)((u32)(a0->f_409c8->f_397c) ^ 0x2d)) + -1) >> 30) & 0x2) + 1);
     } else {
-        v2 = (int)(2);
+        v1 = (int)(2);
     }
-    return (int)(v2);
+    return (int)(v1);
 }
 
 struct unk_00796874_a0 {

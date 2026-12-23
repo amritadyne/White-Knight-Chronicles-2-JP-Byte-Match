@@ -34,15 +34,15 @@ struct unk_00a40f50_a0 {
 u32 fn_00a40f50(unk_00a40f50_a0* a0) {
     int t0;
     unk_00a40f50_l l;
-    int v2;
-    if (a0 != 0) {
+    int v1;
+    if ((u32)(a0) != (u32)(0)) {
         t0 = fn_0105b008((void*)((&l)));
         a0->f_0 = (u32)(l.f_0);
-        v2 = (int)(0);
+        v1 = (int)(0);
     } else {
-        v2 = (int)(2);
+        v1 = (int)(2);
     }
-    return (u32)((u32)(v2) & 0x2);
+    return (u32)((u32)(v1) & 0x2);
 }
 
 }

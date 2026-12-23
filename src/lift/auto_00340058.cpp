@@ -11,7 +11,7 @@ void* fn_0003faac_2(void*);
 void* fn_0003faac(int);
 void fn_0003fab4_2(void*, u8);
 void fn_0003fab4(void*, int);
-void fn_0003facc(void*);
+void fn_0003facc(void*, float);
 void fn_003d45a4(void*);
 int fn_003d487c(void*);
 int fn_003e0b1c(u32, void*, int);
@@ -19,7 +19,7 @@ void* fn_003f4c58(void*);
 int fn_0041b1f8(u32, void*, void*);
 int fn_0041b444(u32, void*);
 int fn_0041b498(u32, void*);
-void fn_00bc36f0(float, int);
+float fn_00bc36f0(float, int);
 void fn_00bc5e80(void*, void*, void*, int, int, int, int, int, int);
 int fn_00bc6390(u32);
 int fn_00bc69b0(u32);
@@ -332,9 +332,10 @@ struct unk_00341c58_a0 {
 };
 int fn_00341c58(unk_00341c58_a0* a0) {
     float t0;
+    float t1;
     t0 = fn_0003fa18((void*)(a0));
-    fn_00bc36f0((float)(t0 * 0.01745329238474369f), (int)(0));
-    fn_0003facc((void*)((&a0->f_8)));
+    t1 = fn_00bc36f0((float)(t0 * 0.01745329238474369f), (int)(0));
+    fn_0003facc((void*)((&a0->f_8)), (float)(t1));
     return (int)(1);
 }
 

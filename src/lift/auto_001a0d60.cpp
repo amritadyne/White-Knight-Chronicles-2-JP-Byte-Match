@@ -24,7 +24,7 @@ int fn_001a1534(unk_001a1534_a0* a0, int a1, int a2) {
     void* t4;
     int t5;
     t0 = stub_0019fd14((int)(a2));
-    if ((u32)(FIELD(u64, t0, 0) >> 63) != 0) {
+    if ((long long)((u32)(FIELD(u64, t0, 0) >> 63)) != 0) {
         return (int)(0);
     }
     t1 = stub_0019fd0c((int)(a2));
@@ -47,7 +47,7 @@ int fn_001a1620(void* a0, int a1, int a2) {
     int t2;
     int v0;
     t0 = stub_0019fd14((int)(a2));
-    if ((u32)(FIELD(u64, t0, 0) >> 63) == 0) {
+    if ((long long)((u32)(FIELD(u64, t0, 0) >> 63)) == 0) {
         t1 = stub_0019fd0c((int)(a2));
         t2 = fn_00041b4c_2((void*)(a0));
         FIELD(u32, t1, 36) = (u32)(t2);

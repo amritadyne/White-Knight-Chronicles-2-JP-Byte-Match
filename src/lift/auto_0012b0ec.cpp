@@ -41,7 +41,7 @@ struct unk_0012b494_a1 {
 };
 void fn_0012b494(int a0, unk_0012b494_a1* a1) {
     int t0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         t0 = fn_01057e68((int)((int)a1->f_0));
     }
 }
@@ -67,7 +67,7 @@ struct unk_0012b638_a1 {
 };
 int fn_0012b638(int a0, unk_0012b638_a1* a1, u32 a2) {
     int t0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         t0 = fn_01057de8((int)((int)a2));
         if ((int)(t0) >= (int)(0)) {
             a1->f_0 = (u32)(t0);

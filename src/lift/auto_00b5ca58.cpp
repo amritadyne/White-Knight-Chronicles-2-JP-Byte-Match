@@ -114,7 +114,7 @@ struct unk_00b5cbbc_a1 {
 };
 void* fn_00b5cbbc(int a0, unk_00b5cbbc_a1* a1) {
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         v0 = (int)(a1->f_c);
     } else {
         v0 = (int)(0);
@@ -144,7 +144,7 @@ struct unk_00b5cbe4_a1 {
 };
 void* fn_00b5cbe4(int a0, unk_00b5cbe4_a1* a1) {
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         v0 = (int)(a1->f_14);
     } else {
         v0 = (int)(0);

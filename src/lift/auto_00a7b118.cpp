@@ -50,7 +50,7 @@ struct unk_00a7b150_a3 {
 };
 extern unk_00a7b150_gm1b04 g_00a7b150_0;
 void fn_00a7b150(unk_00a7b150_a0* a0, unk_00a7b150_a1* a1, unk_00a7b150_a2* a2, unk_00a7b150_a3* a3) {
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         a0->f_0 = (u32)((&g_00a7b150_0)->f_a8);
     }
     if ((int)(a1) != (int)(0)) {

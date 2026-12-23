@@ -4,6 +4,7 @@
 
 extern "C" {
 
+static float __attribute__((noinline)) stub_00280380(int p0) { float r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
 struct unk_00280360_a0 {
     u32 f_0;
@@ -11,6 +12,18 @@ struct unk_00280360_a0 {
 u32 fn_00280360(unk_00280360_a0* a0) {
     a0->f_0 = (u32)(((int)(a0->f_0) * (int)(1812433253)) + 1);
     return (u32)(((u32)(a0->f_0) >> 16));
+}
+
+float fn_002803bc(int a0) {
+    float t0;
+    int v0;
+    float v12;
+    v12 = (float)(-6.0f);
+    for (v0 = 0; v0 < 12; v0++) {
+        t0 = stub_00280380((int)(a0));
+        v12 = (float)(v12 + t0);
+    }
+    return (float)(v12);
 }
 
 struct unk_00280418_a0_106c;

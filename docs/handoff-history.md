@@ -16,6 +16,327 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern (game code, 2026-12-22, from 29,038):** beam search, and a lifter
+  that follows more shapes.
+  - **Static branch prediction decides the block layout.** Three source facts
+    feed it: `return NULL` in a function returning a pointer (not `return 0`
+    from an int one), null tests on pointer-typed members, and which epilogue
+    is copied. `null_returns` (00453c04 and 28 copies) turns the function into
+    a `void*` one, `pointer_members` (0047b6e0 and 10 copies) types the members
+    used as pointers.
+  - **Functions returning a float whose last path sets f1** were lifted as
+    `void`/`int` when r3 looked set. `lift.FLOAT_RESULT` is a second lift,
+    offered by `forms.relifts` when `FLOAT_HINT` says some path sets f1: 263
+    unmatched functions had one, 60 matched with it (005a9630, 00426f34,
+    00317494). `zero_args` drops the preloaded `0.0f` seen as a call's
+    argument (00424274, 003931a0), `split_unions` takes a bits/float slot out
+    of `l` (00a77af0), `param_homes` takes floats too (00a77ccc), `range_tests`
+    writes `(k - 3 & 0xff) <= 2` as two comparisons (0042438c).
+  - **Shapes the lifter copies from the machine code** where the source is
+    plainer, each a form in `tools/forms.py` now:
+    `shared_latches` (a loop's test and increments copied onto every path that
+    ends an iteration: about 4% of the unmatched functions; 0002cdd8,
+    0001d958, 00626cc4 from 545 to 88), `products` (`(x << 4) - (x << 2)` is
+    `x * 12`: 0047646c and 9 copies), `one_class` (a second class for the
+    same object because one call passes other types: 0038d748, 0038e974 and
+    copies), `swap_returns` (`if (C) { A; return; } B` the other way round),
+    `word_params` (a `void*` parameter only tested and passed on is a u32:
+    0043c2bc), `record_params` (a **typed** record pointer parameter, local or
+    member puts the base first in `add`; a cast `void*` never does: 002d4bc4,
+    0007dc20).
+  - **Second half of the forms (from 31,562).** Loops: `for (;;) { ..; if (C)
+    break; }` is `do .. while (!C)`; `peeled_searches`, `peeled_lists`,
+    `rotated_whiles`, `guarded_fors`, `stepped_records` (record pointer
+    instead of index times size), `list_nodes` (variable, parameter and link
+    of one node type). Calls: `unread_args` (a move into r3-r10 before a call
+    is an argument the callee doesn't read), `drop_args`, `struct_params` and
+    `struct_args` (`std rN,home(r1)` = 8-byte struct by value; `rldimi
+    r5,r0,32,0` = 12-byte one). Results: `state_returns` (a "void" function
+    ending in clrldi/extsh r3 returns a member), `typed_returns`. Data:
+    `block_copies` (three or more words copied in a row = struct assignment),
+    `row_copies`, `volatile_counts` (`(*(volatile int*)&x)++` reloads after
+    its store), `aligned_locals`, `tight_locals`, `skewed_records`.
+  - By hand: `message_rings.cpp`, `list_tails.cpp`, `chain_values.cpp`,
+    `record_search.cpp`, `flag_sets.cpp`, `wrapping_counters.cpp`,
+    `named_records.cpp`. The tools find functions by scanning for
+    `fn_...(`, so no macros that define functions.
+  - Given up: 00a68978 (33 copies, prologue order only), 000ba014 and
+    000ba088 (last float stored first), 00a440d0, 00a1389c, 00ac8978, the
+    00a9d53c clamps, 003e9ae4 (register choice), 006aae98, 00702cac and
+    001776a8 (arguments right, schedule left), 004940f4, 001502d0, 0004f430
+    (`switch` gives its twin `return;`, 66 left).
+  - By hand, in `src/game/`: `color_setters.cpp` (9; the vector is a union,
+    written as x to w and read as v[]), `block_readers.cpp` (10),
+    `script_flags.cpp` (9), `script_lists.cpp` (13).
+  - Tried without success: 0039021c and 11 copies (score 33: right code with
+    r27 and r28 exchanged; 1,400 type and order variants), 0039a088 and 7
+    copies (`if (k != 3) set(k) else for 3: set(i)`, array at +140+4; GCC
+    reduces our loop's index and not the original's), 0071240c.
+  - `param_tables`: the parameter tables of the script bindings (stub_006ac7a4),
+    84 matched: an aggregate whose members have constructors is cleared with
+    `stvx`, then the constructors' values are stored, zeros included. Left:
+    006b3d44, 006baaf8, 006b76f0, 006bafe8 and tables with more fields
+    (006b8270, 006b886c, 006b9570, 006ba604, 006bcd84, 006bd280, 006bd850,
+    006bdc74, 006bde78, 006be07c, 006bebc0, 006bfe14).
+  - `guard_reads`: a member read before the `if` and used inside it (0099fcec).
+    `inplace_ifs` + `short_returns`: 003e38f8 and 15 copies.
+  - `pointer_tests` was defined twice in permute.py, so the null-test form
+    never ran; the second is `pointer_compares` now.
+  - A big frame's call with no `nop` before the epilogue was named `fn_`
+    instead of `stub_` (0071a860 and 6 copies).
+  - 0xa0a7a8 to about 0xa5f000 is Sony's Medius networking library (`rt_*`,
+    v3.02), closed: no source to compare with.
+  - 00a68978 and 32 copies: only the scheduling of the stores differs; more
+    than 2,000 statement orders tried.
+  - **Squirrel 2.2.3 from its own source (+326 functions, 340 KB).** The
+    test `t & 0x8000000` and the constant 0x1000001 are `SQOBJECT_REF_COUNTED`
+    and `OT_NULL`; the program names version 2.2.3. SuperTux 0.3.3 bundles
+    2.2.4 (one bug fix later). 211 functions matched on the first compile;
+    then `<new>` with a `throw()` placement new (the null test) and an
+    out-of-line `operator delete(void*, void*)`, Dinkumware's inline
+    `<ctype.h>` tables, `_Setjmp`/`_Longjmp` (not known to GCC as special)
+    with a 544-byte buffer, counting allocators in `sqmem.cpp`, Shift-JIS pairs
+    in the lexer's strings, and `StartCall`'s 2.2.3 default parameters. The
+    parser is linked far away (0xc50000). The headers' declaration count
+    matters: one merged libc header lost two functions, and 15 unused
+    declarations in `sqvm.cpp` give `Execute` (009f4200, 22 KB) its stack
+    slots. 1 to 32 such declarations before 224 other near-misses: 0 solved.
+    `Compile` (00c5a19c) didn't react to anything.
+  - Library probes, nothing committed: GCC's runtime works the same way
+    (GPL, see HANDOFF.md); `dlmalloc` 2.8.3 needs Sony's configuration.
+  - **Classes with destructors** (landing pads): the callee must be able to
+    throw (`wkc2_may_throw`), a constant flag folds, vtable stores of the
+    compiler use alias set 0 (`may_alias` pointer), an extra branch before
+    `_Unwind_Resume` is an empty base's inline destructor. Exact by form:
+    009ad850, 00aecf9c, 009bb778, 0095cc4c, 00939130, 002312b0, 008c5848,
+    002d850c, 000e3644, 0020c374, 001f4330. Failed: 008cb380 (real C++
+    constructors too), 00ae7210 (r9 for r0 in the pad), iostream copies
+    (0083530c family).
+  - **Reference-counted handles** (`handle_objects`: acquire/release
+    00032e9c/00032f00 and 00b2df78/00b2decc; chain it with itself,
+    `new_objects` and `byval_returns`): 0020bf3c, 0020c0c4, 00b64044,
+    00af8680 and copies. GCC predicts "pointer is not null" only for a
+    pointer: a null test on a field typed `u32` puts the guarded block out of
+    line (`bne` to the end) where the original has `beq` around it.
+  - `hkgen.py` compiles 34,000 variants (15 minutes with 2 jobs) and found
+    nothing new after a game-code landing: leave it out of the cycle there.
+  - Stubs taking a struct by value didn't compile (asm constraint "r"); they
+    use "m" now.
+  - **`tools/beam.py` + `tools/forms.py` (+565 on the first pass up to 128
+    bytes).** Single source forms chained by an instruction-sequence
+    distance. Small functions scored low because a fuzzy % compares word by
+    word: one inserted instruction ruins it. Most needed two or three forms
+    at once, which `permute.py` never combined.
+  - **Lifter (+100 without any search).** Loops whose first test is peeled,
+    paths relaid without `goto`, 64-bit logic and divisions, `subfe`/`adde`
+    truth values, indexed vector loads, AltiVec compares, shifts and
+    conversions, vectors passed to calls, paths without a return value
+    (fall off the end, fn_004017fc), `long long` for mixed 32/64-bit
+    results (fn_003e2a70), int or float call results told apart by what the
+    caller reads next (`result_read`), a float before an int argument
+    (fn_00bc36f0(float, int)).
+  - **A file that does not compile used to lose every function in it** when
+    the error was in a stub or a compiler crash: `blamed()` in lift.py now
+    finds the function by line number (000c005c, 00279738, 00280360 and
+    00badac4 were lost that way).
+  - **GCC crash `compare_values, tree-vrp.c:415`:** a pointer plus an offset
+    compared with a constant. Write the sum with `(int)p + n`; a loop
+    counter must not be cast to `char*`.
+  - **Vector library idioms:** an element is read with `vec_extract(v, n)`
+    (`stvewx` + `lfsx`, fn_0001b2c0); a float in all four elements is
+    `(vector float){x, x, x, x}` in an inline function (`vsplat` in
+    wkc2_ppu.h): `lvlx` from the TOC for a constant, `stfs; lvewx; vspltw` for a
+    variable. Each vector operation in a variable of its own, in the
+    original's order, matches far more often than one nested expression
+    (`relifts`: vec_vars; fn_0015bba0, fn_00b567b0). `vsldoi v,v,v,0` is
+    `vec_sld(v, v, 0)` (fn_004105f8).
+  - **RSX command writers (libgcm inline functions, 180 functions):**
+    `if (c->cur + n > c->end) { if (c->cb(c, n) != 0) return; }` then
+    `p = c->cur; p[0] = ..; c->cur = p + n;` (form `gcm_reserve`). The
+    values are read before the reserve. Left: those that pack bits
+    (fn_00b82818, distance 8), and commands inside functions that return a
+    value (fn_00b48770, fn_00b55e88: the command has to be an inline
+    function).
+  - **`include/wkc2.h` must not change.** Any declaration added there shifts
+    GCC's internal numbering and breaks matches in unrelated files (0001c894
+    0023a748 0067b5a8 0097e664 00a48694 were lost that way). Helpers that
+    need the PPU intrinsics live in `include/wkc2_ppu.h`, included only by
+    the files that use them.
+  - **Lifter, second round (2,916 functions below 0xbd0000 lift now that did
+    not):** jumps out of loops as `goto` (`GOTOS`), blocks several paths
+    share lifted once (`SHARE`), both only when the plain and relaid lifts
+    fail (0096176c is lost otherwise); frames over 32 KB; lwarx/stwcx, sync,
+    fsel, fsqrts, stwbrx intrinsics; recursion; one vtable slot called with
+    two signatures.
+  - **Helper names per function:** two functions installed in one file that
+    both bring `gcm_ctx` or `wkc2_bfi_*` do not compile together, and the
+    prune loop never settles; `beam.py` now renames them on installing.
+  - Other forms: a `for` loop with its first test peeled over a record
+    pointer (`guard_loops` + `record_walks`, fn_0001416c), a constant table
+    copied to the stack (`local_tables`, fn_005cd418), byte indices computed
+    first (`early_temps`, fn_0039895c).
+  - **Arguments past the eighth** (+75 straight from the lifter): stores at
+    112(r1), 120(r1).. before a call to a callee that doesn't show it reads
+    them are its 9th, 10th.. arguments, not locals (`outgoing`, `unknown_out`
+    in lift.py). Also: a float result still in f1 passed on to the next call
+    (fn_004e3d9c), 64-bit bit tests (fn_0043147c).
+  - **Fast mode**: `WKC2_BEAM_FAST=1` tries only the forms that usually
+    succeed (about 2 s a function instead of 15, finds 46 of 48). Search in
+    order of the first score / size: under 0.5 60% match, over 4 about 4%.
+  - New forms that solved groups: `fall_offs` (a path without its `return`,
+    fn_00291148), `joint_results` (the function's and its tail callee's
+    result type changed together, fn_00453c04, 29 copies), `loop_members`,
+    `cursor_types`, `wide_results`, `byte_casts`.
+  - **Not solved:** fn_00a68978 (33 copies, 140), (fn_00291148 is solved now; a `clrldi` on the return
+    path, 19), fn_00571440 (78), fn_0017e438 (vector register choice, 50),
+    fn_00271f64 and fn_00267084 (order of vector clears, 138 and 169).
+- **Briar (Havok, 2026-12-22, from 29,038):** real C++ for groups of
+  identical functions.
+  - **Reflection files (tools/hkrefl.py, src/hkrefl/, +69).** A file's
+    static initializer is `__static_initialization_and_destruction_0(int,
+    int)` made from global `const hkClass XClass(...)` and `const
+    hkTypeInfo XTypeInfo("X", finish, cleanup, getVtable())` objects. The
+    tool reads the arguments from the original and writes that source.
+    Two keys: **-fno-section-anchors** (each global gets its own TOC
+    slot, as in the original) and the number of inheritance levels of the
+    class getVtable() placement-news into a union. Shapes set `m_type`
+    in an intermediate class too (a dead store that still moves
+    registers). config/symbols.txt maps a name many files share as
+    `<address> <path>:<symbol>`.
+  - **Finish functions with two type constants (solved, +7).** hkpShape
+    { if (finishing) m_type = 0; } <- (level) <- hkpConvexShape { 17 } or
+    hkpSphereRepShape { 26 } <- own type; an hkpSingleShapeContainer
+    member belongs to a level of its own (src/game/hkt_shapefin*.cpp).
+  - **World callbacks (src/game/hkt_fire*.cpp, +43 of 480 bytes).** A
+    timer around each listener, then cleanupNullPointers. The cleanup
+    takes `hkArray<void*>&` through a reinterpret_cast: with the same
+    template instance GCC shares one variable for both sizes. Timer names
+    are string literals. `i < m_size` or `m_size > i` in
+    removeAtAndCopy decides the compare's operand order.
+  - tools/research: hkgroups.py (groups of identical unmatched
+    functions), tpl.py (one template, all copies, `@{a@|b@}` variants),
+    tv.py (every variant's distance), dl.sh (one-line disassembly),
+    fin_scan (unmatched finish/cleanup functions of the type infos).
+  - **Second batch of templates (+112).** Free-list pools (c15b14, c1b0a8
+    and their copies: item size decides the copy), pool constructors
+    (c177d4), archive constructors with thread-memory allocation (c9bcf8,
+    c9c250, c9c424, ca2408, ca26cc: `new` through `allocateChunk(n, 27)`,
+    a `hkBool` by value is passed with a plain `mr`), singleton nodes
+    (c996f4 ×5: the `(void**)&inst` cast makes GCC load that argument
+    first), motions (dfd524...), calcSizeForSpu (d8c134), transform
+    agents (dd0710).
+  - **Destructors built with exceptions (c46-c85, 31 matched, plain
+    -O2).** A landing pad that is only `bl _Unwind_Resume`, or a store
+    that isn't scheduled with the next statement, means the member derives
+    from a base with an empty destructor (`struct Al { ~Al() {} };`, an
+    allocator). `if (p) { free(p); p = 0; }` against `if (p) free(p); p =
+    0;` is read off the branch target. The member before the pointer is
+    an integer, not a pointer: its type decides which block goes last. A
+    `bl` without `nop` needs a noinline definition in the file.
+  - **Third batch, pairs of copies (+70).** What decided them:
+    - *Levels*: a member stored through the zext'd `this` belongs to the
+      second class of the chain (hkReferencedObject <- A <- A2 <- B), one
+      through the first plain copy to A2; the dead vtable stores of the
+      levels between don't show in the code (de2b80, e65768, e612e8).
+    - A destructor that doesn't match as `B::~B() {}` can match as a
+      function `void f(B* p) { p->~B(); }` (d1696c).
+    - An array and a hkCriticalSection destroyed at `addi r3,this,N`
+      each, with one frame slot more: they are members of one struct
+      (cf2a48, cf251c).
+    - `ia != sb` compiled as `xor; addi -1; xori`: `(a == b) ? false :
+      true` (d7db58). `neg; rldicl; xori`: `!b2(x)` with `bool b2(hkBool b)
+      { return b.m_bool != 0; }` (e57368).
+    - `indexOf(x) != -1` inlined into a jump: a plain loop returning
+      true/false in the caller, over `const Array& a = s->a` (dff4e8).
+    - removeAt: `n--; int k = n; int* e = d; e[i] = e[k];` (ef6060).
+    - `fsel` min/max: a macro with double temporaries and `asm("fsel")`,
+      result returned as float (dfdedc, dfdf1c, dfeca4).
+    - `&a - &b` not folded: both addresses in integer variables (e5cc4c).
+  - **C++ library, 0x101c000-0x1058000 (include/wkc2_xstring.h).** The
+    locale and string code is Dinkumware's <xstring>/<xlocale>, so the
+    published source shape matches almost at once (102c820 _Grow, 102d400
+    assign, 102cb70 append, 102d790 x5, _Getcat 102bca0 x8, 1033820).
+    Built with exceptions (plain -O2). `operator delete` must be declared
+    `throw()`, or landing pads and one branch hint differ; `operator new`
+    is `throw()` too in _Getcat. A member function matches as a real
+    member (`template <> Ws& Ws::assignd(...)` under `// as`), not as a
+    free function around the inlined body. _Mbstatet is {void*, u16, u16}
+    zeroed by a constructor (1029050). tools/research/unm.py LO HI lists
+    what is left in a range.
+    More of it (30,045): num_get do_get x20 (103af98, 103e4c8, 103f018...;
+    `%s x = stof(ac, &ep, getffld(..., io.getloc()), &er)` in ONE
+    expression, locale's copy constructor `throw()`), num_put x5 (103c8c4),
+    use_facet x6 (103491c, 10346e0, 103bdb0, 1039114: an empty class level
+    between facet and the class, `_Getcat(&_Psave)` inlined),
+    numpunct strings (1033670 x4), time_get (103014c, 102e780), pbackfail
+    (1024854, 1028004), xsputn/xsgetn (1024aac, 1024c60), setbuf (1024e20,
+    10285c0), codecvt do_in/do_out/unshift/length (102822c, 1028998,
+    1028860, 1027614). Close: seekoff 102a7f0 (0.009, `addi r27,r27,-2`
+    against `addi r27,r5,-2`) and 1026e74, seekpos 1026c7c/102a5f8 (0.048,
+    copy order of the position), ~basic_filebuf 1027044 (0.092, base `this`
+    in r30), numpunct _Init 1042f04 (0.007), _Initcvt 1025020 (0.122).
+    Then (30,055 before merging): append 104aec0, erase 10496a0, copy 105519c,
+    _Maklocstr<wchar_t> 102b834, punct init 1049ff0, moneypunct _Getcat
+    104a334, 104a184. **Adding a member to wkc2_xstring.h can break 102822c**
+    (it depends on the count of declarations): new ones go behind
+    `XS_TIDY_CALL`. Its memset is fn_00b9c180.
+    Not matched: moneypunct init 104a720 (0.008, `std r29`/`std r31` one slot
+    early; the pattern choice is a `?:` over a table indexed
+    `[pos + pre * 5 + sep * 10]`), 1033270 (0.027, order of the mbstate
+    zeroing), collate do_compare 1031774 (0.014) and 104f17c: the string
+    destructor calls `_Tidy` (102b77c / 10579a4) declared `throw()`, and the
+    last return tests `u32 k = n1 - n2; k == 0`, which stops jump threading;
+    left are the operand order of the second `n2 <= n` and one shared block.
+    do_transform 102f4b8/104ebb4 (0.386): the original keeps the inlined
+    loop's count (r28) apart from the outer one (`mr r31,r28`), ours merges
+    them; tried: separate variable, `break` for `return`, cstr(), both
+    declaration orders. Templates: docs/research/hk_leads/.
+  - **Unused declarations can break a tie** (tools/research/ctx.py): 1024c60
+    and 102c3b8 x4 (944 bytes) match only with some number of unused
+    `extern int` or inline functions in front. It did nothing for any
+    Havok near-miss or for the 62 closest beam.py leftovers, so it is worth
+    one run on standard-library near-misses only.
+  - **Zero is an int store**: `x = 0.0f` next to other constants is
+    `li r0,0; stw`, so an "int" member set to 0 can be a float (f6bfbc,
+    f96544).
+  - **beam.py over 1,136 unmatched functions above 128 bytes** (stopped at 768
+    after 2 hours): +22, about 1 in 35. It went by address and got as far
+    as 00dea1a8; larger addresses were not searched.
+  - Not matched: CChain push bd0c80 ×8 / bd1a2c / bd041c (96%: the
+    original keeps second copies of `this` and the node in r11/r7 for the
+    stored values), pool init c15c70 ×12 (one `add` with swapped
+    operands), c4c950 ×6 (place of `std r0`), phantom broadphase
+    listeners e2b108/e2b228 ×8, setLinearVelocity df6978 ×4, c494e0 ×4,
+    ca48ec ×2, e73f0c ×3, bf45fc ×2, cf1eec ×4; constraint atoms
+    e65b04/e65cd0/e65eac/e65ef8 ×8 (schedule of the float stores),
+    e6d448 ×2, e57e78 ×2, e4e170 ×2, c87690 ×2 (one register more),
+    d8b168 ×2 (vmaddfp operand order), cba820 ×2, dd4e60 ×2.
+
+- **29,603 match** (2026-12-22, Fern): beam search over source forms
+  (`tools/beam.py`) with new forms (`tools/forms.py`), first pass over the
+  unmatched functions of up to 128 bytes. The positional fuzzy % hid that
+  most of the "under 40%" ones are one or two source forms away.
+  Compiler facts behind the forms:
+  - `addr_arrays`: `s->x[i]` is `addi (off & ~15); extsw; add; load (off & 15)`;
+    pointer arithmetic gives `add; clrldi` instead. An offset that is not a
+    multiple of 16 in the first part is a constant in the index
+    (`x[i - 1]`). `merged_arrays`: several arrays of one object must be in
+    one struct (alias sets decide the schedule, fn_000cfc70).
+  - `narrow_params`: `rldicr rN,rN,2,61` of an index is a u8/u16 parameter.
+  - `file_arrays`: `extsw; add; lwz BIG(r)` unsplit is a static array of the
+    same file (fn_0054bbec, fn_00827490).
+  - `typed_globals`: `g.x[i]` on a typed extern gives `add r9,idx,g`
+    (fn_00aa7544); `char_globals`: `extern char g[]; g + 1024` needs no
+    clrldi (fn_00127168).
+  - `volatile_counts`: a volatile count gives the dead re-read (fn_000c4990).
+  - `same_structs`, `direct_copies`: copies between two objects of one
+    struct type keep load/store order (fn_0096a99c).
+  - `lead_args`: `li r5,-1` before a call is a dead constant argument; a
+    callee that takes only floats may get the caller's a0 first (fn_00c2ca58).
+  - `signed_members`: `*s == 0 || *s == '-'` on `signed char` (fn_0001a280).
+  Not solved: fn_0006a300's group (float and int members, one move), fn_002aa88c,
+  fn_003faa20/fn_00396054 (`li r4,0; stb r4` in a duplicated tail),
+  fn_006accb4, fn_00049160, fn_00410d44.
 - **29,038 match** (2026-12-22): main (29,017: Moss's hkMemoryResource
   functions) merged with Lark's 29,034. Nothing lost. Lark's last push.
 - **29,034 match** (2026-12-22): main (29,013: Moss's Havok

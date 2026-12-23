@@ -75,6 +75,17 @@ float fn_00f9d958(unk_00f9d958_a0* a0) {
     return (float)(a0->f_c * a0->f_c + (a0->f_8 * a0->f_8 + (a0->f_0 * a0->f_0 + (a0->f_4 * a0->f_4))));
 }
 
+#include "wkc2_ppu.h"
+struct unk_00f9d97c_a0 {
+    float f_0;
+    float f_4;
+    float f_8;
+    float f_c;
+};
+float fn_00f9d97c(unk_00f9d97c_a0* a0) {
+    return (float)(__fsqrts(a0->f_c * a0->f_c + (a0->f_8 * a0->f_8 + (a0->f_0 * a0->f_0 + (a0->f_4 * a0->f_4)))));
+}
+
 struct unk_00f9da0c_a0 {
     float f_0;
     float f_4;
@@ -89,6 +100,23 @@ struct unk_00f9da0c_a1 {
 };
 float fn_00f9da0c(unk_00f9da0c_a0* a0, unk_00f9da0c_a1* a1) {
     return (float)(a0->f_c * a1->f_c + (a0->f_8 * a1->f_8 + (a0->f_0 * a1->f_0 + (a0->f_4 * a1->f_4))));
+}
+
+#include "wkc2_ppu.h"
+struct unk_00f9da40_a0 {
+    float f_0;
+    float f_4;
+    float f_8;
+    float f_c;
+};
+struct unk_00f9da40_a1 {
+    float f_0;
+    float f_4;
+    float f_8;
+    float f_c;
+};
+float fn_00f9da40(unk_00f9da40_a0* a0, unk_00f9da40_a1* a1) {
+    return (float)((a0->f_c * a1->f_c + (a0->f_8 * a1->f_8 + (a0->f_0 * a1->f_0 + (a0->f_4 * a1->f_4)))) / (__fsqrts(a0->f_c * a0->f_c + (a0->f_8 * a0->f_8 + (a0->f_0 * a0->f_0 + (a0->f_4 * a0->f_4)))) * __fsqrts(a1->f_c * a1->f_c + (a1->f_8 * a1->f_8 + (a1->f_0 * a1->f_0 + (a1->f_4 * a1->f_4))))));
 }
 
 }

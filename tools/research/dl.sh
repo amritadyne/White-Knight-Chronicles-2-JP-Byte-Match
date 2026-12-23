@@ -1,0 +1,3 @@
+#!/bin/sh
+# one-line disassembly of original functions: dl.sh ADDR...
+sh tools/research/dis.sh "$@" | sed 's/^ *[0-9]* //' | awk '/^==/{if(NR>1)printf "\n";print;next}{printf "%s; ",$0}END{print ""}'

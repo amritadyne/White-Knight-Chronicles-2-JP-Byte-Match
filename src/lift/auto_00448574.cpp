@@ -108,7 +108,7 @@ int fn_00448818(unk_00448818_a0* a0) {
     float t2;
     void* v0;
     int v1;
-    int v3;
+    int v2;
     v0 = (void*)((&a0->f_8));
     if ((int)((&g_00448818_0)->f_0->f_44) != (int)(0)) {
         v1 = (int)((int)((&g_00448818_0)->f_0->f_44) + (int)((int)((&g_00448818_0)->f_0->f_40) * 116));
@@ -118,11 +118,11 @@ int fn_00448818(unk_00448818_a0* a0) {
         FIELD(u32, v1, 72) = (u32)(t1);
         t2 = fn_00041b94((void*)((char*)v0 + 8));
         FIELD(float, v1, 76) = t2;
-        v3 = (int)(1);
+        v2 = (int)(1);
     } else {
-        v3 = (int)(0);
+        v2 = (int)(0);
     }
-    return (int)(v3);
+    return (int)(v2);
 }
 
 struct unk_00448acc_gmac8;

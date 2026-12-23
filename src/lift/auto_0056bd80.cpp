@@ -11,7 +11,7 @@ struct unk_0056e120_a1 {
 };
 void* fn_0056e120(int a0, unk_0056e120_a1* a1) {
     int v0;
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         v0 = (int)(a1->f_108);
     } else {
         v0 = (int)(0);

@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**29,038 of 51,929 functions match** (12.33% of the code, 1,141 units
+**31,797 of 51,929 functions match** (16.48% of the code, 1,344 units
 complete), 2026-12-22. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -26,27 +26,34 @@ What is left, by how close the lifted code gets (functions, KB of code;
 
 | Area | 80%+ | 60-80% | 40-60% | under 40% | does not lift |
 | --- | --- | --- | --- | --- | --- |
-| Game, below 0xbd0000 | 210 (44) | 425 (87) | 860 (172) | 10,795 (3,362) | 6,443 (6,688) |
-| Havok and libraries | 26 (6) | 98 (24) | 70 (11) | 1,826 (561) | 2,138 (3,607) |
+| Game, below 0xbd0000 | 198 (43) | 397 (85) | 805 (169) | 10,387 (3,339) | 6,437 (6,688) |
+| Havok and libraries | 26 (6) | 98 (24) | 67 (10) | 1,772 (556) | 2,139 (3,608) |
 
-By size, the unmatched game functions are 911 of up to 64 bytes, 2,309 of
+By size, the unmatched game functions are 620 of up to 64 bytes, 1,471 of
 65-128, 5,186 of 129-256, 5,015 of 257-512 and 5,312 larger.
 
 ## What pays
 
+0. **Beam search** (`tools/beam.py`, forms in `tools/forms.py`): chains single
+   source forms, steered by an instruction-sequence distance, so forms that
+   each fix one part of a function find each other. The fuzzy % is misleading:
+   one inserted instruction ruins it, and many functions "under 40%" are one
+   form away. Look at what remains with `--show OUT ADDR`, solve one by hand,
+   add the missing form to `forms.py`, run again.
 1. **Same-length survey, then a `permute.py` form.** Take near-misses as long
    as the original, group them by which instructions differ
-   (`tools/deltas.py`), solve one by hand, generalize. This gave most of
-   December's matches: pure_stubs +101, void_flips +58, shift_mults +56,
-   chain_switches +48, field_members +48, min_arity +41, bool_tests +30.
-   Forms that change types, declarations or control flow pay more than ones
-   that reorder statements.
+   (`tools/deltas.py`), solve one by hand, generalize. Forms that change
+   types, declarations or control flow pay more than reordered statements.
 2. **Copies of matched functions.** Compare bytes with registers and branch
    targets masked, matched against unmatched (`tools/clone.py`;
    `tools/research/twin2.py`). Check the TOC slots before mapping a copy.
 3. **Havok and library classes as real C++** (`tools/research/README_hk.md`):
    constructors, destructors and finish functions depend on the number of
    inheritance levels. One wrong level shows up as swapped registers.
+4. **Open-source libraries: compile the real source.** Squirrel 2.2.3
+   (`src/game/squirrel/`, `include/squirrel/README.md`) matched all but one of
+   its functions within an afternoon. `tools/research/libmap.py` compiles a library
+   and finds each function's address through the calls of those already exact.
 
 Exhausted, don't repeat: single and paired compiler flags over all
 near-misses, `randperm.py` below 80%, plain statement reordering, and a full
@@ -56,22 +63,37 @@ permute straight after restricted runs (it adds about 1).
 
 Grep the history for an address before you start on it.
 
+**Libraries with public source**
+- GCC 4.1.1's runtime (`libsupc++`, `unwind-dw2*.c`), 0xba7000-0xbc8000: a
+  rough configuration already gives 47 exact functions. Its source is GPL
+  (with the runtime exception), so **the maintainer has to decide** whether it
+  may be in this MIT repository; nothing of it is committed.
+- `dlmalloc` 2.8.3 (public domain; libffi ships it), 0xb9c4f0-0xba1074: Sony's
+  build has asserts on, lwmutex locks and extra checking functions.
+- Squirrel's last one: `SQCompiler::Compile` (00c5a19c, 2 words: bb-reorder
+  copies the loop test's load).
+
 **Game code**
+- **Landing pads**: about 2,000 unmatched game functions end in code that
+  calls `_Unwind_Resume` (0xbc80b0, 0xbc3340): they hold objects with
+  destructors. `forms.py` writes such classes (`cleanup_objects`,
+  `base_objects`, `member_objects`, `new_objects`, `handle_objects`).
+  Not solved: 008cb380 (an unused saved register).
 - `member_arrays_at` near-misses: 326 have the shape and 13 matched. Close:
-  fn_0068b4c4 (97%), fn_003fa8b8 (92%, the compare's operand order),
-  fn_005f242c (86%, a store scheduled late).
+  fn_0068b4c4 (97%), fn_003fa8b8 (92%), fn_005f242c (86%).
 - Byte arrays at a large offset (deltas group 7, 48 functions, fn_00570e24):
   the original splits 3168 into 3152 + 16; ours gives `lbzx`.
-- Void functions the lift gives a return value from a dead r3 (fn_009e2ed4
-  by hand): try void and drop the temporaries that only feed the return.
-- Counted loops: 82 still miss; a bound read once (fn_00487e30), an `if` in
-  the body (fn_0099437c).
+- **Block layout comes from branch prediction**: GCC expects a pointer not to
+  be null. Whether a member, parameter or return value is a pointer or a u32
+  decides which block goes out of line. Forms: `null_returns`,
+  `pointer_members`, `word_params`.
+- Operand order of an address `add`: a typed record pointer puts the base first,
+  an inline accessor over an untyped base (`at(void* r, u32 i)`) the index
+  (`record_params` writes both; fn_002d4bc4, fn_0042ff94).
+- 12 copies of fn_0039021c and 33 of fn_00a68978 differ in one register swap or
+  in scheduling only: see the history before trying.
 - `ptr_hoists` has not run below 0xbd0000: 56 near-misses have the shape
   (11 of 15 matched in Havok).
-- Switches whose case bodies fall through.
-- 27 float getters (`lfs f1` last), most also need `member_arrays_at`
-  (fn_004279e8 matches by hand).
-- `randperm.py` on the 210 at 80%+ gave 4 in its first 12 minutes.
 - Factory functions, 8 at 96-99% (fn_0102eda0): one register in the landing
   pad; source in `docs/research/nearmiss_0102eda0.cpp`.
 
@@ -79,13 +101,29 @@ Grep the history for an address before you start on it.
 - Unmatched constructor and destructor pairs: `tools/research/pairs.py`
   lists about 150. Small ones: 0xfdc5f8 (32 bytes), 0xd8ce1c, 0xd869f8,
   0xd8a830.
-- Shape finish functions with two type constants, 61-75%, only r0/r9 swapped:
-  0xd93924, 0xd953e8, 0xd8af14, 0xd8bcd8, 0xd8d94c, 0xd96dd0, 0xd9eae4. The
-  r30/r31 swap in destructors turned out to be a missing inheritance level.
+- **Groups of identical functions**: `tools/research/hkgroups.py` lists about
+  450 groups (1,000 functions); solve one with `tools/research/tpl.py` and
+  the copies follow. Use `-fno-section-anchors` for any Havok file that
+  defines its own globals.
 - Timers: about 300 functions read `mftb`; most don't lift yet. Needed: the
   two-name begin, a struct-typed thread-local, a stream pointer read before
   the `if` (`include/wkc2_hktimer.h`).
-- `hkclsgen` static initializers: 52 of 102 are at 70-95%.
+- Reflection files (`tools/hkrefl.py -v`): 24 of 93 left: a constructor
+  called out of line (0xe013ac), a default value read from another global
+  (0xdec488, 0xc94920), float members (0xf25cd8).
+- **C++ library, 0x101c000-0x1058000** (`python3 tools/research/unm.py
+  101c000 1058000` lists what is left, about 85). It is Dinkumware's source, so
+  write the published shape at plain `-O2` with `include/wkc2_xstring.h`.
+  Not tried yet: `_Endwrite` 10264c0/1029e3c, `_Getint` 102dda8/104beb8,
+  `_Getifld`/`_Getffld` 1045e98/1043160/103d110/103933c, `_Iput` 103c018,
+  wide numpunct init 1032698, money code 104b6ac/104e458, 1054970.
+  Close: moneypunct init 104a720 (98.5%, two saves swapped), its wide
+  _Getcat 1033270 (93%), collate do_compare 1031774/104f17c (84%).
+- `beam.py` on unmatched functions over 128 bytes stopped at 0xdea1a8 (+22):
+  run it from there up.
+- **Unsolved templates are in `docs/research/hk_leads/`** (37 files; the first
+  lines name the addresses, most have copies). Copy one to `build/try/hk/`
+  and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
 - hkMemoryResource: removeExternalLink 0xd13108 (98.7%), setName 0xd13244
   (95%), findContainerByName 0xd12e70 (30%).
 - Library units that only match at `-O3`: when the only difference is nops at
@@ -129,6 +167,7 @@ python tools/find_functions.py [--write]  # function starts and sizes -> config/
 python tools/port_usa.py [--write]  # USA source that compiles to JP functions -> src/usa/, config/symbols_usa.txt
 python tools/source_paths.py    # source paths in the data -> the functions/units that load them (build/source_paths.txt)
 python tools/lift_try.py <addr>  # lift one function to build/try/f_<addr>.cpp and diff it (start of any hand match)
+python tools/beam.py ADDRS|LO-HI -o OUT  # beam search over source forms -> src/perm/ (or --show / --install)
 python tools/deltas.py build/nearmiss_check.log [N]  # near-misses grouped by instruction difference (see AGENTS.md)
 ```
 

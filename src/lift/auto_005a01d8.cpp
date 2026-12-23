@@ -407,7 +407,7 @@ struct unk_005a2978_a0 {
 };
 void* fn_005a2978(unk_005a2978_a0* a0) {
     int v0;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         v0 = (int)(a0->f_4);
     } else {
         v0 = (int)(0);
@@ -417,7 +417,7 @@ void* fn_005a2978(unk_005a2978_a0* a0) {
 
 extern char g_005a2990_0[];
 u32 fn_005a2990(int a0) {
-    switch (a0) {
+    switch ((a0)) {
     case 1:
     case 2:
     case 3:

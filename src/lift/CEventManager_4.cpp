@@ -10,7 +10,7 @@ struct unk_00c2b858_a0 {
     u64 f_5c8;
 };
 void fn_00c2b858(unk_00c2b858_a0* a0) {
-    a0->f_5c8 = (u64)(((((unsigned long long)(((((unsigned long long)(a0->f_5c8) << 32) | ((unsigned long long)(a0->f_5c8) >> 32)) & 0x7fffffffffffffffULL)) << 32) | ((unsigned long long)(((((unsigned long long)(a0->f_5c8) << 32) | ((unsigned long long)(a0->f_5c8) >> 32)) & 0x7fffffffffffffffULL)) >> 32)) & 0xffffffffffffffffULL));
+    a0->f_5c8 = (u64)((unsigned long long)(a0->f_5c8) & 0xffffffff7fffffffULL);
 }
 
 struct unk_00c2b87c_a0 {
@@ -34,7 +34,7 @@ struct unk_00c2b894_a0 {
     u64 f_5c8;
 };
 void fn_00c2b894(unk_00c2b894_a0* a0) {
-    a0->f_5c8 = (u64)(((((unsigned long long)(((((unsigned long long)(a0->f_5c8) << 32) | ((unsigned long long)(a0->f_5c8) >> 32)) & 0x3fffffffffffffffULL)) << 32) | ((unsigned long long)(((((unsigned long long)(a0->f_5c8) << 32) | ((unsigned long long)(a0->f_5c8) >> 32)) & 0x3fffffffffffffffULL)) >> 32)) & 0xffffffffffffffffULL));
+    a0->f_5c8 = (u64)((unsigned long long)(a0->f_5c8) & 0xffffffff3fffffffULL);
 }
 
 struct unk_00c2b8b0_a0 {

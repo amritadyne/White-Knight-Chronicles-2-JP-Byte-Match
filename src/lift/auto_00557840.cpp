@@ -13,6 +13,7 @@ int fn_005709a8(u32, void*);
 void fn_005709cc(u32, void*, int);
 int fn_005709f0(u32, void*);
 int fn_00570a48(u32, void*);
+float fn_00570a90(u32, void*);
 void* fn_005710e8(u32, void*);
 void* fn_00571194(u32, void*);
 void fn_005716b0(u32, void*, int, int);
@@ -236,6 +237,17 @@ void fn_005583f4(unk_005583f4_a0* a0, void* a1) {
     void* t0;
     t0 = fn_005710e8((u32)(a0->f_4), (void*)((int)(short)(a0->f_8)));
     fn_00bc2ee0((void*)(a1), (void*)(t0), (int)(104));
+}
+
+struct unk_0055847c_a0 {
+    char pad_0[4];
+    u32 f_4;
+    u16 f_8;
+};
+int fn_0055847c(unk_0055847c_a0* a0) {
+    float t0;
+    t0 = fn_00570a90((u32)(a0->f_4), (void*)((int)(short)(a0->f_8)));
+    return (int)((int)(signed char)((u8)(t0)));
 }
 
 struct unk_005584c4_a0 {

@@ -172,6 +172,13 @@ function after a fair number of attempts and note what was tried in
 ## Finishing a piece of work
 
 - Remove your line from `config/claims.txt`, if you added one.
+- **Leave no `warning:` lines in `build/check.log`.** The GitHub build runs
+  `check.py --compile-only` on every push and fails on each of them, and the
+  maintainer gets an email. "is not in config/symbols.txt" means: map the
+  function if the original has it, or name a placeholder `stub_...`.
+  `tools/hooks/pre-push` runs that check on every push to main and refuses one
+  that would fail. `agent_start.sh` turns it on; otherwise run
+  `git config core.hooksPath tools/hooks`. Never skip it with `--no-verify`.
 - Update the number in HANDOFF.md and the README status with every push.
 - **Keep HANDOFF.md under 200 lines.** It holds only what the next agent
   needs: open leads (add yours, delete the ones you closed), pitfalls and

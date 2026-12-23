@@ -470,7 +470,11 @@ def main():
             problems.append(f'{src.relative_to(ROOT)}: compile failed\n{obj_path}')
             continue
         obj = Object(obj_path)
+        rel = src.relative_to(ROOT).as_posix()
+        weak = {s['name'] for s in obj.symbols if s['bind'] == 2}
         for name, section, start, size in obj.functions():
+            if f'{rel}:{name}' in symbols:        # a name many files have (static initializers): mapped per file
+                name = f'{rel}:{name}'
             if name.startswith('.stub_') or re.match(r'\._ZN\d+stub_', name):
                 continue                      # placeholder callee (a stub_ function or class)
             m = re.fullmatch(r'\.fn_([0-9a-f]{8})', name)   # C-linkage fn_<address> maps itself
@@ -487,7 +491,11 @@ def main():
                 # Likewise a C2 constructor whose C1 is mapped: the original kept one copy.
                 if 'C2E' in name and name.replace('C2E', 'C1E', 1) in symbols:
                     continue
-                if not src.relative_to(ROOT).as_posix().startswith(('src/gen/', 'src/cls/', 'src/usa/', 'src/hk/')):   # generated files carry extra
+                # Any destructor of a class whose D0 is mapped, and the weak destructors GCC emits beside
+                # the vtable of an inline helper class: side products, not functions someone forgot to map.
+                if re.search(r'D[012]Ev$', name) and (name in weak or name[:-4] + 'D0Ev' in symbols):
+                    continue
+                if not rel.startswith(('src/gen/', 'src/cls/', 'src/usa/', 'src/hk/', 'src/hkrefl/')):   # generated files carry extra
                     problems.append(f'{src.relative_to(ROOT)}: {name} is not in config/symbols.txt')
                 continue                  # compiler-made variants (D0/D2 destructors)
             if address not in functions:
@@ -557,6 +565,8 @@ def main():
           f"({m['matchedCodePercent']:.4f}% of code, fuzzy {m['fuzzyMatchPercent']:.4f}%)")
     for p in problems:
         print('warning:', p)
+    if problems:
+        print(f'{len(problems)} problems: the GitHub build fails on these, so fix them before pushing')
     return 1 if any('compile failed' in p for p in problems) else 0
 
 

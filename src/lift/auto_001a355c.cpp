@@ -12,7 +12,7 @@ int fn_001a35f8(void* a0, int a1, int a2) {
     int t1;
     int v1;
     t0 = stub_0019fd14((int)(a2));
-    if ((u32)(FIELD(u64, t0, 0) >> 63) == 0) {
+    if ((long long)((u32)(FIELD(u64, t0, 0) >> 63)) == 0) {
         t1 = fn_00043114((void*)((char*)t0 + 304), (void*)(a0));
         FIELD(vec, (char*)t0 + 304, 0) = vec_sld(vec_sld(FIELD(vec, (char*)t0 + 304, 0), FIELD(vec, (char*)t0 + 304, 0), 12), (vector float){0, 0, 0, 0}, 4);
         v1 = (int)(1);

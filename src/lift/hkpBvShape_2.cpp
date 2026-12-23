@@ -26,11 +26,15 @@ void fn_00de4944(unk_00de4944_a0* a0) {
 }
 
 struct unk_00de4a1c_l;
+struct unk_00de4a1c_tm6dbc;
 struct unk_00de4a1c_l {
     u32 f_0;
     u32 f_4;
     u32 f_8;
     void* f_c;
+};
+struct unk_00de4a1c_tm6dbc {
+    u32 f_0;
 };
 struct unk_00de4a1c_a0 {
     char pad_0[24];

@@ -33,7 +33,7 @@ void* fn_0003b5d0(unk_0003b5d0_a0* a0) {
     int t8;
     int t10;
     int t12;
-    switch (a0->f_0) {
+    switch ((a0->f_0)) {
     case 0:
         t0 = stub_00039b00((void*)(a0));
         t1 = stub_00039fe8((void*)(a0), (int)((int)(signed char)(t0) + 1));
@@ -87,7 +87,7 @@ void* fn_0003b730(unk_0003b730_a0* a0) {
     int t8;
     int t10;
     int t12;
-    switch (a0->f_0) {
+    switch ((a0->f_0)) {
     case 0:
         t0 = stub_00039b00((void*)(a0));
         t1 = stub_00039fe8((void*)(a0), (int)((int)(signed char)(t0) + -1));

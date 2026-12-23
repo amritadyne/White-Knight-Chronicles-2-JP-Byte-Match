@@ -7,7 +7,11 @@ extern "C" {
 static void __attribute__((noinline)) stub_00288918(vector float p0, vector float p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 
 void fn_0028b3b0(vector float q0, vector float q1) {
-    stub_00288918((vector float)(vec_sld(vec_sld(vec_sld(q0, q0, 4), (vector float){0, 0, 0, 0}, 4), vec_sld(vec_sld(q0, q0, 4), (vector float){0, 0, 0, 0}, 4), 8)), (vector float)(vec_sld(vec_sld(vec_sld(q1, q1, 4), (vector float){0, 0, 0, 0}, 4), vec_sld(vec_sld(q1, q1, 4), (vector float){0, 0, 0, 0}, 4), 8)));
+    vector float v0;
+    vector float v1;
+    v0 = vec_sld(vec_sld(q0, q0, 4), (vector float){0, 0, 0, 0}, 4);
+    v1 = vec_sld(vec_sld(q1, q1, 4), (vector float){0, 0, 0, 0}, 4);
+    stub_00288918((vector float)(vec_sld(v0, v0, 8)), (vector float)(vec_sld(v1, v1, 8)));
 }
 
 }

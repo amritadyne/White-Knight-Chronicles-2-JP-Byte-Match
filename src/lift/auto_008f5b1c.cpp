@@ -36,6 +36,8 @@ void fn_00b002e8(void*, int);
 void fn_00b00364(void*, int);
 void fn_00b006a8(void*, int, int);
 void fn_00b044a8(void*, void*);
+void* fn_00bc81b0(void);
+float fn_00bc81d0(void*, void*, int);
 void fn_00bc84a0(u32, u32);
 void fn_00bc8640(void*, u32, int, float, float, int);
 void* fn_00bc8670(u32, int, void*, int);
@@ -583,6 +585,14 @@ u8 fn_008f75f4(void) {
     int t0;
     t0 = fn_0094f87c((u32)((&g_008f75f4_0)->f_0->f_a4));
     return (u8)((u8)t0);
+}
+
+u16 fn_008f7ed8(int a0, void* a1) {
+    void* t0;
+    float t1;
+    t0 = fn_00bc81b0();
+    t1 = fn_00bc81d0((void*)(t0), (void*)(a1), (int)(0));
+    return (u16)((u16)((short)(t1)));
 }
 
 struct unk_008f7f2c_a0 {

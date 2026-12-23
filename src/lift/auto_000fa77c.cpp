@@ -28,7 +28,7 @@ struct unk_000fa7ec_a1 {
     void* f_0;
 };
 u8 fn_000fa7ec(unk_000fa7ec_a0* a0, unk_000fa7ec_a1* a1) {
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         a1->f_0 = (void*)((&a0->f_d0ec4));
     }
     return (u8)(a0->f_d0fc4);

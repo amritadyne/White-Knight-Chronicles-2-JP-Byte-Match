@@ -20,6 +20,30 @@ void fn_00936d14(unk_00936d14_a0* a0) {
     fn_00bcbe60((u32)(a0->f_10), (float)(0.0f));
 }
 
+struct unk_00936d4c_a0 {
+    char pad_0[16];
+    u32 f_10;
+    char pad_14[32];
+    float f_34;
+};
+void fn_00936d4c(unk_00936d4c_a0* a0, float f0) {
+    float v1;
+    float v2;
+    if (a0->f_34 > 0.0f) {
+        a0->f_34 = f0 * -1.5f + a0->f_34;
+        if (a0->f_34 <= 0.0f) {
+            a0->f_34 = 0.0f;
+            v1 = (float)(0.0f);
+        } else {
+            v1 = (float)(a0->f_34);
+        }
+        v2 = (float)(v1);
+    } else {
+        v2 = (float)(a0->f_34);
+    }
+    fn_00bcbe60((u32)(a0->f_10), (float)(v2));
+}
+
 struct unk_00936da8_a0 {
     char pad_0[16];
     u32 f_10;

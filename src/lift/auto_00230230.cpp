@@ -291,7 +291,7 @@ struct unk_002308cc_gm427c_0_2c_0 {
     float f_40;
 };
 extern unk_002308cc_gm427c g_002308cc_0;
-int fn_002308cc(void* a0, int a1) {
+int fn_002308cc(void* a0, int a1, float f0) {
     float t0;
     int v0;
     if ((int)(a1) > (int)(0)) {
@@ -323,7 +323,7 @@ struct unk_00230924_gm427c_0_2c_0 {
     float f_3c;
 };
 extern unk_00230924_gm427c g_00230924_0;
-int fn_00230924(void* a0, int a1) {
+int fn_00230924(void* a0, int a1, float f0) {
     float t0;
     int v0;
     if ((int)(a1) > (int)(0)) {

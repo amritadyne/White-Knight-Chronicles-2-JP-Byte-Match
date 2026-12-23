@@ -102,7 +102,7 @@ struct unk_0040b9e0_a2 {
     u32 f_0;
 };
 void fn_0040b9e0(unk_0040b9e0_a0* a0, unk_0040b9e0_a1* a1, unk_0040b9e0_a2* a2) {
-    if (a1 != 0) {
+    if ((u32)(a1) != (u32)(0)) {
         a1->f_0 = (u32)(a0->f_4->f_c70);
     }
     if ((int)(a2) == (int)(0)) {

@@ -28,8 +28,8 @@ static int __attribute__((noinline)) stub_003369a0(int p0, void* p1, void* p2) {
 static int __attribute__((noinline)) stub_00360d68(float p0, float p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 static void __attribute__((noinline)) stub_00362148(int p0) { __asm__ volatile ("" : : "r"(p0)); }
 int fn_003aeccc(void*, void*);
-int fn_003d57b4(void*, u16, float);
-int fn_003d59a0(void*, u16, float);
+float fn_003d57b4(void*, u16, float);
+float fn_003d59a0(void*, u16, float);
 void* fn_003fc72c(u32, void*);
 void* fn_003fcb74(u32, void*);
 void* fn_003fccc8(u32, int);
@@ -171,7 +171,7 @@ int fn_0034d6cc(unk_0034d6cc_a0* a0) {
     float t1;
     void* t2;
     void* t3;
-    int t4;
+    float t4;
     u32 v0;
     t0 = fn_0003faac((void*)(a0));
     t1 = fn_0003fa18((void*)((&a0->f_8)));
@@ -216,7 +216,7 @@ int fn_0034df4c(unk_0034df4c_a0* a0) {
     float t1;
     void* t2;
     void* t3;
-    int t4;
+    float t4;
     u32 v0;
     t0 = fn_0003faac((void*)(a0));
     t1 = fn_0003fa18((void*)((&a0->f_8)));
@@ -246,6 +246,33 @@ int fn_0034eef0(unk_0034eef0_a0* a0, int a1) {
     return (int)(1);
 }
 
+struct unk_00356844_gm1b78;
+struct unk_00356844_gm1b80;
+struct unk_00356844_gm1b78_0;
+struct unk_00356844_gm1b80_0;
+struct unk_00356844_gm1b78_0_6c;
+struct unk_00356844_gm1b78_0_6c_8;
+struct unk_00356844_gm1b78 {
+    unk_00356844_gm1b78_0* f_0;
+};
+struct unk_00356844_gm1b80 {
+    unk_00356844_gm1b80_0* f_0;
+};
+struct unk_00356844_gm1b78_0 {
+    char pad_0[108];
+    unk_00356844_gm1b78_0_6c* f_6c;
+};
+struct unk_00356844_gm1b80_0 {
+    u32 f_0;
+};
+struct unk_00356844_gm1b78_0_6c {
+    char pad_0[8];
+    unk_00356844_gm1b78_0_6c_8* f_8;
+};
+struct unk_00356844_gm1b78_0_6c_8 {
+    char pad_0[272];
+    u32 f_110;
+};
 struct unk_00356844_vc0 {
     virtual void vf0();
     virtual void vf1();
@@ -523,8 +550,8 @@ struct unk_00356844_vc0 {
     virtual int vf273(int, int);
 };
 extern char g_00356844_0[];
-extern char g_00356844_1[];
-extern char g_00356844_2[];
+extern unk_00356844_gm1b78 g_00356844_1;
+extern unk_00356844_gm1b80 g_00356844_2;
 int fn_00356844(int a0) {
     void* t0;
     void* t1;
@@ -536,8 +563,8 @@ int fn_00356844(int a0) {
     u32 v1;
     t0 = fn_0003faac_2((int)(a0));
     t1 = fn_000769b4((void*)(g_00356844_0), (void*)(t0), (int)(0), (int)(-1), (int)(0), (int)(0));
-    v0 = (u32)(FIELD(u32, FIELD(u32, g_00356844_2, 0), 0));
-    v1 = (u32)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_00356844_1, 0), 108), 8), 272));
+    v0 = (u32)((&g_00356844_2)->f_0->f_0);
+    v1 = (u32)((&g_00356844_1)->f_0->f_6c->f_8->f_110);
     t2 = fn_003fc72c((u32)(v1), (void*)(t1));
     if ((int)(t2) != (int)(0)) {
         t3 = ((unk_00356844_vc0*)(t2))->vf273((int)(0), (int)(1));
@@ -624,6 +651,33 @@ int fn_0035a280(void* a0, int a1) {
     return (int)(v0);
 }
 
+struct unk_0035c030_gm1b78;
+struct unk_0035c030_gm1b80;
+struct unk_0035c030_gm1b78_0;
+struct unk_0035c030_gm1b80_0;
+struct unk_0035c030_gm1b78_0_6c;
+struct unk_0035c030_gm1b78_0_6c_8;
+struct unk_0035c030_gm1b78 {
+    unk_0035c030_gm1b78_0* f_0;
+};
+struct unk_0035c030_gm1b80 {
+    unk_0035c030_gm1b80_0* f_0;
+};
+struct unk_0035c030_gm1b78_0 {
+    char pad_0[108];
+    unk_0035c030_gm1b78_0_6c* f_6c;
+};
+struct unk_0035c030_gm1b80_0 {
+    u32 f_0;
+};
+struct unk_0035c030_gm1b78_0_6c {
+    char pad_0[8];
+    unk_0035c030_gm1b78_0_6c_8* f_8;
+};
+struct unk_0035c030_gm1b78_0_6c_8 {
+    char pad_0[272];
+    u32 f_110;
+};
 struct unk_0035c030_vc0 {
     virtual void vf0();
     virtual void vf1();
@@ -901,8 +955,8 @@ struct unk_0035c030_vc0 {
     virtual int vf273(int, int);
 };
 extern char g_0035c030_0[];
-extern char g_0035c030_1[];
-extern char g_0035c030_2[];
+extern unk_0035c030_gm1b78 g_0035c030_1;
+extern unk_0035c030_gm1b80 g_0035c030_2;
 int fn_0035c030(int a0) {
     void* t0;
     void* t1;
@@ -914,8 +968,8 @@ int fn_0035c030(int a0) {
     u32 v1;
     t0 = fn_0003faac_2((int)(a0));
     t1 = fn_000769b4((void*)(g_0035c030_0), (void*)(t0), (int)(0), (int)(-1), (int)(0), (int)(0));
-    v0 = (u32)(FIELD(u32, FIELD(u32, g_0035c030_2, 0), 0));
-    v1 = (u32)(FIELD(u32, FIELD(u32, FIELD(u32, FIELD(u32, g_0035c030_1, 0), 108), 8), 272));
+    v0 = (u32)((&g_0035c030_2)->f_0->f_0);
+    v1 = (u32)((&g_0035c030_1)->f_0->f_6c->f_8->f_110);
     t2 = fn_003fc72c((u32)(v1), (void*)(t1));
     if ((int)(t2) != (int)(0)) {
         t3 = ((unk_0035c030_vc0*)(t2))->vf273((int)(1), (int)(1));

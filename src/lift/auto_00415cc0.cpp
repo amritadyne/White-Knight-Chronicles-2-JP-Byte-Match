@@ -6,14 +6,63 @@ extern "C" {
 
 int fn_0040b90c(u32);
 static void* __attribute__((noinline)) stub_00415bb4(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
-static int __attribute__((noinline)) stub_00415bf0(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static int __attribute__((noinline)) stub_00415bf0_2(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+static void* __attribute__((noinline)) stub_00415bf0(int p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_00416a14(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_00416b24(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 static int __attribute__((noinline)) stub_00416bec(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
+float fn_00415cc0(float f0, int a1) {
+    void* t0;
+    float v0;
+    t0 = stub_00415bf0((int)(a1));
+    if ((int)(t0) != (int)(0)) {
+        v0 = (float)((float)(int)(FIELD(u8, t0, 10)) / 100.0f);
+    } else {
+        v0 = (float)(f0);
+    }
+    return (float)(v0);
+}
+
+float fn_00415d18(float f0, int a1) {
+    void* t0;
+    float v0;
+    t0 = stub_00415bf0((int)(a1));
+    if ((int)(t0) != (int)(0)) {
+        v0 = (float)((float)(int)(FIELD(u8, t0, 8)) / 100.0f);
+    } else {
+        v0 = (float)(f0);
+    }
+    return (float)(v0);
+}
+
+float fn_00415d70(float f0, int a1) {
+    void* t0;
+    float v0;
+    t0 = stub_00415bf0((int)(a1));
+    if ((int)(t0) != (int)(0)) {
+        v0 = (float)((float)(int)(FIELD(u8, t0, 11)) / 100.0f);
+    } else {
+        v0 = (float)(f0);
+    }
+    return (float)(v0);
+}
+
+float fn_00415dc8(float f0, int a1) {
+    void* t0;
+    float v0;
+    t0 = stub_00415bf0((int)(a1));
+    if ((int)(t0) != (int)(0)) {
+        v0 = (float)((float)(int)(FIELD(u8, t0, 9)) / 100.0f);
+    } else {
+        v0 = (float)(f0);
+    }
+    return (float)(v0);
+}
+
 int fn_00415e20(int a0, int a1) {
     int t0;
-    t0 = stub_00415bf0((int)(a1));
+    t0 = stub_00415bf0_2((int)(a1));
     return (int)((int)((u32)(-__builtin_abs((int)(t0))) >> 31));
 }
 

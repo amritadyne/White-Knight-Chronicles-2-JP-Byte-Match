@@ -4,7 +4,7 @@
 
 extern "C" {
 
-int fn_008c13a4(void*, u32, int);
+float fn_008c13a4(void*, u32, int);
 static int __attribute__((noinline)) stub_008c605c(void* p0, void* p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 static int __attribute__((noinline)) stub_008c7bb4(int p0, int p1, int p2, int p3, int p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
 void fn_00bc8110(void*, u32, int, int, int);
@@ -38,7 +38,7 @@ struct unk_008c8414_a3 {
     u32 f_4;
 };
 int fn_008c8414(unk_008c8414_a0* a0, int a1, unk_008c8414_a2* a2, unk_008c8414_a3* a3) {
-    int t5;
+    float t5;
     u32 v0;
     if ((int)(a2) != (int)(0)) {
         v0 = (u32)(a2->f_194);

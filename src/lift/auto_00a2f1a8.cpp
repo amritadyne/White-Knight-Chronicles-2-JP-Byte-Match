@@ -20,7 +20,7 @@ int fn_00a2f1a8(unk_00a2f1a8_a0* a0, void* a1) {
     int t1;
     void* t2;
     int t3;
-    if (a0 != 0) {
+    if ((u32)(a0) != (u32)(0)) {
         if ((int)(a0->f_444) != (int)(2)) {
             t0 = ((void* (*)(u32, void*))(FIELD(void*, FIELD(u32, g_00a2f1a8_0, 0), 84)))((u32)(a0->f_448), (void*)(a1));
             t1 = stub_00a2e6f8((void*)(t0));

@@ -58,7 +58,7 @@ u32 fn_002e082c(unk_002e082c_a0* a0, unk_002e082c_a1* a1) {
     t1 = fn_002bdcb4((void*)(t0), (u16)(a1->f_4));
     if ((int)(t1) != (int)(0)) {
         if ((int)(a1->f_6) != (int)(65535)) {
-            t2 = fn_002cd27c((void*)(t1), (u16)((u16)a1->f_6), (u8)(a0->f_8));
+            t2 = fn_002cd27c((void*)(t1), (u16)((u16)(u32)(a1)->f_6), (u8)(a0->f_8));
             v0 = (int)(0);
         } else {
             v0 = (int)(0);
