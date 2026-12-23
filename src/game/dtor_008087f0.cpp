@@ -9,4 +9,4 @@ struct Bs_008087f0 { virtual ~Bs_008087f0() {} char q[11436]; };
 struct D_008087f0 : Bs_008087f0 { E_008087f0 e[32]; virtual ~D_008087f0(); };
 D_008087f0::~D_008087f0() { stub_00805ecc(this); }
 // as ._ZN10D_008087f0D0Ev 008087f0
-// as ._ZN10D_008087f0D10E_008087f0v 008088cc
+// as ._ZN10D_008087f0D1Ev 008088cc

@@ -7,4 +7,4 @@ extern "C" void fn_0080e9cc(void*);
 struct E_00808430 { char p[24]; ~E_00808430() { fn_0080e9cc(this); } };
 struct D_00808430 : Rt_00808430 { char p[11436]; E_00808430 e[32]; virtual ~D_00808430(); };
 D_00808430::~D_00808430() { stub_00805ecc(this); }
-// as ._ZN10D_00808430D10E_00808430v 00808430
+// as ._ZN10D_00808430D1Ev 00808430

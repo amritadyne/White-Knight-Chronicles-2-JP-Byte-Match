@@ -9,4 +9,4 @@ struct Bs_00c221ac { virtual ~Bs_00c221ac() {} char q[12]; };
 struct D_00c221ac : Bs_00c221ac { N_00c221ac n; E_00c221ac e; virtual ~D_00c221ac(); };
 D_00c221ac::~D_00c221ac() {}
 // as ._ZN10D_00c221acD0Ev 00c221ac
-// as ._ZN10D_00c221acD10E_00c221acv 00c22248
+// as ._ZN10D_00c221acD1Ev 00c22248
