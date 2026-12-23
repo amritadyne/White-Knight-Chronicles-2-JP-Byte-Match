@@ -16,6 +16,30 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Warden (same-size pairs, 2026-12-23): 11 of 21 tried.** 128 neighbouring
+  open functions in Havok's range are copies of each other (C1/C2 or D1/D2 of
+  one class, or one template): solve one, map both.
+  Exact: 00e01b80, 00e01ef8, 00e02048 (listener calls of hkpPhantom),
+  00e4e78c/00e4e848, 00e56548/00e565f4, 00e5ef84/00e5f074, 00fd5914/00fd59ec
+  (constructors).
+  - Constructors: write the constants as **literals** (`1.0f`), an `extern
+    const float` costs a TOC load each. The store order is the statement order.
+  - Identity matrix: `col(i)` returning `(&c0)[i]`, not a member array (each
+    column's address is then extended by itself, as in the original).
+  - Array growth: `if (n < 2 * cap) n = 2 * cap;` on the parameter itself, not
+    a `max` into a new variable.
+  - A `bl memcpy` of an odd size (117) is a plain assignment of a class with
+    tail padding.
+  - `getSize()` in the first loop and `n` in the second gave the listeners
+    their registers.
+  Open: 00df8a40, 00df8c48, 00df8e50, 00df9058 (rigid body setters, 93.8% with
+  `-ffunction-sections`: the world and shape loads must go through the
+  extended copy of the pointer; 500 forms), 00c9d710, 00c9dd10, 00c9e108,
+  00c9e8e0, 00c9ecd8 (number parsers, 1,012 bytes each, 90% of the
+  instructions: a `u64` in the digit loop and a `long long` outside it split
+  the registers right), 00ca5674/00ca5714 (70%, two registers), 00dfa088
+  (34%), 00f6c15c (46%).
+
 - **Warden (Havok from fnv_decomp, seventh batch, 2026-12-23): 12 of 13.**
   Exact: 00ca7100, 00ca72d8 (hkMemoryTrackStreamReader destructors), 00ca8aa8,
   00ca8c48, 00ca8dd8 (hkBufferedStreamWriter destructors), 00f59c88, 00f59df8,

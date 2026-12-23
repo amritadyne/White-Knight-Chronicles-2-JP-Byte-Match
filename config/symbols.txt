@@ -1623,3 +1623,11 @@
 00ca8aa8 ._ZN22hkBufferedStreamWriterD1Ev
 00ca8c48 ._ZN22hkBufferedStreamWriterD0Ev
 00ca8dd8 ._ZN22hkBufferedStreamWriterD2Ev
+00e4e78c ._ZN12unk_00e4e78cC1EP8hkpWorldh
+00e4e848 ._ZN12unk_00e4e78cC2EP8hkpWorldh
+00e56548 ._ZN12unk_00e56548C1Ev
+00e565f4 ._ZN12unk_00e56548C2Ev
+00e5ef84 ._ZN12unk_00e5ef84C1Ev
+00e5f074 ._ZN12unk_00e5ef84C2Ev
+00fd5914 ._ZN12unk_00fd5914C1Ei
+00fd59ec ._ZN12unk_00fd5914C2Ei
