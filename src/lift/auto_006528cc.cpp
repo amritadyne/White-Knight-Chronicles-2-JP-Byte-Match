@@ -18,19 +18,19 @@ struct unk_00652b5c_g3264_0 {
 };
 extern unk_00652b5c_g3264 g_00652b5c_0;
 extern char g_00652b5c_1[];
-void fn_00652b5c(void) {
+void fn_00652b5c(vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     void* t0;
     u32 v0;
     int v12;
     void* v13;
-    u32 v14;
+    u32 v26;
     v0 = (u32)((&g_00652b5c_0)->f_0->f_48);
     v13 = (void*)(g_00652b5c_1);
     do {
-        v14 = (u32)(FIELD(u32, v13, 0));
+        v26 = (u32)(FIELD(u32, v13, 0));
         t0 = fn_000be218((u32)(v0), (int)(2));
-        fn_000bec48((u32)(v0), (void*)(t0), (void*)(v14));
-        v12 = (int)(v14);
+        fn_000bec48((u32)(v0), (void*)(t0), (void*)(v26));
+        v12 = (int)(v26);
         v13 = (void*)((char*)v13 + 4);
     } while ((int)(v12) != (int)(0));
 }

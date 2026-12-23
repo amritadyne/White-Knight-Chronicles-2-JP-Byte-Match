@@ -19,7 +19,7 @@ static void __attribute__((noinline)) stub_0003a104(int p0, int p1) { __asm__ vo
 static void __attribute__((noinline)) stub_0003a14c_2(int p0, u32 p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_0003a14c(int p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_0003a198_2(int p0) { __asm__ volatile ("" : : "r"(p0)); }
-static void __attribute__((noinline)) stub_0003a198(float p0) { __asm__ volatile ("" : : "r"(p0)); }
+static void __attribute__((noinline)) stub_0003a198(int p0, float p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 
 struct unk_0003928c_l;
 struct unk_0003928c_l {
@@ -61,17 +61,17 @@ struct unk_00039914_a0 {
     char pad_0[1056];
     u32 f_420;
 };
-void* fn_00039914(unk_00039914_a0* a0) {
+void* fn_00039914(unk_00039914_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int t0;
     void* v1;
     int v11;
-    u32 v12;
+    u32 v24;
     v1 = (void*)(a0);
     do {
-        v12 = (u32)(a0->f_420);
+        v24 = (u32)(a0->f_420);
         t0 = stub_0003959c((void*)(a0), (int)(0));
         v1 = (void*)(t0);
-        v11 = (int)(v12);
+        v11 = (int)(v24);
     } while ((int)(v1) != (int)(0));
     return (void*)(v11);
 }
@@ -84,7 +84,7 @@ struct unk_00039a08_a0 {
     char pad_410[20];
     u32 f_424;
 };
-int fn_00039a08(unk_00039a08_a0* a0) {
+int fn_00039a08(unk_00039a08_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int t0;
     void* v1;
     if ((int)(a0->f_0) > (int)(0)) {
@@ -379,27 +379,27 @@ void fn_0003a198(unk_0003a198_a0* a0, float f0) {
 }
 
 void fn_0003a1a8(int a0, int a1) {
-    stub_0003a198((float)((float)(int)(a1)));
+    stub_0003a198((int)(a0), (float)((float)(int)(a1)));
 }
 
 void fn_0003a1bc(int a0, int a1) {
-    stub_0003a198((float)((float)(int)(a1)));
+    stub_0003a198((int)(a0), (float)((float)(int)(a1)));
 }
 
 void fn_0003a1d0(int a0, int a1) {
-    stub_0003a198((float)((float)(int)(a1)));
+    stub_0003a198((int)(a0), (float)((float)(int)(a1)));
 }
 
 void fn_0003a1e4(int a0, int a1) {
-    stub_0003a198((float)((float)(int)(a1)));
+    stub_0003a198((int)(a0), (float)((float)(int)(a1)));
 }
 
 void fn_0003a1f8(int a0, int a1) {
-    stub_0003a198((float)((float)(int)(a1)));
+    stub_0003a198((int)(a0), (float)((float)(int)(a1)));
 }
 
 void fn_0003a20c(int a0, int a1) {
-    stub_0003a198((float)((float)(int)(a1)));
+    stub_0003a198((int)(a0), (float)((float)(int)(a1)));
 }
 
 void fn_0003a220(int a0) {

@@ -15,7 +15,7 @@ struct unk_001650f4_a0 {
     char pad_0[4260];
     u32 f_10a4;
 };
-void fn_001650f4(unk_001650f4_a0* a0) {
+void fn_001650f4(unk_001650f4_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     u32 v2;
     if ((int)(a0->f_10a4) == (int)(0)) {
     } else {

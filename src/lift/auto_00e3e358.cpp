@@ -51,13 +51,13 @@ struct unk_00e3f5b8_a0 {
     char pad_29[11];
     u8 f_34;
 };
-void fn_00e3f5b8(unk_00e3f5b8_a0* a0) {
+void fn_00e3f5b8(unk_00e3f5b8_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     u32 v0;
     int v12;
     int v13;
-    u32 v16;
-    int v28;
-    int v29;
+    u32 v40;
+    int v52;
+    int v53;
     if ((int)(((u32*)(&a0->f_28))[1]) > (int)(0)) {
         v0 = (u32)(((u32*)(&a0->f_28))[1]);
         v12 = (int)(0);
@@ -69,14 +69,14 @@ void fn_00e3f5b8(unk_00e3f5b8_a0* a0) {
         } while ((int)(v0) != (int)(v12));
     }
     if ((int)(((u32*)(&a0->f_34))[1]) > (int)(0)) {
-        v16 = (u32)(((u32*)(&a0->f_34))[1]);
-        v28 = (int)(0);
-        v29 = (int)(((u32)(((u32*)(&a0->f_34))[1]) << 2) + -4);
+        v40 = (u32)(((u32*)(&a0->f_34))[1]);
+        v52 = (int)(0);
+        v53 = (int)(((u32)(((u32*)(&a0->f_34))[1]) << 2) + -4);
         do {
-            fn_00e702b0((u32)(FIELD(u32, (int)(v29) + (int)(((u32*)(&a0->f_34))[0]), 0)));
-            v28 = (int)(v28 + 1);
-            v29 = (int)(v29 + -4);
-        } while ((int)(v16) != (int)(v28));
+            fn_00e702b0((u32)(FIELD(u32, (int)(v53) + (int)(((u32*)(&a0->f_34))[0]), 0)));
+            v52 = (int)(v52 + 1);
+            v53 = (int)(v53 + -4);
+        } while ((int)(v40) != (int)(v52));
     }
     fn_00e702b0((u32)(a0->f_20));
 }

@@ -65,7 +65,7 @@ void fn_0059aa98(unk_0059aa98_a0* a0, int a1) {
     a0->f_0->f_18 = (u16)((int)(signed char)(a1));
 }
 
-void* fn_0059af68(int a0, int a1) {
+void* fn_0059af68(int a0, int a1, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int t0;
     int v0;
     int v12;

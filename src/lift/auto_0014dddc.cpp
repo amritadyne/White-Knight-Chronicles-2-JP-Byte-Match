@@ -16,12 +16,12 @@ static int __attribute__((noinline)) stub_0014ecb4(void* p0, void* p1, void* p2)
 void fn_00bc3200(void*, void*);
 void fn_01058da8(void);
 
-int fn_0014dea4(int a0) {
+int fn_0014dea4(int a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int t0;
-    unsigned long long v11;
+    unsigned long long v23;
     while ((t0 = stub_0014dd38((int)(a0)), (int)(t0) != (int)(0))) {
         fn_01058da8();
-        { register unsigned long long sc3 __asm__("3") = (unsigned long long)(1000);  register unsigned long long sc11 __asm__("11") = 141; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v11 = sc3; }
+        { register unsigned long long sc3 __asm__("3") = (unsigned long long)(1000);  register unsigned long long sc11 __asm__("11") = 141; __asm__ volatile ("sc" : "+r"(sc3), "+r"(sc11) : : "r0", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); v23 = sc3; }
     }
     return (int)(1);
 }

@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**32,425 of 51,929 functions match** (17.41% of the code, 1,359 units
+**32,514 of 51,929 functions match** (17.50% of the code, 1,363 units
 complete), 2026-12-23. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -78,9 +78,11 @@ Grep the history for an address before you start on it.
   calls `_Unwind_Resume` (0xbc80b0, 0xbc3340): they hold objects with
   destructors. `forms.py` writes such classes (`cleanup_objects`,
   `base_objects`, `member_objects`, `new_objects`, `handle_objects`).
-  Not solved: 008cb380 (an unused saved register).
-- `member_arrays_at` near-misses: 326 have the shape and 13 matched. Close:
-  fn_0068b4c4 (97%), fn_003fa8b8 (92%), fn_005f242c (86%).
+- `member_arrays_at`: 326 have the shape, 13 matched. Close: fn_0068b4c4, fn_003fa8b8.
+- **Inlined vector maths** (1,400 functions, Sony vectormath and Havok): solve
+  one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in
+  `tools/vmath.py`; the lifter then uses it everywhere. Next: quaternion to
+  matrix (00c8945c, about 40 functions), `sincosf4` rotations (00558ee8).
 - Byte arrays at a large offset (deltas group 7, 48 functions, fn_00570e24): the original splits 3168 into 3152 + 16; ours gives `lbzx`. Put the array in
   a nested struct at another offset than a multiple of 16 (`byte_tables_wide.cpp`).
 - **Large functions, written instead of lifted** (`src/game/script_*.cpp`: the
@@ -93,8 +95,7 @@ Grep the history for an address before you start on it.
   declarations before the function. Sweep `header_decls<N>`, N 1-479
   (`script_0050655c.cpp`). Or an inline accessor (`record_params`).
 - `ptr_hoists` has not run below 0xbd0000 (56 near-misses have the shape).
-- Factory functions, 8 at 96-99% (fn_0102eda0): one register in the landing
-  pad; source in `docs/research/nearmiss_0102eda0.cpp`.
+- Factory functions, 8 at 96-99%: `docs/research/nearmiss_0102eda0.cpp`.
 
 **Havok and libraries**
 - Unmatched constructor and destructor pairs: `tools/research/pairs.py`
@@ -125,8 +126,7 @@ Grep the history for an address before you start on it.
   and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
 - hkMemoryResource: removeExternalLink 0xd13108 (98.7%), setName 0xd13244
   (95%), findContainerByName 0xd12e70 (30%).
-- Library units that only match at `-O3`: when the only difference is nops at
-  branch targets, try `-O3` or `-falign-labels=8`.
+- Only nops at branch targets differ: try `-O3` or `-falign-labels=8`.
 
 ## Pitfalls
 

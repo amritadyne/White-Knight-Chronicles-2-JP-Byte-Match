@@ -1803,6 +1803,25 @@ def statement_moves(code):
     return list(dict.fromkeys(out))
 
 
+def library_shapes(r):
+    """[(name, code, declarations)]: the forms vmath gives a lifted function
+    (decls, code, calls), with its vectors and matrices as record members
+    of their own types too."""
+    import vmath
+    cut = '\n/* cut */\n'
+    bases = [('', list(r[0]), r[1])]
+    both = vmath.vector_members(cut.join(list(r[0]) + [r[1]])).split(cut)
+    if both[-1] != r[1]:
+        bases.append(('v', both[:-1], both[-1]))
+    shapes = [(p + n, c, d) for p, d, x in bases for n, c in vmath.shapes(x)]
+    for name, code, decls in list(shapes):
+        both = vmath.typed_members(cut.join(list(decls) + [code])).split(cut)
+        if both[-1] != code:
+            shapes.append((name + 'M', both[-1], both[:-1]))
+    return [(n, c, ['#include "wkc2_vmath.h"'] + list(d) if vmath.CALL.search(c + ' '.join(d)) and not any('wkc2_vmath.h' in x for x in d) else list(d))
+            for n, c, d in shapes]
+
+
 def relifts(address, W, first):
     """[(name, (decls, code, calls))]: the function lifted again with one
     callee taking one to three more arguments than it reads: the caller
@@ -1813,7 +1832,8 @@ def relifts(address, W, first):
     words = struct.unpack(f'>{size // 4}I', W['orig'].read(address, size))
     base = W['arity']
     out = []
-    if 'vec_' in first[1]:                             # every vector operation in a variable, in the original's order
+    from lift import vector_constants
+    if re.search(r'\bvec_|\bvsplat\(', first[1]) or vector_constants(address, words):       # every vector operation in a variable, in the original's order
         import lift as L_
         keep, L_.VEC_LONG = L_.VEC_LONG, 0
         try:
@@ -1824,6 +1844,25 @@ def relifts(address, W, first):
             L_.VEC_LONG = keep
         if r and r[1] != first[1]:
             out.append(('vec_vars', r))
+        import vmath
+        seen = set()
+        for lib in (1, 2):                             # the library's inline functions in place of their operations
+            for as_float in (False, True):
+                L_.VEC_LIB, L_.FLOAT_RESULT = lib, as_float
+                try:
+                    r = lift(address, words, base)
+                except Exception:
+                    r = None
+                finally:
+                    L_.VEC_LIB, L_.FLOAT_RESULT = 0, False
+                for name, code, decls in library_shapes(r) if r else ():
+                    if (code, tuple(decls)) not in seen and code != first[1]:
+                        seen.add((code, tuple(decls)))
+                        out.append((f'vec{lib}_{name}' + 'f' * as_float, (decls, code, r[2])))
+    elif 'vec' in first[1]:                            # matrices only copied (fn_00b69728)
+        import vmath
+        if vmath.copies(vmath.vector_members(first[1])) != first[1]:
+            out += [(f'vec0_{name}', (decls, code, first[2])) for name, code, decls in library_shapes(first) if code != first[1]]
     import lift as L_
     if L_.FLOAT_HINT.get(address) and not re.match(r'(float|double) ', first[1]):
         L_.FLOAT_RESULT = True

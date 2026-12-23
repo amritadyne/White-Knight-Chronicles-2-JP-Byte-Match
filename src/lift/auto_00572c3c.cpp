@@ -903,7 +903,7 @@ void fn_00576384(unk_00576384_a0* a0) {
     a0->f_4->f_2e00 = (u32)(0);
 }
 
-void fn_00577418(int a0, int a1, int a2) {
+void fn_00577418(int a0, int a1, int a2, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int v0;
     int v12;
     v12 = (int)(a2);

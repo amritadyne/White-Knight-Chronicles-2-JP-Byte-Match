@@ -4,7 +4,7 @@ inside the repository (build/try/ is a good place for experiments).
 
     python tools/try.py build/try/x.cpp        # match percent per function
     python tools/try.py build/try/x.cpp -d     # and a side-by-side diff
-    python tools/try.py build/try/x.cpp -O2    # other compiler flags than the project's
+    python tools/try.py build/try/x.cpp -O2    # other compiler flags than the unit's (config/flags.txt)
 
 A line `// as <symbol> <address>` in the file compares another symbol (a
 C++ constructor such as ._ZN1DC2Ei) with that address.
@@ -23,8 +23,13 @@ from diff import instructions, objdump
 def main():
     src = Path(sys.argv[1]).resolve()
     flags = [a for a in sys.argv[2:] if a.startswith(('-O', '-f', '-m'))]
+    if not flags:                              # the flags of the first function's unit
+        first = re.search(r'\bfn_([0-9a-f]{8})\([^;]*?\) *\{', src.read_text())
+        if first:
+            from permute import flags_at       # slow to import, so only here
+            flags = flags_at(int(first.group(1), 16))
     if flags:
-        check.CFLAGS = flags
+        check.CFLAGS = list(flags)
     result = compile_all([src])[src]
     if isinstance(result, str):
         raise SystemExit(result)

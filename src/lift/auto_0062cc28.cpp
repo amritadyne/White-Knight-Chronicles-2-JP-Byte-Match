@@ -94,7 +94,7 @@ struct unk_0062d9cc_a1 {
     char pad_0[404];
     u32 f_194;
 };
-void fn_0062d9cc(unk_0062d9cc_a0* a0, unk_0062d9cc_a1* a1, int a2, int a3) {
+void fn_0062d9cc(unk_0062d9cc_a0* a0, unk_0062d9cc_a1* a1, int a2, int a3, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     u32 v0;
     int v1;
     v0 = (u32)(a1->f_194);

@@ -28,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import JOBS
+import vmath
 from common import BUILD, CXA_CALL_UNEXPECTED, UNWIND_RESUME, ROOT, Original, load_functions, load_units, OPD
 
 OUT = ROOT / 'src' / 'lift'
@@ -120,6 +121,8 @@ class _Regs(dict):
 
 
 class Value:
+    node = None              # a vector operation and its operands (tools/vmath.py)
+
     def __init__(self, text, ctype='int', prec=0, call=None, origin=None, vt=None):
         if len(text) > 4000:                 # nested copies of an expression can grow without end
             raise Fail('expression too large')
@@ -146,6 +149,17 @@ def paren(v):
     return v.text if v.prec == 0 else f'({v.text})'
 
 
+_B, _SB, _H, _SH, _W = ('vector unsigned char', 'vector signed char', 'vector unsigned short', 'vector signed short',
+                       'vector unsigned int')
+VECTOR_INT = {0: ('vec_add', _B), 64: ('vec_add', _H), 1024: ('vec_sub', _B), 1088: ('vec_sub', _H),
+              6: ('vec_cmpeq', _B), 70: ('vec_cmpeq', _H), 518: ('vec_cmpgt', _B), 582: ('vec_cmpgt', _H),
+              774: ('vec_cmpgt', _SB), 838: ('vec_cmpgt', _SH), 12: ('vec_mergeh', _B), 76: ('vec_mergeh', _H),
+              268: ('vec_mergel', _B), 332: ('vec_mergel', _H), 14: ('vec_pack', _H), 78: ('vec_pack', _W),
+              512: ('vec_adds', _B), 576: ('vec_adds', _H), 832: ('vec_adds', _SH), 896: ('vec_adds', 'vector signed int'),
+              1536: ('vec_subs', _B), 1600: ('vec_subs', _H), 1856: ('vec_subs', _SH),
+              324: ('vec_sl', _H), 580: ('vec_sr', _H), 516: ('vec_sr', _B),
+              130: ('vec_max', _W), 386: ('vec_max', 'vector signed int'), 642: ('vec_min', _W),
+              898: ('vec_min', 'vector signed int')}
 LOCALS = 112        # locals start after the linkage area (48) and the parameter save area (64)
 
 SIZES = {'u8': 1, 'u16': 2, 's16': 2, 'u32': 4, 'float': 4, 'void*': 4, 'double': 8, 'u64': 8, 'vec': 16}
@@ -301,6 +315,32 @@ def register_use(w):
     else:
         return None
     return srcs, dst, fsrcs, fdst, extra
+
+
+def vector_use(w):
+    """(AltiVec registers read, written) by one instruction; a call reads its
+    vector arguments and may write v0-v19."""
+    op, rt, ra, rb, rc, xo = w >> 26, (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31, (w >> 6) & 31, (w >> 1) & 0x3FF
+    if op == 18 and w & 1 or w == 0x4E800421:
+        return set(range(2, 14)), set(range(20))
+    if op == 31 and xo in (6, 38, 7, 39, 71, 103, 359, 519, 551, 775, 807):
+        return set(), {rt}
+    if op == 31 and xo in (135, 167, 199, 231, 487, 647, 679, 903, 935):
+        return {rt}, set()
+    if op != 4:
+        return set(), set()
+    x11 = w & 0x7FF
+    if x11 in (780, 844, 908):                                       # vspltis*
+        return set(), {rt}
+    if x11 == 1220 and ra == rb:                                     # vxor v,v,v
+        return set(), {rt}
+    if w & 0x3F in (42, 43, 46, 47) or 32 <= w & 0x3F <= 43:
+        return {ra, rb, rc}, {rt}
+    if w & 0x3F == 44:
+        return {ra, rb}, {rt}
+    if x11 in (524, 588, 652, 10 | 0x140, 330, 266, 394, 458, 522, 586, 650, 714, 778, 842, 906, 970):
+        return {rb}, {rt}
+    return {ra, rb}, {rt}
 
 
 def float_use(w):
@@ -687,6 +727,10 @@ FLOAT_HINT = {}
 class Lifter:
     def __init__(self, address, words, arity, preset=None, layouts=None, poly=None):
         self.address, self.words, self.arity = address, words, arity
+        self.vslots = vector_slots(address, words) if VECTOR_SLOTS else {}
+        self.vconst = vector_constants(address, words) if VEC_LIB else {}
+        self.vpairs = {}
+        self.vslot = {}                                    # store index -> the vector or float stored
         self.visited = set()                               # blocks lifted (run checks that none was lost)
         self.stackvals = {}               # outgoing stack arguments: frame offset -> value
         self.preset = preset or {}
@@ -824,12 +868,26 @@ class Lifter:
                         if self.vr[j] is None:
                             self.vr[j] = self.vargs[j]
                 return self.vr[r]
+            if r not in self.vargs and (r >= 20 or not self.made_call) and getattr(self, 'uninit', None) is None:   # an unset local, one element of it set next (fn_0057882c)
+                self.uninit = Value(f'v{len(self.vars)}', 'vec')
+                self.vars.append(('vector float', self.uninit.text))
+            if r not in self.vargs and (r >= 20 or not self.made_call):
+                return self.uninit
             raise Fail(f'v{r} read before it is set')
         if v.call is not None:
             v.call['used'] = True
         return v
 
     def vset(self, r, v):
+        if VEC_LIB and getattr(v, 'element', None) is None and v.ctype == 'vec' and not VEC_SIMPLE.fullmatch(v.text):
+            name = f'v{len(self.vars)}'                      # each in a variable; tidy_vectors() drops and joins them
+            self.vars.append(('vector float', name))
+            self.stmts.append(f'{name} = {v.text};')
+            node, v = v.node, Value(name, 'vec')
+            v.node = node
+            self.vr[r] = v
+            self.vfresh.add(r)
+            return
         if len(v.text) > VEC_LONG and 'vec_' in v.text and getattr(v, 'element', None) is None:                 # a long one in a variable: nested copies grow without end
             name = f'v{len(self.vars)}'
             self.vars.append(('vector float', name))
@@ -856,6 +914,45 @@ class Lifter:
         self.pointer(base)
         return f'(float*)((char*){paren(base)} + {off})' if off else f'(float*)({base.text})'
 
+    def vector_lib(self, w):
+        """A vector operation in VEC_LIB mode: with the operation remembered,
+        so that a helper of wkc2_vmath.h can take the place of a group."""
+        op = vmath.decode(w)
+        if op is None:
+            self.vector_op(w)
+            return
+        name, regs = op
+        kids = tuple(self.vreg(r) if isinstance(r, int) else r[0] for r in regs)
+        self.vector_op(w)
+        vd = (w >> 21) & 31
+        v = self.vr[vd]
+        if v is None or getattr(v, 'element', None) is not None:
+            return
+        v.node = (name,) + kids
+        found = vmath.fold(v)
+        if not found:
+            return
+        helper, args = found
+        text = ', '.join(a.text for a in args)
+        if helper in vmath.PARTS:                              # one of two results
+            helper, part = vmath.PARTS[helper]
+            key = (helper,) + tuple(id(a) for a in args)
+            pair = self.vpairs.get(key)
+            if pair is None or pair[2] is not self.stmts:
+                names = []
+                for _ in range(sum(h == helper for h, _ in vmath.PARTS.values())):
+                    names.append(f'v{len(self.vars)}')
+                    self.vars.append(('vector float', names[-1]))
+                pair = self.vpairs[key] = (names, args, self.stmts)
+                self.stmts.append(f'{helper}({text}, ' + ', '.join('&' + x for x in names) + ');')
+            self.stmts.append(f'{v.text} = {pair[0][part]};')
+        else:
+            if self.stmts and isinstance(self.stmts[-1], str) and self.stmts[-1].startswith(f'{v.text} = '):
+                self.stmts.pop()
+            self.stmts.append(f'{v.text} = {helper}({text});')
+        self.vlib = True
+        v.node = (found[0],) + tuple(args)
+
     def vector_op(self, w):
         vd, va, vb, vc = (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31, (w >> 6) & 31
         x11, x6 = w & 0x7FF, w & 0x3F
@@ -881,6 +978,18 @@ class Lifter:
             second = VU if f in ('vec_sl', 'vec_sr', 'vec_sra') and x11 != 260 else t
             self.vset(vd, Value(f'(vector float){f}({t}({a_.text}), {second}({b_.text}))' if t
                                 else f'(vector float){f}({a_.text}, {b_.text})', 'vec'))
+            return
+        if x11 in VECTOR_INT:                                      # on bytes and half words
+            f, t = VECTOR_INT[x11]
+            self.vset(vd, Value(f'(vector float){f}(({t})({self.vreg(va).text}), ({t})({self.vreg(vb).text}))', 'vec'))
+            return
+        if x11 in (524, 588):                                      # vspltb / vsplth vD,vB,imm
+            t = 'vector unsigned char' if x11 == 524 else 'vector unsigned short'
+            self.vset(vd, Value(f'(vector float)vec_splat(({t})({self.vreg(vb).text}), {va & (15 if x11 == 524 else 7)})', 'vec'))
+            return
+        if x11 in (780, 844):                                      # vspltisb / vspltish vD,simm
+            imm = va - 32 if va & 16 else va
+            self.vset(vd, Value(f'(vector float)vec_splat_s{8 if x11 == 780 else 16}({imm})', 'vec'))
             return
         if x11 in (842, 778):                                      # vcfsx / vcfux vD,vB,uimm
             self.vset(vd, Value(f'vec_ctf({VI if x11 == 842 else VU}({self.vreg(vb).text}), {va})', 'vec'))
@@ -930,6 +1039,9 @@ class Lifter:
             return
         if x6 == 44:                                               # vsldoi vD,vA,vB,sh
             v = self.vreg(va)
+            if va == vb and vc & 15 == 0:                          # how GCC writes a register copy
+                self.vset(vd, v)
+                return
             if va == vb and 'vec_' in v.text:                      # used twice: once in a variable (fn_004105f8)
                 name = f'v{len(self.vars)}'
                 self.vars.append(('vector float', name))
@@ -1775,6 +1887,33 @@ class Lifter:
                         v.call['type'] = 'float'
                 stmts.append(f'{name} = ({ctype})({v.text});')
             floats[r] = Value(name, ctype)
+        vectors = dict(a[6])
+        for r in range(32):
+            values = [st[6].get(r) for st, _ in live]
+            if all(v is values[0] for v in values):
+                continue
+            vectors[r] = None
+            if r not in self.vector_live(joins_into):
+                continue
+            if any(v is None for v in values) and 2 <= r <= 13:       # the parameter on the paths that left it
+                save, self.vr[r] = self.vr[r], None
+                try:
+                    self.vreg(r)
+                except Fail:
+                    pass
+                self.vr[r] = save
+                values = [self.vargs.get(r) if v is None else v for v in values]
+            if any(v is None or getattr(v, 'element', None) is not None for v in values):
+                continue
+            name = f'v{len(self.vars)}'
+            self.vars.append(('vector float', name))
+            for (_, stmts), v in zip(live, values):
+                if v.call is not None:
+                    v.call['used'] = True
+                stmts.append(f'{name} = {v.text};')
+            vectors[r] = Value(name, 'vec')
+        self.vr = vectors
+        self.vfresh = set().union(*(st[7] for st, _ in live))
         ffresh = set().union(*(st[5] for st, _ in live))
         # A comparison every path made the same way still holds after the join
         # (GCC reuses a condition field across it).
@@ -1871,6 +2010,29 @@ class Lifter:
             self._flive[calls] = live
         return self._flive[calls].get(b, set())
 
+    def vector_live(self, b):
+        """AltiVec registers read before they are written from block b on."""
+        if getattr(self, '_vlive', None) is None:
+            uses, defs, nexts = {}, {}, {}
+            for x in self.leaders:
+                if x in self.data:
+                    continue
+                use, made = set(), set()
+                for w in self.words[x:self.block_end(x)]:
+                    reads, writes = vector_use(w)
+                    use |= reads - made
+                    made |= writes
+                uses[x], defs[x], nexts[x] = use, made, [y for y in self.edges(x) if y < len(self.words)]
+            live, changed = {x: set(uses[x]) for x in uses}, True
+            while changed:
+                changed = False
+                for x in reversed(sorted(live)):
+                    new = uses[x] | set().union(*(live.get(y, set()) for y in nexts[x])) - defs[x]
+                    if new != live[x]:
+                        live[x], changed = new, True
+            self._vlive = live
+        return self._vlive.get(b, set())
+
     def edges(self, b):
         """The blocks after block b, backward branches included."""
         last = self.block_end(b) - 1
@@ -1913,6 +2075,28 @@ class Lifter:
                 self.fpr[r] = None
             if self.fpr[r] is None:
                 self.fgone.add(r)
+        written = set()
+        for start, end in regions:
+            for w in self.words[start:end]:
+                written |= vector_use(w)[1]
+        for r in sorted(written):                              # vectors (fn_00f5ccd8)
+            at_top = r in self.vector_live(header)
+            v = self.vr[r]
+            if v is None and at_top and 2 <= r <= 13 and r not in self.vargs and not self.made_call:
+                v = self.vreg(r)                      # a parameter
+            if v is not None and getattr(v, 'element', None) is not None:
+                continue
+            if at_top and v is not None or r in self.vector_live(exit_):
+                name = f'v{len(self.vars)}'
+                self.vars.append(('vector float', name))
+                if v is not None and v.text != '/*unset*/':
+                    self.stmts.append(f'{name} = {v.text};')
+                    if v.call is not None:
+                        self.vreg(r)
+                out['v', r] = Value(name, 'vec')
+                self.vr[r] = out['v', r] if v is not None else None
+            else:
+                self.vr[r] = None
         return out
 
     def after_loop_floats(self, carried, regions):
@@ -1922,10 +2106,12 @@ class Lifter:
                     self.fpr[r] = carried.get(('f', r))
                     if self.fpr[r] is None:
                         self.fgone.add(r)
+                for r in vector_use(w)[1]:
+                    self.vr[r] = carried.get(('v', r))
 
     def now(self, k):
         """The current value of a register: r (GPR) or ('f', r)."""
-        return self.fpr[k[1]] if isinstance(k, tuple) else self.gpr[k]
+        return (self.vr if k[0] == 'v' else self.fpr)[k[1]] if isinstance(k, tuple) else self.gpr[k]
 
     def loop_ctype(self, ctype):
         """The C type of a loop variable. In a loop search_loops rewrote,
@@ -1959,12 +2145,12 @@ class Lifter:
                 var, text = todo[0]                   # a cycle: keep the old value in a copy
                 old = f'v{len(self.vars)}'
                 self.vars.append((self.declared(var), old))
-                out.append(f'{old} = ({self.declared(var)})({var.text});')
+                out.append(f'{old} = {var.text};' if var.ctype == 'vec' else f'{old} = ({self.declared(var)})({var.text});')
                 pat = re.compile(rf'\b{re.escape(var.text)}\b')
                 todo = [todo[0]] + [(v, pat.sub(old, t)) for v, t in todo[1:]]
                 k = 0
             var, text = todo.pop(k)
-            out.append(f'{var.text} = ({self.declared(var)})({text});')
+            out.append(f'{var.text} = {text};' if var.ctype == 'vec' else f'{var.text} = ({self.declared(var)})({text});')
         return out
 
     def compare_trips(self, header, latch, ivs):
@@ -2474,6 +2660,45 @@ class Lifter:
             self.noreturn.add(self.stmts[-1]['target'])   # the function ends in a call: it never returns (fn_00bc2cb4)
             self.ended = True
 
+    def vector_slot(self, vs, w, i):
+        """One word of a vector element's trip through the stack (vector_slots)."""
+        op, rt = w >> 26, (w >> 21) & 31
+        if vs[0] == 'store':
+            if op == 31 and (w >> 1) & 0x3FF == 199:
+                v = self.vreg(rt)
+                again = sum(k in self.vslots and self.vslots[k][0] == 'store' and x >> 26 == 31 and (x >> 1) & 0x3FF == 199
+                            and (x >> 21) & 31 == rt for k, x in enumerate(self.words[i + 1:i + 12], i + 1))
+                if again and 'vec_' in v.text:                 # two elements of one result: a variable (fn_005363a8)
+                    name = f'v{len(self.vars)}'
+                    self.vars.append(('vector float', name))
+                    self.stmts.append(f'{name} = {v.text};')
+                    v2 = Value(name, 'vec')
+                    for r in range(32):
+                        if self.vr[r] is v:
+                            self.vr[r] = v2
+                    v = v2
+                self.vslot[i] = v
+            else:
+                self.vslot[i] = self.freg(rt)
+            return True
+        if vs[0] == 'address':
+            self.set((w >> 16) & 31 if op in (30, 31) else rt, Value(str(s16(w & 0xFFFF)) if op == 14 and not (w >> 16) & 31 else '/*slot*/', 'int'))
+            return True
+        if vs[0] == 'ext' and vs[1] in self.vslot:
+            self.fpr[rt] = Value(f'vec_extract({self.vslot[vs[1]].text}, {vs[2]})', 'float')
+            self.ffresh.add(rt)
+            return True
+        if vs[0] == 'in' and vs[1] in self.vslot:
+            v = Value('/*vec from*/', 'vec')
+            v.element = self.vslot[vs[1]]
+            self.vset(rt, v)
+            return True
+        if vs[0] == 'insert' and getattr(self.vreg((w >> 11) & 31), 'element', None) is not None:
+            x = self.vreg((w >> 11) & 31).element.text
+            self.vset(rt, Value(f'vec_insert({x}, {self.vreg((w >> 16) & 31).text}, {vs[1]})', 'vec'))
+            return True
+        return False
+
     def step(self, w, i):
         self.cur = i
         if i in self.switch_index:                   # rlwinm rI,x,2: x is the switch value
@@ -2484,6 +2709,9 @@ class Lifter:
         op = w >> 26
         rt, ra, rb = (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31
         d = s16(w & 0xFFFF)
+        vs = self.vslots.get(i)
+        if vs is not None and self.vector_slot(vs, w, i):
+            return
         if op == 1:                                                  # alloca_frame's pseudo word
             name = f'v{len(self.vars)}'
             self.vars.append(('void*', name))
@@ -2793,7 +3021,7 @@ class Lifter:
                 base, d = base.flat[0], base.flat[1] + d
             if base.ctype == 'toc':
                 if CONSTANTS is not None and any(x >> 26 == 31 and (x >> 1) & 0x3FF == 519 and (x >> 11) & 31 == rt
-                                                 for x in self.words[self.cur + 1:self.cur + 24]):
+                                                 for x in self.words):
                     c = CONSTANTS(self.address, d + getattr(base, 'toc_off', 0), 'float')
                     if c is not None:                                 # a float constant on its way into a vector
                         v = Value('/*vec from*/', 'gaddr')
@@ -2871,7 +3099,10 @@ class Lifter:
             self.store(op, rt, self.reg(ra), d)
             return
         if op == 4:
-            self.vector_op(w)
+            if VEC_LIB:
+                self.vector_lib(w)
+            else:
+                self.vector_op(w)
             return
         if op == 31 and (w >> 1) & 0x3FF in (103, 359) and rt >= 20 and ra == 1                 and getattr(self.reg(rb), 'text', '') in self.vsaves:     # restoring a callee-saved register
             self.vr[rt] = None
@@ -2880,7 +3111,24 @@ class Lifter:
             self.vsaves.add(self.reg(rb).text)                       # saving a callee-saved register
             return
         if op == 31 and (w >> 1) & 0x3FF in (103, 359):                # lvx / lvxl
+            if VEC_LIB and ra == 0 and i in self.vconst:                # a constant in the original's data
+                v = Value(vmath.literal(self.vconst[i]), 'vec')
+                v.node = self.vconst[i]
+                self.vr[rt] = v
+                self.vfresh.add(rt)
+                return
             base, off = self.vector_address(ra, rb)
+            at = off + getattr(base, 'fbias', 0) if base.ctype == 'frame' else (getattr(base, 'redzone', None) or 0) + off \
+                if base.ctype == 'redzone' else 0
+            if at < 0 and at % 16 == 0 and self.slots.get(at, (None,))[0] in ('fbits', 'vin'):
+                # floats stored in the red zone and read as a vector (fn_00f5ccd8, fn_00d31904)
+                f = [self.slots.get(at + 4 * k, (None,)) for k in range(4)]
+                if all(x[0] is None for x in f[1:]):
+                    self.vset(rt, Value(f'hk_float({f[0][1].text})', 'vec'))
+                    return
+                if all(x[0] in ('fbits', 'vin') or x[0] == 'ibits' and x[1].text == '0' for x in f):
+                    self.vset(rt, Value('hk_set4(' + ', '.join('0.0f' if x[0] == 'ibits' else x[1].text for x in f) + ')', 'vec'))
+                    return
             self.vset(rt, self.field('vec', base, off))
             return
         if op == 31 and (w >> 1) & 0x3FF in (231, 487):                # stvx / stvxl
@@ -3558,11 +3806,30 @@ class Lifter:
         ptr = ('ptr', 'addr', 'gaddr')
         if (a.ctype == 'frame') != (b.ctype == 'frame'):
             f_, i_ = (a, b) if a.ctype == 'frame' else (b, a)
+            if re.fullmatch(r'\d+', i_.text):                         # li r0,112; add r10,r1,r0 (fn_00578534)
+                return self.local_address(int(i_.text) + getattr(f_, 'fbias', 0) - self.locals_base)
             return self.indexed_local(f_, i_, getattr(f_, 'fbias', 0))
         if a.ctype in ptr or b.ctype in ptr:
             p_, i_ = (a, b) if a.ctype in ptr else (b, a)
             return Value(f'(char*){paren(p_)} + (int)({i_.text})', 'addr', 1)
         return Value(f'(int)({a.text}) + (int)({b.text})', 'int', 1)
+
+    def split_args(self, first):
+        """The arguments of a call with one vector among integer ones, or
+        None. A vector goes in v2 but also takes an aligned pair of GPR
+        positions, so the integers after it start two registers further on:
+        f(p, vec, a) sets r3, v2 and r7 (fn_0031780c)."""
+        if 2 not in self.vfresh or 3 in self.vfresh or self.stackvals:
+            return None
+        fresh = {r for r in self.fresh if self.gpr[r] is not None and self.gpr[r].vt is None}
+        s = next((s for s in (5, 7) if s >= first and not {s, s + 1} & fresh and s + 2 in fresh), None)
+        if s is None or any(r not in fresh for r in range(first, s - 1)):
+            return None
+        before = [self.reg(r) for r in range(first, s) if r in fresh]
+        vector = self.vr[2]
+        after = self.gather_args(s + 2)
+        self.vfresh = set()
+        return before + [vector] + after
 
     def gather_args(self, first, nint=0, complete=False, nfloat=0, gap=2):
         """Argument values in parameter order, from GPR first (r3, or r4 after
@@ -3656,7 +3923,7 @@ class Lifter:
                 args.append(floats.pop(0))
             elif r in gfresh:
                 args.append(self.reg(r))
-            elif floats and not passed:
+            elif floats and not passed and not (regs is not None and r in regs and self.gpr[r] is not None):
                 args.append(floats.pop(0))
             elif self.gpr[r] is None and (r in self.args or self.made_call):
                 break       # clobbered or never set: the callee's apparent read is not a real argument
@@ -3792,7 +4059,7 @@ class Lifter:
                     raise Fail('stack arguments')
                 args.append(v)
         else:
-            args = self.gather_args(3, nargs, complete, nfargs)
+            args = self.split_args(3) or self.gather_args(3, nargs, complete, nfargs)
         if self.byval:
             args = self.forward_byval(args)
         k = 2
@@ -3955,7 +4222,8 @@ class Lifter:
             obj, slot = c.vt[1], c.vt[2]
             this = self.reg(3)
             r4 = self.gpr[4]
-            if this is not obj and this.text != obj.text and r4 is not None and (r4 is obj or r4.text == obj.text):
+            if this is not obj and this.text != obj.text and r4 is not None and (r4 is obj or r4.text == obj.text) \
+                    and getattr(this, 'local_off', None) is None:
                 raise Fail('this is not the object whose vtable was read')      # (a struct returned: sret)
             if this is not obj and this.text != obj.text:
                 # Not a method: a table of function pointers reached through
@@ -3965,7 +4233,7 @@ class Lifter:
                 info = {'used': False, 'type': 'int', 'target': None, 'args': args, 'temp': f't{len(self.calls)}',
                         'local': False, 'fptr': fp}
             else:
-                args = [this] + self.gather_args(4, 7 if self.stackvals else 0, gap=3)
+                args = [this] + (self.split_args(4) or self.gather_args(4, 7 if self.stackvals else 0, gap=3))
                 while not self.stackvals and len(args) > 1 and args[-1] is not None and len(args[-1].text) > 2 \
                         and args[-1].text in obj.text and args[-1].ctype in ('addr', 'gaddr', 'ptr'):
                     args.pop()       # the address the object was read from, left in a register
@@ -4674,6 +4942,35 @@ def mftb_blocks(words):
 NO_VPTR_GUESS = False
 SHARE = False             # a block several paths share is lifted once, with gotos to it (second try, _lift_any)
 GOTOS = False              # a jump out of a loop to a block other paths share becomes a goto
+VEC_LIB = 0               # helpers of wkc2_vmath.h for the inlined vector maths: 1 joins single uses, 2 keeps each variable
+VEC_SIMPLE = re.compile(r'\(vector float\)\(\(vector unsigned char\)\{[^{}]*\}\)|\w+|\((?:vector \w+(?: int| char)?)\)\{[^{}]*\}|\(vector float\)vec_splat_s32\(-?\d+\)')
+
+
+def vector_constants(address, words):
+    """{index: node} of the lvx that read a constant of the original through the TOC."""
+    held, out = {}, {}
+    if TOC_WORDS is None:
+        return out
+    for i, w in enumerate(words):
+        op, rt, ra, rb = w >> 26, (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31
+        if op == 31 and (w >> 1) & 0x3FF in (103, 359) and ra == 0 and rb in held:
+            data = TOC_WORDS(address, held[rb], 16, True)
+            if data and len(data) == 16:
+                h = data.hex()
+                out[i] = ('K', h[:8]) if h == h[:8] * 4 else ('M', h)
+            continue
+        if op == 18 and w & 1 or w == 0x4E800421:
+            for r in [0, *range(3, 13)]:
+                held.pop(r, None)
+            continue
+        use = register_use(w)
+        for r in (use[1], use[4]) if use else ():
+            held.pop(r, None)
+        if op == 32 and ra == 2:
+            held[rt] = s16(w & 0xFFFF)
+    return out
+
+
 VEC_LONG = 240            # a vector expression longer than this gets a variable (forms.relifts: 0, each does)
 _VTL = {}
 
@@ -5384,6 +5681,7 @@ def _lift_any(address, words, arity):
 
 NARROW_ADDR = re.compile(r'\((u8|u16)\)\((?=\(&[^()]*\)\)|\(&\([^()]*\)[^()]*\)\)|\(char\*\))')
 PPU = re.compile(r'\b(?:vsplat|__(?:fsqrts?|fsels?|l?w?sync|isync|eieio|lwbrx|stwbrx|dcbt|lwarx|ldarx|stwcx|stdcx))\(')   # needs wkc2_ppu.h
+VMATH = re.compile(r'\b(?:' + '|'.join(vmath.HELPERS) + r')\b')          # needs wkc2_vmath.h
 SCRATCH = re.compile(r'/\*(vec from|rot64|mulhd|red zone|frame|return address|thread pointer|condition register|thread-local high)\*/')
 
 
@@ -6596,7 +6894,11 @@ def _lift(address, words, arity):
         for name in set(re.findall(r'\(char\*\)(v\d+) \+ -?\d', code)):   # a counter, taken for a pointer
             if re.search(rf'^ +(?:int|u32) {name};', code, re.M) and re.search(rf'\b{name} = \((?:int|u32)\)\(-?\d+\);', code):
                 code = re.sub(rf'\(char\*\){name} \+ (?=-?\d)', f'{name} + ', code)
-        if PPU.search(code):
+        if VEC_LIB:
+            code = vmath.tidy_vectors(code, VEC_LIB == 1)
+        if VMATH.search(code):
+            r = (['#include "wkc2_vmath.h"'] + list(r[0]), code, r[2])
+        elif PPU.search(code):
             r = (['#include "wkc2_ppu.h"'] + list(r[0]), code, r[2])
         else:
             r = (r[0], code, r[2])
@@ -6612,6 +6914,114 @@ def _lift(address, words, arity):
         return None
 
 
+TOC_WORDS = None    # (function, TOC offset, size) -> bytes at the address the TOC slot holds; set by arity_finder
+
+
+def vector_slots(address, words):
+    """GCC moves one element between a vector and a float register through a
+    16-byte stack slot: stvewx + lfsx (vec_extract), stfs + lvewx (vec_splats,
+    or vec_insert with a vperm mask from the TOC). {word index: ('ext', store
+    index, element) | ('in', store index) | ('store',) | ('insert', element) |
+    ('address',)}; an ('address',) word only computes such a slot's address."""
+    if not any(w >> 26 == 31 and (w >> 1) & 0x3FF in (71, 199) for w in words):
+        return {}
+    reg = {1: ('sp', 0, None)}           # register -> (kind, value, defining word)
+    vec, stores, out = {}, {}, {}
+    plain, defs = set(), {}              # definers used by other instructions; definer -> its own source definer
+    for i, w in enumerate(words):
+        op, rt, ra, rb, xo = w >> 26, (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31, (w >> 1) & 0x3FF
+        d = s16(w & 0xFFFF)
+        at, used = None, []
+        if op == 31 and xo in (71, 199, 535, 663, 103, 231, 599):
+            a = reg.get(ra) if ra else ('c', 0, None)
+            b = reg.get(rb)
+            if a and b and {a[0], b[0]} == {'sp', 'c'}:
+                at, used = a[1] + b[1], [a[2], b[2]]
+        elif op in (48, 52) and reg.get(ra, ('',))[0] == 'sp':
+            at, used = reg[ra][1] + d, [reg[ra][2]]
+        hit = None
+        if at is not None:
+            if op == 31 and xo == 199 and at % 4 == 0:
+                stores[at] = (i, 'ext')
+                hit = ()
+            elif op == 52 or op == 31 and xo == 663:
+                stores[at] = (i, 'in')
+                hit = ()
+            elif (op == 48 or op == 31 and xo == 535) and stores.get(at, (0, ''))[1] == 'ext':
+                hit = ('ext', stores[at][0], at % 16 // 4)
+            elif op == 31 and xo == 71 and at % 16 == 0 and stores.get(at, (0, ''))[1] == 'in':
+                hit = ('in', stores[at][0])
+                vec[rt] = ('element', i)
+        if hit:
+            out[i] = hit
+            out[stores[at][0]] = ('store',)
+        if hit is not None:
+            defs[i] = [u for u in used if u is not None]
+        if op == 31 and xo == 103:                       # lvx: a permute mask?
+            m = reg.get(rb) if ra == 0 else None
+            vec[rt] = ('mask', m[1]) if m and m[0] == 'toc' else None
+        elif op == 4:
+            va, vb, vc = ra, rb, (w >> 6) & 31
+            if w & 0x3F == 43 and va != vb and (vec.get(vb) or ('',))[0] == 'element' and (vec.get(vc) or ('',))[0] == 'mask' \
+                    and TOC_WORDS is not None:
+                mask = TOC_WORDS(address, vec[vc][1], 16)
+                n = [k for k in range(4) if mask is not None and mask[4 * k:4 * k + 4] == bytes((16, 17, 18, 19))]
+                if len(n) == 1 and all(mask[k] == k for k in range(16) if k // 4 != n[0]):
+                    out[i] = ('insert', n[0])
+            vec.pop(rt, None)
+        elif op == 31 and xo not in (71, 103, 199, 231, 535, 663) and xo in (7, 39, 359, 519, 551, 775, 807):
+            vec.pop(rt, None)
+        # what the word does to the general registers
+        use = register_use(w)
+        if op == 18 and w & 1 or op == 19 and w & 1 or op == 16 and w & 1:
+            for r in (0, *range(3, 13)):
+                reg.pop(r, None)
+            for r in list(vec):
+                if r < 20:
+                    vec.pop(r)
+            continue
+        if use is None:
+            if hit is None:
+                plain.update(v[2] for r, v in reg.items() if r != 1)
+            continue
+        srcs, dst, _, _, extra = use
+        new = None
+        if op == 14 and ra == 0:
+            new = ('c', d, i)
+        elif op == 14 and ra in reg and reg[ra][0] in ('sp', 'c') and rt != 1:
+            new = (reg[ra][0], reg[ra][1] + d, i)
+            defs[i] = [reg[ra][2]] if reg[ra][2] is not None else []
+        elif op == 32 and ra == 2:
+            new = ('toc', d, i)
+        elif (op == 30 and w & 0xFFFF == 0x0020 or op == 31 and xo == 444 and rt == rb) and reg.get(rt, ('',))[0] in ('sp', 'c'):
+            new = (reg[rt][0], reg[rt][1], i)            # clrldi rA,rS,32 / mr
+            defs[i] = [reg[rt][2]] if reg[rt][2] is not None else []
+        if hit is None and new is None:
+            plain.update(reg[r][2] for r in srcs if r in reg and r != 1)
+        for r in (dst, extra):
+            if r is not None and r != 1:
+                reg.pop(r, None)
+        if new is not None:
+            reg[ra if op in (30, 31) else rt] = new
+    # definers reached only from slot accesses
+    bad = set(plain)
+    for i, src in defs.items():
+        if i not in out and words[i] >> 26 not in (14, 30) and not (words[i] >> 26 == 31 and (words[i] >> 1) & 0x3FF == 444):
+            bad.update(src)                              # a store or load that is no such slot
+    live = {s for i, src in defs.items() if i in out for s in src}
+    while True:
+        more = {s for i, src in defs.items() if i in bad for s in src} - bad
+        grown = {s for i, src in defs.items() if i in live for s in src} - live
+        if not more and not grown:
+            break
+        bad |= more
+        live |= grown
+    for i in live - bad:
+        out.setdefault(i, ('address',))
+    return out
+
+
+VECTOR_SLOTS = True
 CONSTANTS = None    # (function, TOC offset, 'float'/'double') -> C literal; set by arity_finder
 
 
@@ -6619,7 +7029,7 @@ def arity_finder(orig, functions):
     """arity(target) for Lifter: (integer, float) argument counts the callee
     reads. A TOC-switching linker stub (std r2,40(r1); addis/addi r2; b f)
     has the arity of the function it jumps to."""
-    global CONSTANTS
+    global CONSTANTS, TOC_WORDS
     opd = orig.read(*OPD)
     toc_of = {}
     for i in range(0, len(opd) - 7, 8):
@@ -6634,6 +7044,18 @@ def arity_finder(orig, functions):
             return None
         return f'{float(value)!r}f' if size == 4 else repr(float(value))
     CONSTANTS = constant
+
+    def toc_words(function, d, size, constant=False):
+        if function not in toc_of:
+            return None
+        try:
+            at = struct.unpack('>I', orig.read(toc_of[function] + d, 4))[0]
+            if constant and not 0x1100000 <= at < 0x1370000:
+                return None
+            return orig.read(at, size)
+        except Exception:
+            return None
+    TOC_WORDS = toc_words
     cache = {}
     rcache = {}
     global RETURNS

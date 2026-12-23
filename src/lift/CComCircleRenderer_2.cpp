@@ -13,7 +13,7 @@ struct unk_0068e848_a0 {
     char pad_0[4];
     u8 f_4;
 };
-void fn_0068e848(unk_0068e848_a0* a0) {
+void fn_0068e848(unk_0068e848_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int v0;
     void* v12;
     v12 = (void*)((&a0->f_4));
