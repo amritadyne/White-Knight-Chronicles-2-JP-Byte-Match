@@ -7965,7 +7965,7 @@ def file_text(header, callees, keep):
             body = 'wkc2_may_throw(); ' + body
         # local 'pure' (permute.pure_stubs): GCC then schedules the caller's
         # prologue as the original's (fn_0047092c).
-        attr = 'noinline,pure' if local == 'pure' else 'noinline'
+        attr = f'noinline,{local}' if local in ('pure', 'const') else 'noinline'
         text.append(f'static {rtype} __attribute__(({attr})) {callee_name(target, True)}({params}) {{ {body} }}')
     text.append('')
     for address, decls, code in keep:

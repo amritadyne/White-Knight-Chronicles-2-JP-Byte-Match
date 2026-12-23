@@ -1,0 +1,40 @@
+import glob,os,re
+S=os.environ['S']
+CL=['Bs','M1','M2','D','E','T','It','Bk','Arr','Z_','Rt','Em','Ptr','Own','Item','M','Q','V','W','Vc','S_','St','Z','P_','Bx','U','G1','G2','C_','E_']
+LANDED=set(open(S+'/m_now.txt').read().split())
+n=0; done=set(); SY=[]
+for p in sorted(glob.glob(S+'/dtok/*.cpp')):
+    s=open(p).read(); tags=re.findall(r'^// as (\S+) ([0-9a-f]{8}).*$',s,re.M)
+    tags=[t for t in dict.fromkeys(tags) if t[1] not in done]
+    tags=[t for t in tags if t[1] not in LANDED]
+    if not tags: continue
+    a=tags[0][1]; body=s[:s.index('// as')]
+    names=sorted(set(re.findall(r'\b(?:struct|class|union) (\w+)',body))-{'RefBase','Ref','Res','RefItem','RefArr','RefBlock'})
+    m={}
+    for x in names: m[x]=f'{x.rstrip("_")}_{a}'
+    for x in names:
+        if re.search(r'(?m)^(?:inline )?(?:__attribute__\(\(noinline\)\) )?'+x+'::~'+x,body) and not re.search(r'// as \S*\d'+x+'D[012]Ev',s): m[x]='stub_'+m[x]
+    def rn(t): return re.sub(r'(?<![\w"])('+'|'.join(map(re.escape,m))+r')(?!\w)',lambda k:m[k[1]],t) if m else t
+    body=rn(body)
+    def sym(t):
+        return re.sub(r'(?<=[NK\dRPv])(\d+)([A-Za-z_]\w*)',lambda k:k[0],t) if False else ''.join(t)
+    def fix(t):
+        out='';i=0
+        while i<len(t):
+            k=re.match(r'\d+',t[i:])
+            if k and not re.match(r'[012]Ev',t[i:]) and (i==0 or not t[i-1].isdigit()) :
+                L=int(k[0]); w=t[i+len(k[0]):i+len(k[0])+L]
+                if w in m: out+=f'{len(m[w])}{m[w]}'; i+=len(k[0])+L; continue
+                if len(w)==L and re.match(r'[A-Za-z_]',w): out+=k[0]+w; i+=len(k[0])+L; continue
+            out+=t[i]; i+=1
+        return out
+    # variables named like stubs of globals: per file unique
+    t=body.rstrip()+'\n'
+    nm={x[0] for x in tags}
+    for sy,ad in tags:
+        if sy.endswith('D2Ev') and sy[:-4]+'D1Ev' not in nm: sy=sy[:-4]+'D1Ev'
+        z=fix(sy); t+=f'// as {z} {ad}\n'; done.add(ad)
+        if not re.match(r'\.(fn_|stub_)',z): SY.append(f'{ad} {z}')
+    open(f'{S}/hand/dtor_{a}.cpp','w').write(t); n+=1
+print(n,len(done))
+open(S+'/hand_syms.txt','w').write('\n'.join(SY)+'\n')
