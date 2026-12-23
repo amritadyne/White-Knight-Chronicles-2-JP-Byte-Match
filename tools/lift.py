@@ -918,7 +918,7 @@ class Lifter:
         """A vector operation in VEC_LIB mode: with the operation remembered,
         so that a helper of wkc2_vmath.h can take the place of a group."""
         op = vmath.decode(w)
-        if op is None:
+        if op is None or op[0] == 'sld0' and op[1][0] == op[1][1] and not self.inserts((w >> 21) & 31):
             self.vector_op(w)
             return
         name, regs = op
@@ -952,6 +952,20 @@ class Lifter:
             self.stmts.append(f'{v.text} = {helper}({text});')
         self.vlib = True
         v.node = (found[0],) + tuple(args)
+
+    def inserts(self, vd):
+        """Is the vector now set in vd the first step of setting element 0,
+        rotated by 0, a new element shifted in, rotated by 12 (fn_00819838)?"""
+        for w in self.words[getattr(self, 'cur', -2) + 1:][:12] if hasattr(self, 'cur') else ():
+            if w >> 26 != 4:
+                if w >> 26 in (16, 18, 19):
+                    return False
+                continue
+            if w & 63 == 44 and (w >> 16) & 31 == vd and (w >> 11) & 31 != vd:
+                return (w >> 6) & 15 == 4
+            if (w >> 21) & 31 == vd or (w >> 16) & 31 == vd or (w >> 11) & 31 == vd:
+                return False
+        return False
 
     def vector_op(self, w):
         vd, va, vb, vc = (w >> 21) & 31, (w >> 16) & 31, (w >> 11) & 31, (w >> 6) & 31
@@ -1039,7 +1053,7 @@ class Lifter:
             return
         if x6 == 44:                                               # vsldoi vD,vA,vB,sh
             v = self.vreg(va)
-            if va == vb and vc & 15 == 0:                          # how GCC writes a register copy
+            if va == vb and vc & 15 == 0 and not self.inserts(vd):  # how GCC writes a register copy
                 self.vset(vd, v)
                 return
             if va == vb and 'vec_' in v.text:                      # used twice: once in a variable (fn_004105f8)
@@ -7945,7 +7959,8 @@ def file_text(header, callees, keep):
         if rtype == 'void':
             body = f'__asm__ volatile ("" : : {uses});' if types else '__asm__ volatile ("");'
         else:
-            body = (f'{rtype} r; __asm__ volatile ("" : "=r"(r){" : " + uses if types else ""}); return r;')
+            out = 'm' if rtype.startswith('bv_') else 'r'
+            body = (f'{rtype} r; __asm__ volatile ("" : "={out}"(r){" : " + uses if types else ""}); return r;')
         if guarded:                       # may throw: the guard's cleanup stays (see Lifter.render)
             body = 'wkc2_may_throw(); ' + body
         # local 'pure' (permute.pure_stubs): GCC then schedules the caller's

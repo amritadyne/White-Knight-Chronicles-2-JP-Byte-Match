@@ -12,7 +12,7 @@ A pattern is a list of definitions `name = operation(...)`, the last one the
 result; names defined nowhere are the arguments. sldN(x) with one operand
 is vec_sld(x, x, N)."""
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 COMMUTE = {'add', 'and', 'or', 'xor', 'max', 'min', 'cmpeq', 'cmpequw', 'adduwm', 'nor'}
 
@@ -119,6 +119,40 @@ PATTERNS = {
         t1 = nmsub(z, z2, nmsub(y, y2, K3f800000))
         t2 = nmsub(z2, w, madd(y, a, 0))
         r = sel(sel(t2, t0, Mffffffff000000000000000000000000), t1, M0000000000000000ffffffff00000000)'''),
+    'hk_quat_col0': ('q mx mz', '''a = add(q, q)
+        w = splat3(q)
+        y = perm(q, q, M0405060708090a0b000102030c0d0e0f)
+        z = perm(q, q, M08090a0b00010203040506070c0d0e0f)
+        y2 = perm(a, a, M0405060708090a0b000102030c0d0e0f)
+        z2 = perm(a, a, M08090a0b00010203040506070c0d0e0f)
+        t0 = madd(z, a, madd(y2, w, 0))
+        t1 = nmsub(z, z2, nmsub(y, y2, K3f800000))
+        t2 = nmsub(z2, w, madd(y, a, 0))
+        r = sel(sel(t0, t1, mx), t2, mz)'''),
+    'hk_quat_col1': ('q mx mz', '''a = add(q, q)
+        w = splat3(q)
+        y = perm(q, q, M0405060708090a0b000102030c0d0e0f)
+        z = perm(q, q, M08090a0b00010203040506070c0d0e0f)
+        y2 = perm(a, a, M0405060708090a0b000102030c0d0e0f)
+        z2 = perm(a, a, M08090a0b00010203040506070c0d0e0f)
+        t0 = madd(z, a, madd(y2, w, 0))
+        t1 = nmsub(z, z2, nmsub(y, y2, K3f800000))
+        t2 = nmsub(z2, w, madd(y, a, 0))
+        r = sel(sel(t1, t2, mx), t0, mz)'''),
+    'hk_quat_col2': ('q mx mz', '''a = add(q, q)
+        w = splat3(q)
+        y = perm(q, q, M0405060708090a0b000102030c0d0e0f)
+        z = perm(q, q, M08090a0b00010203040506070c0d0e0f)
+        y2 = perm(a, a, M0405060708090a0b000102030c0d0e0f)
+        z2 = perm(a, a, M08090a0b00010203040506070c0d0e0f)
+        t0 = madd(z, a, madd(y2, w, 0))
+        t1 = nmsub(z, z2, nmsub(y, y2, K3f800000))
+        t2 = nmsub(z2, w, madd(y, a, 0))
+        r = sel(sel(t2, t0, mx), t1, mz)'''),
+    'vm_set_x': ('v w', '''r = sld12(sld4(sld0(v), w))'''),
+    'vm_set_y': ('v w', '''r = sld8(sld4(sld4(v), w))'''),
+    'vm_set_z': ('v w', '''r = sld4(sld4(sld8(v), w))'''),
+    'vm_set_w': ('v w', '''r = sld4(sld12(v), w)'''),
     'hk_quat_rot': ('q d', '''w = splat3(q)
         k = madd(w, w, Kbf000000)
         r1 = madd(w, cross3(q, d), madd(splat0(hk_dot3(q, d)), q, madd(d, k, 0)))
@@ -164,8 +198,9 @@ def _parse(text):
 
 
 PARTS = {'sinf4_of': ('sincosf4', 0), 'cosf4_of': ('sincosf4', 1),
-         **{f'rot_{a}_{k + 1}': (f'mat3_rot_{a}', k) for a in 'xyz' for k in (0, 1)}, **{f'quat_col{k}': ('quat_mat3', k) for k in range(3)}}       # helpers with two results
-HELPERS = [n for n in PATTERNS if n not in PARTS] + sorted({h for h, _ in PARTS.values()}) + ['hk_elem', 'hk_splat', 'hk_float', 'hk_set4', 'vadd_to', 'vsub_to', 'vmul_to', 'hkBool', 'vm_mat4', 'vm_identity', 'vm_copy', 'hk_mat3', 'hk_mat4', 'hk_col', 'hk_mat_mul', 'hk_mat_inv_mul', 'hk_mat_set', 'hk_xform_mul', 'hk_xform_inv_mul']
+         **{f'rot_{a}_{k + 1}': (f'mat3_rot_{a}', k) for a in 'xyz' for k in (0, 1)}, **{f'quat_col{k}': ('quat_mat3', k) for k in range(3)},
+         **{f'hk_quat_col{k}': ('hk_quat_cols', k) for k in range(3)}}       # helpers with two results
+HELPERS = [n for n in PATTERNS if n not in PARTS] + sorted({h for h, _ in PARTS.values()}) + ['hk_elem', 'hk_splat', 'hk_float', 'hk_set4', 'vadd_to', 'vsub_to', 'vmul_to', 'hkBool', 'vm_mat4', 'vm_identity', 'vm_copy', 'hk_mat3', 'hk_mat4', 'hk_col', 'hk_mat_mul', 'hk_mat_inv_mul', 'hk_mat_set', 'hk_xform_mul', 'hk_xform_inv_mul', 'hk_quat_mat']
 
 BINARY = {10: 'add', 74: 'sub', 1220: 'xor', 1156: 'or', 1028: 'and', 1092: 'andc', 1034: 'max', 1098: 'min', 140: 'mrgh',
           396: 'mrgl', 198: 'cmpeq', 454: 'cmpge', 710: 'cmpgt', 1284: 'nor', 388: 'slw', 644: 'srw', 900: 'sraw',
@@ -959,6 +994,90 @@ def rotation_products(text):
     return text
 
 
+def unused(text):
+    """Without the variables that are set and never read."""
+    while True:
+        count = Counter(re.findall(r'\bv\d+\b', re.sub(r'(?m)^ +vector float v\d+;\n', '', text)))
+        gone = [n for n in re.findall(r'(?m)^ +(v\d+) = [^;]*;$', text) if count[n] == 1]
+        if not gone:
+            return re.sub(r'(?m)^ +vector float (v\d+);\n', lambda m: m.group() if count[m.group(1)] else '', text)
+        text = re.sub(r'(?m)^ +(?:%s) = [^;]*;\n' % '|'.join(gone), '', text)
+
+
+def quaternion_matrices(text):
+    """hk_quat_cols and the stores of the three columns as hk_quat_mat, which
+    writes the matrix itself (fn_00c8945c, fn_00c8963c)."""
+    lines, k = text.split('\n'), 0
+    while k < len(lines):
+        m = re.match(r'( +)hk_quat_cols\(', lines[k])
+        end, args = _args(lines[k], m.end() - 1) if m else (None, ())
+        k += 1
+        if end is None or len(args) != 6:
+            continue
+        cols = [a.lstrip('&') for a in args[3:]]
+        names = {c: i for i, c in enumerate(cols)}             # and the variables they are copied to
+        for x in lines[k:]:
+            c = re.fullmatch(r' +(v\d+) = (v\d+);', x)
+            if c and c.group(2) in cols:
+                names[c.group(1)] = cols.index(c.group(2))
+        to, drop = {}, set()
+        for j in range(k, len(lines)):
+            s = re.fullmatch(r' +(\S.*?) = (v\d+);', lines[j])
+            if s and s.group(2) in names:
+                if re.fullmatch(r'v\d+', s.group(1)):
+                    drop.add(j)
+                elif _place(s.group(1)) and names[s.group(2)] not in to:
+                    to[names[s.group(2)]] = _place(s.group(1))
+                    drop.add(j)
+                    last = j
+        if len(to) != 3 or any(to[i] != (to[0][0], to[0][1] + 16 * i) for i in range(3)):
+            continue
+        q, value = args[0], None
+        for x in lines[:k]:
+            s = re.fullmatch(r' +(v\d+) = (.*);', x)
+            if s and s.group(1) == q and _place(s.group(2)):
+                value = s.group(2)
+        q = f'*(const hk_col*)&{value or q}' if value or re.fullmatch(r'v\d+', q) or _place(q) else None
+        if q is None:
+            continue
+        lines[last] = f'{m.group(1)}hk_quat_mat(&{_matrix(to[0], "hk_mat3")}, {q}, {args[1]}, {args[2]});'
+        for j, x in enumerate(lines):                          # the third step of each column, computed before the helper was found
+            s = re.match(r' +(v\d+) = vec_sel\(', x)
+            if s and s.group(1) in names:
+                drop.add(j)
+        new = [x for j, x in enumerate(lines) if j not in drop - {last} and j != k - 1]
+        at = {n: _vector((to[0][0], to[0][1] + 16 * i)) for n, i in names.items()}
+        lines = [x if re.match(r' +vector float ', x) else re.sub(r'\bv\d+\b', lambda v: at.get(v.group(), v.group()), x) for x in new]
+        k = 0
+    r = '\n'.join(lines)
+    return unused(r) if r != text else r
+
+
+def frame_vectors(text, backwards=False):
+    """The vectors of the frame record l as locals of their own
+    (fn_00c8963c, fn_00c89710)."""
+    m = re.search(r'^struct (unk_\w+_l) \{\n((?:    .*;\n)+)\};\n', text, re.M)
+    d = re.search(r'^    unk_\w+_l l;\n', text, re.M)
+    if not m or not d:
+        return text
+    fields = [f for f in m.group(2).split('\n') if f and ' pad_' not in f]
+    names = [f.split()[1][:-1] for f in fields if re.fullmatch(r'    vec f_[0-9a-f]+;', f)]
+    if len(names) != len(fields):
+        return text
+    head, body = text[:d.start()], text[d.end():]
+    body = body.replace('(&l)->', 'l.').replace('((&l))', f'(&l.{names[0]})').replace('(char*)(&l)', f'(char*)(&l.{names[0]})')
+    if f'l.{names[0]}' in body and names[0] != 'f_0' and '(&l)' in d.string[d.end():]:
+        return text
+    used = [n for n in names if re.search(rf'\bl\.{n}\b', body)]
+    body = re.sub(r'&l\.(f_[0-9a-f]+)\b', r'&\1_', body)
+    body = re.sub(r'\*\((?:const )?hk_col\*\)&(f_[0-9a-f]+_)\b', r'\1', body)
+    body = re.sub(r'\bl\.(f_[0-9a-f]+)\b', r'\1_.v', body)
+    if re.search(r'\bl\b', body) or not used:
+        return text
+    order = used[::-1] if backwards else used
+    return head.replace(m.group(), '').replace(f'struct {m.group(1)};\n', '') + ''.join(f'    hk_col {n}_;\n' for n in order) + body
+
+
 def _vector(place):
     """The vector member at a place."""
     if place[0] == 'l.':
@@ -1265,7 +1384,7 @@ def shapes(text):
             out.append((name + '+=', r))
     from permute import struct_return
     for name, x in list(out):
-        r = copies(products(rotation_products(x)))
+        r = copies(products(quaternion_matrices(rotation_products(x))))
         if r != x:
             out.append(('m' if name == 'lib' else name + 'm', r))
     for name, x in list(out):

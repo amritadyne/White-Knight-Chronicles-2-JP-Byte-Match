@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**33,419 of 51,929 functions match** (18.41% of the code, 1,397 units
+**33,578 of 51,929 functions match** (18.64% of the code, 1,401 units
 complete), 2026-12-23. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -81,8 +81,8 @@ Grep the history for an address before you start on it.
 - `member_arrays_at`: 326 have the shape, 13 matched. Close: fn_0068b4c4, fn_003fa8b8.
 - **Inlined vector maths** (1,400 functions, Sony vectormath and Havok): solve
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in
-  `tools/vmath.py`; the lifter then uses it everywhere. Next: quaternion to
-  matrix (00c8945c, about 40 functions), `sincosf4` rotations (00558ee8).
+  `tools/vmath.py`; the lifter then uses it everywhere. Next: node matrices
+  in larger functions (0018fb7c, 004d105c), a transform's inverse (00b65280).
 - Byte arrays at a large offset (deltas group 7, 48 functions, fn_00570e24): the original splits 3168 into 3152 + 16; ours gives `lbzx`. Put the array in
   a nested struct at another offset than a multiple of 16 (`byte_tables_wide.cpp`).
 - **Large functions, written instead of lifted** (`src/game/script_*.cpp`: the

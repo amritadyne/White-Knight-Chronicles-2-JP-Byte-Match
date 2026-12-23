@@ -11,7 +11,9 @@ Env: WKC2_JOBS; WKC2_BEAM_WIDTH (3); WKC2_BEAM_DEPTH (10);
 WKC2_BEAM_CAP (12 variants per form and version); WKC2_BEAM_HOURS (no limit);
 WKC2_BEAM_FAR (give up on functions whose lifted code is further than this
 fraction of their length from the original after the first round, 0.5);
-WKC2_BEAM_FRESH=1 (forget what earlier runs finished).
+WKC2_BEAM_FRESH=1 (forget what earlier runs finished);
+WKC2_BEAM_START (begin only from the versions of forms.relifts whose name
+matches this regular expression, such as value_returns).
 
 Matches go to src/perm/ at once, so it counts as a pipeline while it runs
 unless WKC2_BEAM_INSTALL=0 (then OUT's pickle keeps them; install with
@@ -58,7 +60,7 @@ FORM_SECONDS = 5
 # WKC2_BEAM_FAST=1: only the forms most matches needed (a count over 869
 # matches: these cover about nine in ten), a third of the compiles.
 FAST = os.environ.get('WKC2_BEAM_FAST') == '1'
-FAST_FORMS = '''voided addr_arrays narrow_params args1 sorted_kinds common_temps typed_vars tail_flips
+FAST_FORMS = '''voided pointer_results value_returns piece_copies argument_cursors addr_arrays narrow_params args1 sorted_kinds common_temps typed_vars tail_flips
     field_member_locals member_types store_swaps field_members member_arrays fewer_args null_tests record_walks
     pointer_fields pure_stubs sorted_stores sub_temps uint_params const_members float_zeros same_structs bool_fields
     bool_stores goto_returns bool_tests member_bases global_arrays struct_return default_assigns offset_fields
@@ -72,6 +74,7 @@ POLISH = int(os.environ.get('WKC2_BEAM_POLISH') or 45)   # a best score this low
 GROUP = int(os.environ.get("WKC2_BEAM_GROUP") or 48)                      # functions searched side by side
 OWN_FORMS = F.FORMS + (FH.FORMS if FH else [])
 ONLY = [n for n in os.environ.get('WKC2_BEAM_FORMS', '').split(',') if n]
+START = os.environ.get('WKC2_BEAM_START')                # only starting versions whose form matches (value_returns)
 _W = {}
 
 # permute.py's single forms; how each is called is read from its parameter
@@ -249,6 +252,8 @@ def _lifted(address):
                 versions.append((name, *v))
     except Exception:
         pass
+    if START:
+        versions = [v for v in versions if re.match(START, v[0])]
     return address, versions
 
 

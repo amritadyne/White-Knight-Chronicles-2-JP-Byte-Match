@@ -56,11 +56,67 @@ Add a finished session's notes at the top of "Sessions".
     inline one whose result is changed after (0018e2fc, 009968e0).
   - `tools/try.py` compiled Havok units without their flags, so its diffs showed
     differences that were not there; it now takes them from config/flags.txt.
+  - **Later the same day, by hand:** Havok's quaternion to matrix (`hk_quat_mat`,
+    00c8945c, 00c8963c, 00c89710; masks 2 and 8 passed as vectors, results
+    stored through reference setters); vectors of the frame record as locals
+    of their own instead of members of one struct (`vmath.frame_vectors`,
+    00c8963c); a node's matrix from its rotation, position and scale
+    (`vm_scaled(vm_xform(vm_mat3(q), t), s)`, 00b15848), `vm_transposed`
+    returned by value (00c7e11c, 000bb134); element setters `vm_set_x/y/z/w`
+    (00819838, 00530d54); a float table reached at a byte offset (00410238 and
+    3 copies); float arguments the callee never reads dropped (0059e11c,
+    00f05b44); found, else made, else failed (`e = find(); if (!e) e = make();
+    if (!e) return 0;`, 0001f63c: the lifter writes the tail twice).
+  - **Structs returned by value** (`forms.value_returns`): the lifter shows a
+    call that fills a frame record through its first argument. 1,309 unmatched
+    functions up to 1,000 bytes have one. Calls returning vectors: 000bcd60,
+    00530d54, 00f5ccd8 (a plain struct, no constructors); 00046f70. The 12-byte
+    handle that fn_0002b48c returns (976 calls in them) goes on by value to
+    fn_0002b9a0 / fn_0002baf8. `WKC2_BEAM_START=value_returns` starts the beam
+    from these versions only (they often score worse at first).
+  - **Tables searched by key**: 70 unmatched functions check a table (flag,
+    list, count, resource through fn_0037a360) and find one record by binary
+    search. 65 of them come from one generator that reads the offsets, the
+    record size and the halving from the original (`src/game/tables_*.cpp`).
+    What decided it: the flag is a `bool`, `hi = --m; else lo = ++m`, `m`
+    declared before the loop, or `m = lo + (hi - lo + 1) / 2` in the units
+    that halve with a division. 004480c4, 004a6938, 00490ed0, 0044a004 and
+    0044a13c differ from it.
+  - **Tables sorted before they are searched**: a two-way bubble sort of
+    16-byte records (00473158 and 4 copies): `u8 sw; do { ... } while (sw)`,
+    two pointers `p = q; q++` counted by an index, the swap by
+    `__builtin_memcpy` (a struct assignment lets GCC keep the table's global
+    in a register). The 92-byte version (00462968, 5 copies) misses by the
+    operand order of `j >= lo` and `lo * 92 + list`:
+    `docs/research/fern_wip/vmath3/near_00462968.cpp`.
+  - **Families solved by hand** (one source, copies by clone.py): script
+    arguments read through a cursor `f(v++)` (`forms.argument_cursors`:
+    004f11a4, 003396dc, 00437734), the script argument class (002832c4), a
+    list linked by 16-bit indexes whose accessor returns the address as an
+    integer (0031ac30), a 64-bit loop index that keeps its multiplication
+    (00595550), `switch ((u8)f())` (0003aee0, 0003b008), 00316bf4, 00230978,
+    001c9d78, 00710670, 00797db0, 0005f920, 009a1038 (an enum passed as
+    a `u8`), 00197bb0.
+  - **A callee that returns a pointer** (`forms.pointer_results`): declared
+    so, its null test is predicted false and the failure path moves out of
+    line; a cast in the test does nothing. fn_0037a3c4 and fn_0037a39c do
+    (0047c728, 00452024: a member that is a pointer matters the same way).
+    10 more functions at once, 003d7e18 among them (given up before).
+  - A swap that goes through the stack means the record holds an array: GCC
+    then doesn't split the temporary into registers.
+  - `forms.piece_copies`: `__builtin_memcpy`/`memset` of a small struct, seen
+    as members copied with the last piece second (003f5cdc, 00595de4 and 16
+    more).
   - Not solved: 00e609b4 (a constraint's two frames, two `hk_mat_inv_mul`: 113
     as lifted, the class version 1,322), 00e896cc (order of two constants: 16),
-    00c8945c (Havok quaternion to matrix, masks read from a table of 16: 223), 00c8e314 (isOk, two blocks in the wrong order: 75), 0040ffe8
+    00b65280 (a transform's inverse: 73, one constant loaded too early),
+    00feb738 (block order, 86), 00043114 (167), 0004df8c and 00936f8c (a float
+    member of a returned struct read through a register: `addi r9,r1,112; lfs
+    f1,12(r9)`), 0021d074, 0053d610, 00288918 (a value read with vec_extract
+    lands in v0), 00c8e314 (isOk, two blocks in the wrong order: 75), 0040ffe8
     and 3 copies (a vector parameter's stores to its home are kept).
     References instead of pointer parameters change nothing in scalar code.
+    Results as `bool` in inline helpers: 0 exact of 80 shapes.
 - **Warden (PC, 2026-12-23):** `beam.py` now runs on Windows (no SIGALRM there:
   a runaway form ends its worker and `_gather` drops the task). Random sample of
   the unmatched functions with the forms of c6b48d6c, matched of searched:

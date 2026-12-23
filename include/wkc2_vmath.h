@@ -318,6 +318,40 @@ struct vm_mat4 {
     inline const vm_vec4 operator*(vm_vec4 b) const { return vm_vec4(mat4_vec(c0.m, c1.m, c2.m, c3.m, b.m)); }
     inline const vm_mat4 operator*(const vm_mat4& b) const { return vm_mat4(*this * b.c0, *this * b.c1, *this * b.c2, *this * b.c3); }
 };
+/* One element of a vector set: rotated to the end, the new one shifted in,
+   rotated back (fn_00819838, fn_00410238). */
+static inline vf4 vm_set_x(vf4 v, vf4 x) { vf4 t = vec_sld(v, v, 0); t = vec_sld(t, x, 4); return vec_sld(t, t, 12); }
+static inline vf4 vm_set_y(vf4 v, vf4 x) { vf4 t = vec_sld(v, v, 4); t = vec_sld(t, x, 4); return vec_sld(t, t, 8); }
+static inline vf4 vm_set_z(vf4 v, vf4 x) { vf4 t = vec_sld(v, v, 8); t = vec_sld(t, x, 4); return vec_sld(t, t, 4); }
+/* Three elements and a fourth. */
+static inline vf4 vm_set_w(vf4 v, vf4 x) { return vec_sld(vec_sld(v, v, 12), x, 4); }
+struct vm_vec3 {
+    vf4 m;
+    inline vm_vec3() {}
+    inline vm_vec3(vf4 v) : m(v) {}
+};
+/* The matrix of a quaternion, and with a translation (fn_00b15848). */
+struct vm_mat3 {
+    vm_vec3 c0, c1, c2;
+    inline vm_mat3() {}
+    inline vm_mat3(vf4 q) { quat_mat3(q, &c0.m, &c1.m, &c2.m); }
+    inline vm_mat3(const vm_mat3& o) { c0 = o.c0; c1 = o.c1; c2 = o.c2; }
+};
+static inline vm_mat4 vm_xform(const vm_mat3& r, vm_vec3 t) {
+    return vm_mat4(vm_vec4(vm_set_w(r.c0.m, VF4(0.0f))), vm_vec4(vm_set_w(r.c1.m, VF4(0.0f))), vm_vec4(vm_set_w(r.c2.m, VF4(0.0f))),
+                   vm_vec4(vm_set_w(t.m, vsplat(1.0f))));
+}
+static inline vm_vec4 vm_mulf(vm_vec4 a, vf4 s) { return vm_vec4(vec_madd(a.m, s, VF4(0.0f))); }
+static inline vm_mat4 vm_scaled(const vm_mat4& m, vm_vec3 s) {
+    return vm_mat4(vm_mulf(m.c0, vec_splat(s.m, 0)), vm_mulf(m.c1, vec_splat(s.m, 1)), vm_mulf(m.c2, vec_splat(s.m, 2)), m.c3);
+}
+static inline vm_mat4 vm_transposed(const vm_mat4& m) {
+    vf4 a = vec_mergeh(m.c0.m, m.c2.m);
+    vf4 b = vec_mergeh(m.c1.m, m.c3.m);
+    vf4 c = vec_mergel(m.c0.m, m.c2.m);
+    vf4 d = vec_mergel(m.c1.m, m.c3.m);
+    return vm_mat4(vm_vec4(vec_mergeh(a, b)), vm_vec4(vec_mergel(a, b)), vm_vec4(vec_mergeh(c, d)), vm_vec4(vec_mergel(c, d)));
+}
 static inline const vm_mat4 vm_identity() {
     return vm_mat4(vm_vec4((vf4){1.0f, 0.0f, 0.0f, 0.0f}), vm_vec4((vf4){0.0f, 1.0f, 0.0f, 0.0f}),
                    vm_vec4((vf4){0.0f, 0.0f, 1.0f, 0.0f}), vm_vec4((vf4){0.0f, 0.0f, 0.0f, 1.0f}));
@@ -418,6 +452,44 @@ static inline void hk_mat_set(hk_mat3* o, const hk_mat3& a) {
     (&o->c0)[0].v = (&a.c0)[0].v;
     (&o->c0)[1].v = (&a.c0)[1].v;
     (&o->c0)[2].v = (&a.c0)[2].v;
+}
+/* Havok's matrix of a quaternion (fn_00c8945c). mx and mz are the masks of
+   the first and third element, from the table of masks. */
+static inline void hk_set_to(hk_col& o, const vf4& v) { o.v = v; }
+static inline void hk_quat_mat(hk_mat3* o, const hk_col& q, vf4 mx_, vf4 mz_) {
+    vf4 q2 = vec_add(q.v, q.v);
+    vf4 w = vec_splat(q.v, 3);
+    vf4 y = vec_perm(q.v, q.v, VM_YZXW);
+    vf4 z = vec_perm(q.v, q.v, VM_ZXYW);
+    vf4 y2 = vec_perm(q2, q2, VM_YZXW);
+    vf4 z2 = vec_perm(q2, q2, VM_ZXYW);
+    vf4 one = VF4(1.0f);
+    vf4 t0 = vec_madd(y2, w, VF4(0.0f));
+    vf4 t2 = vec_madd(y, q2, VF4(0.0f));
+    vf4 t1 = vec_nmsub(y, y2, one);
+    t1 = vec_nmsub(z, z2, t1);
+    t0 = vec_madd(z, q2, t0);
+    t2 = vec_nmsub(z2, w, t2);
+    vu4 mz = (vu4)mz_;
+    vu4 mx = (vu4)mx_;
+    vf4 r2 = vec_sel(t2, t0, mx);
+    vf4 r0 = vec_sel(t0, t1, mx);
+    vf4 r1 = vec_sel(t1, t2, mx);
+    vf4 s2 = vec_sel(r2, t1, mz);
+    vf4 s0 = vec_sel(r0, t2, mz);
+    vf4 s1 = vec_sel(r1, t0, mz);
+    hk_set_to((&o->c0)[0], s0);
+    hk_set_to((&o->c0)[1], s1);
+    hk_set_to((&o->c0)[2], s2);
+}
+static inline void hk_quat_cols(vf4 q, vf4 mx, vf4 mz, vf4* c0, vf4* c1, vf4* c2) {
+    hk_mat3 m;
+    hk_col p;
+    p.v = q;
+    hk_quat_mat(&m, p, mx, mz);
+    *c0 = m.c0.v;
+    *c1 = m.c1.v;
+    *c2 = m.c2.v;
 }
 static inline void hk_add_to(hk_col* o, const hk_col& x) { o->v = vec_add(o->v, x.v); }
 /* A transform's product rotates the translation with the other columns (fn_00c89860). */
