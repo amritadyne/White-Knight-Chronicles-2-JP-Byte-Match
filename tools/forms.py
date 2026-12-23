@@ -1818,6 +1818,11 @@ def library_shapes(r):
         both = vmath.typed_members(cut.join(list(decls) + [code])).split(cut)
         if both[-1] != code:
             shapes.append((name + 'M', both[-1], both[:-1]))
+    for name, code, decls in list(shapes):
+        for k, back in (('L', False), ('Lr', True)):
+            both = vmath.frame_vectors(cut.join(list(decls) + [code]), back).split(cut)
+            if both[-1] != code and all(c != both[-1] for _, c, _ in shapes[-2:]):
+                shapes.append((name + k, both[-1], both[:-1]))
     return [(n, c, ['#include "wkc2_vmath.h"'] + list(d) if vmath.CALL.search(c + ' '.join(d)) and not any('wkc2_vmath.h' in x for x in d) else list(d))
             for n, c, d in shapes]
 
