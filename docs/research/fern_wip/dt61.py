@@ -1,0 +1,11 @@
+from dt52 import *
+if __name__=='__main__':
+  X=X0%12
+  XH='struct X { int a, b, c; X() __asm__("fn_00556538"); ~X() __asm__("fn_00556554"); };\n'
+  for lp in ('for (int i = 0; i != n; i++) { @ }','for (int i = 0; i < n; i++) { @ }','int i = 0; while (i != n) { @ i++; }'):
+   for c in ('if (fn_0055b318(&x) && C1) { @ }','if (!fn_0055b318(&x)) continue; if (C1) { @ }','if (fn_0055b318(&x)) { if (C1) { @ } }'):
+    if 'while' in lp and 'continue' in c: continue
+    D('00552d90',R+X+B3+loc('void*','0054bb50','')+'extern "C" { int fn_005648c8(void*, u32*); u8 fn_00560e48(void*, X*, u32); u8 fn_005592c8(X*); void fn_00558bf0(X*, int); int fn_00559934(X*); }\nstruct Ms { int a; u16 b; u16 b2; u8 c; int d[2]; u32 e; char w[32]; };\nstruct Rs { u32 a, b; };\nextern "C" Rs fn_00562b3c(void*, Ms*, int);\nextern "C" void fn_00552d90() { void* t = stub_0054bb50(); u32 a[40]; int n = fn_005648c8(t, a); '+lp.replace('@','X x; fn_00560e48(t, &x, a[i]); '+c.replace('C1','!fn_005592c8(&x)').replace('@','fn_00558bf0(&x, 0); Ms m; m.b = 2; m.e = (u16)fn_00559934(&x); fn_00562b3c(t, &m, 1);'))+' }\n','.fn_00552d90')
+    D('0056bc14',R+XH+B3+'extern "C" { void fn_0056e63c(void*); int fn_00559934(X*); void fn_0056ed9c(void*, u16); }\n'+loc('int','005648c8','void*, u32*')+loc('u8','00560e48','void*, X*, u32')+loc('s8','005636e8','void*, u16, u32')+'struct T { void* p; int a, b; void* q; };\nextern "C" void fn_0056bc14(T* t) { u32 a[40]; fn_0056e63c(t->q); int n = stub_005648c8(t->p, a); '+lp.replace('@','X x; stub_00560e48(t->p, &x, a[i]); '+c.replace('C1','stub_005636e8((void*)x.a, fn_00559934(&x), 0x4DBD6F9C)').replace('@','fn_0056ed9c(t->q, fn_00559934(&x));'))+' }\n','.fn_0056bc14')
+  L='extern "C" { void* fn_00096b70(); void fn_00bc3a20(void*); void fn_00bc3c70(void*, u32); void fn_00bc3a10(u32); void fn_00bc3a40(void*); }\nstruct Vd { virtual ~Vd(); };\nstruct Wk { int a, b; void* c; };\n'
+  D('000ac2e0',R+RT+'struct Em : Rt {};\n'+L+'struct D : Em { int a; Vd* q; int c, d, n; int e[3]; Wk* w; int g[3]; Vd* v[8]; virtual ~D(); };\nD::~D() { delete q; if (w->c) { fn_00bc3a20(fn_00096b70()); fn_00bc3c70(fn_00096b70(), (u32)w); fn_00bc3a10((u32)w); fn_00bc3a40(fn_00096b70()); } q = 0; for (int i = 0; i < n; i++) if (v[i]) { delete v[i]; v[i] = 0; } n = 0; }\n',D1)
