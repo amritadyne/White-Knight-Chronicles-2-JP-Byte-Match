@@ -1,11 +1,21 @@
-import pickle,re,glob,sys
-S='/tmp/claude-0/s/551377546439/scratchpad/'
-m={int(l[:8],16) for l in open('/home/user/land/build/check.log') if re.search(r'\bMATCH\b',l)}
-D={}
-for f in glob.glob(S+'near*.pkl')+glob.glob(S+'cp*.pkl')+glob.glob(S+'ct*.pkl')+glob.glob(S+'cu*.pkl')+glob.glob(S+'t10*.pkl')+glob.glob('build/beam/*.pkl')+['build/beam/'+x for x in ()]:
-    try: d=pickle.load(open(f,'rb'))
-    except Exception: continue
-    if isinstance(d,dict):
-        for a,x in d.items():
-            if isinstance(a,int) and a not in m and isinstance(x,tuple) and len(x)>=3 and isinstance(x[-2],str) and 'fn_%08x('%a in x[-2]: D[a]=tuple(x[-3:])
-pickle.dump(D,open(sys.argv[1],'wb')); print(len(D))
+# collects the source variants of every family script, one process per module
+import subprocess,os,pickle,sys,glob,re
+S=os.environ['S']
+if len(sys.argv)>1:
+    m=__import__(sys.argv[1]); 
+    pickle.dump(dict(getattr(m,'F',{})),open(f'{S}/coll/{sys.argv[1]}.pkl','wb')); sys.exit()
+os.makedirs(S+'/coll',exist_ok=True)
+from concurrent.futures import ThreadPoolExecutor
+ms=[os.path.basename(p)[:-3] for p in glob.glob(S+'/[f-m][0-9]*.py')]
+ms=[m for m in ms if '__main__' in open(f'{S}/{m}.py').read() and m not in ('l1','l3','l7','l8','l9')]
+def r(m): 
+    try: return m,subprocess.run([sys.executable,S+'/coll.py',m],capture_output=True,text=True,timeout=60).returncode
+    except Exception as e: return m,str(e)[:50]
+print([x for x in ThreadPoolExecutor(3).map(r,ms) if x[1]])
+have={os.path.basename(p)[:8] for p in glob.glob(S+'/hkok/*.cpp')}
+A={}
+for p in glob.glob(S+'/coll/*.pkl'):
+    for k,v in pickle.load(open(p,'rb')).items():
+        if k in have or not v or not isinstance(v[0],tuple): continue
+        A.setdefault(k,[]).extend((os.path.basename(p)[:-4]+l,s) for l,s in v if isinstance(s,str))
+print({k:len(v) for k,v in A.items()}); pickle.dump(A,open(S+'/coll/all.pk','wb'))

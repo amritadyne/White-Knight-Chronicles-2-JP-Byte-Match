@@ -1,46 +1,16 @@
-import re,itertools,json
-W=lambda n,t:open(f'build/try/yr/00bf5754_{n}.cpp','w').write(t)
-s=open('build/try/yq/00bf5754_57.cpp').read()
-def rep(s,a,b):
-    assert a in s,a
-    return s.replace(a,b)
-G='''        u16 old = size;
-        if (n < used.count) n = used.count;
-'''
-C='s->grow(s->size + 1)'
-g=[(T,b,c) for T in ('int','u32') for b,c in (
- (G,C),('        u16 old = size;\n        if (used.count > n) n = used.count;\n',C),
- ('        u16 old = size;\n        u32 m = used.count;\n        if (m > n) n = m;\n',C),
- ('        u16 old = size;\n        n = old + 1;\n        if (n < used.count) n = used.count;\n',C),
- ('        u32 old = size;\n        n = old + 1;\n        if (n < used.count) n = used.count;\n',C),
- ('        int old = size;\n        n = old + 1;\n        if (n < used.count) n = used.count;\n',C),
- ('        u16 old = size;\n        n = n > used.count ? n : used.count;\n',C),
- ('        u32 old = size;\n        n = n >= used.count ? n : used.count;\n',C),
- ('        u16 old = size;\n        u32 m = n; if (m < used.count) m = used.count; n = m;\n',C),
- ('        u32 old = size;\n        n = big<u32>(old + 1, used.count);\n',C),
- ('        u32 old = size;\n        n = big2<u32>(old + 1, used.count);\n',C),
- ('        u16 old = size;\n        n = big2<int>(old + 1, used.count);\n',C),
-)]
-T0='template <class T> static inline T big(T a, T b) { return a < b ? b : a; }\ntemplate <class T> static inline const T& big2(const T& a, const T& b) { return a < b ? b : a; }\nstruct cache {'
-for n,(T,b,c) in enumerate(g):
-    W(f'g{n}',rep(rep(rep(s,G,b),'void grow(u32 n)',f'void grow({T} n)'),'struct cache {',T0))
-a0='            for (pos = at + 1; pos < count; pos++) if (entry_of(base, t[pos])->key != key) break;'
-assert a0 in s
-A=['            pos = at + 1; for (u32 i = pos; i < count; i++) { pos = i; if (entry_of(base, t[i])->key != key) break; pos = count; }',
-'            for (u32 i = at + 1; ; i++) { pos = i; if (i >= count) break; if (entry_of(base, t[i])->key != key) break; }',
-'            pos = at; do { ++pos; } while (pos < count && entry_of(base, t[pos])->key == key);',
-'            pos = at; while (++pos < count && entry_of(base, t[pos])->key == key) ;',
-'            u32 i = at + 1; while (i < count && entry_of(base, t[i])->key == key) i++; pos = i;',
-'            skip(base, t, count, key, at + 1, &pos);','            pos = at + 1; skip2(base, t, count, key, &pos);','            for (u32 i = at + 1; pos = i, i < count; i++) if (entry_of(base, t[i])->key != key) break;',
-'            pos = at + 1; while (pos < count && same(base, t, pos, key)) pos++;','            pos = at + 1; for (; pos < count; ++pos) if (!same(base, t, pos, key)) break;',
-'            u32 i; for (i = at + 1; i < count; i++) if (entry_of(base, t[i])->key != key) break; pos = i;','            for (int i = at + 1; i < count; i++) { pos = i; if (entry_of(base, t[i])->key != key) break; }']
-SK='''    static bool same(cache_entry* base, u16* t, u32 i, u32 key) { return entry_of(base, t[i])->key == key; }
-    static void skip(cache_entry* base, u16* t, u32 count, u32 key, u32 i, u32* p) { for (; i < count; i++) if (entry_of(base, t[i])->key != key) break; *p = i; }
-    static void skip2(cache_entry* base, u16* t, u32 count, u32 key, u32* p) { while (*p < count && entry_of(base, t[*p])->key == key) ++*p; }
-'''
-k=s.index('    static u32 upper(')
-U='if (pos < count && entry_of(base, t[pos])->key <= key) return pos + 1; return pos;'
-us=[U,'if (pos < count) { if (entry_of(base, t[pos])->key <= key) return pos + 1; } return pos;','if (pos < count && entry_of(base, t[pos])->key <= key) { pos++; return pos; } return pos;']
-for n,a in enumerate(A):
-  for m,u in enumerate(us):
-    W(f'a{n}{m}',(s[:k]+SK+s[k:]).replace(a0,a).replace(U,u))
+import o9; from o9 import *
+b0=b; F.clear()
+b0=b0.replace(' z = 0; }',' }',1).replace('void f(Pl** h) { *h = new Pl; }','void f(Pl** h) { Pl* p = new Pl; *h = p; p->z = 0; }')
+NC={'0':N0,'a':'Nd() : p(0), n(0), id(-1) { st = 0; a.rsv(6); }','c':'Nd() { id = -1; n = 0; p = 0; st = 0; a.rsv(6); }','e':'Nd() : id(-1) { st = 0; p = 0; n = 0; a.rsv(6); }','f':'Nd() : m() { st = 0; a.rsv(6); }','g':'Nd() : st(0) { a.rsv(6); }','h':'Nd() { rst(); a.rsv(6); } void rst() { st = 0; p = 0; n = 0; id = -1; }','i':'Nd() { rst(); a.rsv(6); } void rst() { p = 0; n = 0; id = -1; st = 0; }','j':'Nd() { p = 0; st = 0; n = 0; id = -1; a.rsv(6); }','k':'Nd() { st = 0; a.rsv(6); } '}
+for k,n in NC.items():
+  for z,arc in enumerate(('Ar() : cap(0), n(0), d(0) {}','Ar() { d = 0; n = 0; cap = 0; }','Ar() { cap = n = 0; d = 0; }')):
+    for y in range(2):
+      t=b0.replace(N0,n).replace('Ar() : cap(0), n(0), d(0) {}',arc,1)
+      if k in 'fgk':
+          t=t.replace('struct Nd {','struct Mt { void* p; u32 n; Mt() : p(0), n(0) {} }; struct Mi { Mt t; int id; Mi() : id(-1) {} };\nstruct Nd {',1) if y else t.replace('struct Nd {','struct Mt { void* p; u32 n; int id; Mt() : p(0), n(0), id(-1) {} };\nstruct Nd {',1)
+          t=t.replace('Ar<El> a; void* p; u32 n; int id;','Ar<El> a; Mi m;' if y else 'Ar<El> a; Mt m;')
+          mm='m.t.' if y else 'm.'
+          t=t.replace('id = -1; fr(p, n); p = 0;','m.id = -1; fr(%sp, %sn); %sp = 0;'%(mm,mm,mm))
+      elif y: t=t.replace('Ar<El> a; void* p;','char zz[0]; Ar<El> a; void* p;')
+      F.setdefault('00b28360',[]).append((k+str(z)+str(y),t))
+if __name__=='__main__': main()

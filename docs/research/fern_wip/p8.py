@@ -1,26 +1,10 @@
-import re,itertools
-s0=open('build/try/yy/00bf5754_vA00.cpp').read()
-W=lambda n,t:open(f'build/try/za/00bf5754_{n}.cpp','w').write(t)
-i=s0.index('    static bool under('); j=s0.index('    void insert_index('); P=s0[:i]+'@U@'+s0[j:]
-K='entry_of(base, t[X])->key'; k=lambda x:K.replace('X',x)
-sk={
-'A':f'r.pos = r.at + 1; for (r.at = r.pos; r.at < count; r.at++) {{ r.pos = r.at; if ({k("r.at")} != key) break; }} r.pos = r.at;',
-'B':f'r.at++; while (r.pos = r.at, r.at < count) {{ if ({k("r.at")} != key) break; r.at++; }}',
-'C':f'for (r.at++; (r.pos = r.at) < count; r.at++) if ({k("r.at")} != key) break;',
-'D':f'r.pos = r.at + 1; r.at = r.pos; while (r.pos < count && {k("r.at")} == key) {{ r.at++; r.pos = r.at; }}',
-'E':f'r.pos = r.at + 1; for (r.at = r.pos; r.at < count; r.at++, r.pos = r.at) if ({k("r.pos")} != key) break;',
-'F':f'r.pos = r.at + 1; for (r.at = r.pos; r.pos < count; r.at++, r.pos = r.at) if ({k("r.pos")} != key) break;',
-'G':f'r.pos = r.at + 1; for (r.at = r.pos; r.pos < count; r.pos = ++r.at) if ({k("r.pos")} != key) break;',
-'H':f'r.pos = r.at + 1; for (r.at = r.pos; r.at < count; r.at++) {{ if ({k("r.at")} != key) break; r.pos = r.at + 1; }}',
-'I':f'r.pos = r.at + 1; for (r.at = r.pos; r.at < count; r.at = r.pos) {{ if ({k("r.at")} != key) break; r.pos++; }}',
-}
-fin={'0':f'if (r.pos < count && {k("r.pos")} <= key) return r.pos + 1; return r.pos;','2':f'if (r.pos >= count) return r.pos; if ({k("r.pos")} > key) return r.pos; return r.pos + 1;','3':f'u32 p = r.pos; if (p < count && {k("p")} <= key) return p + 1; return p;',
-'4':f'if (r.pos < count && {k("r.pos")} <= key) r.pos++; return r.pos;','5':f'r.at = r.pos; if (r.at < count && {k("r.at")} <= key) r.at++; return r.at;','6':f'r.at = r.pos; if (r.at < count && {k("r.at")} <= key) return r.at + 1; return r.at;'}
-n=0
-for (a,x),(f,y),ty in itertools.product(sk.items(),fin.items(),('u32','int')):
-    y2=y
-    U=f'    struct span {{ u32 at; {ty} pos; }};\n    static u32 upper(cache_entry* base, u16* t, u32 count, u32 key) {{\n        if (count == 0) return 0;\n        span r; r.pos = 0;\n        r.at = find(base, t, count, key, (u32*)&r.pos);\n        if (r.at < count) {{ {x} }}\n        {y}\n    }}\n'
-    W(a+f+ty[0],P.replace('@U@',U))
-    U=f'    static u32 upper(cache_entry* base, u16* t, u32 count, u32 key) {{\n        if (count == 0) return 0;\n        u32 pos = 0; {"int" if ty=="int" else "u16"} at = find(base, t, count, key, &pos);\n        if (at < count) {{ {x.replace("r.pos","pos").replace("r.at","at")} }}\n        {y.replace("r.pos","pos").replace("r.at","at")}\n    }}\n'
-    W('z'+a+f+ty[0],P.replace('@U@',U))
-    # whole merged into find: returns upper directly from inside
+import p7; from p7 import *
+s=dict(F['00b28360'])['pansiu']; F.clear()
+f0='void f(Pl** h) { Pl* p = new Pl; *h = p; p->z = 0; }'; assert f0 in s
+T={'0':f0,'1':'struct Hh { Pl* p; void st() { p = new Pl; p->z = 0; } };\nvoid f(Pl** h) { ((Hh*)h)->st(); }','2':'void f(Pl** h) { Pl* p = new Pl; *(void**)h = p; p->z = 0; }','3':'void f(Pl** h) { Pl* p = new Pl; *h = p; *(bool*)&p->z = false; }',
+'4':'union Hu { Pl* p; u32 w; };\nvoid f(Pl** h) { Pl* p = new Pl; ((Hu*)h)->p = p; p->z = 0; }','5':'void f(Pl** h) { Pl* p = new Pl; *h = p; ((u8*)p)[6154] = 0; }','6':'struct Hh { Pl* p; Hh() : p(new Pl) { p->z = 0; } };\nvoid f(Pl** h) { new ((void*)h) Hh; }','7':'static inline void sz(Pl* p) { p->z = 0; }\nvoid f(Pl** h) { Pl* p = new Pl; *h = p; sz(p); }','8':'static inline Pl* mk() { Pl* p = new Pl; return p; }\nvoid f(Pl** h) { Pl* p = mk(); *h = p; p->z = 0; }'}
+for k,t in T.items():
+    F.setdefault('00b28360',[]).append((k,s.replace(f0,t).replace('struct Pl {','inline void* operator new(unsigned int, void* p) throw() { return p; }\nstruct Pl {',1)))
+    F['00b28360'].append((k+'b',F['00b28360'][-1][1].replace('u8 z;','bool z;').replace('p->z = 0','p->z = false')))
+F['00b28360'].append(('L',s.replace('fl[i] = i; }','fl[i] = i; Lz }').replace('Lz','')))
+if __name__=='__main__': main()

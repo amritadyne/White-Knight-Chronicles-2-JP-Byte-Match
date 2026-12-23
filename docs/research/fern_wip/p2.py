@@ -1,37 +1,16 @@
-import re,itertools,json,glob
-W=lambda n,t:open(f'build/try/yt/00bf5754_{n}.cpp','w').write(t)
-def rep(s,a,b):
-    assert a in s,a
-    return s.replace(a,b)
-def fix(s):
-    s=rep(s,'int fn_00bf5274(cache* s, int group, int n,','int fn_00bf5274(cache* s, int group, u32 n,')
-    return rep(s,'{ free.last = 0; free.first = 0; }','{ free.first = 0; free.last = 0; }')
-F='''        cache_entry* e = entry_of(base, first);
-        if (e != 0) for (;;) {
-            fn_00bf5754(this, e->key, (u32)&e->value);
-            e->value = none;
-            e = entry_of(base, e->next);
-            if (e == 0) break;
-        }
-'''
-B='fn_00bf5754(this, e->key, (u32)&e->value); e->value = none;'
-L=[F,f'        for (cache_entry* e = entry_of(base, first); e != 0; e = entry_of(base, e->next)) {{ {B} }}\n',
-f'        cache_entry* e = entry_of(base, first); while (e != 0) {{ {B} e = entry_of(base, e->next); }}\n',
-f'        u16 i = first; while (i != 0) {{ cache_entry* e = &base[i - 1]; if (e == 0) break; {B} i = e->next; }}\n',
-f'        cache_entry* e = first != 0 ? &base[first - 1] : 0; while (e) {{ {B} u16 i = e->next; e = i != 0 ? &base[i - 1] : 0; }}\n',
-f'        cache_entry* e = entry_of(base, first); do {{ if (e == 0) break; {B} e = entry_of(base, e->next); }} while (true);\n',
-f'        if (first != 0) {{ cache_entry* e = &base[first - 1]; while (e != 0) {{ {B} if (e->next == 0) break; e = &base[e->next - 1]; }} }}\n',
-f'        for (cache_entry* e = entry_of(base, first), *q; e != 0; e = q) {{ {B} q = entry_of(base, e->next); }}\n',
-f'        if (first != 0) for (cache_entry* e = entry_of(base, first); e != 0; e = entry_of(base, e->next)) {{ {B} }}\n',
-f'        if (first == 0) goto done; {{ cache_entry* e = entry_of(base, first); while (e != 0) {{ {B} e = entry_of(base, e->next); }} }} done:\n',
-]
-b=fix(open('build/try/yr/00bf5754_a50.cpp').read())
-R=[('        if (!(u8)fn_00bf5274(this, group, n, resource_ref(none), grows)) return;\n        if (n == 0) return;\n','')]
-for i,l in enumerate(L):
-    W(f'l{i}',rep(b,F,l))
-    t=rep(b,F,l); q=R[0][0]
-    # nested if
-    x=t.index(q); y=t.index('        if (base != 0) fn_0002b8ec',x)
-    W(f'm{i}',t[:x]+'        if ((u8)fn_00bf5274(this, group, n, resource_ref(none), grows) && n != 0) {\n'+t[x+len(q):y]+t[y:].replace('\n','\n        }\n',1))
-for f in glob.glob('build/try/yr/*_a*.cpp'):
-    W(f[-7:-4],fix(open(f).read()))
+import p1; from p1 import *
+F.clear()
+X={'s':'st = 0;','p':'p = 0;','n':'n = 0;','i':'id = -1;'}
+for q in itertools.permutations('spni'):
+    F.setdefault('00b28360',[]).append((''.join(q),b0.replace(N0,'Nd() { %s a.rsv(6); }'%' '.join(X[c] for c in q))))
+    if q[0]!='s':
+        for ini in ('p','n','i','pn'):
+            pass
+for ini,rest in (('st(0)','pni'),('st(0), p(0)','ni'),('p(0)','sni'),('p(0), n(0)','si'),('st(0), p(0), n(0)','i'),('st(0), n(0)','pi')):
+    for q in itertools.permutations(rest):
+        F['00b28360'].append((ini[:14]+':'+''.join(q),b0.replace(N0,'Nd() : %s { %s a.rsv(6); }'%(ini,' '.join(X[c] for c in q)))))
+F['00b28360'].append(('u',b0.replace('a.rsv(6);','a.rsv(6u);')))
+F['00b28360'].append(('U',b0.replace('struct Nd { u8 st;','union B4 { struct { u8 st; u8 fl; u16 g; }; u32 w; };\nstruct Nd { u8 st;')))
+F['00b28360'].append(('nw',b0.replace(N0,'Nd() : st(0), p(0), n(0), id(-1) { u32 k = 6; if (a.cap <= k) a.rsv(k); }')))
+F['00b28360'].append(('int',b0.replace(N0,'Nd() : st(0), p(0), n(0), id(-1) { a.rsv(6); }').replace('u32 cap; u32 n; T* d;','int cap; int n; T* d;')))
+if __name__=='__main__': main()
