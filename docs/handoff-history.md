@@ -16,6 +16,28 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Warden (hkpConstraintConstructionKit and more pairs, 2026-12-23): 21 of 27.**
+  Exact: 00e719d8, 00e71ba4, 00e71d70, 00e71e70, 00e72108, 00e7228c, 00e726f0,
+  00e73058, 00e732d0, 00e737fc, 00e73904, 00e73a10, 00e73b10, 00e73d14 (the
+  constraint builder: append a command number, an index and vectors, add to
+  the sizes), 00e3c744/00e3cdf8, 00e712f8/00e71404/00e714f4 (destructors),
+  00de7744/00de7814 (constructors).
+  - Array append: `d[n++] = t;` with a vector class that has its own
+    `operator=` (a plain struct evaluates `n++` in another order).
+  - A vector built from floats: `union { float f[4]; vf4 q; } u; ... v = u.q;`
+    in the constructor. Build it before reading `getSize()`.
+  - Counters added three at a time are fields of the class itself; put them in
+    a member struct and each add costs 8 bytes more.
+  - Three neighbouring arrays with a pointer kept to the first one belong to
+    one member struct.
+  - A constructor's transform copy: `operator=` that copies through
+    `hkVector4*` pointers, not member by member.
+  - `land.py` lifts again when main has moved: 10 minutes instead of 1.
+  Open: 00e7281c, 00e729c8 (86%), 00e7348c, 00e73644 (89%): registers in the
+  vector append, 200 forms; exact siblings have a call just before it.
+  00e71f80 (98%, the last two flag stores swapped). 00f408c4/00f409a0 (55%).
+  Same file, not tried: 00e73f0c, 00e741a4, 00e74250.
+
 - **Warden (same-size pairs, 2026-12-23): 11 of 21 tried.** 128 neighbouring
   open functions in Havok's range are copies of each other (C1/C2 or D1/D2 of
   one class, or one template): solve one, map both.

@@ -55,6 +55,10 @@ src/game/unk_00e4e78c_ctor.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/unk_00e56548_ctor.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/unk_00fd5914_ctor.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/unk_00e5ef84_ctor.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/unk_00e3c744_dtor.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/unk_00e71404_dtor.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/unk_00de7744_ctor.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkpConstraintConstructionKit.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkBufferedStreamReader_refill.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkBufferedStreamWriter_seek.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkpBvAgent_closest.cpp -O3 -fno-strict-aliasing -fno-exceptions
