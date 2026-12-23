@@ -24,7 +24,35 @@ Add a finished session's notes at the top of "Sessions".
   assembler. The permuter's forms give nothing on the lifted code of the
   smallest 70 (31,286 variants, 0 matches), because the source has loops
   over array classes; 98 matched by hand, most at the first or second try.
+  (Pilot asked for by the coordinator with another project's Havok decompilation:
+  not started, access to that repository was not granted.)
+
   **O3 recipes:**
+  - **Destructor chains of the 00b2e0b0 class family** (about 110 functions in
+    one afternoon, 00ae-00b7 and 00c5-00c8, all with exceptions on). Describe a
+    class as levels from the base up, each a list of members, and try 0 to 3
+    extra empty levels (each adds one vtable store). Helpers, each a small
+    struct whose destructor is inlined: owned pointer `if (p) { fn_00b2decc(p);
+    p = 0; }` (00b5175c), released handle fn_00b2f4a0 (00c80620), sized buffer
+    `{n, p}`: `char* q = p; u32 m = n; if (q && m) free(q, m); p = 0; n = 0;`
+    (00c64820), sized array `{T* p; n}`: `if (p) free(p, n * sizeof(T)); p = 0;
+    n = 0;` with the clears outside the `if` and a **typed** pointer (void*
+    changes the scheduling: 00c80b40), growable array `{cap, n, d}` with the
+    clears inside the `if` (00c655c0), the same with `d[i].~E()` per element
+    (00c79110, 00c78c80, 00c7c308).
+  - Constructors of the same family: member `Op(T* q) : p(q) { if (p)
+    addRef(p); }` in a middle class, the last class only adds its vtable
+    (00b51b40, 00b51800 by value, 00b51980 `new`). A null test on an argument
+    already read survives when it is passed as `T* const&` (00b658a4, near).
+  - Resize that keeps the allocation in line: `if (m == n) return; if (p)
+    free(p); p = 0; if (m) p = alloc(m); n = m;` (00b6eca4 x6, 00b55028).
+  - Assert `if (x) call(g, x)` stays in line only when x is a pointer
+    (00c7d094).
+  - hkArray operator= inside a constructor wants `if (o.n > (cap & mask))` and
+    a `static` copy helper; loops over a member through a reference argument
+    (00fc8ce0, 00fc9030).
+  - `getCapacity()` read before and after `reserve` (00d95c70), endian swap by
+    size (00c9bab0, 00ca0220), stream print with indentation (00b0f168).
   - Destructor storing two vtables at the end: a chain `B0 { virtual ~B0() {} }`
     / `RO : B0` (size, refs) / `X : RO { virtual ~X() {} }` / `T` (00d140f0,
     00d14340, 00d15348); three bases stored last-first (00ef7218, 00ef7810).
