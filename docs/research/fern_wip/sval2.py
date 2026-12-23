@@ -154,7 +154,7 @@ def job(a):
     try: return a,[(k,L.file_text([],q[2],[(a,q[0],q[1])]),q) for k,q in [('base',r)]*0+shapes(*r)]
     except Exception as e: return a,[('err','%08x '%a+repr(e),None)]
 if __name__=='__main__':
-    M=set(int(x,16) for x in re.findall(r'(?m)^([0-9a-f]{8}).*MATCH',open('/home/user/land/build/check_base26.log').read()))
+    M=set(int(x,16) for x in re.findall(r'(?m)^([0-9a-f]{8}).*MATCH',open('/home/user/land/build/check_base27.log').read()))
     A=[int(x,16) for x in sys.argv[1:]] or [a for a,n in F.items() if a not in M and n<=3000]
     with Pool(int(os.environ.get('WKC2_JOBS','3'))) as p: V=p.map(job,A,chunksize=16)
     er=[x[1] for a,v in V for x in v if x[0]=='err']; print('err',len(er),er[:2])

@@ -74,7 +74,7 @@ def one(text,k):
 if __name__=='__main__':
     import sys,os,pickle; from h33 import *; from common import load_functions
     F=load_functions(); r=pickle.load(open(os.environ['S']+'/vl.pkl','rb')); r.update(pickle.load(open(os.environ['S']+'/vl.pkl1','rb')))
-    M=set(int(l[:8],16) for l in open('/home/user/land/build/check_base26.log') if ' MATCH' in l)
+    M=set(int(l[:8],16) for l in open('/home/user/land/build/check_base27.log') if ' MATCH' in l)
     B={}
     for (a,k),(v,x,e) in r.items():
         if a not in M and not e: B.setdefault(a,[]).append((v,len(x),k,x))

@@ -1,7 +1,7 @@
 # families of small unmatched functions: group by masked opcode sequence
 import struct; from common import *; from collections import defaultdict
-o=Original();F=load_functions(); M={int(l[:8],16) for l in open('/home/user/land/build/check_base26.log') if ' MATCH' in l}
-pc={int(l[:8],16):l.split()[1] for l in open('/home/user/land/build/check_base26.log') if l[8:9]==' '}
+o=Original();F=load_functions(); M={int(l[:8],16) for l in open('/home/user/land/build/check_base27.log') if ' MATCH' in l}
+pc={int(l[:8],16):l.split()[1] for l in open('/home/user/land/build/check_base27.log') if l[8:9]==' '}
 G=defaultdict(list)
 for a,n in F.items():
     if a in M or n>1500 or a>=0xbd0000: continue

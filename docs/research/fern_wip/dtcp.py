@@ -22,7 +22,7 @@ for p in sorted(glob.glob(S+'/dtok/*.cpp')+glob.glob(S+'/hkok/*.cpp')):
         out='';i=0
         while i<len(t):
             k=re.match(r'\d+',t[i:])
-            if k and not re.match(r'[012]Ev',t[i:]) and (i==0 or not t[i-1].isdigit()) :
+            if k and not (i and t[i-1] in 'ST' and re.match(r'\d+_',t[i:])) and not re.match(r'[012]Ev',t[i:]) and (i==0 or not t[i-1].isdigit()) :
                 L=int(k[0]); w=t[i+len(k[0]):i+len(k[0])+L]
                 if w in m: out+=f'{len(m[w])}{m[w]}'; i+=len(k[0])+L; continue
                 if len(w)==L and re.match(r'[A-Za-z_]',w): out+=k[0]+w; i+=len(k[0])+L; continue
@@ -35,6 +35,6 @@ for p in sorted(glob.glob(S+'/dtok/*.cpp')+glob.glob(S+'/hkok/*.cpp')):
         if sy.endswith('D2Ev') and sy[:-4]+'D1Ev' not in nm: sy=sy[:-4]+'D1Ev'
         z=fix(sy); t+=f'// as {z} {ad}\n'; done.add(ad)
         if not re.match(r'\.(fn_|stub_)',z): SY.append(f'{ad} {z}')
-    open(f'{S}/hand/'+('dtor_' if 'hkok' not in p or a<'00100000' else 'o3_' if a<'00b8b000' else 'hklock_')+f'{a}.cpp','w').write(t); n+=1
+    open(f'{S}/hand/'+('dtor_' if 'hkok' not in p or a<'00100000' else 'o3_' if a<'00b8b000' else 'o3_' if '00c5f000'<=a<'00c86000' else 'hklock_')+f'{a}.cpp','w').write(t); n+=1
 print(n,len(done))
 open(S+'/hand_syms.txt','w').write('\n'.join(SY)+'\n')

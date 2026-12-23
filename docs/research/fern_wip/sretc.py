@@ -12,7 +12,7 @@ def job(a):
     h=len(re.findall(r'(?m)^ +(?:fn|stub)_[0-9a-f]{8}\(\(void\*\)\(\(&l(?:\.f_[0-9a-f]+)?\)\)',c))
     return a,(h,r) if h else None
 if __name__=='__main__':
-    M=set(int(l[:8],16) for l in open('/home/user/land/build/check_base26.log') if ' MATCH' in l)
+    M=set(int(l[:8],16) for l in open('/home/user/land/build/check_base27.log') if ' MATCH' in l)
     A=[a for a,n in F.items() if a not in M and n<=1000]
     with Pool(2) as p: V=[x for x in p.map(job,A,chunksize=32) if x[1]]
     print(len(A),len(V)); V.sort(key=lambda x:F[x[0]]); pickle.dump(V,open(os.environ['S']+'/sretc.pkl','wb'))

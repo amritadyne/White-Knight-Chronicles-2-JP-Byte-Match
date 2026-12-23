@@ -1,5 +1,5 @@
 from common import *; import struct
-o=Original();F=load_functions(); M={int(l[:8],16) for l in open('/home/user/land/build/check_base26.log') if ' MATCH' in l}
+o=Original();F=load_functions(); M={int(l[:8],16) for l in open('/home/user/land/build/check_base27.log') if ' MATCH' in l}
 hit={0:[],1:[]}
 for a,n in F.items():
     if n>400: continue

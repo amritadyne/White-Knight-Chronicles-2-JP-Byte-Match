@@ -1,7 +1,7 @@
 """kes.py: scores of build/try/ke/ADDR.cpp for functions not matched in the baseline"""
 import os,re,io,contextlib,glob,sys
 import fam
-m=set(re.findall(r'([0-9a-f]{8})\D{0,40}MATCH',open('/home/user/land/build/check_base26.log').read()))
+m=set(re.findall(r'([0-9a-f]{8})\D{0,40}MATCH',open('/home/user/land/build/check_base27.log').read()))
 m|={re.search(r'([0-9a-f]{8})\.cpp',f)[1] for f in glob.glob(os.environ['S']+'/hand/*.cpp')}
 o=[]
 for f in sorted(glob.glob('build/try/ke/0*.cpp')):
