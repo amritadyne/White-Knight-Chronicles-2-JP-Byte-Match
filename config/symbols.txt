@@ -1409,3 +1409,9 @@
 00f29e60 ._ZN10T_00f29e60D1Ev
 00f2a1d0 ._ZN10T_00f2a1d0D1Ev
 00f2a358 ._ZN10T_00f2a358D0Ev
+00d7a330 ._ZN22hkpCollisionDispatcherD1Ev
+00d7a140 ._ZN22hkpCollisionDispatcherD0Ev
+00d75860 ._ZN17hkMemoryMeshShapeD1Ev
+00d75b00 ._ZN17hkMemoryMeshShapeD0Ev
+00e00a60 ._Z18quickSortRecursiveIP13hkpCollidable5OrderEvPT_iiT0_
+00e045b8 ._Z18quickSortRecursiveI6Detail5OrderEvPT_iiT0_

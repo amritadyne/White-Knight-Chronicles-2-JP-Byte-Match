@@ -16,6 +16,30 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Warden (Havok from fnv_decomp, third batch, 2026-12-23): 21 of 24.**
+  Exact: 00d8c94c, 00de7474, 00d8c6e0, 00de7208, 00d8c584, 00de6e7c
+  (hkpConvexTransformShape and hkpTransformShape: castRay,
+  castRayWithCollector, getMaximumProjection), 00dd3978, 00dd3ab0
+  (hkpCollisionFilterList), 00e6d168, 00e6d290 (hkpPhantomBroadPhaseListener),
+  00ef6640 (hkpCharacterProxy), 00e01148, 00e04c00 (phantom ordering, a
+  quicksort), 00d7a330, 00d7a140 (hkpCollisionDispatcher destructor),
+  00d75860, 00d75b00 (hkMemoryMeshShape destructor), 00e65e08, 00e66064
+  (motor clones), 00de5520, 00db4940. Recipes:
+  - Take every array by reference first (`hkArray<T>& m = t->m;`), in a
+    destructor too (`hkArray<Sub>& s = this->sections`): 52% -> exact twice.
+  - hkBool is `struct { char v; operator bool() const { return v != 0; } }`
+    with no copy constructor; a comparison object returns it, not bool.
+  - A struct with two hkVector4 and four words copies member by member when
+    hkVector4 has its own operator= (`v = o.v`); without it lvx/stvx only.
+  - Rotating by a transposed matrix: vec_mergeh/mergel of columns 0 and 2,
+    then mergeh and two vec_perm with column 1 (build the rows in
+    setRotatedInverseDir; code in src/game/hkpTransformShape_castRay.cpp).
+  - The quicksort's element is a struct holding the pointer in
+    hkpSimpleShapePhantom, a plain pointer in hkpAabbPhantom.
+  Open: 00ef67e8 (99.04%, `add r11,r11,r10` against `r11,r10,r11` in the
+  second removeAt), 00dd3258 (87.8%, schedule of the sign mask's load) and
+  00dd32fc (53%), hkpSymmetricAgentFlip collectors. The recursive sort
+  00e00a60 (1,768 bytes) is the same template, inlined deeper than ours (1,552).
 - **Warden (Havok agents from fnv_decomp, second batch, 2026-12-23): 9 of 9.**
   00db3740, 00db3920, 00db3de8, 00db42e0, 00db47a8 (hkpShapeCollectionAgent),
   00dc1cf0, 00dc17e0, 00dc2958, 00dc0ee8 (hkpMultiSphereAgent). Recipes:
