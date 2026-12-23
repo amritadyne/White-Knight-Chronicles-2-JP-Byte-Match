@@ -1,8 +1,12 @@
-exec(open(__import__('os').environ['S']+'/fam.py').read())
-I='NT n = fn_00041b4c(a); '
-TX='struct Table_;\nextern "C" int fn_000769b4(void*, char*, int, int, int, int);\nstruct Obj { int x; };\nextern Obj H_;\n'
-solve(0x49052c,R(16,'Sub')+L('Rec','10 u16 n','16 Sub* list')+L('M_','0 int state','24 void* heap','32 int cur','36 Rec* recs'),'int fn_0049052c(Value* a)','void* h = fn_0037a39c(M->heap, 0); if (!h) return 0; '+I+'Rec* r = {{&M->recs[M->cur - 1]||&M->recs[M->cur] - 1||M->recs + M->cur - 1}}; {{if (n == 0) { r->n = 0; r->list = 0; } else { ||if (n) {}} r->n = n; {{r->list = (Sub*)fn_00031c3c(h, n * sizeof(Sub), 16, 0); fn_00bc2f30(r->list, 0, n * sizeof(Sub));||u32 s = n * sizeof(Sub); r->list = (Sub*)fn_00031c3c(h, s, 16, 0); fn_00bc2f30(r->list, 0, s);}} }{{|| else { r->n = 0; r->list = 0; }}} M->state = 0; return 1;')
-solve(0x490628,R(4,'Sub')+L('Rec','8 u8 n','12 Sub* list',size=20)+L('M_','0 int state','24 void* heap','28 {{int||void*}} f1c','32 int cur','36 Rec* recs'),'int fn_00490628(Value* a)','if (!M->recs) return 0; if (!M->f1c) return 0; '+G+I+'Rec* r = {{&M->recs[M->cur - 1]||&M->recs[M->cur] - 1}}; {{if (n == 0) { r->list = 0; r->n = 0; } else { ||if (n) {}} r->n = n; {{r->list = (Sub*)fn_00031c3c(h, n * sizeof(Sub), 16, 0); fn_00bc2f30(r->list, 0, n * sizeof(Sub));||u32 s = n * sizeof(Sub); r->list = (Sub*)fn_00031c3c(h, s, 16, 0); fn_00bc2f30(r->list, 0, s);}} }{{|| else { r->list = 0; r->n = 0; }}} M->state = 0; return 1;')
-solve(0x430a94,L('Rec','0 int a','4 int b','8 int n','12 int* list')+L('M_','0 void* heap','4 int cur','8 {{int||u16||u8}} k','80 Rec* recs'),'int fn_00430a94(Value* a)','int x = fn_00041b4c(a++); int y = fn_00041b4c(a++); int n = fn_00041b4c(a); Rec* r = &M->recs[M->cur]; r->a = x; r->b = y; r->n = n; if (n == 0) { r->list = 0; return 0; }  void* h = fn_0037a39c(M->heap, 0); int* p = (int*)fn_00031c3c(h, {{n * 4||n * sizeof(int)}}, 16, 0); if (!p) return 0; fn_00bc2f30(p, 0, n * 4); r->list = p; M->k = 0; return 1;')
-solve(0x42c8a4,L('Rec','0 int id',size=12)+L('M_','2384 void* heap','2868 Rec* recs','2872 u16 n','2874 u16 cur','2948 u32 total')+'extern "C" void fn_00c23840(void*);\n','int fn_0042c8a4(Value* a)','int n = fn_00041b4c(a); if (n > 0) { {{u32||int}} m = n;  void* h = fn_0037a39c(M->heap, 0); u32 s = n * sizeof(Rec); Rec* p = (Rec*)fn_00031c3c(h, s, 16, 0); M->total += s; if (!p) return 0; fn_00bc2f30(p, 0, s); for ({{int||u32}} i = 0; {{i < n||i != n||i != m||i < m}}; i++) fn_00c23840(&p[i]); M->recs = p; M->n = n; } M->cur = 0; return 1;')
-
+import f9; from f9 import *; import fam
+o=dict(F); F.clear()
+for x in ('00b24904','00b24d64'):
+  F[x]=[]
+  for l,s in o[x]:
+    if l[2:]!='00': continue
+    for k,f in enumerate((lambda s:s.replace('int m = fn_00bc8710(s) + 1;','u32 m = fn_00bc8710(s) + 1;'),lambda s:s.replace('int m = fn_00bc8710(s) + 1;','int m = fn_00bc8710(s); m++;'),lambda s:s.replace('int m = fn_00bc8710(s) + 1; char* q = (char*)fn_00b2e4dc(m, 8);','u32 m; char* q = (char*)fn_00b2e4dc(m = fn_00bc8710(s) + 1, 8);'),
+      lambda s:s.replace('int m = fn_00bc8710(s) + 1; char* q = (char*)fn_00b2e4dc(m, 8);','int m = fn_00bc8710(s) + 1; char* q = al(m);').replace('struct Al {','static inline char* al(u32 m) { return (char*)fn_00b2e4dc(m, 8); }\nstruct Al {'),
+      lambda s:s.replace('int m = fn_00bc8710(s) + 1; char* q = (char*)fn_00b2e4dc(m, 8);','int m = ln(s); char* q = al(m);').replace('struct Al {','static inline char* al(u32 m) { return (char*)fn_00b2e4dc(m, 8); }\nstatic inline int ln(const char* s) { return fn_00bc8710(s) + 1; }\nstruct Al {'),
+      lambda s:s.replace('n = m;','n = (u32)m;').replace('struct Al { u32 n; Al() : n(0) {}','struct Al { u32 n; Al() { n = 0; }'))):
+      F[x].append((l+str(k),f(s)))
+if __name__=='__main__': main()

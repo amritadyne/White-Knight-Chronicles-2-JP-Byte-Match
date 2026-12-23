@@ -1,14 +1,23 @@
-from hdr import *
-G={'g1':'static inline vm_mat4 cp(const vm_mat4& m) { vm_mat4 r = m; return vm_mat4(r); }\n','g2':'static inline vm_mat4 cp(const vm_mat4& m) { return vm_mat4(m.c0, m.c1, m.c2, m.c3); }\n','g3':'static inline vm_mat4 cp(const vm_mat4& m) { vm_mat4 r = m; return r; }\n','g4':'static inline const vm_mat4 cp(vm_mat4 m) { return m; }\n'}
-S1={0x9c870:'struct P { char p[160]; vm_mat4 m; }; struct T { char p[36]; P* f; };\nvm_mat4 fn_0009c870(T* t) { return cp(t->f->m); }',
-0xb69b78:'struct P { char p[96]; vm_mat4 m; }; struct T { char p[16]; P* f_10; char q[12]; vm_mat4 a; vm_mat4 b; };\nvoid fn_00b69b78(T* t) { t->b = t->f_10 ? t->f_10->m * t->a : cp(t->a); }',
-0xb69b79:'',
-0x5367b4:'extern "C" vm_mat4* stub_005366c4(int);\nvm_mat4* fn_005367b4(int a, vm_mat4* o) { vm_mat4* r = stub_005366c4(a); *o = cp(*r); return r; }'}
-del S1[0xb69b79]
-for g,x in G.items(): print('#',g); run({'':[]},{a:x+b for a,b in S1.items()})
-S2={0x5367b4:['extern "C" const vm_mat4& stub_005366c4(int);\nvoid fn_005367b4(int a, vm_mat4& o) { o = stub_005366c4(a); }','extern "C" const vm_mat4& stub_005366c4(int);\nvoid fn_005367b4(int a, vm_mat4& o) { o = cp(stub_005366c4(a)); }',
-'extern "C" const vm_mat4& stub_005366c4(int);\nvm_mat4 fn_005367b4(vm_mat4& o, int a) { return cp(stub_005366c4(a)); }'],
-0xb69b78:['struct P { char p[96]; vm_mat4 m; }; struct T { char p[16]; P* f_10; char q[12]; vm_mat4 a; vm_mat4 b; };\n'+x for x in ('void fn_00b69b78(T* t) { t->b = cp(t->f_10 ? t->f_10->m * t->a : t->a); }','static inline vm_mat4 g(T* t) { if (t->f_10) return t->f_10->m * t->a; return cp(t->a); }\nvoid fn_00b69b78(T* t) { t->b = cp(g(t)); }')]}
-for a,bs in S2.items():
-    for i,b in enumerate(bs):
-        for g in ('g1','g2'): print(g,i,end=' ');run({'':[]},{a:G[g]+b})
+from fam import *; import fam
+PL2='extern "C" void fn_00bcc290(void*, void*);\ninline void* operator new(unsigned int, void* p) throw() { return p; }\ninline void operator delete(void* a, void* b) { fn_00bcc290(a, b); }\n'
+OPD=PF.replace('T& operator[](int i) { return d[i]; } };\ntemplate <class T> struct Pn',AVG+AVP+'''void clr() { if (d) { for (u32 i = 0; i < n; i++) d[i].~T(); fn_00b2e380(d, cap * sizeof(T)); n = 0; d = 0; cap = 0; } } Ar& operator=(const Ar& o); T& operator[](int i) { return d[i]; } };
+template <class T> struct Pn''',1)
+OE='template <class T> Ar<T>& Ar<T>::operator=(const Ar<T>& o) { %s return *this; }\n'
+IN='T* q = (T*)fn_00b2e4dc(o.cap * sizeof(T), 16); if (q) { for (u32 i = 0; i < o.n; i++) new (&q[i]) T(o.d[i]); clr(); %s }'
+i0=['if (o.cap == 0) { clr(); } else { '+IN%'d = q; n = o.n; cap = o.cap;'+' }','if (o.cap == 0) clr(); else { '+IN%'n = o.n; cap = o.cap; d = q;'+' }','if (o.cap) { '+IN%'cap = o.cap; n = o.n; d = q;'+' } else clr();','if (o.cap == 0) { clr(); return *this; } '+IN%'n = o.n; cap = o.cap; d = q;']
+for x in ('00c60648','00c60bf8'): ad(x,'._ZN2ArI2OpEaSERKS1_',*[OE%b+'template struct Ar<Op>;' for b in i0],p=PL2+OPD)
+E='''template <> Ar<Kt<16> >::Ar(const Ar<Kt<16> >& o);
+'''
+EP='''struct K16 { int v[4]; };
+extern "C" { void fn_00c60398(Ar<K16>*, const Ar<K16>&); void fn_00c60648(Ar<Op>*, const Ar<Op>&); }
+struct A1 : Ar<K16> { A1(const A1& o) { fn_00c60398(this, o); } };
+struct A2 : Ar<Op> { A2(const A2& o) { fn_00c60648(this, o); } };
+struct M1 { A1 a; int k; };
+struct E { %s b; M1 m; A2 c; K16 v; };
+void f(Ar<E>* t, const E& e) { t->push(e); }'''
+for x in ('00c608f0','00c627cc'): ad(x,'._Z1fP2ArI1EERKS0_',EP%'u8',EP%'bool',p=PL2+OPD)
+D='struct L0 { virtual ~L0() {} };\nstruct S { Op a[4]; Op b; int z[10]; };\nstruct T : L0 { int z; Op a, b; Op c[4]; Op e; int y; S s[16]; virtual ~T(); };\nT::~T() {}'
+D2=D.replace('struct S { Op a[4]; Op b; int z[10]; };','struct S4 { Op a[4]; };\nstruct S { S4 a; Op b; int z[10]; };').replace('Op c[4]; Op e;','S4 c; Op e;')
+ad('00c79eb8','._ZN1TD1Ev',D,D2)
+ad('00c7a248','._ZN1TD0Ev',D,D2)
+if __name__=='__main__': main()

@@ -1,6 +1,6 @@
 import pickle,struct,os,re,sys,glob; from h69 import *; from common import *
 o=Original();FN=load_functions(); H=os.environ['S']+'/hand/'
-M={int(l[:8],16) for l in open('/home/user/land/build/check_base27.log') if ' MATCH' in l}
+M={int(l[:8],16) for l in open('/home/user/land/build/check_base28.log') if ' MATCH' in l}
 src={}
 for f in glob.glob(H+'*.cpp'):
     t=open(f).read(); d=re.findall(r'fn_([0-9a-f]{8})\([^;{}]*\) *\{',t)

@@ -1,12 +1,14 @@
-exec(open(__import__('os').environ['S']+'/fam.py').read())
-U='union Any { int i; char c[4]; };\n'
-for a,base in ((0x428ce8,2868),(0x427fec,2924)):
-  go1(a,U+L('Rec','8 Any* list')+L('M_',f'{base} Rec* recs',f'{base+6} u16 cur',f'{base+8} u16 k'),V1,'Any v; v.i = IV(a); M->recs[M->cur].list[M->k] = v; M->k++; return 1;')
-go1(0x44c144,U+'struct P { Any a, b; };\n'+L('Rec','36 P* list','40 int x')+L('M_','4 u16 k','1316 int cur','1320 Rec* recs'),V1,'int x = IV(a++); int y = IV(a); M_* m = M; {{u16 k = m->k; P* p = &m->recs[m->cur].list[k];||int k = m->k; P* p = &m->recs[m->cur].list[k];||u16 k = m->k; P* p = &m->recs[m->cur].list[k]; k++;}} {{p->b.i = y; p->a.i = x;||p->a.i = x; p->b.i = y;}} m->k = {{k + 1||k}}; return 1;')
-go1(0x4309ac,U+'struct P { Any id; int* q; };\n'+L('M_','4 int cur','16 int* pool','20 P v[9]'),V1,'int x = IV(a++); int y = IV(a); {{M->v[M->cur].q = &M->pool[x]; M->v[M->cur].id.i = y;||P* p = &M->v[M->cur]; p->q = &M->pool[x]; p->id.i = y;}} M->cur++; return 1;')
-for mk in (0,1): go1(0x4309ac,'struct P { int id; int q; };\n'+L('M_','4 int cur','16 int* pool','20 P v[9]'),V1,'int x = IV(a++); int y = IV(a); {{M->v[M->cur].q = (int)&M->pool[x]; M->v[M->cur].id = y;||P* p = &M->v[M->cur]; p->q = (int)&M->pool[x]; p->id = y;||int* q = &M->pool[x]; P* p = &M->v[M->cur]; p->q = (int)q; p->id = y;}} {{M->cur++;||M->cur = M->cur + 1;}} return 1;')
-go1(0x448964,'struct P { int a, b, c; };\n'+L('Rec','8 P v[9]')+L('M_','64 int cur','68 Rec* recs'),'Value* a, int n','if (!M->recs) return 0; int c = M->cur; P* p = M->recs[c].v; {{int i = 0;||int i;||P* q; int i;}} for (i = 0; {{i != n||n != i||i < n||n > i}}; {{i++||++i}}) {{{ p->a = IV(a++); p++; }||{ p->a = IV(a); a++; p++; }||p++->a = IV(a++);}} return 1;')
-go1(0x216078,L('Obj','12 int x[53]','219 u8 n').replace('int x[53]; ','').replace('char p[12];','char p[219];') if 0 else 'struct Obj { char p[219]; u8 n; char q[16]; int list[4]; };\n'+L('M_','0 int z')+'struct G_ { char p[508]; Obj* obj; void* tab; };\nextern G_ GG;\n',V2,'if (n != 1) return 1; {{if (GG.obj->n > 3) return 1;||if (GG.obj->n >= 4) return 1;}} int v = stub_0021326c(GG.tab, fn_00041bd0(a)); if (!v) return 1; {{GG.obj->list[GG.obj->n++] = v;||Obj* o = GG.obj; o->list[o->n++] = v;}} return 1;',st('0021326c','void* t, char* s','int'))
-go1(0x44c434,L('Rec','20 int v',size=60)+L('Set','4 Rec* recs',size=12)+L('M_','4 int cur','8 {{int||void*}} mode','52 int n1','56 Set* s1','68 int n2','72 Set* s2'),V1,'int v = IV(a); if (M->mode) { {{if (!M->s2[M->n2].recs) return 0; M->s2[M->n2].recs[M->cur].v = v; return 1;||Rec* r = M->s2[M->n2].recs; if (!r) return 0; r[M->cur].v = v; return 1;}} } {{if (!M->s1[M->n1].recs) return 0; M->s1[M->n1].recs[M->cur].v = v; return 1;||Rec* r = M->s1[M->n1].recs; if (!r) return 0; r[M->cur].v = v; return 1;}}')
-go1(0x49e420,L('Rec','32 int b','41 u8 a',size=52),V1,'if (!stub_0049d30c(M)) return 0; {{Rec* r = stub_0049d6c4(M); int i = stub_0049d5d4(M); ||}}{{int x = IV(a++); int y = IV(a);||int x = IV(a); int y = IV(a + 1);}} RR.a = x; RR.b = y; return 1;'.replace('RR','r[i]') ,st('0049d30c','M_* m','bool')+st('0049d6c4','M_* m','Rec*')+st('0049d5d4','M_* m','int')) if 0 else go1(0x49e420,'struct M_;\n'+L('Rec','32 int b','41 u8 a',size=52),V1,'if (!stub_0049d30c(M)) return 0; {{Rec* r = &stub_0049d6c4(M)[stub_0049d5d4(M)];||Rec* q = stub_0049d6c4(M); Rec* r = &q[stub_0049d5d4(M)];||Rec* q = stub_0049d6c4(M); int i = stub_0049d5d4(M); Rec* r = q + i;}} {{int x = IV(a++); r->b = IV(a); r->a = x;||int x = IV(a++); int y = IV(a); r->a = x; r->b = y;||r->a = IV(a++); r->b = IV(a);}} return 1;',st('0049d30c','M_* m','bool')+st('0049d6c4','M_* m','Rec*')+st('0049d5d4','M_* m','int'))
-go1(0x421b58,L('Rec','8 int* list',size=44)+L('M_','12 Rec* recs','20 int cur','28 int k'),V1,'if (!stub_00420a80(M, 1)) return 0; M->recs[M->cur].list[M->k] = 0; {{M->recs[M->cur].list[M->k] = IV(a);||int* p = &M->recs[M->cur].list[M->k]; *p = IV(a);}} M->k++; return 1;',st('00420a80','M_* m, int k','bool'))
+import g3; from g3 import *
+from chain import *
+import sys; AR=g1.AR; R=g2.R
+L=[]
+P5=[p for p in g2.P if 'bool at(const T& x) { if (n >= cap) return false' in p][0]
+ATS=['if (n < cap) { T* q = d + n; if (q) *q = x; n++; return true; } return false;','if (n >= cap) return false; T* q = d + n; if (q) { *q = x; n++; } return true;','if (n >= cap) return false; T* q = d + n; if (!q) return false; new (q) T(x); n++; return true;','if (n >= cap) return false; if (d + n) { new (d + n) T(x); ++n; } return true;','if (n >= cap) return false; T* q = d + n; if (q) { new (q) T(x); ++n; } return true;']
+ES=['struct E { void* a; void* b; void* c; };','struct E { void* a; void* b; void* c; E(const E& o) : a(o.a), b(o.b), c(o.c) {} };','struct E { int a; int b; int c; };','struct E { void* a; int b; void* c; };']
+for i,a in enumerate(ATS):
+  for j,e in enumerate(ES):
+    if 'E(const' not in e or 'new' in a:
+      p='bool at(const T& x) { '+a+' } void push(const T& x) { if (!at(x)) { rsv(n + 4); at(x); } }'
+      L.append(('a%de%d'%(i,j),W+PLN+AR(R[0],p)+e+'\nvoid f(Ar<E>* t, const E& e) { t->push(e); }\n// as ._Z1fP2ArI1EERKS0_ 00c7a838\n'))
+if __name__=='__main__':
+    flags(['-O3','-fno-sched-interblock']); go('00c7a838',L,8,50)

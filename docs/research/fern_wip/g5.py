@@ -1,11 +1,22 @@
-exec(open(__import__('os').environ['S']+'/fam.py').read())
-U='union Any { int i; {{char c[4];||float f; char* s;||void* p;||u16 h[2]; void* p;}} };\n'
-go1(0x427fec,U+L('Rec','8 Any* list')+L('M_','2924 Rec* recs','2930 u16 cur','2932 u16 k'),V1,'{{Any v; v.i = IV(a); M->recs[M->cur].list[M->k] = v;||M->recs[M->cur].list[M->k].i = IV(a);||int v = IV(a); M->recs[M->cur].list[M->k].i = v;}} M->k++; return 1;')
-for ta,tb,ia,ib in (('Any','int','.i',''),('int','Any','','.i')):
- for k in ('u16','short','Any'):
-  go1(0x44c144,U+f'struct P {{ {ta} a; {tb} b; }};\n'+L('Rec','36 P* list','40 int x')+L('M_','4 u16 k','1316 int cur','1320 Rec* recs'),V1,'int x = IV(a++); int y = IV(a); M_* m = M; {{u16 k = m->k; P* p = &m->recs[m->cur].list[k];||P* p = &M->recs[M->cur].list[M->k];}} {{'+f'p->b{ib} = y; p->a{ia} = x;||p->a{ia} = x; p->b{ib} = y;'+'}} {{m->k++;||m->k = k + 1;}} return 1;') if k=='u16' else None
-go1(0x216078,'struct Obj { char p[219]; u8 n; char q[16]; int list[4]; };\n'+L('M_','0 int z')+'struct G_ { char p[508]; Obj* obj; void* tab; };\nextern G_ GG;\n',V2,'if (n != 1) return 1; if (GG.obj->n > 3) return 1; char* s = fn_00041bd0(a); int v = stub_0021326c(GG.tab, s); if (!v) return 1; {{GG.obj->list[GG.obj->n++] = v;||Obj* o = GG.obj; o->list[o->n++] = v;}} return 1;',st('0021326c','void* t, char* s','int'))
-go1(0x44c434,L('Rec','20 int v',size=60)+L('Set','4 Rec* recs',size=12)+L('M_','4 u16 cur','8 {{u8||bool}} mode','52 int n1','56 Set* s1','68 int n2','72 Set* s2'),V1,'int v = IV(a); if (M->mode) { {{if (!M->s2[M->n2].recs) return 0; M->s2[M->n2].recs[M->cur].v = v; return 1;||Rec* r = M->s2[M->n2].recs; if (!r) return 0; r[M->cur].v = v; return 1;}} } {{if (!M->s1[M->n1].recs) return 0; M->s1[M->n1].recs[M->cur].v = v; return 1;||Rec* r = M->s1[M->n1].recs; if (!r) return 0; r[M->cur].v = v; return 1;}}')
-go1(0x421b58,L('Rec','8 int* list',size=44)+L('M_','12 Rec* recs','20 int cur','28 int k'),V1,'if (!stub_00420a80(M, 1)) return 0; int* p = &M->recs[M->cur].list[M->k]; *p = 0; *p = IV(a); M->k++; return 1;',st('00420a80','M_* m, int k','bool'))
-go1(0x1e5434,L('Obj','44 u16 x','46 u16 flags')+L('M_','60 Obj* obj'),V2,'if (n != 1) return 1; Obj* o = M->obj; {{if (IV(a)) o->flags |= 8; else o->flags &= ~8;||if (IV(a) == 0) { o->flags &= ~8; return 0; } o->flags |= 8;}} return 0;')
-go1(0x42860c,'struct Rec { char p[20]; {{int||u32}} hi : 28; {{int||u32}} lo : 4; int z; };\n'+L('M_','2900 Rec* recs','2906 u16 cur'),V2,'{{M->recs[M->cur].hi = IV(a++);||int v = IV(a++); M->recs[M->cur].hi = v;||int v = IV(a); M->recs[M->cur].hi = v;}} if (n > 1) {{{ int w = IV(a); M->recs[M->cur].lo = w; }||M->recs[M->cur].lo = IV(a);||{ Rec* r = &M->recs[M->cur]; r->lo = IV(a + 1); }}} return 1;')
+import g4; from g4 import *
+from chain import *
+b=[s for l,s in L if l=='a0e2'][0]; e0=[s for l,s in L if l=='a0e0'][0]
+V=[]
+for n,s in (('i',b),('p',e0)):
+    V+=[(n+'0',s),(n+'pd',s.replace(PLN,PLN+'inline void operator delete(void*, void*) {}\n').replace('*q = x;','new (q) T(x);')),
+    (n+'thr',s.replace('void* fn_00b2e4dc(u32, u32);','void* fn_00b2e4dc(u32, u32) throw();')),
+    (n+'mc',s.replace('void fn_00bc8580(void*, const void*, u32);','void fn_00bc8580(void*, const void*, u32) throw();')),
+    (n+'all',s.replace('void* fn_00b2e4dc(u32, u32);','void* fn_00b2e4dc(u32, u32) throw();').replace('void fn_00bc8580(void*, const void*, u32);','void fn_00bc8580(void*, const void*, u32) throw();').replace('void fn_00b2e380(void*, u32);','void fn_00b2e380(void*, u32) throw();')),
+    (n+'nx',s.replace('*q = x;','new (q) T(x);')),
+    (n+'pth',s.replace('*q = x;','new (q) T(x);').replace('void* p) { return p; }','void* p) throw() { return p; }')),
+    (n+'tmp',s.replace('void push(const T& x) {','struct Gd { u32 k; Gd() : k(0) {} ~Gd() { if (k) stub_any(); } }; void push(const T& x) { Gd g;')),
+    (n+'gd',s.replace('void push(const T& x) {','struct Gd { ~Gd() {} }; void push(const T& x) { Gd g;')),
+    (n+'cp',s.replace('const E& e) { t->push(e);','const E& e) { t->push(E(e));')),
+    (n+'thf',s.replace('const E& e) { t','const E& e) throw() { t')),
+    (n+'try',s.replace('{ t->push(e); }','{ try { t->push(e); } catch (...) { throw; } }')),
+    (n+'cat',s.replace('{ t->push(e); }','{ try { } catch (...) { } t->push(e); }')),
+    (n+'cat2',s.replace('new (q) T(x);','*q = x;').replace('*q = x;','try { *q = x; } catch (...) { }')),
+    ]
+if __name__=='__main__':
+    for f in (['-O3'],['-O3','-g'],['-O3','-fno-exceptions']):
+        flags(f); go('00c7a838',V if len(f)==1 else V[:2],30,0)

@@ -1,0 +1,1 @@
+sed 's/020 clrldi \(r[0-9]*\),\(r[0-9]*\),32/zx \1,\2/g;s/add\([ir.]*\) /+\1 /g;s/000 cmpwi cr7,/c7 /g;s/3a6 mtctr r0;004 lwz r2,4(r\(..\?\));421 bctrl/CALL \1/g;s/;[0-9a-f]\{3\} /;/g;s/lwz \(r[0-9]*\),-\?[0-9]*(r2)/V \1/g;s/zx r3,r3;//g;s/mflr r0;//;s/ld r0,[0-9]*(r1);mtlr r0;+i r1,r1,[0-9]*;blr/RET/g'

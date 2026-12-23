@@ -1,14 +1,30 @@
-exec(open(__import__('os').environ['S']+'/fam.py').read())
-I='NT n = fn_00041b4c(a); '
-for a,sz,hp,le,fl,k in ((0x44e250,80,12,24,'bool',0),):
-  solve(a,R(sz)+L('M_',f'8 bool ready',f'{hp} void* heap',f'{hp+4} int n',f'{hp+8} int cur',f'{le} Rec* list'),f'int fn_{a:08x}(Value* a)','if (!M->heap) return 0; M->n = fn_00041b4c(a); M->cur = 0; void* h = fn_0037a39c(M->heap, 0); if (!h) return 0; if (M->n) { @M->list,h,M->n,Rec@ } M->ready = 0; return 1;')
-solve(0x44d640,R(8,'Sub')+L('Rec','17 u8 n','36 Sub* list','40 int x')+L('M_','4 {{int||u16||u8||bool}} k','1308 void* heap','1316 int cur','1320 Rec* recs'),'int fn_0044d640(Value* a)',I+'if (n == 0) return 1; void* h = fn_0037a39c(M->heap, 0); if (!h) return 0; Rec* r = &M->recs[M->cur]; r->n = n; @r->list,h,n,Sub@ M->k = 0; return 1;')
-for a,ls,n in ((0x499470,56,60),(0x4995a8,44,48),(0x4999c0,20,24)):
-  solve(a,R(12)+L('M_','0 void* heap',f'{ls} Rec* list',f'{n} int n'),f'int fn_{a:08x}(Value* a)',G+I+'@M->list,h,n,Rec@ M->n = n; fn_00bc2f30(M->list, 0, n * sizeof(Rec)); return 1;')
-solve(0x43c0a4,R(56)+'struct Cur { u16 '+', '.join('abcdefghijklmno')+'; };\n'+L('M_','0 void* heap','4 Rec* list','8 int n','12 int cur','16 Cur c'),'int fn_0043c0a4(Value* a)','void* h = fn_0037a39c(M->heap, 0); if (!h) return 0; M->n = fn_00041b4c(a); if (M->n) { @M->list,h,M->n,Rec@ } M->cur = 0; Cur* c = &M->c; '+' '.join(f'c->{x} = 0;' for x in 'abcdefghijklmno')+' return 1;')
-solve(0x43533c,R(20)+L('M_','4 void* heap','8 int n','12 int cur','16 Rec* list'),'int fn_0043533c(Value* a)','if (!M->heap) return 0; M->n = fn_00041b4c(a); M->cur = 0; void* h = fn_0037a39c(M->heap, 0); if (!h) return 0; {{if (!M->n) return 1; u32 s = M->n * sizeof(Rec); if (s == 0) { M->list = 0; return 1; }||if (!M->n) return 1; u32 s = M->n * sizeof(Rec); if (!s) { M->list = 0; } else { ||if (M->n) { u32 s = M->n * sizeof(Rec); if (s == 0) { M->list = 0; } else { }} M->list = (Rec*)fn_00031c3c(h, s, 16, 0); if (!M->list) return 0; fn_00bc2f30(M->list, 0, s); {{||}||} }}} return 1;')
-solve(0x44ce2c,R(224)+L('M_','1340 void* heap','1344 int n','1348 int cur','1352 Rec* list'),'int fn_0044ce2c(Value* a)','if (!M->heap) return 0; M->n = fn_00041b4c(a); M->cur = 0; void* h = fn_0037a39c(M->heap, 0); if (!h) return 0; if (M->n) { u32 s = M->n * sizeof(Rec); if (s == 0) { M->list = 0; } else { M->list = (Rec*)fn_00031c3c(h, s, 16, 0); if (!M->list) return 0; fn_00bc2f30(M->list, 0, s); } } else { M->list = 0; } return 1;')
-solve(0x46d154,R(28,'Sub')+L('Rec','0 int id','4 int n','8 Sub* list')+L('M_','84 void* heap','88 Rec* cur','92 int k')+'struct T;\nextern T* H_;\nextern "C" int fn_000769b4(T*, float, int, int, int, int);\n','int fn_0046d154(Value* a)','M->cur->id = fn_000769b4(H_, fn_00041bd0(a++), 0, -1, 0, 0); M->cur->n = fn_00041b4c(a); void* h = fn_0037a39c(M->heap, 0); if (!h) return 0; if (M->cur->n) { @M->cur->list,h,M->cur->n,Sub@ } M->k = 0; return 1;')
-solve(0x49052c,R(16,'Sub')+L('Rec','10 u16 n','16 Sub* list')+L('M_','0 int state','24 void* heap','32 int cur','36 Rec* recs'),'int fn_0049052c(Value* a)','void* h = fn_0037a39c(M->heap, 0); if (!h) return 0; '+I+'{{||Rec* r = &M->recs[M->cur - 1]; }}{{if (n == 0) { RR->list = 0; RR->n = 0; } else { ||if (n) {}} {{RR->n = n; RR->list = (Sub*)fn_00031c3c(h, n * sizeof(Sub), 16, 0); fn_00bc2f30(RR->list, 0, n * sizeof(Sub));||RR->n = n; RR->list = (Sub*)fn_00031c3c(h, n * sizeof(Sub), 16, 0); fn_00bc2f30(RR->list, 0, n * sizeof(Sub));}} }{{|| else { RR->list = 0; RR->n = 0; }}} M->state = 0; return 1;'.replace('RR->','M->recs[M->cur - 1].'))
-solve(0x490628,R(4,'Sub')+L('Rec','8 u8 n','12 Sub* list',size=20)+L('M_','0 int state','24 void* heap','28 {{int||void*}} f1c','32 int cur','36 Rec* recs'),'int fn_00490628(Value* a)','if (!M->recs) return 0; if (!M->f1c) return 0; '+G+I+'{{if (n == 0) { RR->n = 0; RR->list = 0; } else { ||if (n) {}} {{RR->n = n; RR->list = (Sub*)fn_00031c3c(h, n * sizeof(Sub), 16, 0); fn_00bc2f30(RR->list, 0, n * sizeof(Sub));||Rec* r = &M->recs[M->cur - 1]; r->n = n; r->list = (Sub*)fn_00031c3c(h, n * sizeof(Sub), 16, 0); fn_00bc2f30(r->list, 0, n * sizeof(Sub));}} }{{|| else { RR->n = 0; RR->list = 0; }}} M->state = 0; return 1;'.replace('RR->','M->recs[M->cur - 1].'))
-solve(0x430a94,L('Rec','0 int a','4 int b','8 int n','12 int* list')+L('M_','0 void* heap','4 int cur','8 int k','80 Rec* recs'),'int fn_00430a94(Value* a)','{{int x = fn_00041b4c(a++); int y = fn_00041b4c(a++);||int x = fn_00041b4c(a); int y = fn_00041b4c(a + 1);||int x = fn_00041b4c(&a[0]); Value* v = &a[1]; int y = fn_00041b4c(v++);}} int n = fn_00041b4c({{a||a + 2||v}}); {{Rec* r = &M->recs[M->cur]; ||}}RR->a = x; RR->b = y; RR->n = n; if (n == 0) { RR->list = 0; return 0; } {{void* h = fn_0037a39c(M->heap, 0); int* p = (int*)fn_00031c3c(h, n * 4, 16, 0);||int* p = (int*)fn_00031c3c(fn_0037a39c(M->heap, 0), n * 4, 16, 0);}} if (!p) return 0; fn_00bc2f30(p, 0, n * 4); RR->list = p; M->k = 0; return 1;'.replace('RR->','M->recs[M->cur].'))
+import f7; from f7 import *; import fam
+o=dict(F); F.clear()
+Z=lambda s:s.replace('stub_C(); virtual','stub_C(); int zz; virtual')
+for x in ('00b54d58','00b54ec0','00b54bd0','00b4b27c'):
+    F[x]=[(l+w,Z(s) if not w else Z(s).replace('virtual ~L1() {} };','virtual ~L1() {} };\nstruct L0_ : L1 { L0_(int y, int z) : L1(y, z) {} virtual ~L0_() {} };').replace('T : L1','T : L0_').replace(': L1(y, z), ',': L0_(y, z), ')) for l,s in o[x] if l[0] in 'a' for w in ('','w')]
+for x in ('00aece1c','00aed0c8'):
+    F[x]=[]
+    b0=o[x][0][1]
+    body=b0[b0.index('Op f(T* t)'):b0.index('\n// as')]
+    for k,b in enumerate(('Op& h = t->h; if (!h.g()) h = Op(gg->mk(s1, s2)); return h;','Op& h = t->h; if (!h) h = Op(gg->mk(s1, s2)); return h;','Op& h = t->h; Rx* p = h.p; if (!p) { h = Op(gg->mk(s1, s2)); p = h.p; } return Op(p);','Op& h = t->h; if (!h.g()) { h = Op(gg->mk(s1, s2)); } return Op(h.g());','Op& h = t->h; if (h.p) return h; h = Op(gg->mk(s1, s2)); return h;')):
+      for r,(a,c) in enumerate((('Op() : p(0) {}','Op() : p(0) {} Rx* g() const { return p; } bool operator!() const { return p == 0; }'),('Op() : p(0) {}','Op() : p(0) {} Rx* g() const { return (Rx*)(u32)p; } bool operator!() const { return !(bool)p; }'))):
+       for q in (0,1,2):
+        s=b0.replace(body,'Op f(T* t) { '+b+' }').replace(a,c)
+        if q==1: s=s.replace('Op(const Op& o) : p(o.p) { if (p)','Op(const Op& o) : p(o.g()) { if (p != 0)')
+        if q==2: s=s.replace('Op(const Op& o) : p(o.p) { if (p) fn_00b2df78(p); }','Op(const Op& o) : p(0) { p = o.p; if (o.p) fn_00b2df78(o.p); }')
+        F[x].append('%d%d%d'%(k,r,q) and ('%d%d%d'%(k,r,q),s))
+for x in ('00b24904','00b24d64'):
+  F[x]=[]
+  for v in '1235':
+    for k,(n1,n2) in enumerate(((1,0),(0,1),(1,1),(0,2))):
+      pre=''.join('struct M%d : %s { virtual ~M%d() {} };\n'%(i,'stub_C' if i==0 else 'M%d'%(i-1),i) for i in range(n1))
+      b='M%d'%(n1-1) if n1 else 'stub_C'
+      s=Z(PB+VB[v])+pre+'struct L1 : '+b+' { Bf n; L1(const char* s) : n(s) {} virtual ~L1() {} };\n'
+      p='L1'
+      for i in range(n2): s+='struct N%d : %s { N%d(const char* s) : %s(s) {} virtual ~N%d() {} };\n'%(i,p,i,p,i); p='N%d'%i
+      for h,(e,i) in enumerate((('',''),('bool b; ',', b(z)'))):
+        if h: t='struct T : '+p+' { bool b; Ar<Op> c; T(const char* s, bool z); virtual ~T(); };\nT::T(const char* s, bool z) : '+p+'(s), b(z) {}'
+        else: t='struct N9 : '+p+' { bool b; N9(const char* s, bool z) : '+p+'(s), b(z) {} virtual ~N9() {} };\nstruct T : N9 { Ar<Op> c; T(const char* s, bool z); virtual ~T(); };\nT::T(const char* s, bool z) : N9(s, z) {}'
+        F[x].append((v+str(k)+str(h),W+s+t+'\n// as ._ZN1TC1EPKcb '+x+'\n'))
+if __name__=='__main__': main()

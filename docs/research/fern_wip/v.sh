@@ -1,0 +1,1 @@
+PYTHONPATH=tools python3 $S/sh.py "$@" | grep -v "virtual void vf\|^struct unk[^{]*;\|^extern .C\|pad_\|^{\|^}$\|^};$\|^struct .*{$\|^#incl\|^    int f_\|^    u32 f_\|^template" | cut -c1-105 | grep "^=====\|^  \*\|;\|{" | grep -v "^$"

@@ -1,7 +1,39 @@
-exec(open(__import__('os').environ['S']+'/fam.py').read())
-I='NT n = fn_00041b4c(a); '
-AN='static inline Sub* alloc_n(void* h, int n) { u32 s = n * sizeof(Sub); Sub* p = (Sub*)fn_00031c3c(h, s, 16, 0); if (p) fn_00bc2f30(p, 0, s); return p; }\n'
-solve(0x445bb0,R(8,'Sub')+L('Rec','0 int id','4 Sub* list','8 u16 n')+L('M_','4 void* heap','32 u16 cur','40 Rec* recs','44 Sub* sub'),'int fn_00445bb0(Value* a)','Rec* r = &M->recs[M->cur]; r->id = fn_00041b4c(a); u16 n = fn_00041b4c(a + 1); r->n = n; void* h = fn_0037a39c(M->heap, 0); if (!h) return 0; u32 s = n * sizeof(Sub); if (s == 0) return 0; r->list = (Sub*)fn_00031c3c(h, s, 16, 0); fn_00bc2f30(r->list, 0, s); M->sub = r->list; return 1;')
-solve(0x48c3cc,R(48)+L('M_','0 void* heap','4 Rec* list','8 int n','12 int cur','68 int state'),'int fn_0048c3cc(Value* a)','M->state = 1; if (!M->heap) return 0; void* h = fn_0037a39c(stub_0048ba60(M), 0); '+I+perm('M->n = n;','M->cur = 0;')+' @M->list,h,n,Rec@ return 1;',st('0048ba60','M_* m','void*'))
-solve(0x4350e0,R(28,'Sub')+L('Rec','4 u16 n','6 u16 cur','8 Sub* list',size=20)+L('M_','4 void* heap','12 int cur','16 Rec* recs'),'int fn_004350e0(Value* a)','Rec* r = &M->recs[M->cur]; r->n = fn_00041b4c(a); r->cur = 0; void* h = fn_0037a39c(M->heap, 0); if (!h) return 0; {{int ret = 1;||bool ret = true;}} if (r->n) { {{u32 s = r->n * sizeof(Sub); if (s == 0) { r->list = 0; } else { r->list = (Sub*)fn_00031c3c(h, s, 16, 0); if (r->list) fn_00bc2f30(r->list, 0, s); else ret = 0; }||u32 s = r->n * sizeof(Sub); if (s) { r->list = (Sub*)fn_00031c3c(h, s, 16, 0); if (r->list) fn_00bc2f30(r->list, 0, s); else ret = 0; } else { r->list = 0; }||u32 s = r->n * sizeof(Sub); r->list = (Sub*)get(h, s); if (r->list) fn_00bc2f30(r->list, 0, s); else if (s) ret = 0;||u32 s = r->n * sizeof(Sub); if (s) { r->list = (Sub*)fn_00031c3c(h, s, 16, 0); if (!r->list) return 0; fn_00bc2f30(r->list, 0, s); } else { r->list = 0; }||u32 s = r->n * sizeof(Sub); if (s) { r->list = (Sub*)fn_00031c3c(h, s, 16, 0); if (r->list) { fn_00bc2f30(r->list, 0, s); return 1; } return 0; } r->list = 0;}} } return ret;')
-solve(0x4a7c20,R(12,'Sub')+L('Set','48 int n','52 Sub* list')+L('M_','8 void* heap','12 Set* sets','20 int cur','24 int k')+'extern "C" { void* fn_00031c3c(void*, u32, int, int); void* fn_00bc2f30(void*, int, u32); }\n'+AN,'int fn_004a7c20(Value* a)','{{void* h = fn_0037a39c(M->heap, 0); Set* set = &M->sets[M->cur];||void* h = fn_0037a39c(M->heap, 0); Set* sets = M->sets; int c = M->cur; Set* set = &sets[c];||Set* set; void* h = fn_0037a39c(M->heap, 0); set = &M->sets[M->cur];}} {{int n = fn_00041b4c(a);||u32 n = fn_00041b4c(a);}} {{Sub* p = alloc_n(h, n); if (!p) return 0;||u32 s = n * sizeof(Sub); Sub* p = (Sub*)fn_00031c3c(h, s, 16, 0); if (!p) return 0; fn_00bc2f30(p, 0, s);||Sub* p = (Sub*)fn_00031c3c(h, n * sizeof(Sub), 16, 0); if (!p) return 0; fn_00bc2f30(p, 0, n * sizeof(Sub));||u32 s = n * sizeof(Sub); void* p = fn_00031c3c(h, s, 16, 0); if (!p) return 0; fn_00bc2f30(p, 0, s);}} {{set->n = n; set->list = (Sub*)p;||set->list = (Sub*)p; set->n = n;}} M->k = 0; return 1;')
+import f6; from f6 import *; import fam
+F.clear()
+MP='static inline int mp(u32 k) { switch (k) { %s } return 6; }\n'
+O={'a':'case 1: return 1; case 7: return 7; case 5: return 5; case 4: return 4; case 3: return 3; case 2: return 2;',
+'b':'case 0: return 6; case 1: return 1; case 7: return 7; case 5: return 5; case 4: return 4; case 3: return 3; case 2: return 2; case 6: return 6;',
+'c':'case 1: return 1; case 2: return 2; case 3: return 3; case 4: return 4; case 5: return 5; case 7: return 7;','d':'case 2: return 2; case 3: return 3; case 4: return 4; case 5: return 5; case 7: return 7; case 1: return 1; default: return 6;'}
+B='struct L1 : stub_C { int b, a; L1(int y, int z) : b(z), a(y) {} virtual ~L1() {} };\n'
+for x in ('00b54d58','00b54ec0','00b54bd0'):
+  for o in O:
+    M=MP%O[o]
+    D1='struct T : L1 { Op p; int t; T(int k, Rx* q, int y, int z)%s; virtual ~T(); };\n'
+    D2='struct L2 : L1 { Op p; L2(Rx* q, int y, int z) : L1(y, z), p(q) {} virtual ~L2() {} };\nstruct T : L2 { int t; T(int k, Rx* q, int y, int z)%s; virtual ~T(); };\n'
+    for n,(d,i) in enumerate(((D1,'L1(y, z), p(q)'),(D2,'L2(q, y, z)'))):
+      for m,b in enumerate((' : '+i+', t(mp(k)) {}',' : '+i+' { t = mp(k); }')):
+        if x!='00b54bd0': s=d%''+'T::T(int k, Rx* q, int y, int z)'+b+'\n// as ._ZN1TC1EiP2Rxii '+x+'\n'
+        else: s=d%b.replace('}',' }')+'T* f(int k, Rx* q, int y, int z) { return new T(k, q, y, z); }\n// as ._Z1fiP2Rxii '+x+'\n'; s=s.replace('};;','} ;').replace(' };',' };')
+        if x=='00b54bd0': s=s.replace('{ };','{}').replace(' }; virtual ~T',' } virtual ~T')
+        s=W+PF+M+B+s
+        F.setdefault(x,[]).append((o+str(n)+str(m),s)); F[x].append((o+str(n)+str(m)+'r',s.replace('Op(Rx* q) : p(q)','Op(Rx* const& q) : p(q)').replace('L2(Rx* q','L2(Rx* const& q')))
+x='00b4b27c'
+F[x]=[(o,W+PF+MP%O[o]+'struct L1 : stub_C { int b, a; L1(int y, int z) : b(z), a(y) {} virtual ~L1() {} };\nstruct T : L1 { int t; T(int k, int y, int z) : L1(y, z), t(mp(k)) {} virtual ~T(); };\nT* f(void*, int k, int y, int z) { return new T(k, y, z); }\n// as ._Z1fPviii '+x+'\n') for o in O]
+F[x]+=[(l+'n',s.replace('f(void*, ','f(').replace('Pviii','iii')) for l,s in F[x]]
+for x,o,vo in (('00aece1c',18,32),('00aed0c8',17,28)):
+  H='struct G { %s virtual Rx* mk(const char*, const char*); };\nextern "C" { extern G* gg; extern char s1[], s2[]; }\nstruct T { int z[%d]; Op h; };\n'%(' '.join('virtual void v%d();'%i for i in range(vo//4)),o)
+  for k,b in enumerate(('Op& h = t->h; if (!h.p) h = Op(gg->mk(s1, s2)); return h;','Op& h = t->h; if (!h.p) h = gg->mk(s1, s2); return Op(h.p);','Op& h = t->h; if (h.p == 0) { Op n(gg->mk(s1, s2)); h = n; } return Op(h.p);')):
+    for r in (0,1):
+      s=W+PF+H+'Op f(T* t) { '+b+' }\n// as ._Z1fP1T '+x+'\n'
+      F.setdefault(x,[]).append((str(k)+'r'*r,s.replace('Op(const Op& o) : p(o.p) { if (p)','Op(const Op& o) { p = o.p; if (p)') if r else s))
+# string ctor with old Bf wrappers
+for x in ('00b24904','00b24d64'):
+  P=PB+VB['1'].replace('Bf(const char* s) { p = dup(a, s); }','Bf(const char* const& s) { p = dup(a, s); }')
+  for k,(a,b,i) in enumerate((('struct L1 : stub_C { Bf n; L1(const char* s) : n(s) {} virtual ~L1() {} };\nstruct T : L1 { bool b; Ar<Op> c; ','','L1(s)'),)):
+    for r,c in enumerate(('stub_C(); int zz; ','stub_C(); int zz; stub_C(int); ')):
+      for v in '1235':
+        for q in (0,1):
+          P=PB+(VB[v].replace('const char* s) {','const char* const& s) {',3) if q else VB[v])
+          aa=a.replace('L1(const char* s)','L1(const char* const& s)') if q else a
+          F.setdefault(x,[]).append((v+str(k)+str(r)+str(q),W+P.replace('stub_C(); ',c,1)+aa+'T(const char* s, bool z); virtual ~T(); };\nT::T(const char* s, bool z) : '+i+', b(z) {}\n// as ._ZN1TC1EPKcb '+x+'\n'))
+if __name__=='__main__': main()

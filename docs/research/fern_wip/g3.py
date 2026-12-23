@@ -1,10 +1,7 @@
-exec(open(__import__('os').environ['S']+'/fam.py').read())
-for a,base in ((0x428ce8,2868),(0x427fec,2924)):
-  for bf in ('u32 cur : 16; u32 k : 16;','u16 cur; u16 pad : 0; u32 k : 16;','union { struct { u16 cur, k; }; int both; };'):
-    go1(a,L('Rec','8 int* list')+L('M_',f'{base} Rec* recs').replace(' };',f' u16 z; {bf} }};' if 'both' not in bf and bf.startswith('u16') else f' int x0 : 16; {bf} }};' if 0 else f' u16 z; {bf} }};') if 0 else L('Rec','8 int* list')+L('M_',f'{base} Rec* recs').replace(' };',f' short z; {bf} }};') if 0 else L('Rec','8 int* list')+L('M_',f'{base} Rec* recs').replace(' };',' u32 z : 16; u32 cur : 16; u32 k : 16; };' if bf.startswith('u32') else ' u16 z, cur; u32 k : 16; };' if bf.startswith('u16') else ' u16 z, cur; union { u16 k; int kk; }; };'),V1,'int v = IV(a); M->recs[M->cur].list[M->k] = v; M->k++; return 1;')
-for bf in ('u32 k : 16;','union { u16 k; int kk; };'):
-  go1(0x44c144,'struct P { int a, b; };\n'+L('Rec','36 P* list','40 int x')+L('M_','1316 int cur','1320 Rec* recs').replace('{ char p[1316];','{ int z; '+bf+' char p[1308];'),V1,'int x = IV(a++); int y = IV(a); {{u16 k = M->k; P* p = &M->recs[M->cur].list[k];||int k = M->k; P* p = &M->recs[M->cur].list[k];||P* p = &M->recs[M->cur].list[M->k];}} {{p->b = y; p->a = x;||p->a = x; p->b = y;}} {{M->k = k + 1;||M->k++;}} return 1;')
-go1(0x1e4a44,L('Obj','12 u16 mode','44 u32 flags')+L('M_','60 Obj* obj'),V2,'if (n != 1) return 1; Obj* o = M->obj; {{int v = (u16)IV(a);||int v = IV(a) & 0xffff;}} o->mode = v; if (v > 3) o->mode = 3; o->flags |= 0x80000000; return 0;')
-for a,m in ((0x448770,'b'),(0x448964,'a')):
- for ty in ('int','u32'):
-  go1(a,'struct P { int a, b, c; };\n'+L('Rec','8 P v[9]')+L('M_','64 int cur','68 Rec* recs'),f'Value* a, {ty} n','if (!M->recs) return 0; {{int c = M->cur; ||}}P* p = {{M->recs[CC].v||&M->recs[CC].v[0]}}; {{int||u32}} '.replace('CC','c')+'i; for (i = 0; {{i < n||i != n}}; i++) {{'+f'p[i].{m} = IV(a++);||p++->{m} = IV(a++);||{{ p->{m} = IV(a++); p++; }}'+'}} return 1;')
+import g2; from g2 import *
+from chain import *
+B2='struct E { int a, b, c; };\nvoid f(Ar<E>* t, const E& e) { t->push(e); }\n// as ._Z1fP2ArI1EERKS0_ 00c7a838\n'
+for l,s in list(F['00c7a838']):
+    if l[:2] in('r0','r1'): F['00c7a838'].append((l+'e',s[:s.index('struct E {')]+B2))
+if __name__=='__main__':
+    flags(['-O3','-fno-sched-interblock']); go('00c7a838',F['00c7a838'],12,50)

@@ -1,7 +1,7 @@
 import struct,sys,itertools,pickle,os
 from h69 import *
 from common import *
-o=Original();FN=load_functions(); M={int(l[:8],16) for l in open('/home/user/land/build/check_base27.log') if ' MATCH' in l}
+o=Original();FN=load_functions(); M={int(l[:8],16) for l in open('/home/user/land/build/check_base28.log') if ' MATCH' in l}
 def parse(a):
     n=FN[a]; w=struct.unpack('>%dI'%(n//4),o.read(a,n//4*4)); checks=[]; i=0; call=None
     last=None

@@ -4,10 +4,15 @@ from concurrent.futures import ThreadPoolExecutor
 os.makedirs('build/try/sw',exist_ok=True)
 EX='extern "C" void stub_any();\n'
 FLAGS=[]
+def blk(o,addr):
+    # only the target function's part of try.py's output
+    p=re.split(r'(?m)^(?=[0-9a-f]{8} +[0-9.]+%)',o)
+    q=[x for x in p if x.startswith(addr)]
+    return q[0] if q else o
 def one(a):
     addr,i,lab,src=a
     f=f'build/try/sw/{addr}_{i}.cpp'; open(f,'w').write(EX+src)
-    t=subprocess.run(['python3','tools/try.py',f,'-d']+FLAGS,capture_output=True,text=True); o=t.stdout+t.stderr
+    t=subprocess.run(['python3','tools/try.py',f,'-d']+FLAGS,capture_output=True,text=True); o=blk(t.stdout,addr)+t.stderr
     if 'MATCH' in o: return (0,lab,f,'MATCH')
     L=[];Rr=[];NL=[0,0]
     for l in o.splitlines():
@@ -37,6 +42,7 @@ def sweep(addr,items,top=6):
 
 def show(addr,f,n=24):
     t=subprocess.run(['python3','tools/try.py',f,'-d']+FLAGS,capture_output=True,text=True).stdout
+    t=blk(t,addr)
     A=[[],[]]
     for l in t.splitlines():
         if ' | ' not in l: continue

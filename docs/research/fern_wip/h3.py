@@ -1,10 +1,15 @@
-from hdr import *
-P0='struct P { char p[160]; vm_mat4 m; }; struct T { char p[36]; P* f; };\n'
-L=['vm_mat4 fn_0009c870(T* t) { return t->f->m; }','vm_mat4 fn_0009c870(T* t) { vm_mat4 r; r = t->f->m; return r; }','vm_mat4 fn_0009c870(T* t) { const vm_mat4& m = t->f->m; return vm_mat4(m.c0, m.c1, m.c2, m.c3); }',
-'vm_mat4 fn_0009c870(T* t) { vm_mat4 r = t->f->m; return vm_mat4(r); }',
-'vm_mat4 fn_0009c870(T* t) { vm_mat4 r; r.c0 = t->f->m.c0; r.c1 = t->f->m.c1; r.c2 = t->f->m.c2; r.c3 = t->f->m.c3; return r; }',
-'static inline const vm_mat4& g(P* t) { return t->m; }\nvm_mat4 fn_0009c870(T* t) { return g(t->f); }','static inline vm_mat4 g(P* t) { return t->m; }\nvm_mat4 fn_0009c870(T* t) { return g(t->f); }']
-il='    inline vm_mat4(const vm_mat4& o) : c0(o.c0), c1(o.c1), c2(o.c2), c3(o.c3) {}\n'
-H={'base':[],'il':[(A,il)],'noA':[(A,'')],'noC':[(C,'')],'noCD':[(C,''),(D,'')],'noABCD':[(A,''),(B,''),(C,''),(D,'')],'noACD':[(A,''),(C,''),(D,'')],'noBCD':[(B,''),(C,''),(D,'')],'ilC':[(A,il),(C,'')]}
-for i,b in enumerate(L):
-    print('#',i); run(H,{0x9c870:P0+b})
+import h1; from h1 import *; import fam
+x='00b20fdc'; s=F[x][0][1]
+C='E(int x, int y) : a(x), b(y) {}'
+OL='T* q = d + n; if (q) new (q) T(x); n++;'
+V=[('ip',s.replace(C,C+' E(const E& o) { int* p = (int*)this; p[0] = o.a; p[1] = o.b; }')),
+('ip2',s.replace(C,C+' E(const E& o) { st(&a, o.a); st(&b, o.b); } static void st(int* p, int v) { *p = v; }')),
+('ln',s.replace(OL,'T* q = d + n; if (q) new (q) T(x); in(n); ').replace('bool at(','static void in(u32& k) { k++; } bool at(')),
+('ln2',s.replace(OL,'u32* k = &n; T* q = d + *k; if (q) new (q) T(x); ++*k; ')),
+('arr',s.replace('struct E { int a, b; '+C+' };','struct E { int v[2]; E(int x, int y) { v[0] = x; v[1] = y; } };')),
+('arr2',s.replace('struct E { int a, b; '+C+' };','struct E { int v[2]; E(int x, int y) { v[0] = x; v[1] = y; } E(const E& o) { for (int i = 0; i < 2; i++) v[i] = o.v[i]; } };')),
+('op',s.replace('struct E {','struct I { int v; I(int x) : v(x) {} };\nstruct E {').replace('int a, b; E(','I a, b; E(')),
+('opc',s.replace('struct E {','struct I { int v; I(int x) : v(x) {} I(const I& o) : v(o.v) {} };\nstruct E {').replace('int a, b; E(','I a, b; E(')),
+('two',s.replace('u32 cap; u32 n; T* d; Ar()','u32 cap; u32 n; T* d; Ar()').replace('.a.push(E(a, b))','.a.push2(a, b)').replace('bool at(','bool at2(const int& a, const int& b) { if (n < cap) { T* q = d + n; if (q) new (q) T(a, b); n++; return true; } return false; } void push2(const int& a, const int& b) { if (!at2(a, b)) { rsv(n + 4); at2(a, b); } } bool at('))]
+V+=[(l+'I',t.replace('void f(T* t, int i, int j, int a, int b) { t->g[i].e[j].a.push','static inline void pu(Q& q, int a, int b) { q.a.push').replace('(E(a, b)); }','(E(a, b)); }\nvoid f(T* t, int i, int j, int a, int b) { pu(t->g[i].e[j], a, b); }').replace('push2(a, b); }','push2(a, b); }\nvoid f(T* t, int i, int j, int a, int b) { pu(t->g[i].e[j], a, b); }')) for l,t in V]
+flags(['-O3']); go(x,V,20,60)

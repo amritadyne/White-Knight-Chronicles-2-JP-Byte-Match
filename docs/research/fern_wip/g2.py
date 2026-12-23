@@ -1,19 +1,26 @@
-exec(open(__import__('os').environ['S']+'/fam.py').read())
-SZ['short']=2
-for a,base in ((0x428ce8,2868),):
-  for nm,el in (('union','union El { int i; u16 h[2]; };\n'),('st','struct El { int i; };\n'),('stv','union El { int i; char c[4]; };\n')):
-    print(nm,end=' '); go1(a,el+L('Rec','8 El* list')+L('M_',f'{base} Rec* recs',f'{base+6} u16 cur',f'{base+8} u16 k'),V1,'{{int v = IV(a); M->recs[M->cur].list[M->k].i = v;||M->recs[M->cur].list[M->k].i = IV(a);||El e; e.i = IV(a); M->recs[M->cur].list[M->k] = e;}} {{M->k++;||M->k = M->k + 1;}} return 1;')
-  print('vol',end=' '); go1(a,L('Rec','8 int* list')+L('M_',f'{base} Rec* recs',f'{base+6} u16 cur').replace(' };',' volatile u16 k; };'),V1,'int v = IV(a); M->recs[M->cur].list[M->k] = v; {{M->k++;||M->k = M->k + 1;}} return 1;')
-for el,s in (('struct P { int a, b; };\n',''),('union El { int i; u16 h[2]; };\nstruct P { El a, b; };\n','.i')):
-  go1(0x44c144,el+L('Rec','36 P* list','40 int x')+L('M_','4 u16 k','1316 int cur','1320 Rec* recs'),V1,'int x = IV(a++); int y = IV(a); {{u16 k = M->k; P* p = &M->recs[M->cur].list[k];||int k = M->k; P* p = &M->recs[M->cur].list[k];||P* p = &M->recs[M->cur].list[M->k];}} {{'+f'p->b{s} = y; p->a{s} = x;||p->a{s} = x; p->b{s} = y;'+'}} {{M->k = k + 1;||M->k++;}} return 1;')
-go1(0x49ca50,L('Rec','0 int x','4 int a[8]','36 int b[8]')+L('M_','16 Rec* r','24 int cur'),V1,'int x = IV(a++); int y = IV(a); {{int i = M->cur; Rec* r = M->r; r->a[i] = x; r->b[i] = y; M->cur = i + 1;||Rec* r = M->r; int i = M->cur; r->a[i] = x; r->b[i] = y; M->cur = i + 1;||int i = M->cur; M->r->a[i] = x; M->r->b[i] = y; M->cur = i + 1;||int i = M->cur++; M->r->a[i] = x; M->r->b[i] = y;}} return 1;')
-go1(0x429068,L('Rec','14 u8 v',size=24)+L('M_','2388 Rec* recs','2394 u16 cur'),V1,'{{u32 v = IV(a);||int v = IV(a);}} {{if (v > 255) M->recs[M->cur].v = 255; else M->recs[M->cur].v = v; return 1;||if (v > 255) { M->recs[M->cur].v = 255; return 1; } M->recs[M->cur].v = v; return 1;||Rec* r = &M->recs[M->cur]; if (v > 255) { r->v = 255; return 1; } r->v = v; return 1;||if (v > 255) { M->recs[M->cur].v = 0xff; } else { M->recs[M->cur].v = v & 0xff; } return 1;}}')
-for a,off in ((0x4aacb8,7),(0x4aad50,4)):
-  go1(a,L('Rec',f'{off} u8 v[3]',size=12)+L('M_','32 int cur','36 Rec* recs'),V1,'if (!M->recs) return 0; {{int i; Rec* r = &M->recs[M->cur]; for (i = 0; i < 3; i++) r->v[i] = IV(a++);||Rec* r = &M->recs[M->cur]; for (int i = 0; i < 3; i++) r->v[i] = IV(a++);||Rec* r = &M->recs[M->cur]; for (int i = 0; i < 3; i++, a++) r->v[i] = IV(a);||Rec* r = &M->recs[M->cur]; int i = 0; do { r->v[i] = IV(a++); } while (++i < 3);||Rec* r = &M->recs[M->cur]; for (int i = 0; i < 3; i++) *(r->v + i) = IV(a++);||Rec* r = M->recs + M->cur; for (int i = 0; i < 3; i++) { int v = IV(a); r->v[i] = v; a++; }||u8* r = M->recs[M->cur].v; for (int i = 0; i < 3; i++) r[i] = IV(a++);||Rec& r = M->recs[M->cur]; for (int i = 0; i < 3; i++) r.v[i] = IV(a++);||int c = M->cur; Rec* r = &M->recs[c]; for (int i = 0; i < 3; i++) r->v[i] = IV(a++);||Rec* q = M->recs; Rec* r = &q[M->cur]; for (int i = 0; i < 3; i++) r->v[i] = IV(a++);}} return 1;')
-go1(0x446c08,L('Rec','16 int v[8]')+L('M_','0 {{int||void*}} ok','8 int cur','12 Rec* recs'),V1,'if (!M->ok) return 0; {{Rec* r = &M->recs[M->cur]; int i; for (i = 0; i < 8; i++) r->v[i] = IV(a++);||int i; Rec* r = &M->recs[M->cur]; for (i = 0; i < 8; i++) r->v[i] = IV(a++);||Rec& r = M->recs[M->cur]; for (int i = 0; i < 8; i++) r.v[i] = IV(a++);||Rec* q = M->recs; Rec* r = &q[M->cur]; for (int i = 0; i < 8; i++) r->v[i] = IV(a++);||int c = M->cur; Rec* r = &M->recs[c]; for (int i = 0; i < 8; i++) r->v[i] = IV(a++);}} return 1;')
-go1(0x1e4a44,L('Obj','12 u16 mode','44 u32 flags')+L('M_','60 Obj* obj'),V2,'if (n != 1) return 1; Obj* o = M->obj; o->mode = IV(a); if (o->mode > 3) o->mode = 3; {{o->flags |= 0x80000000;||o->flags = o->flags | 0x80000000;}} return 0;')
-for a,m in ((0x448770,'b'),(0x448964,'a')):
- for ty in ('int','u32'):
-  go1(a,'struct P { int a, b, c; };\n'+L('Rec','8 P v[9]')+L('M_','64 int cur','68 Rec* recs'),f'Value* a, {ty} n','if (!M->recs) return 0; Rec* r = &M->recs[M->cur]; {{int||u32}} '+'i; for (i = 0; {{i < n||i != n}}; i++) '+f'r->v[i].{m} = IV(a++); return 1;')
-go1(0x429348,'struct P { u8 a, b, c, d; };\n'+L('Rec','0 P v[65]')+L('M_','2368 Rec* recs','2374 u16 cur'),V2,'Rec* r = &M->recs[M->cur]; for (int i = 0; i < n; i++) r->v[i].a = IV(a++); return 1;')
-go1(0x4309ac,'struct P { int id; int* q; };\n'+L('M_','4 int cur','16 int* pool','20 P v[4]').replace('P v[4]','P v[9]'),V1,'int x = IV(a++); int y = IV(a); {{M->v[M->cur].q = &M->pool[x]; M->v[M->cur].id = y;||P* p = &M->v[M->cur]; p->q = &M->pool[x]; p->id = y;||M->v[M->cur].id = y; M->v[M->cur].q = &M->pool[x];}} M->cur++; return 1;')
+import g1; from g1 import *
+from chain import *
+import fam
+AL='fn_00b2e4dc(m * sizeof(T), 16)'
+R=['void rsv(u32 m) { if (cap > m) return; T* q = (T*)%s; fn_00bc8580(q, d, n * sizeof(T)); if (d) fn_00b2e380(d, cap * sizeof(T)); d = q; cap = m; }'%AL,
+'void rsv(u32 m) { if (m < cap) { return; } else { T* q = (T*)%s; for (u32 i = 0; i < 0; i++) d[i].~T(); fn_00bc8580(q, d, n * sizeof(T)); if (d) fn_00b2e380(d, cap * sizeof(T)); d = q; cap = m; } }'%AL,
+'void rsv(u32 m) { if (cap > m) return; T* q = 0; if (m) q = (T*)%s; if (q) fn_00bc8580(q, d, n * sizeof(T)); if (d) fn_00b2e380(d, cap * sizeof(T)); d = q; cap = m; }'%AL,
+'void rsv(u32 m) { if (cap > m) return; T* q = (T*)%s; if (n) fn_00bc8580(q, d, n * sizeof(T)); if (d) fn_00b2e380(d, cap * sizeof(T)); d = q; cap = m; }'%AL]
+R+=[R[0].replace('fn_00bc8580(q, d, n * sizeof(T));','if (n > 0) fn_00bc8580(q, d, n * sizeof(T));'),
+'void rsv(u32 m) { if (cap > m) return; T* q = (T*)%s; cpy(q, d, n); fre(d, cap); d = q; cap = m; } static void cpy(T* q, T* d, u32 n) { if (q != d) fn_00bc8580(q, d, n * sizeof(T)); } static void fre(T* d, u32 c) { if (d) fn_00b2e380(d, c * sizeof(T)); }'%AL]
+P=['bool push(const T& x) { if (n >= cap) rsv(n + 4); if (n >= cap) return false; new (d + n) T(x); n++; return true; }',
+'void push(const T& x) { if (n >= cap) rsv(n + 4); if (n < cap) { new (d + n) T(x); ++n; } }',
+'void push(const T& x) { if (n < cap) { new (d + n) T(x); ++n; return; } rsv(n + 4); if (n < cap) push(x); }',
+'void push(const T& x) { if (n < cap) { T* q = d + n; if (q) { *q = x; n = n + 1; } } else { rsv(n + 4); if (n < cap) push(x); } }',
+'void push(const T& x) { while (n >= cap) { u32 o = cap; rsv(n + 4); if (cap == o) return; } new (d + n) T(x); n++; }',
+'bool at(const T& x) { if (n >= cap) return false; T* q = d + n; if (q) { *q = x; n++; } return true; } void push(const T& x) { if (!at(x)) { rsv(n + 4); at(x); } }',
+'T* gt() { if (n >= cap) return 0; return d + n; } bool at(const T& x) { T* q = gt(); if (!q) return false; new (q) T(x); n++; return true; } void push(const T& x) { if (n >= cap) rsv(n + 4); at(x); }',
+'void push(const T& x) { if (n >= cap) { rsv(n + 4); } if (n < cap) { T* q = &d[n]; if (q != 0) { new (q) T(x); n += 1; } } }']
+F.clear()
+from g1 import AR
+B='struct E { int a, b, c; E(const E& o) { a = o.a; b = o.b; c = o.c; } };\nvoid f(Ar<E>* t, const E& e) { t->push(e); }\n// as ._Z1fP2ArI1EERKS0_ 00c7a838\n'
+for i,r in enumerate(R):
+    for j,p in enumerate(P):
+        F.setdefault('00c7a838',[]).append(('r%dp%d'%(i,j),W+PLN+AR(r,p)+B))
+if __name__=='__main__':
+    flags(['-O3']); go('00c7a838',F['00c7a838'],40,0)
