@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 20.976% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">34,806 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 20.983% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">34,813 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -10713,9 +10713,10 @@
 <g><title>auto_00b01f0c: 0.00% matched, 0.00% fuzzy, 1,024 bytes</title>
 <rect x="549.97" y="469.33" width="2.61" height="10.55" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_00b0230c: 8.67% matched, 8.67% fuzzy, 21,128 bytes</title>
+<g><title>auto_00b0230c: 14.99% matched, 14.99% fuzzy, 21,128 bytes</title>
 <rect x="552.58" y="448.94" width="18.35" height="30.93" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="552.58" y="477.19" width="18.35" height="2.68" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="552.58" y="475.24" width="18.35" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="552.58" y="475.24" width="18.35" height="4.64" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_00b07594: 13.26% matched, 13.26% fuzzy, 8,660 bytes</title>
 <rect x="570.93" y="421.22" width="16.40" height="14.18" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

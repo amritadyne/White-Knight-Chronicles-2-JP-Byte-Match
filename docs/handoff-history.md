@@ -257,6 +257,19 @@ Add a finished session's notes at the top of "Sessions".
     vector at +48 first), 00b63690 4, 00b45b34 6, 00b321c8 8, 00b329e8 8 (two
     zero registers), 00b2a000 17, 00b02c68 26, 00b5b10c/00b5b158/00b5b088/
     00b5b1c0/00b5b244 (`lhzu` copy of 12-byte records) 26-37.
+  - **Packet builders (callers of fn_00c62684, 0xb02894-0xb06074).** All write
+    `struct Hd { short a, b; union { struct { u32 v; int e, d; } i; struct
+    { short c, d; int e, g; } s; } u; }` (id, size, 12-byte union payload) and
+    derived data at +16; then `o = h->o; o->b = false; o->cur = o->beg + size`.
+    Stores through the union alias everything, so they stay ahead of the load
+    of `h->o` while the header stores move past it. A vector argument is a
+    union too, copied with `for (i < 4) p->v.u[i] = v->u[i]`. This took six
+    functions from 40 off to a match (00b02fd8 00b02c68 00b02ba4 00b02a2c
+    00b02b08 00b030b0). Sign of a union elsewhere: a register order that is
+    right only with -fno-strict-aliasing, and other parts that are then wrong.
+    Left: 00b027c4/00b03420 8 (`stvx` two places early), 00b02894, 00b02e4c,
+    00b03334 and 00b034f0 (vmx transpose), 00b03614, 00b03954, 00b01f0c,
+    00b0230c, 00b03c10, 00b042d8, 00b044a8, 00b04790, 00b06074.
   - Swapping adjacent statements automatically still pays on old near misses
     (00aee4d8, 00aee590).
   - **Declare the C library calls (strlen 00bc8710, strcpy 00bc87a0, memcpy
