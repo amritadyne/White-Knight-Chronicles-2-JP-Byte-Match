@@ -16,6 +16,21 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Warden (Havok from fnv_decomp, seventh batch, 2026-12-23): 12 of 13.**
+  Exact: 00ca7100, 00ca72d8 (hkMemoryTrackStreamReader destructors), 00ca8aa8,
+  00ca8c48, 00ca8dd8 (hkBufferedStreamWriter destructors), 00f59c88, 00f59df8,
+  00f5a008 (hkpVehicleLinearCastWheelCollide destructors), 00dd5140, 00dd5380
+  (hkpSimpleMeshShape getFirstKey, getNextKey), 00f7ea10, 00f92e28 (data chunks
+  of the delta and wavelet animations).
+  - **D1, D2 and D0 of one class are three functions from one source**: check
+    the addresses next to an open destructor for its copies first.
+  - **A stray `nop` before a loop's end in only one of the copies** means each
+    function had a section of its own: add `-ffunction-sections` in flags.txt.
+  - A constant read again in every iteration is a plain `extern float`; an
+    `extern const float` is moved out of the loop.
+  Open: 00dd5264 (hkpSimpleMeshShape::getChildShape, 88.4%: three registers in
+  the vertex copies; 270 forms).
+
 - **Warden (Havok from fnv_decomp, sixth batch, 2026-12-23): 3 more, three
   families nearly.** Exact: 00e6b100 (hkpCachingShapePhantom
   setPositionAndLinearCast), 00f59478, 00f5b34c (vehicle wheel output when the

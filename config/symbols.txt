@@ -1634,3 +1634,11 @@
 00b1e324 ._Z10f_00b1e324PvP11Rd_00b1e324
 00b27f08 ._Z10f_00b27f08PP11Pl_00b27f08P11Ky_00b27f08
 00b2ac1c ._Z10f_00b2ac1cP11Pm_00b2ac1cj
+00f59c88 ._ZN32hkpVehicleLinearCastWheelCollideD1Ev
+00f59df8 ._ZN32hkpVehicleLinearCastWheelCollideD2Ev
+00f5a008 ._ZN32hkpVehicleLinearCastWheelCollideD0Ev
+00ca7100 ._ZN25hkMemoryTrackStreamReaderD0Ev
+00ca72d8 ._ZN25hkMemoryTrackStreamReaderD1Ev
+00ca8aa8 ._ZN22hkBufferedStreamWriterD1Ev
+00ca8c48 ._ZN22hkBufferedStreamWriterD0Ev
+00ca8dd8 ._ZN22hkBufferedStreamWriterD2Ev
