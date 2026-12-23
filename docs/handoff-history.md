@@ -255,7 +255,7 @@ Add a finished session's notes at the top of "Sessions".
   **Large functions by guessing (pilot, 2026-12-23).** The script commands
   0x4ef468-0x508658 and the sorted caches 0x1f1c7c ff., 450-930 bytes, written
   from the disassembly with one shared header of classes instead of from the
-  lift: 63 of about 95 written so far are exact (25 KB with the 14 cache functions of
+  lift: 73 of about 95 written so far are exact (25 KB with the 14 cache functions of
   `resource_caches.cpp` before them), 8 of 19 in one batch on the first draft.
   A random sample above 512 bytes through the beam search gave 0 of 48.
   What decides these functions:
@@ -294,6 +294,25 @@ Add a finished session's notes at the top of "Sessions".
   a cache (resource_caches.cpp), quaternion or vector unions, the next entry
   with the same key `next_same(e)` (cache_002010bc), a handle found by name
   (cache_001f3a1c).
+  - More facts from these functions:
+    - Ids: a pointer-typed id tested against null gives another block layout
+      than a u32; nested `if`s instead of early returns keep the shared
+      epilogue at the end (004fb3f8).
+    - `lwz` + `rldicl r0,r0,39,63` is a one-bit bit-field (`bool on : 1`)
+      tested directly, not through an accessor.
+    - `addi r9,r1,N; clrldi r9,r9,32; stfs`: a simd vector written through
+      `float* f = (float*)&v`.
+    - Next entry of a cache: `entry(indices()[e->at + 1])` (`lhz 2(r9)`).
+    - A 12-byte copy with `ld`/`std`: the containing struct is 16-aligned.
+    - Guard byte and key at one anchor: function-local `static u32 key =
+      hash("...")`.
+    - Animated value: `struct { T cur, from, to; tween tw; }`, started by
+      fn_005249a4(&tw).
+    - Same-file callees (no `nop`) are static stand-ins inside
+      `extern "C" { }`; a mangled `stub_` name makes the check warn.
+  - Close: 004fb3f8 (249, order of a vector sum), 00501b78 (80),
+    004f7ebc (193), 00508658 (8), 001f1e80 and 3 copies (8), 0004c184 (8),
+    00201534 (8), 004ff06c (constant 0.0 kept in f30).
 - **Briar (Havok, 2026-12-22, from 29,038):** real C++ for groups of
   identical functions.
   - **Reflection files (tools/hkrefl.py, src/hkrefl/, +69).** A file's
