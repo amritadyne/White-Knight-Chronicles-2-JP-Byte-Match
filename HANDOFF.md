@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**33,981 of 51,929 functions match** (19.31% of the code, 1,406 units
+**33,998 of 51,929 functions match** (19.36% of the code, 1,406 units
 complete), 2026-12-23. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -76,9 +76,8 @@ Grep the history for an address before you start on it.
 **Game code**
 - **Landing pads**: 1,400 unmatched functions call `_Unwind_Resume` (0xbc3340)
   as they hold objects with destructors. Write the *class* with the handles of
-  `include/wkc2_ref.h` (a deleting destructor is `// as ._ZN1DD0Ev`; a callee in
-  the same file is a noinline stub with the body `stub_any();`, so that it may
-  throw), then change its offsets for the copies.
+  `include/wkc2_ref.h` (deleting destructor: `// as ._ZN1DD0Ev`; a callee in the
+  same file: a noinline stub, body `stub_any();`), then port it to its copies.
 - `member_arrays_at`: 326 have the shape, 13 matched. Close: fn_0068b4c4, fn_003fa8b8.
 - **Inlined vector maths** (1,400 functions, Sony vectormath and Havok): solve
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in
