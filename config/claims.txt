@@ -16,4 +16,3 @@
 # - Agents put "agent:" before the name of the person running them.
 #
 # unit or topic                       who                      claimed     note
-virtual functions of the hk* classes  agent:amritadyne (Warden)  2026-12-23  hand-matching, by class
