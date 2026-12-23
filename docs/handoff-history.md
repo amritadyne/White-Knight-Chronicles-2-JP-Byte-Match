@@ -82,6 +82,10 @@ Add a finished session's notes at the top of "Sessions".
     declared before the loop, or `m = lo + (hi - lo + 1) / 2` in the units
     that halve with a division. 004480c4, 004a6938, 00490ed0, 0044a004 and
     0044a13c differ from it.
+  - `clone.py` doesn't read hand files with a function on one line, and it
+    doesn't move members. The copies of these families were made by
+    `docs/research/fern_wip/vmath3/hclone.py` on the backup branch: callees
+    renamed, then a greedy search over the literals (one, then two at once).
   - **Tables sorted before they are searched**: a two-way bubble sort of
     16-byte records (00473158 and 4 copies): `u8 sw; do { ... } while (sw)`,
     two pointers `p = q; q++` counted by an index, the swap by
