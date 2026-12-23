@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 18.709% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">33,625 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 18.718% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">33,632 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -2292,10 +2292,9 @@
 <rect x="120.56" y="512.55" width="0.14" height="9.25" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="120.56" y="512.55" width="0.14" height="9.25" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CScene_Event: 25.97% matched, 25.97% fuzzy, 15,724 bytes</title>
+<g><title>CScene_Event: 29.03% matched, 29.03% fuzzy, 15,724 bytes</title>
 <rect x="97.49" y="521.80" width="23.20" height="18.20" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="97.49" y="535.27" width="23.20" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="97.49" y="535.27" width="23.20" height="4.73" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="97.49" y="534.72" width="23.20" height="5.28" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CScene_Base_4: 100.00% matched, 100.00% fuzzy, 12 bytes</title>
 <rect x="120.70" y="302.18" width="11.30" height="0.03" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -2333,9 +2332,9 @@
 <rect x="142.90" y="304.43" width="10.14" height="13.83" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="142.90" y="309.73" width="10.14" height="8.52" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CScene_Game_2: 22.79% matched, 22.79% fuzzy, 21,312 bytes</title>
+<g><title>CScene_Game_2: 28.42% matched, 28.42% fuzzy, 21,312 bytes</title>
 <rect x="120.70" y="318.25" width="32.34" height="17.70" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="120.70" y="331.92" width="32.34" height="4.03" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="120.70" y="330.93" width="32.34" height="5.03" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CScene_Base_7: 100.00% matched, 100.00% fuzzy, 12 bytes</title>
 <rect x="120.70" y="335.96" width="0.06" height="5.73" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
