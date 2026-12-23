@@ -1,16 +1,17 @@
 import pickle,struct,os,re,sys,glob; from h69 import *; from common import *
 o=Original();FN=load_functions(); H=os.environ['S']+'/hand/'
-M={int(l[:8],16) for l in open('/home/user/land/build/check_base9.log') if ' MATCH' in l}
+M={int(l[:8],16) for l in open('/home/user/land/build/check_base10.log') if ' MATCH' in l}
 src={}
 for f in glob.glob(H+'*.cpp'):
     t=open(f).read(); d=re.findall(r'fn_([0-9a-f]{8})\([^;{}]*\) *\{',t)
-    if len(d)==1: src[int(d[0],16)]=(f,t)
+    n=re.search(r'_([0-9a-f]{8})\.cpp',f)
+    if n and (len(d)==1 or d and '_00' in f): src[int(n[1],16)]=(f,t)
 def words(a): return struct.unpack('>%dI'%(FN[a]//4),o.read(a,FN[a]//4*4))
 def tgt(a,i,w):
     x=w&0x3fffffc; x=x-0x4000000 if x&0x2000000 else x
     return a+4*i+x
 done=0
-for v in pickle.load(open(os.environ['S']+'/fam.pkl','rb')):
+for v in pickle.load(open(os.environ['S']+'/fam2.pkl','rb')):
     s=[a for a in v if a in src and a in M]; v=[a for a in v if a in M or not glob.glob(H+f'*_{a:08x}.cpp')]
     if not s: continue
     s=s[0]; f,t=src[s]; ws=words(s)
