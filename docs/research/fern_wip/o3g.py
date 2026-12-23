@@ -1,0 +1,21 @@
+import o3e; from o3e import *
+C.clear()
+F('00b2a16c','struct Q { u32 a; u16 h; u16 k; u32 c, d; };\nstruct Q4 { u32 v[4]; };\n','void @(u16* n, Q* s, u16* cnt, Q* o, u16* m)','int c = 0; if (*n != 0) { int k = *n; do { if (s->k & *m) break; *(Q4*)o = *(Q4*)s; c++; s++; o++; } while (--k); } *cnt = c;','int c = 0; int k = *n; if (k != 0) { do { if (s->k & *m) break; *(Q4*)o = *(Q4*)s; c++; s++; o++; } while (--k); } *cnt = c;','int c = 0; int k = *n; int mm = *m; while (k) { if (s->k & mm) break; *(Q4*)o = *(Q4*)s; c++; s++; o++; k--; } *cnt = c;','int c = 0; for (int k = *n; k != 0; k--) { if (s->k & *m) break; *(Q4*)o = *(Q4*)s; c++; s++; o++; } *cnt = c;','int c = 0; for (int k = *n; k; k--) { if (s->k & *m) break; *(Q4*)o++ = *(Q4*)s++; c++; } *cnt = c;')
+AX='struct AI { int* d; int n; int cap; int& operator[](int i) { return d[i]; } int size() const { return n; } void rm(int i) { n--; for (int j = i; j < n; j++) d[j] = d[j + 1]; } void rm2(int i) { --n; for (int j = i; j < n; j++) { int* p = &d[j]; p[0] = p[1]; } } void rm3(int i) { n--; if (i >= n) return; do { d[i] = d[i + 1]; i++; } while (i < n); } };\n'
+F('00f9daa8',AX,'void @(int i, AI* t, int e)','t->rm(i); for (int j = i; j < e; j++) (*t)[j]--;','t->rm2(i); for (int j = i; j < e; j++) (*t)[j]--;','t->rm3(i); for (int j = i; j < e; j++) (*t)[j]--;','int j = i; t->n--; for (; j < t->n; j++) t->d[j] = t->d[j + 1]; for (; i < e; i++) t->d[i]--;')
+B=[]
+for v in ('int v = s->b * 4 + 8; v += s->a; v += s->m * 128 + 160;','int v = s->sb() + s->a; v += s->sm();','int v = s->sb() + s->a + s->sm();','int v = s->a + s->sb(); v = v + s->sm();','int v = s->a; v += s->sb(); v += s->sm();','int p1 = s->sb(); int p2 = s->sm(); int v = p1 + s->a; v += p2;'):
+  for c in ('if (v > r) r = v;','if (r < v) r = v;','r = r > v ? r : v;'):
+   B.append('Ar<S*>& a = t->a; int r = 0; for (int i = a.n - 1; i >= 0; i--) { S* s = a[i]; '+v+' '+c+' } return r;')
+F('00e06b88','struct S { int z[3]; int a; int y; int b; int x[13]; int m; int sb() { return b * 4 + 8; } int sm() { return m * 128 + 160; } int sz() { return a + sb() + sm(); } };\nstruct T { int z[10]; Ar<S*> a; };\n','int @(T* t)',*B)
+B=[]
+for tst in ('t->a[i] != t->a[i + 1]','t->a[i + 1] != t->a[i]'):
+  B+=['int k = n - i + 1; while (--k) { if ('+tst+') break; i++; } return i;','for (int k = n - i; k >= 0; k--) { if ('+tst+') break; i++; } return i;','int k = n - i + 1; for (;;) { if (--k == 0) return i; if ('+tst+') return i; i++; }','int k = n - i; for (int j = 0; j < k; j++) { if ('+tst+') break; i++; } return i;','while (n - i > 0) { if ('+tst+') break; i++; } return i;','int k = n - i; if (k >= 0) do { if (k-- == 0) break; if ('+tst+') break; i++; } while (1); return i;','while (i != n) { if ('+tst+') return i; i++; } return i;','while (i != n && !('+tst+')) i++; return i;','for (; i != n; i++) if ('+tst+') break; return i;']
+F('00f9d588','struct T { Ar<float> a; };\n','int @(int i, T* t, int n)',*B)
+F('00f29bf0',VF+'struct R { int z[6]; char* d; };\nstruct P { R* r; int i; };\nstruct G { char* k; int n; int c; };\nstruct V5 { vf v[5]; };\nstruct T { int z[2]; G* g; int y[2]; P* p; };\n','void @(T* t, int i, vf* v)','G& g = t->g[i]; for (int j = 0; j < g.n; j++) { P& p = t->p[(int)&g.k[j]]; ((V5*)p.r->d)[p.i].v[2] = *v; }','G& g = t->g[i]; for (int j = 0; j < g.n; j++) { int k = (int)g.k + j; P& p = t->p[k]; ((V5*)p.r->d)[p.i].v[2] = *v; }','G& g = t->g[i]; for (int j = 0; j < g.n; j++) { int k = j + (int)g.k; P& p = t->p[k]; V5& w = ((V5*)p.r->d)[p.i]; w.v[2] = *v; }')
+F('00f3f298','struct FL { u8 v; void c(int m) { v &= ~m; } };\nstruct E { int z[3]; FL f; };\nstruct E2 { int z[3]; struct Z { u8 a : 6; u8 b : 2; void set(int x) { b = x; } } f; };\nstruct E3 { int z[3]; struct Z { u8 b : 6; u8 a : 2; void set(int x) { a = x; } } f; };\nstruct T { int z[11]; Ar<E*> a; };\n','void @(T* t)','Ar<E*>& a = t->a; int n = a.n; for (int i = 0; i < n; i++) a[i]->f.c(3);','Ar<E*>& a = t->a; int n = a.n; for (int i = 0; i < n; i++) ((E2*)a[i])->f.b = 0;','Ar<E*>& a = t->a; int n = a.n; for (int i = 0; i < n; i++) ((E2*)a[i])->f.set(0);','Ar<E*>& a = t->a; int n = a.n; for (int i = 0; i < n; i++) ((E3*)a[i])->f.set(0);')
+if __name__=='__main__':
+  for a,it in C.items():
+    flags(['-O3'] if a.startswith('00b') else HK)
+    if len(sys.argv)>1 and a not in sys.argv[1:]: continue
+    go(a,it,2,24)

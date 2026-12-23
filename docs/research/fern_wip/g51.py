@@ -1,0 +1,37 @@
+import re
+exec(open(__import__('os').environ['S']+'/fam.py').read())
+SZ['float']=4; SZ['Col']=12; SZ['C4']=4; SZ['Any1']=1
+HE='extern "C" void* fn_0037a3c4(void*, int);\n'
+FL='extern "C" float fn_00041b94(Value*);\n'
+HX='extern "C" u32 fn_000769b4(void*, char*, int, int, int, int);\nstruct Obj_ { int x; };\nextern Obj_ H_;\n'
+TAB='extern "C" int fn_0003f3ec(char*, char*);\n'
+F3='extern "C" u32 fn_000343e0(void*, char*, int, int, int);\n'
+A2='union A1 { char i; };\n'
+def go(a,*x,**k):
+  if len(__import__('sys').argv)>1 and '%x'%a not in __import__('sys').argv: return
+  go1(a,*x,**k)
+SZ['Sub4']=4
+S4='struct Sub4 { u8 a, b, c, d; void set(int x, int y, int z, int w) { a = x; b = y; c = z; d = w; } };\n'
+RI='int x = IV(a++); int y = IV(a++); int z = IV(a++); int w = IV(a); '
+SR='struct It { char p[8]; u8 a, b, c; char q[5]; };\n'+L('Rec','48 It* list','52 u16 n','54 u16 cur',size=80)+L('M_','8 bool mode','20 int i1','24 Rec* r1','36 int i2','40 Rec* r2')
+bd='if (!r->list) return 1; if (r->cur >= r->n) return 1; r->list[r->cur].a = IV(a++); r->list[r->cur].b = IV(a++); r->list[r->cur].c = IV(a++); return 1;'
+D2='extern "C" void* fn_00275a00(void*);\n'
+D2='extern "C" void* fn_00275a00(void*);\n'
+A5='{{int x = IV(a++);||}} '
+OP5='if (n > %d) r->%s = IV(a++); '
+# 437b68 / 437cb4
+RQ='if (!M->ok) return 0; if (!M->recs) return 0; if (!M->n) return 0; '
+MQ=L('M_','28 void* ok','32 Rec* recs','36 int n','40 int cur')
+G1='struct Rec { u32 a[8]; u32 b[8]; int z[2]; };\nstruct M_ { char p[16]; Rec* recs; };\nstruct G_ { M_* m; char p[20]; int cur; u32 k; };\nextern G_ GG;\n'
+go(0x46e8f8,HX+G1,V2,'if (GG.k > 7) return 0; {{u32 id = fn_000769b4(&H_, fn_00041bd0(a), 0, -1, 0, 0); Rec* r = &GG.m->recs[GG.cur]; r->a[GG.k] = stub_0046d4a0(GG.m, id); if (n == 2) { id = fn_000769b4(&H_, fn_00041bd0(a + 1), 0, -1, 0, 0); r->b[GG.k] = stub_0046d564(GG.m, id); }||u32 v = stub_0046d4a0(GG.m, fn_000769b4(&H_, fn_00041bd0(a++), 0, -1, 0, 0)); Rec* r = &GG.m->recs[GG.cur]; r->a[GG.k] = v; if (n == 2) { u32 w = stub_0046d564(GG.m, fn_000769b4(&H_, fn_00041bd0(a++), 0, -1, 0, 0)); r->b[GG.k] = w; }}} GG.k++; return 1;'.replace('}}} GG','} }} GG'),st('0046d4a0','M_* m, u32 x','u32')+st('0046d564','M_* m, u32 x','u32'))
+go(0x46fce4,FL+U+L('Obj','72 u8 a','76 float b','80 float c','84 float d','88 int e','92 int f','96 {{int||Any}} g')+L('M_','0 Obj* o'),V2,'if (!stub_0046f168()) return 0; if (n < 7) return 0; M_* m = M; m->o->a = IV(a++); m->o->b = fn_00041b94(a++); m->o->c = fn_00041b94(a++); m->o->d = fn_00041b94(a++); m->o->e = IV(a++); m->o->f = IV(a++); *(int*)&m->o->g = IV(a++); return 1;',st('0046f168','','bool'))
+OB='struct Sub { char p[184]; char s1[128]; char s2[64]; u16 k; };\nstruct Ob { char p[128]; Sub s; };\n'
+go(0x4968c8,'extern "C" { Ob* fn_0040b90c(void*); void* fn_00bc2f10(void*, const void*, u32); }\n'.replace('Ob*','struct Ob*')+OB+L('S3','260 void* q')+L('S2','8 S3* q')+L('S1','108 S2* q')+'struct G_ { S1* q; };\nextern G_ GG;\n'+L('M_','8 bool on'),V1,'if (!M->on) return 1; char* s = fn_00041bd0(a++); char* t = fn_00041bd0(a++); int k = IV(a); Ob* b = fn_0040b90c(GG.q->q->q->q); if (!b) return 0; Sub* o = &b->s; o->s1[0] = 0; o->s2[0] = 0; if (s) { fn_00bc2f10(o->s1, s, 127); o->s1[127] = 0; } if (t) { fn_00bc2f10(o->s2, t, 63); o->s2[63] = 0; } o->k = k; return 1;')
+go(0x444970,'struct Lst { int v[5]; void clr() { {{for (int i = 0; i < 5; i++) v[i] = 0;||v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 0; v[4] = 0;}} } };\nstruct Rec { int a; Lst v; u8 n; {{void clr() { a = 0; n = 0; v.clr(); }||void clr() { v.clr(); a = 0; n = 0; }||void clr() { a = 0; v.clr(); n = 0; }}} };\n'.replace('}}} };','} }} };')+L('M_','68 {{int||u32}} cur','72 Rec* recs'),V2,'if (!stub_00442f2c(M)) return 0; if (n < 2) return 0; Rec* r = &M->recs[M->cur]; if (!r) return 0; r->clr(); r->a = IV(a++); r->n = n - 1; for (u8 i = 0; i < r->n; i++) r->v.v[i] = IV(a++); M->cur++; return 1;',st('00442f2c','M_* m','bool'))
+go(0x477568,HE+'struct It { char p[16]; };\nstruct Rec { int a, b; It* list; };\n'+L('M_','252 void* ok','268 void* heap','272 u32 n','276 u32 cur','280 Rec* recs'),V1,'if (!M->recs) return 0; if (!M->ok) return 0; if (M->cur > M->n) return 0; void* h = fn_0037a39c(M->heap, 0); if (!h) return 0; Rec* r = &M->recs[M->cur]; a++; r->a = IV(a++); {{int||u32}} n = IV(a); r->b = 0; {{u32 s = n * sizeof(It); r->list = (It*)get(h, s); if (s) fn_00bc2f30(r->list, 0, s);||u32 s = n * sizeof(It); if (s) { r->list = (It*)fn_00031c3c(h, s, 16, 0); fn_00bc2f30(r->list, 0, s); } else r->list = 0;||u32 s = n * sizeof(It); r->list = n ? (It*)fn_00031c3c(h, s, 16, 0) : 0; if (n) fn_00bc2f30(r->list, 0, s);||u32 s = n * sizeof(It); It* p = (It*)get(h, s); r->list = p; if (s) fn_00bc2f30(p, 0, s);}} M->cur++; return 1;')
+NA='extern "C" { void* fn_00031c3c(void*, u32, int, int); void* fn_00bc2f30(void*, int, u32); }\n'
+go(0x476308,HE+'struct It { char p[8]; };\nstruct Rec { int a; u16 k, n; It* list; };\n'+NA+'static inline It* mk(void* h, {{int||u32}} n) { if (!n) return 0; {{u32 s = n * sizeof(It); void* p = fn_00031c3c(h, s, 16, 0); if (p) fn_00bc2f30(p, 0, s); return (It*)p;||return (It*)fn_00031c3c(h, n * sizeof(It), 16, 0);}} }\n'+L('M_','424 void* heap','428 Rec* recs','432 u32 n','436 u32 cur'),V1,'if (!M->heap) return 0; if (!M->recs) return 0; if (!M->n) return 0; if (M->cur >= M->n) return 0; void* h = fn_0037a39c(M->heap, 0); if (!h) return 0; int x = IV(a++); {{int||u32}} n = IV(a); Rec* r = &M->recs[M->cur]; r->a = x; {{r->list = mk(h, n);||r->list = mk(h, n); if (n and r->list) fn_00bc2f30(r->list, 0, n * 8);||r->list = mk(h, n); if (r->list) fn_00bc2f30(r->list, 0, n * 8);}} r->k = 0; r->n = n; return 1;')
+go(0x494c14,U+L('Rec','20 int a','108 int b','128 int c','132 int d','136 Any e','140 int f',size=152)+MQ,V1,RQ+'Rec* r = &M->recs[M->cur]; int x = IV(a++); int y = IV(a++); int z = IV(a++); int w = IV(a++); int u = IV(a++); int v = IV(a); {{r->a = x; r->b = y; r->c = z; r->d = w; *(int*)&r->e = u; r->f = v;||r->a = x; r->f = v; r->b = y; r->c = z; r->d = w; r->e.i = u;||r->f = v; r->a = x; r->b = y; r->c = z; r->d = w; r->e.i = u;||r->a = x; r->b = y; r->c = z; r->d = w; r->f = v; r->e.i = u;||r->a = x; r->b = y; r->c = z; r->d = w; r->e.i = u; r->f = v;}} return 1;')
+AL='u32 s = r->n * sizeof(It); if (s) { It* p = (It*)fn_00031c3c(h, s, 16, 0); fn_00bc2f30(p, 0, s); r->list = p; } return 1;'
+go(0x4426b0,HE+'struct It { char p[16]; };\nstruct Rec { int a; It* list; u8 n; };\n'+L('M_','16 void* heap','20 u32 n','24 u32 cur','28 Rec* recs','56 u16 k'),V1,'{{M_* m = M; ||}}M->k = 0; if (!stub_00441100(M)) return 0; if (M->cur >= M->n) return 0; Rec* r = &M->recs[M->cur]; {{r->a = 0; r->list = 0; r->n = 0;||r->list = 0; r->a = 0; r->n = 0;}} r->a = IV(a++); r->n = IV(a); if (!M->heap) return 0; void* h = fn_0037a39c(M->heap, 0); '+AL,st('00441100','M_* m','bool'))
+go(0x444c60,HE+'struct It { char p[44]; };\nstruct Rec { It* list; int a; u16 n, k; void clr() { list = 0; a = 0; n = 0; k = 0; } };\n'+L('M_','16 void* heap','20 {{int||u32}} n','26 u16 cur','28 Rec* recs','84 u16 k'),V1,'M_* m = M; m->k = 0; if (!stub_00442f2c(m)) return 0; if (m->cur >= m->n) return 0; {{void* hp = m->heap; if (!hp) return 0; Rec* r = &m->recs[m->cur]; if (!r) return 0;||Rec* r = &m->recs[m->cur]; void* hp = m->heap; if (!hp or !r) return 0;||void* hp = m->heap; Rec* r = &m->recs[m->cur]; if (!hp) return 0; if (!r) return 0;}} r->clr(); r->a = IV(a++); r->k = IV(a++); r->n = IV(a); void* h = fn_0037a39c(hp, 0); '+AL,st('00442f2c','M_* m','bool'))

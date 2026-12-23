@@ -1,0 +1,7 @@
+extern "C" void stub_any();
+#include "wkc2.h"
+template <class T> struct Ar { T* d; int n; int cap; T& operator[](int i) { return d[i]; } };
+struct I { virtual void v0(); virtual void v1(); virtual void v2(); virtual bool nx(int); virtual void b(); virtual void e(); virtual int k(); };
+extern "C" __attribute__((noinline)) void stub_00b19e2c(void*, I*, void*);
+extern "C" void fn_00b1a174(void* t, I* p, void* u) { p->b(); while (p->nx(0)) { if (p->k() == 6) stub_00b19e2c(t, p, u); } p->e(); }
+// as .fn_00b1a174 00b1a174

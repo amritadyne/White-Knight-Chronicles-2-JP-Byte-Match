@@ -1,0 +1,6 @@
+extern "C" void stub_any();
+#include "wkc2_lock.h"
+struct R { int a; s16 n; u16 k; };
+extern HkLock* G;
+extern "C" void fn_00cb9d00(R* r) { if (r->a != -47) { HkLock* l = G; l->lock(); --r->n; r->k >>= 1; if (r->n == 0) r->a = -15; l->unlock(); } }
+// as .fn_00cb9d00 00cb9d00

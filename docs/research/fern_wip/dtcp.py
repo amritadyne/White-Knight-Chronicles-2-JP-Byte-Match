@@ -3,7 +3,7 @@ S=os.environ['S']
 CL=['Bs','M1','M2','D','E','T','It','Bk','Arr','Z_','Rt','Em','Ptr','Own','Item','M','Q','V','W','Vc','S_','St','Z','P_','Bx','U','G1','G2','C_','E_']
 LANDED=set(open(S+'/m_now.txt').read().split())
 n=0; done=set(); SY=[]
-for p in sorted(glob.glob(S+'/dtok/*.cpp')):
+for p in sorted(glob.glob(S+'/dtok/*.cpp')+glob.glob(S+'/hkok/*.cpp')):
     s=open(p).read(); tags=re.findall(r'^// as (\S+) ([0-9a-f]{8}).*$',s,re.M)
     tags=[t for t in dict.fromkeys(tags) if t[1] not in done]
     tags=[t for t in tags if t[1] not in LANDED]
@@ -35,6 +35,6 @@ for p in sorted(glob.glob(S+'/dtok/*.cpp')):
         if sy.endswith('D2Ev') and sy[:-4]+'D1Ev' not in nm: sy=sy[:-4]+'D1Ev'
         z=fix(sy); t+=f'// as {z} {ad}\n'; done.add(ad)
         if not re.match(r'\.(fn_|stub_)',z): SY.append(f'{ad} {z}')
-    open(f'{S}/hand/dtor_{a}.cpp','w').write(t); n+=1
+    open(f'{S}/hand/'+('hklock_' if 'hkok' in p else 'dtor_')+f'{a}.cpp','w').write(t); n+=1
 print(n,len(done))
 open(S+'/hand_syms.txt','w').write('\n'.join(SY)+'\n')

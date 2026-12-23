@@ -1,0 +1,7 @@
+exec(open(__import__('os').environ['S']+'/fam.py').read())
+W='struct W { u64 bad : 1, z : 63; u8 isBad() const { return bad; } };\n'
+def B(c,s): return 'bool b = w->isBad(); if (b) return 0; if (!stub_%s(w, IV(a))) { w->bad = 1; return 0; } %s return 1;'%(c,s)
+for a,c,f in ((0x1a2284,'001a0a64',(40,)),(0x1a26b0,'001a0d60',(32,)),(0x1a2388,'001a0b2c',(16,28)),(0x1a2490,'001a0bf4',(16,28))):
+  go1(a,L('Q',*[f'{o} int f{o}' for o in f])+W+'struct M_ { int z; };\n','Value* a, int n, int k','Q* q = stub_0019fd0c(k); W* w = stub_0019fd14(k); '+B(c,('q->f%d = 0;'%f[0] if len(f)==1 else '{{q->f16 = q->f28 = 0;||q->f28 = 0; q->f16 = 0;||q->f16 = 0; q->f28 = 0;}}')),st('0019fd14','int k','W*')+st('0019fd0c','int k','Q*')+st(c,'W* w, int v','bool'))
+go1(0x1a2080,'struct Q { char p[624]; int f; };\n'+W+'struct M_ { int z; };\n','Value* a, int n, int k','W* w = stub_0019fd14(k); '+B('001a08cc','stub_0019fd0c(k)->f = 0;'),st('0019fd14','int k','W*')+st('0019fd0c','int k','Q*')+st('001a08cc','W* w, int v','bool'))
+go1(0x1a2598,'struct W { u64 bad : 1, z : 63; char p[196]; int k; char q[124]; int v; {{u8||bool}} isBad() const { return bad; } };\nstruct M_ { int z; };\n','Value* a, int n, int k','W* w = stub_0019fd14(k); {{bool b = w->isBad(); if (b) return 0;||if (w->bad) return 0;}} IV(a); if (!stub_001a0cac(w, w->k)) { w->bad = 1; return 0; } if (n > 1) w->v = IV({{a + 1||&a[1]}}); return 1;',st('0019fd14','int k','W*')+st('001a0cac','W* w, int v','bool'))

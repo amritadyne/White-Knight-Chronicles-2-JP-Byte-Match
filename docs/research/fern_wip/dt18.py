@@ -1,0 +1,15 @@
+from dt17 import *
+PL=F('00bc4790','void','void*, void*')+'static inline void play(void* g, const Res& r) { fn_00bc4790(g, r.p); }\n'
+PL2=F('00bc4790','void','void*, void*')+'static inline void play(void* g, Res r) { fn_00bc4790(g, r.p); }\n'
+for P in (PL,PL2):
+ D('000c39b0',R+G+P+'struct T { int a; void* p; };\nextern "C" void fn_000c39b0(T* t) { if (t->p) play(G_h, Res(t->p)); }\n','.fn_000c39b0')
+ for b in ('void* q = t->a[t->n]; if (q) { play(G_h, Res(q)); t->n++; }',):
+  D('000cbfdc',R+G+P+'struct T { char p[304]; void* a[4]; u32 n; };\nextern "C" void fn_000cbfdc(T* t) { if (t->n > 1) return; '+b+' }\n','.fn_000cbfdc')
+ D('00311690',R+G+P+'struct T { char p[1012]; u32 n; char q[16]; void* a[8]; };\nextern "C" void fn_00311690(T* t) { for (u32 i = 0; i < t->n; i++) play(G_h, Res(t->a[i])); }\n','.fn_00311690')
+ D('000cc8d0',R+G+P+'struct E_ { char x[1]; };\nstruct T { u32 p[72]; u32 k[2]; void* a[2]; char z[12]; u32 n; };\nstruct Q { char p[24]; u8 on; };\nextern "C" void fn_000cc8d0(T* t, int on) { if (t->n > 1) return; void* q = t->a[t->n]; if (q) { ((Q*)t->k[t->n])->on = on; play(G_h, Res(q)); t->n++; } }\n','.fn_000cc8d0')
+D('004d2124',R+'struct Bs { Bs() __asm__("fn_000c3844"); virtual ~Bs() __asm__("fn_000c3960"); int x; };\nstruct M1 { char p[3184]; M1() __asm__("fn_004d090c"); ~M1() __asm__("fn_004d0e3c"); };\nstruct M2 { char p[32]; M2() __asm__("fn_004d08c8"); ~M2() __asm__("fn_004d0d60"); };\nstruct D : Bs { Res a, b; char z[16]; M1 m; M2 n; D(); virtual ~D(); };\nD::D() {}\n','._ZN1DC1Ev')
+OW=F('00bc37f0','void','void*')+'struct Own { void* p; void free() { if (p) { fn_00bc3750(p); p = 0; } } Own(const Own& o) { p = o.p; if (p) fn_00bc37f0(p); } ~Own() { free(); } Own& operator=(const Own& o) { if (this != &o) { free(); p = o.p; if (p) fn_00bc37f0(p); } return *this; } };\nstruct Item { u32 k; Own o; Item(u32 a, const Own& b) : k(a), o(b) {} };\n'
+for b in ('static inline void put(T* t, Item i) { t->i = i; }','static inline void put(T* t, const Item& i) { t->i = i; }','static inline void put(T* t, const Item& i) { t->i.k = i.k; t->i.o = i.o; }'):
+  D('00bd7500',R+OW+'struct T { char p[12]; Item i; };\n'+b+'\nextern "C" void fn_00bd7500(T* t, const Own& o, u32 k) { put(t, Item(k, o)); }\n','.fn_00bd7500')
+D('00bd7500',R+OW+'struct T { char p[12]; Item i; };\nextern "C" void fn_00bd7500(T* t, const Own& o, u32 k) { Item i(k, o); t->i = i; }\n','.fn_00bd7500')
+D('002aa8ec',R+'void* operator new(__SIZE_TYPE__ n) throw() __asm__("fn_00bc3cc0");\nstruct V { V() __asm__("fn_000d9970"); virtual void a(); virtual void b(); virtual void c(); virtual void d(); virtual void e(); virtual void f(); virtual void g(); virtual void h(u32, u32, int); char p[272]; };\nstruct G1 { int a; V* v; };\nextern G1 G_v;\nstruct G2 { int a; float h, w; };\nextern G2* G_s;\nstruct T { int a, b; int c; int d; int e, f; char q[4]; u8 g; char z[275]; int i; u8 j; };\nextern "C" void fn_002aa8ec(T* t) { V* v = new V; G_v.v = v; v->h((u32)(G_s->h * 0.5f), (u32)(G_s->w * 0.5f), 0); t->g = 0; t->i = -1; t->j = 0; t->b = 0; t->d = 0; t->f = 0; }\n','.fn_002aa8ec')

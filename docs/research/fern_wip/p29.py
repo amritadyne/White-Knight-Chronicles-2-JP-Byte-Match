@@ -2,7 +2,7 @@ import json,os,re,subprocess
 S='/tmp/claude-0/s/551377546439/scratchpad/'
 subprocess.run(['python3',S+'p28.py'],capture_output=True)
 B=json.load(open(S+'bodies.json')); H=open(S+'cc_head2.txt').read()
-ST={'004f05ac':'static int __attribute__((noinline)) stub_004f05ac(script_value* p0, int p1, named_object* p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }\n'}
+ST={'004f05ac':'extern "C" { static int __attribute__((noinline)) stub_004f05ac(script_value* p0, int p1, named_object* p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; } }\n'}
 for a,l in B.items():
     n=[]
     for b in l:
