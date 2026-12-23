@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**34,418 of 51,929 functions match** (20.09% of the code, 1,443 units
+**34,546 of 51,929 functions match** (20.42% of the code, 1,501 units
 complete), 2026-12-23. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -50,6 +50,7 @@ By size, the unmatched game functions are 620 of up to 64 bytes, 1,471 of
 3. **Havok and library classes as real C++** (`tools/research/README_hk.md`):
    constructors, destructors and finish functions depend on the number of
    inheritance levels. One wrong level shows up as swapped registers.
+   A public decompilation with Havok 7.1 gives the logic of many: grep the history for "fnv_decomp".
 4. **Open-source libraries: compile the real source.** Squirrel 2.2.3
    (`src/game/squirrel/`, `include/squirrel/README.md`) matched all but one of
    its functions within an afternoon. `tools/research/libmap.py` compiles a library

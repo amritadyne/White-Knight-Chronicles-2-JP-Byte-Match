@@ -16,6 +16,33 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Warden (Havok from a reference, fnv_decomp, 2026-12-23): 10 of 13 exact.**
+  Trial: the public Fallout: New Vegas decompilation (CC0, PC, MSVC x86) holds
+  Havok 7.1.0; ours is 6.6.0. Pair functions by class (RTTI vtables,
+  `tools/classes.py`) and method, read the logic and layout there, write our
+  own C++ here (`-O3 -fno-strict-aliasing -fno-exceptions`). In the classes
+  both games share, 569 virtual functions (505 KB) were still open.
+  Exact: 00ca3ec0, 00ca8654, 00ca88e0 (buffered streams), 00dcd810, 00dce35c
+  (hkpBvAgent), 00f28c1c, 00f2694c, 00f261c8 (action clones), 00d133e0,
+  00d1354c (resource container). 00ca8654 and 00ca88e0 matched on the first draft.
+  (00ca88e0 had just been landed by Fern's lock batch, so nine are new.)
+  Pitfall: the first matching line of config/flags.txt wins, and the broad
+  `src/*/hkpX_*.cpp` lines lack -fno-exceptions: put a file's own line above them.
+  Not matched, one attempt series each: 00dcd51c (hkpBvAgent::linearCast: ours
+  keeps the base collector's vtable in one more saved register), 00dcdae4
+  (processCollision: same length, 56%, `in` is copied to a second register for
+  the agent creation), 00d12e70 (findContainerByName: 6.6's skip loop differs).
+  The logic was the same in 6.6 except in 00d12e70. What needed work after that:
+  - A result `clrldi r3,r3,63` or `,32` is an unsigned enum (hkResult) or u32,
+    not bool (bool gives `extsw`).
+  - Creating an agent: `in.dispatcher->make(a, b, in, mgr)` through a second
+    inline function (or with `mgr` in a local first) loads mgr before the dispatcher.
+  - `extern __thread` for the monitor stream: `lwz`+`add` against the
+    original's `addis`+`addi` is linker relaxation, not a difference.
+  - clone(): read both entities into locals before `new`; the user data after.
+  - Constructors set members in the body, after the arrays' constructors; the
+    order of equal stores is read off by trying the few orders. One missing
+    inheritance level shows as a swapped vtable register.
 - **Fern (middleware at -O3, 2026-12-23).** Branch targets of the middleware
   carry alignment nops that -O2 never emits: 1,299 unmatched functions in
   0xa1ff20-0xa2a31c, 0xae88ac-0xb8b000 and 0xc5f000-0x1016000 have them, and
