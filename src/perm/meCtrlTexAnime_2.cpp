@@ -4,45 +4,17 @@
 
 extern "C" {
 
-void wkc2_may_throw(void);
-int fn_00b2decc(void*);
-void fn_00b2dfdc(void*, int);
-void fn_00b2e0b0(void*);
-int fn_00b2f4a0(void*);
 
-struct unk_00c79bec_a0 {
-    void* f_0;
-    char pad_4[4];
-    u32 f_8;
-    char pad_c[4];
-    u32 f_10;
+#include "wkc2_vmath.h"
+struct unk_00c79dd8_a2 {
+    vec f_0;
+    vec f_10;
+    vec f_20;
 };
-extern char g_00c79bec_0[];
-extern char g_00c79bec_1[];
-struct cub0_00c79bec { virtual void k(); __attribute__((always_inline)) virtual ~cub0_00c79bec() { fn_00b2e0b0((void*)(this)); } };
-struct cub1_00c79bec { void* p; __attribute__((always_inline)) ~cub1_00c79bec() { if (this->p) { fn_00b2f4a0((void*)(this->p)); this->p = (void*)(0); } } };
-struct cub2_00c79bec { void* p; __attribute__((always_inline)) ~cub2_00c79bec() { if (this->p) { fn_00b2decc((void*)(this->p)); this->p = (void*)(0); } } };
-struct cu_00c79bec : cub0_00c79bec { virtual void k(); char q1[4]; cub1_00c79bec m1; char q2[4]; cub2_00c79bec m2; __attribute__((always_inline)) virtual ~cu_00c79bec() { int t0; int t1; } };
-void fn_00c79bec(cu_00c79bec* a0) {
-    a0->cu_00c79bec::~cu_00c79bec();
-    fn_00b2dfdc((void*)(a0), (int)(20));
-}
-
-struct unk_00c79cec_a0 {
-    void* f_0;
-    char pad_4[4];
-    u32 f_8;
-    char pad_c[4];
-    u32 f_10;
-};
-extern char g_00c79cec_0[];
-extern char g_00c79cec_1[];
-struct cub0_00c79cec { virtual void k(); __attribute__((always_inline)) virtual ~cub0_00c79cec() { fn_00b2e0b0((void*)(this)); } };
-struct cub1_00c79cec { void* p; __attribute__((always_inline)) ~cub1_00c79cec() { if (this->p) { fn_00b2f4a0((void*)(this->p)); this->p = (void*)(0); } } };
-struct cub2_00c79cec { void* p; __attribute__((always_inline)) ~cub2_00c79cec() { if (this->p) { fn_00b2decc((void*)(this->p)); this->p = (void*)(0); } } };
-struct cu_00c79cec : cub0_00c79cec { virtual void k(); char q1[4]; cub1_00c79cec m1; char q2[4]; cub2_00c79cec m2; __attribute__((always_inline)) virtual ~cu_00c79cec() { int t0; int t1; } };
-void fn_00c79cec(cu_00c79cec* a0) {
-    a0->cu_00c79cec::~cu_00c79cec();
+float fn_00c79dd8(int a0, int a1, unk_00c79dd8_a2* a2, vector float q0) {
+    vector float v26;
+    v26 = vec_andc(vec_mergeh(vec_mergeh(vec_splat(dot3(q0, a2->f_0), 0), vec_splat(dot3(q0, a2->f_20), 0)), vec_splat(dot3(q0, a2->f_10), 0)), (vector float)vec_sl((vector unsigned int)((vector float)vec_splat_s32(-1)), (vector unsigned int)((vector float)vec_splat_s32(-1))));
+    return (float)(vec_extract(vec_add(vec_splat(v26, 2), vec_add(vec_splat(v26, 1), v26)), 0));
 }
 
 }

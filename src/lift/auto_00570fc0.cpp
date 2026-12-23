@@ -48,7 +48,7 @@ int fn_00571410(int a0, int a1) {
     return (int)((int)((u32)((int)(signed char)(t0)) << 2) + (int)((int)(signed char)(t0)));
 }
 
-void fn_00571744(int a0, int a1, int a2) {
+void fn_00571744(int a0, int a1, int a2, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int v0;
     int v12;
     v12 = (int)(a2);

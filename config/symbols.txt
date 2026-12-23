@@ -1212,3 +1212,4 @@
 00c5e454 ._ZN7SQTableD1Ev
 00c5e6a0 ._ZN7SQTableD0Ev
 00c5e8f8 ._ZN4SQVM7ReleaseEv
+00bc3e60 .__dynamic_cast

@@ -12,7 +12,7 @@ struct unk_00c35570_a0 {
     u32 f_4;
     u32 f_8;
 };
-void fn_00c35570(unk_00c35570_a0* a0) {
+void fn_00c35570(unk_00c35570_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     u32 v0;
     u32 v1;
     u32 v13;

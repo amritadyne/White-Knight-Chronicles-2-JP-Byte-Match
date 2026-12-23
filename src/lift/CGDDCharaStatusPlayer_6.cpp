@@ -207,7 +207,7 @@ struct unk_003acb60_a0 {
     u8 f_34;
 };
 extern unk_003acb60_gm14b4 g_003acb60_0;
-int fn_003acb60(unk_003acb60_a0* a0) {
+int fn_003acb60(unk_003acb60_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     unk_003acb60_l l;
     void* v0;
     u32 v1;

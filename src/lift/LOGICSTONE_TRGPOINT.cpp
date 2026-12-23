@@ -65,7 +65,7 @@ struct unk_005c99e0_a0 {
     char pad_0[1072];
     u8 f_430;
 };
-int fn_005c99e0(unk_005c99e0_a0* a0) {
+int fn_005c99e0(unk_005c99e0_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int v0;
     for (v0 = 0; v0 < 8; v0++) {
         fn_00bc2f30((void*)((&a0->f_430)), (int)(0), (int)(64));
@@ -134,7 +134,7 @@ struct unk_005ca5ec_a0 {
     char pad_0[256];
     u8 f_100;
 };
-void fn_005ca5ec(unk_005ca5ec_a0* a0) {
+void fn_005ca5ec(unk_005ca5ec_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     void* v11;
     v11 = (void*)(a0);
     do {
@@ -148,7 +148,7 @@ struct unk_005ca644_a0 {
     char pad_0[256];
     u8 f_100;
 };
-void fn_005ca644(unk_005ca644_a0* a0) {
+void fn_005ca644(unk_005ca644_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     void* v11;
     v11 = (void*)(a0);
     do {

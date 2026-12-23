@@ -36,44 +36,4 @@ void fn_00804e78(unk_00804e78_a0* a0, unk_00804e78_a1* a1) {
     return;
 }
 
-struct unk_00804f44_a0 {
-    char pad_0[11348];
-    u32 f_2c54;
-    u32 f_2c58;
-    char pad_2c5c[904];
-    bool f_2fe4;
-};
-struct unk_00804f44_a1 {
-    char pad_0[404];
-    u32 f_194;
-};
-void fn_00804f44(unk_00804f44_a0* a0, unk_00804f44_a1* a1) {
-    int t0;
-    int t1;
-    u32 v0;
-    int v1;
-    void* v3;
-    int v13;
-    void* v15;
-    if ((int)(a1) != (int)(0)) {
-        v0 = (u32)(a1->f_194);
-        if ((int)(a0->f_2fe4) == (int)(0)) {
-            return;
-        }
-        v3 = (void*)(a1);
-        for (v1 = 0; v1 < 26; v1++) {
-            t0 = fn_00053060((void*)(a1), (void*)(v0), (void*)((char*)a0->f_2c54 + (int)(v1) * 1));
-            v3 = (void*)(t0);
-        }
-        v15 = (void*)(v3);
-        for (v13 = 0; v13 < 2; v13++) {
-            t1 = fn_00053060((void*)(a1), (void*)(v0), (void*)((char*)a0->f_2c58 + (int)(v13) * 1));
-            v15 = (void*)(t1);
-        }
-        a0->f_2fe4 = (u8)(0);
-        return;
-    }
-    return;
-}
-
 }

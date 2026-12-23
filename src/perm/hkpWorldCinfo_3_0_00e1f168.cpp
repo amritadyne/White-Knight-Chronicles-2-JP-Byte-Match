@@ -5,6 +5,7 @@
 extern "C" {
 
 
+#include "wkc2_vmath.h"
 struct unk_00e1f168_l;
 struct unk_00e1f168_l {
     union { float v_float; vec v_vec; } f_0;
@@ -15,12 +16,10 @@ struct unk_00e1f168_a0 {
     vec f_30;
     vec f_40;
 };
-float fn_00e1f168(unk_00e1f168_a0* a0, float f0) {
-    unk_00e1f168_l l;
-    l.f_0.v_float = f0 * -0.5f;
-    a0->f_30 = vec_splat(l.f_0.v_vec, 0);
-    l.f_10.v_float = f0 * 0.5f;
-    a0->f_40 = vec_splat(l.f_10.v_vec, 0);
+void fn_00e1f168(unk_00e1f168_a0* a0, float f0) {
+    a0->f_30 = hk_splat(f0 * -0.5f);
+    a0->f_40 = hk_splat(f0 * 0.5f);
+    return;
 }
 
 }

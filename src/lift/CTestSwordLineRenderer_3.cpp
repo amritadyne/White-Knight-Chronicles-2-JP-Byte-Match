@@ -30,7 +30,7 @@ struct unk_002ac4ac_a0 {
     char pad_3f4[20];
     u8 f_408;
 };
-void fn_002ac4ac(unk_002ac4ac_a0* a0) {
+void fn_002ac4ac(unk_002ac4ac_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int v0;
     void* v12;
     a0->f_3f0 = (u32)(0);

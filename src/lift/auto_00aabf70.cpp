@@ -12,7 +12,7 @@ struct unk_00aac288_gm1004 {
     u32 f_0;
 };
 extern unk_00aac288_gm1004 g_00aac288_0;
-void fn_00aac288(void) {
+void fn_00aac288(vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int v0;
     if ((int)((&g_00aac288_0)->f_0) == (int)(0)) {
         return;

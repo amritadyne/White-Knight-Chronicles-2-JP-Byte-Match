@@ -16,6 +16,51 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern (game code, 2026-12-23): the inlined vector maths libraries.**
+  1,414 unmatched functions up to 2,500 bytes do vector arithmetic. Nearly all
+  of it is a few library functions, inlined: written out operation by
+  operation the source never matches, called as the library's inline functions
+  it often does. `include/wkc2_vmath.h` has them, `tools/vmath.py` recognises
+  them in the lifter's data flow (`PATTERNS`), `forms.relifts` offers the
+  function again with them (`vec1_*`, `vec2_*`; `vec0_*` when vectors are only
+  copied).
+  - **Sony simdmath and vectormath:** `dot3` (0018e2fc), `cross3` and
+    `rsqrtf4` (0053cb00), `sqrtf4` (00551738), `divf4` (0006e488), `dot4`,
+    `sincosf4` (Cephes, with its three part constants), rotation matrices and
+    quaternions from it (`mat3_rot_y` 00558ee8, `quat_rot_y` 0099b50c, not
+    matched yet), `mat4_vec` and the class `vm_mat4`: product (00be97a0,
+    005366c4, 00b7a988), copy (00b69728), `vm_copy` for a getter that returns
+    a local copy (0009c870, 005367b4: another order of the loads),
+    `vm_identity` (00178a6c, 001a355c).
+  - **Havok:** `hk_dot3`, `hk_rsqrt` (00f4958c), `hk_rot`, `hk_transform`,
+    `hk_rot_inv` (00c8e19c), `hk_quat_rot` (00c8e110), `hk_float` and `hk_set4`
+    (floats stored in the red zone and read as a vector, 00d31904). Matrix
+    products copy the left side to a local, then set the columns in place, last
+    one first, each reached as `(&o->c0)[i]`: `hk_mat_mul` (00cc0594, 00cc0ab4),
+    `hk_mat_inv_mul` (00cc0464), `hk_xform_mul` (00c89860, in place 00c8a0e8),
+    `hk_xform_inv_mul` (00c89c3c), `hk_mat_set` (00cc0b8c).
+    `vmath.rotation_products` finds them.
+  - **How the source is written matters:** a member that has the matrix type is
+    not the same as `*(hk_col*)&a1->f_10`: GCC gives the cast address its own
+    register (00c8e110; `vector_members`, `typed_members`). A vector changed in
+    place through a pointer after its operand (`vadd_to`); a parameter changed
+    on one path instead of a new variable (00512e68 and 3 copies); a matrix
+    returned by value (`typed`, 001a355c); an element read or written through
+    memory (`vec_extract`, `vec_insert`).
+  - **Lifter fixes:** `vsldoi vD,vA,vA,0` is a register copy; a vector argument
+    takes two of the integer argument slots, so the next integer is in r7
+    (0031780c and 2 copies); vector variables of loops (lifted wrongly
+    before); virtual calls that return a struct through memory; constants
+    behind the TOC as literals.
+  - A 0/1 result: `if (c) return 1; return 0;` in a bool function, or in an
+    inline one whose result is changed after (0018e2fc, 009968e0).
+  - `tools/try.py` compiled Havok units without their flags, so its diffs showed
+    differences that were not there; it now takes them from config/flags.txt.
+  - Not solved: 00e609b4 (a constraint's two frames, two `hk_mat_inv_mul`: 113
+    as lifted, the class version 1,322), 00e896cc (order of two constants: 16),
+    00c8945c (Havok quaternion to matrix, masks read from a table of 16: 223), 00c8e314 (isOk, two blocks in the wrong order: 75), 0040ffe8
+    and 3 copies (a vector parameter's stores to its home are kept).
+    References instead of pointer parameters change nothing in scalar code.
 - **Warden (PC, 2026-12-23):** `beam.py` now runs on Windows (no SIGALRM there:
   a runaway form ends its worker and `_gather` drops the task). Random sample of
   the unmatched functions with the forms of c6b48d6c, matched of searched:
@@ -252,6 +297,67 @@ Add a finished session's notes at the top of "Sessions".
     bytes are a `union` of the word and a struct of bytes.
   - Beam search over one function per group of copies (1,244 groups), then
     `tools/clone.py`: 58 hits so far, 54 copies.
+  **Large functions by guessing (pilot, 2026-12-23).** The script commands
+  0x4ef468-0x508658 and the sorted caches 0x1f1c7c ff., 450-930 bytes, written
+  from the disassembly with one shared header of classes instead of from the
+  lift: 73 of about 95 written so far are exact (25 KB with the 14 cache functions of
+  `resource_caches.cpp` before them), 8 of 19 in one batch on the first draft.
+  A random sample above 512 bytes through the beam search gave 0 of 48.
+  What decides these functions:
+  - `__dynamic_cast` is 00bc3e60: write a real `dynamic_cast` (the call is
+    "pure", so its result is copied: `mr r9,r3`; no cast of a normal call
+    gives that copy). script_00503a10.
+  - Declare the callee with the exact pointer type it returns: a cast through
+    `void*` loses the copy `mr r0,r9` before a null test. script_004f6ea8.
+  - Members of a union (a vector as `x, y, z` and `f[3]`) have alias set 0:
+    stores stay before the epilogue's loads, and temporaries stay in memory
+    (`stfs` to the stack, then `lwz`/`stw`). script_00503a10.
+  - Operand order (`add`, `cmplw`) follows the DECL_UIDs, so the number of
+    declarations in the headers: `header_decls<N>`, N 1-479, about one N in 20
+    fixes one swap. script_0050655c (26), script_00504d84 (396).
+  - Bit flags read with `ld`: 32-bit bit-fields in a struct aligned to 8.
+  - Swapped registers of whole functions: the class variants of `find()`
+    (order of `lo`/`hi`, `entry_of(base, i)` as a static).
+  - A missing `nop` after a `bl` means the callee is in the same file: a
+    `noinline` stand-in `stub_<address>`. script_0050818c.cpp.
+  - `mr r4,rA` before `mr r3,rB` swapped for the address of a global: the
+    parameter is an integer, `f((u32)&g_hasher, s)`. script_004fcb48.cpp.
+  - A block that calls an AltiVec builtin (`__builtin_altivec_vaddfp`) is
+    predicted not taken and moves out of line; `v + w` does not.
+  - `clrldi r9,r3,32` instead of `mr` after a call: the callee is declared
+    `int` and its result cast to a pointer.
+  - Stack slots of temporaries passed by value follow the nesting of the
+    inline functions they are in: one wrapper more or less reorders them
+    (cache insert 00bd4e7c: slots right with `release()` and `resize()` as
+    inline members; 135 left, operand orders and one second `clrlwi` of the
+    count. Its copies: 00bd579c 00bd60bc 00bec7f8).
+  Recovered inline helpers, with an example each: name lookup
+  `named_cache::get(hash(s))` (script_005067b4), handle lookup that adds a
+  reference (cache_001f1c7c, cache_001f276c with an out-of-line add_ref),
+  `as_effect`/`as_actor` = null-safe `dynamic_cast` (script_00502b40,
+  script_004f7964), `model::play` (script_004f8c78), entry insert and evict of
+  a cache (resource_caches.cpp), quaternion or vector unions, the next entry
+  with the same key `next_same(e)` (cache_002010bc), a handle found by name
+  (cache_001f3a1c).
+  - More facts from these functions:
+    - Ids: a pointer-typed id tested against null gives another block layout
+      than a u32; nested `if`s instead of early returns keep the shared
+      epilogue at the end (004fb3f8).
+    - `lwz` + `rldicl r0,r0,39,63` is a one-bit bit-field (`bool on : 1`)
+      tested directly, not through an accessor.
+    - `addi r9,r1,N; clrldi r9,r9,32; stfs`: a simd vector written through
+      `float* f = (float*)&v`.
+    - Next entry of a cache: `entry(indices()[e->at + 1])` (`lhz 2(r9)`).
+    - A 12-byte copy with `ld`/`std`: the containing struct is 16-aligned.
+    - Guard byte and key at one anchor: function-local `static u32 key =
+      hash("...")`.
+    - Animated value: `struct { T cur, from, to; tween tw; }`, started by
+      fn_005249a4(&tw).
+    - Same-file callees (no `nop`) are static stand-ins inside
+      `extern "C" { }`; a mangled `stub_` name makes the check warn.
+  - Close: 004fb3f8 (249, order of a vector sum), 00501b78 (80),
+    004f7ebc (193), 00508658 (8), 001f1e80 and 3 copies (8), 0004c184 (8),
+    00201534 (8), 004ff06c (constant 0.0 kept in f30).
 - **Briar (Havok, 2026-12-22, from 29,038):** real C++ for groups of
   identical functions.
   - **Reflection files (tools/hkrefl.py, src/hkrefl/, +69).** A file's

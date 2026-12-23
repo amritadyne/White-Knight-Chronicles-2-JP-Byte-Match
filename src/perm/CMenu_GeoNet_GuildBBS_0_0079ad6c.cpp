@@ -5,10 +5,6 @@
 extern "C" {
 
 void fn_0004e4d4(void*, void*, u32, int, int);
-int fn_0004fb48(void*, void*, u32, float, float, float, int);
-void fn_0004fe48(void*, void*, u32);
-int fn_0004fe94(void*, void*, u32, float);
-int fn_0004ff0c(void*, void*, u32);
 int fn_000506a0(void*, void*, u32, int, int, float, int);
 
 struct unk_0079ad6c_a0_24;
@@ -51,36 +47,6 @@ void fn_0079ad6c(unk_0079ad6c_a0* a0, unk_0079ad6c_a1* a1) {
     } else {
         v5 = (int)(a1);
     }
-    return;
-}
-
-struct unk_0079aedc_a0 {
-    char pad_0[352];
-    u32 f_160;
-    char pad_164[96088];
-    bool f_178bc;
-};
-struct unk_0079aedc_a1 {
-    char pad_0[404];
-    u32 f_194;
-};
-void fn_0079aedc(unk_0079aedc_a0* a0, unk_0079aedc_a1* a1) {
-    int t1;
-    int t2;
-    int t3;
-    void* v0;
-    v0 = (void*)(a1->f_194);
-    if ((int)(a0->f_178bc) != (int)(0)) {
-        fn_0004fe48((void*)(a1), (void*)(v0), (u32)(a0->f_160));
-        t1 = fn_0004fb48((void*)(a1), (void*)(v0), (u32)(a0->f_160), (float)(0.0f), (float)(1.0f), (float)(0.30000001192092896f), (int)(4));
-        a0->f_178bc = (u8)(0);
-        return;
-    }
-    t2 = fn_0004ff0c((void*)(a1), (void*)(v0), (u32)(a0->f_160));
-    if ((int)((u32)(t2) & 0xff) != (int)(0)) {
-        return;
-    }
-    t3 = fn_0004fe94((void*)(a1), (void*)(v0), (u32)(a0->f_160), (float)(1.0f));
     return;
 }
 

@@ -14,7 +14,7 @@ struct unk_0091e978_a2 {
     char pad_0[404];
     u32 f_194;
 };
-int fn_0091e978(unk_0091e978_a0* a0, int a1, unk_0091e978_a2* a2) {
+int fn_0091e978(unk_0091e978_a0* a0, int a1, unk_0091e978_a2* a2, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     u32 v0;
     int v1;
     v0 = (u32)(a2->f_194);

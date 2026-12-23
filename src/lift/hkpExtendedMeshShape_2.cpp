@@ -17,10 +17,10 @@ struct unk_00d82c70_a0 {
     u32 f_18;
 };
 __thread unk_00d82c70_tm6dc8 tls_00d82c70_0;
-void fn_00d82c70(unk_00d82c70_a0* a0) {
+void fn_00d82c70(unk_00d82c70_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     u32 v3;
     int v11;
-    u32 v13;
+    u32 v25;
     if ((int)(a0->f_18) > (int)(0)) {
         v3 = (u32)(a0->f_18);
         v11 = (int)(0);
@@ -29,11 +29,11 @@ void fn_00d82c70(unk_00d82c70_a0* a0) {
             v3 = (u32)(a0->f_18);
             v11 = (int)(v11 + 1);
         } while ((int)(v3) > (int)(v11));
-        v13 = (u32)(v3);
+        v25 = (u32)(v3);
     } else {
-        v13 = (u32)(a0->f_18);
+        v25 = (u32)(a0->f_18);
     }
-    fn_00c8f930((u32)((&tls_00d82c70_0)->f_0), (u32)(a0->f_14), (int)((int)((u32)(v13) << 2)), (int)(40));
+    fn_00c8f930((u32)((&tls_00d82c70_0)->f_0), (u32)(a0->f_14), (int)((int)((u32)(v25) << 2)), (int)(40));
 }
 
 struct unk_00d82d00_tm6dc8;
@@ -46,10 +46,10 @@ struct unk_00d82d00_a0 {
     u32 f_18;
 };
 __thread unk_00d82d00_tm6dc8 tls_00d82d00_0;
-void fn_00d82d00(unk_00d82d00_a0* a0) {
+void fn_00d82d00(unk_00d82d00_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     u32 v3;
     int v11;
-    u32 v13;
+    u32 v25;
     if ((int)(a0->f_18) > (int)(0)) {
         v3 = (u32)(a0->f_18);
         v11 = (int)(0);
@@ -58,11 +58,11 @@ void fn_00d82d00(unk_00d82d00_a0* a0) {
             v3 = (u32)(a0->f_18);
             v11 = (int)(v11 + 1);
         } while ((int)(v3) > (int)(v11));
-        v13 = (u32)(v3);
+        v25 = (u32)(v3);
     } else {
-        v13 = (u32)(a0->f_18);
+        v25 = (u32)(a0->f_18);
     }
-    fn_00c8f930((u32)((&tls_00d82d00_0)->f_0), (u32)(a0->f_14), (int)((int)((u32)(v13) << 2)), (int)(40));
+    fn_00c8f930((u32)((&tls_00d82d00_0)->f_0), (u32)(a0->f_14), (int)((int)((u32)(v25) << 2)), (int)(40));
 }
 
 }

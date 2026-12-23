@@ -5,6 +5,7 @@
 extern "C" {
 
 
+#include "wkc2_vmath.h"
 struct unk_00ddbef0_l;
 struct unk_00ddbef0_l {
     union { float v_float; vec v_vec; } f_0;
@@ -30,52 +31,50 @@ struct unk_00ddbef0_a3 {
 };
 void fn_00ddbef0(unk_00ddbef0_a0* a0, unk_00ddbef0_a1* a1, float f0, unsigned a3_) {
     unk_00ddbef0_a3* a3 = (unk_00ddbef0_a3*)a3_;
-    unk_00ddbef0_l l;
-    vector float v0;
-    vector float v1;
-    u32 v2;
-    int v4;
-    vector float v5;
-    vector float v6;
+    u32 v4;
+    int v6;
     vector float v7;
     vector float v8;
     vector float v9;
     vector float v10;
     vector float v11;
     vector float v12;
-    vector float v15;
-    vector float v16;
-    vector float v17;
-    l.f_0.v_float = 3.402820018375656e+38f;
-    l.f_10.v_float = -3.402820018375656e+38f;
-    v0 = vec_splat(l.f_0.v_vec, 0);
-    a3->f_0 = v0;
-    v1 = vec_splat(l.f_10.v_vec, 0);
-    ((vec*)(&a3->f_10))[0] = v1;
+    vector float v13;
+    vector float v14;
+    vector float v20;
+    vector float v25;
+    vector float v26;
+    vector float v28;
+    a3->f_0 = hk_splat(3.402820018375656e+38f);
+    ((vec*)(&a3->f_10))[0] = hk_splat(-3.402820018375656e+38f);
     if ((int)(a0->f_1c) > (int)(0)) {
-        v2 = (u32)(a0->f_1c);
-        v4 = (int)(0);
+        v4 = (u32)(a0->f_1c);
+        v6 = (int)(0);
         do {
-            v5 = vec_splat(FIELD(vec, (int)((u32)(v4) << 4) + (int)(a0->f_18), 0), 0);
-            v6 = vec_splat(FIELD(vec, (int)((u32)(v4) << 4) + (int)(a0->f_18), 0), 1);
-            v7 = vec_splat(FIELD(vec, (int)((u32)(v4) << 4) + (int)(a0->f_18), 0), 2);
-            v8 = vec_madd(v5, a1->f_0, a1->f_30);
-            v9 = vec_madd(v6, a1->f_10, v8);
-            v10 = vec_madd(v7, a1->f_20, v9);
-            v11 = vec_min(a3->f_0, v10);
-            a3->f_0 = v11;
-            v12 = vec_max(((vec*)(&a3->f_10))[0], v10);
-            ((vec*)(&a3->f_10))[0] = v12;
-            v2 = (u32)(a0->f_1c);
-            v4 = (int)(v4 + 1);
-        } while ((int)(v2) > (int)(v4));
+            v7 = a1->f_0;
+            v8 = a1->f_30;
+            v9 = a1->f_10;
+            v10 = a1->f_20;
+            v11 = a3->f_0;
+            v12 = FIELD(vec, (int)((u32)(v6) << 4) + (int)(a0->f_18), 0);
+            v13 = vec_splat(v12, 0);
+            v14 = vec_splat(v12, 1);
+            v12 = vec_splat(v12, 2);
+            v13 = vec_madd(v13, v7, v8);
+            v14 = vec_madd(v14, v9, v13);
+            v12 = vec_madd(v12, v10, v14);
+            a3->f_0 = vec_min(v11, v12);
+            v20 = ((vec*)(&a3->f_10))[0];
+            ((vec*)(&a3->f_10))[0] = vec_max(v20, v12);
+            v4 = (u32)(a0->f_1c);
+            v6 = (int)(v6 + 1);
+        } while ((int)(v4) > (int)(v6));
     }
-    l.f_20.v_float = a0->f_10 + f0;
-    v15 = vec_splat(l.f_20.v_vec, 0);
-    v16 = vec_sub(a3->f_0, v15);
-    a3->f_0 = v16;
-    v17 = vec_add(((vec*)(&a3->f_10))[0], v15);
-    ((vec*)(&a3->f_10))[0] = v17;
+    v25 = hk_splat(a0->f_10 + f0);
+    v26 = a3->f_0;
+    a3->f_0 = vec_sub(v26, v25);
+    v28 = ((vec*)(&a3->f_10))[0];
+    ((vec*)(&a3->f_10))[0] = vec_add(v28, v25);
 }
 
 }

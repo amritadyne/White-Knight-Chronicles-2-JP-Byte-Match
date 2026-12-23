@@ -8,13 +8,12 @@ void* fn_00096b70(void);
 int fn_00bc3a20(void*);
 int fn_00bc3a40(void*);
 void fn_00bc3f80(void*, void*);
-void fn_00bc3f90(void*, void*);
 
 struct unk_0009ea28_a0 {
     char pad_0[9];
     bool f_9;
     char pad_a[122];
-    u32 f_84;
+    char* f_84;
 };
 struct fm_0009ea28_v0 {
     u32 f_0;
@@ -31,7 +30,7 @@ void fn_0009ea28(unk_0009ea28_a0* a0) {
     int v13;
     u32 v14;
     if ((int)(a0->f_9) == (int)(0)) {
-        if (*(void**)&(a0->f_84) != 0) {
+        if (a0->f_84 != 0) {
             a0->f_9 = (u8)(1);
             v0 = (fm_0009ea28_v0*)((void*)(a0->f_84 + 12));
             t0 = fn_00096b70();
@@ -50,44 +49,6 @@ void fn_0009ea28(unk_0009ea28_a0* a0) {
             t4 = fn_00096b70();
             t5 = fn_00bc3a40((void*)(t4));
         }
-    }
-}
-
-struct unk_0009eaf8_a0 {
-    char pad_0[9];
-    u8 f_9;
-    char pad_a[122];
-    u32 f_84;
-};
-struct cm_0009eaf8_v0 { u32 f0; u32 f4; };
-void fn_0009eaf8(unk_0009eaf8_a0* a0) {
-    void* t0;
-    int t1;
-    void* t2;
-    void* t4;
-    int t5;
-    int v0;
-    u32 v1;
-    int v13;
-    u32 v14;
-    a0->f_9 = (u8)(0);
-    if (*(void**)&(a0->f_84) != 0) {
-        v0 = (int)(a0->f_84 + 12);
-        t0 = fn_00096b70();
-        t1 = fn_00bc3a20((void*)(t0));
-        if ((int)(((cm_0009eaf8_v0*)(v0))->f4) > (int)(0)) {
-            v1 = (u32)(((cm_0009eaf8_v0*)(v0))->f4);
-            v13 = (int)(0);
-            do {
-                v14 = (u32)(FIELD(u32, (int)((u32)(v13) << 2) + (int)(((cm_0009eaf8_v0*)(v0))->f0), 0));
-                t2 = fn_00096b70();
-                fn_00bc3f90((void*)(t2), (void*)(v14));
-                v1 = (u32)(((cm_0009eaf8_v0*)(v0))->f4);
-                v13 = (int)(v13 + 1);
-            } while ((int)(v1) > (int)(v13));
-        }
-        t4 = fn_00096b70();
-        t5 = fn_00bc3a40((void*)(t4));
     }
 }
 

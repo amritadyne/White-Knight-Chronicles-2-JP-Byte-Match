@@ -22,7 +22,7 @@ struct unk_00a7d198_gm1b04_8 {
     u32 f_8;
 };
 extern unk_00a7d198_gm1b04 g_00a7d198_0;
-int fn_00a7d198(void* a0) {
+int fn_00a7d198(void* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int t0;
     u32 v0;
     void* v7;

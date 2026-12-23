@@ -17,7 +17,7 @@ u16 fn_0019f344(unk_0019f344_a0* a0) {
     return (u16)((u16)t0);
 }
 
-void fn_0019f608(int a0) {
+void fn_0019f608(int a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int v0;
     for (v0 = 0; v0 < 16; v0++) {
         stub_0019f5b4((int)(a0), (int)((int)(v0) * 1));
