@@ -1,11 +1,12 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/551377546439/scratchpad'); from mk import *
-C={}
-D='struct E { u16 size, off; }; struct A { char p[28]; E e[21]; u16 cur; u16 z; char q[16]; u32 n; %s }; struct G { char p[20]; u16 at; }; extern G g; extern "C" void fn_00b000f8(A* s, u8 v) { %s }'
-M=['u16 slot(u16& c, int size, u16 off) { u16 i = c; if (i > 15) { u32 k = n++; e[k].size = size; e[k].off = off; c = k; i = k; } return i; }',
-'u16 slot(u16& c, int size, const u16& off) { u16 i = c; if (i > 15) { u32 k = n++; e[k].size = size; e[k].off = off; c = k; i = k; } return i; }',
-'u32 slot(u16& c, int size, const u16& off) { u32 i = c; if (i > 15) { u32 k = n++; e[k].size = size; e[k].off = off; c = k; i = (u16)k; } return i; }',
-'u32 slot(u16* c, int size, const u16& off) { u32 i = *c; if (i > 15) { u32 k = n; n = k + 1; E* x = &e[k]; x->size = size; x->off = off; *c = k; i = (u16)k; } return i; }',
-'u16 slot(u16* c, int size, const u16& off) { u16 i = *c; if (i > 15) { u32 k = n; n = k + 1; e[k].size = size; e[k].off = off; *c = i = k; } return i; }',
-'u16 slot(u16* c, int size, const u16& off) { if (*c > 15) { u32 k = n; n = k + 1; e[k].size = size; e[k].off = off; *c = k; } return *c; }']
-C['00b000f8']=[D%(m,'*((u8*)s + s->e[s->slot(%ss->cur, 10, g.at)].off) = v;'%('&' if 'u16* c' in m else '')) for m in M]+[D%(m,'u16 i = s->slot(%ss->cur, 10, g.at); u8* b = (u8*)s; b[s->e[i].off] = v;'%('&' if 'u16* c' in m else '')) for m in M]
-go('w2','',C)
+import w1; from w1 import *
+o={k:v for k,v in F['00b18304']}; F.clear()
+for n in ('wwabcd1','wfabcd1','wwbacd1','wwcdba1'):
+  b=o[n].replace('{ int v[3]; if (fn_00ae4ec4(r, v, 3, x, b)) { o->f8 = v[0]; o->f12 = v[1]; o->f16 = v[2]; } break; }','if (fn_00ae4ec4(r, w3, 3, x, b)) { o->f8 = w3[0]; o->f12 = w3[1]; o->f16 = w3[2]; } break;'); assert 'w3' in b
+  A_('00b18304',n+'a',b.replace('u16 k, x, b;','u16 k, x, b; int w3[3];'))
+  A_('00b18304',n+'b',b.replace('u16 k, x, b;','int w3[3]; u16 k, x, b;'))
+  c=b.replace('u16 k, x, b;','u16 k, x, b; float f1; int i1; int v2[2]; int w3[3]; float v4[4];').replace('float v[4]; ','').replace('int v[2]; ','').replace('float v; ','').replace('int v; ','')
+  c=c.replace('r, v, 4','r, v4, 4').replace('r, v, 2','r, v2, 2').replace('ae5020(r, &v,','ae5020(r, &f1,').replace('ae4ec4(r, &v,','ae4ec4(r, &i1,').replace('f44 = v;','f44 = f1;').replace('f48 = v;','f48 = i1;')
+  for f,z in (('f20',0),('f24',1),('f28',2),('f32',3)): c=c.replace('%s = v['%f,'%s = v4['%f)
+  for f in ('f36','f40'): c=c.replace('%s = v['%f,'%s = v2['%f)
+  A_('00b18304',n+'c',c)
+if __name__=='__main__': main()

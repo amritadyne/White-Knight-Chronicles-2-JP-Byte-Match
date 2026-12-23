@@ -30,6 +30,9 @@ for p in sorted(glob.glob(S+'/dtok/*.cpp')+glob.glob(S+'/hkok/*.cpp')):
                 if len(w)==L and re.match(r'[A-Za-z_]',w): out+=k[0]+w; i+=len(k[0])+L; continue
             out+=t[i]; i+=1
         return out
+    for z in set(re.findall(r'static __attribute__\(\(noinline\)\) [^(;{]*?\b(fn_[0-9a-f]{8})\(',body)):
+        if not any(z in t[0] for t in tags): body=re.sub(r'\b'+z+r'\b','stub_'+z,body)
+    if 'stub_any()' in body and not re.search(r'void stub_any\(',body): body=re.sub(r'(?m)^(extern "C" \{ static __attr)',r'extern "C" void stub_any();\n\1',body,count=1)
     # variables named like stubs of globals: per file unique
     t=body.rstrip()+'\n'
     nm={x[0] for x in tags}

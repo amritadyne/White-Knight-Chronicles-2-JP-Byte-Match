@@ -1,0 +1,21 @@
+import s8,itertools; from s8 import *
+b=dict(F['00b15a14'])['010']; F.clear()
+def add(k,t): F.setdefault('00b15a14',[]).append((k,t))
+assert O in b
+add('a',b.replace('virtual void en(','virtual int en('))
+add('b',b.replace('d.b = b;','d.b = (u16)b;'))
+add('c',b.replace('u32 f16;','int f16;'))
+add('d',b.replace('u32 z = t->f16;','struct Z { u32 v; Z(u32 q) : v(q) {} } z(t->f16);').replace('d.b, &z','d.b, &z.v'))
+add('e',b.replace(O,'d.a = a; d.b = b; d.c = c; u32 z = t->f16; ').replace('struct D { ','struct D { ').replace('u32 a, c, b;','int a; u32 c; int b;'))
+add('f',b.replace(O,'u16 a2 = a; d.a = a2; d.b = b; d.c = c; u32 z = t->f16;'))
+add('g',b.replace(O,'').replace('r->en();','r->en();').replace('r->v16(&c, 4); if','r->v16(&c, 4); if').replace('fn_00b15a14','fn_00b15a14'))
+for p in itertools.permutations(('d.a = a;','d.b = b;','d.c = c;','Z;')):
+  add('p'+''.join(x[2] if x!='Z;' else 'z' for x in p),b.replace(O,' '.join(p).replace('Z;','u32 z = t->f16;')))
+add('h',b.replace('u32 a, c, b;','u32 a; u32 c; u32 b;').replace('v6(const void*, u32, u32, const u32*)','v6(const void*, u32, u32, const int*)').replace('u32 z = t->f16;','int z = t->f16;'))
+add('i',b.replace('v6(const void*, u32, u32, const u32*)','v6(const void*, u32, u32, u32*)'))
+add('j',b.replace('u32 z = t->f16;','struct Z { u32 f16; } z; z.f16 = t->f16;').replace('d.b, &z','d.b, (u32*)&z'))
+add('k',b.replace('u32 f16; };','struct Y { u32 v; } f16; };').replace('u32 z = t->f16;','T::Y z = t->f16;').replace('d.b, &z','d.b, &z.v'))
+add('l',b.replace('u32 f16; };','struct Y { u32 v; Y(const Y& o) : v(o.v) {} } f16; };').replace('u32 z = t->f16;','T::Y z = t->f16;').replace('d.b, &z','d.b, &z.v'))
+add('m',b.replace('const u32*)','const u32&)').replace('d.b, &z','d.b, z'))
+add('n',b.replace('const u32*)','u32*)').replace(O,O.replace('u32 z = t->f16;','')).replace('u32 n = r->v10();','u32 z = t->f16; u32 n = r->v10();'))
+if __name__=='__main__': main()

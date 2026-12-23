@@ -1,20 +1,21 @@
-S='/tmp/claude-0/s/551377546439/scratchpad/'
-t=open(S+'p27.py').read()
-def rp(a,b):
-    global t
-    assert a in t,a
-    t=t.replace(a,b)
-rp("""for i in range(4)]""","""for i in range(PN)]""")
-rp("def tws(b):","PN=60\nimport itertools\nPQ=[q for q in itertools.permutations('yePtT') if q.index('y')<q.index('e')]\ndef tws(b):")
-rp(r"(\d)(\d)",r"(\d)(\d+)")
-i=t.index("    x=['%s %s %s %s %s'%q"); j=t.index("\n",i)
-t=t[:i]+"    x=' '.join({'y':y,'e':e,'P':p,'t':tm,'T':to}[c] for c in PQ[v])"+t[j:]
-rp("for c in ('; p.set(x, y, z);','(x, y, z);')])\nE['004f901c']","for c in ('; p.set(x, y, z);','(x, y, z);','; p.set(x, y, z);//D')])\nE['004f901c']")
-rp("E['004f901c']=[x.replace('g_resources->','g_res.set->')","E['004f901c']=[(x.replace('vecq p;','vecq d, p;').replace('vecq d; d.set','d.set') if '//D' in x else x).replace('g_resources->','g_res.set->')")
-rp("'__builtin_altivec_stvx((vector signed int)d.v, 0, m + 320);')","'((spot*)m)->pos = d.v;')")
-rp("'struct group { char pad_0[136]; u8 kind; };","'struct spot { char pad_0[320]; simd pos; };\\nstruct group { char pad_0[136]; u8 kind; };")
-rp("float f_124; u32 f_128; u8 f_12c; char pad_12d[3];","union { struct { float f_124; u32 f_128; u8 f_12c; }; u32 f_124v[3]; };")
-rp("    fn_00518a40(g_res.set->e.get(hash(s)));\n    return 1;\n}''']])","    '''+x+'''\n    return 1;\n}'''] for x in ('fn_00518a40(g_res.set->e.get(hash(s)));','named_cache* c = &g_res.set->e; fn_00518a40(c->get(hash(s)));','named_cache& c = g_res.set->e; fn_00518a40(c.get(hash(s)));','named_object* q = g_res.set->e.get(hash(s)); fn_00518a40(q);')])")
-rp("('attach m(0);','attach m(0, 0);')","('attach m(0);','attach m(0, 0);','attach m; m.id = 0; m.all = 0;','attach m; m.all = 0; m.id = 0;','attach m; m.all = m.id = 0;')")
-rp("u32 fn_00331de4(void* q); void fn_00517068(void* p, u32 x);","void* fn_00331de4(void* q); void fn_00517068(void* p, void* x);"); rp("u32 x = fn_00331de4(q);","void* x = fn_00331de4(q);")
-open(S+'p27.py','w').write(t)
+import d1; from d1 import *
+z1=dict(F['00b1b0e4'])['1int']; F.clear()
+src=open(S+'/hkok/00b19ab0.cpp').read() if 'S' in globals() else open(os.environ['S']+'/hkok/00b19ab0.cpp').read()
+open('/dev/null')
+i=src.index('struct Bd {'); head=src[:i].replace('struct B0 : stub_C { B0() {} virtual ~B0(); };\n','')
+CL='struct Bd { Vx a, b; Bd() { a.z2(); b.z2(); } };\n'
+Y0='struct Y0 : stub_C { Y0() {} virtual ~Y0(); };\n'
+j=src.index('struct Ob : B0 {'); k=src.index('\n',j)
+Y=src[j:k+1].replace('struct Ob : B0','struct Yb : Y0').replace('Ob() {}','Yb() {}')
+OB=L['1']+'\nstruct Ob : B0 { u32 f16; Ar<ELT> a20; Bd bd; Ob(u32 i) { f16 = i; } virtual ~Ob(); '+NW+' };\n'
+MZ2=MZ+nt('Rx*','fn_00b172ac','void*, Rd*')+nt('void','fn_00b197f0','void*, Rd*, void*')+nt('void','fn_00b17b78','void*, Rd*, void*')+'extern "C" { void fn_00b0bad0(Mz*, void*); void fn_00c6eb6c(void*, const Op&); void fn_00c6ed08(void*, const Op&); void fn_00b0b198(void*); void fn_00c6fc38(void*, const void*); }\n'
+C12={'a':'g = Op(fn_00b172ac(t, r));','b':'{ Op z(fn_00b172ac(t, r)); g = z; }','c':'g = fn_00b172ac(t, r);'}
+C15={'a':'Yb* y = new Yb; fn_00c6fc38(&y->a16, &cur->a16);','b':'Yb* y = new Yb; y->a16 = cur->a16;'}
+P={'a':'if (g.p) fn_00c6ed08(&y->a40, Op(g));','b':'fn_00c6ed08(&y->a40, Op(g));','c':'{ Op z(g); fn_00c6ed08(&y->a40, z); }','d':'fn_00c6ed08(&y->a40, Op(g.p));'}
+CU={'a':'Yb* cur = new Yb; Op h((Rx*)cur); Op g;','b':'Op h; Op g; Yb* cur = new Yb; h = Op((Rx*)cur);'}
+for a,c12 in C12.items():
+ for p,pu in P.items():
+  for c,cu in CU.items():
+   y=Y
+   A_('00b1e78c',a+p+c,head+CL+Y0+y+OB.replace('ELT','Rx*')+MZ2+'void f(void* t, Rd* r, Mz* m, u32 i) { Ob* o = new Ob(i); o->b.asg(m->d->v[i]->nm); fn_00b0bad0(m, o); %s r->en(); while (r->nx(0)) { switch (r->kd()) { case 12: %s break; case 15: { %s %s { Op w((Rx*)y); fn_00c6eb6c(&o->a20, w); } fn_00b0b198(y); o->bd = y->bd; fn_00b197f0(t, r, y); break; } case 30: fn_00b17b78(t, r, cur); break; } } r->lv(); }\n// as ._Z1fPvP2RdP2Mzj 00b1e78c\n'%(cu,c12,C15['a'],pu))
+if __name__=='__main__': main()

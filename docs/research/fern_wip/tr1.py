@@ -3,8 +3,13 @@ S=os.environ['S']
 from pure import pure
 have={os.path.basename(p)[:8] for p in glob.glob(S+'/hkok/*.cpp')}
 A={}
-for p in glob.glob(S+'/coll/*.pkl'):
-    for k,v in pickle.load(open(p,'rb')).items():
+def ld(p):
+    try: return pickle.load(open(p,'rb')).items()
+    except EOFError: return ()
+def mt(p):
+    q=S+'/'+os.path.basename(p)[:-4]+'.py'; return os.path.getmtime(q) if os.path.exists(q) else 0
+for p in sorted(glob.glob(S+'/coll/*.pkl'),key=mt):
+    for k,v in ld(p):
         if not isinstance(k,str) or k in have or not isinstance(v,list) or not v or not isinstance(v[0],tuple): continue
         for x in v:
             if len(x)>1 and isinstance(x[1],str) and '// as' in x[1]: A.setdefault(k,{})[x[1]]=os.path.basename(p)[:-4]+x[0]

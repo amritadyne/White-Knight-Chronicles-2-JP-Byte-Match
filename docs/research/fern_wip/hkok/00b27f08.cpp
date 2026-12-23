@@ -1,5 +1,5 @@
 extern "C" void stub_any();
-void stub_pad() { __asm__ volatile ("nop");  }
+extern "C" void stub_pad() { __asm__ volatile ("nop");  }
 #include "wkc2.h"
 extern "C" { void fn_00b2decc(void*); void fn_00b2df78(void*); void fn_00b2e380(void*, u32); void fn_00b2f4a0(void*); void fn_00b2e6fc(void*); void* fn_00b2e4dc(u32, u32); void* fn_00b2e000(u32); void fn_00b2dfdc(void*, u32); void fn_00bc8580(void*, const void*, u32) throw(); int fn_00bc8710(const char*) throw(); void fn_00bc87a0(char*, const char*) throw(); }
 struct stub_C { stub_C(); virtual ~stub_C(); void* operator new(unsigned int n) { return fn_00b2e000(n); } void operator delete(void* p, unsigned int n) { fn_00b2dfdc(p, n); } };
@@ -19,5 +19,5 @@ union Ky { struct { u16 i; u16 g; }; u32 w; };
 struct Nd { u8 st; u8 fl; u16 g; Ar<El> a; void* p; u32 n; int id; int w[3]; void rs() { st = 0; g = 0; id = -1; fr(p, n); p = 0; a.cl(); } };
 struct Pl { int a, b; char x[768]; Nd e[128]; u16 c; u16 fl[128]; u8 z; Nd* at2(u16 i) { Nd* r = 0; if (i <= 127) r = &e[i]; return r; } Nd* at(Ky k) { Nd* r = 0; if (k.i <= 127) r = &e[k.i]; return r; } void put(u16 k) { if (k != 0xffff && c != 0) { c--; fl[c] = k; } else __asm__ volatile ("tw 31,1,1"); } };
 void f(Pl** h, Ky* k) { Pl* p = *h; Nd* r = 0; u16 i = k->i; if (i <= 127) r = &p->e[i]; if (r->g != k->g) __asm__ volatile ("tw 31,1,1"); if (!r->fl) { fn_00b2ac1c((char*)p + 8, r->id); r->fl = 1; } r->rs(); p->put(i); }
-void stub_end() {}
+extern "C" void stub_end() {}
 // as ._Z1fPP2PlP2Ky 00b27f08

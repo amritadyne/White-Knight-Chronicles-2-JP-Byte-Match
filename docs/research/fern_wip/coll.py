@@ -6,10 +6,10 @@ if len(sys.argv)>1:
     pickle.dump(dict(getattr(m,'F',{})),open(f'{S}/coll/{sys.argv[1]}.pkl','wb')); sys.exit()
 os.makedirs(S+'/coll',exist_ok=True)
 from concurrent.futures import ThreadPoolExecutor
-ms=[os.path.basename(p)[:-3] for p in glob.glob(S+'/[f-m][0-9]*.py')]
+ms=[os.path.basename(p)[:-3] for p in glob.glob(S+'/[a-z][0-9]*.py')]
 ms=[m for m in ms if '__main__' in open(f'{S}/{m}.py').read() and m not in ('l1','l3','l7','l8','l9')]
 def r(m): 
-    try: return m,subprocess.run([sys.executable,S+'/coll.py',m],capture_output=True,text=True,timeout=60).returncode
+    try: return m,subprocess.run([sys.executable,S+'/coll.py',m],capture_output=True,text=True,timeout=90).returncode
     except Exception as e: return m,str(e)[:50]
 print([x for x in ThreadPoolExecutor(3).map(r,ms) if x[1]])
 have={os.path.basename(p)[:8] for p in glob.glob(S+'/hkok/*.cpp')}

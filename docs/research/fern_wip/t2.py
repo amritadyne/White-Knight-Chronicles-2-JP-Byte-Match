@@ -1,19 +1,14 @@
-import sys; sys.path.insert(0,'/tmp/claude-0/s/551377546439/scratchpad')
-from t1 import *
-S={'plain':'struct V { vf4 v; ','fl':'struct V { union { vf4 v; float f[4]; }; ','un':'union V { vf4 v; float f[4]; ','arr':'struct V { vf4 v; inline V() {} ','two':'struct V0 { vf4 v; }; struct V : V0 { ','al':'struct V { float f[4] __attribute__((aligned(16))); '}
-D={}
-for k,s in S.items():
-  for st in ('m','st','p'):
-    g={'m':'v','st':'v','p':'*(vf4*)this'}[st]
-    if k=='al': g='*(vf4*)f'
-    w=(lambda e: f'vec_st({e}, 0, (float*)this);') if st=='st' else (lambda e: f'{g} = {e};')
-    D[k+st]='#include "wkc2_vmath.h"\nstruct A { int p; int q; };\n'+s+f'''
- inline void s0(float f) {{ vf4 t = {g}; t = vec_sld(t, VF4(0.0f), 4); {w('vec_sld(t, t, 12)')} }}
- inline void s1(float f) {{ vf4 t = {g}; t = vec_sld(t, t, 4); t = vec_sld(t, VF4(0.0f), 4); {w('vec_sld(t, t, 8)')} }}
-}};
-extern "C" void fn_0040ffe8(A* a, V q) {{
-  if (a->q) return;
-  q.s0(0.0f); q.s1(0.0f);
-}}
-'''
-print(run(0x40ffe8,D))
+import t1; from t1 import *
+o=dict(F['00b19ab0']); F.clear()
+def add(k,t): F.setdefault('00b19ab0',[]).append((k,t))
+for v in ('0301','0300','0201'):
+  b=o[v].replace('struct B0 : stub_C { Bf b; B0() {} virtual ~B0(); };','struct B0 : stub_C { B0() {} virtual ~B0(); };').replace('struct Ob : B0 { ','struct Ob : B0 { Bf b; ')
+  for e,(x,y) in enumerate((('virtual int kd();','virtual int kd();'),('virtual int kd();','virtual Ek kd();'))):
+    t=b.replace('struct Rd {','enum Ek { E0, E99 = 99 };\nstruct Rd {').replace(x,y)
+    if e: assert 'Ek kd' in t, re.findall(r'virtual [^;]*kd[^;]*;',b)
+    add(v+str(e),t)
+    if v[3]=='1':
+      add(v+str(e)+'x',t.replace('Rx* w = fn_00b172ac(t, r); if (w) fn_00c6ed08(&o->a40, Op(w));','Rx* w = fn_00b172ac(t, r); if (w) { Op q(w); fn_00c6ed08(&o->a40, q); }'))
+      add(v+str(e)+'y',t.replace('Rx* w = fn_00b172ac(t, r); if (w) fn_00c6ed08(&o->a40, Op(w));','Op w; if (w.p = fn_00b172ac(t, r)) { fn_00b2df78(w.p); fn_00c6ed08(&o->a40, w); }'))
+      add(v+str(e)+'z',t.replace('Rx* w = fn_00b172ac(t, r); if (w) fn_00c6ed08(&o->a40, Op(w));','if (Rx* w = fn_00b172ac(t, r)) fn_00c6ed08(&o->a40, w);'))
+if __name__=='__main__': main()

@@ -1,13 +1,19 @@
-import sys,os; sys.path.insert(0,os.environ['S'])
-src=open(os.environ['S']+'/t4.py').read().split('D={}')[0]; exec(src)
-D={}
-E='__builtin_fabsf(hk_elem(hk_dot3(q, q), 0) - 1.0f) < eps'
-H='struct HB { char m; inline HB() {} inline HB(bool b) { m = b; } inline operator bool() const { return m != 0; } inline bool val() const { return m; } };\n'
-OK={'hb':'static inline HB ok(const vf4& q) { return HB(I(0) && I(1) && I(2)); }','b':'static inline bool ok(const vf4& q) { return I(0) && I(1) && I(2); }','b2':'static inline bool ok(const vf4& q) { if (I(0) && I(1) && I(2)) return true; return false; }','b3':'static inline bool ok(const vf4& q) { bool r = I(0); r = r && I(1); r = r && I(2); return r; }','loop':'static inline bool ok(const vf4& q) { for (int i = 0; i < 3; i++) if (!I(i)) return false; return true; }','hb3':'static inline HB ok(const vf4& q) { if (!I(0)) return HB(false); if (!I(1)) return HB(false); if (!I(2)) return HB(false); return HB(true); }'}
-B={'and':'return HB(ok(q) && E);','tern':'return ok(q) ? HB(E) : HB(false);','tern2':'return HB(ok(q) ? E : false);','neg':'if (!ok(q)) return HB(false); return HB(E);','rr':'HB r = ok(q); if (r) r = HB(E); return r;','else':'if (ok(q)) { return HB(E); } else { return HB(false); }','out':'HB r; if (ok(q)) r = HB(E); else r = HB(false); return r;','out2':'HB r; if (ok(q)) { r.m = E; return r; } r.m = 0; return r;','init':'HB r(false); if (ok(q)) r = HB(E); return r;','b':'bool r = ok(q); if (r) { bool s = E; return HB(s); } return HB(false);','e1':'if (ok(q)) { float l = hk_elem(hk_dot3(q, q), 0); return HB(__builtin_fabsf(l - 1.0f) < eps); } return HB(false);',
- 'neg2':'if (!ok(q)) { return false; } return E;','neg3':'if (!ok(q)) goto no; return HB(E); no: return HB(false);','imp':'return ok(q) && E;','ntern':'return !ok(q) ? HB(false) : HB(E);','ge':'if (ok(q)) return HB(!(X >= eps)); return HB(false);','ge2':'if (ok(q)) { if (!(X < eps)) return HB(false); return HB(true); } return HB(false);'}
-for a in OK:
-  for b in B:
-    t='#include "wkc2_vmath.h"\n'+H+OK[a]+'\nextern "C" HB fn_00c8e314(const vf4& q, float eps) {\n    '+re.sub(r'\bE\b',E,B[b]).replace('X',E[:-6])+'\n}\n'
-    D[a+'_'+b]=re.sub(r'I\((\w)\)',r'((((const u32*)&q)[\1] & 0x7f800000) != 0x7f800000)',t)
-print(len(D)); print(run(0xc8e314,D))
+import t4,itertools; from t4 import *
+b=dict(F['00b19ab0'])['mcnd']; F.clear()
+BD=re.search(r'struct Bd \{.*?\n',b).group(0)
+Z={'a':'struct Bd { Vx a, b; Bd() { b.z2(); a.z2(); } };\n','b':'struct Bd { Vx a, b; Bd() { a.z2(); b.z2(); } };\n','c':'struct Bd { Vx a, b; Bd() { a.z2(); b = a; } };\n','d':'struct Bd { Vx a, b; Bd() { b.z2(); a = b; } };\n','e':'struct Bd { Vx a, b; Bd() { a.q = b.q = (Qd){0, 0, 0, 0}; } };\n','f':'struct Bd { Vx a, b; Bd() { b.q = a.q = (Qd){0, 0, 0, 0}; } };\n','g':'struct Bd { struct { float x[4]; } al; };\n',
+'h':'struct Bd { Vx a, b; Bd() { Qd k = {0, 0, 0, 0}; a.q = k; b.q = k; } };\n','i':'struct Bd { Vx a, b; Bd() { Qd k = {0, 0, 0, 0}; b.q = k; a.q = k; } };\n'}
+SW=['case 12: {','case 15: fn_00b17b78(t, r, o); break;','case 30: fn_00b197f0(t, r, o); break;','case 50: fn_00b1793c(t, r, o); break;']
+P={'0':lambda t:t,
+ '1':lambda t:t.replace('Rx* w = fn_00b172ac(t, r); if (w) fn_00c6ed08(&o->a40, Op(w));','o->ad(fn_00b172ac(t, r));').replace('struct Ob : B0 { ','struct Ob : B0 { void ad(Rx* w) { if (w) fn_00c6ed08(&a40, Op(w)); } '),
+ '2':lambda t:t.replace('Rx* w = fn_00b172ac(t, r); if (w) fn_00c6ed08(&o->a40, Op(w));','Rx* w; if ((w = fn_00b172ac(t, r)) != 0) fn_00c6ed08(&o->a40, Op(w));'),
+ '3':lambda t:t.replace("nt(","nt(").replace('Rx* w = fn_00b172ac(t, r); if (w)','Rx* w = (Rx*)fn_00b172ac(t, r); if (w)').replace('Rx* fn_00b172ac(','void* fn_00b172ac('),
+ '4':lambda t:t.replace('if (w) fn_00c6ed08(&o->a40, Op(w));','if (w == 0) break; Op q(w); fn_00c6ed08(&o->a40, q);'),
+ '5':lambda t:t.replace('Op(Rx* q) : p(q) { if (p) fn_00b2df78(p); }','Op(Rx* q) { p = q; if (q) fn_00b2df78(q); }'),
+ '6':lambda t:t.replace('Op(Rx* q) : p(q) { if (p) fn_00b2df78(p); }','Op(Rx* q) : p(q) { if (q) fn_00b2df78(q); }'),
+ '7':lambda t:t.replace('case 12: {','default: break; case 12: {').replace('enum Ek { E0, E99 = 99 };','enum Ek { E12 = 12, E15 = 15, E30 = 30, E50 = 50 };'),
+ '8':lambda t:t.replace('virtual Ek kd();','virtual u32 kd();'),
+ '9':lambda t:t.replace('virtual Ek kd();','virtual int kd();').replace('switch (r->kd())','switch ((u32)r->kd())')}
+for z,v in Z.items(): add('z'+z,b.replace(BD,v))
+for p,f in P.items(): add('p'+p,f(b))
+if __name__=='__main__': main()
