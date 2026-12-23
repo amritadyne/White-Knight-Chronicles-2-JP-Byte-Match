@@ -112,6 +112,17 @@ Add a finished session's notes at the top of "Sessions".
     `static __attribute__((noinline))` function with C linkage. It also changes
     the scheduling after the call. Give it a call that may throw, or the
     caller loses its cleanup (00aee430, 00aefa9c).
+  - A string member assigned from `const char*` (00b25550, 00b24724, 00af7260):
+    `if (s) as2(s, strlen(s) + 1)`, where `as2` allocates, copies and calls
+    `set(q, m)`; there free the old block, then store pointer before length.
+    Where the original computes the member's address before the allocation,
+    `Bf* w = (Bf*)((u32)e + 52);` gives it.
+  - A local callee that returns a class by value takes the result's address in
+    r3 with a `clrldi` (00b25918): define `static S fn(void*)`, not a
+    constructor.
+  - Tests read before the call in a destructor: copy first, `void* q = p; u32
+    m = n; if (q) {...}` (00b2811c). Loops that end on an iterator pair keep
+    the pointer compare only when the iterator is a small class (00aec1b4).
   - Four zero stores in an odd order: assign them in the constructor's body and
     try the 24 orders (00b6c434).
   - **Destructor chains of the 00b2e0b0 class family** (about 110 functions in
