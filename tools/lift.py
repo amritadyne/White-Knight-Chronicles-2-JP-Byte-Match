@@ -5291,6 +5291,23 @@ def _lift_any(address, words, arity):
                 SHARE = GOTOS = False
             if WHY:
                 probe = Counter({f'{k} (shared)': c for k, c in WHY.items()})
+        if r is None and any(k.startswith(('bdnz that', 'bdz outside', 'counted loop without', 'induction variable not')) for k in probe):
+            ws = unpeeled(words)
+            for w2 in (ws, ws and relayout(ws)):
+                if r is None and w2 is not None:
+                    WHY = Counter()
+                    r = _lift_shapes(address, w2, arity)
+            ws = register_counters(words)
+            try:
+                for GOTOS in (False, True):
+                    for w2 in (ws, ws and relayout(ws)):
+                        if r is None and w2 is not None:
+                            WHY = Counter()
+                            r = _lift_shapes(address, w2, arity)
+            finally:
+                GOTOS = False
+            if WHY and ws is not None:
+                probe = Counter({f'{k} (counter)': c for k, c in WHY.items()})
         if r is None and any(w == 0x7C21016A for w in words[:12]):
             big = big_frame(words)
             if big is not None:
@@ -5581,6 +5598,197 @@ def _branch_t(i, x):
     if x >> 26 == 18 and not x & 3:                   # b (not bl)
         return i + (branch_target(0, x) >> 2)
     return None
+
+
+def _rebuilt(words, code):
+    """The words of code: (old index, word, branch target as an old index or
+    None, whether it stands for that old index). Relative branches and calls
+    keep their targets."""
+    at = {}
+    for k, (i, x, t, mine) in enumerate(code):
+        if mine:
+            at.setdefault(i, k)
+    at[len(words)] = len(code)
+    out = []
+    for k, (i, x, t, mine) in enumerate(code):
+        if t is not None and t in at:
+            d = 4 * (at[t] - k)
+            x = x & 0xFFFF0003 | d & 0xFFFC if x >> 26 == 16 else x & 0xFC000003 | d & 0x3FFFFFC
+        elif x >> 26 == 18 and not x & 2:              # a call or a tail call: the same target from here
+            x = x & 0xFC000003 | (branch_target(0, x) + 4 * (i - k)) & 0x3FFFFFC
+        out.append(x)
+    return tuple(out)
+
+
+def _exit_kind(k, x):
+    """(kind, condition) of a conditional way out at k: bc or bclr."""
+    if x >> 26 == 16 and (x >> 21) & 0x14 in (0x04, 0x0C):
+        return (x >> 16) & 0x1FF                       # condition, not the hint
+    if x >> 26 == 19 and (x >> 1) & 0x3FF == 16 and (x >> 21) & 0x14 in (0x04, 0x0C):
+        return (x >> 16) & 0x1FF
+    return None
+
+
+def _steps(run):
+    """({register: step}) of the registers moved on by a constant once in
+    run (addi rX,rX,k or a load or store with update), None if one moves
+    twice."""
+    out = {}
+    for w in run:
+        r = (w >> 16) & 31
+        if w >> 26 == 14 and (w >> 21) & 31 == r or w >> 26 in (33, 35, 41, 43, 49, 51, 37, 39, 45):
+            if r in out or r == 0:
+                return None
+            out[r] = s16(w & 0xFFFF)
+    return out
+
+
+def _unpeeled_tail(words):
+    """unpeeled for the two layouts with a bdz: `mtctr n; test0; bdz X; H:
+    step; test; bdnz H` (fn_00587a88) and `test0; mtctr n; L: step; bdz X;
+    test; bc L`. {index: replacement code} for the first, None if neither."""
+    new = {}
+    for j, x in enumerate(words):
+        if x >> 26 != 16 or (x >> 21) & 0x16 != 0x12:
+            continue
+        i = next((k for k in range(j - 1, max(-1, j - 24), -1) if words[k] & 0xFC1FFFFF == 0x7C0903A6), None)
+        if i is None or any(words[k] >> 26 == 18 for k in range(i, j)):
+            continue
+        h = j + 1
+        l = next((k for k in range(h, min(h + 60, len(words))) if words[k] >> 26 == 16 and _branch_t(k, words[k]) == h
+                  and (words[k] >> 21) & 0x16 == 0x10), None)
+        if l is not None:
+            outs = [k for k in range(h, l) if _exit_kind(k, words[k]) is not None and not h <= (_branch_t(k, words[k]) or -1) <= l]
+            firsts = [k for k in range(i, j) if _exit_kind(k, words[k]) is not None]
+            steps = _steps(words[h:l])
+            if not outs or steps is None or [_exit_kind(k, words[k]) for k in firsts] != [_exit_kind(k, words[k]) for k in outs]:
+                continue
+            for q in firsts:
+                new[q] = [(q, NOP, None, True)]
+            new[j] = [(j, 0x38000000 | r << 21 | r << 16 | -d & 0xFFFF, None, n == 0) for n, (r, d) in enumerate(steps.items())] or [(j, NOP, None, True)]
+            continue
+        # the step first: L: step; bdz X; test; bc L
+        l = next((k for k in range(h, min(h + 60, len(words))) if words[k] >> 26 == 16 and (words[k] >> 21) & 0x14 in (4, 12)
+                  and i < _branch_t(k, words[k]) <= j), None)
+        if l is None:
+            continue
+        top = _branch_t(l, words[l])
+        if any(_branch_t(k, words[k]) is not None or words[k] >> 26 == 19 for k in range(i, j)):
+            continue
+        q = next((k for k in range(i - 1, max(-1, i - 24), -1) if words[k] >> 26 == 16), None)
+        steps = _steps(words[top:j])
+        if q is None or not steps or (words[q] >> 16) & 0x1F != (words[l] >> 16) & 0x1F:
+            continue
+        early = {r for r in steps for n, y in enumerate(words[top:j]) if r in ((y >> 16) & 31, (y >> 11) & 31)
+                 and not (y >> 26 == 14 and (y >> 21) & 31 == r) and not any(z >> 26 == 14 and (z >> 21) & 31 == r for z in words[top:top + n])}
+        pre = [0x38000000 | r << 21 | r << 16 | -steps[r] & 0xFFFF for r in early]
+        pre += [y for y in words[top:j] if not (y >> 26 == 14 and (y >> 21) & 31 == (y >> 16) & 31 and (y >> 16) & 31 not in early)]
+        new[q] = [(q, NOP, None, True)]
+        new[top] = [(top, w, None, False) for w in pre] + [(top, 0x48000000, h, False), (top, words[top], _branch_t(top, words[top]), True)]
+    return new
+
+
+def unpeeled(words):
+    """words with the first test of a counted search put back into its loop.
+    GCC takes the first pass out: test0; mtctr n; b M; H: test; M: step;
+    bdnz H. Entering at H instead, with the step run backwards and forwards
+    once (so that registers it derives are set), tests all n; the branch out
+    of test0 is dropped (fn_0028121c, fn_00aaaee8). None if there is none."""
+    if any(x >> 26 == 19 and (x >> 1) & 0x3FF == 528 and x != 0x4E800421 for x in words):
+        return None
+    new = _unpeeled_tail(words)
+    for i, x in enumerate(words):
+        if x & 0xFC1FFFFF != 0x7C0903A6:
+            continue
+        j = next((k for k in range(i + 1, min(i + 6, len(words))) if _branch_t(k, words[k]) is not None), None)
+        if j is None or words[j] >> 26 != 18 or j in new:
+            continue
+        m, h = _branch_t(j, words[j]), j + 1
+        l = next((k for k in range(m, min(m + 24, len(words))) if words[k] >> 26 in (16, 18, 19)), None) if m > h else None
+        if l is None or words[l] >> 26 != 16 or (words[l] >> 21) & 0x16 != 0x10 or _branch_t(l, words[l]) != h:
+            continue
+        outs = [k for k in range(h, m) if _exit_kind(k, words[k]) is not None and not h <= (_branch_t(k, words[k]) or -1) <= l]
+        if not outs:
+            continue
+        # the step backwards, then forwards
+        steps = [w for w in words[m:l] if w >> 26 == 14 and (w >> 21) & 31 == (w >> 16) & 31]
+        update = [w for w in words[h:m] if w >> 26 in (33, 35, 41, 43, 49, 51, 37, 39, 45)]
+        if len({(w >> 16) & 31 for w in steps + update}) != len(steps + update):
+            continue
+        # (only for a register the step reads before it moves it on, or that
+        # the body moves on itself)
+        back, again = [], []
+        for w in steps + update:
+            r = (w >> 16) & 31
+            early = w in update
+            for y in words[m:l]:
+                if y == w:
+                    break
+                early = early or r in ((y >> 16) & 31, (y >> 11) & 31)
+            if early:
+                back.append(0x38000000 | r << 21 | r << 16 | -s16(w & 0xFFFF) & 0xFFFF)
+                again.append(w)
+        again = back + [w for w in words[m:l] if w not in steps or w in again]
+        # the copies of the tests: the last branches before the loop, same kind
+        firsts, k = [], i
+        for o in outs[::-1]:
+            k = next((q for q in range(k - 1, max(-1, i - 40), -1) if q not in new and
+                      _exit_kind(q, words[q]) is not None and _exit_kind(q, words[q]) & 0x183 == _exit_kind(o, words[o]) & 0x183), None)
+            if k is None:
+                break
+            firsts.append(k)
+        if len(firsts) != len(outs):
+            continue
+        new[j] = [(j, w, None, n == 0) for n, w in enumerate(again)]
+        if not new[j]:
+            new[j] = [(j, NOP, None, True)]
+        for q in firsts:
+            new[q] = [(q, NOP, None, True)]
+    if not new:
+        return None
+    code = []
+    for i, x in enumerate(words):
+        code += new.get(i, [(i, x, _branch_t(i, x), True)])
+    return _rebuilt(words, code)
+
+
+def register_counters(words):
+    """words with a loop counted in CTR counted in a free register instead:
+    mtctr rX -> mr rF,rX; bdnz H -> addi rF,rF,-1; cmpwi cr5,rF,0; bne cr5,H
+    (bdz likewise). For the loops the counted forms can't express: a search
+    whose first test was peeled off and that is entered at its step
+    (fn_0028121c). None if there is none, or no free register."""
+    if any(x >> 26 == 19 and (x >> 1) & 0x3FF == 528 for x in words):
+        return None                                    # bctr/bctrl: CTR is an address, or tables
+    count = [i for i, x in enumerate(words) if x >> 26 == 16 and (x >> 21) & 0x16 in (0x10, 0x12)]
+    sets = [i for i, x in enumerate(words) if x & 0xFC1FFFFF == 0x7C0903A6]
+    if not count or not sets:
+        return None
+    used = {f for x in words for f in ((x >> 21) & 31, (x >> 16) & 31, (x >> 11) & 31)}
+    free = [r for r in (12, 11, 10, 9, 8, 7, 6, 5, *range(30, 13, -1)) if r not in used]
+    if not free or any(x >> 26 in (10, 11) and (x >> 23) & 7 == 5 for x in words):
+        return None
+    r, code, at = free[0], [], {}
+    for i, x in enumerate(words):
+        at[i] = len(code)
+        if i in sets:
+            code.append((i, 0x7C000378 | ((x >> 21) & 31) << 21 | r << 16 | ((x >> 21) & 31) << 11, None))
+        elif i in count:
+            code += [(i, 0x38000000 | r << 21 | r << 16 | 0xFFFF, None), (i, 0x2C000000 | 5 << 23 | r << 16, None)]
+            zero = (x >> 21) & 0x16 == 0x12
+            code.append((i, 0x40000000 | (12 if zero else 4) << 21 | 22 << 16, _branch_t(i, x)))
+        else:
+            code.append((i, x, _branch_t(i, x)))
+    at[len(words)] = len(code)
+    out = []
+    for k, (i, x, t) in enumerate(code):
+        if t is not None and t in at:
+            d = 4 * (at[t] - k)
+            x = x & 0xFFFF0003 | d & 0xFFFC if x >> 26 == 16 else x & 0xFC000003 | d & 0x3FFFFFC
+        elif x >> 26 == 18 and not x & 2:              # a call or a tail call: the same target from here
+            x = x & 0xFC000003 | (branch_target(0, x) + 4 * (i - k)) & 0x3FFFFFC
+        out.append(x)
+    return tuple(out)
 
 
 def _falls_through(x):
