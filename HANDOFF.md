@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**34,204 of 51,929 functions match** (19.66% of the code, 1,427 units
+**34,229 of 51,929 functions match** (19.71% of the code, 1,430 units
 complete), 2026-12-23. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -134,6 +134,7 @@ Grep the history for an address before you start on it.
   replaces it (it cost matches on main once). Grep for the name first.
 - After changing what `lift.py` writes, run `hkgen.py` and check that nothing
   in `src/hk/` was deleted: the generators parse the lifter's text.
+- Wrong callees still match (targets masked): `tools/research/callees.py` lists 6.
 - Compare matched **sets**, not totals: `tools/research/lost.sh`, or
   `matchset.py` when one address has two results (check.py keeps the last).
 - Extra typedefs in `include/wkc2.h` change operand order elsewhere; use a

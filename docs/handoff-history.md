@@ -270,6 +270,24 @@ Add a finished session's notes at the top of "Sessions".
       base stores two vtables at its end (00159ab8).
     - A block tested through a pointer field (`if (w->c)`) stays in line, an
       `int` field moves it out of the way (000ac2e0).
+    - A base-class **method** that calls the clean-up function
+      (`void fin() { fn_000bf800(this); }`, called from the derived
+      destructor) leaves one more copy of `this` per level. That solved the
+      0068fa14 family (005ccbe4 0081bc34 007f2890 00220a40 and five copies);
+      00126cb0 is the one left.
+    - Whether each stub callee can throw decides the block ends and so the
+      schedule before the call: try `stub_any();` and `__asm__("")` per callee.
+    - A condition on a pointer member is predicted true, an `int` member or a
+      `bool ok() const` accessor isn't: it decides whether the early return
+      comes first (00294cf8, 002aac04) or the block is moved out.
+    - `float* t = (float*)(u32)this; t[0] = x;` keeps the address in a
+      register (0034c47c).
+    - A new object whose pointer is assigned in the argument,
+      `Rk r(q = f(h, n));` (000f1a44).
+    - Order of plain stores: a small climb over statement order (moves and
+      swaps, scored by the aligned instruction diff) solves 14 to 17 stores in
+      a few hundred compiles; `bool` instead of `u8` members lets byte stores
+      stay in order with `int` ones (0081bc34).
     - Near, one source each: 00bdf03c (10 copies: `new RB(RI(k, a))`, the
       temporary keeps its `p = 0` and is reached through a register) and
       0068fa14 (6 relatives: two more copies of `this`).
