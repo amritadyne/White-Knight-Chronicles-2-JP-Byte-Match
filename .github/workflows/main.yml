@@ -1,7 +1,8 @@
 name: Build
 
-# Not on agents' own branches: those hold unchecked backups, and the same commit
-# is built again when it reaches main.
+# Only main and pull requests: agents' own branches hold unchecked backups. GitHub
+# reads this file from the pushed branch, so branches older than this rule still
+# carry build.yml; that workflow is disabled on GitHub. Don't reuse its name.
 on:
   push:
     branches: [main]

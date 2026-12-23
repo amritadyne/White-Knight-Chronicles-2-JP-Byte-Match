@@ -1,0 +1,29 @@
+#!/bin/sh
+# Refuses a push to main that the GitHub build would fail (each failure emails
+# the maintainer). Runs the same check as .github/workflows/main.yml.
+#   turn on:  git config core.hooksPath tools/hooks
+PATHS="src config include tools .github"
+case "$(uname -s)" in MINGW*|MSYS*) PY=python ;; *) PY=python3 ;; esac
+status=0
+while read -r _ sha ref old; do
+  [ "$ref" = refs/heads/main ] || continue
+  case "$sha" in *[!0]*) ;; *) continue ;; esac          # a deletion
+  # Nothing the build reads has changed: no need to compile.
+  if git cat-file -e "$old^{commit}" 2>/dev/null && git diff --quiet "$old" "$sha" -- $PATHS; then
+    continue
+  fi
+  # The check compiles the working tree, so that has to be the pushed commit.
+  if ! git diff --quiet "$sha" -- $PATHS || [ -n "$(git ls-files -o --exclude-standard -- $PATHS)" ]; then
+    echo "pre-push: the working tree differs from the commit being pushed to main; commit or move these first:" >&2
+    { git diff --name-only "$sha" -- $PATHS; git ls-files -o --exclude-standard -- $PATHS; } | head -10 >&2
+    status=1
+    continue
+  fi
+  echo "pre-push: running the GitHub build's check..." >&2
+  if ! out=$($PY tools/check.py --compile-only 2>&1 < /dev/null); then
+    printf '%s\n' "$out" | tail -15 >&2
+    echo "pre-push: refused, the GitHub build would fail. Fix these, then push again." >&2
+    status=1
+  fi
+done
+exit $status
