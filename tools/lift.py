@@ -7959,7 +7959,8 @@ def file_text(header, callees, keep):
         if rtype == 'void':
             body = f'__asm__ volatile ("" : : {uses});' if types else '__asm__ volatile ("");'
         else:
-            body = (f'{rtype} r; __asm__ volatile ("" : "=r"(r){" : " + uses if types else ""}); return r;')
+            out = 'm' if rtype.startswith('bv_') else 'r'
+            body = (f'{rtype} r; __asm__ volatile ("" : "={out}"(r){" : " + uses if types else ""}); return r;')
         if guarded:                       # may throw: the guard's cleanup stays (see Lifter.render)
             body = 'wkc2_may_throw(); ' + body
         # local 'pure' (permute.pure_stubs): GCC then schedules the caller's

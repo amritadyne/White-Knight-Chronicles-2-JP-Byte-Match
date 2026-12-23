@@ -7,7 +7,7 @@ import struct
 
 from permute import _close, _top_split
 
-FORMS = ['addr_arrays', 'typed_vars', 'dead_args', 'common_temps', 'swap_adds', 'narrow_params', 'swap_compares',
+FORMS = ['addr_arrays', 'value_returns', 'piece_copies', 'argument_cursors', 'typed_vars', 'dead_args', 'common_temps', 'swap_adds', 'narrow_params', 'swap_compares',
          'default_assigns', 'split_ifs', 'typed_globals', 'merge_branches', 'ternaries', 'long_returns', 'null_returns', 'guarded_fors', 'rotated_whiles', 'peeled_lists', 'typed_returns', 'list_nodes', 'equalities', 'truth_nots', 'local_shifts', 'aligned_locals', 'single_copies', 'outer_fors', 'loop_conditions', 'case_values', 'case_splits', 'case_results', 'case_orders', 'switch_guards', 'count_params', 'walk_indexes', 'enum_states', 'bool_reads', 'far_members', 'record_bases', 'virtual_args', 'sc_clobbers', 'post_increments', 'case_switches', 'member_pointers', 'narrow_results', 'command_writes', 'wide_sums', 'param_kinds', 'struct_params', 'struct_args', 'drop_args', 'volatile_counts', 'block_copies', 'fewer_pointer_args', 'typed_cells', 'row_copies', 'tight_locals', 'one_moves', 'unread_args', 'state_returns', 'walked_fields', 'skewed_records', 'shared_addresses', 'peeled_searches', 'stepped_records', 'record_params', 'products', 'swap_returns', 'word_params', 'shared_latches', 'one_class', 'range_tests', 'split_unions', 'zero_args', 'guard_reads', 'inplace_ifs', 'short_returns', 'param_tables', 'pointer_members',
          'far_moves', 'merged_arrays', 'pointer_records', 'char_globals', 'sorted_floats',
          'file_arrays', 'signed_members', 'direct_copies', 'const_members', 'all_orders', 'volatile_counts',
@@ -1803,6 +1803,349 @@ def statement_moves(code):
     return list(dict.fromkeys(out))
 
 
+_FIELD = re.compile(r'^ +(.+?) (f_([0-9a-f]+))((?:\[\d+\])*);$')
+_SIZES = {'u8': 1, 's8': 1, 'char': 1, 'bool': 1, 'u16': 2, 's16': 2, 'short': 2, 'u32': 4, 'int': 4, 's32': 4, 'float': 4,
+          'u64': 8, 's64': 8, 'double': 8, 'vec': 16, 'vf4': 16, 'vector float': 16}
+_FILLED = re.compile(r'(?m)^( +)((?:fn|stub)_([0-9a-f]{8})(?:_\d+)?)\((\(void\*\)\(\(&l(?:\.f_([0-9a-f]+))?\)\))(?:, )?(.*)\);$')
+HANDLE = 'struct bv_ret_s12 { u32 f_0; u32 f_4; u32 f_8; };'
+
+
+def _record_members(decl):
+    """([(offset, type, size)], end) of a lifted record's declaration, or None."""
+    out, end = [], 0
+    for l in decl.split('\n')[1:]:
+        p = re.fullmatch(r' +char pad_([0-9a-f]+)\[(\d+)\];', l)
+        if p:
+            end = int(p[1], 16) + int(p[2])
+            continue
+        f = _FIELD.match(l)
+        if f:
+            size = 4 if '*' in f[1] else _SIZES.get(f[1])
+            if f[4] or not size:
+                return None
+            out.append((int(f[3], 16), f[1], size))
+            end = int(f[3], 16) + size
+        elif not l.startswith('}'):
+            return None
+    return out, end
+
+
+def _handles(version, inline):
+    """The 12-byte objects of a value_returns version (r<offset>_) passed on
+    by value (GCC loads the second doubleword with li 0; rldimi 32,0), made
+    in the argument itself when inline."""
+    from lift import _call_spans, callee_name
+    decls, code, calls = list(version[0]), version[1], dict(version[2])
+    hit = False
+    for v in sorted(set(re.findall(r'\b(r[0-9a-f]+_)\.f_0\b', code))):
+        two = re.compile(r'\(u64\)\(' + v + r'\.f_0\), \(u64\)\(\(\(unsigned long long\)\(0\) & 0xffffffffULL\) \| '
+                         r'\(\(\(unsigned long long\)\(' + v + r'\.f_8\) << 32\) & 0xffffffff00000000ULL\)\)')
+        here = False
+        while True:
+            m = two.search(code)
+            if not m:
+                break
+            taker = None
+            for key, sig in calls.items():
+                name = callee_name(key, sig[2])
+                for b, e, args in _call_spans(code, name):
+                    if b <= m.start() < e:
+                        i = next((i for i, x in enumerate(args) if x.strip() == f'(u64)({v}.f_0)'), None)
+                        if i is not None:
+                            taker = key, i
+            if not taker:
+                return None
+            key, i = taker
+            rtype, types, local = calls[key]
+            types = list(types)
+            if types[i:i + 2] == ['u64', 'u64']:
+                calls[key] = (rtype, types[:i] + ['bv_ret_s12'] + types[i + 2:], local)
+            elif types[i:i + 1] != ['bv_ret_s12']:
+                return None
+            code = code[:m.start()] + v + code[m.end():]
+            hit = here = True
+        made = here and re.search(r'(?m)^ +(bv_\w+) ' + v + r'(?: = |;)', code)
+        if made and made[1] != 'bv_ret_s12':
+            decls = [d for d in decls if not d.startswith(f'struct {made[1]} ')]
+            calls = {k: ('bv_ret_s12', *x[1:]) if x[0] == made[1] else x for k, x in calls.items()}
+            code = re.sub(rf'\b{made[1]}\b', 'bv_ret_s12', code)
+    if not hit:
+        return None
+    if inline:
+        for m in list(re.finditer(r'(?m)^ +bv_ret_s12 (r[0-9a-f]+_) = (.*);\n', code))[::-1]:
+            rest = code[m.end():]
+            again = re.search(rf'(?m)^ +bv_ret_s12 {m[1]} = ', rest)
+            uses = [x for x in re.finditer(rf'\b{m[1]}\b', rest) if not again or x.start() < again.start()]
+            if len(uses) == 1:
+                code = code[:m.start()] + rest[:uses[0].start()] + m[2] + rest[uses[0].end():]
+    return [HANDLE] + [d for d in decls if d != HANDLE], code, calls
+
+
+def value_returns(decls, code, calls, address):
+    """[(decls, code, calls)]: objects of the frame record that a call fills
+    through its first argument as structs the callee returns by value, each
+    its own local made at the call (or assigned there), and one of 12 bytes
+    then passed on by value (fn_00046f70; fn_0002b48c returns a memory
+    pool's handle, which fn_0002b9a0 and fn_0002baf8 take). All of them, or
+    one alone; permute.byval_returns does the case of a frame that holds
+    nothing else."""
+    from lift import callee_name
+    m = re.search(r'(?m)^ +(unk_[0-9a-f]{8}_l) l;$', code)
+    k = [i for i, x in enumerate(decls) if m and x.startswith(f'struct {m[1]} {{')]
+    got = _record_members(decls[k[0]]) if len(k) == 1 else None
+    if not got:
+        return []
+    members, end = got
+    places = sorted({int(x[1] or '0', 16) for x in re.finditer(r'\(&l(?:\.f_([0-9a-f]+))?\)(?!->)', code)})
+    names = {callee_name(key, v[2]): key for key, v in calls.items()}
+    filled = list(_FILLED.finditer(code))
+    made = []
+    for x in filled:
+        key = names.get(x[2])
+        if key is not None and calls[key][0] == 'void' and list(calls[key][1][:1]) == ['void*'] and \
+                len(re.findall(rf'\b{x[2]}\(', code)) == sum(y[2] == x[2] for y in filled):
+            made.append((x, key, int(x[5] or '0', 16)))
+
+    def build(chosen, at_call):
+        extent = {n: min([q for q in places if q > n] + [end]) for n in chosen}
+        by = {}
+        for x, key, n in made:
+            if n in chosen:
+                by.setdefault(key, []).append(n)
+        if any(n not in chosen for x, key, n in made if key in by):
+            return None
+        largest = {key: max(ns, key=lambda q: extent[q] - q) for key, ns in by.items()}
+        kind = {}                                   # object -> the object whose size its type has
+        for x, key, n in made:
+            if n in chosen and kind.setdefault(n, largest[key]) != largest[key]:
+                return None
+        types = []
+        for n in sorted(set(kind.values())):
+            shape = {}
+            for q, t in kind.items():
+                if t == n:
+                    for a, ty, size in members:
+                        if q <= a < extent[q]:
+                            shape.setdefault(a - q, (ty, size))
+            pos, lines = 0, []
+            for a in sorted(shape):
+                ty, size = shape[a]
+                if a < pos:
+                    return None
+                if a > pos:
+                    lines.append(f'    char pad_{pos:x}[{a - pos}];')
+                ty = 'vector float' if ty == 'vec' else re.sub(r'^(unk_\w+)', r'struct \1', ty)
+                lines.append(f'    {ty} f_{a:x};')
+                pos = a + size
+            if extent[n] - n > pos:
+                lines.append(f'    char pad_{pos:x}[{extent[n] - n - pos}];')
+                pos = extent[n] - n
+            if pos <= 0:
+                return None
+            if pos % 4:
+                lines.append(f'    char pad_{pos:x}[{4 - pos % 4}];')
+            types.append(f'struct bv_{address:08x}_{n:x} {{\n' + '\n'.join(lines) + '\n};')
+        new, c2 = code, dict(calls)
+        for x, key, n in made:
+            if n in chosen:
+                tag = f'bv_{address:08x}_{kind[n]:x}'
+                new = new.replace(x[0], f'{x[1]}{tag + " " if at_call else ""}r{n:x}_ = {x[2]}({x[6]});', 1)
+                c2[key] = (tag, list(calls[key][1][1:]), calls[key][2])
+
+        def renamed(z):
+            a = int(z[1], 16)
+            return next((f'r{n:x}_.f_{a - n:x}' for n in chosen if n <= a < extent[n]), z[0])
+        new = re.sub(r'(?:\(&l\)->|\bl\.)f_([0-9a-f]+)\b', renamed, new)
+        if 0 in chosen:
+            new = re.sub(r'\(&l\)(?!->)', '(&r0_)', new)
+        for n in chosen:
+            new = new.replace(f'(&r{n:x}_.f_0)', f'(&r{n:x}_)')
+        line = f'    {m[1]} l;\n'
+        own = '' if at_call else ''.join(f'    bv_{address:08x}_{kind[n]:x} r{n:x}_;\n' for n in sorted(chosen))
+        used = re.search(r'\bl\b', new.replace(line, ''))
+        return list(decls) + types, new.replace(line, (line if used else '') + own, 1), c2
+
+    offsets = sorted({n for _, _, n in made})
+    out, seen = [], set()
+    for chosen in ([offsets] + ([[n] for n in offsets] if len(offsets) > 1 else []))[:6] if offsets else ():
+        for at_call in (True, False):
+            v = build(chosen, at_call)
+            if not v:
+                continue
+            by_value = [w for w in ([_handles(v, i) for i in ((True, False) if at_call else (False,))]) if w]
+            for w in by_value or [v]:
+                if w[1] not in seen:
+                    seen.add(w[1])
+                    out.append(w)
+    return out
+
+
+_PLACE = (r'(?:(?:\(\((?P<{0}c>u8|s8|char|u32|int|float)\*\)(?P<{0}b1>[\w.]+|\(&\w+(?:->|\.)f_[0-9a-f]+\))\)\[(?P<{0}i>\d+)\])|'
+          r'(?P<{0}b2>a\d+|v\d+|t\d+|\(&\w+\))->f_(?P<{0}o>[0-9a-f]+)|(?P<{0}b3>l|r[0-9a-f]+_)\.f_(?P<{0}p>[0-9a-f]+)|'
+          r'FIELD\(\w+\*?, (?P<{0}b4>\w+|\(&\w+\)), (?P<{0}q>\d+)\))')
+_PIECE = re.compile(r'^ +' + _PLACE.format('d') + r' = \((?P<t>u8|s8|char|u32|int|float|void\*|unk_\w+\*)\)\((?:(?P<zero>0)|' + _PLACE.format('s') + r'|(?P<temp>[vt]\d+))\);$')
+_PIECE_LOAD = re.compile(r'^ +(?P<v>[vt]\d+) = \((?P<t>u8|s8|char|u32|int|float|void\*|unk_\w+\*)\)\(' + _PLACE.format('s') + r'\);$')
+_ALIAS = re.compile(r'^ +(v\d+) = \([\w ]+\*?\)\(\(&(\w+)(->|\.)f_([0-9a-f]+)\)\);$')
+
+
+def _place(m, side, alias):
+    """(address expression, offset) of a matched place."""
+    g = lambda k: m.group(side + k)
+    if g('b1'):
+        size = 1 if g('c') in ('u8', 's8', 'char') else 4
+        b, o = g('b1'), size * int(g('i'))
+        n = re.fullmatch(r'\(&(\w+)(->|\.)f_([0-9a-f]+)\)', b)
+        if n:
+            return n[1] if n[2] == '->' else f'&{n[1]}', o + int(n[3], 16)
+    elif g('b2'):
+        b, o = g('b2'), int(g('o'), 16)
+        b = b[1:-1] if b[0] == '(' else b
+    elif g('b3'):
+        b, o = '&' + g('b3'), int(g('p'), 16)
+    else:
+        b, o = g('b4').strip('()'), int(g('q'))
+    if b in alias:
+        return alias[b][0], alias[b][1] + o
+    return b, o
+
+
+def piece_copies(code):
+    """[code]: members copied one by one, or cleared one by one, as the
+    __builtin_memcpy or __builtin_memset GCC expanded by pieces (the last
+    piece then comes second: fn_00595de4, 40 bytes; fn_003f5cdc, 32 bytes
+    whose first is stored through another expression than the rest). Every
+    run of four or more pieces that covers a block."""
+    lines = code.split('\n')
+    alias, out, i, changed = {}, [], 0, False
+    while i < len(lines):
+        dst, src, pairs, keep, size, temps, j, last, zero = None, None, {}, [], None, {}, i, i, None
+        local = dict(alias)
+        while j < len(lines):
+            a = _ALIAS.match(lines[j])
+            if a and len(re.findall(rf'(?m)^ +{a[1]} = ', code)) == 1:
+                local[a[1]] = (a[2] if a[3] == '->' else f'&{a[2]}', int(a[4], 16))
+                keep.append((j, lines[j]))
+                j += 1
+                continue
+            m = _PIECE_LOAD.match(lines[j])
+            if m and len(re.findall(rf'\b{m["v"]}\b', code)) == 3:                      # declared, set, stored
+                temps[m['v']] = _place(m, 's', local)
+                j += 1
+                continue
+            m = _PIECE.match(lines[j])
+            if not m:
+                break
+            d = _place(m, 'd', local)
+            s = 0 if m['zero'] else temps.pop(m['temp'], None) if m['temp'] else _place(m, 's', local)
+            n = 1 if m['t'] in ('u8', 's8', 'char') else 4
+            if s is None or size not in (None, n) or zero not in (None, s == 0) or dst not in (None, d[0]) or \
+                    (s and src not in (None, s[0])) or d[1] in pairs:
+                break
+            if s and pairs and d[1] - s[1] != next(iter(pairs.items()))[0] - next(iter(pairs.items()))[1]:
+                break
+            size, zero, dst = n, s == 0, d[0]
+            if s:
+                src = s[0]
+            pairs[d[1]] = s[1] if s else 0
+            j += 1
+            if not temps:
+                last = j
+        ks = sorted(pairs)
+        if len(ks) >= (8 if size == 1 else 4) and last > i and ks[-1] - ks[0] == size * (len(ks) - 1) and dst != src and \
+                all(_PIECE.match(l) or _PIECE_LOAD.match(l) or _ALIAS.match(l) for l in lines[i:last]):
+            indent = re.match(r' *', lines[i]).group(0)
+            out += [l for k, l in keep if k < last]
+            # GCC takes the alignment from the pointer's type: words need u32*;
+            # a cast address of a local gets a register of its own
+            def at(b, o):
+                if b[0] == '&' and (o == 0 or f'{b[1:]}.f_{o:x}' in code):
+                    return f'{b}.f_{o:x}' if o else b
+                if f'{b}->f_{o:x}' in code:
+                    return f'&{b}->f_{o:x}'
+                return ('' if size == 1 else '(u32*)') + (f'((char*){b} + {o})' if o else f'(char*){b}')
+            if zero:
+                out.append(f'{indent}__builtin_memset({at(dst, ks[0])}, 0, {size * len(ks)});')
+            else:
+                out.append(f'{indent}__builtin_memcpy({at(dst, ks[0])}, {at(src, pairs[ks[0]])}, {size * len(ks)});')
+            alias, i, changed = local, last, True
+            continue
+        a = _ALIAS.match(lines[i])
+        if a and len(re.findall(rf'(?m)^ +{a[1]} = ', code)) == 1:
+            alias[a[1]] = (a[2] if a[3] == '->' else f'&{a[2]}', int(a[4], 16))
+        out.append(lines[i])
+        i += 1
+    if not changed:
+        return []
+    new = '\n'.join(out)
+    for v in re.findall(r'(?m)^    [^=;(]*?\b([vt]\d+);$', new):                          # variables no longer used
+        if len(re.findall(rf'\b{v}\b', new)) == 1:
+            new = re.sub(rf'(?m)^    [^=;(]*?\b{v};\n', '', new)
+    outs = [new]
+    void = re.sub(r'\n    return \((?:u32|int|void\*)\)\([^\n]*\.f_[0-9a-f]+\);\n\}$', '\n}', new)   # a register left over by the copy
+    if void != new and 'return ' not in void:
+        outs.append(re.sub(r'^\S+ (fn_)', r'void \1', void))
+    return outs
+
+
+def _step_offset(text):
+    """The offset from a0 of a lifted address expression, or None."""
+    x = re.sub(r'\(\w+\*\)', '', text)
+    x = re.sub(r'&a0->f_([0-9a-f]+)', lambda m: str(int(m[1], 16)), x)
+    x = re.sub(r'\ba0\b', '0', x)
+    return eval(x) if re.fullmatch(r'[\d+() ]+', x) else None
+
+
+def argument_cursors(decls, code):
+    """[(decls, code)]: addresses of consecutive records of the first
+    parameter (a script command's values) passed to calls one after another
+    as the parameter stepped at each use, `f(a0++); g(a0++);`: GCC then adds
+    to one register instead of computing each address from the first
+    (fn_004f11a4)."""
+    head, rest = code.split('\n', 1)
+    if not re.search(r'\(unk_\w+_a0\* a0\b', head):
+        return []
+    sites = []
+    for m in re.finditer(r'\(void\*\)\(', rest):
+        depth, e = 1, m.end()
+        while depth and e < len(rest):
+            depth += {'(': 1, ')': -1}.get(rest[e], 0)
+            e += 1
+        inner = rest[m.end():e - 1]
+        if (not sites or m.start() >= sites[-1][1]) and re.search(r'\ba0\b', inner):
+            o = _step_offset(inner)
+            if o is not None:
+                sites.append((m.start(), e, o))
+    left = rest
+    for b, e, _ in reversed(sites):
+        left = left[:b] + left[e:]
+    offs = [o for _, _, o in sites]
+    if len(sites) < 3 or re.search(r'\ba0\b', left) or offs != sorted(offs) or offs[-1] == 0:
+        return []
+    steps = {b - a for a, b in zip(offs, offs[1:])} - {0}
+    size = min(steps) if steps else 0
+    if size < 4 or any(o % size for o in offs):
+        return []
+    out = []
+    for last in (False, True):
+        new = rest
+        for i in range(len(sites) - 1, -1, -1):
+            b, e, o = sites[i]
+            k = (offs[i + 1] - o) // size if i + 1 < len(sites) else int(last)
+            step = '(void*)(a0)' if k == 0 else '(void*)(a0++)' if k == 1 else None
+            if step is None:                               # some values skipped: after this statement
+                at = new.index('\n', e)
+                new = new[:at] + f'\n    a0 += {k};' + new[at:]
+                step = '(void*)(a0)'
+            new = new[:b] + step + new[e:]
+        if offs[0]:
+            new = f'    a0 += {offs[0] // size};\n' + new
+        tag = f'cur{size}'
+        h = re.sub(r'\(unk_\w+_a0\* a0\b', f'({tag}* a0', head)
+        d = f'struct {tag} {{ u32 w[{size // 4}]; }};'
+        out.append(([d] + [x for x in decls if x != d], h + '\n' + new))
+    return out[:2 if offs[-1] else 1]
+
+
 def library_shapes(r):
     """[(name, code, declarations)]: the forms vmath gives a lifted function
     (decls, code, calls), with its vectors and matrices as record members
@@ -1868,6 +2211,7 @@ def relifts(address, W, first):
         import vmath
         if vmath.copies(vmath.vector_members(first[1])) != first[1]:
             out += [(f'vec0_{name}', (decls, code, first[2])) for name, code, decls in library_shapes(first) if code != first[1]]
+    out += [(f'value_returns{i}', v) for i, v in enumerate(value_returns(*first, address))]
     import lift as L_
     if L_.FLOAT_HINT.get(address) and not re.match(r'(float|double) ', first[1]):
         L_.FLOAT_RESULT = True
