@@ -260,6 +260,14 @@ Add a finished session's notes at the top of "Sessions".
     - A compare whose operands are swapped in the clean-up loop only: put the
       element's destructor in a base class or behind an inline call (003893f4,
       00808430).
+    - A handle whose pointer is loaded again right after its constructor
+      counted the reference: the counter goes through a `may_alias` int
+      (000f18f4, 00be1670, 00be131c, 00be1b28).
+    - `r = f(..) && g(..)`, a nested `if` and a `bool` local give three block
+      layouts around the destructor: try all three (0024722c, 0056b5c0).
+    - Near, one source each: 00bdf03c (10 copies: `new RB(RI(k, a))`, the
+      temporary keeps its `p = 0` and is reached through a register) and
+      0068fa14 (6 relatives: two more copies of `this`).
   - **GCC dump test** (the maintainer's question: do the scheduler and
     register-allocation dumps, `-da -fsched-verbose=4`, predict the source
     change?). The first 8 cases, with one written prediction each and a
