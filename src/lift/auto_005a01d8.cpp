@@ -77,33 +77,6 @@ void fn_005a0fd4(unk_005a0fd4_a0* a0) {
     a0->f_0->f_16 = (u16)(a0->f_0->f_0);
 }
 
-struct unk_005a1190_a0_0;
-struct unk_005a1190_a0_0 {
-    u8 f_0;
-    char pad_1[21];
-    u16 f_16;
-    u16 f_18;
-};
-struct unk_005a1190_a0 {
-    unk_005a1190_a0_0* f_0;
-};
-float fn_005a1190(unk_005a1190_a0* a0, u32 a1) {
-    float t0;
-    int v0;
-    float v1;
-    float v2;
-    if ((int)(a0->f_0->f_0) == (int)(0)) {
-        v0 = (int)((int)(short)(a0->f_0->f_16));
-        t0 = fn_005a2b20_2((float)((float)(int)((int)(short)(a0->f_0->f_18))));
-        v1 = (float)((float)(int)(v0));
-        v2 = (float)(t0);
-    } else {
-        v1 = (float)(0.0f);
-        v2 = (float)(0.0f);
-    }
-    return (float)(v2 * (float)(int)((int)a1) + v1);
-}
-
 struct unk_005a1230_a0_0;
 struct unk_005a1230_a0_0 {
     u8 f_0;

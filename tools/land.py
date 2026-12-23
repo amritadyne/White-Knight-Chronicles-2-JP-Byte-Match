@@ -136,6 +136,14 @@ def land(what, body, before, own, built):
             git('merge', '--abort', ok=True)
             stop('merge conflicts with main, resolve by hand: ' + ' '.join(hard[:10]))
         for f in clash:
+            if f.startswith('src/perm/'):        # both sides matched functions into one file name: keep both files
+                ours, theirs = git('show', f':2:{f}', ok=True), git('show', f':3:{f}', ok=True)
+                if not ours.returncode and not theirs.returncode:
+                    spare = next(x for i in range(2, 99) if not (x := (ROOT / f).with_name(f'{Path(f).stem}_{i}.cpp')).exists())
+                    spare.write_text(ours.stdout, encoding='utf-8', newline='\n')
+                    (ROOT / f).write_text(theirs.stdout, encoding='utf-8', newline='\n')
+                    git('add', '--', f, spare.relative_to(ROOT).as_posix())
+                    continue
             if git('checkout', '--ours', '--', f, ok=True).returncode:
                 git('rm', '-q', '--cached', '--', f)
             else:
