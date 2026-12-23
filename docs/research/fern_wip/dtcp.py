@@ -13,7 +13,7 @@ for p in sorted(glob.glob(S+'/dtok/*.cpp')):
     m={}
     for x in names: m[x]=f'{x.rstrip("_")}_{a}'
     for x in names:
-        if re.search(r'(?m)^(?:inline )?(?:__attribute__\(\(noinline\)\) )?'+x+'::~'+x,body) and not re.search(r'// as \S*\d'+x+'D[012]Ev',s): m[x]='stub_'+m[x]
+        if re.search(r'(?m)^(?:inline )?(?:__attribute__\(\(noinline\)\) )?'+x+'::~?'+x,body) and not re.search(r'// as \S*\d'+x+'[DC][012]E',s): m[x]='stub_'+m[x]
     def rn(t): return re.sub(r'(?<![\w"])('+'|'.join(map(re.escape,m))+r')(?!\w)',lambda k:m[k[1]],t) if m else t
     body=rn(body)
     def sym(t):
