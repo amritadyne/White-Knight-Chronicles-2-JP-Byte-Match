@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 20.658% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">34,656 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 20.687% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">34,661 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 12.06% matched, 12.06% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="70.23" width="3.90" height="0.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -15425,8 +15425,9 @@
 <rect x="912.62" y="140.46" width="0.09" height="3.79" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="912.62" y="140.46" width="0.09" height="3.79" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpBvTreeAgent_5: 0.00% matched, 0.00% fuzzy, 928 bytes</title>
+<g><title>hkpBvTreeAgent_5: 100.00% matched, 100.00% fuzzy, 928 bytes</title>
 <rect x="912.70" y="140.46" width="6.58" height="3.79" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="912.70" y="140.46" width="6.58" height="3.79" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpSymmetricAgentFlipCollector: 0.00% matched, 0.00% fuzzy, 968 bytes</title>
 <rect x="912.62" y="144.25" width="6.66" height="3.90" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -15434,8 +15435,9 @@
 <g><title>hkpCdBodyPairCollector_4: 0.00% matched, 0.00% fuzzy, 968 bytes</title>
 <rect x="912.62" y="148.15" width="6.66" height="3.90" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpMoppAgent: 0.00% matched, 0.00% fuzzy, 2,016 bytes</title>
+<g><title>hkpMoppAgent: 46.63% matched, 46.63% fuzzy, 2,016 bytes</title>
 <rect x="919.28" y="140.46" width="9.15" height="5.92" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="919.28" y="143.62" width="9.15" height="2.76" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpCdBodyPairCollector_5: 0.00% matched, 0.00% fuzzy, 968 bytes</title>
 <rect x="919.28" y="146.38" width="4.58" height="5.68" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -16289,15 +16291,17 @@
 <rect x="848.13" y="280.04" width="3.36" height="6.69" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="848.13" y="285.76" width="3.36" height="0.96" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpEntity_3: 0.00% matched, 0.00% fuzzy, 6,368 bytes</title>
+<g><title>hkpEntity_3: 15.83% matched, 15.83% fuzzy, 6,368 bytes</title>
 <rect x="835.19" y="286.72" width="11.19" height="15.28" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="835.19" y="299.59" width="11.19" height="2.42" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpMaxSizeMotion_3: 0.00% matched, 0.00% fuzzy, 1,008 bytes</title>
+<g><title>hkpMaxSizeMotion_3: 100.00% matched, 100.00% fuzzy, 1,008 bytes</title>
 <rect x="846.38" y="286.72" width="5.10" height="5.30" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="846.38" y="286.72" width="5.10" height="5.30" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>hkpEntity_4: 9.92% matched, 9.92% fuzzy, 1,896 bytes</title>
+<g><title>hkpEntity_4: 63.08% matched, 63.08% fuzzy, 1,896 bytes</title>
 <rect x="846.38" y="292.03" width="5.10" height="9.98" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="846.38" y="301.02" width="5.10" height="0.99" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="846.38" y="295.71" width="5.10" height="6.29" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkpRigidBody: 9.38% matched, 9.38% fuzzy, 512 bytes</title>
 <rect x="851.49" y="271.03" width="6.95" height="1.98" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

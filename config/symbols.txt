@@ -1611,3 +1611,7 @@
 00c7f628 ._Z10f_00c7f628P11Ar_00c7f628I10E_00c7f628ERKS0_
 00e027e8 ._ZN10hkpPhantomD1Ev
 00e02b98 ._ZN10hkpPhantomD0Ev
+00df5628 ._ZN9hkpEntityD1Ev
+00df5a18 ._ZN9hkpEntityD2Ev
+00df5e08 ._ZN9hkpEntityD0Ev
+00dfe884 ._ZN9hkpMotionD2Ev

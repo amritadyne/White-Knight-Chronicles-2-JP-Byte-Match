@@ -16,6 +16,18 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Warden (Havok from fnv_decomp, fifth batch, 2026-12-23): 5 of 8.**
+  Exact: 00dab4c8, 00dabff8 (hkpBvTreeAgent static getClosestPoints and
+  getPenetrations: `this`-less functions still take an unused first argument;
+  begin and end of the hit list are read before getContainer), 00df5628,
+  00df5a18, 00df5e08 (hkpEntity D1, D2, D0: one class covers all three; hold
+  the limit-impulse util in a local, else GCC reads it again; pooled objects
+  go back through fn_00c8e590(memory, row, p, class)).
+  Open: 00e6e720, 00e6e998, 00e6ec00 (hkpPhysicsSystem D0, D1, D2, 97.4%: the
+  last `n = 0` store must stay before the load of the next array's capacity;
+  90 forms of the loop, the clearing and the array destructor all score the
+  same; built with exceptions 76.6%).
+
 - **Warden (Havok from fnv_decomp, fourth batch, 2026-12-23): 5 of 9.**
   Exact: 00e027e8, 00e02b98 (hkpPhantom destructor, first draft), 00f2c3d0,
   00f2c76c, 00f2cefc (hkpGroupCollisionFilter::isCollisionEnabled: one inline
