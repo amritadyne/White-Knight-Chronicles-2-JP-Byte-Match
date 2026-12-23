@@ -197,11 +197,31 @@ Add a finished session's notes at the top of "Sessions".
   build). 0x101c000 up (Dinkumware) stays -O2; 00a20170-00a29xxx (xor zeros) is
   assembler. The permuter's forms give nothing on the lifted code of the
   smallest 70 (31,286 variants, 0 matches), because the source has loops
-  over array classes; 98 matched by hand, most at the first or second try.
+  over array classes; over 400 matched by hand, most at the first or second try.
   (Pilot asked for by the coordinator with another project's Havok decompilation:
   not started, access to that repository was not granted.)
 
   **O3 recipes:**
+  - **Base chain with the string one level lower**: `struct A0 : C { Str b; A0() {}
+    virtual ~A0() {} }; struct B0 : A0 {...}; struct Ob : B0 {...}` (00b20814, 48
+    to 14). Two array members of *different element types* keep their zero
+    stores apart; two equal ones are merged in another order (00b20814).
+  - Attribute values go into arrays (`float v[4]`), and the order of the cases
+    and of `u16 k, x, b` decides the stack slots (00b15308, 00b18304, 00b5fd84).
+  - Two vectors are one `struct Bd { Vec a, b; }` with a member `cp(const Bd&)`
+    (00b1e78c, 255 to 46). Pass the address of the wrapped sub-object
+    (`&o->a20.a`) when two registers are swapped there (18 to 0).
+  - Name an intermediate string before the call that uses it (00b5d300); flip
+    the return type of calls whose result is unused (00b5a434, 00b5a74c).
+  - Bump allocator: `u32 e = used + n; if (e < cap) { p = base + used; used = e; }`
+    (00b5fd84). A union local without initializer gives `li rN,0` at the entry.
+  - **Not matched, but worth copying: 00b16bcc (1,760 bytes, curve loader), one
+    `add` with swapped operands left.** What moved it: a buffer parameter taken
+    as `const void*` and cast inside the inline swapper (194 to 73); the range
+    test as a nested `switch (v) { case 3: ... case 6: break; default: return 0; }`
+    (73 to 10); equal stores written last index first (10 to 4); `i != c`.
+  - Swapping adjacent statements automatically still pays on old near misses
+    (00aee4d8, 00aee590).
   - **Declare the C library calls (strlen 00bc8710, strcpy 00bc87a0, memcpy
     00bc8580, strcmp 00bc97a0) `throw()`** in code built with exceptions:
     otherwise the call ends a basic block and scheduling differs (00b24904,
