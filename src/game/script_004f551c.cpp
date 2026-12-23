@@ -170,7 +170,7 @@ static inline void* as_actor(named_object* o) { return dynamic_cast<actor*>((any
 struct lamp { union { struct { float x, y, z, w; }; float p[4]; }; fvec3 color; float f_1c; };
 struct light { char pad_0[244]; fvec3 cur, from, to; tween tw; char pad_x[0]; u32 f_138, f_13c; };
 /*320*/// In the same file in the original: the call has no nop after it.
-static void* __attribute__((noinline)) stub_004e113c() { void* r; __asm__ volatile ("" : "=r"(r)); return r; }
+extern "C" { static void* __attribute__((noinline)) stub_004e113c() { void* r; __asm__ volatile ("" : "=r"(r)); return r; } }
 extern "C" int fn_004f551c(script_value* v, int n) {
     const char* s = fn_0003faac(v);
     light* l = (light*)g_resources->d.get(hash(s));

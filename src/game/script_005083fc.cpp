@@ -121,7 +121,7 @@ void fn_00bc7930(sound_bank* h, u32 id, int k);
 }
 static inline u32 hash(const char* s) { return fn_000769b4(&g_hasher, s, 0, -1, 0, 0); }
 // In the same file in the original: the call has no nop after it.
-static int __attribute__((noinline)) stub_004f05ac(script_value* p0, int p1, named_object* p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+extern "C" { static int __attribute__((noinline)) stub_004f05ac(script_value* p0, int p1, named_object* p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; } }
 extern "C" int fn_005083fc(script_value* v, int n) {
     if (n <= 1) return 0;
     const char* s = fn_0003faac(v);

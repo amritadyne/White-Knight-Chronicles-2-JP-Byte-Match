@@ -138,7 +138,7 @@ void fn_00bc66c0(sound_bank* h, void* id, bool on);
 static inline effect* as_effect(named_object* o) { return dynamic_cast<effect*>((any_object*)o); }
 static inline void* as_actor(named_object* o) { return dynamic_cast<actor*>((any_object*)o); }
 // In the same file in the original: the call has no nop after it.
-static int __attribute__((noinline)) stub_004f05ac(script_value* p0, int p1, named_object* p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+extern "C" { static int __attribute__((noinline)) stub_004f05ac(script_value* p0, int p1, named_object* p2, int p3) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; } }
 extern "C" int fn_0050818c(script_value* v, int n) {
     if (n != 5) return 0;
     const char* s = fn_0003faac(v);
