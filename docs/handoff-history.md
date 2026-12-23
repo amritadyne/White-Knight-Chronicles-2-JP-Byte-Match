@@ -16,6 +16,43 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern (middleware at -O3, 2026-12-23).** Branch targets of the middleware
+  carry alignment nops that -O2 never emits: 1,299 unmatched functions in
+  0xa1ff20-0xa2a31c, 0xae88ac-0xb8b000 and 0xc5f000-0x1016000 have them, and
+  every function matched there at -O2 also matches at -O3 (checked in one full
+  build). 0x101c000 up (Dinkumware) stays -O2; 00a20170-00a29xxx (xor zeros) is
+  assembler. The permuter's forms give nothing on the lifted code of the
+  smallest 70 (31,286 variants, 0 matches), because the source has loops
+  over array classes; 98 matched by hand, most at the first or second try.
+  **O3 recipes:**
+  - Array loops: take the array by reference first (`Ar<E>& a = t->a; int n =
+    a.n; for (int i = 0; i < n; i++)` gives bdnz; `i < a.n` reloads the count).
+    Destructor loops over `Hk<T>& b = a` too (00ca6ec0, 00e03b48).
+  - Pointer arrays with a begin and end: `for (O** p = l->b(); e != p; p++)`
+    (operand order matters; 00ae9cec, 00b69cd0).
+  - Inlined Havok helpers, one example each: push (00e03978: `int k = n; n = k
+    + 1; d[k] = x`), setSize with a fill value (00dc4fe8), assignment
+    (00de2530), remove by index (00f9daa8), clear and free (00ca68b0),
+    quickSortRecursive with its tail call as a loop (00e6c538), the free
+    list's get in chunks of four (00c8e768, all 17 lists 00c8e9f8), hash map
+    resize (00fcdf68), getNumItems over parent chains (00c93628).
+  - Collidables: `(char*)this + off` with an s8 offset, type 3 pairs
+    (00e2b228 and three more), dispatch over a type table (00fdc6d8).
+  - Serialized arrays: 00de53d8, 00d86868, 00e6b4d0.
+  - A flag test in a `bool is() const` member changes the block frequencies,
+    and with them which label is aligned (00f40210): try it when only a nop
+    differs.
+  - A constructor with an extra register copy of a reference argument took a
+    derived class and used the base (00de2530, 00de02b8).
+  - Vector from three floats and an int zero: read the floats into locals
+    first, then fill a union (00d8dc10).
+  - A stream's skip loop over tagged fields: 00b5d1ec, 00b13998, 00b14688.
+  - A call without a nop needs a `static noinline` body with an empty asm, not
+    an `extern` declaration (00af4560).
+  Near (score = differing instructions): 00d36d30 1, 00ca6ac0 and 00ca69a0
+  (order of the size load), 00b89410 5, 00f9de28 11, 00cb9530 14, 00b2aa10 14,
+  00e6cef0 and 00e6d028 14, 00fc67c0 20, 00e04c00 29, 00b5dd18 32, 00dde958
+  32, 00b5de60 40, 00df3980 42, 00cf40f0 and 00cf4258 46.
 - **Fern (Havok and the allocator, 2026-12-23): locks.** 29 functions call
   0105af08 and 01057a88 inline: a recursive lock (`include/wkc2_lock.h`:
   `Lock` with the thread id of fn_00bc3af0, Havok's `HkLock` with
