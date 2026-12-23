@@ -207,6 +207,15 @@ Add a finished session's notes at the top of "Sessions".
       (00479824).
     - Colours are read by an inlined helper that takes its own copy of `a`:
       `for (int i = 0; i < 3; i++) c[i] = value(a++) / 255.0f;` (0052452c, open).
+    - Optional trailing values that end in bytes are `u8 v = 0; u8 u = 0; int k =
+      3; if (n != 3) { v = value(a++); k = 4; if (n != 4) { u = value(a++); k = 5; }
+      }`: nested tests and `u8` locals. With `int` locals GCC adds a copy per value.
+      The order of the zero initialisers sets the registers (002318d8, 002329d4,
+      002324bc).
+    - A state byte tested once before a large branch is `bool`, not `u8`: it moves
+      the test ahead of the address arithmetic (0049e83c, 0048934c).
+    - Clearing a field through a union member (`union { It* list; int li; }`, `r->li
+      = 0`) keeps the stores in source order (0044e36c).
   - **GCC dump test** (the maintainer's question: do the scheduler and
     register-allocation dumps, `-da -fsched-verbose=4`, predict the source
     change?). The first 8 cases, with one written prediction each and a
