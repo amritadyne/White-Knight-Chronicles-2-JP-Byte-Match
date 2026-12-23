@@ -86,6 +86,23 @@ Add a finished session's notes at the top of "Sessions".
     doesn't move members. The copies of these families were made by
     `docs/research/fern_wip/vmath3/hclone.py` on the backup branch: callees
     renamed, then a greedy search over the literals (one, then two at once).
+  - **A test made in an inline predicate loses GCC's guess.** `x != K` is
+    predicted true and `x == K` false; `inline bool valid() { return h != -1; }`
+    turns the test into `flag != 0`, which GCC doesn't guess, so another block
+    falls through (006cee94 and copies). A `bool` local or a cast does nothing.
+    Form `predicate_tests`: 4 exact alone (00425b14 008d5f44 009b2f74 00d89574).
+  - **Callees that only read memory** are `pure` (or `const`) to GCC when they
+    are in the file. `tools/purity.py` reads that from the original's code
+    (3,553 pure, 4,379 const); form `pure_facts` declares the stubs so. Sign:
+    `std; bl; li r0,0; clrlwi r3,r3,24` with the `li` first, because the call
+    then doesn't share its cycle with the last store. 41 open functions had it.
+  - **92-byte record sort** (00462968 and 4 copies): pure checker, `bool ret`
+    for the result, copies `first`/`last` of the bounds for the upward pass,
+    and a second function in the file (the operand order of a compare follows
+    declaration numbers).
+  - Form `null_pointers`: every value tested against 0 a pointer at once, 8
+    exact (004385d0 00438a08 00447d0c 00450bbc 00475f40 0047b0d8 0047c0f0
+    008917dc).
   - **Tables sorted before they are searched**: a two-way bubble sort of
     16-byte records (00473158 and 4 copies): `u8 sw; do { ... } while (sw)`,
     two pointers `p = q; q++` counted by an index, the swap by

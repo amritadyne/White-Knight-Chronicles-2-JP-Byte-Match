@@ -8,7 +8,7 @@ import struct
 from permute import _close, _top_split
 
 FORMS = ['addr_arrays', 'value_returns', 'piece_copies', 'argument_cursors', 'typed_vars', 'dead_args', 'common_temps', 'swap_adds', 'narrow_params', 'swap_compares',
-         'default_assigns', 'split_ifs', 'typed_globals', 'merge_branches', 'ternaries', 'long_returns', 'null_returns', 'pointer_results', 'guarded_fors', 'rotated_whiles', 'peeled_lists', 'typed_returns', 'list_nodes', 'equalities', 'truth_nots', 'local_shifts', 'aligned_locals', 'single_copies', 'outer_fors', 'loop_conditions', 'case_values', 'case_splits', 'case_results', 'case_orders', 'switch_guards', 'count_params', 'walk_indexes', 'enum_states', 'bool_reads', 'far_members', 'record_bases', 'virtual_args', 'sc_clobbers', 'post_increments', 'case_switches', 'member_pointers', 'narrow_results', 'command_writes', 'wide_sums', 'param_kinds', 'struct_params', 'struct_args', 'drop_args', 'volatile_counts', 'block_copies', 'fewer_pointer_args', 'typed_cells', 'row_copies', 'tight_locals', 'one_moves', 'unread_args', 'state_returns', 'walked_fields', 'skewed_records', 'shared_addresses', 'peeled_searches', 'stepped_records', 'record_params', 'products', 'swap_returns', 'word_params', 'shared_latches', 'one_class', 'range_tests', 'split_unions', 'zero_args', 'guard_reads', 'inplace_ifs', 'short_returns', 'param_tables', 'pointer_members',
+         'default_assigns', 'split_ifs', 'typed_globals', 'merge_branches', 'ternaries', 'long_returns', 'null_returns', 'pointer_results', 'null_pointers', 'predicate_tests', 'pure_facts', 'guarded_fors', 'rotated_whiles', 'peeled_lists', 'typed_returns', 'list_nodes', 'equalities', 'truth_nots', 'local_shifts', 'aligned_locals', 'single_copies', 'outer_fors', 'loop_conditions', 'case_values', 'case_splits', 'case_results', 'case_orders', 'switch_guards', 'count_params', 'walk_indexes', 'enum_states', 'bool_reads', 'far_members', 'record_bases', 'virtual_args', 'sc_clobbers', 'post_increments', 'case_switches', 'member_pointers', 'narrow_results', 'command_writes', 'wide_sums', 'param_kinds', 'struct_params', 'struct_args', 'drop_args', 'volatile_counts', 'block_copies', 'fewer_pointer_args', 'typed_cells', 'row_copies', 'tight_locals', 'one_moves', 'unread_args', 'state_returns', 'walked_fields', 'skewed_records', 'shared_addresses', 'peeled_searches', 'stepped_records', 'record_params', 'products', 'swap_returns', 'word_params', 'shared_latches', 'one_class', 'range_tests', 'split_unions', 'zero_args', 'guard_reads', 'inplace_ifs', 'short_returns', 'param_tables', 'pointer_members',
          'far_moves', 'merged_arrays', 'pointer_records', 'char_globals', 'sorted_floats',
          'file_arrays', 'signed_members', 'direct_copies', 'const_members', 'all_orders', 'volatile_counts',
          'same_structs', 'member_types',
@@ -2211,6 +2211,14 @@ def relifts(address, W, first):
         import vmath
         if vmath.copies(vmath.vector_members(first[1])) != first[1]:
             out += [(f'vec0_{name}', (decls, code, first[2])) for name, code, decls in library_shapes(first) if code != first[1]]
+    facts = pure_facts(*first)[:1]
+    for base, mark in [(first, '')] + [(f, 'p') for f in facts]:
+        out += [(f'predicate_tests{mark}{i}', (d, c, base[2])) for i, (d, c) in enumerate(predicate_tests(base[0], base[1])[:6])]
+        if mark:
+            out += [(f'null_pointers{mark}{i}', v) for i, v in enumerate(null_pointers(*base)[:4])]
+            out += [(f'argument_cursors{mark}{i}', (*v, base[2])) for i, v in enumerate(argument_cursors(base[0], base[1])[:3])]
+    out += [(f'pure_facts{i}', v) for i, v in enumerate(pure_facts(*first))]
+    out += [(f'null_pointers{i}', v) for i, v in enumerate(null_pointers(*first))]
     out += [(f'value_returns{i}', v) for i, v in enumerate(value_returns(*first, address))]
     import lift as L_
     if L_.FLOAT_HINT.get(address) and not re.match(r'(float|double) ', first[1]):
@@ -2728,6 +2736,83 @@ def pointer_members(decls, code):
         nd = [re.sub(rf'\b(?:u32|int) ({alt});', r'void* \1;', d) if d.startswith('struct ') else d for d in decls]
         new = re.sub(rf'\(int\)\(((?:\(&\w+\)|\w+)(?:->\w+)*(?:->|\.)(?:{alt}))\) ([!=]=) \(int\)\(0\)', r'(\1) \2 0', code)
         out.append((nd, new))
+    return out
+
+
+def predicate_tests(decls, code):
+    """[(decls, code)]: a comparison with something other than 0 made in an
+    inline predicate (`inline bool valid() { return h != -1; }`). GCC then
+    tests a bool against 0 and loses its guess that two values are rarely
+    equal, so another block falls through (fn_006cee94; a bool local or a
+    cast does nothing). All of them, then each alone."""
+    fa = re.search(r'\bfn_([0-9a-f]{8})\(', code.split('\n', 1)[0])
+    if not fa:
+        return []
+    lines = code.split('\n')
+    at = []
+    for i, l in enumerate(lines):
+        m = re.match(r'^(.*\bif \()(.*)(\) (?:\{|\w.*;)|\))$', l)
+        if m and _balanced(m.group(2)) and 'truth_' not in l and '&&' not in l and '||' not in l:
+            c = re.search(r' (?:==|!=|<|>|<=|>=) (\S.*)$', m.group(2))
+            if c and not re.fullmatch(r'\(*(?:\w+\)\()?0\)*', c.group(1)):
+                at.append((i, f'{m.group(1)}truth_{fa.group(1)}({m.group(2)}){m.group(3)}'))
+    if not at:
+        return []
+    d = list(decls) + [f'static inline bool truth_{fa.group(1)}(bool b) {{ return b; }}']
+    out = []
+    for g in ([at] if len(at) > 1 else []) + [[x] for x in at[:10]]:
+        n = list(lines)
+        for i, l in g:
+            n[i] = l
+        out.append((d, '\n'.join(n)))
+    return out
+
+
+def pure_facts(decls, code, calls):
+    """[(decls, code, calls)]: the callees of the same file that only read
+    memory in the original (tools/purity.py) declared pure, or const when
+    they read none: GCC found that itself when it compiled them
+    (fn_00462968: `li r0,0` before the test of a checker's result). All of
+    them, then with const as pure."""
+    from purity import purity
+    facts = {t: purity(t) for t, (r, _, local) in calls.items() if local and local not in ('pure', 'const') and r != 'void'}
+    facts = {t: f for t, f in facts.items() if f}
+    if not facts:
+        return []
+    out = [(decls, code, {t: (*c[:2], facts[t]) if t in facts else c for t, c in calls.items()})]
+    if 'const' in facts.values():
+        out.append((decls, code, {t: (*c[:2], 'pure') if t in facts else c for t, c in calls.items()}))
+    return out
+
+
+def null_pointers(decls, code, calls):
+    """[(decls, code, calls)]: every value tested against 0 a pointer, step by
+    step: call results, then members too, then fields read at an offset and
+    u32 variables; each also with null_returns' first version. Where a
+    function guards its objects one after another, one of them typed alone
+    changes nothing (004385d0, 00438a08: pointer_members and pointer_results
+    together)."""
+    steps, cur = [], (decls, code, calls)
+    r = pointer_results(*cur)
+    if r:
+        cur = r[0]
+        steps.append(cur)
+    m = pointer_members(cur[0], cur[1])
+    if m:
+        both = [(d, c, cur[2]) for d, c in m[:2]]
+        steps += both
+        cur = both[-1]
+    text = re.sub(r'\(int\)\(FIELD\(u32, ([^\n]*?), (\w+)\)\) ([!=]=) \(int\)\(0\)', r'FIELD(void*, \1, \2) \3 0', cur[1])
+    for v in set(re.findall(r'^ +u32 (v\d+);$', text, re.M)):
+        if re.search(rf'\(int\)\({v}\) [!=]= \(int\)\(0\)', text):
+            text = re.sub(rf'^( +)u32 {v};$', rf'\1void* {v};', text, flags=re.M)
+            text = re.sub(rf'^( +){v} = \(u32\)\(', rf'\1{v} = (void*)(', text, flags=re.M)
+            text = re.sub(rf'\(int\)\({v}\) ([!=]=) \(int\)\(0\)', rf'{v} \1 0', text)
+    if text != cur[1]:
+        steps.append((cur[0], text, cur[2]))
+    out = list(steps)
+    for s in steps[-2:]:
+        out += [x if len(x) == 3 else (*x, s[2]) for x in null_returns(*s)[:1]]
     return out
 
 
