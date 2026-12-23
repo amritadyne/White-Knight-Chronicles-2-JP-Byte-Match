@@ -189,6 +189,24 @@ Add a finished session's notes at the top of "Sessions".
       swaps three loop registers against `IV(a++)` (00522894 and 3 more);
     - unused `extern int` declarations before the function flip the order of
       two operands (14 of them: 004aac08).
+    - Reading a list back in a loop: `u32 m = n; It* p = r->list; for (u32 i = 0;
+      i != m; i++) { p->id = value(a++); p++; }` (00476d84, 00478a48, 00479b14).
+    - A global object *defined* in the file is reached by one TOC slot plus an
+      offset; an `extern` one whose first member is the manager pointer keeps the
+      base for the bytes after it (001ee538, 004af6a0).
+    - Clearing order against ascending stores tells the source order: the last
+      zero stored is often written before the others (0047a9a8, 00482928).
+    - Copying values read earlier into a record: a union member (`union Any
+      { int i; float f; u32 u; }`) blocks the scheduler from moving that one store;
+      making exactly one field a union gives the original's order (004958d4,
+      004a21d0: only the second field; 00460e3c, 004996e0: all of them).
+    - Optional trailing values keep a counter: `int k = 3; int v = 0; if (n != 3)
+      { v = value(a++); k = 4; } rest(a, n - k);` (002326e4).
+    - `r->name = str(a++); r->b = value(a);` then `&a[2]` is not the same as
+      indexing `&a[1]` from the start: only the first keeps `a` in one register
+      (00479824).
+    - Colours are read by an inlined helper that takes its own copy of `a`:
+      `for (int i = 0; i < 3; i++) c[i] = value(a++) / 255.0f;` (0052452c, open).
   - **GCC dump test** (the maintainer's question: do the scheduler and
     register-allocation dumps, `-da -fsched-verbose=4`, predict the source
     change?). The first 8 cases, with one written prediction each and a
