@@ -10,7 +10,8 @@ Run it in the background on a tree that holds only what should land (a
 pipeline: one at a time). Update docs/handoff-history.md and HANDOFF.md's leads
 first; the totals in HANDOFF.md and README.md are filled in here. The subject
 becomes "N functions match: <text>". After a failure the work stays in a local
-commit: fix the cause and run it again. Only matched totals that did not drop
+commit: fix the cause and run it again. If main moves meanwhile, it merges and
+rebuilds by itself, up to four times. Only matched totals that did not drop
 are pushed; a tool change with no new match keeps the plain subject.
 """
 import json
@@ -20,10 +21,13 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PATHS = ['src', 'config', 'include', 'tools', 'docs', 'progress', '.github', 'AGENTS.md', 'CONTRIBUTING.md',
+PATHS = ['.gitattributes', 'src', 'config', 'include', 'tools', 'docs', 'progress', '.github', 'AGENTS.md', 'CONTRIBUTING.md',
          'HANDOFF.md', 'README.md']
-# Rebuilt below, so either side of a merge conflict will do.
-REBUILT = re.compile(r'progress/|src/(lift|usa)/|config/symbols_usa\.txt$')
+# Rebuilt below, or (src/perm) the same functions matched twice: either side of a
+# merge conflict will do, and a match that goes missing stops the landing.
+REBUILT = re.compile(r'progress/|src/(lift|perm|usa)/|config/symbols_usa\.txt$')
+TOTALS = (('HANDOFF.md', r'\*\*[\d,]+ of ([\d,]+) functions match\*\* \([\d.]+% of the code, [\d,]+ units'),
+          ('README.md', r'\*\*[\d,]+ match\*\* \([\d.]+% of the code; [\d,]+ units'))
 TRAILER = 'Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'
 
 
@@ -66,16 +70,26 @@ def build(built):
 def totals(m):
     """Writes the totals into HANDOFF.md and README.md."""
     n, pct, units = f'{m["matchedFunctions"]:,}', f'{m["matchedCodePercent"]:.2f}', f'{m["completeUnits"]:,}'
-    for name, pattern, new in (
-            ('HANDOFF.md', r'\*\*[\d,]+ of ([\d,]+) functions match\*\* \([\d.]+% of the code, [\d,]+ units',
-             rf'**{n} of \1 functions match** ({pct}% of the code, {units} units'),
-            ('README.md', r'\*\*[\d,]+ match\*\* \([\d.]+% of the code; [\d,]+ units',
-             f'**{n} match** ({pct}% of the code; {units} units')):
+    for (name, pattern), new in zip(TOTALS, (rf'**{n} of \1 functions match** ({pct}% of the code, {units} units',
+                                             f'**{n} match** ({pct}% of the code; {units} units')):
         path = ROOT / name
         text, count = re.subn(pattern, new, path.read_text(encoding='utf-8'))
         if count != 1:
             stop(f'{name}: the line with the total has changed shape; update tools/land.py')
         path.write_text(text, encoding='utf-8', newline='\n')
+
+
+def adopt_totals():
+    """Takes main's totals line before a merge: both sides change it, and it is written again anyway."""
+    for name, pattern in TOTALS:
+        path = ROOT / name
+        theirs = re.search(pattern, git('show', f'origin/main:{name}'))
+        if theirs:
+            text = re.sub(pattern, lambda _: theirs[0], path.read_text(encoding='utf-8'))
+            path.write_text(text, encoding='utf-8', newline='\n')
+    git('add', '--', *(name for name, _ in TOTALS))
+    if git('diff', '--cached', '--name-only'):
+        git('commit', '-q', '-m', 'Take the totals of main', '-m', TRAILER)
 
 
 def main():
@@ -90,7 +104,6 @@ def main():
     lines = (ROOT / 'HANDOFF.md').read_text(encoding='utf-8').count('\n')
     if lines > 200:
         stop(f'HANDOFF.md has {lines} lines; the limit is 200')
-    git('fetch', '-q', 'origin')
     before, _ = matched(git('show', 'HEAD:progress/report.json'))
 
     # 1. Commit what is there and take in main.
@@ -102,6 +115,20 @@ def main():
     own = bool(git('diff', '--cached', '--name-only'))
     if own:
         git('commit', '-q', '-m', what, '-m', TRAILER)
+    for attempt in range(4):
+        if land(what, body, before, own, built):
+            return
+        print('main moved meanwhile: merging it and building again', flush=True)
+        own = built = False
+    stop('main moved every time; run it again later')
+
+
+def land(what, body, before, own, built):
+    """Merge main, build, compare, push. False if main moved before the push."""
+    git('fetch', '-q', 'origin')
+    if git('merge-base', 'HEAD', 'origin/main') != git('rev-parse', 'origin/main'):
+        adopt_totals()
+        built = False
     if git('merge', '-q', '--no-edit', 'origin/main', ok=True).returncode:
         clash = git('diff', '--name-only', '--diff-filter=U').splitlines()
         hard = [f for f in clash if not REBUILT.match(f)]
@@ -114,7 +141,6 @@ def main():
             else:
                 git('add', '--', f)
         git('commit', '-q', '--no-edit')
-        built = False
     main_was, main_total = matched(git('show', 'origin/main:progress/report.json'))
 
     # 2. Rebuild and compare with both sides.
@@ -137,12 +163,15 @@ def main():
         git('commit', '-q', *flags)
     else:
         print('nothing to land')
-        return
+        return True
     r = git('push', 'origin', 'HEAD:main', ok=True)
     if r.returncode:
-        stop('push refused; if main moved, run this again:\n' + r.stderr.strip()[-800:])
+        if 'fetch first' in r.stderr or 'non-fast-forward' in r.stderr or 'cannot lock ref' in r.stderr:
+            return False
+        stop('push refused:\n' + r.stderr.strip()[-800:])
     print(f'LANDED {git("rev-parse", "--short", "HEAD")}: {len(main_was):,} -> {len(now):,} (+{new}), '
           f'{main_total["matchedCodePercent"]:.2f}% -> {m["matchedCodePercent"]:.2f}% of code, nothing lost, 0 warnings')
+    return True
 
 
 if __name__ == '__main__':

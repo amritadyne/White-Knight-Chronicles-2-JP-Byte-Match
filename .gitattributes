@@ -2,3 +2,5 @@
 # sources' configure breaks on CRLF.
 * text=auto eol=lf
 *.svg text eol=lf
+# Every session adds its entry at the top: keep both sides of a merge.
+docs/handoff-history.md merge=union
