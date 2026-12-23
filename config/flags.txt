@@ -45,6 +45,11 @@ src/game/hkpBvTreeAgent_penetrations.cpp -O3 -fno-strict-aliasing -fno-exception
 src/game/hkpEntity_dtor.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkpVehicleRayCast_noHit.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkpCachingShapePhantom_cast.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkpVehicleLinearCastWheelCollide_dtor.cpp -O3 -fno-strict-aliasing -fno-exceptions -ffunction-sections
+src/game/hkpSimpleMeshShape_keys.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkaCompressedAnimation_chunks.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkMemoryTrackStreamReader_dtor.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkBufferedStreamWriter_dtor.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkBufferedStreamReader_refill.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkBufferedStreamWriter_seek.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkpBvAgent_closest.cpp -O3 -fno-strict-aliasing -fno-exceptions
