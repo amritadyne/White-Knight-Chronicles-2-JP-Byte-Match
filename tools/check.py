@@ -506,7 +506,9 @@ def main():
             ours = obj.section_bytes(section)[start:start + size]
             theirs = orig.read(address, functions[address])
             fuzzy, exact = compare(ours, theirs, reloc_masks(obj, section, start, size))
-            results[address] = (fuzzy, exact, name, src)
+            # Keep the best copy: a second definition (a noinline stand-in, a template copy) never hides a match.
+            if address not in results or (exact, fuzzy) > (results[address][1], results[address][0]):
+                results[address] = (fuzzy, exact, name, src)
             if verbose:
                 print(f'{address:08x} {fuzzy:6.2f}% {"MATCH" if exact else "     "} {name}')
     if compile_only:

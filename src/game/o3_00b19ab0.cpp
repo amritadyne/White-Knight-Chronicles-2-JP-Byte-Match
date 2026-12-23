@@ -1,0 +1,26 @@
+extern "C" void stub_any();
+#include "wkc2.h"
+extern "C" { void fn_00b2decc(void*); void fn_00b2df78(void*); void fn_00b2e380(void*, u32); void fn_00b2f4a0(void*); void fn_00b2e6fc(void*); void* fn_00b2e4dc(u32, u32); void* fn_00b2e000(u32); void fn_00b2dfdc(void*, u32); void fn_00bc8580(void*, const void*, u32) throw(); int fn_00bc8710(const char*) throw(); void fn_00bc87a0(char*, const char*) throw(); }
+struct stub_C_00b19ab0 { int rc; stub_C_00b19ab0(); virtual ~stub_C_00b19ab0(); void* operator new(unsigned int n) { return fn_00b2e000(n); } void operator delete(void* p, unsigned int n) { fn_00b2dfdc(p, n); } };
+struct Rx_00b19ab0;
+struct Op_00b19ab0 { Rx_00b19ab0* p; Op_00b19ab0(Rx_00b19ab0* q) : p(q) { if (p) fn_00b2df78(p); } Op_00b19ab0() : p(0) {} Op_00b19ab0(const Op_00b19ab0& o) : p(o.p) { if (p) fn_00b2df78(p); } ~Op_00b19ab0() { if (p) { fn_00b2decc(p); p = 0; } } Op_00b19ab0& operator=(const Op_00b19ab0& o) { if (this != &o) { if (p) { fn_00b2decc(p); p = 0; } p = o.p; if (p) fn_00b2df78(p); } return *this; } };
+struct Of_00b19ab0 { void* p; int n; Of_00b19ab0(const Of_00b19ab0& o) : p(o.p) { if (p) fn_00b2e6fc(p); n = o.n; } ~Of_00b19ab0() { if (p) { fn_00b2f4a0(p); p = 0; } } };
+template <class T_00b19ab0> struct Ar_00b19ab0 { u32 cap; u32 n; T_00b19ab0* d; Ar_00b19ab0() { cap = 0; n = 0; d = 0; } ~Ar_00b19ab0() { if (d) { for (u32 i = 0; i < n; i++) d[i].~T_00b19ab0(); fn_00b2e380(d, cap * sizeof(T_00b19ab0)); d = 0; cap = 0; n = 0; } } T_00b19ab0& operator[](int i) { return d[i]; } };
+template <class T_00b19ab0> struct Pn_00b19ab0 { T_00b19ab0* p; u32 n; Pn_00b19ab0() : p(0), n(0) {} ~Pn_00b19ab0() { clr(); } void clr() { if (p) fn_00b2e380(p, n * sizeof(T_00b19ab0)); p = 0; n = 0; } void rs(u32 m) { if (m == n) return; if (p) fn_00b2e380(p, n * sizeof(T_00b19ab0)); p = 0; n = 0; if (m) { p = (T_00b19ab0*)fn_00b2e4dc(m * sizeof(T_00b19ab0), 16); n = m; } } T_00b19ab0& operator[](int i) { return p[i]; } };
+template <int K> struct Kt_00b19ab0 { char c[K]; };
+struct Bf_00b19ab0 { void set(char* q, u32 m) { clr(); p = q; n = m; } void clr() { char* z = p; u32 y = n; if (z && y) fn_00b2e380(z, y); } void asg(const char* s) { u32 m; char* q = dup(s, m); if (q) set(q, m); } u32 n; char* p; Bf_00b19ab0() : n(0), p(0) {} static char* dup(const char* s, u32& n) { if (!s) return 0; int m = fn_00bc8710(s) + 1; char* q = (char*)fn_00b2e4dc(m, 8); if (!q) return 0; n = m; fn_00bc87a0(q, s); return q; } Bf_00b19ab0(const char* s) : n(0) { p = dup(s, n); } ~Bf_00b19ab0() { char* q = p; u32 m = n; if (q && m) fn_00b2e380(q, m); p = 0; n = 0; } };
+typedef __attribute__((altivec(vector__))) float Qd;
+struct Vx_00b19ab0 { Qd q; Vx_00b19ab0() {} void z() { q = (Qd)__builtin_altivec_vxor((__attribute__((altivec(vector__))) int)q, (__attribute__((altivec(vector__))) int)q); } void z2() { Qd k = {0, 0, 0, 0}; q = k; } };
+enum Ek { E0, E99 = 99 };
+struct Rd_00b19ab0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual bool nx(int); virtual void en(); virtual void lv(); virtual u32 kd(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual const char* st(); virtual int v15(); virtual int v16(void*, int); virtual int v17(); };
+struct B0_00b19ab0 : stub_C_00b19ab0 { B0_00b19ab0() {} virtual ~B0_00b19ab0(); };
+struct Bd_00b19ab0 { Vx_00b19ab0 a, b; Bd_00b19ab0() { a.z2(); b.z2(); } };
+struct Ob_00b19ab0 : B0_00b19ab0 { Bf_00b19ab0 b; Ar_00b19ab0<int> a16; Ar_00b19ab0<Bf_00b19ab0> a28; Ar_00b19ab0<Op_00b19ab0> a40; Ar_00b19ab0<Kt_00b19ab0<12> > a52; Ar_00b19ab0<Kt_00b19ab0<20> > a64; Ar_00b19ab0<float> a76; Bd_00b19ab0 bd; Ob_00b19ab0() {}  void* operator new(unsigned int n) { return fn_00b2e000(n); } void operator delete(void* p, unsigned int n) { fn_00b2dfdc(p, n); } };
+extern "C" { static __attribute__((noinline)) Rx_00b19ab0* stub_fn_00b172ac(void* a, Rd_00b19ab0* b) { __asm__ volatile ("" : : "r"(a), "r"(b) : "memory"); stub_any(); return 0; } }
+extern "C" { static __attribute__((noinline)) void stub_fn_00b1793c(void* a, Rd_00b19ab0* b, void* c) { __asm__ volatile ("" : : "r"(a), "r"(b), "r"(c) : "memory"); stub_any(); } }
+extern "C" { static __attribute__((noinline)) void stub_fn_00b197f0(void* a, Rd_00b19ab0* b, void* c) { __asm__ volatile ("" : : "r"(a), "r"(b), "r"(c) : "memory"); stub_any(); } }
+extern "C" { static __attribute__((noinline)) void stub_fn_00b17b78(void* a, Rd_00b19ab0* b, void* c) { __asm__ volatile ("" : : "r"(a), "r"(b), "r"(c) : "memory"); stub_any(); } }
+extern "C" { void fn_00c6eb6c(void*, const Op_00b19ab0&); void fn_00c6ed08(void*, const Op_00b19ab0&); void fn_00b0b86c(void*); void fn_00b0b198(void*); }
+struct Mm_00b19ab0 { char x[20]; int a; };
+void f_00b19ab0(void* t, Rd_00b19ab0* r, int, Mm_00b19ab0* m) { Ob_00b19ab0* o = new Ob_00b19ab0; { Op_00b19ab0 w((Rx_00b19ab0*)o); fn_00c6eb6c(&m->a, w); } r->en(); while (r->nx(0)) { switch (r->kd()) { case 12: { fn_00c6ed08(&o->a40, Op_00b19ab0(stub_fn_00b172ac(t, r))); break; } case 15: stub_fn_00b17b78(t, r, o); break; case 30: stub_fn_00b197f0(t, r, o); break; case 50: stub_fn_00b1793c(t, r, o); break; } } fn_00b0b86c(o); r->lv(); fn_00b0b198(o); }
+// as ._Z10f_00b19ab0PvP11Rd_00b19ab0iP11Mm_00b19ab0 00b19ab0

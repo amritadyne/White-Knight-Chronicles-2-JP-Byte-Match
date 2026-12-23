@@ -208,6 +208,35 @@ Add a finished session's notes at the top of "Sessions".
     the pointer compare only when the iterator is a small class (00aec1b4).
   - Four zero stores in an odd order: assign them in the constructor's body and
     try the 24 orders (00b6c434).
+  - **An unused result still counts.** A call whose value is ignored must be
+    declared with its real return type: declared `void`, its argument moves are
+    scheduled in another order (`mr r3` before instead of after `li r5`).
+    00b149d8 went from 6 to 0 by `int read(void*, int)`.
+  - **Loops over a reader object** (00b17b78, 00b1a2b0, 00b1c454, 00b19ab0):
+    `r->en(); while (r->nx(0)) { switch (r->kd()) { case N: ... } } r->lv();`.
+    The `switch` matters (an `if` gives 40 differences); an unsigned kind gives
+    `cmpwi/beq/cmplwi/bgt`. The attribute loop inside is written
+    `for (bool m = next(r, &k, &x, &b); m; m = next(r, &k, &x, &b))`: only that
+    form hoists all the locals' addresses out of the loop (00b1d394: 40 to 0,
+    then its three twins).
+  - The string setter that gets the registers right: `asg(s) { u32 m; char* q =
+    dup(s, m); if (q) set(q, m); }`, `set(q, m) { clr(); p = q; n = m; }`
+    (00b1a2b0, 00b1c454). The member through `(Bf*)((u32)o + 8)` where the
+    original has `addi` plus `clrldi`.
+  - The zero stores of a constructor with several arrays come in an order that
+    depends on the **element types** of the arrays: give each its own (00b19ab0).
+  - strcmp and strlen may also need `__attribute__((pure))`. A container
+    instantiated from a template late in the file, instead of a plain class,
+    fixed the key loop of the map searches (00b0ca50 family, 47 to 33).
+  - Entry loads that come after all the prologue's saves: the object is a
+    **union** (alias set 0), found by compiling with -fno-strict-aliasing
+    (00b27f08). On game code it changes 8 of 2,997 entry blocks: no form.
+  - An accessor that traps on a bad index, called twice (00b2ac1c); early
+    `return`s instead of a nested `if` change the order of the cleanup code
+    (00b15a14, 6 left).
+  - Pitfall: a static stand-in named `fn_<address>` was compared as that
+    function, and check.py kept the last result: 5 matches were hidden, 4 of
+    them Squirrel's. check.py now keeps the best copy; name stand-ins `stub_`.
   - **Destructor chains of the 00b2e0b0 class family** (about 110 functions in
     one afternoon, 00ae-00b7 and 00c5-00c8, all with exceptions on). Describe a
     class as levels from the base up, each a list of members, and try 0 to 3
