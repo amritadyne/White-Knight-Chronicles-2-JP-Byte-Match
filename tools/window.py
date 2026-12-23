@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 STATE = ROOT / 'build' / 'window.json'
 HOURS5 = timedelta(hours=5)
-PHASES = ((90, 'PAUSE'), (80, 'CHECKPOINT'), (70, 'LANDING'), (0, 'WORK'))
+PHASES = ((90, 'PAUSE'), (86, 'CHECKPOINT'), (80, 'LANDING'), (0, 'WORK'))
 
 
 def transcripts():

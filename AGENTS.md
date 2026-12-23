@@ -79,16 +79,19 @@ work for hours without supervision and without breaking things.
 
 ## The 5-hour limit
 
-Being cut off in the middle of a step wastes what it cost. `python3
+The aim is to never hit the limit, and to roll into the next window without
+losing work: being cut off in the middle of a step wastes what it cost. It is
+not to do less. Work at full strength until the last stretch. `python3
 tools/window.py` estimates how much of the limit is used (the coordinator
 gives it a real reading with `--set`). Run it along with another command
 about every 20 minutes and before starting anything long, and act on the
 phase it prints:
 
-- **WORK** (under 70%): work normally. Think as much as the problem needs.
-- **LANDING** (70%): finish the family you are on, then land what you have.
-  Start no new research, tool rewrite or long search.
-- **CHECKPOINT** (80%): short steps, no open-ended reasoning, no new attempts.
+- **WORK** (under 80%): full strength. Think as much as the problem needs, and
+  don't hold back because a pause is coming.
+- **LANDING** (80%): land what you have. While that runs, keep solving small
+  families; start no tool rewrite or long search that would be cut in half.
+- **CHECKPOINT** (86%): short steps, no open-ended reasoning, no new attempts.
   Push what is checked, back up the rest to your branch, and write the next
   three steps with their files and addresses to `build/next.md`.
 - **PAUSE** (90%): stop your searches, run `python3 tools/window.py --wait` in
