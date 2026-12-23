@@ -1,0 +1,15 @@
+from dt43 import *
+if __name__=='__main__':
+  Q9=HKQ(352,49,'Q(void*, void*, u32) __asm__("fn_00bc3ca0");')
+  TT='extern int S_g[];\nstruct T; struct O { int a, b; T* t; };\nstruct T { u32 a; int b; u32 c; char p[20]; Q* q; char w[68]; u8 e, f; };\n'
+  for u in ('o->t = t; Q* q = new Q(o, S_g, k); t->e = 1; t->q = q;','o->t = t; t->e = 1; t->q = new Q(o, S_g, k);','o->t = t; st(t, new Q(o, S_g, k));','o->t = t; Q* q = new Q(o, S_g, k); t->q = q; bool b = true; t->e = b;'):
+   for g in ('if (t->q) return; if (t->f) return; ','if (!t->q && !t->f) { '):
+      D('000986dc',R+Q9+TT+'static inline void st(T* t, Q* q) { t->e = 1; t->q = q; }\nextern "C" void fn_000986dc(T* t, O* o) { '+g+'u32 k = (t->c << 16) | t->a; '+u+('} ' if '{' in g else '')+'}\n','.fn_000986dc')
+  for r in ('if (t->f || t->n > 15 || t->q[t->n]) return -1; @ t->q[t->n] = q; t->e = 1; return t->n++;','if (t->f) return -1; if (t->n > 15) return -1; if (t->q[t->n]) return -1; @ t->e = 1; t->q[t->n] = q; return t->n++;','int r = -1; if (!t->f && t->n < 16 && !t->q[t->n]) { @ t->q[t->n] = q; t->e = 1; r = t->n++; } return r;','int r = -1; if (!t->f) { int n = t->n; if (n < 16 && !t->q[n]) { @ t->e = 1; r = t->n++; t->q[n] = q; } } return r;','int r = -1; if (!t->f) { int n = t->n; if (n < 16 && !t->q[n]) { @ t->e = 1; t->q[n] = q; r = t->n++; } } return r;'):
+   for u in ('u32 k = (t->c << 16) | t->a; o->t = (u32)t | 1;','o->t = (u32)t | 1; u32 k = (t->c << 16) | t->a;'):
+    D('00098de8',R+Q9+'extern int S_g[];\nstruct O { int a, b; u32 t; };\nstruct T { u32 a; int b; u32 c; char p[24]; int n; Q* q[16]; u8 e, f; };\nextern "C" int fn_00098de8(T* t, O* o) { '+r.replace('@',u+' Q* q = new Q(o, S_g, k);')+' }\n','.fn_00098de8')
+  LE2='struct Vt { virtual void a(); virtual void b(u64); };\nstruct tlsr { Vt* f_0; };\nextern __thread tlsr tls_00bdd1b0_0;\n'
+  HD=R+LE2+'extern "C" { int fn_010594c8(); void* fn_00bc3ab0(void*, void*); void fn_00bc3ac0(void*, int); }\nstruct ZB { ZB(); virtual ~ZB() __asm__("fn_00bc3ad0"); int a, b; };\nstruct Zs : ZB { Zs(char* p, u32 n) __asm__("fn_00bc3aa0"); virtual ~Zs() {} };\nstruct Er { virtual void a(); virtual void b(); virtual void c(); virtual void d(); virtual int e(int, u32, char*, void*, int); };\nextern Er* G_e;\nextern int S_a[], S_b[];\n'
+  BB='if (n) { char b[512]; Zs z(b, 512); fn_00bc3ac0(fn_00bc3ab0(&z, S_a), n); if (G_e->e(3, 0x73e432b3, b, S_b, 555)) __asm__ volatile("tw 31,1,1"); }'
+  for f in ('static inline void ck(int n) { '+BB+' }\nextern "C" void fn_00096f24(u64 t) { ck(fn_010594c8()); tls_00bdd1b0_0.f_0->b(t); }\n','static inline void ck() { int n = fn_010594c8(); '+BB+' }\nextern "C" void fn_00096f24(u64 t) { ck(); tls_00bdd1b0_0.f_0->b(t); }\n','static inline void ck(int n) { '+BB+' }\nstatic inline void go(u64 t) { tls_00bdd1b0_0.f_0->b(t); }\nextern "C" void fn_00096f24(u64 t) { ck(fn_010594c8()); go(t); }\n','struct H { u64 p; };\nextern "C" void fn_00096f24(H t) { int n = fn_010594c8(); '+BB+' tls_00bdd1b0_0.f_0->b(t.p); }\n'):
+    D('00096f24',HD+f,'.fn_00096f24')
