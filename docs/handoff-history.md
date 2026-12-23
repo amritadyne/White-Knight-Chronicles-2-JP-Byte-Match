@@ -16,6 +16,25 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Warden (Havok from fnv_decomp, sixth batch, 2026-12-23): 3 more, three
+  families nearly.** Exact: 00e6b100 (hkpCachingShapePhantom
+  setPositionAndLinearCast), 00f59478, 00f5b34c (vehicle wheel output when the
+  ray hits nothing).
+  - **Struct copies:** GCC copies up to 64 bytes inline and calls memcpy above
+    that. A copy made of `ld`/`std` pairs is several 16-byte pieces aligned to 8;
+    16-byte aligned pieces are copied with `lvx`. A union member keeps a piece
+    whole where a plain struct is split into its fields.
+  - **Pooled allocation (fn_00c8e418, 26 unsolved users):** the result lives in
+    one variable: `T* r = l.head; if (r) { l.n--; l.head = r->next; } else
+    r = (T*)fn_00c8e418(this, row, cl); return r;`. The early-return form
+    extends the address again after the join.
+  Open: 00e03570 (hkpSimpleShapePhantom, same body as 00e6b100: 98% of the
+  instructions; the collidable's address must stay in the loop, 700 forms),
+  00df3ff4 (removeEntityListener, 79.5%: the second list's address needs no
+  extension and the new pointer is copied once more), 00f2b518, 00f2b768,
+  00f2b9e0 (hkpDisableEntityCollisionFilter D1, D2, D0: same inline, waits for
+  00df3ff4; our version moves three constants out of the loop).
+
 - **Warden (Havok from fnv_decomp, fifth batch, 2026-12-23): 5 of 8.**
   Exact: 00dab4c8, 00dabff8 (hkpBvTreeAgent static getClosestPoints and
   getPenetrations: `this`-less functions still take an unused first argument;

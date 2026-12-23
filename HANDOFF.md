@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**34,661 of 51,929 functions match** (20.69% of the code, 1,518 units
+**34,664 of 51,929 functions match** (20.69% of the code, 1,518 units
 complete), 2026-12-23. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -53,8 +53,7 @@ By size, the unmatched game functions are 620 of up to 64 bytes, 1,471 of
    A public decompilation with Havok 7.1 gives the logic of many: grep the history for "fnv_decomp".
 4. **Open-source libraries: compile the real source.** Squirrel 2.2.3
    (`src/game/squirrel/`, `include/squirrel/README.md`) matched all but one of
-   its functions within an afternoon. `tools/research/libmap.py` compiles a library
-   and finds each function's address through the calls of those already exact.
+   its functions. `tools/research/libmap.py` finds a library's functions by calls.
 
 Exhausted, don't repeat: single and paired compiler flags over all
 near-misses, `randperm.py` below 80%, plain statement reordering, and a full
