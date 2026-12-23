@@ -8,7 +8,7 @@ import struct
 from permute import _close, _top_split
 
 FORMS = ['addr_arrays', 'typed_vars', 'dead_args', 'common_temps', 'swap_adds', 'narrow_params', 'swap_compares',
-         'default_assigns', 'split_ifs', 'typed_globals', 'merge_branches', 'ternaries', 'long_returns', 'null_returns', 'guarded_fors', 'rotated_whiles', 'peeled_lists', 'typed_returns', 'list_nodes', 'equalities', 'truth_nots', 'local_shifts', 'aligned_locals', 'record_bases', 'virtual_args', 'sc_clobbers', 'post_increments', 'case_switches', 'member_pointers', 'narrow_results', 'command_writes', 'wide_sums', 'param_kinds', 'struct_params', 'struct_args', 'drop_args', 'volatile_counts', 'block_copies', 'fewer_pointer_args', 'typed_cells', 'row_copies', 'tight_locals', 'one_moves', 'unread_args', 'state_returns', 'walked_fields', 'skewed_records', 'shared_addresses', 'peeled_searches', 'stepped_records', 'record_params', 'products', 'swap_returns', 'word_params', 'shared_latches', 'one_class', 'range_tests', 'split_unions', 'zero_args', 'guard_reads', 'inplace_ifs', 'short_returns', 'param_tables', 'pointer_members',
+         'default_assigns', 'split_ifs', 'typed_globals', 'merge_branches', 'ternaries', 'long_returns', 'null_returns', 'guarded_fors', 'rotated_whiles', 'peeled_lists', 'typed_returns', 'list_nodes', 'equalities', 'truth_nots', 'local_shifts', 'aligned_locals', 'case_values', 'case_splits', 'case_results', 'case_orders', 'switch_guards', 'count_params', 'walk_indexes', 'enum_states', 'bool_reads', 'far_members', 'record_bases', 'virtual_args', 'sc_clobbers', 'post_increments', 'case_switches', 'member_pointers', 'narrow_results', 'command_writes', 'wide_sums', 'param_kinds', 'struct_params', 'struct_args', 'drop_args', 'volatile_counts', 'block_copies', 'fewer_pointer_args', 'typed_cells', 'row_copies', 'tight_locals', 'one_moves', 'unread_args', 'state_returns', 'walked_fields', 'skewed_records', 'shared_addresses', 'peeled_searches', 'stepped_records', 'record_params', 'products', 'swap_returns', 'word_params', 'shared_latches', 'one_class', 'range_tests', 'split_unions', 'zero_args', 'guard_reads', 'inplace_ifs', 'short_returns', 'param_tables', 'pointer_members',
          'far_moves', 'merged_arrays', 'pointer_records', 'char_globals', 'sorted_floats',
          'file_arrays', 'signed_members', 'direct_copies', 'const_members', 'all_orders', 'volatile_counts',
          'same_structs', 'member_types',
@@ -901,7 +901,10 @@ def _sc_clobbers(code, back):
 
 
 def sc_clobbers(code):
-    return list(dict.fromkeys(_sc_clobbers(code, True) + _sc_clobbers(code, False)))
+    out = list(dict.fromkeys(_sc_clobbers(code, True) + _sc_clobbers(code, False)))
+    if re.match(r'(?:u64|void\*) fn_', code):              # the error code returned as an int (fn_00ba6124)
+        out += [re.sub(r'(?m)^( +return )\((?:u64|void\*)\)', r'\1(int)', re.sub(r'^(?:u64|void\*) ', 'int ', c)) for c in out + [code]]
+    return out
 
 
 def post_increments(code):
@@ -979,6 +982,417 @@ def record_bases(decls, code):
         y = pat.sub(sub(whole), code)
         out.append((decls + sorted(recs), y))
     return out
+
+
+_FAR = r'(?:65536|131072|196608|262144|327680|393216|458752|524288|589824|655360|720896|786432|851968|917504|983040|1048576)'
+
+
+def far_members(decls, code, calls):
+    """[(decls, code)]: a member more than 32 KB into its object. The machine
+    adds the high half apart (`addis`); the source has one offset from the
+    object's pointer (fn_000fa968, fn_000f9d1c)."""
+    base = r'(?:\(int\)\((\w+)\)|\(char\*\)\(?(\w+)\)?|\(?(\w+)\)?)'
+    flat = rf'\(char\*\)\(+{base} \+ ({_FAR})\)+ \+ (-?\d+)(?=[,)])'
+    y = re.sub(flat, lambda m: f'(char*)({m.group(1) or m.group(2) or m.group(3)}) + {int(m.group(4)) + int(m.group(5))}', code)
+    y = re.sub(r'FIELD\((\w+\*?), \(char\*\)\((\w+)\) \+ (\d+), (-?\d+)\)',
+               lambda m: f'FIELD({m.group(1)}, {m.group(2)}, {int(m.group(3)) + int(m.group(4))})', y)
+    y = re.sub(rf'FIELD\((\w+\*?), \(?{base} \+ ({_FAR})\)?, (-?\d+)\)',
+               lambda m: f'FIELD({m.group(1)}, {m.group(2) or m.group(3) or m.group(4)}, {int(m.group(5)) + int(m.group(6))})', y)
+    y = re.sub(rf'\(int\)\((\w+)\) \+ ({_FAR})\b', r'(char*)(\1) + \2', y)
+    if y == code:
+        return []
+    head, _, body = y.partition('\n')
+    typed = re.sub(r'\b(?:long long|int|u32|u64|unsigned) (a0)(?=[,)])', r'char* \1', head)
+    out = [(decls, y)]
+    from lift import callee_name
+    more = dict(calls)
+    if typed != head:
+        out.insert(0, (decls, typed + '\n' + body))
+        z = body                                   # and a0 handed on as the pointer it is
+        for key, v in calls.items():
+            name = callee_name(key, v[2])
+            for m in list(re.finditer(rf'\b{name}\(', z))[::-1]:
+                end = _close(z, m.end() - 1)
+                args = _split_args(z[m.end():end - 1])
+                for n, x in enumerate(args):
+                    if re.fullmatch(r'(?:\(int\)|\(u32\))?\(?a0\)?', x) and n < len(v[1]):
+                        args[n] = '(void*)(a0)'
+                        t = list(more[key][1])
+                        t[n] = 'void*'
+                        more[key] = (more[key][0], t, *more[key][2:])
+                z = z[:m.end()] + ', '.join(args) + z[end - 1:]
+        if z != body:
+            out.insert(0, (decls, typed + '\n' + z))
+    # one struct inside it, written through its own pointer
+    subs = [int(x) for x in re.findall(r'FIELD\(\w+\*?, a0, (\d+)\)', y)]
+    whole = [int(x) for x in re.findall(r'\(char\*\)\(a0\) \+ (\d+)', y)]
+    for d, c in list(out):
+        for at in list(dict.fromkeys(whole + ([min(x for x in subs if x > 32767)] if any(x > 32767 for x in subs) else []))):
+            near = [x for x in subs if at <= x < at + 256]
+            if len(near) < 2:
+                continue
+            h, _, b = c.partition('\n')
+            b = re.sub(r'FIELD\((\w+\*?), a0, (\d+)\)', lambda m: f'FIELD({m.group(1)}, x0, {int(m.group(2)) - at})' if at <= int(m.group(2)) < at + 256 else m.group(0), b)
+            b = b.replace(f'(char*)(a0) + {at}', 'x0')
+            z = h + f'\n    char* x0 = (char*)(a0) + {at};\n' + b
+            out.append((d, z))
+            v = re.sub(r'(?m)^    return \(void\*\)\(+x0\)+;\n', '', re.sub(r'\bvoid\* (?=fn_)', 'void ', z, count=1))
+            if v != z:
+                out.append((d, v))
+    return [(d, c, more if '(void*)(a0)' in c else calls) for d, c in out[:14]]
+
+
+def bool_reads(decls, code):
+    """[(decls, code)]: bytes the code tests (and sets to 0 or 1 at most)
+    declared bool: members, FIELD(u8, ..) and ((u8*)p)[n]. A u8 may alias
+    anything, so its load waits for the stores before it; a bool's does not
+    (fn_0050aafc)."""
+    test = r' (?:==|!=) (?:\(int\)\()?[01]\b'
+    cells = {}
+    for m in re.finditer(r'(?:->|\bl\.)(f_[0-9a-f]+)\b', code):
+        cells.setdefault(('m', m.group(1)), []).append(m)
+    for m in re.finditer(r'FIELD\(u8, [^;{}]*?, (-?\d+)\)|\(\(u8\*\)\((?:[^()]|\([^()]*\))*\)\)\[\d+\]', code):
+        cells.setdefault(('c', m.group(0)), []).append(m)
+    good = []
+    for (k, n), ms in cells.items():
+        if k == 'm' and not any(re.search(rf'\bu8 {n};', d) for d in decls):
+            continue
+        reads = 0
+        for m in ms:
+            tail = code[m.end():m.end() + 24]
+            if re.match(r'\)* = \(u8\)\([01]\);', tail):
+                continue
+            if not re.match(rf'\)*{test}|\)* (?:&&|\|\|)|\)+ \{{', tail):
+                break
+            reads += 1
+        else:
+            if reads:
+                good.append((k, n))
+    if not good:
+        return []
+    out = []
+    for fs in [good] + ([[g] for g in good][:6] if len(good) > 1 else []):
+        d, c = list(decls), code
+        for k, n in fs:
+            if k == 'm':
+                d = [re.sub(rf'\bu8 {n};', f'bool {n};', x) for x in d]
+            else:
+                c = c.replace(n, n.replace('FIELD(u8,', 'FIELD(bool,', 1).replace('((u8*)', '((bool*)', 1))
+        out.append((d, c))
+    return out
+
+
+def enum_states(decls, code, calls, address):
+    """[(decls, code)]: a word only ever set to constants declared an enum,
+    which aliases no int: the loads around the store move past it
+    (fn_00926b6c: m->state = ..)."""
+    kind = f'state_{address:08x}'
+    cells = {}
+    for m in re.finditer(r'(?m)^ +((?:[^\n;=]*->|l\.)(f_[0-9a-f]+)|FIELD\((?:u32|int), [^\n]*?, (-?\d+)\)) = \((?:u32|int)\)\((-?\d+)\);$', code):
+        cells.setdefault(('m', m.group(2)) if m.group(2) else ('c', m.group(1)), []).append(m)
+    good = []
+    for (k, n), ms in cells.items():
+        if k == 'm':
+            if not any(re.search(rf'\b(?:u32|int) {n};', d) for d in decls):
+                continue
+            stores = re.findall(rf'(?:->|\bl\.){n} = ([^;\n]+);', code)
+            if any(not re.fullmatch(r'\((?:u32|int)\)\(-?\d+\)', x) for x in stores):
+                continue
+        good.append((k, n))
+    out = []
+    for fs in ([good] if good else []) + ([[g] for g in good][:6] if len(good) > 1 else []):
+        d, c = [f'enum {kind} {{ {kind}_0, {kind}_n = 0x7fffffff }};'] + list(decls), code
+        for k, n in fs:
+            if k == 'm':
+                d = [re.sub(rf'\b(?:u32|int) {n};', f'{kind} {n};', x) for x in d]
+                c = re.sub(rf'((?:->|\bl\.){n} = )\((?:u32|int)\)', rf'\1({kind})', c)
+                c = re.sub(rf'\(&\(([\w.>&()-]+)->{n}\)\)', r'(&(\1->' + n + '))', c)
+            else:
+                e = re.sub(r'^FIELD\((?:u32|int),', f'FIELD({kind},', n)
+                c = re.sub(re.escape(n) + r' = \((?:u32|int)\)', lambda _: f'{e} = ({kind})', c)
+        out.append((d, c))
+    return out
+
+
+def walk_indexes(decls, code):
+    """[(decls, code)]: `p = X; for (i = 0; ..; i++) { .. FIELD(T, p, o) ..;
+    p += K; }`, the pointer GCC makes of an index, as X[i].f: X read in
+    place, or kept in a typed local, or the element in one (fn_0028121c,
+    fn_00587a88)."""
+    fa = re.search(r'\bfn_([0-9a-f]{8})\(', code.split('\n', 1)[0])
+    lines = code.split('\n')
+    out = []
+    for h in range(1, len(lines) - 1):
+        m = re.fullmatch(r'( +)for \((v\d+) = 0; .*; \2\+\+\) \{', lines[h])
+        if not m or not fa:
+            continue
+        pad, ix = m.groups()
+        e = next((k for k in range(h + 1, len(lines)) if lines[k] == pad + '}'), None)
+        if e is None:
+            continue
+        steps, k = {}, e - 1
+        while k > h and (q := re.fullmatch(rf'{pad}    (v\d+) = \((?:void\*|u32|int|char\*)\)\(\(char\*\)(v\d+) \+ (\d+)\);', lines[k])):
+            steps[q.group(1)] = (q.group(2), int(q.group(3)))
+            k -= 1
+        last = k + 1
+        init, g = {}, h
+        while g > 0 and (q := re.fullmatch(rf'{pad}(v\d+) = \((?:void\*|u32|int|char\*)\)\((.*)\);', lines[g - 1])):
+            init[q.group(1)] = q.group(2)
+            g -= 1
+        walks = [v for v, (w, n) in steps.items() if v in init and init.get(w) == init[v] and steps.get(w, (0, 0))[1] == n]
+        if not walks:
+            continue
+        for whole in ([walks] + ([[w] for w in walks] if len({init[v] for v in walks}) > 1 else [])):
+            if any(steps[v][0] not in whole for v in whole):
+                continue
+            body, d2, ok = '\n'.join(lines[h + 1:last]), list(decls), True
+            rest = '\n'.join(lines[last:e] + lines[e + 1:])
+            if any(re.search(rf'\b{v}\b', '\n'.join(y for y in rest.split('\n') if not any(re.match(rf'{pad}    {w} = ', y) for w in whole))) for v in whole):
+                continue
+            made = {}
+            for v in whole:
+                size, x = steps[v][1], init[v]
+                if q := re.fullmatch(r'\(char\*\)\(&(.*)->f_([0-9a-f]+)\) \+ -(\d+)', x):
+                    if int(q.group(2), 16) == int(q.group(3)):
+                        x = q.group(1)
+                mem = {}
+                for q in re.finditer(rf'FIELD\(([\w ]+\*?), (?:\(char\*\))?{v}, (\d+)\)', body):
+                    if mem.setdefault(int(q.group(2)), q.group(1)) != q.group(1):
+                        ok = False
+                if any(t not in _REC_SIZE or o + _REC_SIZE[t] > size for o, t in mem.items()):
+                    ok = False
+                if not ok:
+                    break
+                if list(mem) == [0] and _REC_SIZE[mem[0]] == size and not re.search(rf'\b{v}\b', re.sub(rf'FIELD\([\w ]+\*?, {v}, 0\)', '', body)):
+                    made[v] = (mem[0], x, None)
+                    continue
+                pos, f = 0, []
+                for o in sorted(mem):
+                    if o < pos:
+                        ok = False
+                        break
+                    f += ([f'char p{pos}[{o - pos}];'] if o > pos else []) + [f'{mem[o]} f_{o:x};']
+                    pos = o + _REC_SIZE[mem[o]]
+                f += [f'char p{pos}[{size - pos}];'] if pos < size else []
+                tag = f'wrec_{fa.group(1)}_{v}'
+                d2.insert(0, f'struct {tag} {{ {" ".join(f)} }};')
+                made[v] = (tag, x, mem)
+            if not ok or not made:
+                continue
+            for way in ('place', 'base', 'element'):
+                b, pre, top = body, [], []
+                for v, (t, x, mem) in made.items():
+                    if way == 'place':
+                        cell = f'(({t}*)({x}))[{ix}]'
+                    elif way == 'base':
+                        pre.append(f'{pad}{t}* b{v} = ({t}*)({x});')
+                        cell = f'b{v}[{ix}]'
+                    else:
+                        if not re.search(rf'\b{v}\b', body):
+                            continue
+                        top.append(f'{pad}    {t}* e{v} = &(({t}*)({x}))[{ix}];')
+                        cell = f'(*e{v})'
+                    b = re.sub(rf'FIELD\(([\w ]+\*?), (?:\(char\*\))?{v}, (\d+)\)',
+                               lambda q: cell + (f'.f_{int(q.group(2)):x}' if mem is not None else ''), b)
+                    b = re.sub(rf'\b{v}\b', lambda _: f'(&{cell})', b)
+                keep = [y for y in lines[g:h] if not any(re.match(rf'{pad}{v} = ', y) for v in made)]
+                tail = [y for y in lines[last:e] if not any(re.match(rf'{pad}    {v} = ', y) for v in made)]
+                y = '\n'.join(lines[:g] + keep + pre + [lines[h]] + top + [b] + tail + lines[e:])
+                y = '\n'.join(q for q in y.split('\n') if not any(re.fullmatch(rf' +[\w*]+ {v};', q) and not re.search(rf'\b{v}\b', y.replace(q, '')) for v in made))
+                out.append((d2, y))
+    return out[:18]
+
+
+def count_params(decls, code):
+    """[code]: a `void*` parameter that is only counted with, compared or
+    returned (`(char*)a2 + -1`) declared int, the result as well; and one
+    used only as `a2 + K` moved on at the top, a2 += K (fn_0028121c)."""
+    head, _, body = code.partition('\n')
+    if any(re.search(r'\(\*\)', x) for x in (head,)):
+        return []
+    names = [v for v in re.findall(r'\bvoid\* (a\d+)(?=[,)])', head)
+             if not re.search(rf'FIELD\([\w ]+\*?, (?:\(char\*\)\(?)?{v}\b|\b{v}->|\*\)\(?{v}\)?\)(?:->|\[)', body)]
+    ret = re.match(r'void\* (?=fn_)', head) is not None
+    texts = []
+
+    def ints(h, b, ty):
+        for v in names:
+            h = re.sub(rf'\bvoid\* {v}\b', f'{ty} {v}', h)
+            b = re.sub(rf'\(char\*\){v}\b', v, b)
+            b = re.sub(rf'\(void\*\)\({v} ([+-])', rf'({ty})({v} \1', b)
+        return h, b
+    kinds = [(t, r) for t in ('int', 'u32') for r in ((None, 'int', 'u32') if ret else (None,))]
+    if not names:
+        kinds = [k for k in kinds if k[1] and k[0] == 'int']
+    for ty, r in kinds:
+        h, b = ints(head, body, ty) if names else (head, body)
+        if r:
+            h = re.sub(r'^void\* ', r + ' ', h)
+            b = re.sub(r'(?m)^( +return )\((?:void\*|int|u32)\)', rf'\1({r})', b)
+            b = re.sub(rf'(?m)^( +return \({r}\)\()\(char\*\)', r'\1(int)', b)
+        texts.append((h, b))
+    out = []
+    for h, b in texts + [(head, body)]:
+        if (h, b) != (head, body):
+            out.append(h + '\n' + b)
+        for v, ty in re.findall(r'\b(?:int|u32|void\*) (a\d+)(?=[,)])', h) and [(v, t) for t, v in re.findall(r'\b(int|u32) (a\d+)(?=[,)])', h)]:
+            uses = re.findall(rf'\b{v}\b\)?(?: \+ (-?\d+))?', b)
+            if len(uses) < 2 or len(set(uses)) != 1 or not uses[0]:
+                continue
+            c = re.sub(rf'\((?:int|u32)\)\({v}\) \+ {re.escape(uses[0])}\b|\b{v} \+ {re.escape(uses[0])}\b', v, b)
+            if len(re.findall(rf'\b{v}\b', c)) == len(uses) and f'{v} + {uses[0]}' not in c:
+                out.append(h + '\n' + f'    {v} += {uses[0]};\n' + c)
+    return out[:24]
+
+
+def switch_guards(decls, code):
+    """[code]: `if ((u32)(X) > N) return; switch (X)`, the bounds check of a
+    switch whose default only returns, left to GCC (fn_00212c04); its cases'
+    `return;` as a break as well."""
+    out = []
+    for m in re.finditer(r'^( +)if \(\(u32\)\((.*)\) > \(u32\)\(\d+\)\) \{\n +return;\n\1\}\n(\1switch \()', code, re.M):
+        out.append(code[:m.start()] + code[m.start(3):])
+    for m in re.finditer(r'^( *)(?:\} else )?if \(\(u32\)\((.*)\) <= \(u32\)\(\d+\)\) \{\n( +switch \((?s:.*?)^\1    \}\n)\1\}\n', code, re.M):
+        out.append(code[:m.start()] + re.sub(r'(?m)^    ', '', m.group(3)) + code[m.end():])
+    for c in [code] + out[:2]:
+        d = re.sub(r'\n +return;(\n +break;)', r'\1', c)
+        if d != c:
+            out.append(d)
+            out.append(re.sub(r'\n +default:\n +break;(?=\n +\}\n\}$)', '', d))
+    return [c for c in dict.fromkeys(out) if c != code][:8]
+
+
+def case_orders(decls, code):
+    """[code]: a switch's cases in another order. The lift has them as laid
+    out; GCC puts a body it falls into from the jump table first, often the
+    source's last one (fn_0049d530), or lays out short ones backwards."""
+    out = []
+    for m in re.finditer(r'^( *)switch \(.*\) \{\n((?s:.*?))^\1\}\n', code, re.M):
+        pad, body = m.group(1), m.group(2)
+        groups, head = [], True
+        for l in body.split('\n')[:-1]:
+            is_head = re.match(rf'{pad}(case -?\w+|default):', l) is not None
+            if is_head and not head or not groups:
+                groups.append([])
+            groups[-1].append(l)
+            head = is_head
+        if not 2 <= len(groups) <= 24 or any(not re.fullmatch(r' +(break|return\b.*|goto .*);', g[-1]) for g in groups):
+            continue
+        last = [g for g in groups if g[0].strip() == 'default:']
+        rest = [g for g in groups if g not in last]
+
+        def key(g):
+            q = re.match(r' +case (-?\w+):', g[0])
+            return int(q.group(1), 0) if q else 1 << 40
+        # GCC lays the bodies out in the jump table's order, but for the one
+        # it falls into, which depends on the source's: that one at every place.
+        orders = []
+        if groups[0] in last:                          # the default is the one
+            orders += [last + rest, last + sorted(rest, key=key)]
+            others, first = sorted(rest, key=key), None
+        else:
+            others, first = sorted(rest[1:], key=key), rest[0]
+            for k in [len(others), len(others) - 1, len(others) - 2, 0] + list(range(1, len(others) - 2)):
+                if 0 <= k <= len(others):
+                    orders.append(others[:k] + [first] + others[k:] + last)
+            orders += [others + last + [first], last + others + [first], last + others[:-1] + [first] + others[-1:]]
+        orders += [last + sorted(rest, key=key), sorted(rest, key=key)[::-1] + last, rest[::-1] + last]
+        for o in orders:
+            out.append(code[:m.start(2)] + '\n'.join(l for g in o for l in g) + '\n' + code[m.end(2):])
+    return [c for c in dict.fromkeys(out) if c != code][:24]
+
+
+def case_results(decls, code):
+    """[code]: a function that is a switch returning a value from every case,
+    with one result variable instead, set to the default's value before the
+    switch, each case ending in break (fn_00826bd0); a switch of a u8's sum
+    also cast to u8."""
+    out = []
+    casts = [code]
+    for m in re.finditer(r'(?m)^ *switch \(\((\w+->f_\w+|FIELD\(u8, \w+, \d+\)) \+ (-?\d+)\)\) \{', code):
+        casts.append(code[:m.start()] + m.group(0).replace('switch ((', 'switch ((u8)(') + code[m.end():])
+    out += casts[1:]
+    for c in casts:
+        m = re.search(r'(?m)^( *)switch \(.*\) \{\n((?s:.*?))^\1\}\n', c)
+        head = re.match(r'(int|u32|float|void\*|u8|u16|bool) fn_\w+\(.*\) \{\n', c)
+        if not m or not head:
+            continue
+        rt, body = head.group(1), m.group(2)
+        dflt = re.search(r'(?m)^ +default:\n +(?:return \([\w*]+\)|(v\d+) = \([\w*]+\))\((.*)\);\n(?: +break;\n)?', body)
+        tail = re.search(r'^    return \([\w*]+\)\((.*)\);\n\}', c[m.end():], re.M)
+        var = dflt.group(1) if dflt and dflt.group(1) else None
+        first = dflt.group(2) if dflt else tail.group(1) if tail else None
+        if first is None or not re.fullmatch(r'-?[\w.]+|\(-?[\w.]+\)|&?\(?g_\w+\)?', first) or re.match(r'v\d', first):
+            continue
+        if dflt:
+            body = body.replace(dflt.group(0), '')
+        body = re.sub(r'(?m)^( +)return \([\w*]+\)\((.*)\);\n', lambda q: f'{q.group(1)}res = ({rt})({q.group(2)});\n', body)
+        if var:
+            body = re.sub(rf'(?m)^( +){var} = ', r'\1res = ', body)
+        rest = c[m.end():]
+        rest = re.sub(r'(?m)^( *return \([\w*]+\))\(' + (var or re.escape(first)) + r'\);', r'\1(res);', rest)
+        if not re.search(r'return .*\bres\b', rest):
+            continue
+        pre = c[head.end():m.start()]
+        out.append(c[:head.end()] + f'    {rt} res = ({rt})({first});\n' + pre + c[m.start():m.start(2)] + body + c[m.end(2):m.end()] + rest)
+        out.append(c[:head.end()] + f'    {rt} res;\n' + pre + f'{m.group(1)}res = ({rt})({first});\n' + c[m.start():m.start(2)] + body + c[m.end(2):m.end()] + rest)
+    return [c for c in dict.fromkeys(out) if c != code][:8]
+
+
+def case_splits(decls, code):
+    """[code]: case labels that share a body given one each, in the order of
+    their values: GCC joins equal bodies, and lays them out by the first
+    (fn_00039ba4). All of them, then each group alone."""
+    out = []
+    for m in re.finditer(r'^( *)switch \(.*\) \{\n((?s:.*?))^\1\}\n', code, re.M):
+        pad, body = m.group(1), m.group(2)
+        groups, head = [], True
+        for l in body.split('\n')[:-1]:
+            is_head = re.match(rf'{pad}(case -?\w+|default):', l) is not None
+            if is_head and not head or not groups:
+                groups.append([[], []])
+            groups[-1][0 if is_head else 1].append(l)
+            head = is_head
+        if any(len(b) > 8 or not b or not re.fullmatch(r' +(break|return\b.*|goto .*);', b[-1]) for _, b in groups):
+            continue
+        many = [i for i, (h, _) in enumerate(groups) if len(h) > 1]
+        if not many or sum(len(h) for h, _ in groups) > 40:
+            continue
+        for which in [many] + ([[i] for i in many[:4]] if len(many) > 1 else []):
+            new = []
+            for i, (h, b) in enumerate(groups):
+                new += [([x], b) for x in h] if i in which else [(h, b)]
+
+            def key(g):
+                q = re.match(r' +case (-?\w+):', g[0][0])
+                return int(q.group(1), 0) if q else 1 << 40
+            new.sort(key=key)
+            out.append(code[:m.start(2)] + '\n'.join(l for h, b in new for l in h + b) + '\n' + code[m.end(2):])
+    return out[:10]
+
+
+def case_values(decls, code):
+    """[code]: `switch ((x + K))`, the bias GCC takes off the lowest case,
+    as switch (x) with the source's values; of a u8 or u16, whose sum wraps
+    (fn_00b7748c: x + 127 is x - 0x81), the parameter typed so as well."""
+    out = []
+    for m in re.finditer(r'^( *)switch \(\((.*) \+ (-?\d+)\)\) \{\n((?s:.*?))^\1\}\n', code, re.M):
+        pad, x, k, body = m.group(1), m.group(2), int(m.group(3)), m.group(4)
+        for mask, ty in ((None, None), (0xFF, 'u8'), (0xFFFF, 'u16')):
+            if mask is None and k > 0 and not re.search(r'case -', body):
+                pass
+            val = lambda q: f'{q.group(1)}case {(int(q.group(2), 0) - k) & mask if mask else int(q.group(2), 0) - k}:'
+            b = re.sub(rf'(?m)^({pad})case (-?\w+):', val, body)
+            c = code[:m.start()] + f'{pad}switch ({x}) {{\n' + b + f'{pad}}}\n' + code[m.end():]
+            out.append(c)
+            if ty:
+                out.append(c.replace(f'switch ({x}) {{', f'switch (({ty})({x})) {{', 1))
+                if re.fullmatch(r'a\d+', x):
+                    out.append(re.sub(rf'\b(?:int|u32|void\*) {x}\b', f'{ty} {x}', c, count=1))
+    for m in re.finditer(r'(?m)^( *)switch \((\(a\d+\)|a\d+)\) \{', code):
+        for ty in ('u8', 'u16'):                       # an int narrowed for the switch (fn_003e335c)
+            out.append(code[:m.start()] + f'{m.group(1)}switch (({ty}){m.group(2)}) {{' + code[m.end():])
+    return [c for c in dict.fromkeys(out) if c != code][:12]
 
 
 def aligned_locals(code):
@@ -1254,6 +1668,18 @@ def relifts(address, W, first):
             L_.FLOAT_RESULT = False
         if r and r[1] != first[1]:
             out.append(('float_result', r))
+    # a counted search with its first test back inside the loop
+    flat = L_.unpeeled(words)
+    if flat is not None:
+        for ws in (flat, L_.relayout(flat)):
+            try:
+                r = ws and lift(address, ws, base)
+            except Exception:
+                r = None
+            if r:
+                if r[1] != first[1]:
+                    out.append(('unpeeled', r))
+                break
     # a parameter shifted as a 64-bit value is a u8 or u16: only those can't
     # overflow 32 bits (fn_005e8bf0, rldicr r4,r4,2,61)
     wide = set(re.findall(r'\(unsigned long long\)\((a\d)\) <<', first[1]))
