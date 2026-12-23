@@ -1,5 +1,5 @@
 import struct,os; from common import *; from purity import purity
-F=load_functions(); M={int(l[:8],16) for l in open('/home/user/land/build/check_base25.log') if ' MATCH' in l}; o=Original()
+F=load_functions(); M={int(l[:8],16) for l in open('/home/user/land/build/check_base26.log') if ' MATCH' in l}; o=Original()
 def calls(a):
     w=struct.unpack('>%dI'%(F[a]//4),o.read(a,F[a]//4*4)); T=[]
     for i,x in enumerate(w):

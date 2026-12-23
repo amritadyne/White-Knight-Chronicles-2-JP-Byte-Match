@@ -9,7 +9,7 @@ def one(a):
     f=f'build/try/sw/{addr}_{i}.cpp'; open(f,'w').write(EX+src)
     t=subprocess.run(['python3','tools/try.py',f,'-d']+FLAGS,capture_output=True,text=True); o=t.stdout+t.stderr
     if 'MATCH' in o: return (0,lab,f,'MATCH')
-    L=[];Rr=[]
+    L=[];Rr=[];NL=[0,0]
     for l in o.splitlines():
         if ' | ' not in l: continue
         x,y=l[2:].split(' | ',1)
@@ -19,15 +19,19 @@ def one(a):
         x,y=[re.sub(r'(addi r\d+,r\d+),(-281\d\d|0)$',r'\1,TL',v) for v in (x,y)]
         no=('nop','ld r2,40(r1)')
         x=re.sub(r'\(r2\).*','(r2)',re.sub(r'-?\w+\(r2\)','X(r2)',x)); y=re.sub(r'-?\w+\(r2\)','X(r2)',y)
+        x,y=[re.sub(r'^addis (r\d+),r13,0$',r'lwz \1,X(r2)',re.sub(r'^addi (r\d+),(r\d+),TL$',r'add \1,\2,r13',v)) for v in (x,y)]
+        if x=='nop': NL[0]+=1
+        if y=='nop': NL[1]+=1
         if x and x not in no: L.append(x)
         if y and y not in no: Rr.append(y)
     if not L: return (999,lab,f,o[:200])
     m=difflib.SequenceMatcher(None,L,Rr,False); same=sum(b.size for b in m.get_matching_blocks())
-    return (len(L)+len(Rr)-2*same,lab,f,len(L))
+    sc=len(L)+len(Rr)-2*same
+    return (sc or 0.5+abs(NL[0]-NL[1])/10,lab,f,f'nops {NL}')
 def sweep(addr,items,top=6):
     with ThreadPoolExecutor(4) as p: r=sorted(p.map(one,[(addr,i,l,s) for i,(l,s) in enumerate(items)]),key=lambda x:x[0])
     for x in r[:top]: print(x)
-    if r[0][0]==0:
+    if r[0][3]=='MATCH':
         s=open(r[0][2]).read(); print('MATCH',r[0][1])
     return r
 
@@ -39,6 +43,7 @@ def show(addr,f,n=24):
         for k,s in enumerate(l[2:].split(' | ',1)):
             s=s.strip()[9:]
             s=re.sub(r'\s*(#|<).*','',s); s=re.sub(r'\b(b\w*[+-]?( cr\d,)?|bl) .*',r'\1',s); s=re.sub(r'-?\w+\(r2\)','X(r2)',s); s=re.sub(r'(addi r\d+,r\d+),(-281\d\d|0)$',r'\1,TL',s)
+            s=re.sub(r'^addis (r\d+),r13,0$',r'lwz \1,X(r2)',re.sub(r'^addi (r\d+),(r\d+),TL$',r'add \1,\2,r13',s))
             if s and s not in ('nop','ld r2,40(r1)'): A[k].append(s)
     d=[x for x in difflib.unified_diff(A[0],A[1],lineterm='',n=1) if x[:3] not in ('---','+++')]
     print('\n'.join(d[:n]))
