@@ -16,6 +16,30 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern (Havok and the allocator, 2026-12-23): locks.** 29 functions call
+  0105af08 and 01057a88 inline: a recursive lock (`include/wkc2_lock.h`:
+  `Lock` with the thread id of fn_00bc3af0, Havok's `HkLock` with
+  fn_00cb70b0, `Guard<T>`, `Section<L, &list>` with constructor and
+  destructor). What decided them:
+  - **Havok needs `-O3 -fno-strict-aliasing -fno-exceptions`**: 00cba1e8 and
+    00cba620 only differed by a nop at a branch target; the other 25 match at
+    -O2 and -O3 alike, so older -O2 flags for Havok files are not evidence.
+  - `enter` is `if (owner != id) {...} else depth++;` (the other two orders
+    fail in 00cb9e28 and 00e87ed8).
+  - Thread memory: `extern __thread` (initial-exec) keeps `addis rX,r13` in a
+    saved register across a loop (00cac4c0) or picks r0 over r11 (00c9194c);
+    a variable of the same file is `tls_model("local-exec")` (00c91ca4).
+  - hkReferencedObject: addReference 00c91ca4, removeReference 00c922e8 (tests
+    `refs == 1` first), arrays 00c920b8 / 00c91e38; `operator new` sets the
+    size, the constructor `refs(1)` (00c91aa8, 00c925c4).
+  - The fixed-size free list: put `if (n < lim) push else fn_00c8e590` and get
+    as methods of the thread memory, chunk index 4 (00cba350, 00cba020).
+  - Allocator with a system switch at +2588: an **enum**, not an int, so its
+    load may pass the depth store (00bdb840). Left: 00bdbf5c, 00bdb614,
+    00bdbd38 (register order), 00bdc110/00bdc34c (one `addi` base), 00c924ac.
+  - From the destructors: `delete` with a size is fn_010566a4(p, n); loading
+    the address of a global first (`T* z = G;`) changes the TOC order
+    (003779e8); an `s64` loop counter with `u32 h = i` (0056b710).
 - **Fern (game code, 2026-12-23): the inlined vector maths libraries.**
   1,414 unmatched functions up to 2,500 bytes do vector arithmetic. Nearly all
   of it is a few library functions, inlined: written out operation by

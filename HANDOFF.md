@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**34,229 of 51,929 functions match** (19.71% of the code, 1,430 units
+**34,259 of 51,929 functions match** (19.79% of the code, 1,431 units
 complete), 2026-12-23. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -119,14 +119,13 @@ Grep the history for an address before you start on it.
   wide numpunct init 1032698, money code 104b6ac/104e458, 1054970.
   Close: moneypunct init 104a720 (98.5%, two saves swapped), its wide
   _Getcat 1033270 (93%), collate do_compare 1031774/104f17c (84%).
-- `beam.py` on unmatched functions over 128 bytes stopped at 0xdea1a8 (+22):
-  run it from there up.
+- `beam.py` over 128 bytes stopped at 0xdea1a8 (+22): run it from there up.
 - **Unsolved templates are in `docs/research/hk_leads/`** (37 files; the first
   lines name the addresses, most have copies). Copy one to `build/try/hk/`
   and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
-- hkMemoryResource: removeExternalLink 0xd13108 (98.7%), setName 0xd13244
-  (95%), findContainerByName 0xd12e70 (30%).
-- Only nops at branch targets differ: try `-O3` or `-falign-labels=8`.
+- hkMemoryResource: 0xd13108 (98.7%), 0xd13244 (95%), 0xd12e70 (30%).
+- **Havok is built at `-O3 -fno-strict-aliasing -fno-exceptions`** (nops at
+  branch targets, invisible in small functions). Locks: `include/wkc2_lock.h`.
 
 ## Pitfalls
 

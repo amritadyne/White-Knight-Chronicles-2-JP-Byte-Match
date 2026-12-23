@@ -2955,3 +2955,6 @@ src/game/hkt_e_dm.cpp -O2 -fno-strict-aliasing -fno-exceptions
 src/game/hkt_f_sys.cpp -O2 -fno-strict-aliasing -fno-exceptions
 # Havok reflection files (tools/hkrefl.py).
 src/hkrefl/*.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
+
+# Havok is built at -O3: its branch targets carry alignment nops.
+src/game/hklock_*.cpp -O3 -fno-strict-aliasing -fno-exceptions
