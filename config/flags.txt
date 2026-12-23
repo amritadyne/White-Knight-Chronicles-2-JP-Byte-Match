@@ -36,6 +36,10 @@ src/game/hkpSpringDamperConstraintMotor_clone.cpp -O3 -fno-strict-aliasing -fno-
 src/game/hkpVelocityConstraintMotor_clone.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkpConvexListShape_size.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkpShapeCollectionAgent_filter.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkpPhantom_dtor.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkpGroupCollisionFilter_collidables.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkpGroupCollisionFilter_worldRay.cpp -O3 -fno-strict-aliasing -fno-exceptions
+src/game/hkpGroupCollisionFilter_shapes.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkBufferedStreamReader_refill.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkBufferedStreamWriter_seek.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/hkpBvAgent_closest.cpp -O3 -fno-strict-aliasing -fno-exceptions

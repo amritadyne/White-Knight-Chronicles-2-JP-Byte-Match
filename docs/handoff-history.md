@@ -16,6 +16,19 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Warden (Havok from fnv_decomp, fourth batch, 2026-12-23): 5 of 9.**
+  Exact: 00e027e8, 00e02b98 (hkpPhantom destructor, first draft), 00f2c3d0,
+  00f2c76c, 00f2cefc (hkpGroupCollisionFilter::isCollisionEnabled: one inline
+  function of two filter infos, `f |= ((a & bit) ? groups[i] : 0);` per bit).
+  - **The order of long `or` chains and their registers depends on how many
+    declarations come before the function** (GCC numbers them): an exact
+    source can score 90%. When only commutative operands and registers differ,
+    put `extern int padN;` lines in front and sweep N; 500 compile in 5 s.
+  Open: 00f2cb08 (99.2%: two swapped `or` operands; pads 0-560 and 8 type
+  combinations tried), 00f2d330 (77.7%, same body, root body found by a loop),
+  00e04148 and 00e6bb40 (hkpSimpleShapePhantom and hkpCachingShapePhantom
+  ::clone, 57.9%: the listeners are copied by a helper that keeps its own copy
+  of the source pointer but not of the new object; 40 forms tried).
 - **Warden (Havok from fnv_decomp, third batch, 2026-12-23): 21 of 24.**
   Exact: 00d8c94c, 00de7474, 00d8c6e0, 00de7208, 00d8c584, 00de6e7c
   (hkpConvexTransformShape and hkpTransformShape: castRay,
