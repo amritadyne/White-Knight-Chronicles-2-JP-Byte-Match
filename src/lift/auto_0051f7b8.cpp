@@ -213,7 +213,7 @@ struct unk_00522578_a2_0 {
 struct unk_00522578_a2 {
     unk_00522578_a2_0* f_0;
 };
-int fn_00522578(int a0, int a1, unk_00522578_a2* a2) {
+int fn_00522578(int a0, int a1, unk_00522578_a2* a2, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int t0;
     unk_00522578_l l;
     unk_00522578_a2_0* v0;
@@ -240,7 +240,7 @@ int fn_00522578(int a0, int a1, unk_00522578_a2* a2) {
 struct unk_00522774_a2 {
     u32 f_0;
 };
-int fn_00522774(int a0, int a1, unk_00522774_a2* a2) {
+int fn_00522774(int a0, int a1, unk_00522774_a2* a2, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int t0;
     u32 v0;
     int v1;
@@ -258,7 +258,7 @@ int fn_00522774(int a0, int a1, unk_00522774_a2* a2) {
 struct unk_00522804_a2 {
     u32 f_0;
 };
-int fn_00522804(int a0, int a1, unk_00522804_a2* a2) {
+int fn_00522804(int a0, int a1, unk_00522804_a2* a2, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int t0;
     u32 v0;
     int v1;
@@ -276,7 +276,7 @@ int fn_00522804(int a0, int a1, unk_00522804_a2* a2) {
 struct unk_00522e88_a2 {
     u32 f_0;
 };
-int fn_00522e88(int a0, int a1, unk_00522e88_a2* a2) {
+int fn_00522e88(int a0, int a1, unk_00522e88_a2* a2, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int t0;
     u32 v0;
     int v1;

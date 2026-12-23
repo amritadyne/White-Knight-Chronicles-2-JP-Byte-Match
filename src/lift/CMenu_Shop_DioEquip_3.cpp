@@ -67,16 +67,16 @@ struct unk_0084e060_a0 {
     char pad_360[64];
     u32 f_3a0;
 };
-void fn_0084e060(unk_0084e060_a0* a0) {
+void fn_0084e060(unk_0084e060_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     void* t0;
     int v0;
-    u32 v14;
-    u32 v15;
+    u32 v26;
+    u32 v27;
     for (v0 = 0; v0 < 2; v0++) {
-        v14 = (u32)(a0->f_358);
-        v15 = (u32)(a0->f_35c);
-        t0 = fn_00bc8c70((u32)(v15), (int)(188), (u32)(a0->f_3a0));
-        fn_00bc8110_2((u32)(v15), (void*)(v14), (void*)((char*)t0 + (int)(v0) * 1), (int)(1), (u32)(((u32)(__builtin_abs((int)((u32)((int)(short)(a0->f_ca)) ^ (u32)((int)(v0) * 1))) + -1) >> 31)));
+        v26 = (u32)(a0->f_358);
+        v27 = (u32)(a0->f_35c);
+        t0 = fn_00bc8c70((u32)(v27), (int)(188), (u32)(a0->f_3a0));
+        fn_00bc8110_2((u32)(v27), (void*)(v26), (void*)((char*)t0 + (int)(v0) * 1), (int)(1), (u32)(((u32)(__builtin_abs((int)((u32)((int)(short)(a0->f_ca)) ^ (u32)((int)(v0) * 1))) + -1) >> 31)));
     }
 }
 

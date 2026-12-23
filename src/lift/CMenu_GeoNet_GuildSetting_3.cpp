@@ -34,21 +34,21 @@ struct unk_007ccf78_a2 {
     char pad_0[404];
     u32 f_194;
 };
-int fn_007ccf78(unk_007ccf78_a0* a0, int a1, unk_007ccf78_a2* a2) {
+int fn_007ccf78(unk_007ccf78_a0* a0, int a1, unk_007ccf78_a2* a2, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     u32 v0;
     int v1;
-    int v13;
     int v25;
+    int v49;
     v0 = (u32)(a2->f_194);
     a0->f_218 = (u8)(0);
     for (v1 = 0; v1 < 2; v1++) {
         fn_0004dfc8((void*)(a2), (u32)(v0), (void*)((char*)a0->f_200 + (int)(v1) * 1), (int)(1), (int)(0));
     }
-    for (v13 = 0; v13 < 8; v13++) {
-        fn_0004dfc8((void*)(a2), (u32)(v0), (void*)((char*)a0->f_204 + (int)(v13) * 1), (int)(1), (int)(0));
+    for (v25 = 0; v25 < 8; v25++) {
+        fn_0004dfc8((void*)(a2), (u32)(v0), (void*)((char*)a0->f_204 + (int)(v25) * 1), (int)(1), (int)(0));
     }
-    for (v25 = 0; v25 < 6; v25++) {
-        fn_0004dfc8((void*)(a2), (u32)(v0), (void*)((char*)a0->f_210 + (int)(v25) * 1), (int)(1), (int)(0));
+    for (v49 = 0; v49 < 6; v49++) {
+        fn_0004dfc8((void*)(a2), (u32)(v0), (void*)((char*)a0->f_210 + (int)(v49) * 1), (int)(1), (int)(0));
     }
     fn_006cf210((u32)(a0->f_24));
     fn_006cf180((u32)(a0->f_24));

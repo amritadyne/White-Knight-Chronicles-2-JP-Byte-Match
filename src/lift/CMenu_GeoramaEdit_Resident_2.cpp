@@ -47,7 +47,7 @@ void fn_00913110(unk_00913110_a0* a0, unk_00913110_a1* a1, int a2) {
     fn_00bc89b0((void*)(a1), (void*)(v0), (u32)(a0->f_110), (int)((int)(short)(a0->f_140)), (int)((int)(short)(a0->f_142)));
 }
 
-void fn_009133a0(int a0) {
+void fn_009133a0(int a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int v0;
     int v12;
     v12 = (int)(a0 + 40);

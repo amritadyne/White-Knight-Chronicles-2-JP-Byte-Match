@@ -36,7 +36,7 @@ struct unk_00669160_a0 {
 };
 extern unk_00669160_g36bc g_00669160_0;
 extern char g_00669160_1[];
-void fn_00669160(unk_00669160_a0* a0) {
+void fn_00669160(unk_00669160_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     void* t0;
     int t1;
     void* t3;
@@ -47,7 +47,7 @@ void fn_00669160(unk_00669160_a0* a0) {
     void* v3;
     void* v14;
     int v16;
-    u32 v17;
+    u32 v29;
     v0 = (u32)((&g_00669160_0)->f_0->f_6c->f_8->f_100);
     v2 = (void*)((&g_00669160_0)->f_0->f_6c->f_8->f_6c);
     if ((int)((int)(short)(a0->f_15e)) > (int)(0)) {
@@ -55,10 +55,10 @@ void fn_00669160(unk_00669160_a0* a0) {
         v14 = (void*)(g_00669160_1);
         v16 = (int)(0);
         do {
-            v17 = (u32)(FIELD(u32, v14, 0));
-            t0 = fn_00430178((void*)(v2), (u32)(v17));
+            v29 = (u32)(FIELD(u32, v14, 0));
+            t0 = fn_00430178((void*)(v2), (u32)(v29));
             t1 = fn_0042f004((void*)(v2), (void*)(t0));
-            fn_0041e510((void*)(v0), (u32)(v17), (u8)((u8)t1));
+            fn_0041e510((void*)(v0), (u32)(v29), (u8)((u8)t1));
             v3 = (void*)((int)(short)(a0->f_15e));
             v14 = (void*)((char*)v14 + 4);
             v16 = (int)(v16 + 1);

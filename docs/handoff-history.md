@@ -16,6 +16,51 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern (game code, 2026-12-23): the inlined vector maths libraries.**
+  1,414 unmatched functions up to 2,500 bytes do vector arithmetic. Nearly all
+  of it is a few library functions, inlined: written out operation by
+  operation the source never matches, called as the library's inline functions
+  it often does. `include/wkc2_vmath.h` has them, `tools/vmath.py` recognises
+  them in the lifter's data flow (`PATTERNS`), `forms.relifts` offers the
+  function again with them (`vec1_*`, `vec2_*`; `vec0_*` when vectors are only
+  copied).
+  - **Sony simdmath and vectormath:** `dot3` (0018e2fc), `cross3` and
+    `rsqrtf4` (0053cb00), `sqrtf4` (00551738), `divf4` (0006e488), `dot4`,
+    `sincosf4` (Cephes, with its three part constants), rotation matrices and
+    quaternions from it (`mat3_rot_y` 00558ee8, `quat_rot_y` 0099b50c, not
+    matched yet), `mat4_vec` and the class `vm_mat4`: product (00be97a0,
+    005366c4, 00b7a988), copy (00b69728), `vm_copy` for a getter that returns
+    a local copy (0009c870, 005367b4: another order of the loads),
+    `vm_identity` (00178a6c, 001a355c).
+  - **Havok:** `hk_dot3`, `hk_rsqrt` (00f4958c), `hk_rot`, `hk_transform`,
+    `hk_rot_inv` (00c8e19c), `hk_quat_rot` (00c8e110), `hk_float` and `hk_set4`
+    (floats stored in the red zone and read as a vector, 00d31904). Matrix
+    products copy the left side to a local, then set the columns in place, last
+    one first, each reached as `(&o->c0)[i]`: `hk_mat_mul` (00cc0594, 00cc0ab4),
+    `hk_mat_inv_mul` (00cc0464), `hk_xform_mul` (00c89860, in place 00c8a0e8),
+    `hk_xform_inv_mul` (00c89c3c), `hk_mat_set` (00cc0b8c).
+    `vmath.rotation_products` finds them.
+  - **How the source is written matters:** a member that has the matrix type is
+    not the same as `*(hk_col*)&a1->f_10`: GCC gives the cast address its own
+    register (00c8e110; `vector_members`, `typed_members`). A vector changed in
+    place through a pointer after its operand (`vadd_to`); a parameter changed
+    on one path instead of a new variable (00512e68 and 3 copies); a matrix
+    returned by value (`typed`, 001a355c); an element read or written through
+    memory (`vec_extract`, `vec_insert`).
+  - **Lifter fixes:** `vsldoi vD,vA,vA,0` is a register copy; a vector argument
+    takes two of the integer argument slots, so the next integer is in r7
+    (0031780c and 2 copies); vector variables of loops (lifted wrongly
+    before); virtual calls that return a struct through memory; constants
+    behind the TOC as literals.
+  - A 0/1 result: `if (c) return 1; return 0;` in a bool function, or in an
+    inline one whose result is changed after (0018e2fc, 009968e0).
+  - `tools/try.py` compiled Havok units without their flags, so its diffs showed
+    differences that were not there; it now takes them from config/flags.txt.
+  - Not solved: 00e609b4 (a constraint's two frames, two `hk_mat_inv_mul`: 113
+    as lifted, the class version 1,322), 00e896cc (order of two constants: 16),
+    00c8945c (Havok quaternion to matrix, masks read from a table of 16: 223), 00c8e314 (isOk, two blocks in the wrong order: 75), 0040ffe8
+    and 3 copies (a vector parameter's stores to its home are kept).
+    References instead of pointer parameters change nothing in scalar code.
 - **Warden (PC, 2026-12-23):** `beam.py` now runs on Windows (no SIGALRM there:
   a runaway form ends its worker and `_gather` drops the task). Random sample of
   the unmatched functions with the forms of c6b48d6c, matched of searched:

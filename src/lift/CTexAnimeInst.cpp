@@ -7,7 +7,7 @@ extern "C" {
 static void __attribute__((noinline)) stub_001b5eb0(int p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 static void __attribute__((noinline)) stub_001b61f4(int p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 
-void fn_001b6198(int a0, int a1) {
+void fn_001b6198(int a0, int a1, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int v0;
     int v12;
     v12 = (int)(a1 + 4);
@@ -17,7 +17,7 @@ void fn_001b6198(int a0, int a1) {
     }
 }
 
-void fn_001b6490(int a0) {
+void fn_001b6490(int a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int v0;
     for (v0 = 0; v0 < 20; v0++) {
         stub_001b61f4((int)(a0), (void*)((int)(v0) * 1));

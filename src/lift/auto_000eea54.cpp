@@ -5,7 +5,20 @@
 extern "C" {
 
 static void __attribute__((noinline)) stub_000eeb1c(int p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9, float p10) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5), "r"(p6), "r"(p7), "r"(p8), "r"(p9), "r"(p10)); }
+void fn_00bc4b60(int, int, float, float, float);
+void fn_00bc4b70(int, int, float, float);
 void fn_00bc4b80(void*, int);
+
+void fn_000eeb1c(int a0, float f0, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8, float f9) {
+    fn_00bc4b60((int)(a0), (int)(0), (float)(f8 * -0.5f + f0), (float)(f9 * -0.5f + f1), (float)(0.0f));
+    fn_00bc4b60((int)(a0), (int)(1), (float)((f8 * -0.5f + f0) + (f8 + f2)), (float)(f9 * -0.5f + f1), (float)(0.0f));
+    fn_00bc4b60((int)(a0), (int)(2), (float)(f8 * -0.5f + f0), (float)((f9 * -0.5f + f1) + (f9 + f3)), (float)(0.0f));
+    fn_00bc4b60((int)(a0), (int)(3), (float)((f8 * -0.5f + f0) + (f8 + f2)), (float)((f9 * -0.5f + f1) + (f9 + f3)), (float)(0.0f));
+    fn_00bc4b70((int)(a0), (int)(0), (float)(f4), (float)(f5));
+    fn_00bc4b70((int)(a0), (int)(1), (float)(f4 + f6), (float)(f5));
+    fn_00bc4b70((int)(a0), (int)(2), (float)(f4), (float)(f5 + f7));
+    fn_00bc4b70((int)(a0), (int)(3), (float)(f4 + f6), (float)(f5 + f7));
+}
 
 struct unk_000eeeac_a2 {
     char pad_0[16];

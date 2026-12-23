@@ -99,7 +99,7 @@ struct unk_001ac5d0_a0 {
     char pad_3b5[63];
     u8 f_3f4;
 };
-void fn_001ac5d0(unk_001ac5d0_a0* a0) {
+void fn_001ac5d0(unk_001ac5d0_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     u32 v0;
     int v11;
     void* v12;

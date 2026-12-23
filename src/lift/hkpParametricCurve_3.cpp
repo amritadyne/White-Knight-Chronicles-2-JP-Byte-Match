@@ -22,7 +22,7 @@ struct unk_00e58218_a0 {
     char pad_0[32];
     u8 f_20;
 };
-void fn_00e58218(unk_00e58218_a0* a0, void* a1) {
+void fn_00e58218(unk_00e58218_a0* a0, void* a1, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     u32 v0;
     int v12;
     if ((int)(((u32*)(&a0->f_20))[1]) > (int)(0)) {

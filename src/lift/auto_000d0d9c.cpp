@@ -15,7 +15,7 @@ void fn_000d223c(float f0, float f1, float f2, float f3) {
     stub_000d21cc((float)((f0 + f0) - 1.0f), (float)(f1 * -2.0f + 1.0f), (float)(f2 + f2), (float)(f3 + f3));
 }
 
-void fn_000d22ec(int a0, float f0, float f1, float f2, float f3) {
+void fn_000d22ec(int a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11, float f0, float f1, float f2, float f3) {
     int v0;
     for (v0 = 0; v0 < 4; v0++) {
         stub_000d22b4((int)(a0), (u16)((u16)((int)(v0) * 1)), (float)(f0), (float)(f1), (float)(f2), (float)(f3));

@@ -5250,37 +5250,37 @@ struct unk_0039f04c_a0 {
     virtual void vf235();
     virtual void vf236(u8, int, int, int);
 };
-void fn_0039f04c(unk_0039f04c_a0* a0) {
+void fn_0039f04c(unk_0039f04c_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int v8;
-    int v25;
-    int v42;
-    int v59;
-    int v76;
+    int v37;
+    int v66;
+    int v95;
+    int v124;
     v8 = (int)(1);
     do {
         a0->vf200((u8)((u8)v8), (int)(0), (int)(0), (int)(0));
         v8 = (int)(v8 + 1);
     } while ((int)(v8) != (int)(3));
-    v25 = (int)(1);
+    v37 = (int)(1);
     do {
-        a0->vf210((u8)((u8)v25), (int)(0), (int)(0), (int)(0));
-        v25 = (int)(v25 + 1);
-    } while ((int)(v25) != (int)(3));
-    v42 = (int)(1);
+        a0->vf210((u8)((u8)v37), (int)(0), (int)(0), (int)(0));
+        v37 = (int)(v37 + 1);
+    } while ((int)(v37) != (int)(3));
+    v66 = (int)(1);
     do {
-        a0->vf220((u8)((u8)v42), (int)(0), (int)(0), (int)(0));
-        v42 = (int)(v42 + 1);
-    } while ((int)(v42) != (int)(5));
-    v59 = (int)(1);
+        a0->vf220((u8)((u8)v66), (int)(0), (int)(0), (int)(0));
+        v66 = (int)(v66 + 1);
+    } while ((int)(v66) != (int)(5));
+    v95 = (int)(1);
     do {
-        a0->vf228((u8)((u8)v59), (int)(0), (int)(0), (int)(0));
-        v59 = (int)(v59 + 1);
-    } while ((int)(v59) != (int)(5));
-    v76 = (int)(1);
+        a0->vf228((u8)((u8)v95), (int)(0), (int)(0), (int)(0));
+        v95 = (int)(v95 + 1);
+    } while ((int)(v95) != (int)(5));
+    v124 = (int)(1);
     do {
-        a0->vf236((u8)((u8)v76), (int)(0), (int)(0), (int)(0));
-        v76 = (int)(v76 + 1);
-    } while ((int)(v76) != (int)(9));
+        a0->vf236((u8)((u8)v124), (int)(0), (int)(0), (int)(0));
+        v124 = (int)(v124 + 1);
+    } while ((int)(v124) != (int)(9));
 }
 
 struct unk_0039fa5c_a0 {
@@ -5527,7 +5527,7 @@ struct unk_0039fa5c_a0 {
     virtual void vf240(u8, u16, int, int);
     virtual int vf241(u8, int, int);
 };
-void fn_0039fa5c(unk_0039fa5c_a0* a0) {
+void fn_0039fa5c(unk_0039fa5c_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int t0;
     int t2;
     float t3;
@@ -5540,14 +5540,14 @@ void fn_0039fa5c(unk_0039fa5c_a0* a0) {
     int t16;
     int t18;
     int v8;
-    int v26;
-    int v44;
-    int v62;
-    int v80;
+    int v38;
+    int v68;
     int v98;
-    int v116;
-    int v134;
-    int v152;
+    int v128;
+    int v158;
+    int v188;
+    int v218;
+    int v248;
     v8 = (int)(1);
     do {
         t0 = a0->vf141((u8)((u8)v8), (int)(1), (int)(0), (int)(1));
@@ -5556,54 +5556,54 @@ void fn_0039fa5c(unk_0039fa5c_a0* a0) {
     } while ((int)(v8) != (int)(9));
     t2 = a0->vf161((int)(1), (int)(1), (int)(0));
     t3 = a0->vf160((int)(1), (u16)((u16)t2), (int)(2), (int)(0));
-    v26 = (int)(1);
+    v38 = (int)(1);
     do {
-        t4 = a0->vf201((u8)((u8)v26), (int)(1), (int)(0));
-        a0->vf200((u8)((u8)v26), (u16)((u16)t4), (int)(2), (int)(0));
-        v26 = (int)(v26 + 1);
-    } while ((int)(v26) != (int)(3));
-    v44 = (int)(1);
+        t4 = a0->vf201((u8)((u8)v38), (int)(1), (int)(0));
+        a0->vf200((u8)((u8)v38), (u16)((u16)t4), (int)(2), (int)(0));
+        v38 = (int)(v38 + 1);
+    } while ((int)(v38) != (int)(3));
+    v68 = (int)(1);
     do {
-        t6 = a0->vf211((u8)((u8)v44), (int)(1), (int)(0));
-        a0->vf210((u8)((u8)v44), (u16)((u16)t6), (int)(2), (int)(0));
-        v44 = (int)(v44 + 1);
-    } while ((int)(v44) != (int)(3));
-    v62 = (int)(1);
-    do {
-        t8 = a0->vf221((u8)((u8)v62), (int)(1), (int)(0));
-        a0->vf220((u8)((u8)v62), (u16)((u16)t8), (int)(2), (int)(0));
-        v62 = (int)(v62 + 1);
-    } while ((int)(v62) != (int)(5));
-    v80 = (int)(1);
-    do {
-        t10 = a0->vf225((u8)((u8)v80), (int)(1), (int)(0));
-        a0->vf224((u8)((u8)v80), (u16)((u16)t10), (int)(2), (int)(0));
-        v80 = (int)(v80 + 1);
-    } while ((int)(v80) != (int)(5));
+        t6 = a0->vf211((u8)((u8)v68), (int)(1), (int)(0));
+        a0->vf210((u8)((u8)v68), (u16)((u16)t6), (int)(2), (int)(0));
+        v68 = (int)(v68 + 1);
+    } while ((int)(v68) != (int)(3));
     v98 = (int)(1);
     do {
-        t12 = a0->vf229((u8)((u8)v98), (int)(1), (int)(0));
-        a0->vf228((u8)((u8)v98), (u16)((u16)t12), (int)(2), (int)(0));
+        t8 = a0->vf221((u8)((u8)v98), (int)(1), (int)(0));
+        a0->vf220((u8)((u8)v98), (u16)((u16)t8), (int)(2), (int)(0));
         v98 = (int)(v98 + 1);
     } while ((int)(v98) != (int)(5));
-    v116 = (int)(1);
+    v128 = (int)(1);
     do {
-        t14 = a0->vf233((u8)((u8)v116), (int)(1), (int)(0));
-        a0->vf232((u8)((u8)v116), (u16)((u16)t14), (int)(2), (int)(0));
-        v116 = (int)(v116 + 1);
-    } while ((int)(v116) != (int)(5));
-    v134 = (int)(1);
+        t10 = a0->vf225((u8)((u8)v128), (int)(1), (int)(0));
+        a0->vf224((u8)((u8)v128), (u16)((u16)t10), (int)(2), (int)(0));
+        v128 = (int)(v128 + 1);
+    } while ((int)(v128) != (int)(5));
+    v158 = (int)(1);
     do {
-        t16 = a0->vf237((u8)((u8)v134), (int)(1), (int)(0));
-        a0->vf236((u8)((u8)v134), (u16)((u16)t16), (int)(2), (int)(0));
-        v134 = (int)(v134 + 1);
-    } while ((int)(v134) != (int)(9));
-    v152 = (int)(1);
+        t12 = a0->vf229((u8)((u8)v158), (int)(1), (int)(0));
+        a0->vf228((u8)((u8)v158), (u16)((u16)t12), (int)(2), (int)(0));
+        v158 = (int)(v158 + 1);
+    } while ((int)(v158) != (int)(5));
+    v188 = (int)(1);
     do {
-        t18 = a0->vf241((u8)((u8)v152), (int)(1), (int)(0));
-        a0->vf240((u8)((u8)v152), (u16)((u16)t18), (int)(2), (int)(0));
-        v152 = (int)(v152 + 1);
-    } while ((int)(v152) != (int)(9));
+        t14 = a0->vf233((u8)((u8)v188), (int)(1), (int)(0));
+        a0->vf232((u8)((u8)v188), (u16)((u16)t14), (int)(2), (int)(0));
+        v188 = (int)(v188 + 1);
+    } while ((int)(v188) != (int)(5));
+    v218 = (int)(1);
+    do {
+        t16 = a0->vf237((u8)((u8)v218), (int)(1), (int)(0));
+        a0->vf236((u8)((u8)v218), (u16)((u16)t16), (int)(2), (int)(0));
+        v218 = (int)(v218 + 1);
+    } while ((int)(v218) != (int)(9));
+    v248 = (int)(1);
+    do {
+        t18 = a0->vf241((u8)((u8)v248), (int)(1), (int)(0));
+        a0->vf240((u8)((u8)v248), (u16)((u16)t18), (int)(2), (int)(0));
+        v248 = (int)(v248 + 1);
+    } while ((int)(v248) != (int)(9));
 }
 
 struct unk_0039ff40_a0 {
@@ -8113,20 +8113,20 @@ struct unk_003a1ce8_vc1 {
     virtual void vf272();
     virtual void vf273(int, int);
 };
-int fn_003a1ce8(unk_003a1ce8_a0* a0) {
+int fn_003a1ce8(unk_003a1ce8_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     int v0;
     u32 v8;
-    int v17;
-    int v25;
+    int v29;
+    int v37;
     v8 = (u32)(a0->f_8);
     for (v0 = 0; v0 < 12; v0++) {
         ((unk_003a1ce8_vc0*)(v8))->vf273((int)(0), (int)(1));
         v8 = (u32)((char*)v8 + 4096);
     }
-    v25 = (int)(((int)(a0->f_8) + 65536) + -16384);
-    for (v17 = 0; v17 < 20; v17++) {
-        ((unk_003a1ce8_vc1*)(v25))->vf273((int)(0), (int)(1));
-        v25 = (int)((char*)v25 + 5076);
+    v37 = (int)(((int)(a0->f_8) + 65536) + -16384);
+    for (v29 = 0; v29 < 20; v29++) {
+        ((unk_003a1ce8_vc1*)(v37))->vf273((int)(0), (int)(1));
+        v37 = (int)((char*)v37 + 5076);
     }
     return (int)(1);
 }

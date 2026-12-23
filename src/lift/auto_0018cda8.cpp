@@ -4,7 +4,12 @@
 
 extern "C" {
 
+static void __attribute__((noinline)) stub_0018a30c(float p0, float p1, float p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 static int __attribute__((noinline)) stub_0018e348(void* p0, void* p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+
+void fn_0018d0a4(vector float q0) {
+    stub_0018a30c((float)(vec_extract(q0, 0)), (float)(vec_extract(q0, 1)), (float)(vec_extract(q0, 2)));
+}
 
 struct unk_0018e658_l;
 struct unk_0018e658_l {

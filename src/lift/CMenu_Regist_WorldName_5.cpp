@@ -41,7 +41,7 @@ struct unk_00704dbc_a1 {
 };
 extern unk_00704dbc_g5020 g_00704dbc_0;
 extern unk_00704dbc_g5030 g_00704dbc_1;
-void fn_00704dbc(unk_00704dbc_a0* a0, unk_00704dbc_a1* a1) {
+void fn_00704dbc(unk_00704dbc_a0* a0, unk_00704dbc_a1* a1, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     void* t3;
     void* t8;
     void* t9;

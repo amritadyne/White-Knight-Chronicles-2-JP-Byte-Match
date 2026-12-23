@@ -4,6 +4,7 @@
 
 extern "C" {
 
+void fn_00c86d2c(void*, void*, int);
 
 struct unk_00ca40e8_a0 {
     char pad_0[12];
@@ -31,6 +32,40 @@ u32 fn_00ca40fc(unk_00ca40fc_a0* a0) {
         v0 = (int)(1);
     }
     return (u32)((u32)(v0) & 0x1);
+}
+
+struct unk_00ca41ac_l;
+struct unk_00ca41ac_l {
+    u8 f_0;
+};
+struct unk_00ca41ac_a0 {
+    char pad_0[8];
+    u32 f_8;
+    u32 f_c;
+    u32 f_10;
+};
+int fn_00ca41ac(unk_00ca41ac_a0* a0, void* a1, int a2) {
+    unk_00ca41ac_l l;
+    int v0;
+    ((void (*)(void*, void*))(FIELD(void*, FIELD(u32, a0, 0), 16)))((void*)((&l)), (void*)(a0));
+    if ((int)(l.f_0) == (int)(0)) {
+        return (int)(0);
+    }
+    if ((int)((int)(a0->f_10) - (int)(a0->f_c)) > (int)(a2)) {
+        v0 = (int)(a2);
+    } else {
+        v0 = (int)((int)(a0->f_10) - (int)(a0->f_c));
+    }
+    fn_00c86d2c((void*)(a1), (void*)((int)(a0->f_c) + (int)(a0->f_8)), (int)(v0));
+    a0->f_c = (u32)((int)(a0->f_c) + (int)(v0));
+    if ((int)(v0) != (int)(0)) {
+        return (int)(v0);
+    }
+    if ((int)(a2) == (int)(0)) {
+        return (int)(v0);
+    }
+    a0->f_c = (u32)(a0->f_10 + 1);
+    return (int)(v0);
 }
 
 }

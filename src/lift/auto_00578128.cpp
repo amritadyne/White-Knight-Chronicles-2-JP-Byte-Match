@@ -9,23 +9,6 @@ static void* __attribute__((noinline)) stub_0057014c(int p0, int p1) { void* r; 
 static void __attribute__((noinline)) stub_0057830c(int p0, void* p1, void* p2, void* p3, u8 p4, void* p5) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); }
 static void __attribute__((noinline)) stub_00578488(void* p0, void* p1, void* p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
 
-struct unk_005781a4_a2 {
-    vec f_0;
-};
-void fn_005781a4(int a0, int a1, unk_005781a4_a2* a2) {
-    vector float v0;
-    vector float v1;
-    vector float v2;
-    vector float v3;
-    vector float v4;
-    v0 = vec_sld(vec_sld(a2->f_0, a2->f_0, 0), (vector float){0, 0, 0, 0}, 4);
-    v1 = vec_sld(v0, v0, 12);
-    v2 = vec_sld(vec_sld(v1, v1, 4), (vector float){0, 0, 0, 0}, 4);
-    v3 = vec_sld(v2, v2, 8);
-    v4 = vec_sld(vec_sld(v3, v3, 8), (vector float){0, 0, 0, 0}, 4);
-    a2->f_0 = vec_sld(v4, v4, 4);
-}
-
 void fn_00578358(int a0, int a1, void* a2, void* a3, int a4, int a5, void* a6) {
     void* t0;
     t0 = stub_0057014c((int)(a0), (int)(a1));

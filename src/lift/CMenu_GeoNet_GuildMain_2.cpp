@@ -84,7 +84,7 @@ struct unk_00796994_a1 {
     char pad_0[404];
     u32 f_194;
 };
-void fn_00796994(unk_00796994_a0* a0, unk_00796994_a1* a1) {
+void fn_00796994(unk_00796994_a0* a0, unk_00796994_a1* a1, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     u32 v0;
     int v1;
     if ((int)(a1) != (int)(0)) {

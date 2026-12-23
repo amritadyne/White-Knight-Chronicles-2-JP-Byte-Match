@@ -16,7 +16,7 @@ static void __attribute__((noinline)) stub_000cfa74(void* p0, u16 p1, float p2) 
 static void __attribute__((noinline)) stub_000cfa94(int p0, int p1, float p2, float p3, float p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
 static void __attribute__((noinline)) stub_000cfb30(float p0, float p1, float p2, float p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
 static void __attribute__((noinline)) stub_000cfbe4(int p0, int p1, float p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
-static void __attribute__((noinline)) stub_000cfc9c(float p0, float p1, float p2, float p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
+static void __attribute__((noinline)) stub_000cfc9c(int p0, int p1, float p2, float p3, float p4, float p5) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); }
 static void __attribute__((noinline)) stub_000d000c(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 void fn_000d242c(void*);
 void fn_000d65f8(u32, int);
@@ -87,7 +87,7 @@ struct unk_000cfd60_a2 {
     float f_c;
 };
 void fn_000cfd60(int a0, int a1, unk_000cfd60_a2* a2) {
-    stub_000cfc9c((float)(a2->f_0), (float)(a2->f_4), (float)(a2->f_8), (float)(a2->f_c));
+    stub_000cfc9c((int)(a0), (int)(a1), (float)(a2->f_0), (float)(a2->f_4), (float)(a2->f_8), (float)(a2->f_c));
 }
 
 struct unk_000d000c_a0 {

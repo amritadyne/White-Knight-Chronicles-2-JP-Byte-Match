@@ -19,16 +19,16 @@ struct unk_00920504_a2 {
     char pad_0[404];
     u32 f_194;
 };
-int fn_00920504(unk_00920504_a0* a0, int a1, unk_00920504_a2* a2) {
+int fn_00920504(unk_00920504_a0* a0, int a1, unk_00920504_a2* a2, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     u32 v0;
     int v1;
-    int v13;
+    int v25;
     v0 = (u32)(a2->f_194);
     for (v1 = 0; v1 < 5; v1++) {
         fn_00bc8110((void*)(a2), (u32)(v0), (void*)((char*)a0->f_7c + (int)(v1) * 1), (int)(1), (int)(0));
     }
-    for (v13 = 0; v13 < 7; v13++) {
-        fn_00bc8110((void*)(a2), (u32)(v0), (void*)((char*)a0->f_80 + (int)(v13) * 1), (int)(1), (int)(0));
+    for (v25 = 0; v25 < 7; v25++) {
+        fn_00bc8110((void*)(a2), (u32)(v0), (void*)((char*)a0->f_80 + (int)(v25) * 1), (int)(1), (int)(0));
     }
     fn_00bc86b0((void*)(a2), (u32)(v0), (int)(282), (int)(0));
     fn_00bc8da0((void*)(a2), (u32)(v0), (int)(282), (int)(3), (u16)(a0->f_a4));

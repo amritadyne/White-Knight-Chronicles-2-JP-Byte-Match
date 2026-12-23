@@ -20,7 +20,7 @@ struct unk_00291324_a0 {
     char pad_0[19520];
     u8 f_4c40;
 };
-void fn_00291324(unk_00291324_a0* a0) {
+void fn_00291324(unk_00291324_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     void* v11;
     v11 = (void*)(a0);
     do {
@@ -34,7 +34,7 @@ struct unk_0029137c_a0 {
     char pad_0[19520];
     u8 f_4c40;
 };
-void fn_0029137c(unk_0029137c_a0* a0) {
+void fn_0029137c(unk_0029137c_a0* a0, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) {
     void* v11;
     v11 = (void*)(a0);
     do {
