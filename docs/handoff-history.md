@@ -220,6 +220,17 @@ Add a finished session's notes at the top of "Sessions".
     as `const void*` and cast inside the inline swapper (194 to 73); the range
     test as a nested `switch (v) { case 3: ... case 6: break; default: return 0; }`
     (73 to 10); equal stores written last index first (10 to 4); `i != c`.
+  - **Constructors: zeros placed by a member's reset method.** A member class with
+    an empty constructor and `void z() { a = 0; b = 0; }`, called in the body
+    (`f10 = 1; a8.z(); f18 = 0; a1c.z();`), gives store orders no initializer
+    list gives (00b0c968, 00b6b4b4). The base holding a string may have no
+    destructor of its own: `struct Am : C { Str b; Am() {} };` (00b23bcc, 30 to
+    2). Equal zeros in the body are written last member first.
+  - **Handle lookups** (00b26708, three copies): the parameter is a u32, copied into
+    a bit-field struct, `Hn id = *(Hn*)&id0;` (`u32 hi : 16; u32 lo : 16;`),
+    then `Rg* g = &r[h]; if (h > 127) g = 0;` and `g->id != (u16)id.lo`; the
+    assertion is `__asm__ volatile ("tw 31,1,1")`, since __builtin_trap turns
+    into a conditional trap.
   - Swapping adjacent statements automatically still pays on old near misses
     (00aee4d8, 00aee590).
   - **Declare the C library calls (strlen 00bc8710, strcpy 00bc87a0, memcpy
