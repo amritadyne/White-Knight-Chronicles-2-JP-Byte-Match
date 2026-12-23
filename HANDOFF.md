@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**32,344 of 51,929 functions match** (17.11% of the code, 1,357 units
+**32,387 of 51,929 functions match** (17.26% of the code, 1,358 units
 complete), 2026-12-23. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -83,17 +83,16 @@ Grep the history for an address before you start on it.
   fn_0068b4c4 (97%), fn_003fa8b8 (92%), fn_005f242c (86%).
 - Byte arrays at a large offset (deltas group 7, 48 functions, fn_00570e24): the original splits 3168 into 3152 + 16; ours gives `lbzx`. Put the array in
   a nested struct at another offset than a multiple of 16 (`byte_tables_wide.cpp`).
-- **Block layout comes from branch prediction**: GCC expects a pointer not to
-  be null. Whether a member, parameter or return value is a pointer or a u32
-  decides which block goes out of line. Forms: `null_returns`,
-  `pointer_members`, `word_params`.
-- Operand order of an address `add`: a typed record pointer puts the base first,
-  an inline accessor over an untyped base (`at(void* r, u32 i)`) the index
-  (`record_params` writes both; fn_002d4bc4, fn_0042ff94).
-- 12 copies of fn_0039021c and 33 of fn_00a68978 differ in one register swap or
-  in scheduling only: see the history before trying.
-- `ptr_hoists` has not run below 0xbd0000: 56 near-misses have the shape
-  (11 of 15 matched in Havok).
+- **Large functions, written instead of lifted** (`src/game/script_*.cpp`: the
+  script commands, `int f(script_value* v, int n)`, 0x4ef468-0x508658, and
+  `cache_*.cpp`): 160 unmatched functions inline the same sorted-cache
+  lookup; about 60 are left. Take a matched command and write the new tail.
+- Block layout comes from branch prediction: a member, parameter or return
+  value that is a pointer is expected not to be null, a u32 is not.
+- **Only an operand order differs** (`add`, `cmplw`): it follows the number of
+  declarations before the function. Sweep `header_decls<N>`, N 1-479
+  (`script_0050655c.cpp`). Or an inline accessor (`record_params`).
+- `ptr_hoists` has not run below 0xbd0000 (56 near-misses have the shape).
 - Factory functions, 8 at 96-99% (fn_0102eda0): one register in the landing
   pad; source in `docs/research/nearmiss_0102eda0.cpp`.
 

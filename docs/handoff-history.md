@@ -252,6 +252,33 @@ Add a finished session's notes at the top of "Sessions".
     bytes are a `union` of the word and a struct of bytes.
   - Beam search over one function per group of copies (1,244 groups), then
     `tools/clone.py`: 58 hits so far, 54 copies.
+  **Large functions by guessing (pilot, 2026-12-23).** The script commands
+  0x4ef468-0x508658 and the sorted caches 0x1f1c7c ff., 450-930 bytes, written
+  from the disassembly with one shared header of classes instead of from the
+  lift: 39 of about 65 written so far are exact (25 KB with the 14 cache functions of
+  `resource_caches.cpp` before them), 8 of 19 in one batch on the first draft.
+  A random sample above 512 bytes through the beam search gave 0 of 48.
+  What decides these functions:
+  - `__dynamic_cast` is 00bc3e60: write a real `dynamic_cast` (the call is
+    "pure", so its result is copied: `mr r9,r3`; no cast of a normal call
+    gives that copy). script_00503a10.
+  - Declare the callee with the exact pointer type it returns: a cast through
+    `void*` loses the copy `mr r0,r9` before a null test. script_004f6ea8.
+  - Members of a union (a vector as `x, y, z` and `f[3]`) have alias set 0:
+    stores stay before the epilogue's loads, and temporaries stay in memory
+    (`stfs` to the stack, then `lwz`/`stw`). script_00503a10.
+  - Operand order (`add`, `cmplw`) follows the DECL_UIDs, so the number of
+    declarations in the headers: `header_decls<N>`, N 1-479, about one N in 20
+    fixes one swap. script_0050655c (26), script_00504d84 (396).
+  - Bit flags read with `ld`: 32-bit bit-fields in a struct aligned to 8.
+  - Swapped registers of whole functions: the class variants of `find()`
+    (order of `lo`/`hi`, `entry_of(base, i)` as a static).
+  Recovered inline helpers, with an example each: name lookup
+  `named_cache::get(hash(s))` (script_005067b4), handle lookup that adds a
+  reference (cache_001f1c7c, cache_001f276c with an out-of-line add_ref),
+  `as_effect`/`as_actor` = null-safe `dynamic_cast` (script_00502b40,
+  script_004f7964), `model::play` (script_004f8c78), entry insert and evict of
+  a cache (resource_caches.cpp), quaternion or vector unions.
 - **Briar (Havok, 2026-12-22, from 29,038):** real C++ for groups of
   identical functions.
   - **Reflection files (tools/hkrefl.py, src/hkrefl/, +69).** A file's
