@@ -20,7 +20,16 @@ def scores(T):
                 v=R_.score(ob.section_bytes(sec)[st:st+sz],orig,reloc_masks(ob,sec,st,sz)); L[k]=0 if v[2] else v[0]
     return L
 R_=R
-pop=[]; seen=set(); best=9e9; N=240
+import pickle
+pop=[]; seen=set(); best=9e9; N=int(os.environ.get('N','160')); ST=OUT+'.pkl'; src=open(sys.argv[2]).read()
+if os.path.exists(ST):
+    try:
+        pop,seen,best,s0=pickle.load(open(ST,'rb'))
+        if s0!=src:  # generator changed: rescore the old choices as seeds
+            T={str(i):run(p[1])[0] for i,p in enumerate(pop[:40])}; U={str(i):run(p[1])[1] for i,p in enumerate(pop[:40])}
+            pop=[(s,U[k],T[k]) for k,s in scores(T).items()]; pop.sort(key=lambda x:x[0]); best=pop[0][0]
+    except Exception as e: print('state',e)
+    if best==0: END=0
 while time.time()<END:
     T={};U={}
     tries=0
@@ -45,4 +54,5 @@ while time.time()<END:
     if pop[0][0]<best:
         best=pop[0][0]; open(OUT,'w').write(pop[0][2]); print(int(best),len(seen),flush=True)
         if best==0: break
+pickle.dump((pop,seen,best,src),open(ST,'wb'))
 print('end',best,len(seen))
