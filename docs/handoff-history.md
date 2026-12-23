@@ -171,6 +171,15 @@ Add a finished session's notes at the top of "Sessions".
       among them changes it: try all orders, a few hundred compile in a
       minute (00475e10, 004761dc);
     - a state compared with `cmplwi` is a `u32` member (0045f9e0, 00461714).
+    - stores into a record come out in source order when **every** field is
+      the script value union (`union { int i; char* s; }`, 00494c14);
+    - `mr r28,rN` of a count placed late is a conversion copy: the loop
+      compares a `u32 m = n` made from the `int` parameter (00448964,
+      00476d84); placed at the entry, the types agree (00434060);
+    - table and index loaded before a call and multiplied after it: `Rec* l =
+      M->recs; int k = M->cur;` as locals (00476d84 and 3 copies);
+    - `clrldi ..,56; neg; rldicl ..,1,63` is `v != 0` in an inlined setter with
+      a `long long` parameter (0043c92c).
     Not solved: `li r8,0` before `mr r11,r3` at the entry (004855cc 0048590c
     0042f2e4 0042f410 0042f9e8 00499c28 0049912c 0049923c 0049b050, all score
     64; the `li` must already be in the first block before `sched1`, and `ret
