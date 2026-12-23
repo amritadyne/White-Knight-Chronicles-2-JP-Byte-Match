@@ -3805,7 +3805,8 @@ class Lifter:
             return
         clz = getattr(self.reg(rs), 'clz_of', None)
         if clz is not None and sh == 27 and mb == 5 and me == 31:    # cntlzw; srwi 5: x == 0
-            self.set(ra, Value(f'({clz.text} == 0)', 'int', 1))
+            t = clz.text if re.fullmatch(r'\w+', clz.text) else f'({clz.text})'
+            self.set(ra, Value(f'({t} == 0)', 'int', 1))
             if w & 1:
                 self.cr[0] = (self.gpr[ra], '0', 'signed')
             return

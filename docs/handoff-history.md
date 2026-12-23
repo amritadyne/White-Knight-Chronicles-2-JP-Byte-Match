@@ -44,6 +44,27 @@ Add a finished session's notes at the top of "Sessions".
     0043c2bc), `record_params` (a **typed** record pointer parameter, local or
     member puts the base first in `add`; a cast `void*` never does: 002d4bc4,
     0007dc20).
+  - **Second half of the forms (from 31,562).** Loops: `for (;;) { ..; if (C)
+    break; }` is `do .. while (!C)`; `peeled_searches`, `peeled_lists`,
+    `rotated_whiles`, `guarded_fors`, `stepped_records` (record pointer
+    instead of index times size), `list_nodes` (variable, parameter and link
+    of one node type). Calls: `unread_args` (a move into r3-r10 before a call
+    is an argument the callee doesn't read), `drop_args`, `struct_params` and
+    `struct_args` (`std rN,home(r1)` = 8-byte struct by value; `rldimi
+    r5,r0,32,0` = 12-byte one). Results: `state_returns` (a "void" function
+    ending in clrldi/extsh r3 returns a member), `typed_returns`. Data:
+    `block_copies` (three or more words copied in a row = struct assignment),
+    `row_copies`, `volatile_counts` (`(*(volatile int*)&x)++` reloads after
+    its store), `aligned_locals`, `tight_locals`, `skewed_records`.
+  - By hand: `message_rings.cpp`, `list_tails.cpp`, `chain_values.cpp`,
+    `record_search.cpp`, `flag_sets.cpp`, `wrapping_counters.cpp`,
+    `named_records.cpp`. The tools find functions by scanning for
+    `fn_...(`, so no macros that define functions.
+  - Given up: 00a68978 (33 copies, prologue order only), 000ba014 and
+    000ba088 (last float stored first), 00a440d0, 00a1389c, 00ac8978, the
+    00a9d53c clamps, 003e9ae4 (register choice), 006aae98, 00702cac and
+    001776a8 (arguments right, schedule left), 004940f4, 001502d0, 0004f430
+    (`switch` gives its twin `return;`, 66 left).
   - By hand, in `src/game/`: `color_setters.cpp` (9; the vector is a union,
     written as x to w and read as v[]), `block_readers.cpp` (10),
     `script_flags.cpp` (9), `script_lists.cpp` (13).
