@@ -8,7 +8,7 @@ import struct
 from permute import _close, _top_split
 
 FORMS = ['addr_arrays', 'value_returns', 'piece_copies', 'argument_cursors', 'typed_vars', 'dead_args', 'common_temps', 'swap_adds', 'narrow_params', 'swap_compares',
-         'default_assigns', 'split_ifs', 'typed_globals', 'merge_branches', 'ternaries', 'long_returns', 'null_returns', 'pointer_results', 'null_pointers', 'predicate_tests', 'pure_facts', 'guarded_fors', 'rotated_whiles', 'peeled_lists', 'typed_returns', 'list_nodes', 'equalities', 'truth_nots', 'local_shifts', 'aligned_locals', 'single_copies', 'outer_fors', 'loop_conditions', 'case_values', 'case_splits', 'case_results', 'case_orders', 'switch_guards', 'count_params', 'walk_indexes', 'enum_states', 'bool_reads', 'far_members', 'record_bases', 'virtual_args', 'sc_clobbers', 'post_increments', 'case_switches', 'member_pointers', 'narrow_results', 'command_writes', 'wide_sums', 'param_kinds', 'struct_params', 'struct_args', 'drop_args', 'volatile_counts', 'block_copies', 'fewer_pointer_args', 'typed_cells', 'row_copies', 'tight_locals', 'one_moves', 'unread_args', 'state_returns', 'walked_fields', 'skewed_records', 'shared_addresses', 'peeled_searches', 'stepped_records', 'record_params', 'products', 'swap_returns', 'word_params', 'shared_latches', 'one_class', 'range_tests', 'split_unions', 'zero_args', 'guard_reads', 'inplace_ifs', 'short_returns', 'param_tables', 'pointer_members',
+         'default_assigns', 'split_ifs', 'typed_globals', 'merge_branches', 'ternaries', 'long_returns', 'null_returns', 'pointer_results', 'null_pointers', 'predicate_tests', 'pure_facts', 'shared_tails', 'forgotten_returns', 'guarded_fors', 'rotated_whiles', 'peeled_lists', 'typed_returns', 'list_nodes', 'equalities', 'truth_nots', 'local_shifts', 'aligned_locals', 'single_copies', 'outer_fors', 'loop_conditions', 'case_values', 'case_splits', 'case_results', 'case_orders', 'switch_guards', 'count_params', 'walk_indexes', 'enum_states', 'bool_reads', 'far_members', 'record_bases', 'virtual_args', 'sc_clobbers', 'post_increments', 'case_switches', 'member_pointers', 'narrow_results', 'command_writes', 'wide_sums', 'param_kinds', 'struct_params', 'struct_args', 'drop_args', 'volatile_counts', 'block_copies', 'fewer_pointer_args', 'typed_cells', 'row_copies', 'tight_locals', 'one_moves', 'unread_args', 'state_returns', 'walked_fields', 'skewed_records', 'shared_addresses', 'peeled_searches', 'stepped_records', 'record_params', 'products', 'swap_returns', 'word_params', 'shared_latches', 'one_class', 'range_tests', 'split_unions', 'zero_args', 'guard_reads', 'inplace_ifs', 'short_returns', 'param_tables', 'pointer_members',
          'far_moves', 'merged_arrays', 'pointer_records', 'char_globals', 'sorted_floats',
          'file_arrays', 'signed_members', 'direct_copies', 'const_members', 'all_orders', 'volatile_counts',
          'same_structs', 'member_types',
@@ -2217,6 +2217,8 @@ def relifts(address, W, first):
         if mark:
             out += [(f'null_pointers{mark}{i}', v) for i, v in enumerate(null_pointers(*base)[:4])]
             out += [(f'argument_cursors{mark}{i}', (*v, base[2])) for i, v in enumerate(argument_cursors(base[0], base[1])[:3])]
+    out += [(f'shared_tails{i}', (d, c, first[2])) for i, (d, c) in enumerate(shared_tails(first[0], first[1])[:2])]
+    out += [(f'forgotten_returns{i}', (d, c, first[2])) for i, (d, c) in enumerate(forgotten_returns(first[0], first[1])[:1])]
     out += [(f'pure_facts{i}', v) for i, v in enumerate(pure_facts(*first))]
     out += [(f'null_pointers{i}', v) for i, v in enumerate(null_pointers(*first))]
     out += [(f'value_returns{i}', v) for i, v in enumerate(value_returns(*first, address))]
@@ -2783,6 +2785,187 @@ def pure_facts(decls, code, calls):
     if 'const' in facts.values():
         out.append((decls, code, {t: (*c[:2], 'pure') if t in facts else c for t, c in calls.items()}))
     return out
+
+
+def _common_tail(a, b):
+    """(length, {name of b: name of a}) of the longest common ending of two
+    statement lists whose temporaries may be named differently; a renamed
+    one has to be set inside that ending."""
+    names, n = {}, 0
+    word = re.compile(r'\b([tv]\d+)\b')
+    good = (0, {})
+    while n < len(a) and n < len(b):
+        x, y = a[-1 - n].strip(), b[-1 - n].strip()
+        pa, pb = word.split(x), word.split(y)
+        if len(pa) != len(pb):
+            break
+        trial = dict(names)
+        if not all(u == v or re.fullmatch(r'[tv]\d+', u) and re.fullmatch(r'[tv]\d+', v) and trial.setdefault(v, u) == u
+                   for u, v in zip(pa, pb)):
+            break
+        if any(trial.get(v, v) != v for u, v in zip(pa, pb) if u == v and re.fullmatch(r'[tv]\d+', u)):
+            break
+        names = trial
+        n += 1
+        open_ = set(k for k, v in names.items() if k != v)
+        for s in b[len(b) - n:]:
+            m = re.match(r' *([tv]\d+) = (.*)', s)
+            used = set(word.findall(m.group(2) if m else s))
+            if used & open_:
+                break
+            if m:
+                open_.discard(m.group(1))
+        else:
+            if not open_ and sum(s.count('{') - s.count('}') for s in b[len(b) - n:]) == 0:
+                good = (n, dict(names))
+    return good
+
+
+def shared_tails(decls, code):
+    """[(decls, code)]: `if (c) { A; T; return x; } B; T; return x;` written
+    as `if (c) { A } else { B } T; return x;`. GCC copies a short ending
+    into both paths and the lift shows it twice (or more); the source has it
+    once (00478104: a table allocated or set to 0, then the state set). All
+    of them from the inside out, then without the last merges."""
+    head, _, rest = code.partition('\n')
+    lines = rest.split('\n')
+
+    def close(i):
+        depth = 0
+        for j in range(i, len(lines)):
+            depth += lines[j].count('{') - lines[j].count('}')
+            if depth <= 0:
+                return j
+        return None
+
+    states = []
+    for _ in range(8):
+        for i in range(len(lines) - 1, -1, -1):
+            m = re.fullmatch(r'( *)if \((.*)\) \{', lines[i])
+            e = close(i) if m else None
+            if e is None or e == i or lines[e] != m.group(1) + '}':
+                continue
+            body = lines[i + 1:e]
+            if not body or not re.match(r' +return\b', body[-1]):
+                continue
+            ind = len(m.group(1))
+            k, depth = e + 1, 0
+            while k < len(lines) and lines[k].strip():
+                if depth == 0 and lines[k].lstrip().startswith('}'):
+                    break
+                depth += lines[k].count('{') - lines[k].count('}')
+                k += 1
+            after = lines[e + 1:k]
+            if not after or not re.match(rf' {{{ind}}}return\b', after[-1]):
+                continue
+            n, names = _common_tail(body, after)
+            if n < 2:
+                continue
+            a, b = body[:len(body) - n], after[:len(after) - n]
+            if any(s.count('{') != s.count('}') for s in ('\n'.join(a), '\n'.join(b))):
+                continue
+            pad, test = m.group(1), m.group(2)
+            ren = lambda s: re.sub(r'\b([tv]\d+)\b', lambda q: names.get(q.group(1), q.group(1)), s)
+            tail = [pad + s[len(body[-1]) - len(body[-1].lstrip()):] for s in body[len(body) - n:]]
+            if a and b:
+                new = [lines[i], *a, pad + '} else {', *('    ' + s for s in b), pad + '}', *tail]
+            elif a:
+                new = [lines[i], *a, pad + '}', *tail]
+            elif b:
+                q = re.fullmatch(r'(.*) (==|!=) (\(int\)\(0\)|0)', test)
+                neg = f'{q.group(1)} {"!=" if q.group(2) == "==" else "=="} {q.group(3)}' if q and _balanced(q.group(1)) else f'!({test})'
+                new = [f'{pad}if ({neg}) {{', *('    ' + s for s in b), pad + '}', *tail]
+            else:
+                new = tail
+            lines = lines[:i] + new + lines[k:]
+            states.append('\n'.join([head, *lines]))
+            break
+        else:
+            break
+    out = [states[-1]] + states[-2::-1] if states else []
+    return [(list(decls), c) for c in dict.fromkeys(out)]
+
+
+def _negated(test):
+    q = re.fullmatch(r'(.*) (==|!=) (\(int\)\(0\)|0)', test)
+    if q and _balanced(q.group(1)) and '&&' not in test and '||' not in test:
+        return f'{q.group(1)} {"!=" if q.group(2) == "==" else "=="} {q.group(3)}'
+    return f'!({test})'
+
+
+def _guards(lines):
+    """`if (a) { X; if (b) { Y } } return 0; }` as `if (!a) return 0; X;
+    if (!b) return 0; Y }`: the last return is gone, so Y falls off the end."""
+    end = len(lines) - 1
+    while end >= 0 and lines[end].strip() != '}':
+        end -= 1
+    r = end - 1
+    m = re.fullmatch(r'    (return [^;]*;)', lines[r]) if r > 0 else None
+    if not m:
+        return None
+    ret, body, out, pad = m.group(1), lines[:r], [], 4
+    while body and body[-1] == ' ' * pad + '}':
+        depth, j = 0, len(body) - 1
+        while j >= 0:
+            depth += body[j].count('}') - body[j].count('{')
+            if depth <= 0:
+                break
+            j -= 1
+        q = re.fullmatch(rf' {{{pad}}}if \((.*)\) \{{', body[j])
+        if not q:
+            break
+        out += [s[pad - 4:] for s in body[:j]] + [f'    if ({_negated(q.group(1))}) {{', '        ' + ret, '    }']
+        body = body[j + 1:-1]
+        pad += 4
+    if not out:
+        return None
+    return out + [s[pad - 4:] for s in body] + lines[end:]
+
+
+def forgotten_returns(decls, code):
+    """[(decls, code)]: a function that seems to return what its last call
+    left in r3 is a `bool` one whose author forgot the `return true`
+    (0045d908: `if (!heap) return false; ... memset(...); n = k; }`). The
+    sign is a `return 0` elsewhere without the extsw an int gets. Also as
+    u32, for the callers that hand the value on."""
+    head, _, rest = code.partition('\n')
+    lines = rest.split('\n')
+    m = re.match(r'(extern "C" )?(int|u32|void\*|u8|bool) (fn_[0-9a-f]{8}\(.*)', head)
+    if not m or not re.search(r'\breturn \((?:int|u32|void\*|u8|bool)\)\(0\);|\breturn 0;', rest):
+        return []
+    lines = list(lines)
+    hit = False
+    for i, s in enumerate(lines):                         # v2 = t2; ... return v2;
+        r = re.fullmatch(r' *return (?:\(\w+\*?\))?\(?(v\d+)\)?;', s)
+        if not r:
+            continue
+        sets = [j for j, x in enumerate(lines) if re.match(rf' *{r.group(1)} = ', x)]
+        if len(sets) == 2 and all(re.search(rf'\b{r.group(1)}\b', x) is None or j in sets or j == i or re.fullmatch(rf' *\w+\*? {r.group(1)};', x)
+                                  for j, x in enumerate(lines)):
+            for j in sets:
+                v = lines[j].split(' = ', 1)[1][:-1]
+                pad = lines[j][:len(lines[j]) - len(lines[j].lstrip())]
+                lines[j] = f'{pad}return {v};'
+            lines[i] = ''
+    for i, s in enumerate(lines):
+        r = re.fullmatch(r' *return (?:\(\w+\*?\))?\(?(t\d+)\)?;', s)
+        if not r or not any(re.match(rf' *{r.group(1)} = \w+\(', x) for x in lines[:i]):
+            continue
+        v = r.group(1)
+        if sum(len(re.findall(rf'\b{v}\b', x)) for x in lines) > 3:
+            continue                                      # tested or used as well
+        lines[i] = ''
+        hit = True
+        for j, x in enumerate(lines[:i]):
+            if re.match(rf' *{v} = \w+\(', x):
+                lines[j] = x.replace(f'{v} = ', '', 1)
+            elif re.fullmatch(rf' *\w+\*? {v};', x):
+                lines[j] = ''
+    if not hit:
+        return []
+    lines = [x for i, x in enumerate(lines) if x or i == len(lines) - 1]
+    body = '\n'.join(_guards(lines) or lines)
+    return [(list(decls), f'{m.group(1) or ""}{ty} {m.group(3)}\n{body}') for ty in ('bool', 'u32')]
 
 
 def null_pointers(decls, code, calls):

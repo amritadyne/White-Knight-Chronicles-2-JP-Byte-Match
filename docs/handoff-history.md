@@ -138,6 +138,28 @@ Add a finished session's notes at the top of "Sessions".
     and 3 copies (a vector parameter's stores to its home are kept).
     References instead of pointer parameters change nothing in scalar code.
     Results as `bool` in inline helpers: 0 exact of 80 shapes.
+  - **The script commands** (about 565 open functions that read values with
+     int,  string,  float, and store
+    them in a list of records): by hand in ,
+    . What makes them match:
+    - the list allocator, an inlined helper:  (00478104 and about 60 more);
+    - a member that gets the value last, before the epilogue, is a **union**
+      (): its store aliases everything, a plain
+       lets the scheduler move the epilogue loads above it (00428ce8,
+      004346c0, 0044c9b4, 004947e0); a  store does the same, a  or
+      an enum member has its own alias class (00453200);
+    - a part of a record chosen by state comes from an inlined accessor that
+      returns the part or 0:  (0045f554, 0045f8e8, 00461198); sign: an
+      address with an offset is compared with 0;
+    -  as an inline accessor, or both
+      branches written out (0044c434, 0044ca60, 004505ec);
+    - a null test GCC lays out as unlikely is a test of a pointer, not of an
+      int (004b30f0: fn_0037a3c4 returns a pointer);
+    - no  of r3 before : the function returns ;
+    -  on a loop counter: it is a 64-bit integer (00450a14).
+  - **Forms:**  ( is , GCC duplicates short endings: 0046c11c) and
+     (a  function that ends without a return gives
+    back what its last call left in r3: 0045d908).
 - **Warden (PC, 2026-12-23):** `beam.py` now runs on Windows (no SIGALRM there:
   a runaway form ends its worker and `_gather` drops the task). Random sample of
   the unmatched functions with the forms of c6b48d6c, matched of searched:
