@@ -270,6 +270,23 @@ Add a finished session's notes at the top of "Sessions".
     Left: 00b027c4/00b03420 8 (`stvx` two places early), 00b02894, 00b02e4c,
     00b03334 and 00b034f0 (vmx transpose), 00b03614, 00b03954, 00b01f0c,
     00b0230c, 00b03c10, 00b042d8, 00b044a8, 00b04790, 00b06074.
+  - **Command writers (0xb40000-0xb49000).** The buffer is
+    `struct Cb { int x[2]; u32* p; void w(u32 a, u32 b) { p[0] = a; p[1] = b;
+    p += 2; } }` (three words: `w3`), one call per register. Cached state is
+    `if (t->v.v == k->v) return; t->v.v = k->v;` where both sides are
+    `union Hv { int v; u16 s; u8 b[4]; }`: the union keeps the store ahead of
+    the load of `c->p` (00b45cb4, 00b45b34). A float colour is also read
+    through a union, `(u8)(k->r * 255.0f)`, and the order of the terms of the
+    `|` is the order of the loads (00b4171c, 00b56570).
+    Address `(t + i * 16) + 336` instead of `t + (i * 16 + 336)`: take
+    `S* z = (S*)t + i; z += 21;`.
+    Near: 00b45ed8 2 and 00b45e64 14 (a byte shifted as `rlwinm rN,rN,16,8,15`,
+    the mask kept), 00b45c4c 12 and 00b45bc8 35 (the same mask), 00b41b9c (one
+    branch target), 00b40ca8/00b42020 27, 00b48040 18, 00b02894 7,
+    00b01cbc/00b01bf4 8 (r8 for r10), 00b5ce1c/00b5ceb0 4, 00b5d9c0 2,
+    00b64a38 8, 00b23834/00b23960 19, 00b2307c 9.
+  - Copies of a `{pointer, count}` pair: `const V& s = t->a; V& d = t->c;
+    cp(s, d, 64);`, references named first (00b65ed8).
   - Swapping adjacent statements automatically still pays on old near misses
     (00aee4d8, 00aee590).
   - **Declare the C library calls (strlen 00bc8710, strcpy 00bc87a0, memcpy
