@@ -18,7 +18,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**34,832 of 51,929 functions match** (21.00% of the code, 1,532 units
+**34,866 of 51,929 functions match** (21.05% of the code, 1,535 units
 complete), 2026-12-23. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -124,9 +124,9 @@ Grep the history for an address before you start on it.
   and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
 - hkMemoryResource: 0xd13108 (98.7%), 0xd13244 (95%), 0xd12e70 (30%).
 - **The middleware (0xa1ff20-0xa2a31c, 0xae88ac-0xb8b000, 0xc5f000-0x1016000)
-  is built at `-O3`** (`config/flags.txt`). Best lead: functions of 60-300 bytes
-  in 0xae88ac-0xb8b000 nobody has tried; written by hand, over half match in two
-  rounds. History: grep "O3 recipes" and "Packet builders".
+  is built at `-O3`** (`config/flags.txt`). Lead: small functions in 0xae88ac-
+  0xb8b000 nobody tried (history: "O3 recipes"). **Right but for nops at labels?**
+  Pad the file to the address mod 16 ("Start address"; Havok not yet retried).
 
 ## Pitfalls
 

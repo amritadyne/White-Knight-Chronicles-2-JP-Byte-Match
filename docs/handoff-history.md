@@ -287,6 +287,31 @@ Add a finished session's notes at the top of "Sessions".
     00b64a38 8, 00b23834/00b23960 19, 00b2307c 9.
   - Copies of a `{pointer, count}` pair: `const V& s = t->a; V& d = t->c;
     cp(s, d, 64);`, references named first (00b65ed8).
+  - **Start address.** `-O3` aligns some labels to 16, and the original's
+    functions start only 4-aligned, so the nops depend on where the function
+    lies in its file. A diff of nothing but nops and branch targets is a match
+    in the wrong place: put `__asm__(".text\n\tnop\n");` with (address mod
+    16) / 4 nops at the top of the file, or the functions before it (00b38f14,
+    00b4848c, 00b41b9c, 00af79bc, 00b5a87c, 00b3970c, 00b39404).
+  - **Sony thread classes (0xb38640-0xb3d800)**, 25 functions from one header:
+    `struct Sem { u32 h; bool b; }` (sc 90 create, 91 destroy, 92 wait, 94
+    post), `struct Mx { u64 x[3]; bool b; }` (lock 0105af08, unlock 0105af28,
+    create 0105afe8, destroy 0105b1c8), `struct Cv { bool b; int c[2]; }`
+    (0105b1e8, 0105af48, signal 0105b228, broadcast 0105b268, wait 0105afa8).
+    Each method is `if (!b) { TRAP } else call;` for Sem and Mx, and
+    `if (!b) { TRAP } call;` for Cv. `struct Sp { u32* p; u32 i, n; Sem s;
+    Mx m; }` is a pool on a stack, `struct Lp { u32 v, c; N* hd; Sem s; Mx m; }`
+    one on a free list. Examples: 00b38cf4, 00b38e08, 00b3b5b8, 00b3970c,
+    00b38a58. A destructor is `if (b) close(); b = false;`, the store outside
+    the test, which jump threading then merges (00b38640, 00b38774).
+    Near: 00b38944 2 (order of two `mr`), 00b38800 31, 00b3b30c 92,
+    00b3bea0 134, 00b3bad4/00b3bbf0 not written.
+  - `if (t->n <= i) { TRAP }` in an inline helper with the test's own
+    arguments; `u16 m = 1 << i` inside the inner `if` (00b2ae10, 00b2aec8).
+    A `bool` store lets later loads move above it, a `u8` store doesn't
+    (00b2ad24, 2 left: operands of one `cmpw` swapped).
+  - Debug assertion text: chain every `<<` call, then `for (;;) { }`
+    (00b76a1c, 4 left). A tail call needs the callee in the same file.
   - Swapping adjacent statements automatically still pays on old near misses
     (00aee4d8, 00aee590).
   - **Declare the C library calls (strlen 00bc8710, strcpy 00bc87a0, memcpy
