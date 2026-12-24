@@ -62,8 +62,8 @@ redrawn from `progress/report.json` with every progress update.</sub>
 - **Units:** 4,662, inferred by [`tools/make_units.py`](tools/make_units.py)
   (3,483 named after RTTI classes).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to get started and [HANDOFF.md](HANDOFF.md)
-for the open leads.
+Want to help? [Collaborating](CONTRIBUTING.md#collaborating) says where to
+start and how to send your work; [HANDOFF.md](HANDOFF.md) has the open leads.
 
 ## Getting started
 

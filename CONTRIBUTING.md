@@ -24,6 +24,38 @@ You need Git, Python 3, Docker and your own copy of the game.
 3. Check that everything works: `python tools/check.py -v > build/check.log`,
    then `tail -1 build/check.log`. It should report the number in the README.
 
+## Collaborating
+
+1. **Say what you want to work on first**, in an issue or in the project's
+   chat, so two people don't solve the same functions. Read
+   [config/claims.txt](config/claims.txt) too. For an area that takes days,
+   ask the maintainer to add a claim for you, or open a draft pull request
+   that adds the line.
+2. **Use your own game files.** Decrypt your own copy; nobody on the project
+   will send you the executable, and please don't post it or ask for it. The
+   private repository that `tools/cloud_setup.sh` names is the maintainer's
+   and isn't shared. If you use cloud machines, make a private repository of
+   your own with the same two files (listed at the top of that script) and
+   pass its name: `sh tools/cloud_setup.sh you/your-repo`.
+3. **Work on a branch of your fork** and send a pull request. The maintainer
+   merges, regenerates the tool output and updates the totals.
+4. **Start with a small pull request**, about five to ten functions. It shows
+   that your setup gives the same results as ours before you put in more time.
+   After that, send finished work every day or so rather than in one big batch.
+
+### Where to start
+
+| Area | What to expect |
+| --- | --- |
+| Near-misses in game code, below `0xa1ff20` | The best first job. `sh tools/agent_start.sh` lists them in `build/start/`; about 200 functions are above 80% |
+| C++ standard library, `0x101c000-0x1058000` | 84 functions. About 20 are under 750 bytes, the rest run up to 10 KB. `python tools/research/unm.py 101c000 1058000` lists them, HANDOFF.md has the leads |
+| Havok, `0xc80000-0x1000000` | **Ask first.** It is paused; the plan is in [docs/research/middleware.md](docs/research/middleware.md) |
+| Other middleware, `0xa1ff20-0xb8b000` | **Ask first.** The project's own agent works here |
+| The tools (`tools/`) | **Ask first.** One change can lose matches everywhere, and it needs the full cycle to measure |
+
+Functions over 1 KB rarely match so far, whoever tries. Don't spend a large
+budget on them without talking to the maintainer.
+
 ## Matching a function by hand
 
 1. **Pick one.** `build/check.log` lists every compiled function that does
@@ -55,6 +87,19 @@ work here: the hard rules, the pattern-research loop (`tools/deltas.py`,
 `tools/lift_try.py`) and how to measure a change. Claude Code loads it
 automatically through `CLAUDE.md`; for other agents, point them at it.
 Review what an agent commits like any other contribution.
+
+- **Tell it that you are an outside contributor**, and which area it has. It
+  then follows the section of that name in AGENTS.md. For example:
+
+  > Read AGENTS.md. You work for an outside contributor. Your area is the C++
+  > standard library, functions under 750 bytes. Match five to ten, then stop
+  > and report how many matched and what it cost.
+
+- **Set a spending limit** and look at the cost per match after the first
+  batch. Small functions and copies of solved ones are cheap; the cost climbs
+  quickly with size.
+- **Give each agent its own area and its own checkout.** Two agents in one
+  checkout overwrite each other's work.
 
 ## Rules that keep merges painless
 
@@ -92,11 +137,40 @@ python tools/port_usa.py --write
 python tools/check.py -v > build/check.log; tail -1 build/check.log
 ```
 
-It takes about 1.5 hours. Run only one pipeline at a time, and don't edit
+It takes from a few minutes to over an hour, depending on your CPU and on how
+many variants were tried before. Run only one pipeline at a time, and don't edit
 `tools/` while one is running. `tools/try.py` runs alongside it safely.
 
 ## Pull requests
 
-CI compiles every source file (no game executable is needed for that) and
-publishes the committed progress report. Say in the PR what matched and how:
-the function count from `tail -1 build/check.log`, before and after.
+```sh
+git switch -c my-area                  # on your fork, from an up-to-date main
+# ... match functions in src/game/ ...
+python tools/check.py -v > build/check.log
+tail -1 build/check.log                # the total, for the pull request
+grep "warning:" build/check.log        # must print nothing
+git checkout -- progress               # the check rewrites it: leave it out
+git status                             # only the files you mean to send
+```
+
+**What belongs in it:** your files in `src/game/`, their lines in
+`config/symbols.txt` and `config/flags.txt`, and additions to `include/`.
+
+**What doesn't:** `progress/`, regenerated files, the totals in README.md and
+HANDOFF.md, `docs/handoff-history.md`, and anything from the game. Don't use
+`tools/land.py`, which pushes straight to main.
+
+**In the description,** give the totals before and after, the addresses that
+match, and what you learned: the source form that worked, and what you tried
+on functions that didn't match. The maintainer adds that to the project notes,
+so the next person doesn't repeat it.
+
+**Before it is merged,** GitHub checks that every source file compiles and is
+mapped (it has no game files, so it can't check matches), and the maintainer
+runs the full check. A pull request that loses an existing match has to be
+fixed first. If main has moved, merge it into your branch.
+
+If you use code or ideas from another project, name it and its license in the
+file. Never use leaked source or SDK files. Your contributions are published
+under the project's [MIT license](LICENSE). Commits show your git name and
+email in public; GitHub's `noreply` address keeps the email private.

@@ -44,6 +44,25 @@ work for hours without supervision and without breaking things.
    `python tools/check.py -v > build/check.log` (a few minutes). Every claim
    of progress is measured against this number.
 
+## If you work for an outside contributor
+
+Someone without write access to this repository, working on a fork. Read
+[Collaborating](CONTRIBUTING.md#collaborating) and
+[Pull requests](CONTRIBUTING.md#pull-requests); they replace the maintainer's
+steps in this file:
+
+- `orig/EBOOT.elf` is your human's own copy. If it is missing, ask them. Don't
+  try to reach `amritadyne/wkc2-orig` or look for the file online.
+- Stay in the area your human agreed with the maintainer. Skip
+  `config/jobs.txt`: those jobs are for the maintainer's agents.
+- Don't run `tools/land.py`, push to main, or edit the totals, HANDOFF.md or
+  `docs/handoff-history.md`. Commit to a branch of the fork. What you learned
+  goes in the pull request's description; open it only if your human said so.
+- "The 5-hour limit" describes the maintainer's plan. Follow your human's
+  budget, and report the matches and the cost after each batch.
+
+The hard rules below apply to everyone.
+
 ## Hard rules
 
 - **Never commit game data.** That covers anything in `orig/` but its README,
