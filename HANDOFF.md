@@ -5,8 +5,6 @@ Read this first; it is short on purpose. Everything older is in
 for an address or a form name, don't read it.** The rules are in
 [AGENTS.md](AGENTS.md).
 
-_Last updated: 2026-12-23._
-
 ## What this is
 
 A matching decompilation of **White Knight Chronicles II**, Japanese release
@@ -19,7 +17,7 @@ about the compiler and the lifter is in
 ## Current state
 
 **34,973 of 51,929 functions match** (21.26% of the code, 1,541 units
-complete), 2026-12-23. Update this number and the README's with every push.
+complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
 `python3 tools/research/remaining.py` prints it again):
@@ -50,7 +48,7 @@ By size, the unmatched game functions are 620 of up to 64 bytes, 1,471 of
 3. **Havok and library classes as real C++** (`tools/research/README_hk.md`):
    constructors, destructors and finish functions depend on the number of
    inheritance levels. One wrong level shows up as swapped registers.
-   Paused 2026-12-23. The strategy is in [docs/research/middleware.md](docs/research/middleware.md): read it first.
+   Paused here, offered to others in [docs/help-wanted.md](docs/help-wanted.md). Strategy: [docs/research/middleware.md](docs/research/middleware.md).
 4. **Open-source libraries: compile the real source.** Squirrel 2.2.3
    (`src/game/squirrel/`, `include/squirrel/README.md`) matched all but one of
    its functions. `tools/research/libmap.py` finds a library's functions by calls.
@@ -108,7 +106,7 @@ Grep the history for an address before you start on it.
 - Timers: about 300 functions read `mftb`; most don't lift yet. Needed: the
   two-name begin, a struct-typed thread-local, a stream pointer read before
   the `if` (`include/wkc2_hktimer.h`).
-- Reflection files (`tools/hkrefl.py -v`): 24 of 93 left: a constructor
+- Reflection files (`tools/hkrefl.py --dry -v`): 24 of 93 left: a constructor
   called out of line (0xe013ac), a default value read from another global
   (0xdec488, 0xc94920), float members (0xf25cd8).
 - **C++ library, 0x101c000-0x1058000** (`python3 tools/research/unm.py

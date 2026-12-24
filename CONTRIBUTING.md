@@ -26,11 +26,12 @@ You need Git, Python 3, Docker and your own copy of the game.
 
 ## Collaborating
 
-1. **Say what you want to work on first**, in an issue or in the project's
-   chat, so two people don't solve the same functions. Read
-   [config/claims.txt](config/claims.txt) too. For an area that takes days,
-   ask the maintainer to add a claim for you, or open a draft pull request
-   that adds the line.
+1. **Pick a task from [docs/help-wanted.md](docs/help-wanted.md)** and start.
+   The project's own agents stay off that list, so there is nothing to claim.
+   Mention in the project's chat or in an issue what you're on. Something that
+   isn't on the list is welcome too, but tell us first: our agents may be
+   working on it. That goes above all for the tools (`tools/`), where one
+   change can lose matches everywhere.
 2. **Use your own game files.** Decrypt your own copy; nobody on the project
    will send you the executable, and please don't post it or ask for it. The
    private repository that `tools/cloud_setup.sh` names is the maintainer's
@@ -42,19 +43,6 @@ You need Git, Python 3, Docker and your own copy of the game.
 4. **Start with a small pull request**, about five to ten functions. It shows
    that your setup gives the same results as ours before you put in more time.
    After that, send finished work every day or so rather than in one big batch.
-
-### Where to start
-
-| Area | What to expect |
-| --- | --- |
-| Near-misses in game code, below `0xa1ff20` | The best first job. `sh tools/agent_start.sh` lists them in `build/start/`; about 200 functions are above 80% |
-| C++ standard library, `0x101c000-0x1058000` | 84 functions. About 20 are under 750 bytes, the rest run up to 10 KB. `python tools/research/unm.py 101c000 1058000` lists them, HANDOFF.md has the leads |
-| Havok, `0xc80000-0x1000000` | **Ask first.** It is paused; the plan is in [docs/research/middleware.md](docs/research/middleware.md) |
-| Other middleware, `0xa1ff20-0xb8b000` | **Ask first.** The project's own agent works here |
-| The tools (`tools/`) | **Ask first.** One change can lose matches everywhere, and it needs the full cycle to measure |
-
-Functions over 1 KB rarely match so far, whoever tries. Don't spend a large
-budget on them without talking to the maintainer.
 
 ## Matching a function by hand
 
@@ -88,17 +76,17 @@ work here: the hard rules, the pattern-research loop (`tools/deltas.py`,
 automatically through `CLAUDE.md`; for other agents, point them at it.
 Review what an agent commits like any other contribution.
 
-- **Tell it that you are an outside contributor**, and which area it has. It
+- **Tell it that you are an outside contributor**, and which task it has. It
   then follows the section of that name in AGENTS.md. For example:
 
-  > Read AGENTS.md. You work for an outside contributor. Your area is the C++
-  > standard library, functions under 750 bytes. Match five to ten, then stop
-  > and report how many matched and what it cost.
+  > Read AGENTS.md. You work for an outside contributor. Your task is
+  > number 1 in docs/help-wanted.md. Match five to ten functions, then stop and
+  > report how many matched and what it cost.
 
 - **Set a spending limit** and look at the cost per match after the first
   batch. Small functions and copies of solved ones are cheap; the cost climbs
   quickly with size.
-- **Give each agent its own area and its own checkout.** Two agents in one
+- **Give each agent its own task and its own checkout.** Two agents in one
   checkout overwrite each other's work.
 
 ## Rules that keep merges painless
@@ -114,12 +102,6 @@ Review what an agent commits like any other contribution.
 - **Never commit game files.** That means anything in `orig/` except its
   README, `Game Files/`, patches or `.pkg` files. `.gitignore` covers the
   usual paths; check `git status` before committing.
-- **Check claims before you start.** Pull, then read
-  [config/claims.txt](config/claims.txt) and skip anything listed there. A
-  claim older than 14 days with no commit from its claimant since is
-  expired, and anyone may take it over. Adding a claim of your own is
-  optional, and you don't need to push it before starting: include it with
-  your work, or ask a maintainer to add it for a longer effort.
 - Text files are UTF-8 with LF line endings (`.gitattributes` enforces it).
 
 ## Improving the tools
