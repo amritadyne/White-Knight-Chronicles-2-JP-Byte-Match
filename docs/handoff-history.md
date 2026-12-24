@@ -395,10 +395,22 @@ Add a finished session's notes at the top of "Sessions".
     takes its number under a mutex (00b7ae68); a derived-to-base pointer
     keeps a second copy of a register (00b7e1f8); the vertical blank wait
     (00b7a270); a format test as `switch` returning bool (00b775dc).
-    Closest left here: 00b8a930 2 (at -O2), 00b89d40, 00b89f90, 00b84fa0 and
+    Closest left here: 00b8a930 2 (at -O2), 00b89f90, 00b84fa0 and
     00b76a1c 4, 00b84c0c 14, 00b7bf50 16, 00b7a4e0 and 00b89b98 18, 00b8afdc
     25, 00b7d904 30. 00b8313c (surface setter, 1,212 bytes) has the right
     shape; what is missing is a second test of the chosen target.
+  - **Search named alternatives together** (`alt.py` in
+    `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
+    a source template with a list of choices per place, single changes plus
+    random pairs. It took 00b89d40 to 0 in one run: `w48`, only ever set to
+    zero, had to be a pointer. Give field types as choices, not only orders.
+  - A loop the compiler unswitches shows its source in the order of the
+    tests: 00b76f0c (mip chain size, 1,408 bytes) computes the block size
+    with nested `?:` in an inline and tests "compressed" outside it;
+    `if (n > 1)` around the loop fixes the last 4. 00b777dc (pitch) is a
+    `switch` with doubled, quadrupled, 8 and 16 byte cases.
+    00b89f90 is still 4 off (retry with the pointer `w48`); 00b89b98 and
+    00b8a050 use the same block type. 00b77a8c (3,048 bytes) not tried.
   - Swapping adjacent statements automatically still pays on old near misses
     (00aee4d8, 00aee590).
   - **Declare the C library calls (strlen 00bc8710, strcpy 00bc87a0, memcpy
