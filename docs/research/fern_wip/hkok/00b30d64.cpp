@@ -1,0 +1,10 @@
+extern "C" void stub_any();
+#include "wkc2.h"
+typedef unsigned long long u64;
+extern "C" { int fn_01059288(u32, int); int fn_00bcc1d0(const char*, ...); u32 fn_00b6a67c(); void* fn_00bcdf30(u32, u32); int fn_01059448(void*, int, int, int, int); }
+static inline int sc1(u64 a1, int k) { register u64 p1 __asm__("3") = a1; register u64 n __asm__("11") = k; __asm__ volatile ("sc" : "+r"(p1), "+r"(n) : : "r0", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); return p1; }
+static inline int sc2(u64 a1, u64 a2, int k) { register u64 p1 __asm__("3") = a1; register u64 p2 __asm__("4") = a2; register u64 n __asm__("11") = k; __asm__ volatile ("sc" : "+r"(p1), "+r"(p2), "+r"(n) : : "r0", "r5", "r6", "r7", "r8", "r9", "r10", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); return p1; }
+static inline int sc4(u64 a1, u64 a2, u64 a3, u64 a4, int k) { register u64 p1 __asm__("3") = a1; register u64 p2 __asm__("4") = a2; register u64 p3 __asm__("5") = a3; register u64 p4 __asm__("6") = a4; register u64 n __asm__("11") = k; __asm__ volatile ("sc" : "+r"(p1), "+r"(p2), "+r"(p3), "+r"(p4), "+r"(n) : : "r0", "r7", "r8", "r9", "r10", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); return p1; }
+struct G { int x[2]; u32 sp, q; u64 th; u32 pt; }; extern G g __asm__("lbl_01550c28");
+int f() { G* p = &g; int r; u64 v; r = fn_01059288(p->sp, 1); if (r) { fn_00bcc1d0("cellSpursDetachLv2EventQueue failed %d\n", r); return r; } r = sc4(p->pt, 0, 0, 0, 138); if (r) { fn_00bcc1d0("sys_event_port_send failed %d\n", r); return r; } r = sc2(p->th, (u32)&v, 44); if (r) { fn_00bcc1d0("sys_ppu_thread_join failed %d\n", r); return r; } r = sc1(p->pt, 137); if (r) { fn_00bcc1d0("sys_event_disconnect failed %d\n", r); return r; } r = sc1(p->pt, 135); if (r) { fn_00bcc1d0("sys_event_port_destroy failed %d\n", r); return r; } r = sc2(p->q, 0, 129); if (r) fn_00bcc1d0("sys_event_queue_destroy failed %d\n", r); return r; }
+// as ._Z1fv 00b30d64

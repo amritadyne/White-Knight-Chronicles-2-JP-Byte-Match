@@ -1,0 +1,36 @@
+import mo1; from mo1 import SC,CO,SI,PN,RG,AS,FL,HD,gg
+from mab import *
+O={k:list(v) for k,v in F.items()}; F.clear()
+from mam import main
+import itertools as it
+P1=[];P2=[]
+for ini in ('n->nx = 0; n->id = 0; n->a = 0; n->b = 0;','n->id = 0; n->a = 0; n->b = 0; n->nx = 0;'):
+ for al in ('N* n = 0; u32 u = t->used + sizeof(N); if (t->cap > u) { n = (N*)(t->buf + t->used); t->used = u; INI }','u32 o = t->used; u32 u = o + sizeof(N); N* n = 0; if (t->cap > u) { n = (N*)(t->buf + o); t->used = u; INI }','N* n = 0; if (t->used + sizeof(N) < t->cap) { char* p = t->buf + t->used; t->used += sizeof(N); n = (N*)p; INI }'):
+  for tl in ('if (t->first == 0) t->first = n; else t->last->nx = n; t->last = n; t->cnt++;','if (t->first) { t->last->nx = n; } else { t->first = n; } t->last = n; t->cnt++;','if (t->first) { t->last->nx = n; t->last = n; t->cnt++; } else { t->cnt++; t->first = n; t->last = n; }'):
+   P1.append(SI+'struct N { u32 id; int a, b; N* nx; }; struct T { int x[8]; int cnt; N* first; char* buf; u32 cap, used; N* last; };\nvoid f(T* t, const char* s) { %s n->id = fn_00b63da8(s); %s }'%(al.replace('INI',ini),tl))
+  for tl in ('if (t->g->first == 0) t->g->first = n; else t->last->nx = n; t->last = n; t->g->cnt++;','G* g = t->g; if (g->first) t->last->nx = n; else g->first = n; t->last = n; g->cnt++;','if (t->g->first) t->last->nx = n; else t->g->first = n; t->last = n; t->g->cnt++;'):
+   P2.append(SI+'struct N { u32 id; int a, b, c, d; N* nx; }; struct G { int x; int cnt; N* first; }; struct T { int x[10]; char* buf; u32 cap, used; G* g; N* last; };\nvoid f(T* t, const char* s) { %s n->id = fn_00b63da8(s); %s }'%(al.replace('INI',ini.replace('n->b = 0;','n->b = 0; n->c = 0; n->d = 0;')),tl))
+C('00b5d114','P1TPKc',*P1); C('00b5d024','P1TPKc',*P2)
+C('00b31258','iiPvii',*[SC+'extern "C" int fn_00bcc1d0(const char*, ...); extern "C" void* fn_00bcdf30(int, int); extern "C" int fn_01059448(void*, void*, int, int, int); extern void* gs __asm__("lbl_01550c28");\nvoid f(int a, int b, void* c, int d, int e) { int r = sc4((u16)a, (u16)b, 169); if (r == 0) { gs = fn_00bcdf30(128, 4096); %s if (r2) fn_00bcc1d0("cellSpursInitialize() failed : %%d\\n", r2); } else fn_00bcc1d0("sys_spu_initialize(%%d, %%d) failed : %%d\\n", a, b, r); }'%x for x in ('int r2 = fn_01059448(gs, c, d, e, 0);',)])
+F['00b31258'].append(('w',F['00b31258'][0][1].replace('int r2 =','r =').replace('r2','r')))
+C('00b33ab4','P1TPjPhS1_',*[RG+'u32 f(T* t, u32* a, u8* b, u32* i) { %s }'%b for b in (
+ 'fn_0105af08(t->lk, 0); *a = 0; u32 r = 0; u32 j = (t->rd + 1) % t->n; if (t->wr != j) { E* e = &t->e[j]; *i = j; *a = t->id; u32 v = e->v; *b = e->b; e->b = 0; r = v; } fn_0105af28(t->lk); return r;',
+ 'fn_0105af08(t->lk, 0); *a = 0; void* r = 0; u32 j = (t->rd + 1) % t->n; if (t->wr != j) { E* e = &t->e[j]; *i = j; *a = t->id; r = (void*)e->v; *b = e->b; e->b = 0; } fn_0105af28(t->lk); return (u32)r;',
+ 'fn_0105af08(t->lk, 0); *a = 0; u32 r = 0; u32 j = (t->rd + 1) % t->n; if (t->wr != j) { E* e = &t->e[j]; *i = j; *a = t->id; r = (int)e->v; *b = e->b; e->b = 0; } fn_0105af28(t->lk); return r;',)])
+RG2=RG.replace('struct T','static inline E* at(E* e, u32 i) { return e + i; } struct T')
+C('00b33998','P1TPjS1_',*[RG2+'u32 f(T* t, u32* a, u32* i) { %s }'%b.replace('W1',w).replace('W2',w2).replace('W3',w3) for w in ('E* e = &t->e[t->wr];','') for w2 in ('t->wr','w') for w3 in ('t->e[t->wr].b = 0;','E* q = &t->e[t->wr]; q->b = 0;') for b in (
+ '*a = 0; fn_0105af08(t->lk, 0); u32 r = 0; u32 w = t->wr; W1 u32 j = (w + 1) % t->n; if (j != t->rd) { *i = W2; r = t->e[w].v; *a = t->id; W3 } fn_0105af28(t->lk); return r;',
+ '*a = 0; fn_0105af08(t->lk, 0); u32 r = 0; u32 j = (t->wr + 1) % t->n; if (j != t->rd) { u32 w = t->wr; *i = W2; E* e = t->e; r = e[w].v; *a = t->id; e[t->wr].b = 0; } fn_0105af28(t->lk); return r;',
+ '*a = 0; fn_0105af08(t->lk, 0); u32 r = 0; u32 w = t->wr; u32 o = w * 12; u32 j = (w + 1) % t->n; if (j != t->rd) { *i = W2; E* e = t->e; r = ((E*)(o + (u32)e))->v; *a = t->id; e[t->wr].b = 0; } fn_0105af28(t->lk); return r;')])
+P=[]
+for pre in ('t->n--; if (t->n < 0) { ER t->n = 0; }','if (--t->n < 0) { ER t->n = 0; }','t->n--; if (t->n < 0) { ER }'):
+ for ty in ('u32','int','u64'):
+  for lp in ('H* h = t->h; for (u32 i = 0; i < 32; i++) fn_00b79c10(h, i, t->s[t->n][i]); fn_00b82fa0(h->p + 24);','for (u32 i = 0; i != 32; i++) fn_00b79c10(t->h, i, t->s[t->n][i]); fn_00b82fa0(t->h->p + 24);'):
+   P.append(CO+'typedef unsigned long long u64_; extern "C" int fn_00b79c10(void*, u32, u32); extern "C" int fn_00b82fa0(char*);\nstruct H { int x[25]; char* p; }; struct T { int a; H* h; int y[248]; int n; u32 s[8][32]; };\n'+'void f(T* t) { %s }'%(pre.replace('ER','fn_00c6b7a8(fn_00c61740(fn_00c61740(co, "[me] meRenderEngine::PopRenderState error : "), "stack under flow"));')+lp.replace('(u32 i','(%s i'%ty.replace('u64','u64_'))))
+C('00b59ccc','P1T',*P)
+C('00b76a1c','P1TS0_',*[CO+'extern "C" int fn_00bc8580(void*, void*, u32); extern "C" void* fn_00c6d290(void*, int);\nstruct R { u32 b, e, c; }; struct T { int x[5]; R* r; };\nvoid f(T* t, T* s) { %s }'%b.replace('ASR',AS) for b in ('R* a = s->r; R* b = t->r; u32 n = a->c - a->b; if (b->e - b->b < n) { ASR } fn_00bc8580((void*)t->r->b, (void*)s->r->b, n);','R* a = s->r; R* b = t->r; u32 d = b->b; u32 p = a->b; u32 n = a->c - p; if (b->e - d < n) { ASR } else fn_00bc8580((void*)d, (void*)p, n);','u32 n = s->r->c - s->r->b; if (t->r->e - t->r->b >= n) { fn_00bc8580((void*)t->r->b, (void*)s->r->b, n); return; } ASR','R* a = s->r; R* b = t->r; u32 p = a->b; u32 n = a->c - p; u32 d = b->b; if (b->e - d >= n) { fn_00bc8580((void*)d, (void*)p, n); return; } ASR')])
+C('00b25fc0','P1Tjh',*[ 'struct I { u32 n; u32 off; }; struct E { u8 b; int x[4]; };\nstruct Rl { u32 h; int o; }; extern "C" %s fn_00b2efcc(Rl*);\nstruct T { int x[2]; Rl r; };\nvoid f(T* t, u32 i, %s v) { %s }'%(rt,vt,b) for rt in ('char*','u32') for vt in ('u8','bool') for b in ('Rl* r = &t->r; RT p = fn_00b2efcc(r); I* q = (I*)(p + r->o); if (i < q->n) ((E*)(p + q->off))[i].b = v;'.replace('RT',rt),'Rl* r = &t->r; RT p = fn_00b2efcc(r); I* q = (I*)(p + r->o); if (i >= q->n) return; *(u8*)(i * 20 + (u32)(p + q->off)) = v;'.replace('RT',rt),'Rl& r = t->r; RT p = fn_00b2efcc(&r); I* q = (I*)(p + r.o); if (i < q->n) { E* e = (E*)(p + q->off); e[i].b = v; }'.replace('RT',rt))])
+F['00b25fc0']+=[(k+'b',s.replace('P1Tjh','P1Tjb')) for k,s in F['00b25fc0']] if 0 else []
+FD=FL+HD+'extern "C" int fn_00bcdc80(const char*, ...); extern char er[] __asm__("lbl_0120b2d8");\nint f(char* s, int n, Ix** x) { %s %s }'
+C('00b2429c','PciPP2Ix',*[FD%(g,b) for g in gg for b in ('if (d->ty == 1) { fn_00bcdc80(er); return 0; } if (d->ty == 2) { d->u = fn_00bcd260(s); d->v = fn_00bcd260(s + 8); return 1; } return 0;','if (d->ty == 2) { d->u = fn_00bcd260(s); d->v = fn_00bcd260(s + 8); return 1; } if (d->ty == 1) fn_00bcdc80(er); return 0;','int r = 0; if (d->ty == 1) { fn_00bcdc80(er); r = 0; } else if (d->ty == 2) { d->u = fn_00bcd260(s); d->v = fn_00bcd260(s + 8); r = 1; } return r;','bool r = false; if (d->ty == 1) { fn_00bcdc80(er); r = false; } else if (d->ty == 2) { d->u = fn_00bcd260(s); d->v = fn_00bcd260(s + 8); r = true; } return r;')])
+if __name__=='__main__': main()
