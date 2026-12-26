@@ -3455,4 +3455,5 @@ src/hkrefl/*.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
 
 # Hand-written middleware: other middleware (o3_), Havok (hklock_).
 src/game/o3_*.cpp -O3
+src/game/u2_*.cpp -O2 -fno-optimize-sibling-calls
 src/game/hklock_*.cpp -O3 -fno-strict-aliasing -fno-exceptions

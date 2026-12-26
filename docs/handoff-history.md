@@ -439,6 +439,29 @@ Add a finished session's notes at the top of "Sessions".
     three copy loops `int` counters.
   - Correction to the SPURS entry above: 00b754f8, 00b75920 and 00b76130 were
     matched before; that landing gained 5.
+  - **New unit: Sony's FIOS library, about 00ad0000-00ae8258** (the strings
+    say `FIOS:`; also PSARC archives, memory streams, file handles and
+    edgezlib's inflate queue). Hardly any of it had been tried by hand. The
+    code is plain C++ and most functions match at the first or second try.
+    - 00ade780-00adffac, the wrappers of mutex, cond, rwlock and thread, is
+      plain `-O2` (tail calls present): `u1_*.cpp`.
+      00ae0000-00ae8258 is `-O2 -fno-optimize-sibling-calls`: `u2_*.cpp` in
+      config/flags.txt, as 00ae1970 already had.
+    - Wrapper shape: `Mt* p = &t->m; if (likely(iv.m.y != p->y)) { int r =
+      call(p); if (unlikely(r != 0)) log("...", t->nm, r, strerror(r)); }
+      else log("... invalid ...", t->nm);` with `__builtin_expect`. The
+      pointer local gives the leading `addi r9,r3,16`, and the operand order
+      of the comparison is visible in the code.
+    - Callees of the same unit have no `nop` after the `bl` and need a
+      `static noinline` stand-in with the right prototype (varargs for the
+      log function).
+    - A by-value struct parameter of two `u16` (a version) gives the
+      `stw r4,168(r1)` of an unused argument.
+    - A small struct returned by value: with a copy constructor the hidden
+      pointer is kept extended (`clrldi r30,r3,32`).
+  - 00b840cc and 00b847c4 (8 texture units): the member's store has to be in
+    a base class constructor; as a statement of the constructor it is
+    scheduled too early.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
