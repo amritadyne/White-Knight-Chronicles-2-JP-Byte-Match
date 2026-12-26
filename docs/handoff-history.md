@@ -395,10 +395,11 @@ Add a finished session's notes at the top of "Sessions".
     takes its number under a mutex (00b7ae68); a derived-to-base pointer
     keeps a second copy of a register (00b7e1f8); the vertical blank wait
     (00b7a270); a format test as `switch` returning bool (00b775dc).
-    Closest left here: 00b8a930 2 (at -O2), 00b89f90, 00b84fa0 and
-    00b76a1c 4, 00b84c0c 14, 00b7bf50 16, 00b7a4e0 and 00b89b98 18, 00b8afdc
+    Closest left here: 00b8a930 2 (at -O2), 00b89f90, 00b76a1c 4, 00b84c0c 14, 00b7bf50 16, 00b7a4e0 and 00b89b98 18, 00b8afdc
     25, 00b7d904 30. 00b8313c (surface setter, 1,212 bytes) has the right
     shape; what is missing is a second test of the chosen target.
+  - 00b84fa0 (swap 32-byte tile rows): the exit test sits before the pointer
+    step, `y += 2; if (y == 16) break; r += 128;` in a `for (;;)`.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
