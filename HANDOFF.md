@@ -76,14 +76,14 @@ Grep the history for an address before you start on it.
   as they hold objects with destructors, mostly in pairs. List: `kin.py -p`;
   read: `asm.py`; write the *class* as a template and search it with `climb.py`
   (all in `tools/research/`). Rules: grep the history for "Heron". Handles:
-  `include/wkc2_ref.h`; a callee in the same file: a noinline stub.
+  `include/wkc2_ref.h`; a callee in the same file: a noinline stub. About 330 use the
+  allocator's handle, `K(tag)`: `src/game/pool_*.cpp`. 12 static initializers left (`tools/staticinit.py`).
 - `member_arrays_at`: 326 have the shape, 13 matched. Close: fn_0068b4c4, fn_003fa8b8.
 - **Inlined vector maths** (1,400 functions, Sony vectormath and Havok): solve
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in
   `tools/vmath.py`; the lifter then uses it everywhere. Next: node matrices
   in larger functions (0018fb7c, 004d105c), a transform's inverse (00b65280).
-- Byte arrays at a large offset (deltas group 7, 48 functions, fn_00570e24): the original splits 3168 into 3152 + 16; ours gives `lbzx`. Put the array in
-  a nested struct at another offset than a multiple of 16 (`byte_tables_wide.cpp`).
+- Byte arrays at a large offset (deltas group 7, 48 functions, fn_00570e24): the original splits 3168 into 3152 + 16; ours gives `lbzx`. Put the array in a nested struct at another offset than a multiple of 16 (`byte_tables_wide.cpp`).
 - **Large functions, written instead of lifted** (`src/game/script_*.cpp`: the
   script commands, `int f(script_value* v, int n)`, 0x4ef468-0x508658, and
   `cache_*.cpp`): 160 unmatched functions inline the same sorted-cache
@@ -93,8 +93,7 @@ Grep the history for an address before you start on it.
 - **Only an operand order differs** (`add`, `cmplw`): it follows the number of
   declarations before the function. Sweep `header_decls<N>`, N 1-479
   (`script_0050655c.cpp`). Or an inline accessor (`record_params`).
-- `ptr_hoists` has not run below 0xbd0000 (56 near-misses have the shape).
-- Factory functions, 8 at 96-99%: `docs/research/nearmiss_0102eda0.cpp`.
+- `ptr_hoists` has not run below 0xbd0000 (56 near-misses have the shape). Factory functions, 8 at 96-99%: `docs/research/nearmiss_0102eda0.cpp`.
 
 **Havok and libraries**
 - Unmatched constructor and destructor pairs: `tools/research/pairs.py`
@@ -189,8 +188,7 @@ python tools/deltas.py build/nearmiss_check.log [N]  # near-misses grouped by in
 
 - The maintainer's commits are authored as amritadyne (set in this
   repository's git config). Contributors commit as themselves. Progress
-  commits are titled
-  `N functions match: <what changed>`.
+  commits are titled `N functions match: <what changed>`.
 - Every progress commit: run the pipeline to convergence, compare the matched
   set with the last commit (lost/gained), redraw the map, update the README
   and HANDOFF numbers.

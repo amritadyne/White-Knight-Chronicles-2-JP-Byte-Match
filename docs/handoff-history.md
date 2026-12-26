@@ -16,6 +16,55 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, functions with allocator handles (2026-12-26): 84 functions, `src/game/pool_*.cpp`.**
+  `fn_0002b48c(tag)` is the *constructor* `K::K(int)` of a 12-byte handle
+  (`struct K { u32 a, b, c; K(int); K() {} };`), not a function that returns a
+  struct. The registers are the same either way, but the object's address
+  escapes, so the last call is no longer a tail call. The handle goes by value
+  to `fn_0002b9a0(K, size, 0)` (alloc), `fn_0002b8ec(K, p, n)` (free),
+  `fn_0002baf8(size, K)` / `fn_0002ba04` (operator new / new[]) and to deletes
+  `f(p, K, p)`. What decides the bytes:
+  - a handle built at 124 and copied to 112: a wrapper that takes `const K&`
+    (`Fr(const K& k, void*& p, u32 n)`); built in place: the direct call. A
+    slot at 136 used twice: a local `K k(t)` shared by several calls.
+  - `operator new(size, const K&) throw()` or placement `new (alloc) T`: both
+    occur; the null test stays only with `throw()` or the placement form.
+  - array new: `T* r = 0; if (p) { r = p; for (...) p[i].init(); } return r;`.
+  - `if (ptr)` keeps the block in line, `if (int)` moves it to the end.
+  - an empty-destructor guard doesn't stop a tail call when the callee can't
+    throw; a local whose address escaped does.
+  - temporaries' stack order follows the inline setters (000db694). A base
+    constructor's dead vtable store leaves its address loaded early (005dbd64).
+  Near-misses, one or two words off: 007da644, 006638c4, 0006aee0, 007e94cc,
+  005179f8+00517b14, 00294508+002946b0. Not solved: 0051c5f8, 001b0778+001b0a78,
+  005ee670+005ee8c0, 004cd3a0, 001d0c00, 002cbfb8+002cc340 (landing pads).
+
+- **Heron, static initializers (2026-12-26): 53 functions, 72 KB.**
+  `tools/staticinit.py` writes a game file's `__static_initialization_and_
+  destruction_0(int, int)` as the file's globals (src/init/), up to 6.5 KB each.
+  - One .bss block, laid out in the order GCC first sees each global used. The
+    initializer's own come in source order (= address order after the two
+    header objects); those lying before the header objects were used by earlier
+    functions, and their source order is the order of the calls. `stub_place()`
+    takes the addresses in the original's order. It must store or return them:
+    passing one to a call changed nothing. Pad with ints: a char array is
+    aligned to 8 or more.
+  - A header gives nine constants in a fixed order (0x11af920, 11af924 as short,
+    11af91c, colours fff5b2ff, f0ed83ff, ffe67dff, 11af910, 11af8d4, 11af8d0).
+  - Names must be literals, not externs: registers differ. The literal's text
+    doesn't matter, so the string's address stands for it.
+  - 0067a968: its tables have a TOC slot each: `section(".data1")`.
+  - By hand (pass the file to the tool): 0002b758, 008ffdf4, 004eab60, 0067a968, 00944a54.
+  - Left: 00731978 99.7%, 0087550c 99.3%, 006fa694 98.1%,
+    008930a4 97.0%, 008ede54 97% (store order of a 16-byte copy), 006cd680
+    96.9%, 0004675c 92% (two repeated colours), 0008dce0 47%; not walked:
+    00176164, 0022ec48, 002b1930 (its destroy block writes vtables), 008a49c8.
+  - **Pool handles:** fn_0002b48c(tag) returns 12 bytes by value, and 430
+    unmatched functions below 0xa1ff20 call it. The second copy in the frame
+    (`char l[24]` in the lifted code) is an inline wrapper, `inline void Free(const K&
+    k, void*& p, u32 n) { fn_0002b8ec(k, p, n); }` (0006ae5c, exact).
+    `tools/handles.py` rewrites lifted code so; beam.py starts from it with
+    WKC2_BEAM_START=handles.
 - **Heron (landing pads of game classes, 2026-12-26): 177 functions.**
   Unmatched functions with landing pads below 0xa1ff20 are mostly pairs (C1/C2
   or D1/D2 of one class): `tools/research/kin.py -p -n 1024` lists them. Read
