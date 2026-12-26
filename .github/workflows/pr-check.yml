@@ -1,0 +1,30 @@
+name: Pull request screening
+
+# Runs main's own copy of tools/pr_check.py over a fork's changes. It is
+# pull_request_target so that a pull request can't edit its check. Keep it safe:
+# read-only token, no secrets, and never check out or run the pull request.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  screen:
+    if: github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Screen the changed files
+        env:
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git fetch -q origin "refs/pull/$NUMBER/head"
+          python3 tools/pr_check.py HEAD "$HEAD"
