@@ -1,0 +1,17 @@
+import pb1
+from pb1 import *
+AC=F['00ac9ac4'][1]; F.clear()
+a='00aca3e8'; add(a,V(P+'struct Tm { u64 a, b, c, d, e; };\nstruct Op { u32 v[2]; Tm t; volatile u32 a48; u32 z1[2]; volatile u32 a60; char b[88]; volatile u32 a152; u32 z2; u32 a160; u32 z3; u64 a168, a176, a184; u32 a192; u32 z4; u64 a200; u32 a208, a212, a216; };\n'+X(a,'void fn_00bc80a0(void*, int, u32)')+'void f(Op* x) { @0 __lwsync(); x->a48 = 0; x->a60 = 0; fn_00bc80a0(x->b, 0, 88); @2 @1 }',['Tm* t = &x->t; t->a = 0; t->b = 0; t->c = 0; t->d = 0; t->e = 0;','Tm* t = &x->t; t->a = 0; t->e = 0; t->b = 0; t->c = 0; t->d = 0;'],['x->a160 = 0; x->a168 = 0; x->a176 = 0; x->a184 = 0; x->a192 = 0; x->a200 = 0; x->a208 = 0; x->a212 = 0; x->a216 = 0;','x->a216 = 0; x->a160 = 0; x->a168 = 0; x->a176 = 0; x->a184 = 0; x->a192 = 0; x->a200 = 0; x->a208 = 0; x->a212 = 0;'],['__lwsync(); x->a152 = 0;']))
+F[a]+=[x.replace('volatile u32 a48','u32 a48').replace('volatile u32 a60','u32 a60') for x in F[a]]
+a='00acafd0'; add(a,V(P+'struct R { u32 z[4]; u16 a, b; char p[256]; char q[256]; };\n'+X(a,'void fn_00ac7a50(char*, const char*, u32)','int fn_00bcdd80(const char*, const char*, u32)','void fn_00ac85a8(char*, char*)')+'int f(const char* s, const R* r, char* o) { @0 fn_00ac7a50(b, r->q, 256); fn_00ac7a50(b + r->b, s + r->a, 256 - r->b); fn_00ac85a8(b, o); return 1; }',['char b[256]; int i = 0; if (r->a) { if (fn_00bcdd80(s, r->p, r->a)) return 0; i = r->a; } if (s[i] != \'/\' && s[i]) return 0;','char b[256]; int i = 0; if (r->a) { i = r->a; if (fn_00bcdd80(s, r->p, r->a)) return 0; } if (s[i] != \'/\' && s[i]) return 0;','char b[256]; int i = r->a; if (i) { if (fn_00bcdd80(s, r->p, r->a)) return 0; } if (s[i] != \'/\' && s[i]) return 0;','if (r->a && fn_00bcdd80(s, r->p, r->a)) return 0; if (s[r->a] != \'/\' && s[r->a]) return 0; char b[256];']))
+a='00ac9ac4'; F[a]=[]
+for h in ('static inline void* al(Al* p, u32 n, u32 t) { return p->v0(n, t, 0, 0); }','static inline void* al(u32 n, u32 t) { return sg.al->v0(n, t, 0, 0); }','static inline char* dup(Al* p, const char* s) { char* d = (char*)p->v0(fn_00bc8710(s) + 1, 0x10020100, 0, 0); if (d) fn_00ac7a50(d, s, fn_00bc8710(s) + 1); return d; }'):
+  x=AC.replace('void f(T*',h+'\nvoid f(T*')
+  if 'al(' in h and 'dup' not in h:
+    y='sg.al, ' if 'Al* p' in h else ''
+    x=x.replace('sg.al->v0(fn_00bc8710(s) + 1, 0x10020100, 0, 0)',f'al({y}fn_00bc8710(s) + 1, 0x10020100)'); F[a].append(x); F[a].append(x.replace('sg.al->v0(c * 4, 0x10010100, 0, 0)',f'al({y}c * 4, 0x10010100)'))
+  else:
+    x=re.sub(r'\{ char\* d = .*$','char* d = dup(sg.al, s); if (d) t->A.a[t->A.n++] = d; fn_00adfd88(&t->m); } }',x,flags=re.M); F[a].append(x)
+F[a]+=[x.replace('t->A.a[t->A.n++] = d','u32 i = t->A.n; t->A.n = i + 1; t->A.a[i] = d') for x in F[a]]+[x.replace('t->A.a[t->A.n++] = d','t->A.a[t->A.n] = d; t->A.n++') for x in F[a]]
+a='00ac9f48'; add(a,V(P+AT+M+SGd+'extern volatile u32 G1 __asm__("lbl_0153d23c");\nstruct GG { volatile u32 m, r; u32 gm() { u32 v = m; __isync(); return v; } u32 gr() { u32 v = r; __isync(); return v; } }; extern GG G2 __asm__("lbl_0153d238");\n'+X(a,'void fn_00adf080(void*)','void fn_00adfefc(void*)')+'void f() { @4 @0 }',['while ((p = @2) != 0) { if (@1(@3, p, 0)) { fn_00adf080((void*)p); sg.al->v1((void*)p, 0x10340103, 0, 0); } } while ((p = @5) != 0) { if (@1(@6, p, 0)) { fn_00adfefc((void*)p); sg.al->v1((void*)p, 0x10330103, 0, 0); } }'],['cas','casb','p == casr'],['G2.gr()'],['&G1','&G2.r'],['u32 p;'],['G2.gm()'],['&G2.m']))
+if __name__=='__main__': run(1500)

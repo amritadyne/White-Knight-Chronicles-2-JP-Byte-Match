@@ -1,0 +1,10 @@
+import pd4
+from pd4 import *
+F.clear()
+IN='static inline void init(T* t, char* p, u32 s, bool f) { t->p = p; t->s = s; t->f = f; fn_00ae4638(t); }\nstatic inline void sw(volatile u32* r, const u32* p) { fn_00c5f45c((u32*)r, p); }\n'
+for a in ('00ae4b2c','00ae4c3c'):
+  F[a]=V(hh.replace('static inline void rd(bool e, u32* a, const u32* b);\n','')+X(a,'void fn_00c5f45c(u32*, const u32*)','void fn_00ae4638(T*)')+IN+'T::T(H* const* q) : vt((u32)VT) { H* h = *q; @3 @4 u32 a, b_; if (@1) { @0 @2 false); } else { sw(&a, &h->o); sw(&b_, &h->s); @2 true); } }\n// as ._ZN1TC1EPKP1H 0\n',
+   ['a = h->o; b_ = h->s;','b_ = h->s; a = h->o;'],['h->f == 0','!h->f'],['init(this, (char*)h + a, b_,','init(this, (char*)((u32)h + a), b_,'],['','bool e = h->f != 0;'],['','volatile'])
+  F[a]+=[x.replace('T(H* const* q);','T(H* const& q);').replace('T::T(H* const* q)','T::T(H* const& q)').replace('*q;','q;').replace('EPKP1H','ERKP1H') for x in F[a]]
+a='00ae07d8'; F[a]=V('extern const u16 tab[] __asm__("lbl_0141c664");\nextern "C" { void fn_00adea8c(const char*, ...); int fn_0105aa08(); int fn_01057a08(@2); }\nvoid f() { int r = fn_0105aa08(); if (r != 0 && r != (int)0x80012001) { fn_00adea8c("FIOS: cellSysmoduleInitialize() failed: 0x%08X\\n", r); return; } @0 }',['const u16* p = tab; @1 m = *p; if (m != 0xffff) { p++; do { r = fn_01057a08(m); if (r != 0 && r != (int)0x80012001) '+MS+' m = *p++; } while (m != 0xffff); }','const u16* p = tab; @1 m = *p; p++; while (m != 0xffff) { r = fn_01057a08(m); if (r != 0 && r != (int)0x80012001) '+MS+' m = *p; p++; }','const u16* p = tab; for (@1 m = *p; m != 0xffff; m = *p) { p++; r = fn_01057a08(m); if (r != 0 && r != (int)0x80012001) '+MS+' }','const u16* p = tab; @1 m; while (m = *p, m != 0xffff) { p++; r = fn_01057a08(m); if (r != 0 && r != (int)0x80012001) '+MS+' }','for (int i = 0; ; ) { @1 m = tab[i]; i++; if (m == 0xffff) break; r = fn_01057a08(m); if (r != 0 && r != (int)0x80012001) '+MS+' }'],['u16','int','u32'],['u16','int'])
+if __name__=='__main__': run(1000)

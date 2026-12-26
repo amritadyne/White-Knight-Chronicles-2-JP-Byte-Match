@@ -1,0 +1,22 @@
+from fx import *
+import random
+a='00ac88f0'; add(a,V(P+AT+'struct M;\nextern volatile u32 G __asm__("lbl_0153d208");\n'+X(a,'void fn_00adfefc(M*)','void fn_00ab6ca0(M*, u32, int)')+'void f() { @0 fn_00adfefc(o); fn_00ab6ca0(o, 0x10420000, 3); }',
+ ['M* o; do { o = (M*)ld(&G); if (!o) return; } while (@1);','M* o; for (;;) { o = (M*)ld(&G); if (!o) return; if (!(@1)) break; }'],['!casb(&G, (u32)o, 0)','unlikely(!casb(&G, (u32)o, 0))','casi(&G, (u32)o, 0) != (int)o','(u32)casi(&G, (u32)o, 0) != (u32)o']))
+random.seed(1)
+for a in ('00aca384','00aca484'):
+ for _ in range(900):
+  asg=['nm.s = k;','w152 = 0;','w216 = 0;','m0 = 0x46494f53;','m1 = 0x6f626a20;','st = 0;']; ini=[]
+  for x,y in (('st = 0;','st(0)'),('nm.s = k;','nm(k)'),('w152 = 0;','w152(0)'),('w216 = 0;','w216(0)'),('m0 = 0x46494f53;','m0(0x46494f53)'),('m1 = 0x6f626a20;','m1(0x6f626a20)')):
+    if random.random()<.5: asg.remove(x); ini.append(y)
+  if 'nm(k)' not in ini: ini.append('nm()')
+  ini+=['n72()','v()']; random.shuffle(asg)
+  vs=random.choice(['V() : a(0), b(0), c(0), d(0), e(0) {}','V() : a(0), b(0), c(0), d(0), e(0) {}','V(u32 x = 0, u32 y = 0, u32 z = 0, u64 w = 0, u32 q = 0) : a(x), b(y), c(z), d(w), e(q) {}','V() { a = b = c = 0; d = 0; e = 0; }','V() { @ }'])
+  if '@' in vs: q=['a = 0;','b = 0;','c = 0;','d = 0;','e = 0;']; random.shuffle(q); vs=vs.replace('@',' '.join(q))
+  add(a,'struct Nm { u32 s, h; %s Nm(u32 k) : s(k), h(0) {} }; struct V { u32 a, b, c; u64 d; u32 e; %s };\nstruct X { u32 z[12]; u32 st; Nm nm; u32 z1[3]; Nm n72; V v; u32 z2[12]; u32 w152; u32 z3[15]; u32 w216, m0, m1; X(u32 k); };\nX::X(u32 k) : %s { %s }\n// as ._ZN1XC1Ej '%(random.choice(['Nm() { s = 0; h = 0; }','Nm() : s(0), h(0) {}']),vs,', '.join(sorted(ini,key=['st(0)','nm()','nm(k)','n72()','v()','w152(0)','w216(0)','m0(0x46494f53)','m1(0x6f626a20)'].index)),' '.join(asg))+a)
+a='00aca8e4'; add(a,V(VA+X(a,'s64 fn_00ac9dd4(s64)','int fn_00aca770(s64, void*, va_list)')+'int f(s64 t, void* q, ...) { va_list ap; va_start(ap, q); @0 }',['return fn_00aca770(fn_00ac9dd4(t), q, ap);','int r = fn_00aca770(fn_00ac9dd4(t), q, ap); va_end(ap); return r;']))
+a='00acaedc'; add(a,V('struct E { u32 id; u32 z[132]; };\nstruct A { u32 z[535]; E* b; u32 q; @4 n; @0 int cnt() const { return n; } };\nstruct T { u32 z[44]; A a; };\nint f(T* t, @3 id) { @2A& a = t->a; @1 return -1; }',['@2E& operator[](u32 i) @2{ if (i >= (u32)n) i = 0; return b[i]; }','@2E& operator[](u32 i) @2{ return b[i < (u32)n ? i : 0]; }','@2E& operator[](u32 i) @2{ u32 o = 0; if (i < (u32)n) o = i; return b[o]; }'],['for (int i = 0; i < a.cnt(); i++) if (a[i].id == id) return i;','int n = a.cnt(); for (int i = 0; i < n; i++) if (a[i].id == id) return i;','for (int i = 0; i < (int)a.n; i++) { if (a[i].id == id) return i; }','int i = 0; while (i < a.cnt()) { if (a[i].id == id) return i; i++; }'],['','const '],['u32','int'],['u32','int']))
+F[a]=[x.replace('const E& operator[](u32 i) const {','const E& operator[](u32 i) const {') for x in F[a]]
+a='00acee64'; add(a,V('extern const signed char tab[] __asm__("lbl_011be150");\nint f(u64* o, const @4* s) { @5 @0 return 1; }',['for (@1 i = 0; i < 2; i++) { u64 v = 0; for (@2 j = 0; j < 16; j++) { @3 if (d < 0) return 0; v = (v << 4) | d; } o[i] = v; }','for (@1 i = 0; i != 2; i++) { u64 v = 0; for (@2 j = 0; j < 16; j++) { @3 if (d < 0) return 0; v <<= 4; v |= d; } o[i] = v; }'],['int','u32'],['int','u32'],['s8 d = tab[(u8)*s++];','signed char d = tab[(u8)*s]; s++;'],['char','u8'],['o[1] = 0; o[0] = 0;','o[0] = o[1] = 0;','o[1] = o[0] = 0;']))
+a='00acf1d4'; add(a,V(AT.replace('unlikely','')+'struct T { u32 z[136]; Av n; };\n@0 f(T* t) { return @1; }',['int','bool'],['t->n.get() == 0','!t->n.get()']))
+a='00acf1f8'; add(a,V(AT.replace('unlikely','')+'struct T { u32 z[89]; bool b; Av w360, w364; u32 z2[39]; Av w524; };\nint f(T* t) { @0 }',['if (t->w360.get()) return 0; return t->w524.get() != 0 || t->b || t->w364.get() == 0;','return t->w360.get() == 0 && (t->w524.get() != 0 || t->b || t->w364.get() == 0);','int r = 0; if (t->w360.get() == 0) { r = 1; if (t->w524.get() == 0 && !t->b) r = t->w364.get() == 0; } return r;','if (t->w360.get()) return 0; if (t->w524.get()) return 1; if (t->b) return 1; return t->w364.get() == 0;','bool r = t->w360.get() == 0 && (t->w524.get() != 0 || t->b || t->w364.get() == 0); return r;','bool r = false; if (t->w360.get() == 0) r = t->w524.get() != 0 || t->b || t->w364.get() == 0; return r;']))
+if __name__=='__main__': run(420)
