@@ -1,0 +1,7 @@
+import nt2; from nt2 import *
+F.clear()
+DEC=['static inline u64 gt(u32 k) { return fn_0105ac08((g.n2320 ? 2 : 0) + k); }\n','static inline u64 gt(u32 k) { u32 b = g.n2320 ? 2 : 0; return fn_0105ac08(b + k); }\n','static inline u64 gt(u32 k) { u32 b = 0; if (g.n2320) b = 2; return fn_0105ac08(b + k); }\n','static inline u64 gt(u32 k) { u32 b = 0; if (g.n2320) b += 2; return fn_0105ac08(k + b); }\n','static inline u64 gt(u32 k) { u32 b = k; if (g.n2320) b += 2; return fn_0105ac08(b); }\n','static inline u32 ix(int f, u32 k) { return f ? k + 2 : k; }\nstatic inline u64 gt(u32 k) { return fn_0105ac08(ix(g.n2320, k)); }\n','static inline u64 gt(u8 k) { u8 b = g.n2320 ? 2 : 0; return fn_0105ac08((u8)(b + k)); }\n','static inline u64 gt(u32 k) { u64 b = g.n2320 ? 2 : 0; return fn_0105ac08(b + k); }\n','static inline u64 gt(int k) { int b = g.n2320 != 0; return fn_0105ac08(b * 2 + k); }\n','static inline u64 gt(int k) { return fn_0105ac08((g.n2320 != 0 ? 1 : 0) * 2 + k); }\n','static inline u64 gt(int k) { bool b = g.n2320; return fn_0105ac08((b ? 2 : 0) + k); }\n','static inline u64 gt(int k) { u32 b = g.n2320 ? 2 : 0; b += k; return fn_0105ac08(b); }\n']
+for d in DEC:
+  for fp in ('u32','u8','u64'):
+    C('00b7f868','i',z.replace('fn_0105ac08(u32)','fn_0105ac08(%s)'%fp)+d+'void f(int ev) { if (ev == 0) { u64 a = gt(0); u64 b = gt(1); %sg.n2320++; %s} else if (ev == 1) { if (!g.b32) g.fl((void*)2000); } }'%(FD[0],LP[0]))
+if __name__=='__main__': r=par('00b7f868',F['00b7f868'],30); print([(x[0],x[2][-7:-4]) for x in r])

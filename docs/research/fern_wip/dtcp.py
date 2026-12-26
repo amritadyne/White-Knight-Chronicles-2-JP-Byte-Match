@@ -17,6 +17,7 @@ for p in sorted(glob.glob(S+'/dtok/*.cpp')+glob.glob(S+'/hkok/*.cpp')):
     def rn(t): return re.sub(r'(?<![\w"])('+'|'.join(map(re.escape,m))+r')(?!\w)',lambda k:m[k[1]],t) if m else t
     body=rn(body)
     if any(t[0].startswith('._Z1f') for t in tags): body=re.sub(r'(?m)^(?!struct|static|template|inline|extern)([^(\n]*\b)f\(',lambda k:k[1]+'f_'+a+'(',body)
+    if a=='00ae4374': body=re.sub(r'(?<![\w.>])f\(t\)','f_'+a+'(t)',body)
     body=re.sub(r'(?m)^template struct (\w+<\w+>);',r'template \1& \1::operator=(const \1&);',body)
     def sym(t):
         return re.sub(r'(?<=[NK\dRPv])(\d+)([A-Za-z_]\w*)',lambda k:k[0],t) if False else ''.join(t)
@@ -40,6 +41,6 @@ for p in sorted(glob.glob(S+'/dtok/*.cpp')+glob.glob(S+'/hkok/*.cpp')):
         if sy.endswith('D2Ev') and sy[:-4]+'D1Ev' not in nm: sy=sy[:-4]+'D1Ev'
         z=fix(sy).replace('._Z1f','._Z10f_'+a,1); t+=f'// as {z} {ad}\n'; done.add(ad)
         if not re.match(r'\.(fn_|stub_)',z): SY.append(f'{ad} {z}')
-    open(f'{S}/hand/'+('dtor_' if 'hkok' not in p or a<'00100000' else 'o3_' if a<'00b8b000' else 'o3_' if '00c5f000'<=a<'00c86000' else 'hklock_')+f'{a}.cpp','w').write(t); n+=1
+    open(f'{S}/hand/'+('dtor_' if 'hkok' not in p or a<'00100000' else 'u1_' if '00ade000'<=a<'00ae0000' else 'u2_' if '00ae0000'<=a<'00ae8300' else 'o3_' if a<'00b8b000' else 'o3_' if '00c5f000'<=a<'00c86000' else 'hklock_')+f'{a}.cpp','w').write(t); n+=1
 print(n,len(done))
 open(S+'/hand_syms.txt','w').write('\n'.join(SY)+'\n')

@@ -1,9 +1,17 @@
-# sd.sh DIR ADDR...: differences of the best variant, swapped compares/adds left out
-d=$1; shift; for a in "$@"; do r=$(python3 $S/tx.py $a "$d/${a}_*.cpp" 1); echo "== $r"; python3 $S/td.py $a $(echo $r | cut -d' ' -f2) | cut -c1-76 | grep -v nop | grep -n '^  \*' | python3 -c "
-import sys,re
-for l in sys.stdin:
-    m=re.match(r'\d+:  \* (.*?)\s*\| (.*)',l); a,b=m[1].strip(),m[2].strip()
-    f=lambda x:tuple([x.split(' ')[0]]+sorted(x.split(' ',1)[1].split(',')[-2:])) if ' ' in x else x
-    if a and b and a.split()[0]==b.split()[0] and a.split()[0] in('cmplw','cmpw','add','fmuls','fadds','fcmpu') and f(a)==f(b): continue
-    if re.match(r'b(lt|gt|le|ge)\b',a) and re.match(r'b(lt|gt|le|ge)\b',b): continue
-    print(l.rstrip())" | head -${N:-24}; done
+# sd.sh ADDR FILE FLAGS: unified diff as par.py shows it
+python3 - "$@" <<'P'
+import sys,re,subprocess,difflib
+a,f=sys.argv[1:3]; t=subprocess.run(['python3','tools/try.py',f,'-d']+(sys.argv[3:] or ['-O3']),capture_output=True,text=True).stdout
+L=[];R=[]
+g=lambda s:re.sub(r'\s*(#|<).*','',s.strip()[9:]) if len(s.strip())>9 else ''
+h=lambda s:re.sub(r'\b(b\w*[+-]?( cr\d,)?|bl) .*',r'\1',s)
+k=lambda s:re.sub(r'-?\w+\(r2\)','X(r2)',s)
+t=t[t.index('\n'+a) if '\n'+a in t else 0:]
+for l in t.splitlines():
+    if ' | ' in l:
+        x,y=l[2:].split(' | ',1)
+        for q,z in ((L,x),(R,y)):
+            z=k(h(g(z)))
+            if z and z not in('nop','ld X(r2)'): q.append(z)
+print(';'.join(difflib.unified_diff(L,R,n=2,lineterm=''))[:int(__import__('os').environ.get('N','3500'))])
+P

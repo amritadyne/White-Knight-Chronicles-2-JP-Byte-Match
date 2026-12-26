@@ -16,7 +16,7 @@ class G:
 def ev(a):
     mod,addr,sig,genes,i=a
     import mab,sweep; m=importlib.import_module(mod); sweep.flags(os.environ.get('FL','-O3').split())
-    g=G(genes); src=m.gen(g); mab.F.clear(); mab.C(addr,sig,src)
+    g=G(genes); src=m.gen(g); mab.F.clear(); (mab.K(addr,sig.split(":")[0],sig.split(":")[1],src) if ":" in sig else mab.C(addr,sig,src))
     r=sweep.one((addr,20000+i,'',mab.F[addr][0][1])); return r[0],g.n,mab.F[addr][0][1],r[2]
 def main():
     mod,addr,sig=sys.argv[1:4]; T=float(sys.argv[4]) if len(sys.argv)>4 else 600; S=os.environ['S']; W=int(os.environ.get('W','3'))
