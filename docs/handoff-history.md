@@ -16,7 +16,7 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Heron (landing pads of game classes, 2026-12-26): 143 functions.**
+- **Heron (landing pads of game classes, 2026-12-26): 177 functions.**
   Unmatched functions with landing pads below 0xa1ff20 are mostly pairs (C1/C2
   or D1/D2 of one class): `tools/research/kin.py -p -n 1024` lists them. Read
   one with `tools/research/asm.py`, write the class as a `tpl.py` template with
@@ -66,6 +66,37 @@ Add a finished session's notes at the top of "Sessions".
   004d392c (94%), 0004ad4c (75%), 006134a8 (86%), 00177ae0 (80%), 00960a24, 00733540.
   File-static objects' destructors (00197d38, 0019a15c, four copies each):
   ours loads the TOC twice.
+  Second stretch, functions that use `Ref`/`Res`/loader handles (000cda8c,
+  002d6d60, 004daf30, 001ad944, 004c81b4, 000d7a48, 000d9a98, 001c67c0, 000c7564,
+  004d4c3c, 001ca6f8, 001f116c, 001e780c, 002adc64 and more):
+  - Null test laid out the other way (the exit block falls through): test through
+    an inline helper, `static inline bool nul(const Res& r) { return r.p == 0; }`
+    and `if (nul(r)) return 0;` (000c70f8, 001ad944, 000c8008, 004c84a4).
+  - A looked-up address that is tested against 0 is a `void*`, not `u32`: only a
+    pointer test is predicted false, and its block moves to the end (001e780c).
+  - A pointer to a sub-object kept in a register from the first block
+    (`addi r28,r3,16` ... `lwzu 204(r28)`): the members destroyed first are in one
+    member struct (004c81b4, 000d7a48, 000d9a98).
+  - Loader handle with a virtual release (`p->v1()` when `--n` is 0), returned by
+    fn_000c4ba4: `struct Vh` in `src/game/fn_001ad944.cpp`.
+  - A 12-byte struct returned by fn_0002b48c and passed on by value explains the
+    `rldimi`/`rldicr` pairs before a heap free (002adc64).
+  - `cmpw` operands `decls.py` cannot swap: a private copy of the handle with
+    another destructor form (000cf47c), or destroy and free in one allocator
+    method (002d3774).
+  - A global the file defines itself is reached by TOC base and offset.
+  - `u8` index compared as `(u8)j < n * 2` with `int j` (001c67c0).
+  - A four-float vector copied through the stack: `float f[4]` (not four members)
+    and a copy that passes the values, `set(o.f[0], ...)` (0051c5f8, 2% -> 84%).
+  - Zero stores that wait until after the first load of a struct copy: load that
+    member to a local first (001e182c).
+  Open: 000cc0b0/000cc360, 000cc610, 0068ec40, 002d3eec/002d469c and 00311788 (99%, the
+  operands of one compare or add), 000ed528 (99%, `mr` for `clrldi`), 000edb68 (98%),
+  002a2340 (97%), 001e182c (96%, two stores), 0051c5f8 (84%, float stores),
+  002d3424 (84%), 00568054 (83%), 006847b8 (82%), 005e3250 (95%), 000db694 (55%, address
+  of a local), 005dbd64 (88%, object holding a tree, one address extended too
+  often), 000ddc7c (63%, registers), 004ce6d0 and 00537dd4 (39%, `new` result extended
+  once and not twice), 002cbfb8, 004cd3a0, 001f62f4, 001b0778, 005ee670, 001d0c00.
 
 - **Warden (hkpConstraintConstructionKit and more pairs, 2026-12-23): 21 of 27.**
   Exact: 00e719d8, 00e71ba4, 00e71d70, 00e71e70, 00e72108, 00e7228c, 00e726f0,
