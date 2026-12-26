@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**35,377 of 51,929 functions match** (22.36% of the code, 1,568 units
+**35,461 of 51,929 functions match** (22.48% of the code, 1,573 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -76,8 +76,8 @@ Grep the history for an address before you start on it.
   as they hold objects with destructors, mostly in pairs. List: `kin.py -p`;
   read: `asm.py`; write the *class* as a template and search it with `climb.py`
   (all in `tools/research/`). Rules: grep the history for "Heron". Handles:
-  `include/wkc2_ref.h`; a callee in the same file: a noinline stub. 430 use the
-  allocator's 12-byte handles (`tools/handles.py`); 12 static initializers left (`tools/staticinit.py`).
+  `include/wkc2_ref.h`; a callee in the same file: a noinline stub. About 330 use the
+  allocator's handle, `K(tag)`: `src/game/pool_*.cpp`. 12 static initializers left (`tools/staticinit.py`).
 - `member_arrays_at`: 326 have the shape, 13 matched. Close: fn_0068b4c4, fn_003fa8b8.
 - **Inlined vector maths** (1,400 functions, Sony vectormath and Havok): solve
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in
@@ -93,8 +93,7 @@ Grep the history for an address before you start on it.
 - **Only an operand order differs** (`add`, `cmplw`): it follows the number of
   declarations before the function. Sweep `header_decls<N>`, N 1-479
   (`script_0050655c.cpp`). Or an inline accessor (`record_params`).
-- `ptr_hoists` has not run below 0xbd0000 (56 near-misses have the shape).
-- Factory functions, 8 at 96-99%: `docs/research/nearmiss_0102eda0.cpp`.
+- `ptr_hoists` has not run below 0xbd0000 (56 near-misses have the shape). Factory functions, 8 at 96-99%: `docs/research/nearmiss_0102eda0.cpp`.
 
 **Havok and libraries**
 - Unmatched constructor and destructor pairs: `tools/research/pairs.py`
@@ -189,8 +188,7 @@ python tools/deltas.py build/nearmiss_check.log [N]  # near-misses grouped by in
 
 - The maintainer's commits are authored as amritadyne (set in this
   repository's git config). Contributors commit as themselves. Progress
-  commits are titled
-  `N functions match: <what changed>`.
+  commits are titled `N functions match: <what changed>`.
 - Every progress commit: run the pipeline to convergence, compare the matched
   set with the last commit (lost/gained), redraw the map, update the README
   and HANDOFF numbers.
