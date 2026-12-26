@@ -2225,3 +2225,12 @@
 00ae44f8 ._Z10f_00ae44f8P10T_00ae44f8Pvj
 00ae81e4 ._Z10f_00ae81e4v
 00b38944 ._Z10f_00b38944P11Lp_00b38944Pcjj
+00acf26c ._Z10f_00acf26cP10T_00acf26cPKix
+00ad2c94 ._Z10f_00ad2c94P10T_00ad2c94P11At_00ad2c94PKcjPPv
+00ad336c ._Z10f_00ad336cP10T_00ad336cP11At_00ad336cPKcxx
+00ad35b8 ._Z10f_00ad35b8P10T_00ad35b8P11At_00ad35b8PKc
+00ad4fac ._Z10f_00ad4facP10T_00ad4facPFvPvP11Op_00ad4facES1_
+00ad6d08 ._Z10f_00ad6d08P10T_00ad6d08
+00ad8d6c ._Z10f_00ad8d6cP11Op_00ad8d6c
+00ade8f8 src/game/u1_00ade8f8.cpp:._Z41__static_initialization_and_destruction_0ii
+00adea04 src/game/u1_00ade8f8.cpp:._GLOBAL__I_n_00ade8f8

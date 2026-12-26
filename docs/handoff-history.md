@@ -610,6 +610,20 @@ Add a finished session's notes at the top of "Sessions".
       keeps three separate stores (00ae21e4, 00ae2330).
     - Open: a constructor with a landing pad that resets the base vtable
       through r9, not r0 (00ae7210, 00ae730c, 00ae7dd8, 00ae7ed4: 4 off).
+  - **FIOS, fifth batch** (00acf26c, 00ade8f8 + 00adea04, 00ad35b8, 00ad6d08, 00ad336c, 00ad8d6c,
+    00ad2c94, 00ad4fac): the op creators, the error-name logger, the open call and the op walker.
+    - A lock-free take of a list head: load the head as a **pointer** (`Op* o = (Op*)ld(p)`) and
+      retry on `!cas(p, (u32)o, 0)` with a `bool` helper. A `u32` head loses the second copy of the
+      head (`mr r27,r29`); a pointer compared with the returned value swaps the `cmpw` operands.
+      A global head wants its own type (`T* volatile`) (00ad6d08).
+    - Bit test with `rldicl` + `cmpdi`: `!(((u64)m & 2) >> 1)`, in 64 bits (00ad2c94).
+    - Error-name table: `u32 s = (u32)n->s; if (*(const char*)s == 0) s = (u32)"N/A";` in an
+      inline that returns `const char*` gives `clrldi r11,r9; mr r4,r9` (00ad8d6c).
+    - A counter kept in its own register: `volatile u32* c = &t->cnt;` (00acf26c).
+    - A namespace-scope object with a constructor gives the static initialiser and `_GLOBAL__I_`
+      pair (00ade8f8); both need `file:symbol` lines in config/symbols.txt.
+    - Store order: search it (shuffle, then move one statement at a time) over all the inline
+      bodies at once, not one function at a time (00ad336c, 00ad2c94).
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
