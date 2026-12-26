@@ -417,6 +417,16 @@ Add a finished session's notes at the top of "Sessions".
       (`typedef E* PE __attribute__((mode(DI)))`).
     * 00b7578c is 24 off: two `r10`/`r11` registers and one branch hint.
   - 00b415c8 came from the automatic near-miss mutator.
+  - 00b752a0 (queue create): declare the SDK calls with real pointer
+    parameters, not `u64`. A pointer argument is then extended where the
+    original does it, which fixed five differences at once. `memset` returns
+    `void*`, and that moves its argument setup.
+  - 00b7a798 (static init and destroy of the mx manager): written as a plain
+    `f(int a0, int a1)` with one global struct. The `sc` wrapper takes `u32`
+    registers; with `u64` ones the member's base pointer is folded away.
+  - 00b76218 (event port create) is 4 off: only `stw r27,92` (the owner)
+    comes later than in the original. `volatile` arrays and counters keep the
+    index form `stdx`/`sthx` and stop the loops being strength-reduced.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
