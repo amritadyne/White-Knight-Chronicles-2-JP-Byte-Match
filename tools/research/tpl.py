@@ -8,7 +8,8 @@ In the body: @A the address (8 hex digits), @iN the signed immediate of
 instruction N of that original function, @uN unsigned, @sN its shift, @vN declarations of the
 virtual functions before the one that instruction loads from the vtable, @bN the branch target
 (8 hex digits). @SN the string that the Nth load from the TOC gives (from 0). `// as SYMBOL @A` names a C++ symbol. `// flags: ...` sets the
-flags (default: Havok's). @{a@|b@|c@} anywhere tries every alternative (on the
+flags (default: Havok's, or -O2 with a line `// game`, which also installs
+as src/game/NAME.cpp). @{a@|b@|c@} anywhere tries every alternative (on the
 first address only) and reports the best; `//PERM{` ... `//}` tries the
 orders of the lines between. -d diffs the best against the original, -1 uses
 the first address only (a matching alternative is written back to the file),
@@ -38,8 +39,8 @@ def subst(t, a):
     def cstr(x):
         t = TOCS.get(a) or TOCS[TS[min(bisect.bisect(TS, a), len(TS) - 1)]]
         p, = struct.unpack('>I', o.read(t + ((x & 0xffff ^ 0x8000) - 0x8000), 4))
-        q = o.read(p, 64).split(b'\0')[0].decode('ascii')
-        return '"%s"' % q.replace('\\', '\\\\').replace('"', '\\"')
+        q = o.read(p, 200).split(b'\0')[0]
+        return '"%s"' % ''.join(chr(c) if 32 <= c < 127 and c not in b'"\\?' else '\\%03o' % c for c in q)
     def f(m):
         k, n = m.group(1), int(m.group(2) or 0)
         if k == 'A': return '%08x' % a
@@ -114,6 +115,7 @@ def show(path_obj, name, a):
         t = re.sub(r'-?\d+\(r2\).*', 'TOC', t)
         return re.sub(r'\s+', ' ', re.sub(r'^(b\S*)(\s+cr\d,|\s+)?(0x)?[0-9a-f]*( <.*)?$', r'\1 \2', t)).strip(' ,')
     L, M = [n(x) for x in A], [n(x) for x in B]
+    L = ['nop' if x == 'ld r2,40(r1)' and L[i - 1] == 'bl' else x for i, x in enumerate(L)]     # a linker stub was called
     for op, i, j, k, l in SequenceMatcher(None, L, M, autojunk=False).get_opcodes():
         if op == 'equal':
             for q in range(i, j):
@@ -121,6 +123,9 @@ def show(path_obj, name, a):
         else:
             for q in range(max(j - i, l - k)):
                 print('* %3s %-36s | %s' % (i + q if i + q < j else '', L[i + q] if i + q < j else '', M[k + q] if k + q < l else ''))
+
+
+def GAME(src): return re.search(r'^// game$', src, re.M)
 
 
 def main():
@@ -132,7 +137,7 @@ def main():
 def one(p, args):
     src = Path(p).read_text()
     m = re.search(r'^// flags: (.*)$', src, re.M)
-    flags = [x for x in args if re.match(r'-[Ofm]\w', x)] or (m.group(1) if m else HK).split()
+    flags = [x for x in args if re.match(r'-[Ofm]\w', x)] or (m.group(1) if m else '-O2' if GAME(src) else HK).split()
     members = [int(x, 16) for l in re.findall(r'^// for: (.*)$', src, re.M) for x in l.split()]
     head, body = src.split('//BODY\n')
     head = re.sub(r'^// for: .*\n', '', head, flags=re.M)
@@ -169,10 +174,10 @@ def one(p, args):
     if '-d' in args and bad:
         Path('build/try/tpl.o').write_bytes(res[bad[0]]); show('build/try/tpl.o', sc[bad[0]][6], bad[0])
     if '-i' in args and ok:
-        name = Path(p).stem
+        name, PRE = Path(p).stem, '' if GAME(src) else 'hkt_'
         def put(n, t):
             sy = re.findall(r'^// as (\S+) ([0-9a-f]{8})$', t, re.M)
-            t = re.sub(r'^// (as|flags:) .*\n', '', t, flags=re.M)
+            t = re.sub(r'^// ((as|flags:) .*|game)\n', '', t, flags=re.M)
             (ROOT / 'src/game' / (n + '.cpp')).write_text(t, newline='\n')
             sp = ROOT / 'config/symbols.txt'; have = sp.read_text()
             loc = lambda s: f'src/game/{n}.cpp:{s}' if s.startswith('._Z41') else s   # a file-local symbol: mapped per file
@@ -188,9 +193,9 @@ def one(p, args):
             r = compile_texts({0: whole}, flags)[0]
             if not isinstance(r, str):
                 ob = Object(r); al = aliases(whole)
-                if all(score(ob, a, al)[1] for a in ok): put('hkt_' + name, whole); print('installed as one file'); return
+                if all(score(ob, a, al)[1] for a in ok): put(PRE + name, whole); print('installed as one file'); return
             else: print(r[:300])
-        for a in ok: put('hkt_%s_%08x' % (name, a), texts[a])
+        for a in ok: put('%s%s_%08x' % (PRE, name, a), texts[a])
         print('installed as', len(ok), 'files')
 
 
