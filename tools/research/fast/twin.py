@@ -40,7 +40,7 @@ def cands(src,n=500,seed=1):
             else: at=0
             head,tail=b[:at],b[at:]
             mode=R.random()
-            tail=re.sub(r'(?<![\w.>&])%s\b(?!\s*=[^=])'%nm,lambda m:q if R.random()<pr else m[0],tail)
+            tail=re.sub(r'"[^"]*"|(?<![\w.>&])%s\b(?!\s*=[^=])'%nm,lambda m:q if m[0]==nm and R.random()<pr else m[0],tail)
             if re.search(r'(?<![\w.>])%s\s*(=[^=]|\+\+)|\+\+%s\b'%(nm,nm),tail): continue
             ins=' %s* %s = (%s*)%s;'%(t2,q,t2,nm)
             if kind=='P' and mode<.35:
@@ -69,7 +69,7 @@ def go(a,src,secs):
         open(S+'/keep/tw_%s.cpp'%a,'w').write(src)
         if best: bat.show(a,bo,500)
         else:
-            F.clear(); add(a,[src]); run(10)
+            F.clear(); add(a,[src]); sys.argv=sys.argv[:1]; run(10)
 if __name__=='__main__':
     A=sys.argv[1:]; secs=60
     if A[0]=='-t': secs=float(A[1]); A=A[2:]

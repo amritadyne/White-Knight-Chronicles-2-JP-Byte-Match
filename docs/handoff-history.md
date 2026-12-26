@@ -699,6 +699,17 @@ Add a finished session's notes at the top of "Sessions".
     00ac999c: the lock is an object with a destructor and both arms leave
     through it. 00ae2938: a `switch` on the seek origin with
     `if (unlikely(p < 0) || !unlikely(h->sz >= p))`.
+  - **FIOS, eighth batch** (00ad5620 00acc2d0 00ad27d4 00ad824c, and 00b58788
+    00b76a1c by `twin.py` alone). The functions that fill in an op read both
+    the op and the file handle through two types (`Op_tw`, `Fh_tw`); written
+    that way from the start, 00ad27d4 matched at the first run and 00ad824c
+    went from 151 to 4. Its last step was a field type: the first word of the
+    20-byte "V" block is a pointer, not a `u32`, so its load may pass an int
+    store (alias classes order the scheduler). Small list objects (00ad5620):
+    `Op* can[1] = {0}` as an array or struct changes where the zeros are
+    initialised at the loop exits. `else if (b || (u32)c != 0)` keeps two
+    tests where `b || c` on two pointers becomes one `or` (00acc2d0).
+    `twin.py` no longer edits string literals.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
