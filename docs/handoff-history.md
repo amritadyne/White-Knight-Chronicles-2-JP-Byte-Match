@@ -462,6 +462,22 @@ Add a finished session's notes at the top of "Sessions".
   - 00b840cc and 00b847c4 (8 texture units): the member's store has to be in
     a base class constructor; as a statement of the constructor it is
     scheduled too early.
+  - FIOS, second batch (`u1_*.cpp`, `-O2`):
+    - 00ad8554-00ad9f98, 17 trace functions, are one macro:
+      `log("%09.4f: ...", now(), "I/O", o ? o->pr : -1, ...)` with
+      `now() = (float)((s64)(u64)((double)timebase() / freq) + 999) / 1000 /
+      1000000.0f`. The op's name goes through an inline helper that returns
+      `void*` (`if (s[0] != 0) return (void*)s; return 0;`); returning
+      `const char*` lets GCC turn the test into a mask.
+    - A 32-bit table value that is read before a store and passed after it
+      keeps its own `clrldi`: `u32 ss = tab[i]; t->id = 0; call(..., ss)`
+      (00adf7ac).
+    - Struct copies in descending order of loads are a local copy:
+      `Cd x = iv.c; t->c = x;` (00adf080, 00adfb74).
+    - Atomics: `do { o = *p; __isync(); } while (!cas(p, o, o + 1));` with
+      `cas` an inline lwarx/stwcx loop that returns bool (00ad0b20, 00adab14).
+    - Operation creators (00ad35b8, 00ad371c, 00ad268c): each test of
+      `unlikely(unlikely(p == 0) || unlikely(*p == 0))` has its own hint.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
