@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**35,075 of 51,929 functions match** (21.40% of the code, 1,545 units
+**35,135 of 51,929 functions match** (21.47% of the code, 1,556 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -72,10 +72,11 @@ Grep the history for an address before you start on it.
   copies the loop test's load).
 
 **Game code**
-- **Landing pads**: 1,400 unmatched functions call `_Unwind_Resume` (0xbc3340)
-  as they hold objects with destructors. Write the *class* with the handles of
-  `include/wkc2_ref.h` (deleting destructor: `// as ._ZN1DD0Ev`; a callee in the
-  same file: a noinline stub, body `stub_any();`), then port it to its copies.
+- **Landing pads**: 1,300 unmatched functions call `_Unwind_Resume` (0xbc3340)
+  as they hold objects with destructors, mostly in pairs. List: `kin.py -p`;
+  read: `asm.py`; write the *class* as a template and search it with `climb.py`
+  (all in `tools/research/`). Rules: grep the history for "Heron". Handles:
+  `include/wkc2_ref.h`; a callee in the same file: a noinline stub.
 - `member_arrays_at`: 326 have the shape, 13 matched. Close: fn_0068b4c4, fn_003fa8b8.
 - **Inlined vector maths** (1,400 functions, Sony vectormath and Havok): solve
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in

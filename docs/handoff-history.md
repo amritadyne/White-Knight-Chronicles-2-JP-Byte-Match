@@ -16,6 +16,37 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron (landing pads of game classes, 2026-12-26): 30 pairs, 60 functions.**
+  Unmatched functions with landing pads below 0xa1ff20 are mostly pairs (C1/C2
+  or D1/D2 of one class): `tools/research/kin.py -p -n 1024` lists them. Read
+  one with `tools/research/asm.py`, write the class as a `tpl.py` template with
+  `@{a@|b@}` where unsure, and let `tools/research/climb.py` search the types
+  and statement orders (`//PERM{`): about 2 minutes for ten pairs.
+  - CMenu constructors that store two vtables (0135dbe0, then their own) before
+    the strncpy of the name (00647664, 006fa2e0, 006fac9c, 00913a18): the first store
+    goes through the parameter, the second through a pointer of a twin type, else
+    the first is dropped as dead (`CMenu_ctor_*.cpp`).
+  - One vtable store: a flat class on `struct Root { virtual ~Root() {} virtual
+    void k(); }`. A class between adds a store.
+  - Declare `memset` as the builtin, renamed: `void* memset(void*, int,
+    __SIZE_TYPE__) __asm__("fn_00bc2f30")`. A plain extern gives another order.
+  - A zero with its own `li` beside other zeros is a float, bool or u8 field.
+  - A 16-word clear stored as 0, 60, 4..56 is written in ascending order.
+  - A pad that only does `mr; b` too much: the callee cannot throw. Give the
+    stub the body `__asm__("")`, or the extern `throw()`.
+  - Array destructor with the compare's operands swapped: the call sits in an
+    inline method of the element's base, the array in a base struct (009a9424).
+  - Object with a pointer to itself at 268 (0083530c, 00929878, 0095be04, 008042ec,
+    008f05f4, 0092d5d8): constructor fn_00bc8bc0, destructor fn_00bc8bb0, and
+    fn_00bc8ba0 called by a method of the *base*, called from the destructor.
+  - A pointer pair freed in a pad (00689fa8): copy both to locals before the test.
+  Open: 005e3250 (93%, place of three stores), 007ff17c (96%, `sth 206` before
+  `stb 204`), 008bd434 (90%, byte stores), 00810694 (98%, one register),
+  0065a010 (90%, where the frame is restored), 009a6c1c (98%, compare operands),
+  004d392c (94%), 0004ad4c (75%), 006134a8 (86%), 00177ae0 (80%), 00960a24, 00733540.
+  File-static objects' destructors (00197d38, 0019a15c, four copies each):
+  ours loads the TOC twice.
+
 - **Warden (hkpConstraintConstructionKit and more pairs, 2026-12-23): 21 of 27.**
   Exact: 00e719d8, 00e71ba4, 00e71d70, 00e71e70, 00e72108, 00e7228c, 00e726f0,
   00e73058, 00e732d0, 00e737fc, 00e73904, 00e73a10, 00e73b10, 00e73d14 (the
