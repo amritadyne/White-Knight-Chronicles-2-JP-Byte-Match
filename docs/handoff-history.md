@@ -636,6 +636,20 @@ Add a finished session's notes at the top of "Sessions".
     - Taking a list: `static inline N* xp(N** p) { N* o = *p; *p = 0; return o; }` gives the
       `lwzu rX,216(r9)` ... `stw r29,0(r9)` pair (00acaa14).
     - A 64-byte event cleared with four `stvx`: `Ev e = {0};` with an aligned(16) struct.
+  - **FIOS, seventh batch (4: 00ae2938 00ac999c 00ac85a8 00aca6b4).** What
+    paid is **type twins**: a pointer read through two types keeps two
+    registers, because GCC 4.1 doesn't propagate a copy across a
+    pointer-to-pointer cast that changes the type. `mr r30,r3; mr r31,r3` (or
+    an argument register copied and still used) means a base class and its
+    derived class, or a `void*`/`u8*` parameter copied to a `char*` local:
+    00ac85a8 is `f(const u8* s, void* d)` with `char* p = (char*)d`, compares
+    `d == (void*)p` and a `const u8* n = (const u8*)q + 2; … q = (const char*)n`
+    (the copy then stays where it is written: 89 → 0). 00aca6b4 (27 → 0) reads
+    the state through the base class and the rest through the derived one.
+    `tools/research/fast/twin.py` tries such splits on a near miss.
+    00ac999c: the lock is an object with a destructor and both arms leave
+    through it. 00ae2938: a `switch` on the seek origin with
+    `if (unlikely(p < 0) || !unlikely(h->sz >= p))`.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
