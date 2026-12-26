@@ -3,11 +3,11 @@ import ne3; from alt import alt
 import mab
 S=os.environ['S']
 def src(a,i):
-  t=open('build/try/sw/%s_%d.cpp'%(a,900+i)).read(); t=t[t.index('extern "C" void stub_any') if 'extern "C" void stub_any' in t else 0:]; return re.sub(r'\n// as.*','',t).rstrip()
+  t=open('%s/keep/%s_%d.cpp'%(S,a,900+i)).read(); t=t[t.index('extern "C" void stub_any') if 'extern "C" void stub_any' in t else 0:]; return re.sub(r'\n// as.*','',t).rstrip()
 FL=['addr','off','size','rc','w16','w20','lo','hi','next','prev','heap','w44','w48']
 random.seed(7)
 z1=src('00b89f90',173); 
-os.system('python3 $S/ne3.py 00b89d40 >/dev/null 2>&1')
+
 z2=src('00b89d40',6)
 m=re.search(r'inline void init\(\) \{ (.*?) \}',z1).group(1)
 m2=re.search(r'inline void init\(\) \{ (.*?) \}',z2).group(1)
