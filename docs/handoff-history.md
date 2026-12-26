@@ -478,6 +478,31 @@ Add a finished session's notes at the top of "Sessions".
       `cas` an inline lwarx/stwcx loop that returns bool (00ad0b20, 00adab14).
     - Operation creators (00ad35b8, 00ad371c, 00ad268c): each test of
       `unlikely(unlikely(p == 0) || unlikely(*p == 0))` has its own hint.
+  - FIOS, third batch. **The unit begins at 00ac7650, not 00ad0000**
+    (00ac7650-00acffff is plain `-O2` too, `u1_*.cpp`):
+    - New tools in `tools/research/fast/` (README there): variants are
+      scored 40 times faster in batches, and a function is written as a
+      template with alternatives. 25 of the first 34 small functions
+      matched in the first or second run.
+    - Atomics: `cas` as `u32 r; do { r = __lwarx(p); if (r != o) break; }
+      while (!__stwcx(p, n)); return r == o;`, called from `do { o = ld(p); }
+      while (unlikely(!cas(p, o, o + d)));`. The hint decides which of r9
+      and r11 the address gets (00ad1770, 00ad5848, 00ad536c). In the list
+      push 00ad1628 it compares unsigned and returns `int`, which keeps the
+      second compare.
+    - A `volatile` field read through a member function of a small class
+      loads directly from its offset; read through a free function
+      `ld(&t->n)` it takes the address first (00acf1d4, 00acf1f8).
+    - The operation creators need the original order of field assignments
+      (00ad24e8, 00ad2f1c, 00ad3a70). A `char` parameter or member that is
+      stored keeps every other store in order (00ad7ef0).
+    - A function that calls itself after its epilogue (`b` to its own
+      start) is recursion that GCC turns into a loop when it sees it; an
+      alias of the function keeps the call: `static void* g(T*)
+      __attribute__((alias("_Z1fP1T")));` inside `extern "C"`, named
+      `stub_...` (00ac8b04).
+    - `o[0] = 0; o[1] = 0;` came out swapped; written the other way round it
+      matches (00acefb0).
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
