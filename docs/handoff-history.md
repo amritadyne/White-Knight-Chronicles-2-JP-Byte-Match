@@ -406,6 +406,17 @@ Add a finished session's notes at the top of "Sessions".
   - 00b76498 (lock-free insert): the SDK's `ppu_intrinsics.h` macros give the
     exact `lwarx`/`ldarx` code; two failure returns share one `goto err`.
   - Also 00b76ca0, 00b78fec, 00b79024, 00b78d88, 00b8b2c8 (small helpers).
+  - Job queue on SPURS (00b74e40, 00b74fd0, 00b754f8, 00b755b4, 00b75920,
+    00b75f94, 00b76130 with 00b76498): one object, `Q` in the hand files.
+    * A callee whose `bl` has no `nop` is a static function of the same file;
+      one with a `nop` stays `extern`, even when it is a neighbour.
+    * A `u16` atomic step is a small inline taking `u16`, called in
+      `while (!step(p, e->mask)) ;`: that is where the extra `clrlwi` and the
+      reload of the mask come from.
+    * A pointer read without `clrldi` is a 64-bit pointer
+      (`typedef E* PE __attribute__((mode(DI)))`).
+    * 00b7578c is 24 off: two `r10`/`r11` registers and one branch hint.
+  - 00b415c8 came from the automatic near-miss mutator.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
