@@ -554,6 +554,31 @@ Add a finished session's notes at the top of "Sessions".
       `stub_...` (00ac8b04).
     - `o[0] = 0; o[1] = 0;` came out swapped; written the other way round it
       matches (00acefb0).
+  - FIOS, fourth batch:
+    - Constructors and destructors. The overlay destructor (00acb8b8,
+      00acbd88, 00acecb0) and constructor (00acb738) are real classes whose
+      members are inlined small-buffer arrays and block lists; the media
+      constructor (00ac8128, 00ac8310) and destructor (00ac8edc, 00ac9074,
+      00ac91ec) call their members' functions explicitly in the body.
+    - A vtable pointer declared `u32 vt` and set with `t->vt = (u32)VT`
+      keeps the store first (it may alias the header's `u32` fields);
+      `void* volatile vt` keeps it in source order after an `int` store.
+    - A buffer address stored in a member and also used as a pointer
+      (`addi r24` then `clrldi r27,r24,32`): `u32 m = (u32)&b0;
+      hd = (B*)m; ((B*)m)->ini();`.
+    - `cmpw a,b` against `cmpw b,a` follows the order in which the two
+      variables are declared, not the order in the expression: `E* p;
+      E* q = b + j; p = b + i;` (00ace2e8).
+    - `double r = tk;` before a loop that converts to ticks gives the
+      constants loaded ahead of the loop (00ad6ef4).
+    - `S s = {0}` on a struct whose data ends at 86 of 88 bytes gives vector
+      stores and a `stw`/`sth` tail; the statement order is found by
+      shuffling.
+    - `while (*s) { u8 k = *s++; ... }` for a pre-incremented pointer
+      (00ae17b0); `__builtin_expect` on each step of an if/else-if chain
+      keeps three separate stores (00ae21e4, 00ae2330).
+    - Open: a constructor with a landing pad that resets the base vtable
+      through r9, not r0 (00ae7210, 00ae730c, 00ae7dd8, 00ae7ed4: 4 off).
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
