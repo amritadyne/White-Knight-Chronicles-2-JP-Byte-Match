@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**35,377 of 51,929 functions match** (22.36% of the code, 1,568 units
+**35,381 of 51,929 functions match** (22.38% of the code, 1,568 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -93,8 +93,7 @@ Grep the history for an address before you start on it.
   declarations before the function. Sweep `header_decls<N>`, N 1-479
   (`script_0050655c.cpp`). Or an inline accessor (`record_params`).
 - `ptr_hoists` has not run below 0xbd0000 (56 near-misses have the shape).
-- **Hard to see why it differs (500 bytes and up)?** Run `logic.py` first
-  (`tools/research/doctor/`): it names the block that does something else.
+- **500 bytes and up, unclear why it differs:** run `tools/research/doctor/logic.py` first; it names the block at fault.
 - Factory functions, 8 at 96-99%: `docs/research/nearmiss_0102eda0.cpp`.
 
 **Havok and libraries**
