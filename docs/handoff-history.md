@@ -624,6 +624,18 @@ Add a finished session's notes at the top of "Sessions".
       pair (00ade8f8); both need `file:symbol` lines in config/symbols.txt.
     - Store order: search it (shuffle, then move one statement at a time) over all the inline
       bodies at once, not one function at a time (00ad336c, 00ad2c94).
+  - **FIOS, sixth batch** (00acaa14, 00aca4e8, 00ac9e08, 00aca0c8, 00ad2178): op state, wait,
+    waiter list, the lock-free pair of wait objects and the submit call.
+    - A global the file **defines** (`G g;`, not `extern`) keeps its address in one register
+      (`mr r10,r28; mr r11,r28` for a compare-and-swap); `extern` reloads the TOC slot. Took
+      00aca0c8 from 67 to 10. The batch scorer puts such globals in one shared `.bss`, so
+      confirm a near miss with displacement differences alone, one file at a time.
+    - `new` over an allocator: `if (q) new (q) T(...); void* n = q; int o = n != 0;` in the same.
+    - Lock-free push: `VP* p = &t->hd; x = *p; isync; o->nx = x; while (!cas(p, x, o))` with
+      `typedef Op* volatile VP` and a `bool` compare-and-swap helper on pointers (00ad2178).
+    - Taking a list: `static inline N* xp(N** p) { N* o = *p; *p = 0; return o; }` gives the
+      `lwzu rX,216(r9)` ... `stw r29,0(r9)` pair (00acaa14).
+    - A 64-byte event cleared with four `stvx`: `Ev e = {0};` with an aligned(16) struct.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
