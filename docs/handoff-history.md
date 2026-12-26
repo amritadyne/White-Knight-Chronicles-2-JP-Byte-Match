@@ -16,6 +16,28 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **2026-12-26, Warden: the difference doctor on 20 hard functions.** 20
+  unmatched functions of 512 to 2,048 bytes drawn at random before any tool
+  was written (outside 0xc80000-0x1058000): **4 matched, 3 more improved.**
+  Tools: `tools/research/doctor/` (README there).
+  - 003e008c (1,428 bytes): the strings as real literals (the lifter names each
+    reload of one string anew, so GCC ranks the registers differently), then
+    `T* p = a0->f_4; for (int i = n - 1; i >= 0; i--) p->a[i] = 0;`.
+  - 006bfa38 (988): a table copied to a local `int a[170]` out of a global
+    defined in the file, a local `int b[4] = {...}`, and
+    `for (int* p = a; *p != -1; p++)` over each.
+  - 001719c0 (548): an argument the lifter dropped (`fn_002e4124(*g)`), and a
+    flag set through a 1-bit bitfield instead of `|= 0x800`.
+  - 0034c7ec (516): the switch cases in ascending order.
+  - Open: 001d24a8 (851 -> 707, all blocks the same; `mr r3` comes before the
+    `li` arguments: not a method, temporary or prototype), 0077eff0 (555 -> 297,
+    the prologue's schedule), 008e494c (875: a counter tested as a byte but
+    added as an int), 008c8610 (389 -> 372, an extra copy of a float global's
+    address).
+  - Not worth it: literals and defined globals applied to all the rest blindly
+    improved 1 of 17. The phrasebook (`phrase.py`) finds 40% or more known
+    code in only 6 to 11% of the unmatched functions.
+
 - **Heron (landing pads of game classes, 2026-12-26): 177 functions.**
   Unmatched functions with landing pads below 0xa1ff20 are mostly pairs (C1/C2
   or D1/D2 of one class): `tools/research/kin.py -p -n 1024` lists them. Read

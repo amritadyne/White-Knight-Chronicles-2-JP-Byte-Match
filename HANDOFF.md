@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**35,324 of 51,929 functions match** (21.94% of the code, 1,565 units
+**35,328 of 51,929 functions match** (21.96% of the code, 1,565 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -66,8 +66,7 @@ Grep the history for an address before you start on it.
   rough configuration already gives 47 exact functions. Its source is GPL
   (with the runtime exception), so **the maintainer has to decide** whether it
   may be in this MIT repository; nothing of it is committed.
-- `dlmalloc` 2.8.3 (public domain; libffi ships it), 0xb9c4f0-0xba1074: Sony's
-  build has asserts on, lwmutex locks and extra checking functions.
+- `dlmalloc` 2.8.3 (public domain), 0xb9c4f0-0xba1074: Sony's build has asserts on, lwmutex locks and extra checking functions.
 - Squirrel's last one: `SQCompiler::Compile` (00c5a19c, 2 words: bb-reorder
   copies the loop test's load).
 
@@ -82,8 +81,7 @@ Grep the history for an address before you start on it.
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in
   `tools/vmath.py`; the lifter then uses it everywhere. Next: node matrices
   in larger functions (0018fb7c, 004d105c), a transform's inverse (00b65280).
-- Byte arrays at a large offset (deltas group 7, 48 functions, fn_00570e24): the original splits 3168 into 3152 + 16; ours gives `lbzx`. Put the array in
-  a nested struct at another offset than a multiple of 16 (`byte_tables_wide.cpp`).
+- Byte arrays at a large offset (deltas group 7, 48 functions, fn_00570e24): the original splits 3168 into 3152 + 16, ours gives `lbzx`: use a nested struct (`byte_tables_wide.cpp`).
 - **Large functions, written instead of lifted** (`src/game/script_*.cpp`: the
   script commands, `int f(script_value* v, int n)`, 0x4ef468-0x508658, and
   `cache_*.cpp`): 160 unmatched functions inline the same sorted-cache
@@ -94,6 +92,8 @@ Grep the history for an address before you start on it.
   declarations before the function. Sweep `header_decls<N>`, N 1-479
   (`script_0050655c.cpp`). Or an inline accessor (`record_params`).
 - `ptr_hoists` has not run below 0xbd0000 (56 near-misses have the shape).
+- **Hard to see why it differs (500 bytes and up)?** Run `logic.py` first
+  (`tools/research/doctor/`): it names the block that does something else.
 - Factory functions, 8 at 96-99%: `docs/research/nearmiss_0102eda0.cpp`.
 
 **Havok and libraries**
