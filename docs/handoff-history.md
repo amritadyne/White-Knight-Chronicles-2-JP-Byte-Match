@@ -427,6 +427,18 @@ Add a finished session's notes at the top of "Sessions".
   - 00b76218 (event port create) is 4 off: only `stw r27,92` (the owner)
     comes later than in the original. `volatile` arrays and counters keep the
     index form `stdx`/`sthx` and stop the loops being strength-reduced.
+  - Flip and timing code (00b7f868 00b7f518 00b7f15c 00b7db6c):
+    - `n ? 2 : 0` compiles to `(n != 0) * 2`. The branchless
+      `((n == 0) - 1) & 2` form comes from the reversed test
+      `n == 0 ? 0 : 2`, or the other way round; try both.
+    - gcm writes through `volatile u32* p = c->cur` keep the separate
+      `addi`/`clrldi` per word.
+    - A wait loop needs its pointer as a `volatile` local:
+      `volatile u32* r = label(i); if (!(c->w > *r)) break;`.
+  - 00b89410 (aligned copy): copy the pointers to locals first, and give the
+    three copy loops `int` counters.
+  - Correction to the SPURS entry above: 00b754f8, 00b75920 and 00b76130 were
+    matched before; that landing gained 5.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
