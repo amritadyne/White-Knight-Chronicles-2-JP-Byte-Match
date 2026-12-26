@@ -495,7 +495,7 @@ def main():
                 # the vtable of an inline helper class: side products, not functions someone forgot to map.
                 if re.search(r'D[012]Ev$', name) and (name in weak or name[:-4] + 'D0Ev' in symbols):
                     continue
-                if not rel.startswith(('src/gen/', 'src/cls/', 'src/usa/', 'src/hk/', 'src/hkrefl/')):   # generated files carry extra
+                if not rel.startswith(('src/gen/', 'src/cls/', 'src/usa/', 'src/hk/', 'src/hkrefl/', 'src/init/')):   # generated files carry extra
                     problems.append(f'{src.relative_to(ROOT)}: {name} is not in config/symbols.txt')
                 continue                  # compiler-made variants (D0/D2 destructors)
             if address not in functions:

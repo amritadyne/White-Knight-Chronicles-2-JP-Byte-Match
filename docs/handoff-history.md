@@ -16,6 +16,32 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, static initializers (2026-12-26): 53 functions, 72 KB.**
+  `tools/staticinit.py` writes a game file's `__static_initialization_and_
+  destruction_0(int, int)` as the file's globals (src/init/), up to 6.5 KB each.
+  - One .bss block, laid out in the order GCC first sees each global used. The
+    initializer's own come in source order (= address order after the two
+    header objects); those lying before the header objects were used by earlier
+    functions, and their source order is the order of the calls. `stub_place()`
+    takes the addresses in the original's order. It must store or return them:
+    passing one to a call changed nothing. Pad with ints: a char array is
+    aligned to 8 or more.
+  - A header gives nine constants in a fixed order (0x11af920, 11af924 as short,
+    11af91c, colours fff5b2ff, f0ed83ff, ffe67dff, 11af910, 11af8d4, 11af8d0).
+  - Names must be literals, not externs: registers differ. The literal's text
+    doesn't matter, so the string's address stands for it.
+  - 0067a968: its tables have a TOC slot each: `section(".data1")`.
+  - By hand (pass the file to the tool): 0002b758, 008ffdf4, 004eab60, 0067a968, 00944a54.
+  - Left: 00731978 99.7%, 0087550c 99.3%, 006fa694 98.1%,
+    008930a4 97.0%, 008ede54 97% (store order of a 16-byte copy), 006cd680
+    96.9%, 0004675c 92% (two repeated colours), 0008dce0 47%; not walked:
+    00176164, 0022ec48, 002b1930 (its destroy block writes vtables), 008a49c8.
+  - **Pool handles:** fn_0002b48c(tag) returns 12 bytes by value, and 430
+    unmatched functions below 0xa1ff20 call it. The second copy in the frame
+    (`char l[24]` in the lifted code) is an inline wrapper, `inline void Free(const K&
+    k, void*& p, u32 n) { fn_0002b8ec(k, p, n); }` (0006ae5c, exact).
+    `tools/handles.py` rewrites lifted code so; beam.py starts from it with
+    WKC2_BEAM_START=handles.
 - **Heron (landing pads of game classes, 2026-12-26): 177 functions.**
   Unmatched functions with landing pads below 0xa1ff20 are mostly pairs (C1/C2
   or D1/D2 of one class): `tools/research/kin.py -p -n 1024` lists them. Read

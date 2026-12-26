@@ -2222,6 +2222,8 @@ def relifts(address, W, first):
     out += [(f'pure_facts{i}', v) for i, v in enumerate(pure_facts(*first))]
     out += [(f'null_pointers{i}', v) for i, v in enumerate(null_pointers(*first))]
     out += [(f'value_returns{i}', v) for i, v in enumerate(value_returns(*first, address))]
+    from handles import versions as handle_versions
+    out += handle_versions(*first)
     import lift as L_
     if L_.FLOAT_HINT.get(address) and not re.match(r'(float|double) ', first[1]):
         L_.FLOAT_RESULT = True
