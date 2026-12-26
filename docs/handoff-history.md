@@ -16,7 +16,7 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Heron (landing pads of game classes, 2026-12-26): 30 pairs, 60 functions.**
+- **Heron (landing pads of game classes, 2026-12-26): 143 functions.**
   Unmatched functions with landing pads below 0xa1ff20 are mostly pairs (C1/C2
   or D1/D2 of one class): `tools/research/kin.py -p -n 1024` lists them. Read
   one with `tools/research/asm.py`, write the class as a `tpl.py` template with
@@ -40,6 +40,26 @@ Add a finished session's notes at the top of "Sessions".
     008f05f4, 0092d5d8): constructor fn_00bc8bc0, destructor fn_00bc8bb0, and
     fn_00bc8ba0 called by a method of the *base*, called from the destructor.
   - A pointer pair freed in a pad (00689fa8): copy both to locals before the test.
+  - **Compares with swapped operands** (`cmpw r31,r30` for `r30,r31`, or `add`):
+    one more declaration before the class is usually enough:
+    `tools/research/decls.py FILE.best -n 3` (0093d01c, 009a914c, 002ae48c, 0064cfcc).
+    The two copies can need different numbers: one template per address (004dc4f8
+    needs none, 004de754 one).
+  - A handle whose only user code is its destructor (004dc4f8: the landing pads
+    release it, the constructor never stores 0) is a struct with a destructor only.
+  - Placement `operator new` declared `throw()` keeps the null check after the
+    allocation; without it GCC drops the check.
+  - A null test GCC lays out the other way round is on an integer, not a
+    pointer (004c87f0: `u32 a[10]`).
+  - 28-byte record {-1, 0, 0, 0, bool 0, 0, 1, 0, int} built by fn_000368d4(this, 0)
+    and destroyed by (this, 1) (fn_00bc90e0 alike); arrays of one element occur.
+  - Zeros stored early, the member's address computed first (`addi r28,r3,12;
+    stw r0,0(r28)` and not `stwu`): a constructor's member-init list (000c72a0).
+  - The pointer at 268 is the *owner*, passed in: `X x; D() : x(this)` (0050a2ac,
+    0051ce8c; there X is not at offset 0 or the registers differ).
+  - `Ref<N>`/`Res` members (299 unmatched functions still use them): list the
+    members, the rest follows. `tools/research/fold.py` folds the inlined code.
+  Open (98%): 008c3844, 0091e0f8, 00810694, 009a6c1c, 0068ec40 (its twin 006904f4 matches).
   Open: 005e3250 (93%, place of three stores), 007ff17c (96%, `sth 206` before
   `stb 204`), 008bd434 (90%, byte stores), 00810694 (98%, one register),
   0065a010 (90%, where the frame is restored), 009a6c1c (98%, compare operands),

@@ -148,8 +148,10 @@ on functions that didn't match. The maintainer adds that to the project notes,
 so the next person doesn't repeat it.
 
 **Before it is merged,** GitHub checks that every source file compiles and is
-mapped (it has no game files, so it can't check matches), and the maintainer
-runs the full check. A pull request that loses an existing match has to be
+mapped (it has no game files, so it can't check matches), and screens the
+changes for game files and for the files above that don't belong. Try the same
+screening first with `python tools/pr_check.py origin/main HEAD`. Then the
+maintainer runs the full check. A pull request that loses an existing match has to be
 fixed first. If main has moved, merge it into your branch.
 
 If you use code or ideas from another project, name it and its license in the
