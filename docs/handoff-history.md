@@ -37,6 +37,28 @@ Add a finished session's notes at the top of "Sessions".
   - Not worth it: literals and defined globals applied to all the rest blindly
     improved 1 of 17. The phrasebook (`phrase.py`) finds 40% or more known
     code in only 6 to 11% of the unmatched functions.
+- **Heron, functions with allocator handles (2026-12-26): 84 functions, `src/game/pool_*.cpp`.**
+  `fn_0002b48c(tag)` is the *constructor* `K::K(int)` of a 12-byte handle
+  (`struct K { u32 a, b, c; K(int); K() {} };`), not a function that returns a
+  struct. The registers are the same either way, but the object's address
+  escapes, so the last call is no longer a tail call. The handle goes by value
+  to `fn_0002b9a0(K, size, 0)` (alloc), `fn_0002b8ec(K, p, n)` (free),
+  `fn_0002baf8(size, K)` / `fn_0002ba04` (operator new / new[]) and to deletes
+  `f(p, K, p)`. What decides the bytes:
+  - a handle built at 124 and copied to 112: a wrapper that takes `const K&`
+    (`Fr(const K& k, void*& p, u32 n)`); built in place: the direct call. A
+    slot at 136 used twice: a local `K k(t)` shared by several calls.
+  - `operator new(size, const K&) throw()` or placement `new (alloc) T`: both
+    occur; the null test stays only with `throw()` or the placement form.
+  - array new: `T* r = 0; if (p) { r = p; for (...) p[i].init(); } return r;`.
+  - `if (ptr)` keeps the block in line, `if (int)` moves it to the end.
+  - an empty-destructor guard doesn't stop a tail call when the callee can't
+    throw; a local whose address escaped does.
+  - temporaries' stack order follows the inline setters (000db694). A base
+    constructor's dead vtable store leaves its address loaded early (005dbd64).
+  Near-misses, one or two words off: 007da644, 006638c4, 0006aee0, 007e94cc,
+  005179f8+00517b14, 00294508+002946b0. Not solved: 0051c5f8, 001b0778+001b0a78,
+  005ee670+005ee8c0, 004cd3a0, 001d0c00, 002cbfb8+002cc340 (landing pads).
 
 - **Heron, static initializers (2026-12-26): 53 functions, 72 KB.**
   `tools/staticinit.py` writes a game file's `__static_initialization_and_

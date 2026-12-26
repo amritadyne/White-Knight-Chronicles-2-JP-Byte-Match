@@ -66,7 +66,8 @@ Grep the history for an address before you start on it.
   rough configuration already gives 47 exact functions. Its source is GPL
   (with the runtime exception), so **the maintainer has to decide** whether it
   may be in this MIT repository; nothing of it is committed.
-- `dlmalloc` 2.8.3 (public domain), 0xb9c4f0-0xba1074: Sony's build has asserts on, lwmutex locks and extra checking functions.
+- `dlmalloc` 2.8.3 (public domain; libffi ships it), 0xb9c4f0-0xba1074: Sony's
+  build has asserts on, lwmutex locks and extra checking functions.
 - Squirrel's last one: `SQCompiler::Compile` (00c5a19c, 2 words: bb-reorder
   copies the loop test's load).
 
@@ -75,8 +76,8 @@ Grep the history for an address before you start on it.
   as they hold objects with destructors, mostly in pairs. List: `kin.py -p`;
   read: `asm.py`; write the *class* as a template and search it with `climb.py`
   (all in `tools/research/`). Rules: grep the history for "Heron". Handles:
-  `include/wkc2_ref.h`; a callee in the same file: a noinline stub. 430 use the
-  allocator's 12-byte handles (`tools/handles.py`); 12 static initializers left (`tools/staticinit.py`).
+  `include/wkc2_ref.h`; a callee in the same file: a noinline stub. About 330 use the
+  allocator's handle, `K(tag)`: `src/game/pool_*.cpp`. 12 static initializers left (`tools/staticinit.py`).
 - `member_arrays_at`: 326 have the shape, 13 matched. Close: fn_0068b4c4, fn_003fa8b8.
 - **Inlined vector maths** (1,400 functions, Sony vectormath and Havok): solve
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in
@@ -92,9 +93,7 @@ Grep the history for an address before you start on it.
 - **Only an operand order differs** (`add`, `cmplw`): it follows the number of
   declarations before the function. Sweep `header_decls<N>`, N 1-479
   (`script_0050655c.cpp`). Or an inline accessor (`record_params`).
-- `ptr_hoists` has not run below 0xbd0000 (56 near-misses have the shape).
-- **500 bytes and up, unclear why it differs:** run `tools/research/doctor/logic.py` first; it names the block at fault.
-- Factory functions, 8 at 96-99%: `docs/research/nearmiss_0102eda0.cpp`.
+- `ptr_hoists` has not run below 0xbd0000 (56 near-misses). **500 bytes and up, unclear why it differs:** `tools/research/doctor/logic.py` names the block at fault.
 
 **Havok and libraries**
 - Unmatched constructor and destructor pairs: `tools/research/pairs.py`
@@ -189,8 +188,7 @@ python tools/deltas.py build/nearmiss_check.log [N]  # near-misses grouped by in
 
 - The maintainer's commits are authored as amritadyne (set in this
   repository's git config). Contributors commit as themselves. Progress
-  commits are titled
-  `N functions match: <what changed>`.
+  commits are titled `N functions match: <what changed>`.
 - Every progress commit: run the pipeline to convergence, compare the matched
   set with the last commit (lost/gained), redraw the map, update the README
   and HANDOFF numbers.
