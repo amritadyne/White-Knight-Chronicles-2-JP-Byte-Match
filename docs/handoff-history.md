@@ -400,6 +400,12 @@ Add a finished session's notes at the top of "Sessions".
     shape; what is missing is a second test of the chosen target.
   - 00b84fa0 (swap 32-byte tile rows): the exit test sits before the pointer
     step, `y += 2; if (y == 16) break; r += 128;` in a `for (;;)`.
+  - 00b850ac (untile 64-byte blocks): the source is a `u32` address stepped by
+    the inner loop itself, not a base plus 64 per row; the four table entries
+    are read into locals first.
+  - 00b76498 (lock-free insert): the SDK's `ppu_intrinsics.h` macros give the
+    exact `lwarx`/`ldarx` code; two failure returns share one `goto err`.
+  - Also 00b76ca0, 00b78fec, 00b79024, 00b78d88, 00b8b2c8 (small helpers).
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
