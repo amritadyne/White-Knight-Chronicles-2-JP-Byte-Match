@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**35,319 of 51,929 functions match** (21.92% of the code, 1,565 units
+**35,372 of 51,929 functions match** (22.34% of the code, 1,568 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -121,7 +121,8 @@ Grep the history for an address before you start on it.
 - **Unsolved templates are in `docs/research/hk_leads/`** (37 files; the first
   lines name the addresses, most have copies). Copy one to `build/try/hk/`
   and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
-- hkMemoryResource: 0xd13108 (98.7%), 0xd13244 (95%), 0xd12e70 (30%).
+- **FIOS (0xac7650-0xae8258)** pays best: plain C++, `-O2`, about 130 open under
+  1 KB. Write them with `tools/research/fast/` (README; grep "FIOS" in history).
 - **The middleware (0xa1ff20-0xa2a31c, 0xae88ac-0xb8b000, 0xc5f000-0x1016000)
   is built at `-O3`** (`config/flags.txt`). Lead: 0xae88ac-0xb8b000 by hand; near
   misses are listed in the history (grep "Closest left"). Try `const T&`, field

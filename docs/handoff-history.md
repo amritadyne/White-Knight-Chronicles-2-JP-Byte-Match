@@ -586,6 +586,70 @@ Add a finished session's notes at the top of "Sessions".
       `cas` an inline lwarx/stwcx loop that returns bool (00ad0b20, 00adab14).
     - Operation creators (00ad35b8, 00ad371c, 00ad268c): each test of
       `unlikely(unlikely(p == 0) || unlikely(*p == 0))` has its own hint.
+  - FIOS, third batch. **The unit begins at 00ac7650, not 00ad0000**
+    (00ac7650-00acffff is plain `-O2` too, `u1_*.cpp`):
+    - New tools in `tools/research/fast/` (README there): variants are
+      scored 40 times faster in batches, and a function is written as a
+      template with alternatives. 25 of the first 34 small functions
+      matched in the first or second run.
+    - Atomics: `cas` as `u32 r; do { r = __lwarx(p); if (r != o) break; }
+      while (!__stwcx(p, n)); return r == o;`, called from `do { o = ld(p); }
+      while (unlikely(!cas(p, o, o + d)));`. The hint decides which of r9
+      and r11 the address gets (00ad1770, 00ad5848, 00ad536c). In the list
+      push 00ad1628 it compares unsigned and returns `int`, which keeps the
+      second compare.
+    - A `volatile` field read through a member function of a small class
+      loads directly from its offset; read through a free function
+      `ld(&t->n)` it takes the address first (00acf1d4, 00acf1f8).
+    - The operation creators need the original order of field assignments
+      (00ad24e8, 00ad2f1c, 00ad3a70). A `char` parameter or member that is
+      stored keeps every other store in order (00ad7ef0).
+    - A function that calls itself after its epilogue (`b` to its own
+      start) is recursion that GCC turns into a loop when it sees it; an
+      alias of the function keeps the call: `static void* g(T*)
+      __attribute__((alias("_Z1fP1T")));` inside `extern "C"`, named
+      `stub_...` (00ac8b04).
+    - `o[0] = 0; o[1] = 0;` came out swapped; written the other way round it
+      matches (00acefb0).
+  - FIOS, fourth batch:
+    - Constructors and destructors. The overlay destructor (00acb8b8,
+      00acbd88, 00acecb0) and constructor (00acb738) are real classes whose
+      members are inlined small-buffer arrays and block lists; the media
+      constructor (00ac8128, 00ac8310) and destructor (00ac8edc, 00ac9074,
+      00ac91ec) call their members' functions explicitly in the body.
+    - A vtable pointer declared `u32 vt` and set with `t->vt = (u32)VT`
+      keeps the store first (it may alias the header's `u32` fields);
+      `void* volatile vt` keeps it in source order after an `int` store.
+    - A buffer address stored in a member and also used as a pointer
+      (`addi r24` then `clrldi r27,r24,32`): `u32 m = (u32)&b0;
+      hd = (B*)m; ((B*)m)->ini();`.
+    - `cmpw a,b` against `cmpw b,a` follows the order in which the two
+      variables are declared, not the order in the expression: `E* p;
+      E* q = b + j; p = b + i;` (00ace2e8).
+    - `double r = tk;` before a loop that converts to ticks gives the
+      constants loaded ahead of the loop (00ad6ef4).
+    - `S s = {0}` on a struct whose data ends at 86 of 88 bytes gives vector
+      stores and a `stw`/`sth` tail; the statement order is found by
+      shuffling.
+    - `while (*s) { u8 k = *s++; ... }` for a pre-incremented pointer
+      (00ae17b0); `__builtin_expect` on each step of an if/else-if chain
+      keeps three separate stores (00ae21e4, 00ae2330).
+    - Open: a constructor with a landing pad that resets the base vtable
+      through r9, not r0 (00ae7210, 00ae730c, 00ae7dd8, 00ae7ed4: 4 off).
+  - **FIOS, fifth batch** (00acf26c, 00ade8f8 + 00adea04, 00ad35b8, 00ad6d08, 00ad336c, 00ad8d6c,
+    00ad2c94, 00ad4fac): the op creators, the error-name logger, the open call and the op walker.
+    - A lock-free take of a list head: load the head as a **pointer** (`Op* o = (Op*)ld(p)`) and
+      retry on `!cas(p, (u32)o, 0)` with a `bool` helper. A `u32` head loses the second copy of the
+      head (`mr r27,r29`); a pointer compared with the returned value swaps the `cmpw` operands.
+      A global head wants its own type (`T* volatile`) (00ad6d08).
+    - Bit test with `rldicl` + `cmpdi`: `!(((u64)m & 2) >> 1)`, in 64 bits (00ad2c94).
+    - Error-name table: `u32 s = (u32)n->s; if (*(const char*)s == 0) s = (u32)"N/A";` in an
+      inline that returns `const char*` gives `clrldi r11,r9; mr r4,r9` (00ad8d6c).
+    - A counter kept in its own register: `volatile u32* c = &t->cnt;` (00acf26c).
+    - A namespace-scope object with a constructor gives the static initialiser and `_GLOBAL__I_`
+      pair (00ade8f8); both need `file:symbol` lines in config/symbols.txt.
+    - Store order: search it (shuffle, then move one statement at a time) over all the inline
+      bodies at once, not one function at a time (00ad336c, 00ad2c94).
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
