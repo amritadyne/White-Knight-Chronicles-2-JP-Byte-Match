@@ -1,0 +1,8 @@
+import pn3
+from pn3 import *
+o6['P']=['if (unlikely(qs == 0)) return 0x8001070a; if (likely(n == 1)) { if (unlikely(*qs == 0)) return 0x8001070a; if (dn(*qs)) return er(*qs); }','if (unlikely(qs == 0) || (likely(n == 1) && unlikely(*qs == 0))) return 0x8001070a; if (likely(n == 1) && dn(*qs)) return er(*qs);','if (unlikely(qs == 0)) return 0x8001070a; if (likely(n == 1)) { if (unlikely(*qs == 0)) return 0x8001070a; if (unlikely(dn(*qs))) return er(*qs); }','if (unlikely(qs == 0)) return 0x8001070a; if (likely(n == 1)) { Q* q = *qs; if (unlikely(q == 0)) return 0x8001070a; if (dn(q)) return er(*qs); }']
+o6['L']+=['for (;;) { if (n <= w.n) break; if (e <= tb()) break; fn_00ae00d0(c, m, to); }','while (rd(&w.n) < n) { if (e <= tb()) break; fn_00ae00d0(c, m, to); }','goto t_; do { if (e <= tb()) break; fn_00ae00d0(c, m, to); t_: ; } while (n > w.n);','while (n > w.n) { s64 x; do { x = __mftb(); } while (unlikely((u32)x == 0)); if (e <= x) break; fn_00ae00d0(c, m, to); }','while (n > w.n) { if (tx(e)) break; fn_00ae00d0(c, m, to); }','for (; n > w.n; fn_00ae00d0(c, m, to)) if (e <= tb()) break;','while (n > w.n) { if (tb2(e)) break; fn_00ae00d0(c, m, to); }']
+o6['E']+=['s64 e = 0x7fffffffffffffffLL; if (to) e = to;']
+o6['T']=['']
+pn3.B6=pn3.B6.replace('static inline bool dn','static inline u32 rd(const volatile u32* p) { return *p; }\nstatic inline u64 tz() { u64 x; do { x = __mftb(); } while (unlikely((u32)x == 0)); return x; }\nstatic inline bool tx(s64 e) { return e <= (s64)tz(); }\nstatic inline bool tb2(s64 e) { return e <= tb(); }\nstatic inline bool dn')
+if __name__=='__main__': desc(a4,o6,g6,90)

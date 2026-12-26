@@ -1,0 +1,3 @@
+typedef __attribute__((altivec(vector__))) unsigned int vu8;
+extern "C" void* fn_00bc8580(void*, const void*, u32);
+void f(void* d, const void* s, u64 n) { if (n < 16) { u8* a = (u8*)d; const u8* b = (const u8*)s; for (; n != 0; n--) *a++ = *b++; } else { u64 x = (u32)d, y = (u32)s; if ((x & 15) == 0 && (y & 15) == 0 && (n & 15) == 0) { vu8* a = (vu8*)d;const vu8* b = (const vu8*)s;u64 c = n >> 4; for (; c != 0; c--) *a++ = *b++; } else if ((x & 7) == 0 && (y & 7) == 0 && (n & 7) == 0) { u64* a = (u64*)d;const u64* b = (const u64*)s;u64 c = n >> 3; for (; c != 0; c--) *a++ = *b++; } else if ((x & 3) == 0 && (y & 3) == 0 && (n & 3) == 0) { u32* a = (u32*)d;const u32* b = (const u32*)s;u64 c = n >> 2; for (; c != 0; c--) *a++ = *b++; } else fn_00bc8580(d, s, n); } }
