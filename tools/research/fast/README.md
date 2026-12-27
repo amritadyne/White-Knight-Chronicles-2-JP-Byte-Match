@@ -38,3 +38,11 @@ compilation unit, each in its own namespace.
   differ there: score such a candidate alone (`bat.score(addr, [src])`).
 - `tyord.py -t SECS ADDR=FILE...`: joint random walk over the member types of
   the structs and the order of simple statements, keeping ties.
+- `hd.py ADDR...`: the target on one line with the names of vtables, strings and
+  callees; the quickest way to read a Havok constructor.
+- `hj.py`: `go(addr, symbol, body, {name: [forms]}, secs, more=[(symbol,
+  addr)], hk=HK)`, `rj.py`'s joint sampling for real C++ symbols, with
+  `Perm([...])` as a form for statement orders. It resumes from
+  `$S/keep/hj_ADDR.json` (delete it after changing the forms) and checks a match
+  with `try.py`, with padding when needed. `hk1.py` holds the Havok prelude
+  `HKV` and its options `O1` (pass both).
