@@ -23,18 +23,13 @@ work for hours without supervision and without breaking things.
    (`gh auth` does not work there, and a plain clone fails with "could not
    read Username" until it is attached), then run `sh tools/cloud_setup.sh`.
    It must print the GCC 4.1.1 version line; on Linux no Docker is needed.
-   (`tools/agent_start.sh`, step 5, runs it for you when it is missing.)
+   (`tools/agent_start.sh`, step 4, runs it for you when it is missing.)
    Never print, copy or commit anything from `orig/` or that repository.
-3. **Leave the help-wanted tasks alone.** [docs/help-wanted.md](docs/help-wanted.md)
-   lists tasks offered to outside contributors, who start without telling this
-   repository. Unless you work for one of them, or the maintainer gives you a
-   task from it, don't hand-match those functions, even if one looks easy. The
-   generators may still match some of them in passing.
-4. **Check the job queue.** [config/jobs.txt](config/jobs.txt) lists jobs the
+3. **Check the job queue.** [config/jobs.txt](config/jobs.txt) lists jobs the
    maintainer's coordinating session wants done next. Read it now and again
    (after `git pull`) before choosing each new job; an open job there comes
    before your own choice. Mark it taken, then done, in your commits.
-5. Find the baseline. In a new session run `sh tools/agent_start.sh` once, in
+4. Find the baseline. In a new session run `sh tools/agent_start.sh` once, in
    the background: it leaves the baseline (`build/check.log`), every
    near-miss's score, the near-miss groups and a summary
    (`build/start/summary.txt`). Otherwise `tail -1 build/check.log`, or
@@ -50,9 +45,7 @@ steps in this file:
 
 - `orig/EBOOT.elf` is your human's own copy. If it is missing, ask them. Don't
   try to reach `amritadyne/wkc2-orig` or look for the file online.
-- Do the task your human gives you, from
-  [docs/help-wanted.md](docs/help-wanted.md). Skip
-  `config/jobs.txt`: those jobs are for the maintainer's agents.
+- Do the task your human gives you. Skip `config/jobs.txt`: those jobs are for the maintainer's agents.
 - Don't run `tools/land.py`, push to main, or edit the totals, HANDOFF.md or
   `docs/handoff-history.md`. Commit to a branch of the fork. What you learned
   goes in the pull request's description; open it only if your human said so.

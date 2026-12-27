@@ -37,7 +37,7 @@ redrawn from `progress/report.json` with every progress update.</sub>
   of v01.01's functions are unchanged in v01.15 apart from addresses.
 - **Code:** 51,929 functions in 17.0 MB of PowerPC code (not counting 3,232
   linker stubs), found by [`tools/find_functions.py`](tools/find_functions.py).
-  **39,526 match** (28.23% of the code; 1,890 units complete; 12 of them up to loop-alignment `nop`s, `check.py --strict` leaves them out):
+  **39,581 match** (28.32% of the code; 1,893 units complete; 12 of them up to loop-alignment `nop`s, `check.py --strict` leaves them out):
   - 8,678 small functions written by [`tools/gen_simple.py`](tools/gen_simple.py)
     from their instruction shape;
   - the rest lifted to C from their machine code by [`tools/lift.py`](tools/lift.py),
@@ -62,7 +62,7 @@ redrawn from `progress/report.json` with every progress update.</sub>
 - **Units:** 4,662, inferred by [`tools/make_units.py`](tools/make_units.py)
   (3,483 named after RTTI classes).
 
-Want to help? Pick a task from [docs/help-wanted.md](docs/help-wanted.md).
+Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md) and tell us what you'd like to work on.
 [Collaborating](CONTRIBUTING.md#collaborating) says how to
 send your work; [HANDOFF.md](HANDOFF.md) has the open leads.
 
@@ -106,7 +106,6 @@ register and every instruction, has to be identical.
 | `include/` | Shared headers |
 | `config/functions.txt` | Every function's address and size in the original `.text` |
 | `config/units.txt` | Unit boundaries (inferred; edit freely) |
-| [`docs/help-wanted.md`](docs/help-wanted.md) | Tasks for outside contributors; the project's own agents stay off them |
 | `config/symbols.txt` | Which compiled function stands for which original address |
 | `progress/` | The objdiff-format progress report and the map drawn from it |
 | `tools/` | Compiler build, checker, class and unit inference, bulk generator, lifter, map scripts |
