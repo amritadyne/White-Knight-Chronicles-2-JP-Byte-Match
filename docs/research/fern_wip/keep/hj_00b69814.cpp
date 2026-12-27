@@ -1,0 +1,7 @@
+#include "wkc2.h"
+extern "C" int fn_00bc97a0(const char*, const char*);
+template <class T> struct Vc { u32 c, n; T* d; T* begin() { return d; } T* end() { return d + n; } u32 size() { return n; } T* end2() { return begin() + size(); } };
+struct Nn { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual Nn* fd(const char* s); }; struct Tt : Nn { u32 z[2]; const char* m_12; char y[208]; Vc<Nn*> m_224; };
+static inline bool eq(const char* a, const char* b) { if (!a) return !b; if (!b) return false; return fn_00bc97a0(a, b) == 0; }
+Nn* f(Tt* t, const char* s) { if (t->m_12) { if (s && fn_00bc97a0(t->m_12, s) == 0) return t; } else if (!s) return t; Nn* r = 0; Nn** e = t->m_224.begin(); Nn** n = t->m_224.end(); while (e != n) { r = (*e++)->fd(s); if (r) break; } return r; }
+// as ._Z1fP2TtPKc 00b69814
