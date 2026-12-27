@@ -17,3 +17,6 @@ to read. Run from the repository's root (they keep their files in
   names, and defines globals in the file.
 - `phrase.py ADDR...` (set `PYTHONHASHSEED=0`): matched functions that contain
   the same runs of instructions.
+- `auto.py`: the doctor's findings as automatic forms (one name per global,
+  real strings, case order, flags as bitfields), then `auto.py stack LIMIT`:
+  `permute.py`'s forms on top of the drafts that got closer.

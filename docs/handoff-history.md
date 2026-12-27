@@ -16,6 +16,17 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **2026-12-27, Warden: the doctor's findings as automatic forms: 3 matches,
+  not worth running again as it is.** `tools/research/doctor/auto.py` on
+  all 12,437 unmatched functions that lift (no Havok; 5 minutes): one name per
+  global instead of one per reload, the original's strings as literals, switch
+  cases ascending, descending or reversed, single-bit `|=` and `&= ~` as a
+  bitfield's assignment. 2,455 have such a form; 1 matched (001ceb38,
+  strings) and 413 got closer, only 28 of them to 400 or less.
+  `auto.py stack` (`permute.py`'s forms on those 413 drafts) matched 0006a2c0
+  and 002826fc before it was stopped after 9 minutes, unfinished. Close:
+  004e7df0 (108 -> 42, bitfield).
+
 - **Heron, copied pairs, second round (2026-12-27): 112 functions**
   (`src/game/pair_*.cpp`), same method as the entry below. Idioms:
   - **A block of members cleared last word first** (`stw 60; stw 0; stw 4 ...`,
