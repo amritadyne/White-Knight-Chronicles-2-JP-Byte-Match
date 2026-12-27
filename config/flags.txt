@@ -3648,3 +3648,14 @@ src/game/pair_006126f4.cpp -O2 -fno-reorder-blocks
 src/game/pair_0062dc08.cpp -O2 -fno-ivopts
 src/game/pair_0072d9bc.cpp -O2 -fno-ivopts
 src/game/pair_00910c74.cpp -O2 -fno-ivopts
+src/game/pair_0009ed48.cpp -O2 -fno-if-conversion
+src/game/pair_000a8288.cpp -O2 -fno-if-conversion
+src/game/pair_001129d0.cpp -O2 -fno-strict-aliasing
+src/game/pair_003a1398.cpp -O2 -fno-loop-optimize
+src/game/pair_003f42d4.cpp -O2 -fno-tree-copyrename
+src/game/pair_003f4320.cpp -O2 -fno-tree-copyrename
+src/game/pair_0042f2e4.cpp -O2 -fno-tree-dce
+src/game/pair_005caa80.cpp -O2 -fno-strict-aliasing
+src/game/pair_00732a58.cpp -O2 -fno-ivopts
+src/game/pair_00745104.cpp -O2 -fno-ivopts
+src/game/pair_0087643c.cpp -O2 -fno-gcse

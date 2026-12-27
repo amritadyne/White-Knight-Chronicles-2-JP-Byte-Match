@@ -1,0 +1,4 @@
+#include "wkc2.h"
+typedef __SIZE_TYPE__ size_t; struct P3 { int a, b, c; }; extern "C" P3 fn_00bc8a30(int); void* operator new(size_t, P3) throw() __asm__("fn_00bc8aa0"); struct S; extern "C" { void fn_008de388(void*); void fn_008daf4c(void*); int fn_00bc8ab0(void*, void*); } struct A { char z[36]; void* o; char z1[88]; A() { fn_008de388(this); } }; struct B { char z[36]; void* o; char z1[96]; B() { fn_008daf4c(this); } }; struct S { char z[368]; char y[4008]; int h[2]; char z1[12]; A* a; B* b; };
+extern "C" { static int __attribute__((noinline)) stub_008dbd74(S* a0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(a0)); return r; } }
+extern "C" void fn_008dc14c(S* s) { A* a = new (fn_00bc8a30(stub_008dbd74(s))) A; a->o = s; s->a = a; B* b = new (fn_00bc8a30(stub_008dbd74(s))) B; b->o = s; s->b = b; s->h[0] = fn_00bc8ab0(s->y, s->a); s->h[1] = fn_00bc8ab0(s->y, s->b); }

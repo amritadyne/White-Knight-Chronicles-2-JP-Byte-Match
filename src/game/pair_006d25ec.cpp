@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" void* fn_00bc2f30(void*, int, u32); struct P { u32 a; u16 h; u8 z[2]; bool d[4]; char z1[67204]; }; struct S { char z0[40]; P p; bool w; char z3[3]; u32 z; bool x; char y[3]; u32 k; }; extern "C" void fn_006d25ec(S* s) { s->w = false; P* p = &s->p; fn_00bc2f30(p, 0, 67216); p->a = 0; p->d[3] = 0; p->d[0] = 0; p->d[1] = 0; p->d[2] = 0; p->h = 1000; s->z = 0; s->x = false; s->k = 1000;}
