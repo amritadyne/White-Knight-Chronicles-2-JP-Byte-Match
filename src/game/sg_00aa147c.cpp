@@ -1,0 +1,7 @@
+#include "wkc2.h"
+typedef long long s64; struct Sn_00aa147c { char z0[4]; Sn_00aa147c* m_4; int m_8; int m_12; u8 m_16, m_17; short m_18; int m_20; int m_24; u32 z28; short m_32; char z34[2]; short m_36, m_38, m_40, m_42, m_44, m_46; float m_48, m_52; int z56; char m_60[52]; int m_112; char z116[96]; short m_212, m_214, m_216; char z218[70]; u8 m_288, m_289; char z290[2]; char m_292; u8 m_293; char z294[2]; u32 m_296; const char* m_300; char z304[60]; char m_364[21]; signed char m_385; short m_386; int m_388; float m_392; int z396[2]; float m_404; char z408[132]; int m_540; s64 m_544; char z552[12]; u8 m_564[12]; };
+struct Gs_00aa147c { int z0[2]; Sn_00aa147c* m_8; char z12[24]; Sn_00aa147c* m_36; int m_40; }; extern Gs_00aa147c g_01538b14_; extern int g_0141b690_[]; extern u32 g_0143156c_[]; extern u32 g_01431570_[]; extern "C" { int fn_00aa5d44(u32, const char*, int, const char*, ...); Sn_00aa147c* fn_00a9c84c(int, const char*); void fn_00aa6e64(void*, int, int); void fn_00aa6dcc(void*, int, int); int fn_00a88508(int); void fn_00a92520(); void fn_00a91634(); int fn_00a94ce8(int*, const char*, int*, int*, int*); }
+extern "C" { static int __attribute__((noinline)) stub_00a9c3ac(int) { int r; __asm__ volatile ("" : "=r"(r) : : "memory"); return r; } }
+extern "C" { static void __attribute__((noinline)) stub_00aa1344(int, int, int) { __asm__ volatile ("" : : : "memory"); } }
+void f_00aa147c(int a, int b, int v) { int q = 0; if (v > -1) { q = v; if (v > 128) q = 128; } stub_00aa1344(a, b, stub_00a9c3ac(q)); }
+// as ._Z10f_00aa147ciii 00aa147c

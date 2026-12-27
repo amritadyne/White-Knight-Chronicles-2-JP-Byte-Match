@@ -66,3 +66,9 @@ Second look at near misses (Havok, `$S/keep/hj_ADDR.cpp`):
 - `sib.py build/check.log`: which unmatched functions are already emitted by
   one of our objects under an unmapped name (destructor and constructor copies,
   functions with twins). Takes a minute; map the name or copy the file.
+- `fixnop.py FILES` compares the calls of a kept source with the original's:
+  callees called without a nop become static noinline stubs, others externs.
+- `nn.py`, `nb.py` list the nearest matched function of each unmatched one
+  (byte and mnemonic distance); `un.py LO HI MIN MAX` lists what is unmatched.
+- `mlv.py` varies the class levels of several classes at once; `seq.py`
+  applies chains of `permute.py` forms to one kept source.
