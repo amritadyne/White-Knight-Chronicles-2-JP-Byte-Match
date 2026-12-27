@@ -1,0 +1,7 @@
+#include "wkc2.h"
+struct D { char z[12]; int a, b, c; char p24[28]; char p52[28]; char p80[28]; char p108[8596]; };
+struct A { virtual void f0(); virtual void f1(); virtual void f2(); virtual void f3(); virtual void f4(); virtual void f5(); virtual void f6(); virtual void f7(); virtual void f8(); virtual void f9(); virtual void f10(); virtual void f11(); virtual void f12(); virtual void f13(); virtual void f14(); virtual void f15(); virtual void f16(); virtual void f17(); virtual void f18(); virtual int f19(u32); virtual D* f20(); virtual void f21(); virtual void f22(); virtual void f23(); virtual void f24(); virtual void f25(); virtual void f26(); virtual void f27(); virtual void f28(); virtual void f29(); virtual void f30(); virtual void f31(); virtual D* f32(); };
+struct T { char z[52]; int a, b, c; }; struct B { char z[64]; void* h; }; struct S { char z[8]; B* b; }; struct G { void* p; };
+extern "C" { extern G* g_014fae3c; void fn_0037a46c(B*); T* fn_00450dac(void*); A* fn_002e4124(void*); void* fn_00bc2f30(void*, int, u32); void fn_000368d4(void*, int); void fn_0036223c(S*, int);
+static inline void clr(D* d) { fn_00bc2f30(d->p108, 0, 8596); fn_000368d4(d->p24, 0); fn_000368d4(d->p52, 0); fn_000368d4(d->p80, 0); }
+extern "C" int fn_0036a4c4(S* s) { fn_0037a46c(s->b); T* t = 0; if (s->b->h) t = fn_00450dac(s->b->h); A* o = fn_002e4124(g_014fae3c->p); if (o) { D* p = o->f20(); D* q = o->f32(); clr(p); o->f19(1); clr(q); if (t) { q->a = t->a; q->b = t->b; q->c = t->c; } else { q->a = 0; q->b = 0; q->c = 0; } } fn_0036223c(s, 7204); return 0; } }

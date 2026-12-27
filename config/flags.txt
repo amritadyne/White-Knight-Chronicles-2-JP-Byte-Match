@@ -3608,3 +3608,21 @@ src/game/pair_0043caa8.cpp -O2 -fno-gcse -fno-tree-copyrename
 src/game/pair_009a158c.cpp -O2 -fno-sched-interblock
 src/game/pair_009a1ac0.cpp -O2 -fno-sched-interblock
 src/game/pair_009a2a00.cpp -O2 -fno-sched-interblock
+src/game/pair_0012f600.cpp -O2 -fno-ivopts
+src/game/pair_0012f700.cpp -O2 -fno-ivopts
+src/game/pair_0012f800.cpp -O2 -fno-ivopts
+src/game/pair_006e5fa4.cpp -O2 -fno-ivopts
+src/game/pair_00702d00.cpp -O2 -fno-ivopts
+src/game/pair_00702df8.cpp -O2 -fno-ivopts
+src/game/pair_00702ed8.cpp -O2 -fno-ivopts
+src/game/pair_00702fc8.cpp -O2 -fno-ivopts
+src/game/pair_0073a064.cpp -O2 -fno-ivopts
+src/game/pair_007bbc40.cpp -O2 -fno-ivopts
+src/game/pair_00851050.cpp -O2 -fno-ivopts
+src/game/pair_005a078c.cpp -O2 -fno-schedule-insns
+src/game/pair_005a0908.cpp -O2 -fno-schedule-insns
+src/game/pair_006127d8.cpp -O2 -fno-reorder-blocks
+src/game/pair_006128a0.cpp -O2 -fno-reorder-blocks
+src/game/pair_0011718c.cpp -O2 -fno-strict-aliasing
+src/game/pair_0043beb0.cpp -O2 -fno-tree-dce -fno-tree-dominator-opts
+src/game/pair_0043cea8.cpp -O2 -fno-tree-dce -fno-tree-dominator-opts

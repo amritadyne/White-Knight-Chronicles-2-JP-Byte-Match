@@ -16,6 +16,39 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, more families, mostly pairs (2026-12-27): 124 functions**
+  (`src/game/pair_*.cpp`, families from `build/heron/fam3.txt`, then the
+  random template search for the last registers). What decided them:
+  - **An `int`-returning callee instead of `void`** changes the argument order
+    (`li r4; li r5; mr r3` instead of `mr r3` first): 00981e28, 009828e0,
+    009a13b8, 0036a4c4. Try it on every near miss with that symptom.
+  - **`for (s64 i = 0; i < N; i++)`** keeps the multiplication in the loop
+    (`rlwinm; subf; add`) and ends in `cmpdi rN,N` (0001d474, 0001d144).
+  - **Operands of a compare follow the order in which the variables first
+    appear.** `cmpw r4,r0` (key, member) needs the key to be used before the
+    member is read: a copy at the top (`u32 kk = k;`), or `int lo = 0`
+    before `int hi = n - 1` (binary searches 0027638c, 00276840).
+  - **Members inside an array make GCC reload the others after a store**
+    (text windows 00746374, 00776174, 0079bfa4, 0074e5e0, 007827a0):
+    `C c[1]` in the struct, `s->c[0].cur`.
+  - Loops over a small fixed array with a pointer kept apart (00702df8,
+    00702fc8, 0073a064, 007bbc40): `-O2 -fno-ivopts`.
+  - Scroll lists 0071af90, 0074fe10, 00784224, 007a32a8: plain -O2,
+    `W* w = s->w; U* u = &w->u;`.
+  - A constant that isn't folded into a bit-field store (`li r9,1; clrlwi
+    r9,r9,31`): `-fno-tree-dce -fno-tree-dominator-opts` (0043beb0, 0043cea8).
+  - `xoris; cmpwi` in a switch on a hash: `-fno-schedule-insns` (005a0908).
+  - Argument records with a copied 16-byte tail: `-fno-strict-aliasing`
+    (0011718c); records returned by value need an inline constructor
+    (007981dc, 007bf864, 007b8d10).
+  - Creators with landing pads (009a389c, 009a3280, 009a3a44): `operator
+    new(size_t, H*) throw() __asm__("fn_009aa764")` and its `delete`.
+  - Two flags left by an `if` on bit-fields: `-fno-reorder-blocks` (006128a0,
+    006127d8).
+  - Close, not solved: 0056e3ec/0056e508 0.08, 000e9bbc 0.09, 006acdec 0.04,
+    005acd88/005acaa8 0.03 (`stdu` before `mr r3,r5`), 00574e10/0057765c 0.02,
+    000f3a00 0.05, 0049f824 0.03, 0014dc20 0.06 (`-fno-tree-dce`), 0031a460
+    0.15, 004ef030 0.18, 004e66e0 0.21, 00306074 and 007f80f8 0.03.
 - **Heron, families written from one source (2026-12-27): 110 functions**
   (`src/game/pair_*.cpp`).
   - **A variant class, 0x39000-0x3dc00** (kind byte 0-6 = s8, u8, s16, u16,

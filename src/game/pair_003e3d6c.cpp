@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct S { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7(); virtual void w8(); virtual void w9(); virtual void w10(); virtual void w11(); virtual void w12(); virtual void w13(); virtual void w14(); virtual void w15(); virtual void w16(); virtual void w17(); virtual void w18(); virtual void w19(); virtual void w20(); virtual void r(void*); }; extern "C" int fn_003e3d6c(S* s, void* a, u8 n) { for (u8 i = 0; i != n; i++) s->r(a); return 1; }
