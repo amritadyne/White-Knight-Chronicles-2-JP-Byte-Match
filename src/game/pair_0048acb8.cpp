@@ -1,0 +1,8 @@
+#include "wkc2.h"
+struct WW; struct W { char z[404]; void* v; }; struct S;  struct S { char z0[16]; u32 a16; char z20[4]; u32 a24; u32 a28; char z32[4]; u32 a36; u32 a40; char z44[4]; u32 a48; u32 a52; char z56[4]; u32 a60; u32 a64; char z68[4]; u32 a72; char z76[132]; u32 a208; char z212[4]; u32 a216; u32 a220; char z224[4]; u32 a228; char z232[224]; u32 a456; char z460[4]; u32 a464; };
+ 
+extern "C" {
+
+static void* __attribute__((noinline)) stub_00487a48(S* p0, int p1, u32 p2, u32 p3, int p4) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; } static int __attribute__((noinline)) stub_00487a48_2(S* p0, int p1, u32 p2, u32 p3, u8 p4) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; }
+extern "C" void* fn_0048acb8(S* s, int a1, u8 a2) { char* t0; char* t1; char* t2; char* t3; char* t4; char* t5; char* t6; void* r; r = (void*)((char*)(stub_00487a48(s, (int)(a1), (u32)(s->a456), (u32)(s->a464), 0))); if (!r) r = (void*)((char*)(stub_00487a48(s, (int)(a1), (u32)(s->a28), (u32)(s->a36), 0))); if (!r) r = (void*)((char*)(stub_00487a48(s, (int)(a1), (u32)(s->a40), (u32)(s->a48), 0))); if (!r) r = (void*)((char*)(stub_00487a48(s, (int)(a1), (u32)(s->a52), (u32)(s->a60), 0))); if (!r) r = (void*)((char*)(stub_00487a48(s, (int)(a1), (u32)(s->a64), (u32)(s->a72), 0))); if (!r) r = (void*)((char*)(stub_00487a48(s, (int)(a1), (u32)(s->a208), (u32)(s->a216), 0))); if (!r) r = (void*)((char*)(stub_00487a48(s, (int)(a1), (u32)(s->a220), (u32)(s->a228), 0))); if (!r) r = (void*)((void*)(stub_00487a48_2(s, (int)(a1), (u32)(s->a16), (u32)(s->a24), a2))); return r; }
+}

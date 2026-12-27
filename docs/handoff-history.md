@@ -53,6 +53,11 @@ Add a finished session's notes at the top of "Sessions".
   - `Q* q = (Q*)s; return &q->a[i];` with real member arrays, one per branch, instead of base + i * 314 (007b3238).
   - `rldicl r0,r0,33,63` on a 64-bit word: `(x >> 31) & 1`; the lifter drops the `& 1` (0041d890).
   - The same rewrites work on any lifted draft (00618858 .329 to exact by script): `tools/research/menu/README.md`, last section.
+  - Rules found on ordinary drafts, each now a script form (README there): several branches ending in the same call with one argument
+    different are one call with a variable (003781ec, 00379190, 003740b0); repeated tries are `if (S* r = f(..)) return r;` ending in
+    `return 0` with a typed pointer, `void*` does not match (00467658, 00468f8c and four more); two branches with one ending
+    (00305b30 .254 to .014, 0083e380, 0002ee98, 0079fc30); `if` chains as a `switch` (004665a4, 0038660c, 003864d0); `v = B; if (c) v = A;`
+    (00579828, 0057993c); a member only read as `(short)` is `s16` (0086eda0); a `u8` result kept in a `u32` local (0023008c).
   - Open, close: 0077eff0 .006, 00715fd0 .009 (`cmpw` order), 006ddc6c .003 (one `stb`),
     00626cc4/006279fc/00627de4 .02, 005f72c0 .027 (last call takes 64 or 96), 006086d8 .05. 134 of the 794 don't lift: 27 `bdnz that is not a latch`, 23 `too much duplicated code`,
     17 `induction variable not stepped once`, 13 `loop test reads a variable before its step`.

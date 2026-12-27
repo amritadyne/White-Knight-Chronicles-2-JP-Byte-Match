@@ -1,0 +1,4 @@
+#include "wkc2.h"
+
+extern "C" { static void* __attribute__((noinline)) stub_0040b90c(void* p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } static void __attribute__((noinline)) stub_0040ba60(void* p0, void* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); } struct unk_0040ba84_a0_8; struct unk_0040ba84_a0_8 { char pad_0[6396]; u32 f_18fc; char pad_1900[4]; u8 f_1904; }; struct unk_0040ba84_a0 { char pad_0[8]; unk_0040ba84_a0_8* f_8; };
+extern "C" void* fn_0040ba84(unk_0040ba84_a0* a0) { void* t0; if ((int)(a0->f_8) != (int)(0)) { if ((int)(a0->f_8->f_1904) == (int)(0)) { t0 = stub_0040b90c((void*)(a0)); stub_0040ba60((void*)(a0), (void*)((int)((u32)(FIELD(u8, t0, 1425)) * 60) + (int)((int)(FIELD(u8, t0, 1426)) + (int)((int)(FIELD(u8, t0, 1424)) * 3600)))); } return (void*)(a0->f_8->f_18fc); } return (void*)(0); } }

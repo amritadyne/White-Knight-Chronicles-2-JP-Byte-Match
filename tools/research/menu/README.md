@@ -45,4 +45,15 @@ on each as it arrives. `greedy.py OUTDIR FILE...` tries these rewrites, keeps th
 - `cut.py`: fewer arguments, when the draft loads argument registers the original doesn't.
 - `lvec.py`: a float read from a stack vector that a call filled is `vec_extract(l, 1)`.
 
+- `chain.py`: `if (S* r = f(..)) return r;` for every try and `return 0` at the end, with a typed pointer; also the flat
+  `r = f(); if (!r) r = g();`. `typ.py`: class pointers instead of `void*`, members only read as `s16(..)` are signed.
+- `tailm.py`: two branches that end alike are one shared ending after an `if/else`.
+- `phi.py`: branches that end in the same call or `return` with one value different are one exit with a variable
+  (`r = X; goto out; ... out: f(a, r);`); `&&`, `||`; operand order.
+- `shp.py`: `if` chains on one value as a `switch`; inverted `if/else`; `void` results; `u8`/`u16` parameters; callee types.
+- `sel.py`: an `if/else` that only picks a value is `v = B; if (c) v = A;` or a ternary.
+- `sml.py`: results kept in `u8`/`u16`, `bool` stores, neighbouring stores swapped (near misses only).
+- `alc.py`: the allocator handle of `fn_0002b48c` is a 12-byte class passed by value (`f(K(n), size, 0)`).
+- `inl.py`: a local that only holds a loaded value written out at its uses, or the reverse; shifts added up as a product.
+
 `fast.py` keeps scorers loaded (`fast.run(text, diff)`): 0.1 s a template instead of 0.4 s with `tpl.py`.
