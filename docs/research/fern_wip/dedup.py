@@ -3,7 +3,7 @@ import sys,ast,re
 p=sys.argv[1]; L=open(p).read().split('\n')
 def fix(l):
     m=re.match(r'\s*F\(',l)
-    if not m: return l
+    if not m or not l.rstrip().endswith(')') or l.count('(')!=l.count(')') and False: return l
     ks=[(m.start()+1,m.group(1)) for m in re.finditer(r",([A-Za-z_]\w*)=(?=\[|[A-Z])",l)]
     # keep only top-level commas: track quotes/brackets
     top=[];d=0;s=None;i=0

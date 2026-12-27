@@ -1,0 +1,4 @@
+from alt2 import R
+c='if (j >= lo && h > i) continue; else if (j < i && (h > i || h <= j)) continue; else if (h > i && h < lo) continue;'
+R('00cb8570',[('m_0[i].v = ((E*)((char*)m_0 + j * sizeof(E)))->v;',['(m_0 + i)->v = ((E*)((char*)m_0 + j * sizeof(E)))->v;','m_0[i].v = ((E*)((u32)m_0 + (u32)(j * sizeof(E))))->v;','m_0[i].v = ((E*)((u32)m_0 + j * sizeof(E)))->v;','m_0[i].v = m_0[j].v;','(m_0 + i)->v = (m_0 + j)->v;','*(u32*)((char*)&m_0->v + i * sizeof(E)) = *(u32*)((char*)&m_0->v + j * sizeof(E));']),
+ (c,[c.replace('j >= lo','lo <= j'),c.replace('h > i ','i < h '),c.replace('j < i &&','i > j &&'),c.replace('else ',''),c.replace('h < lo','lo > h'),c.replace('h <= j','j >= h'),c.replace('j >= lo','lo <= j').replace('h > i','i < h').replace('h <= j','j >= h').replace('h < lo','lo > h'),c.replace('h > i','i < h').replace('h <= j','j >= h'),c.replace('h > i','i < h'),c.replace('j >= lo','lo <= j').replace('h > i','i < h')])])

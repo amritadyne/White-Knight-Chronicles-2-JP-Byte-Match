@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Al { virtual void* al(int a, int n, int c); }; struct Pd { char* p; u32 z[3]; void operator=(char* x) { p = x; } } __attribute__((aligned(16))); struct SB { Pd m_0, m_16, m_32; hkBool m_48; void i(int n); };
-void SB::i(int n) { char* p = (char*)((Al*)TM)->al(128, n, 20); Pd& q = m_16; q = p; m_0 = q; m_48 = false; m_32 = p + n; }
+struct Al { virtual void* al(int a, int n, int c); }; struct Pd { char* p __attribute__((aligned(16))); void operator=(char* x) { p = x; } }; struct SB { Pd m_0, m_16, m_32; hkBool m_48; void i(int n); };
+void SB::i(int n) { char* p = (char*)((Al*)TM)->al(128, n, 20); Pd& q = m_16; q = p; m_32 = p + n; m_0 = q; m_48 = false; }
 // as ._ZN2SB1iEi 00cd8284

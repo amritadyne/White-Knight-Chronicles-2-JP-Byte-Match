@@ -1,0 +1,5 @@
+from alt2 import R
+o='union { V4 q; float f[4]; }; float& operator()(int i) { return f[i]; } const float& operator()(int i) const { return f[i]; }'
+m='for (int i = 0; i < 100; i++) { r += 0.01f; if (!(r < 1.1f)) return 1.0f; } return r;'
+R('00d92a68',[(o,['V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; }','V4 q; float& operator()(int i) { return reinterpret_cast<float*>(this)[i]; } const float& operator()(int i) const { return reinterpret_cast<const float*>(this)[i]; }']),
+ (m,['int i = 0; while (1) { if (i >= 100) break; i++; r += 0.01f; if (!(r < 1.1f)) return 1.0f; } return r;','int i = 100; while (i--) { r += 0.01f; if (!(r < 1.1f)) return 1.0f; } return r;','int i = 0; while (i++ < 100) { r += 0.01f; if (!(r < 1.1f)) return 1.0f; } return r;','int i = 0; do { if (i++ == 100) return r; r += 0.01f; } while (r < 1.1f); return 1.0f;','for (int i = 0; r < 1.1f; r += 0.01f) { if (i++ >= 100) return r; } return 1.0f;','for (int i = 0; r < 1.1f; r += 0.01f, i++) { if (i >= 100) return r; } return 1.0f;'])],show=2500)
