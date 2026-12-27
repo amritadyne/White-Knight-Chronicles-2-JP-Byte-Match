@@ -32,12 +32,12 @@ struct P3 { float x, y, z; float& operator()(int i) { return ((float*)this)[i]; 
 struct OB { u8 type;  }; struct RB; struct Op : OB { void* ent; P3 v;  };
 struct W { u32 z[36]; int crit; void queue(const Op& o) __asm__("fn_00e05dc8"); };
 struct Mo : hkReferencedObject { virtual void v0(const V3&); virtual void v1(const V3&); virtual void v2(const V3&); virtual void v3(const V3&); virtual void v4(const V3&); virtual void v5(const V3&); virtual void v6(const V3&); virtual void v7(const V3&); virtual void v8(const V3&); virtual void v9(const V3&); virtual void v10(const V3&); virtual void v11(const V3&); virtual void v12(const V3&); virtual void v13(const V3&); virtual void v14(const V3&); virtual void v15(const V3&); virtual void v16(const V3&); };
-struct RB : hkReferencedObject { W* w; u32 z[53]; Mo m; void act() __asm__("fn_00df2d68"); Mo* mo() { return &m; } void g(const V3& v); };
+struct RB : hkReferencedObject { W* w; u32 z[53]; Mo m; void act() __asm__("fn_00df2d68"); Mo* mo() { return &m; } void g(u32 v_); };
 static inline void cp(float* d, const V3& v) { for (int i = 2; i >= 0; i--) d[i] = v(i); }
 static inline P3 mk(const V3& v) { P3 t; t.x = v(0); t.y = v(1); t.z = v(2); return t; } static inline P3 mk3(float a, float b, float c) { P3 t; t.x = a; t.y = b; t.z = c; return t; }
 static inline void s3(P3& d, float a, float b, float c) { d(0) = a; d(1) = b; d(2) = c; } static inline void s4(float* d, float a, float b, float c) { d[0] = a; d[1] = b; d[2] = c; }
 static inline void s5(Op* o, const V3& v) { o->v = mk(v); }
 static inline Op mo2(RB* t, const P3& p) { Op o; o.type = 27; o.ent = t; o.v = p; return o; }
 static inline void cp2(P3& d, const V3& v) { d(0) = v(0); d(1) = v(1); d(2) = v(2); }
-void RB::g(const V3& v) { if (w && w->crit) { Op o; o.type = 27; o.ent = this; s4((float*)&o.v, v(0), v(1), v(2)); w->queue(o); } else { act(); mo()->v16(v); } }
-// as ._ZN2RB1gERK2V3 00df6978
+void RB::g(u32 v_) { const V3& v = *(const V3*)v_; if (w && w->crit) { Op o; o.type = 27; o.ent = this; s4((float*)&o.v, v(0), v(1), v(2)); w->queue(o); } else { act(); mo()->v16(v); } }
+// as ._ZN2RB1gEj 00df6978

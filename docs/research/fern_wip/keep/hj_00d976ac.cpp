@@ -28,6 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-struct Tf { hkV c[4]; }; struct Cd { u32 z[2]; const Tf* m_8; }; struct Ht { hkV n; float f; u32 k; u32 y[2]; }; struct Co { virtual void a(const Cd& c, const Ht& h); }; struct NC { u32 z[2]; Co* m_8; void h(const Cd& c, const Ht& h); }; static inline void rot(hkV& o, const Tf& r, const hkV& v) { const V4 z = {0,0,0,0}; V4 n = v.q; V4 a = vec_madd(vec_splat(n, 0), r.c[0].q, z); a = vec_madd(vec_splat(n, 1), r.c[1].q, a); o.q = vec_madd(vec_splat(n, 2), r.c[2].q, a); }
-void NC::h(const Cd& c, const Ht& h) { Ht t = h; rot(t.n, *c.m_8, h.n); m_8->a(c, t); }
-// as ._ZN2NC1hERK2CdRK2Ht 00d976ac
+struct Tf { hkV c[4]; }; struct Cd { u32 z[2]; const Tf* m_8; }; struct Ht { hkV n; float f; u32 k; u32 y[2]; }; struct Co { virtual void a(const Cd& c, const Ht& h); }; struct NC { u32 z[2]; Co* m_8; void h(u32 c_, const Ht& h); }; static inline void rot(hkV& o, const Tf& r, const hkV& v) { const V4 z = {0,0,0,0}; const V4& n = v.q; V4 a = vec_madd(vec_splat(n, 0), r.c[0].q, z); a = vec_madd(vec_splat(n, 1), r.c[1].q, a); o.q = vec_madd(vec_splat(n, 2), r.c[2].q, a); }
+void NC::h(u32 c_, const Ht& h) { const Cd& c = *(const Cd*)c_; Ht t = h; rot(t.n, *c.m_8, h.n); m_8->a(c, t); }
+// as ._ZN2NC1hEjRK2Ht 00d976ac

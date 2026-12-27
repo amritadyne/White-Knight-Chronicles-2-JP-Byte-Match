@@ -28,5 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct CF : hkBaseObject { u16 m_4, m_6; virtual ~CF() {} virtual void c0(); void operator delete(void* p) { TM->deallocateChunk(p, static_cast<CF*>(p)->m_4, 4); } }; struct CM : hkBaseObject { virtual ~CM() {} virtual void m0(); }; struct NM : CM { }; struct NF : CF { NM m_8; virtual ~NF(); virtual void n0(); };
-NF::~NF() {}
-// as ._ZN2NFD0Ev 00e0c9f0
+__attribute__((always_inline)) inline NF::~NF() {}
+void f(u64 self) { NF* x_ = (NF*)(u32)self; x_->NF::~NF(); NF::operator delete(x_); }
+// as ._Z1fy 00e0c9f0

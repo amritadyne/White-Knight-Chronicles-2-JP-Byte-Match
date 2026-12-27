@@ -27,6 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Ep { u32 a, b; }; struct EL { Ep* d; int n; int c; void rs(int k, int s) __asm__("fn_010571c4"); void rv(int k) { const int o = c & 0x3fffffff; if (o < k) { const int c2 = o * 2; rs(k < c2 ? c2 : k, 8); } } void c1(int n); };
-void EL::c1(int k) { if (k < 2) k = 2; rv(k); n = k; d[0].b = 0; d[0].a = 0x7fffffff; d[0].a = 0x7fffffff; d[1].a = 0x7fffffff; }
-// as ._ZN2EL1cEi 00fd54ac
+struct Ep { u32 a, b; }; struct EL { Ep* d; int n; int c; void rs(int k, int s) __asm__("fn_010571c4"); void rv(int k) { const int o = c & 0x3fffffff; if (o < k) { const int c2 = o * 2; rs(k < c2 ? c2 : k, 8); } } __attribute__((always_inline)) void fw_c1(int n); };
+inline void EL::fw_c1(int k)  { if (k < 2) k = 2; rv(k); n = k; d[0].b = 0; d[0].a = 0x7fffffff; d[0].a = 0x7fffffff; d[1].a = 0x7fffffff; }
+void f(u32 self, int k) { ((EL*)self)->fw_c1(k); }
+// as ._Z1fji 00fd54ac

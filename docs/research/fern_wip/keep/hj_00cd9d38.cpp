@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct CA { char* d; int n; int c; void rr(int k_, int s) __asm__("fn_00c86700"); void ss(int k) { if ((c & 0x3fffffff) < k) rr(k, 1); n = k; } }; struct SB { CA m;  }; extern "C" void fn_00c889d8(CA& a, const char* f, ...);
-void f(int n, CA& b) { CA* q = &b; q->ss(1); b.d[0] = 0; if (n < 1024) fn_00c889d8(b, "%i Bytes", n); else if (n < 10240) fn_00c889d8(b, "%.1f Kb", (float)n * (1.0f / 1024)); else if (n < 1048576) fn_00c889d8(b, "%i Kb", n >> 10); else fn_00c889d8(b, "%.2f Mb", (float)n * (1.0f / 1048576)); }
-// as ._Z1fiR2CA 00cd9d38
+void f(int n, u32 b_) { CA& b = *(CA*)b_; CA* q = &b; q->ss(1); b.d[0] = 0; if (n < 1024) fn_00c889d8(b, "%i Bytes", n); else if (n < 10240) fn_00c889d8(b, "%.1f Kb", (float)n * (1.0f / 1024)); else if (n < 1048576) fn_00c889d8(b, "%i Kb", n >> 10); else fn_00c889d8(b, "%.2f Mb", (float)n * (1.0f / 1048576)); }
+// as ._Z1fij 00cd9d38

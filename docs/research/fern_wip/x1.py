@@ -1,14 +1,15 @@
-import w9; from w9 import *
-z=dict(F['00b1b0e4'])['d']; F.clear()
-AR='Ar() : cap(0), n(0), d(0) {}'; 
-print(AR in z)
-I2='Ob(u32 i) { f16 = i; }'; assert I2 in z
-for tn,ty in (('i','int'),('o','Op'),('k','Kt<12>'),('b','Bf')):
-  t=z.replace('Ar<int> a20;','Ar<%s> a20;'%ty)
-  A_('00b1b0e4',tn,t)
-  A_('00b1b0e4',tn+'B',t.replace(AR,'Ar() { cap = 0; n = 0; d = 0; }'))
-  A_('00b1b0e4',tn+'C',t.replace('struct B0 : stub_C { Bf b; B0() {} virtual ~B0(); };\nstruct Ob : B0 { ','struct B0 : stub_C { B0() {} virtual ~B0(); };\nstruct Ob : B0 { Bf b; '))
-  A_('00b1b0e4',tn+'D',t.replace('u32 f16; Ar','int f16; Ar'))
-  A_('00b1b0e4',tn+'E',t.replace('struct Ob : B0 { u32 f16; Ar<%s> a20; Bd bd; Ob(u32 i) { f16 = i; }'%ty,'struct Ob : B0 { u32 f16; Ar<%s> a20; Bd bd; Ob(u32 i, const char* s) { f16 = i; b.asg(s); }'%ty).replace('new Ob(i); ','new Ob(i, m->d->v[i]->nm); ').replace('o->b.asg(m->d->v[i]->nm);',''))
-  A_('00b1b0e4',tn+'F',t.replace('u32 i) { Ob* o = new Ob(i); ','u32 i) { Ob* o = new Ob(i); ').replace(I2,'Ob() {} void si(u32 i) { f16 = i; }').replace('new Ob(i);','new Ob; o->si(i);'))
-if __name__=='__main__': main()
+from alt2 import R
+R('00dd0ba0',[('d->ge(c.m_0->m_12, b.m_0->m_12).f[3](c, b, i, m, o);',['const Fe* e = &d->ge(c.m_0->m_12, b.m_0->m_12); e->f[3](c, b, i, m, o);','const Fe& e = d->ge(c.m_0->m_12, b.m_0->m_12); e.f3(c, b, i, m, o);','d->ge(c.m_0->m_12, b.m_0->m_12).g3()(c, b, i, m, o);','const int k = d->m_416[c.m_0->m_12][b.m_0->m_12]; const Fe* e = d->m_2464; e += k; e->f[3](c, b, i, m, o);','Fp p = d->ge(c.m_0->m_12, b.m_0->m_12).f[3]; p(c, b, i, m, o);','const Fe* e = (const Fe*)((const char*)d + 2464) + d->m_416[c.m_0->m_12][b.m_0->m_12]; e->f[3](c, b, i, m, o);','const Fe* e = (const Fe*)((u32)d + 2464 + d->m_416[c.m_0->m_12][b.m_0->m_12] * 20); e->f[3](c, b, i, m, o);']),
+ ('struct Fe { Fp f[5]; };',['struct Fe { Fp f[3]; Fp f3; u8 h, j; Fp g3() const { return f3; } };','struct Fe { Fp f[5]; Fp g3() const { return f[3]; } Fp f3; };'])])
+R('00f58980',[('hkV& o)',['u32 o)']),('v.tr(t, o)',['v.tr(t, *(hkV*)o)']),('; o = fn',['; *(hkV*)o = fn'])],sym='._ZN2LC1fEPvij')
+R('00fe56e8',[('const Sp& z = o[0]; Sp& w = o[i]; fn_00b90ec8(&w, &z, 80);',['o[i] = o[0];','o[i] = *o;','fn_00b90ec8(o + i, (void*)(u32)o, 80);'])])
+R('00dd5068',[('const struct Q& s, int k); }',['u64 s, int k); }']),('::w(const struct Q& s',['::w(u64 s']),('u32 i, const struct Q& s',['u32 i, u64 s'])],sym='._ZN2SM1wEyi')
+R('00fd4644',[('s(const hkV& p, const Qu& q); }',['s(const hkV& p, u64 q); }']),('::s(const hkV& p, const Qu& q)',['::s(const hkV& p, u64 q)']),('m_0.set(q, p);',['fn_01057334(&m_0, q); m_0.t = p;']),('struct MM {',['extern "C" void fn_01057334(void*, u64); struct MM {'])],sym='._ZN2MS1sERK3hkVy')
+R('00e79290',[('void* x, En* e, u32 b, u32 c, void* d',['void* x, En* e, u64 b, u32 c, void* d','void* x, u64 e, u64 b, u32 c, void* d']),('En* q, u32 b, void* d); ',['En* q, u64 b, void* d); ','u64 q, u64 b, void* d); ']),('(e->m_11',['(((En*)e)->m_11']),('&e->m_16',['&((En*)e)->m_16'])],sym='._Z1fPvyyjS_')
+R('00fcb048',[('return f[0]',['return !!(f[0]','if (f[0]']),('f[11] >= 0.0f;',['f[11] >= 0.0f) ? true : false;','f[11] >= 0.0f) return true; return false;','f[11] >= 0.0f);'])])
+R('00f5bb38',[('int c = 0; if (n) {',['int c = 0; if (n == 0) return 0; {','if (!n) return 0; int c = 0; {','if (n) { int c = 0;']),('}  return c; }',['} return c; } return 0; }','return c; } return 0; }','return c; } }'])])
+R('00edeea8',[('b->m_224.gg()',['b->mo()->gg()','b->mo2().gg()']),('} m_224;',['} m_224; const M* mo() const { return &m_224; } const M& mo2() const { return m_224; }'])])
+R('00e53208',[('a[i] == k',['k == a[i]','a.m_data[i] == k','*(a.m_data + i) == k','*(i + a.m_data) == k','i[a.m_data] == k'])])
+R('00e67470',[('t += z->m_24 * 4;',['t = z->m_24 * 4 + t;','t += 4 * z->m_24;','t = t + z->m_24 * 4;','const int w = z->m_24 * 4; t = w + t;']),('t += z->',['t += z->'])]) 
+R('00f55438',[('o.m_8 = a + c;',['o.m_8 = &a[c];','o.m_8 = c + a;','E80* e = a + c; o.m_8 = e;']),('(E48*)o.m_8 + c',['&((E48*)o.m_8)[c]','c + (E48*)o.m_8']),('E80* a = (E80*)((char*)p + m_20 * (int)sizeof(E80));',['E80* a = (E80*)p + m_20;'])])
+R('00f7c858',[('c = m_4[c];',['c = *(m_4 + c);','c = c[m_4];','const s16* q = m_4; c = q[c];','c = *(const s16*)((const char*)m_4 + c * 2);','c = *(const s16*)(c * 2 + (u32)m_4);'])])

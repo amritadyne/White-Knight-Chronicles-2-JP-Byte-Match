@@ -38,7 +38,7 @@ for p in sorted(glob.glob(S+'/dtok/*.cpp')+glob.glob(S+'/hkok/*.cpp')):
     t=body.rstrip()+'\n'
     nm={x[0] for x in tags}
     for sy,ad in tags:
-        if sy.endswith('D2Ev') and sy[:-4]+'D1Ev' not in nm: sy=sy[:-4]+'D1Ev'
+        if ad not in ('00cca938',) and sy.endswith('D2Ev') and sy[:-4]+'D1Ev' not in nm: sy=sy[:-4]+'D1Ev'
         z=fix(sy).replace('._Z1f','._Z10f_'+a,1); t+=f'// as {z} {ad}\n'; done.add(ad)
         if not re.match(r'\.(fn_|stub_)',z): SY.append(f'{ad} {z}')
         if 'C2E' in z and sy.replace('C2E','C1E',1) not in nm: SY.append(f'{ad} '+z.replace('C2E','C1E',1))

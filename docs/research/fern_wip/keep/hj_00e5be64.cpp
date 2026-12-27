@@ -28,6 +28,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-struct Ro { hkV c[3]; hkBool io(float e) const __asm__("fn_00c894f0"); Ro() {} Ro(const Ro& o) { const hkV* p = o.c; hkV* q = c; q[0] = p[0]; q[1] = p[1]; q[2] = p[2]; } }; struct Tr { Ro r; hkV t; Tr(const Ro& o, const hkV& v) { hkV a0 = o.c[0]; hkV a1 = o.c[1]; hkV a2 = o.c[2]; r.c[0] = a0; r.c[1] = a1; r.c[2] = a2; t = v; } }; extern const hkV g_01557280[] __asm__("lbl_01557280"); struct WC { u32 z[8]; Ro m_32; u8 p[16]; Ro m_96; u32 y[5]; float m_164, m_168; u32 x[9]; Ro m_208; Ro m_256; hkBool va() const; };
-hkBool WC::va() const { Tr a(m_208, g_01557280[0]); Tr b(m_256, g_01557280[0]); return m_32.io(0.001f).m_bool && m_96.io(0.001f).m_bool && a.r.io(0.001f).m_bool && b.r.io(0.001f).m_bool && m_164 <= m_168; }
-// as ._ZNK2WC2vaEv 00e5be64
+struct Ro { hkV c[3]; hkBool io(float e) const __asm__("fn_00c894f0"); Ro() {} Ro(const Ro& o) { const hkV* p = o.c; hkV* q = c; q[0] = p[0]; q[1] = p[1]; q[2] = p[2]; } }; struct Tr { Ro r; hkV t; Tr(const Ro& o, const hkV& v) { hkV a0 = o.c[0]; hkV a1 = o.c[1]; hkV a2 = o.c[2]; r.c[0] = a0; r.c[1] = a1; r.c[2] = a2; t = v; } }; extern const hkV g_01557280[] __asm__("lbl_01557280"); struct WC { u32 z[8]; Ro m_32; u8 p[16]; Ro m_96; u32 y[5]; float m_164, m_168; u32 x[9]; Ro m_208; Ro m_256; __attribute__((always_inline)) hkBool fw_va() const; };
+inline hkBool WC::fw_va()  const { Tr a(m_208, g_01557280[0]); Tr b(m_256, g_01557280[0]); return m_32.io(0.001f).m_bool && m_96.io(0.001f).m_bool && a.r.io(0.001f).m_bool && b.r.io(0.001f).m_bool && m_164 <= m_168; }
+hkBool f(u32 self) { return ((const WC*)self)->fw_va(); }
+// as ._Z1fj 00e5be64

@@ -30,5 +30,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 static inline V4 spl(float f) { union { V4 q; float r[4]; } u; u.r[0] = f; return vec_splat(u.q, 0); }
 struct Tf { hkV c[3]; hkV t; }; struct Sw { hkV c0, c1, r0, r1, cl; }; struct MT { Tf m_0; Sw m_64; hkV m_144; };
-void f(const hkV& p, MT& m) { m.m_144.zero(); m.m_0.t = p; Sw& s = m.m_64; const V4 z = {0,0,0,0}; const float w = s.c0(3); V4 a = vec_madd(vec_splat(s.cl.q, 0), m.m_0.c[0].q, z); a = vec_madd(vec_splat(s.cl.q, 1), m.m_0.c[1].q, a); a = vec_madd(vec_splat(s.cl.q, 2), m.m_0.c[2].q, a); a = vec_add(p.q, a); s.c0.q = a; s.c1.q = a; s.r0 = s.r1; s.c0(3) = w; s.c1(3) = 0.0f; }
-// as ._Z1fRK3hkVR2MT 00fd0d94
+void f(const hkV& p, u64 m_) { MT& m = *(MT*)(u32)m_; m.m_144.zero(); m.m_0.t = p; Sw& s = m.m_64; const V4 z = {0,0,0,0}; const float w = s.c0(3); V4 a = vec_madd(vec_splat(s.cl.q, 0), m.m_0.c[0].q, z); a = vec_madd(vec_splat(s.cl.q, 1), m.m_0.c[1].q, a); a = vec_madd(vec_splat(s.cl.q, 2), m.m_0.c[2].q, a); a = vec_add(p.q, a); s.c0.q = a; s.c1.q = a; s.r0 = s.r1; s.c0(3) = w; s.c1(3) = 0.0f; }
+// as ._Z1fRK3hkVy 00fd0d94

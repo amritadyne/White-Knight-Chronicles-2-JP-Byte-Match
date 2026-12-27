@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct In; struct Ou; struct Sh { u32 z[4]; const Sh* m_16; u32 y; const Sh* m_24; }; struct Cd { const Sh* m_0; u32 m_4; const void* m_8; const Cd* m_12; }; struct Ag { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void o5(); virtual void o6(); virtual void o7(); virtual void o8(); virtual void p(const Cd* a, const Cd* b, const In* i, Ou* o); }; struct BA { u32 z[3]; Ag* m_12; Ag* m_16; static void p(BA* t, const Cd* a, const Cd* b, const In* i, Ou* o);};
-void BA::p(BA* t, const Cd* a, const Cd* b, const In* i, Ou* o) { const Sh* s = b->m_0; Cd c; c.m_8 = b->m_8; c.m_12 = b; c.m_0 = s->m_16; c.m_4 = (u32)-1; t->m_12->p(&c, a, i, o); if (t->m_16) { c.m_0 = s->m_24; c.m_4 = 0; t->m_16->p(&c, a, i, o); } }
-// as ._ZN2BA1pEPS_PK2CdS3_PK2InP2Ou 00dccf04
+struct In; struct Ou; struct Sh { u32 z[4]; const Sh* m_16; u32 y; const Sh* m_24; }; struct Cd { const Sh* m_0; u32 m_4; const void* m_8; const Cd* m_12; }; struct Ag { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void o5(); virtual void o6(); virtual void o7(); virtual void o8(); virtual void p(const Cd* a, const Cd* b, const In* i, Ou* o); }; struct BA { u32 z[3]; Ag* m_12; Ag* m_16; static void p(u64 t_, const Cd* a, const Cd* b, const In* i, Ou* o);};
+void BA::p(u64 t_, const Cd* a, const Cd* b, const In* i, Ou* o) { BA* t = (BA*)(u32)t_; const Sh* s = b->m_0; Cd c; c.m_8 = b->m_8; c.m_12 = b; c.m_0 = s->m_16; c.m_4 = (u32)-1; t->m_12->p(&c, a, i, o); if (t->m_16) { c.m_0 = s->m_24; c.m_4 = 0; t->m_16->p(&c, a, i, o); } }
+// as ._ZN2BA1pEyPK2CdS2_PK2InP2Ou 00dccf04

@@ -28,6 +28,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-struct M { hkV c[3]; void n(); }; static inline float mn(float a, float b) { return (float)__fsel(a - b, b, a); }
-void M::n() { float& a = c[0](0); hkV& x = c[1]; hkV& y = c[2]; float& b = c[1](1); float& d = c[2](2); float m = mn(mn(a, b), d); c[0].zero(); x.zero(); y.zero(); a = m; b = m; d = m; }
-// as ._ZN1M1nEv 00f06330
+struct M { hkV c[3]; __attribute__((always_inline)) void fw_n(); }; static inline float mn(float a, float b) { return (float)__fsel(a - b, b, a); }
+inline void M::fw_n()  { float& a = c[0](0); hkV& x = c[1]; hkV& y = c[2]; float& b = c[1](1); float& d = c[2](2); float m = mn(mn(a, b), d); c[0].zero(); x.zero(); y.zero(); a = m; b = m; d = m; }
+void f(u32 self) { ((M*)self)->fw_n(); }
+// as ._Z1fj 00f06330

@@ -28,6 +28,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-struct Qt { hkV v; hkBool o4() const __asm__("fn_00c8e20c"); hkBool ok() const; float l4() const { const V4 z = {0,0,0,0}; V4 m = vec_madd(v.q, v.q, z); m = vec_add(m, vec_sld(m, m, 8)); m = vec_add(m, vec_sld(m, m, 4)); union { V4 q; float f[4]; } r; r.q = m; return r.f[0]; } };
-hkBool Qt::ok() const { const Qt& t = *this; const bool k = t.o4(); const float d = __builtin_fabsf(t.l4() - 1.0f); return k && d < 0.001f; }
-// as ._ZNK2Qt2okEv 00c8af54
+struct Qt { hkV v; hkBool o4() const __asm__("fn_00c8e20c"); __attribute__((always_inline)) hkBool fw_ok() const; float l4() const { const V4 z = {0,0,0,0}; V4 m = vec_madd(v.q, v.q, z); m = vec_add(m, vec_sld(m, m, 8)); m = vec_add(m, vec_sld(m, m, 4)); union { V4 q; float f[4]; } r; r.q = m; return r.f[0]; } };
+inline hkBool Qt::fw_ok()  const { const Qt& t = *this; const bool k = t.o4(); const float d = __builtin_fabsf(t.l4() - 1.0f); return k && d < 0.001f; }
+hkBool f(u32 self) { return ((const Qt*)self)->fw_ok(); }
+// as ._Z1fj 00c8af54

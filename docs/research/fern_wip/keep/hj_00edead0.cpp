@@ -28,6 +28,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-struct Cp { hkV a, b; }; struct E { float a, b; u8 c; u32 d, e, f; u32 y[2]; Cp g; unsigned long long h, i; u32 j[8]; }; struct Rr { u32 z[2]; u32 m_8; }; struct SS { u32 z[12]; hkArray<E> m_48; void r(const Rr& r); };
-void SS::r(const Rr& r) { hkArray<E>& a = m_48; for (int i = a.getSize() - 1; i >= 0; i--) if (a[i].f == r.m_8) { a.removeAt(i); } }
-// as ._ZN2SS1rERK2Rr 00edead0
+struct Cp { hkV a, b; }; struct E { float a, b; u8 c; u32 d, e, f; u32 y[2]; Cp g; unsigned long long h, i; u32 j[8]; }; struct Rr { u32 z[2]; u32 m_8; }; struct SS { u32 z[12]; hkArray<E> m_48; __attribute__((always_inline)) void fw_r(const Rr& r); };
+inline void SS::fw_r(const Rr& r)  { hkArray<E>& a = m_48; for (int i = a.getSize() - 1; i >= 0; i--) if (a[i].f == r.m_8) { a.removeAt(i); } }
+void f(u64 self, const Rr& r) { ((SS*)(u32)self)->fw_r(r); }
+// as ._Z1fyRK2Rr 00edead0

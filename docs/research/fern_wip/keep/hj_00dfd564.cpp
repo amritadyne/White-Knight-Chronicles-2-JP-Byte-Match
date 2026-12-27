@@ -29,6 +29,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 static inline V4 spl(float f) { union { V4 q; float r[4]; } u; u.r[0] = f; return vec_splat(u.q, 0); }
-extern const float g_0141e160[]; struct M3 { hkV a, b, c; }; extern "C" void fn_00cc1854(M3& o, const M3& a); struct BM { u32 z[4]; M3 m_16; u32 y[32]; hkV m_192; void g(M3& o) const; }; static inline void sd(M3& o, float x, float y, float w) { hkV& a = o.a; hkV& c = o.c; hkV& b = o.b; a.zero(); b.zero(); c.zero(); a(0) = x; b(1) = y; c(2) = w; }
-void BM::g(M3& o) const { hkV t; t.q = vec_max(spl(g_0141e160[6]), m_192.q); sd(o, 1.0f / t(0), 1.0f / t(1), 1.0f / t(2));  }
-// as ._ZNK2BM1gER2M3 00dfd564
+extern const float g_0141e160[]; struct M3 { hkV a, b, c; }; extern "C" void fn_00cc1854(M3& o, const M3& a); struct BM { u32 z[4]; M3 m_16; u32 y[32]; hkV m_192; void g(u64 o_) const; }; static inline void sd(M3& o, float x, float y, float w) { hkV& a = o.a; hkV& c = o.c; hkV& b = o.b; a.zero(); b.zero(); c.zero(); a(0) = x; b(1) = y; c(2) = w; }
+void BM::g(u64 o_) const { M3& o = *(M3*)(u32)o_; hkV t; t.q = vec_max(spl(g_0141e160[6]), m_192.q); sd(o, 1.0f / t(0), 1.0f / t(1), 1.0f / t(2));  }
+// as ._ZNK2BM1gEy 00dfd564

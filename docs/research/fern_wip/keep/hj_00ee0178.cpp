@@ -28,5 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Bd { u8 z[164]; u16 m_164; u8 y[66]; u8 m_232; bool fx() const { if (m_232 == 5) return true; return m_232 == 4; } }; struct Pr { u32 z; Bd* a; Bd* b; }; struct Cn { u32 z[12]; Pr* m_48; }; struct El { Cn* m_0; u32 m_4; float m_8; }; struct Ls { El* d; int n; int c; }; 
-void f(Ls& l, int& k, int n) { for (int i = l.n - n; i < l.n; i++) { const El& e = l.d[i]; Bd* const* q = &e.m_0->m_48->a; Bd* a = q[0]; if (a->fx() || q[1]->fx()) { const int j = k++; El* d = l.d; El& x = d[i]; El& y = d[j]; const El t = y; y = x; x = t; } } }
-// as ._Z1fR2LsRii 00ee0178
+static inline __attribute__((always_inline)) void fw_f(Ls& l, int& k, int n)  { for (int i = l.n - n; i < l.n; i++) { const El& e = l.d[i]; Bd* const* q = &e.m_0->m_48->a; Bd* a = q[0]; if (a->fx() || q[1]->fx()) { const int j = k++; El* d = l.d; El& x = d[i]; El& y = d[j]; const El t = y; y = x; x = t; } } }
+void f(u32 l, int& k, int n) { fw_f(*(Ls*)l, k, n); }
+// as ._Z1fjRii 00ee0178

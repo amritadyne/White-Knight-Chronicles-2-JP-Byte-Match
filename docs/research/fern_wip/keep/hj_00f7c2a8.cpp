@@ -27,6 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct SK { u32 z; const short* m_4; u32 y[2]; int m_16; void m(int n, hkBool* p, char v) const; };
-void SK::m(int n, hkBool* p, char v) const { for (int i = 0; i < n; i++) p[i] = false; p[n] = true; for (int i = n + 1; i < m_16; i++) { const int k = m_4[i]; p[i] = k >= 0 && p[k]; } p[n] = v; }
-// as ._ZNK2SK1mEiP6hkBoolc 00f7c2a8
+struct SK { u32 z; const short* m_4; u32 y[2]; int m_16; __attribute__((always_inline)) void fw_m(int n, hkBool* p, char v) const; };
+inline void SK::fw_m(int n, hkBool* p, char v)  const { for (int i = 0; i < n; i++) p[i] = false; p[n] = true; for (int i = n + 1; i < m_16; i++) { const int k = m_4[i]; p[i] = k >= 0 && p[k]; } p[n] = v; }
+void f(const SK* self, s64 n, hkBool* p, char v) { (self)->fw_m((int)n, p, v); }
+// as ._Z1fPK2SKxP6hkBoolc 00f7c2a8

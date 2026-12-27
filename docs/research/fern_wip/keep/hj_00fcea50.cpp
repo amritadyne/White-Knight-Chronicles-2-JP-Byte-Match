@@ -28,6 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-struct M4 { hkV c0, c1, c2, c3; hkV& col(int i) { return (&c0)[i]; } const hkV& col(int i) const { return (&c0)[i]; } void g(const float* p); };
-void M4::g(const float* p) { for (int i = 0; i < 4; i++) { hkV* v = &col(i); ((float*)v)[0] = p[0]; ((float*)v)[1] = p[4]; ((float*)v)[2] = p[8]; ((float*)v)[3] = p[12]; p += 1; } }
-// as ._ZN2M41gEPKf 00fcea50
+struct M4 { hkV c0, c1, c2, c3; hkV& col(int i) { return (&c0)[i]; } const hkV& col(int i) const { return (&c0)[i]; } void g(u32 p_); };
+void M4::g(u32 p_) { const float* p = (const float*)p_; for (int i = 0; i < 4; i++) { hkV* v = &col(i); ((float*)v)[0] = p[0]; ((float*)v)[1] = p[4]; ((float*)v)[2] = p[8]; ((float*)v)[3] = p[12]; p += 1; } }
+// as ._ZN2M41gEj 00fcea50

@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct En { u8 z[11]; u8 m_11; u32 y; u32 m_16; }; extern "C" void fn_00e7b0b0(void* e, En* q, u32 b, void* d); 
-void f(void* x, En* e, u32 b, u32 c, void* d) { if (!(e->m_11 & 32)) fn_00e7b0b0(&e->m_16, e, b, d); }
-// as ._Z1fPvP2EnjjS_ 00e79290
+struct En { u8 z[11]; u8 m_11; u32 y; u32 m_16; }; extern "C" void fn_00e7b0b0(void* e, u64 q, u64 b, void* d); 
+void f(void* x, u32 e, u64 b, u32 c, void* d) { if (!(((En*)e)->m_11 & 32)) fn_00e7b0b0(&((En*)e)->m_16, e, b, d); }
+// as ._Z1fPvjyjS_ 00e79290

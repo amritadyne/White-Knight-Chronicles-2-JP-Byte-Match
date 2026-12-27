@@ -1,12 +1,6 @@
-import x4; from x4 import *
-F.clear()
-CS='const char* cs() const { return p; } bool nul() const { return p == 0; } void emp() {'
-y=z.replace('void emp() {',CS)
-for k,v in IN.items():
-  v2=v.replace('b.','o->b.')
-  A_('00b18790',k+'1',y.replace(E0,'if (o->nm() == 0) { %s }'%v2).replace('Ar<Op> a80, a92; };','Ar<Op> a80, a92; const char* nm() const { return b.cs(); } };'))
-  A_('00b18790',k+'2',y.replace(E0,'if (o->b.cs() == 0) { %s }'%v2))
-  A_('00b18790',k+'3',y.replace(E0,'const char* s = o->b.cs(); if (!s) { %s }'%v2))
-  A_('00b18790',k+'4',y.replace(E0,'if (o->nm() == 0) o->chk();').replace('Ar<Op> a80, a92; };','Ar<Op> a80, a92; const char* nm() const { return b.cs(); } void chk() { %s } };'%v))
-  A_('00b18790',k+'5',y.replace(E0,'if (o->nm() == 0) o->chk("");').replace('Ar<Op> a80, a92; };','Ar<Op> a80, a92; const char* nm() const { return b.cs(); } void chk(const char* s) { if (s) { u32 m = strlen(s) + 1; char* q = (char*)fn_00b2e4dc(m, 8); if (q) { strcpy(q, s); b.set(q, m); } } } };').replace('struct Oo {','extern "C" { u32 strlen(const char*) throw(); char* strcpy(char*, const char*) throw(); }\nstruct Oo {'))
-if __name__=='__main__': main()
+from alt2 import R
+for E in ('u32','u64'):
+  for B in ('u32','u64'):
+    R('00e79290',[('void f(void* x, En* e, u32 b, u32 c, void* d) { if (!(e->m_11 & 32)) fn_00e7b0b0(&e->m_16, e, b, d); }',['void f(void* x, %s e, %s b, u32 c, void* d) { if (!(((En*)e)->m_11 & 32)) fn_00e7b0b0(&((En*)e)->m_16, %s, %s, d); }'%(E,B,x,y) for x in ('e','(u32)e','(En*)e') for y in ('b','(u32)b')]),('En* q, u32 b',['u32 q, u32 b','u64 q, u64 b','En* q, u64 b','u32 q, u64 b'])],sym='._Z1fPv%s%sjS_'%('j' if E=='u32' else 'y','j' if B=='u32' else 'y'))
+for a in ('00e53208','00f55438','00f7c858'): pass
+R('00df71d0',[('En* l = this;',['En* l; l = this;','En* l = (En*)(u32)this;']),('void f(u32 self) {',['void f(u32 self) { '])])

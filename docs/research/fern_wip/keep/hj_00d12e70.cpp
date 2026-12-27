@@ -27,6 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-extern "C" int fn_00c8701c(const char* a, const char* b); struct Ob { u32 z[3]; const char* m_12; }; struct RC { u32 z[8]; hkArray<Ob*> m_32; Ob* fd(const char* n, Ob* p) const; };
-Ob* RC::fd(const char* n, Ob* p) const { int i = 0; if (p) { while (i < m_32.getSize() && m_32[i++] != p) ; } for (; i < m_32.getSize(); i++) { Ob* o = m_32[i]; if (n == 0 || fn_00c8701c(n, o->m_12) == 0) return o; } return 0; }
-// as ._ZNK2RC2fdEPKcP2Ob 00d12e70
+extern "C" int fn_00c8701c(const char* a, const char* b); struct Ob { u32 z[3]; const char* m_12; }; struct RC { u32 z[8]; hkArray<Ob*> m_32; __attribute__((always_inline)) Ob* fw_fd(const char* n, Ob* p) const; };
+inline Ob* RC::fw_fd(const char* n, Ob* p)  const { int i = 0; if (p) { while (i < m_32.getSize() && m_32[i++] != p) ; } for (; i < m_32.getSize(); i++) { Ob* o = m_32[i]; if (n == 0 || fn_00c8701c(n, o->m_12) == 0) return o; } return 0; }
+Ob* f(const RC* self, const char* n, Ob* p) { return (self)->fw_fd(n, p); }
+// as ._Z1fPK2RCPKcP2Ob 00d12e70

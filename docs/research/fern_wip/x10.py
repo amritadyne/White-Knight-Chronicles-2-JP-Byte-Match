@@ -1,0 +1,7 @@
+from alt2 import R
+R('00e88968',[('const u32 q = k; ',['']),('q > m->v',['m->v < q','m->v < k','k > m->v','!(m->v >= k)']),('q > b->v',['b->v < q','b->v < k','k > b->v','!(b->v >= k)'])])
+R('00e520d8',[('__builtin_expect(fn_00e3b2f0(*w, 27) == 0, 0)',['fn_00e3b2f0(*w, 27) == 0','!fn_00e3b2f0(*w, 27)','__builtin_expect(!fn_00e3b2f0(*w, 27), 0)','__builtin_expect(fn_00e3b2f0(*w, 27) != 0, 1) == 0','unlikely(!(bool)fn_00e3b2f0(*w, 27))','fn_00e3b2f0(*w, 27) != 0) ; else if (1']),('new Cm(27)',['new Cm(27)'])])
+R('00e0acc0',[('fn_00e2f5c8(m_8); ck2();',['Wo* w = this; fn_00e2f5c8(w->m_8); w->ck2();','fn_00e2f5c8(m_8); Wo* w = this; w->ck2();']),('if (m_88) {',['Q8* h = 0; if (m_88) {'])])
+R('00e23358',[('e > __builtin_fabsf(m_32 - m_24)',['__builtin_fabsf(m_32 - m_24) < e','__builtin_fabsf(m_32 - m_24) < m_36','m_36 > __builtin_fabsf(m_32 - m_24)','__builtin_fabsf(m_24 - m_32) < m_36']),('const float e = m_36;',['','const float a = m_24, e = m_36;','const float d = m_32 - m_24; const float e = m_36;'])])
+R('00d36e70',[('h.gt(a.d);',['h.gt(&a[0]);','h.gt((hkV*)(u32)a.d);']),('fn_00d739d8(a, e);',['fn_00d739d8((const Va&)a, e);'])])
+R('00d164bc',[('const char* s; if',['const char* s = 0; if','u32 s; if']),('s = fn_00c87a30(k);',['s = (u32)fn_00c87a30(k);']),('m.in(s, 0)',['m.in((const char*)s, 0)']),('s = (const char*)m.gv(i)',['s = (u32)m.gv(i)']),('q.b = s',['q.b = (const char*)s'])])

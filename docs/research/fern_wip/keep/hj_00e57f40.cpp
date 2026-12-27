@@ -29,5 +29,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 static inline V4 mk(float a, float b, float c) { union { float r[4]; V4 q; } u; u.r[0] = a; u.r[1] = b; u.r[2] = c; u.r[3] = 0.0f; return u.q; } struct PC : hkReferencedObject { float m_8; hkBool m_12; PC() : m_12(false) {} virtual void a0(); }; struct PX : PC { hkV m_16; hkArray<int> m_32, m_44; PX(); virtual void a1(); };
-PX::PX() { m_8 = 0.01f; m_16.q = mk(0.0f, 1.0f, 0.0f); }
-// as ._ZN2PXC1Ev 00e57f40
+__attribute__((always_inline)) inline PX::PX() { m_8 = 0.01f; m_16.q = mk(0.0f, 1.0f, 0.0f); }
+void f(u32 self) { ::new ((void*)((PX*)self)) PX(); }
+// as ._Z1fj 00e57f40

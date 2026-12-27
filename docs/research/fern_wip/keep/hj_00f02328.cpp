@@ -27,6 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Cd { u8 z[16]; signed char m_16; u8 y[7]; u8 m_24; void* ow() const { return m_24 == 1 ? (char*)this + m_16 : 0; } }; struct Ft { virtual ~Ft(); virtual void a2(); virtual hkBool ok(const Cd& a, const Cd& b) const; }; struct Mp { u32 a, b; int m_8; int fk(u64 k) const __asm__("fn_00cb8a50"); }; struct PF { u32 z[12]; Mp m_48; const Ft* m_60; hkBool ok(const Cd& a, const Cd& b) const; };
-hkBool PF::ok(const Cd& a, const Cd& b) const { if (m_60 && !m_60->ok(a, b)) return false; void* x = a.ow(); void* y = b.ow(); if (!x || !y) return true; u64 p = (u32)x; u64 q = (u32)y; u64 k; if (p < q) k = (p << 32) + q; else k = (q << 32) + p; const int i = m_48.fk(k); return !(i <= m_48.m_8); }
-// as ._ZNK2PF2okERK2CdS2_ 00f02328
+struct Cd { u8 z[16]; signed char m_16; u8 y[7]; u8 m_24; void* ow() const { return m_24 == 1 ? (char*)this + m_16 : 0; } }; struct Ft { virtual ~Ft(); virtual void a2(); virtual hkBool ok(const Cd& a, const Cd& b) const; }; struct Mp { u32 a, b; int m_8; int fk(u64 k) const __asm__("fn_00cb8a50"); }; struct PF { u32 z[12]; Mp m_48; const Ft* m_60; __attribute__((always_inline)) hkBool fw_ok(const Cd& a, const Cd& b) const; };
+inline hkBool PF::fw_ok(const Cd& a, const Cd& b)  const { if (m_60 && !m_60->ok(a, b)) return false; void* x = a.ow(); void* y = b.ow(); if (!x || !y) return true; u64 p = (u32)x; u64 q = (u32)y; u64 k; if (p < q) k = (p << 32) + q; else k = (q << 32) + p; const int i = m_48.fk(k); return !(i <= m_48.m_8); }
+hkBool f(u32 self, const Cd& a, const Cd& b) { return ((const PF*)self)->fw_ok(a, b); }
+// as ._Z1fjRK2CdS1_ 00f02328

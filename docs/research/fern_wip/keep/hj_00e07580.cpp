@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Ac; struct Sa; extern "C" void fn_01056b94(Sa* s, int n); struct Sa { Ac** d; u16 n; u16 c; Sa() ;  void pb(Ac* a) { if (n == (c & 0x3fff)) fn_01056b94(this, 4); d[n++] = a; } }; struct Is { u32 z[8]; u16 m_32; u32 y[9]; void** m_72; void r1(Ac* a) __asm__("fn_00e70550"); void a1(Ac* a) __asm__("fn_00e7034c"); }; struct Ac { u32 z[3]; Is* m_12; }; struct En { u32 z[50]; Is* m_200; u32 y[7]; u8 m_232; u8 x[287]; Sa m_520; bool fx() const { return m_232 == 5; } }; struct Wo; extern "C" void fn_00e44bb8(Wo* w, En* e, void* f);
-void f(Wo* w, Ac* a, En* e) { e->m_520.pb(a); Is* s = a->m_12; if (s->m_32 == 0xffff && !e->fx()) { s->r1(a); e->m_200->a1(a); } else if (e->m_200 == s) return; else if (!e->fx()) fn_00e44bb8(w, e, s->m_72[0]); }
-// as ._Z1fP2WoP2AcP2En 00e07580
+void f(u64 w_, Ac* a, En* e) { Wo* w = (Wo*)(u32)w_; e->m_520.pb(a); Is* s = a->m_12; if (s->m_32 == 0xffff && !e->fx()) { s->r1(a); e->m_200->a1(a); } else if (e->m_200 == s) return; else if (!e->fx()) fn_00e44bb8(w, e, s->m_72[0]); }
+// as ._Z1fyP2AcP2En 00e07580

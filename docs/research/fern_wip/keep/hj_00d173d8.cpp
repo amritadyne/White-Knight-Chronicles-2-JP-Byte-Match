@@ -28,5 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Rg; struct Bn { const char* a; const char* b; }; struct Mp { u32 a[4]; Mp(const Bn* b) { in(b); } void in(const Bn* b) __asm__("fn_01056a94"); void ad(const char* a, const char* b) __asm__("fn_01056a84"); }; struct CR : hkReferencedObject { u32 z[6]; CR(const Rg* r) __asm__("._ZN26hkChainedClassNameRegistryC2EPK19hkClassNameRegistry"); virtual ~CR(); virtual void c0(); }; struct BR : CR { hkArray<void*> m_32; Mp m_44, m_60; BR(const Bn* b, const Rg* r); virtual ~BR(); virtual void c0(); };
-BR::BR(const Bn* b, const Rg* r) : CR(r), m_44(b), m_60(b) { if (b) { while (b->a) { m_44.ad(b->a, b->b); m_60.ad(b->b, b->a); b++; } } }
-// as ._ZN2BRC1EPK2BnPK2Rg 00d173d8
+__attribute__((always_inline)) inline BR::BR(const Bn* b, const Rg* r) : CR(r), m_44(b), m_60(b) { if (b) { while (b->a) { m_44.ad(b->a, b->b); m_60.ad(b->b, b->a); b++; } } }
+void f(BR* self, const Bn* b, const Rg* r) { ::new ((void*)(self)) BR(b, r); }
+// as ._Z1fP2BRPK2BnPK2Rg 00d173d8

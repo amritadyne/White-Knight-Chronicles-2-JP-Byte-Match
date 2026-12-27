@@ -1,10 +1,5 @@
-import x2; from x2 import *
-z={k:v for k,v in F['00b18790']}; F.clear()
-for n in ('iaw0','ibw0','iaw1','paw0'):
-  t=z[n].replace('extern "C" void fn_00b147d4(void*, Rd*, Ar<Op>*);\n',nt('void','fn_00b147d4','void*, Rd*, Ar<Op>*')).replace('{ float v; if','{ if').replace('u16 k, x, b;','u16 k, x, b; float v;'); assert 'static' in t
-  A_('00b18790',n,t)
-  A_('00b18790',n+'r',t.replace('fn_00b147d4(t, r, &o->a80)','fn_00b147d4(t, r, u)').replace('fn_00b147d4(t, r, &o->a92)','fn_00b147d4(t, r, w)').replace('r->en();','Ar<Op>* u = &o->a80; Ar<Op>* w = &o->a92; r->en();'))
-  A_('00b18790',n+'z',t.replace('o->f64 = v','o->s64(v)').replace('float f64;','float f64; void s64(float v) { f64 = v; }').replace('struct Oo {','struct Oo {'))
-  A_('00b18790',n+'y',t.replace('o->f64 = v','((float*)o)[16] = v'))
-  A_('00b18790',n+'x',t.replace('if (fn_00ae5020(r, &v, 1, x, b)) o->f64 = v;','if (fn_00ae5020(r, &v, 1, x, b)) { o->f64 = v; }').replace('for (u32 i = 0; i < b; i++)','for (u16 i = 0; i < b; i++)'))
-if __name__=='__main__': main()
+from alt2 import R
+R('00dd0ba0',[('d->ge(c.m_0->m_12, b.m_0->m_12).f[3](c, b, i, m, o);',['const Fe& e = d->ge(c.m_0->m_12, b.m_0->m_12); e.f3(c, b, i, m, o);']),('struct Fe { Fp f[5]; };',['struct Fe { Fp f[3]; Fp f3; u8 h, j; };'])])
+for a,k in (('00dd1c38',2),('00dd1d48',1)):
+    n=' '.join('Fp f%d;'%i for i in range(5))
+    R(a,[('struct Fe { Fp f[5]; const Fp& operator[](int i) const { return f[i]; } Fp g(int i) const { return f[i]; } };',['struct Fe { %s };'%n]),('i.m_0->ge(d.m_0->m_12, a.m_0->m_12)[%d](d, a, i, &l);'%k,['i.m_0->ge(d.m_0->m_12, a.m_0->m_12).f%d(d, a, i, &l);'%k,'const Fe& e = i.m_0->ge(d.m_0->m_12, a.m_0->m_12); e.f%d(d, a, i, &l);'%k,'const Di* q = i.m_0; const Fe& e = q->ge(d.m_0->m_12, a.m_0->m_12); e.f%d(d, a, i, &l);'%k])])

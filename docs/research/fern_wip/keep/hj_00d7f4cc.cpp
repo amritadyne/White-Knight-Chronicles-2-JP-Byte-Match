@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct ND { void* n; }; struct FL { ND* h; int n; }; struct TA { u32 z[9]; int m_36; u32 y[22]; FL m_128[1]; void sl(void* p, int r, int c) __asm__("fn_00c8e590"); void rel(void* p, int n, int c) { FL& l = m_128[0]; if (l.n < m_36) { l.n++; ((ND*)p)->n = l.h; l.h = (ND*)p; } else sl(p, 11, 32); } }; struct E48 { u32 a[12]; }; struct PC { float m_4; virtual void p0(); virtual ~PC() {} }; struct AP : PC { u32 z[2]; hkArray<E48> m_16; virtual void p0(); virtual ~AP(); void operator delete(void* p) { ((TA*)TM)->rel(p, 11, 32); } };
+struct ND { void* n; }; struct FL { ND* h; int n; }; struct TA { u32 z[9]; int m_36; u32 y[22]; FL m_128[1]; void sl(void* p, int r, int c) __asm__("fn_00c8e590"); void rel(void* p, int n, int c) { FL& l = m_128[0]; if (l.n < m_36) { l.h = (ND*)p; ((ND*)p)->n = l.h; l.n++; } else sl(p, 11, 32); } }; struct E48 { u32 a[12]; }; struct PC { float m_4; virtual void p0(); virtual ~PC() {} }; struct AP : PC { u32 z[2]; hkArray<E48> m_16; virtual void p0(); virtual ~AP(); void operator delete(void* p) { ((TA*)TM)->rel(p, 11, 32); } };
 AP::~AP() {}
 // as ._ZN2APD0Ev 00d7f4cc

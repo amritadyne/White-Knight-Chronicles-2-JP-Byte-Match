@@ -27,7 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-extern "C" int fn_01057644(const char* a, const char* b); struct SM { int* d; int n; int m; int find(const char* k); };
+extern "C" int fn_01057644(const char* a, const char* b); struct SM { int* d; int n; int m; int find(u32 k_); };
 static inline u32 hs(const char* s) { int h = 0; for (int i = 0; s[i] != 0; ++i) h = s[i] + 31 * h; return h & 0x7fffffff; }
-int SM::find(const char* k) { const int h = hs(k); int i; for (i = h & m; d[i] != -1; i = (i + 1) & m) { if (h == d[i] && fn_01057644(k, (const char*)d[i + m + 1]) == 0) return i; } return m + 1; }
-// as ._ZN2SM4findEPKc 00fcdc58
+int SM::find(u32 k_) { const char* k = (const char*)k_; const int h = hs(k); int i; for (i = h & m; d[i] != -1; i = (i + 1) & m) { if (h == d[i] && fn_01057644(k, (const char*)d[i + m + 1]) == 0) return i; } return m + 1; }
+// as ._ZN2SM4findEj 00fcdc58

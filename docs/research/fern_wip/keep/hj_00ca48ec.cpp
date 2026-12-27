@@ -30,5 +30,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 struct SRd : hkReferencedObject { SRd() {} virtual void sr(); }; struct SKR : SRd {  SKR() {} virtual void sk(); };
 extern "C" int fn_00bcc110(const char*, const char*);
 struct SS : SKR { int m_8; int m_h; hkBool m_ok; SS(const char* n); virtual void ss(); }; static inline void st(hkBool& k, bool b) { k = b; }
-SS::SS(const char* n) : m_ok(true) { m_8 = -1; m_h = fn_00bcc110(n, "rb"); m_ok = m_h != 0; }
-// as ._ZN2SSC1EPKc 00ca48ec
+__attribute__((always_inline)) inline SS::SS(const char* n) : m_ok(true) { m_8 = -1; m_h = fn_00bcc110(n, "rb"); m_ok = m_h != 0; }
+void f(SS* self, const char* n) { ::new ((void*)(self)) SS(n); }
+// as ._Z1fP2SSPKc 00ca48ec

@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Bf; struct Mx { u32 z[2]; const u32* m_8; u32 y[2]; const int* m_20; u32 m_24; u32 x; const u32* m_32; u32 s(u32 k) const { const u32 n = m_24; if (n > k) return m_8[m_20[k] + 1]; return m_32[k - n]; } }; struct Sh; struct Ct { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual const Sh* x(u32 k, Bf* b) const; }; struct Ms : hkReferencedObject { u32 a, b; }; struct Mc : Ms, Ct { }; struct PM { u32 z[6]; const Mx* m_24; const Mc* m_28; const Sh* g(u32 k, Bf* b) const; };
+struct Bf; struct Mx { u32 z[2]; const u32* m_8; u32 y[2]; const int* m_20; u32 m_24; u32 x; const u32* m_32; u32 s(const u32& k) const { const u32 n = m_24; if (n > k) return m_8[m_20[k] + 1]; return m_32[k - n]; } }; struct Sh; struct Ct { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual const Sh* x(u32 k, Bf* b) const; }; struct Ms : hkReferencedObject { u32 a, b; }; struct Mc : Ms, Ct { }; struct PM { u32 z[6]; const Mx* m_24; const Mc* m_28; const Sh* g(u32 k, Bf* b) const; };
 const Sh* PM::g(u32 k, Bf* b) const { const u32 q = m_24->s(k); return m_28->x(q, b); }
 // as ._ZNK2PM1gEjP2Bf 00ddb4b0

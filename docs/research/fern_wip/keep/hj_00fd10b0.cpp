@@ -30,5 +30,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 struct Rt { hkV c[3]; void s(const hkV& q) __asm__("fn_01057334"); }; struct MS { Rt r; hkV m_48, m_64, m_80, m_96, m_112, m_128, m_144; }; static inline void rm(hkV& o, const Rt& r, const hkV& v) { const V4 z = {0,0,0,0}; V4 a = vec_madd(vec_splat(v.q, 0), r.c[0].q, z); a = vec_madd(vec_splat(v.q, 1), r.c[1].q, a); o.q = vec_madd(vec_splat(v.q, 2), r.c[2].q, a); } static inline void cm(MS& o) { hkV c; rm(c, o.r, o.m_128); c.q = vec_add(o.m_48.q, c.q); float t = o.m_64(3); o.m_64 = c; o.m_80 = c; o.m_64(3) = t; o.m_80(3) = 0.0f; }
 static inline void g(const hkV& p, const hkV& q, MS& o) { o.m_144.zero(); o.m_96 = q; o.m_112 = q; o.r.s(q); o.m_48 = p; cm(o); }
-void f(const hkV& q, MS& o) { g(o.m_48, q, o); }
-// as ._Z1fRK3hkVR2MS 00fd10b0
+void f(const hkV& q, u64 o_) { MS& o = *(MS*)(u32)o_; g(o.m_48, q, o); }
+// as ._Z1fRK3hkVy 00fd10b0

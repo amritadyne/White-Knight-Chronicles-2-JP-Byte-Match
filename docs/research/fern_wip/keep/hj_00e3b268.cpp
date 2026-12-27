@@ -1,6 +1,6 @@
 #include <altivec.h>
 typedef vector float V4;
-struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return 0 != m_bool; } };
 struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct En { u32 z[3]; En* m_12; u16 m_16, m_18; En* m_20; }; struct AT { u32 z[4]; En* m_16; u32 y[7]; En* m_48; void r(En* o, En* n, int s); };
-void AT::r(En* o, En* n, int s) { En* x = m_48; En* e = m_16; if (!e) { if (x) { x->m_16 = s; x->m_12 = n; } } else if (e == o) { m_16 = n; if (x) { x->m_16 = s; x->m_12 = n; } } else { while (e->m_20 != o) e = e->m_20; e->m_20 = n; e->m_18 = s; } }
+void AT::r(En* o, En* n, int s) { En* x = m_48; En* e = m_16; if (!e) { if (x) { u32 q883 = x->m_16; q883 = s; x->m_12 = n; } } else if (e == o) { m_16 = n; if (x) { u32 q144 = x->m_16; q144 = s; x->m_12 = n; } } else { while (e->m_20 != o) e = e->m_20; e->m_20 = n; e->m_18 = s; } }
 // as ._ZN2AT1rEP2EnS1_i 00e3b268

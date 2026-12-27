@@ -28,5 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-struct HA { hkV* d; int n; }; void f(const float* p, int st, int n, int a, int b, HA& o) { const int k = a * st; p = (const float*)((int)p + (b + k) * 4); for (int i = 0; i < n; i++) { hkV v; v.set(*p, 0.0f, 0.0f, 0.0f); o.d[i] = v; p += st; } }
-// as ._Z1fPKfiiiiR2HA 00f5c6a8
+struct HA { hkV* d; int n; }; static inline __attribute__((always_inline)) void fw_f(const float* p, int st, int n, int a, int b, HA& o) { const int k = a * st; p = (const float*)((int)p + (b + k) * 4); for (int i = 0; i < n; i++) { hkV v; v.set(*p, 0.0f, 0.0f, 0.0f); o.d[i] = v; p += st; } }
+void f(const float* p, int st, int n, u32 a, int b, HA& o) { fw_f(p, st, n, (int)a, b, o); }
+// as ._Z1fPKfiijiR2HA 00f5c6a8

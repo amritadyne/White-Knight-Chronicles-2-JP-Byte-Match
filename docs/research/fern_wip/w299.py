@@ -1,0 +1,11 @@
+from gg import *
+s=open(S+'/m298.body').read()
+x=g('00fd1408')
+x=opt(x,'iif',['if (u < 0.5f) q.q = lp(va, h, u + u); else q.q = lp(h, vb, u + u - 1.0f);','if (u >= 0.5f) q.q = lp(h, vb, u + u - 1.0f); else q.q = lp(va, h, u + u);','if (!(u >= 0.5f)) q.q = lp(va, h, u + u); else q.q = lp(h, vb, u + u - 1.0f);','q.q = u < 0.5f ? lp(va, h, u + u) : lp(h, vb, u + u - 1.0f);','q.q = lp(h, vb, u + u - 1.0f); if (u < 0.5f) q.q = lp(va, h, u + u);','if (u < 0.5f) l2(q, va, h, u + u); else l2(q, h, vb, u + u - 1.0f);'])
+x=x.replace('struct Tf {','static inline void l2(hkV& o, V4 a, V4 b, float t) { V4 s = spl(t); V4 m = vec_sub(g_0122ab40, s); V4 r = vec_madd(m, a, z4()); o.q = vec_madd(s, b, r); } struct Tf {',1)
+x=opt(x,'x2',['&M->m_64','&(*(const Ms*)mm).m_64']); print(x)
+y=x.replace("F('00fd1408','._Z1fjfj'","F('00fd11b8','._Z1fjffj'").replace('float t, u32 oo','float t, float dt, u32 oo').replace('(t - ((float*)&M->m_0)[3])','(@{tt})').replace('g_0122ab40','g_0122ab30')
+print(y[:-1]+",tt=['t - ((float*)&M->m_0)[3] + dt','dt + (t - ((float*)&M->m_0)[3])'])")
+x=g('00f3aec0').replace('while (m_80->m_16)','while (@{wh})').replace('void dq(En*& e)','hkBool ie() const { return m_16 == 0; } hkBool ne() const { return m_16 != 0; } bool ib() const { return m_16 == 0; } int sz() const { return m_16; } void dq(En*& e)')
+x=opt(x,'dq',['e = d[m_8++]; if (m_4 == m_8) m_8 = 0; m_16--;'])
+print(x[:-1]+",wh=['!m_80->ie()','m_80->ne()','!m_80->ib()'])")

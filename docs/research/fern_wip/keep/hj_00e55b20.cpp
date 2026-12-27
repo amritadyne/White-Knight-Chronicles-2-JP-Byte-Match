@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct At { u16 m_0; int ty() const { return m_0; } u16 z[8]; u16 m_18; const At* m_20; }; struct In { u32 m_0; int m_4, m_8, m_12; }; extern "C" void fn_00e54c78(const At* a, int n, In* i);
-int f(const At* a, In* o) { int r = 0; while (a->ty() > 22) { int k; switch (a->ty()) { case 23: case 25: k = 2; break; case 24: case 26: k = 0; o->m_4 += 80; break; case 27: { const At* p = a; int n = 0; while (p->ty() > 22) { n = p->m_18; p = p->m_20; } if (p->ty() != 22 && p->ty() != 1) { In i; fn_00e54c78(p, n, &i); o->m_12 -= i.m_12; o->m_8 -= i.m_8; o->m_4 -= i.m_4; } k = 0; break; } case 28: k = 2; o->m_4 += 208; break; default: k = 0; break; } a = a->m_20; r |= k; } return r; }
-// as ._Z1fPK2AtP2In 00e55b20
+int f(u32 a_, In* o) { const At* a = (const At*)a_; int r = 0; while (a->ty() > 22) { int k; switch (a->ty()) { case 23: case 25: k = 2; break; case 24: case 26: k = 0; o->m_4 += 80; break; case 27: { const At* p = a; int n = 0; while (p->ty() > 22) { n = p->m_18; p = p->m_20; } if (p->ty() != 22 && p->ty() != 1) { In i; fn_00e54c78(p, n, &i); o->m_12 -= i.m_12; o->m_8 -= i.m_8; o->m_4 -= i.m_4; } k = 0; break; } case 28: k = 2; o->m_4 += 208; break; default: k = 0; break; } a = a->m_20; r |= k; } return r; }
+// as ._Z1fjP2In 00e55b20

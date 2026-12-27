@@ -28,5 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct At { u32 z[2]; void* m_8; void fx(void* p) __asm__("fn_00e551d4"); At(hkFinishLoadedObjectFlag f) { if (!f.m_finishing) return; fx(m_8); } }; struct PP : hkReferencedObject { u32 m_8; At m_12; PP(hkFinishLoadedObjectFlag f); virtual void p0(); };
-PP::PP(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), m_12(f) {  }
-// as ._ZN2PPC1E24hkFinishLoadedObjectFlag 00dec434
+__attribute__((always_inline)) inline PP::PP(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), m_12(f) {  }
+void f(PP* self, hkFinishLoadedObjectFlag f) { ::new ((void*)(self)) PP(f); }
+// as ._Z1fP2PP24hkFinishLoadedObjectFlag 00dec434

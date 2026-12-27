@@ -27,6 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-extern "C" void fn_00c86d2c(void* d, const void* s, int n); struct AW { int m_0; int m_4; hkArray<char*> m_8; void wr(const void* s, int n); };
-void AW::wr(const void* s, int n) { const char* p = (const char*)s; int k = m_8.getSize() - 1; while (n > 0) { int l = m_0 - m_4; if (l == 0) { char* c = (char*)TM->allocateChunk(m_0, 1); k++; m_8.pushBack(c); m_4 = 0; l = m_0; } if (l < n) { fn_00c86d2c(m_8[k] + m_4, p, l); n -= l; p += l; m_4 = m_0; } else { fn_00c86d2c(m_8[k] + m_4, p, n); m_4 += n; break; } } }
-// as ._ZN2AW2wrEPKvi 00ca6398
+extern "C" void fn_00c86d2c(void* d, const void* s, int n); struct AW { int m_0; int m_4; hkArray<char*> m_8; __attribute__((always_inline)) void fw_wr(const void* s, int n); };
+inline void AW::fw_wr(const void* s, int n)  { const char* p = (const char*)s; int k = m_8.getSize() - 1; while (n > 0) { int l = m_0 - m_4; if (l == 0) { char* c = (char*)TM->allocateChunk(m_0, 1); k++; m_8.pushBack(c); m_4 = 0; l = m_0; } if (l < n) { fn_00c86d2c(m_8[k] + m_4, p, l); n -= l; p += l; m_4 = m_0; } else { fn_00c86d2c(m_8[k] + m_4, p, n); m_4 += n; break; } } }
+void f(u64 self, const void* s, int n) { ((AW*)(u32)self)->fw_wr(s, n); }
+// as ._Z1fyPKvi 00ca6398

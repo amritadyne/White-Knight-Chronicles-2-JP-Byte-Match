@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Sh { u32 z[3]; int m_12; }; struct In { const void* const* m_0; u32 a[3]; const Sh* const* m_16; u32 b[15]; u32 m_80; }; struct Ou { u8 a, b, m_2; }; struct Hd { u8 a, b, c, d; int sz() const { return (((c * 4 + (a + b)) * 2 + 31) & ~15); } }; struct Mf { u8 z[11]; u8 fa : 3; u8 fb : 1; u8 fc : 4; Hd m_12; Hd& hd() { return m_12; } void rs() { *(u32*)&hd() = 0; } }; extern "C" void fn_00eaff00(Mf& m, const void* a, const Sh* b, const u32& c); extern "C" void fn_00eb021c(Mf& m, const void* a, const Sh* b, const u32& c);
-char* f(const In& i, Ou* o, Mf* m) { const Sh* s = *i.m_16; const void* a = *i.m_0; if (s->m_12 == 3) fn_00eb021c(*m, a, s, i.m_80); else fn_00eaff00(*m, a, s, i.m_80); o->m_2 = 0; m->fb = 0; Hd* h = &m->m_12; *(u32*)h = 0; return (char*)m + h->sz(); }
-// as ._Z1fRK2InP2OuP2Mf 00e87250
+char* f(const In& i, Ou* o, u64 m_) { Mf* m = (Mf*)(u32)m_; const Sh* s = *i.m_16; const void* a = *i.m_0; if (s->m_12 == 3) fn_00eb021c(*m, a, s, i.m_80); else fn_00eaff00(*m, a, s, i.m_80); o->m_2 = 0; m->fb = 0; Hd* h = &m->m_12; *(u32*)h = 0; return (char*)m + h->sz(); }
+// as ._Z1fRK2InP2Ouy 00e87250

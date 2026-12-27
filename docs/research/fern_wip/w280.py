@@ -1,0 +1,19 @@
+from gg import *
+x=g('00dd0e58').replace('r->m_12 = i.cr(n, b, m); return r;','@{cr} return r;')
+x=x[:-1]+",cr=['const Di* d = i.m_0; if (i.m_80) r->m_12 = d->m_2464[d->m_1440[k->m_12][b.m_0->m_12]].f[0](n, b, i, m); else r->m_12 = d->m_2464[d->m_416[k->m_12][b.m_0->m_12]].f[0](n, b, i, m);','void* h; if (i.m_80) h = i.m_0->g1(k->m_12, b.m_0->m_12)(n, b, i, m); else h = i.m_0->g0(k->m_12, b.m_0->m_12)(n, b, i, m); r->m_12 = h;','const int x = k->m_12; const int y = b.m_0->m_12; const Di* d = i.m_0; void* h; if (i.m_80) h = d->g1(x, y)(n, b, i, m); else h = d->g0(x, y)(n, b, i, m); r->m_12 = h;'])"
+x=x.replace("'hkV c[4]; @{tc}',","'struct Di {','struct Di { Fp g1(int a, int b) const { return m_2464[m_1440[a][b]].f[0]; } Fp g0(int a, int b) const { return m_2464[m_416[a][b]].f[0]; }').replace('hkV c[4]; @{tc}',")
+print(x)
+LP=['for (int i = n - 1; i >= 0; i--) tp(out[i], t, in[i]);','const hkV* p = in + n - 1; hkV* q = out + n - 1; for (int i = n - 1; i >= 0; i--) { tp(*q, t, *p); --q; --p; }','const hkV* p = in + (n - 1); hkV* q = out + (n - 1); for (int i = n - 1; i >= 0; i--) { tp(*q, t, *p); q--; p--; }','int i = n - 1; do { tp(out[i], t, in[i]); } while (--i >= 0);','in += n - 1; out += n - 1; do { tp(*out, t, *in); in--; out--; } while (--n > 0);']
+x=opt(g('00db6ddc'),'lp',LP); x=x.replace('const Cv* s = a.m_0; hkV cp[2]; @{c1} const Cv* u = b.m_0; hkV tr[3];','@{c1}')
+x=opt(x,'c1',['const Cv* s = a.m_0; const Cv* u = b.m_0; hkV cp[2]; tps(*a.m_8, s->m_32, 2, cp); hkV tr[3];','const Cv* s = a.m_0; hkV cp[2]; tps(*a.m_8, s->m_32, 2, cp); const Cv* u = b.m_0; hkV tr[3];','const Cv* s = a.m_0; const Cv* u = b.m_0; hkV cp[2]; hkV tr[3]; tps(*a.m_8, &s->m_32[0], 2, cp);'])
+print(x)
+x=opt(g('00dba9b0'),'lp',LP); x=x.replace('const Cv* t = b.m_0; const Cv* s = a.m_0; hkV tr[3];','@{c1}').replace('const hkV& ps = a.m_8->col(3); Rs r;','@{c2}')
+x=x[:-1]+",c1=['const Cv* t = b.m_0; const Cv* s = a.m_0; hkV tr[3];','const Cv* s = a.m_0; const Cv* t = b.m_0; hkV tr[3]; const hkV& ps = a.m_8->col(3);','const Cv* s = a.m_0; const Cv* t = b.m_0; hkV tr[3];'],c2=['const hkV& ps = a.m_8->col(3); Rs r;','Rs r;'])"
+print(x)
+x=g('00d80ef0').replace('struct S0 { virtual void s0(); u32 z[3]; }; struct Sc : S0, Ct {','struct Sc { u32 z[4]; Ct m_16; const Ct* gc() const { return &m_16; }').replace('const Ct& c = *this;','@{gc}'); print(x[:-1]+",gc=['const Ct& c = *gc();','const Ct& c = *(const Ct*)&z[4];'])")
+x=g('00d7ed88').replace('struct Tf { hkV c[4]; };','struct Tf { hkV c0, c1, c2, c3; const hkV& col(int i) const { return (&c0)[i]; } };').replace('t.c[0].q','t.col(0).q').replace('t.c[1].q','t.col(1).q').replace('t.c[2].q','t.col(2).q').replace('t.c[3].q','t.col(3).q').replace('m_4->m_0','@{m0}')
+x=opt(x,'mi',['in.m_36']);x=opt(x,'e',['const Ri& in = m_4[i]; if (m_8->en(in, *c))']); x=opt(x,'q',['m_32.m_0.q = ri(t, vec_sub(@{m0}.q, t.col(3).q)); m_32.m_16.q = ri(t, vec_sub(in.m_16.q, t.col(3).q));','rio(m_32.m_0, t, @{m0}); rio(m_32.m_16, t, in.m_16);'])
+print(x[:-1]+",m0=['m_4->m_0','(*(const hkV*)m_4)','(*m_4).m_0'])")
+x=opt(g('00de6758'),'lp',LP); x=x.replace('Ip<Ry, 16> a; a.ss(m_16.n); tps(t, (const hkV*)m_16.d, m_16.n * 2, (hkV*)a.d);','@{c1}').replace('V4 mn = spl(3.40282e+38f), mx = spl(-3.40282e+38f);','@{c2}')
+x=opt(x,'b',['mx = vec_max(mx, r.s.q); mn = vec_min(mn, r.s.q); mx = vec_max(mx, r.e.q); mn = vec_min(mn, r.e.q);','{ const hkV& q = r.s; mn = vec_min(mn, q.q); mx = vec_max(mx, q.q); } { const hkV& q = r.e; mn = vec_min(mn, q.q); mx = vec_max(mx, q.q); }'])
+print(x[:-1]+",c1=['const Rr& m = m_16; Ip<Ry, 16> a; { const int k = m.n; a.ss(k); } tps(t, (const hkV*)m.d, m.n * 2, (hkV*)a.d);','const Rr& m = m_16; Ip<Ry, 16> a; { const int k = m.n; a.ss(k); } tps(t, &m.d[0].s, 2 * m.n, &a.d[0].s);'],c2=['V4 mn = spl(3.40282e+38f), mx = spl(-3.40282e+38f);'])")

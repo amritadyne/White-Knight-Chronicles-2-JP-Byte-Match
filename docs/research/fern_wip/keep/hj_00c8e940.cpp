@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Tm {  virtual ~Tm(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); u32 y; int m_8; };
-void f(Tm* p) { Tm*& t = (Tm*&)TM; if (p) p->m_8++; if (t && --t->m_8 == 0) t->a4(); t = p; }
-// as ._Z1fP2Tm 00c8e940
+void f(u32 p_) { Tm* p = (Tm*)p_; Tm*& t = (Tm*&)TM; if (p) p->m_8++; if (t && --t->m_8 == 0) t->a4(); t = p; }
+// as ._Z1fj 00c8e940

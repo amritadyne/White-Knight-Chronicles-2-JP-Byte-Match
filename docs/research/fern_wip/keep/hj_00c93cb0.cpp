@@ -27,6 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct St { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void sb(const void* p, int n); }; struct Mb { u32 z[6]; int sz() const __asm__("fn_00c94bcc"); }; struct CL { u32 a; const CL* m_4; u32 y[4]; const Mb* m_24; int m_28; const int* m_32; int no() const { int n = m_28; const CL* p = this; while (p->m_4) { p = p->m_4; n += p->m_28; } return n; } bool gd(int i, St& o) const; };
-bool CL::gd(int i, St& o) const { const CL* c = this; int k = i - no(); while (c) { k += c->m_28; if (k >= 0) break; c = c->m_4; } if (c == 0) return 1; if (c->m_32 != 0 && c->m_32[k] >= 0) { o.sb((const char*)c->m_32 + c->m_32[k], c->m_24[k].sz()); return 0; } return 1; }
-// as ._ZNK2CL2gdEiR2St 00c93cb0
+struct St { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void sb(const void* p, int n); }; struct Mb { u32 z[6]; int sz() const __asm__("fn_00c94bcc"); }; struct CL { u32 a; const CL* m_4; u32 y[4]; const Mb* m_24; int m_28; const int* m_32; int no() const { int n = m_28; const CL* p = this; while (p->m_4) { p = p->m_4; n += p->m_28; } return n; } __attribute__((always_inline)) bool fw_gd(int i, St& o) const; };
+inline bool CL::fw_gd(int i, St& o)  const { const CL* c = this; int k = i - no(); while (c) { k += c->m_28; if (k >= 0) break; c = c->m_4; } if (c == 0) return 1; if (c->m_32 != 0 && c->m_32[k] >= 0) { o.sb((const char*)c->m_32 + c->m_32[k], c->m_24[k].sz()); return 0; } return 1; }
+bool f(const CL* self, int i, St& o) { return (self)->fw_gd(i, o); }
+// as ._Z1fPK2CLiR2St 00c93cb0

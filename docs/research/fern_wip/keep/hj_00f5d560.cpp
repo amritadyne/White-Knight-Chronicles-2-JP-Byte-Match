@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 typedef void (*Fp)(u8* p); extern const int g_01227558[]; extern const int g_01227570[]; extern Fp const g_01377f5c[]; static inline void al(int k, u8*& p) { p = (u8*)(((u32)p + g_01227558[k] - 1) & -g_01227558[k]); } static inline void a4(u8*& p) { p = (u8*)(((u32)p + 3) & ~3); } static inline void sw(u8* p) { u8 t = p[0]; p[0] = p[1]; p[1] = t; } static inline int rk(u8*& p) { sw(p); const int n = *(u16*)p; p += 2; const int g = *p + 1; p += n + g + 1; return n; } static inline void kn(int k, u8*& p) { const int n = rk(p); al(k, p); const Fp h = g_01377f5c[k]; for (int i = 0; i <= n; i++) { h(p); p += g_01227570[k]; } } static inline void s1(int k, u8*& p) { al(k, p); g_01377f5c[k](p); p += g_01227570[k]; }
-void f(u32 m, int k, u8*& p) { if (m) { if (m & 0xf0) { kn(k, p); } else { s1(k, p); } a4(p); } }
-// as ._Z1fjiRPh 00f5d560
+void f(u32 m, int k, u64 p_) { u8*& p = *(u8**)(u32)p_; if (m) { if (m & 0xf0) { kn(k, p); } else { s1(k, p); } a4(p); } }
+// as ._Z1fjiy 00f5d560

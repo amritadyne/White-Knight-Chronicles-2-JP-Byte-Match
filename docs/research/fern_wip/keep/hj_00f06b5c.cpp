@@ -29,5 +29,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 enum Rr { OK, FA }; struct M3 { hkV a, b, c; float& e(int r, int k) { return (&a)[k](r); } }; struct MP { float v, m; u32 z[2]; hkV com; M3 i; }; static inline void sd(M3& o, float k) { const V4 z = {0,0,0,0}; hkV& a = o.a; hkV& b = o.b; hkV& c = o.c; a.q = z; b.q = z; c.q = z; a(0) = k; b(1) = k; c(2) = k; }
-Rr f(float r, float m, MP& p) { if (m <= 0.0f || r <= 0.0f) return FA; p.m = m; p.v = 4.18879032f * r * r * r; const V4 z = {0,0,0,0}; p.com.q = z; sd(p.i, m * r * r * 0.4f); return OK; }
-// as ._Z1fffR2MP 00f06b5c
+Rr f(float r, float m, u32 p_) { MP& p = *(MP*)p_; if (m <= 0.0f || r <= 0.0f) return FA; p.m = m; p.v = 4.18879032f * r * r * r; const V4 z = {0,0,0,0}; p.com.q = z; sd(p.i, m * r * r * 0.4f); return OK; }
+// as ._Z1fffj 00f06b5c

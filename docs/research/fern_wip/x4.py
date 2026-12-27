@@ -1,16 +1,7 @@
-import x3; from x3 import *
-z0=dict(F["00b18790"]); z=z0['iaw0']; F.clear()
-E0=Z['a']; assert E0 in z
-G='if (q) { q[0] = 0; o->b.set(q, 1); }'
-IN={'a':'char* q = (char*)fn_00b2e4dc(1, 8); if (q) { q[0] = 0; b.set(q, 1); }','b':'char* q = (char*)fn_00b2e4dc(1, 8); if (!q) return; q[0] = 0; b.set(q, 1);','c':'b.emp();','d':'u32 m; char* q = Bf::dp0(m); if (q) b.set(q, m);'}
-z=z.replace('void emp() {','static char* dp0(u32& n) { char* q = (char*)fn_00b2e4dc(1, 8); if (!q) return 0; n = 1; q[0] = 0; return q; } void emp() {')
-def meth(k,body,call,extra=''): 
-  t=z.replace('Ar<Op> a80, a92; };','Ar<Op> a80, a92; %s };'%body).replace(E0,call); return t
-for k,v in IN.items():
-  A_('00b18790',k+'1',meth(k,'void chk() { if (b.p == 0) { %s } }'%v,'o->chk();'))
-  A_('00b18790',k+'2',meth(k,'void chk() { if (b.p) return; %s }'%v,'o->chk();'))
-  A_('00b18790',k+'3',meth(k,'bool has() const { return b.p != 0; } void chk() { %s }'%v,'if (!o->has()) o->chk();'))
-  A_('00b18790',k+'4',meth(k,'const char* nm() const { return b.p; } void chk() { %s }'%v,'if (o->nm() == 0) o->chk();'))
-  A_('00b18790',k+'5',z.replace(E0,'Bf& w = o->b; if (w.p == 0) { %s }'%v.replace('b.','w.')))
-  A_('00b18790',k+'6',z.replace(E0,'if (o->b.nul()) { %s }'%v.replace('b.','o->b.')).replace('void emp() {','bool nul() const { return p == 0; } void emp() {'))
-if __name__=='__main__': main()
+from alt2 import R
+R('00f7c2a8',[('p[n] = v; }',['p[n].m_bool = v; }','((char*)p)[n] = v; }','*(char*)((u32)n + (u32)p) = v; }']),('p[n] = true;',['*(n + p) = true;','*(hkBool*)((u32)n + (u32)p) = true;','n[p] = true;'])])
+R('00f7c2a8',[('p[n] = v; }',['c = v; }','c.m_bool = v; }']),('p[n] = true;',['hkBool& c = p[n]; c = true;','hkBool& c = *(hkBool*)((u32)n + (u32)p); c = true;'])])
+R('00c93cb0',[('bool fw_gd',['En1 fw_gd']),('bool CL::',['En1 CL::']),('bool f(',['En1 f(']),('return 1;',['return E11;']),('return 0;',['return E10;']),('struct St {',['enum En1 { E10, E11 }; struct St {'])])
+R('00df71d0',[('fn_00df2b80(u32 e)',['fn_00df2b80(u64 e)','fn_00df2b80(En* e)']),('fn_00df2d68(u32 e)',['fn_00df2d68(u64 e)','fn_00df2d68(En* e)']),('Wo& w, u32 e)',['Wo& w, u64 e)','Wo& w, En* e)']),('(u32)this',['this','(u64)this','(u64)(u32)this'])])
+R('00c8b000',[('fw_sl(u32 a_, const hkV& b, float t)',['fw_sl(u32 a_, const hkV& b, const float t)','fw_sl(u32 a_, const hkV& b, const float& t)','fw_sl(u32 a_, hkV b, float t)','fw_sl(const u32& a_, const hkV& b, const float& t)','fw_sl(const u32& a_, const hkV& b, float t)'])])
+R('00c93958',[('const void* c =',['u32 c =','const u64 c =','int c =']),('const void* m_20;',['u32 m_20;','int m_20;']),('m_20 = c',['m_20 = (u32)c','m_20 = (const void*)(u32)c','m_20 = (int)c'])])

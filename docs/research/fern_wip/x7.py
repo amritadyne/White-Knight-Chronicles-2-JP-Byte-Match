@@ -1,13 +1,5 @@
-import x6; from x6 import *
-F.clear()
-z=z.replace('void asg0(','void chk0() { if (!p) asg0(""); } bool ok() const { return p != 0; } void asg0(')
-K={'1':'o->b.chk0();','2':'Bf* w = &o->b; if (!w->p) w->asg0("");','3':'char** w = &o->b.p; if (!*w) o->b.asg0("");','4':'if (!*(char**)((char*)o + 12)) o->b.asg0("");','5':'if (!((char**)o)[3]) o->b.asg0("");','6':'if (!*(char**)((u32)o + 12)) o->b.asg0("");','7':'if (!o->b.ok()) o->b.asg0("");','8':'const Bf& w = o->b; if (!w.p) o->b.asg0("");','9':'Bf* w = &o->b; if (w->p == 0) o->chk("");','a':'Bf* w = (Bf*)((char*)o + 8); if (!w->p) w->asg0("");','b':'Bf* w = (Bf*)&o->b.n; if (!w->p) w->asg0("");','c':'{ Bf* w = &o->b; for (; !w->p;) { w->asg0(""); break; } }'}
-B0=z.replace(C,'@@')
-for k,v in K.items(): A_('00b18790',k,B0.replace('@@',v))
-t=B0.replace('float f64;','struct Bz { float v; void s(float x) { v = x; } } f64_;').replace('o->f64 = v','o->f64_.s(v)')
-A_('00b18790','t',t.replace('@@',C))
-t=B0.replace('o->b.asg(r->v19(b))','w->asg(r->v19(b))').replace('u16 k, x, b;','u16 k, x, b; Bf* w = &o->b;')
-A_('00b18790','u',t.replace('@@','if (!w->p) w->asg0("");'))
-A_('00b18790','v',B0.replace('void f(','static inline void ld(Oo* o) { %s }\nvoid f('%C).replace('@@','ld(o);'))
-A_('00b18790','w',B0.replace('extern "C" void','extern "C" void').replace('void f(void* t, Rd* r, Oo* o) {','void f(void* t, Rd* r, Oo* const& oo) { Oo* o = oo;').replace('@@',C).replace('P2Oo','RKP2Oo'))
-if __name__=='__main__': main()
+from alt2 import R
+R('00f492e8',[('m_64, m_68;',['m_64; float m_68;'])])
+R('00f7c858',[('{ for (int i = m; i > 0; i--) d[i] = d[i - 1]; }',['{ T* e = d; for (int i = m; i > 0; i--) e[i] = e[i - 1]; }','{ T* e = d; e += m; for (int i = m; i > 0; i--) { e[0] = e[-1]; e--; } }','{ T* e = d + m; for (int i = m; i > 0; i--) { *e = e[-1]; e--; } }']),('mb(d, m); d[0] = t;',['T* q = d; mb(q, m); d[0] = t;','T* q = d; for (int i = m; i > 0; i--) q[i] = q[i - 1]; d[0] = t;','for (int i = m; i > 0; i--) d[i] = d[i - 1]; d[0] = t;','for (int i = m; i > 0; i--) { d[i] = d[i - 1]; } T* q = d; q[0] = t;'])])
+R('00e53208',[('int i; for (i = a.getSize() - 1; i >= 0; i--) { if (a[i] == k) break; } return i;',['int i; const u8* d = a.m_data; for (i = a.getSize() - 1; i >= 0; i--) { if (d[i] == k) break; } return i;','const u8* d = a.m_data; int i = a.getSize() - 1; for (; i >= 0; i--) { if (d[i] == k) break; } return i;','int i = a.getSize() - 1; const u8* d = a.m_data; for (; i >= 0; i--) { if (d[i] == k) return i; } return i;','int i = a.getSize(); const u8* d = a.m_data; for (i--; i >= 0; i--) { if (d[i] == k) return i; } return i;','int i = a.getSize(); while (--i >= 0) { if (a[i] == k) break; } return i;','int i = a.getSize() - 1; while (i >= 0 && a[i] != k) i--; return i;'])])
+R('00ede9d8',[('El& x = *(i + l.d);',['El* h = l.d; El& x = h[i];','El& x = l.d[i];']),('El& y = l.d[j];',['El* g = l.d; El& y = g[j];']),('const int j = k++;',['const int j = k; k = j + 1;'])])

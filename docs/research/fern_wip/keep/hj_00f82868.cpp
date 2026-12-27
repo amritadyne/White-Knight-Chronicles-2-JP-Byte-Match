@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 extern const float ut_[] __asm__("lbl_012107b8"); static inline int fs(int n, int p, u32 u, const u8* U) { if (u >= U[n + 1]) return n; if (u <= U[p]) return p; int lo = p; int hi = n + 1; int mid = (lo + hi) / 2; while (u < U[mid] || u >= U[mid + 1]) { if (u < U[mid]) hi = mid; else lo = mid; mid = (lo + hi) / 2; } return mid; }
-void f(const u8*& d, int& on, int& op, u32 u, void* q, float* k, float s) { const u16 n = *(const u16*)d; d += 2; const u8 p = *d; d += 1; const int m = fs(n, p, u, d); for (int i = 0; i < 2 * p; i++) k[i] = ut_[d[m - p + 1 + i]] * s; d += n + p + 2; on = n; op = p; }
-// as ._Z1fRPKhRiS2_jPvPff 00f82868
+void f(u64 d_, int& on, int& op, u32 u, void* q, float* k, float s) { const u8*& d = *(const u8**)(u32)d_; const u16 n = *(const u16*)d; d += 2; const u8 p = *d; d += 1; const int m = fs(n, p, u, d); for (int i = 0; i < 2 * p; i++) k[i] = ut_[d[m - p + 1 + i]] * s; d += n + p + 2; on = n; op = p; }
+// as ._Z1fyRiS_jPvPff 00f82868

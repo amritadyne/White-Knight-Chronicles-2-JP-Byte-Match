@@ -27,6 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Rd : hkReferencedObject { virtual void a0(); virtual void a1(); virtual void a2(); virtual hkBool ok() const; }; struct Sr : Rd { u32 y[3]; Sr(Rd* r) __asm__("fn_00ca49cc"); }; struct Bs : Rd { u32 y[7]; Bs(Rd* r, int n) __asm__("._ZN22hkBufferedStreamReaderC2EP14hkStreamReaderi"); }; typedef Rd* (*Op)(const char* n, hkArray<char>& b); struct Hk { Op f; }; extern const Hk lbl_01432e14; struct FS { Rd* op(const char* n); };
-Rd* FS::op(const char* n) { hkArray<char> b; Rd* f = lbl_01432e14.f(n, b); Rd* s = new Sr(f); if (s->ok()) return s; Rd* t = new Bs(s, 4096); s->removeReference(); return t; }
-// as ._ZN2FS2opEPKc 00c99864
+struct Rd : hkReferencedObject { virtual void a0(); virtual void a1(); virtual void a2(); virtual hkBool ok() const; }; struct Sr : Rd { u32 y[3]; Sr(Rd* r) __asm__("fn_00ca49cc"); }; struct Bs : Rd { u32 y[7]; Bs(Rd* r, int n) __asm__("._ZN22hkBufferedStreamReaderC2EP14hkStreamReaderi"); }; typedef Rd* (*Op)(const char* n, hkArray<char>& b); struct Hk { Op f; }; extern const Hk lbl_01432e14; struct FS { __attribute__((always_inline)) Rd* fw_op(const char* n); };
+inline Rd* FS::fw_op(const char* n)  { hkArray<char> b; Rd* f = lbl_01432e14.f(n, b); Rd* s = new Sr(f); if (s->ok()) return s; Rd* t = new Bs(s, 4096); s->removeReference(); return t; }
+Rd* f(FS* self, const char* n) { return (self)->fw_op(n); }
+// as ._Z1fP2FSPKc 00c99864

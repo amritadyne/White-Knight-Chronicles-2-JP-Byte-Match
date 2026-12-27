@@ -28,6 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-struct Sp { hkV p; }; struct MS { u32 z[4]; int m_16; u32 y[3]; Sp m_32[8]; Sp* g(Sp* b) const; };
-Sp* MS::g(Sp* b) const { for (int i = 0; i < m_16; i++) { b[i].p.q = m_32[i].p.q; } return b; }
-// as ._ZNK2MS1gEP2Sp 00ddd1d8
+struct Sp { hkV p; }; struct MS { u32 z[4]; int m_16; u32 y[3]; Sp m_32[8]; Sp* g(u64 b_) const; };
+Sp* MS::g(u64 b_) const { Sp* b = (Sp*)(u32)b_; for (int i = 0; i < m_16; i++) { b[i].p.q = m_32[i].p.q; } return b; }
+// as ._ZNK2MS1gEy 00ddd1d8

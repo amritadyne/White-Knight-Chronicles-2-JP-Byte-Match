@@ -28,6 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-extern "C" void fn_00d9f050(void* d, const void* s, int n); struct Cd { u32 z[3]; const Cd* m_12; }; struct Cp { hkV n; float m_16; u32 m_20; u32 m_24, m_28;  }; struct Rh : Cp { u32 k[8];  }; struct RC { u32 z; float m_4; u32 y[2]; Rh m_16; u32 x; const Cd* m_84; void a(const Cd* c, const Rh& h); };
-void RC::a(const Cd* c, const Rh& h) { if (h.m_16 < m_16.m_16) { Rh& r = m_16; static_cast<Cp&>(r) = h; fn_00d9f050(r.k, c, 8); while (c->m_12) c = c->m_12; m_84 = c; m_4 = h.m_16; } }
-// as ._ZN2RC1aEPK2CdRK2Rh 00d801c8
+extern "C" void fn_00d9f050(void* d, const void* s, int n); struct Cd { u32 z[3]; const Cd* m_12; }; struct Cp { hkV n; float m_16; u32 m_20; u32 m_24, m_28;  }; struct Rh : Cp { u32 k[8];  }; struct RC { u32 z; float m_4; u32 y[2]; Rh m_16; u32 x; const Cd* m_84; void a(u32 c_, const Rh& h); };
+void RC::a(u32 c_, const Rh& h) { const Cd* c = (const Cd*)c_; if (h.m_16 < m_16.m_16) { Rh& r = m_16; static_cast<Cp&>(r) = h; fn_00d9f050(r.k, c, 8); while (c->m_12) c = c->m_12; m_84 = c; m_4 = h.m_16; } }
+// as ._ZN2RC1aEjRK2Rh 00d801c8

@@ -1,11 +1,10 @@
-import x5; from x5 import *
-z=dict(F['00b18790'])['a5']; F.clear()
-C='if (o->nm() == 0) o->chk("");'; assert C in z
-SET='void asg0(const char* s) { if (s) { u32 m = strlen(s) + 1; char* q = (char*)fn_00b2e4dc(m, 8); if (q) { strcpy(q, s); set(q, m); } } } '
-z=z.replace('extern "C" { u32 strlen(const char*) throw(); char* strcpy(char*, const char*) throw(); }\n','').replace(CS,SET+CS)
-z=z.replace('#include "wkc2.h"\n','#include "wkc2.h"\nextern "C" { u32 strlen(const char*) throw(); char* strcpy(char*, const char*) throw(); }\n',1)
-K={'0':C,'1':'if (o->b.p == 0) o->b.asg0("");','2':'if (o->b.cs() == 0) o->b.asg0("");','3':'if (o->b.cs() == 0) o->chk("");','4':'if (o->b.p == 0) o->chk("");','5':'if (o->nm() == 0) o->b.asg0("");','6':'const char* s = o->b.p; if (s == 0) o->b.asg0("");','7':'if (o->nm() == 0) o->b.asg("");','8':'if (!o->b.p) o->b.asg("");','9':'if (((Bf*)((u32)o + 8))->p == 0) o->b.asg0("");'}
-W1={'':lambda t:t,'s':lambda t:t.replace('o->f64 = v','o->s64(v)').replace('float f64;','float f64; void s64(float v) { f64 = v; }'),'g':lambda t:t.replace('o->b.asg(r->v19(b))','o->asn(r->v19(b))').replace('float f64;','float f64; void asn(const char* s) { b.asg(s); }'),'h':lambda t:t.replace('o->f16[i] = f','o->a(i) = f').replace('o->f48[i] = f','o->c(i) = f').replace('o->f32[i] = f','o->b2(i) = f').replace('float f64;','float f64; float& a(u32 i) { return f16[i]; } float& b2(u32 i) { return f32[i]; } float& c(u32 i) { return f48[i]; }')}
-for k,v in K.items():
-  for w,fn in W1.items(): A_('00b18790',k+w,fn(z.replace(C,v)))
-if __name__=='__main__': main()
+from alt2 import R
+R('00ca38bc',[('  int q = n / 512;',['  const long l = n; int q = n / 512;','  int q = n / 512; const long l = n;']),(' const int l = n; if (r)',[' if (r)',' const long l = n; if (r)']),('m_12 + m_28, n)',['m_12 + m_28, l)'])])
+R('00e644c0',[('const int t =',['const u32 t =','const u16 t =','int t =']),('struct M2 { u16 m_0; int ty',['struct M2 { s16 m_0; int ty','struct M2 { int m_0; int ty']),('m->ty() > 22',['(u32)m->ty() > 22','(u32)m->ty() >= 23','m->ty() >= 23','m->m_0 > 22u'])])
+R('00cb92e4',[('m & (((u32)k >> 4) * 0x9E3779B1)',['(((u32)k >> 4) * 0x9E3779B1) & m','(((u32)k >> 4) * 0x9E3779B1); i &= m','(int)((u32)k >> 4) * 0x9E3779B1 & m']),('d[i].k = k; d[i].v = v;',['E* e = &d[i]; e->k = k; e->v = v;'])])
+R('00decd68',[('u32 a[5];',['u32 a[4]; u32 c;']),('for (int i = 0; i < 5; i++) a[i] = 0;',['for (int i = 0; i < 4; i++) a[i] = 0; c = 0;','for (int i = 0; i < 4; i++) a[i] = 0; a[4] = 0;','a[0] = 0; a[1] = 0; a[2] = 0; a[3] = 0; a[4] = 0;','c = 0; for (int i = 0; i < 4; i++) a[i] = 0;'])])
+R('00f48cc4',[('m_64, m_68;',['m_64; float m_68;','m_64; void* m_68;','m_64; int m_68;']),(' m_156 = 0;',['']),('m_68 = 0; }',['m_68 = 0; m_156 = 0; }','m_156 = 0; m_68 = 0; }']),('m_44 = 0;',['m_44 = 0; ','m_44 = 0; m_156 = 0;'])])
+R('00c8c034',[('const float q = y; ',['']),('if (y < 0.0f) r = -r;',['if (q < 0.0f) r = -r;','return y < 0.0f ? -r : r;','if (!(y >= 0.0f)) r = -r;']),('const float ay = __builtin_fabsf(y), ax = __builtin_fabsf(x);',['const float ax = __builtin_fabsf(x), ay = __builtin_fabsf(y);','const float ay = __builtin_fabsf(y); const float ax = __builtin_fabsf(x);'])])
+R('00ddd1d8',[('b[i].p.q = m_32[i].p.q;',['b[i].p = m_32[i].p;','b[i] = m_32[i];','const Sp& s = m_32[i]; b[i].p.q = s.p.q;','hkV& o = b[i].p; o.q = m_32[i].p.q;']),('(u32)b_; for',['(u32)b_; Sp* e = b; for'])])
+R('00e60814',[('hkB RC::v',['bool RC::v']),('return m_32',['if (m_32','return !!(m_32','return (bool)(m_32']),('m_140;',['m_140) return true; return false;','m_140);'])])
+R('00f55438',[('E80* a = (E80*)((char*)p + m_20 * (int)sizeof(E80));',['E80* a = (E80*)((u32)p + m_20 * (int)sizeof(E80));','char* b = (char*)p; E80* a = (E80*)(b + m_20 * sizeof(E80));','E80* b = (E80*)p; E80* a = b + m_20;','E80* a = &((E80*)p)[m_20];','E80* a = (E80*)((u32)p + m_20 * sizeof(E80));','const int k = m_20 * (int)sizeof(E80); E80* a = (E80*)((char*)p + k);'])])

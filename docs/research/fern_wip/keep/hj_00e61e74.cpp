@@ -1,6 +1,6 @@
 #include <altivec.h>
 typedef vector float V4;
-struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return 0 != m_bool; } };
 struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct In { int a, b, c, d; void* e; int f; void clr() { a = 0; b = 0; c = 0; d = 0; } void add(int x, int y, int w) { b += x; c += y; d += w; } }; static inline int bo(const void* a, const void* b) { return int((const char*)b - (const char*)a); } struct IC { u32 z[3]; struct At { u32 x[3]; } m_12; int m_24; int m_28; int m_32; int m_36; void g(In& i); };
-void IC::g(In& i) { i.e = &m_12; i.f = bo(&m_12, &m_24); i.clr(); i.a += m_24; i.b += m_28; i.c += m_32; i.d += m_36; }
+struct In { int a, b, c, d; void* e; int f; void clr() { b = a = 0; c = d = 0; } void add(int x, int y, int w) { b += x; c += y; d += w; } }; static inline int bo(const void* a, const void* b) { return int((const char*)b - (const char*)a); } struct IC { u32 z[3]; struct At { u32 x[3]; } m_12; int m_24; int m_28; int m_32; int m_36; void g(In& i); };
+void IC::g(In& i) { __typeof__(m_12) b524 = m_12; i.e = &b524; i.f = bo(&m_12, &m_24); i.clr(); i.a += m_24; i.b += m_28; i.c += m_32; i.d += m_36; }
 // as ._ZN2IC1gER2In 00e61e74

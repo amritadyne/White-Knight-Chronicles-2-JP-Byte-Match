@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Sh { u32 z[3]; int m_12; }; struct Cd { const Sh* m_0; }; struct In; typedef void (*Fp)(const Cd& a, const Cd& b, const In& i, void* o, void* p); struct Fe { Fp f[5]; }; struct Di { u8 z[416]; u8 m_416[64][32]; Fe m_2464[4]; }; struct In { const Di* m_0; }; struct F2 { virtual ~F2(); virtual hkBool ok(const Cd& a, const Cd& b) const; }; struct LC { u32 z[2]; const F2* m_8; void* m_12; void* m_16; const Cd* m_20; int m_24; u32 y; In m_32; hkBool ag(const Cd& c); };
-hkBool LC::ag(const Cd& c) { const Sh* s = c.m_0; if (!s || m_20 == &c || !m_8->ok(*m_20, c).m_bool) return false; const Fe& fe = m_32.m_0->m_2464[m_32.m_0->m_416[m_24][s->m_12]]; fe.f[3](*m_20, c, m_32, m_12, m_16); return true; }
-// as ._ZN2LC2agERK2Cd 00fdeae8
+struct Sh { u32 z[3]; int m_12; }; struct Cd { const Sh* m_0; }; struct In; typedef void (*Fp)(const Cd& a, const Cd& b, const In& i, void* o, void* p); struct Fe { Fp f[5]; }; struct Di { u8 z[416]; u8 m_416[64][32]; Fe m_2464[4]; }; struct In { const Di* m_0; }; struct F2 { virtual ~F2(); virtual hkBool ok(const Cd& a, const Cd& b) const; }; struct LC { u32 z[2]; const F2* m_8; void* m_12; void* m_16; const Cd* m_20; int m_24; u32 y; In m_32; hkBool ag(u32 c_); };
+hkBool LC::ag(u32 c_) { const Cd& c = *(const Cd*)c_; const Sh* s = c.m_0; if (!s || m_20 == &c || !m_8->ok(*m_20, c).m_bool) return false; const Fe& fe = m_32.m_0->m_2464[m_32.m_0->m_416[m_24][s->m_12]]; fe.f[3](*m_20, c, m_32, m_12, m_16); return true; }
+// as ._ZN2LC2agEj 00fdeae8

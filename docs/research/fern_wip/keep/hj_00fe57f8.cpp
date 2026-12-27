@@ -27,6 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Hi { float z[4]; float m_16; float y[15]; }; struct NB { u32 z[14]; int m_56, m_60; Hi* a(Hi* f, Hi*& n, float d, float& e); };
-Hi* NB::a(Hi* f, Hi*& n, float d, float& e) { if (m_56 > m_60) { f = n; m_60++; n++; e = 1.0f; return f; } Hi* w = f; for (int i = 1; i < m_60; i++) { f++; if (f->m_16 > w->m_16) w = f; } if (d < w->m_16) { e = w->m_16; return w; } return 0; }
-// as ._ZN2NB1aEP2HiRS1_fRf 00fe57f8
+struct Hi { float z[4]; float m_16; float y[15]; }; struct NB { u32 z[14]; int m_56, m_60; __attribute__((always_inline)) Hi* fw_a(u64 f_, Hi*& n, float d, float& e); };
+inline Hi* NB::fw_a(u64 f_, Hi*& n, float d, float& e)  { Hi* f = (Hi*)(u32)f_; if (m_56 > m_60) { f = n; m_60++; n++; e = 1.0f; return f; } Hi* w = f; for (int i = 1; i < m_60; i++) { f++; if (f->m_16 > w->m_16) w = f; } if (d < w->m_16) { e = w->m_16; return w; } return 0; }
+Hi* f(NB* self, u64 f_, Hi*& n, float d, float& e) { return (self)->fw_a(f_, n, d, e); }
+// as ._Z1fP2NByRP2HifRf 00fe57f8

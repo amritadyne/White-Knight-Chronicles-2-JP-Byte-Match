@@ -27,6 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct RB; struct Op { u8 m_0; u32 m_4; u8 m_8, m_9, m_10; }; struct Wo; extern "C" { void fn_00e47d08(RB& r, u32 a, u32 b, u32 c); void fn_00e38b30(Wo& w, RB* r); void fn_00dfc028(RB* r); void fn_00e05dc8(Wo* w, const Op& o); } struct Wo { u32 z[36]; int m_144; }; struct RB { u32 z[2]; Wo* m_8; Wo* gw() const { return m_8; } void sm(u32 a, u32 b, u32 c); };
-void RB::sm(u32 a, u32 b, u32 c) { if (m_8 && m_8->m_144) { Op o; o.m_0 = 4; o.m_4 = (u32)this; o.m_8 = a; o.m_9 = b; o.m_10 = c; fn_00e05dc8(m_8, o); } else { fn_00e47d08(*this, a, b, c); if (m_8) fn_00e38b30(*m_8, this); fn_00dfc028(this); } }
-// as ._ZN2RB2smEjjj 00df6a50
+struct RB; struct Op { u8 m_0; u32 m_4; u8 m_8, m_9, m_10; }; struct Wo; extern "C" { void fn_00e47d08(RB& r, u32 a, u32 b, u32 c); void fn_00e38b30(Wo& w, RB* r); void fn_00dfc028(RB* r); void fn_00e05dc8(Wo* w, const Op& o); } struct Wo { u32 z[36]; int m_144; }; struct RB { u32 z[2]; Wo* m_8; Wo* gw() const { return m_8; } __attribute__((always_inline)) void fw_sm(u32 a, u32 b, u32 c); };
+inline void RB::fw_sm(u32 a, u32 b, u32 c)  { if (m_8 && m_8->m_144) { Op o; o.m_0 = 4; o.m_4 = (u32)this; o.m_8 = a; o.m_9 = b; o.m_10 = c; fn_00e05dc8(m_8, o); } else { fn_00e47d08(*this, a, b, c); if (m_8) fn_00e38b30(*m_8, this); fn_00dfc028(this); } }
+void f(u64 self, int a, u32 b, u32 c) { ((RB*)(u32)self)->fw_sm((u32)a, b, c); }
+// as ._Z1fyijj 00df6a50

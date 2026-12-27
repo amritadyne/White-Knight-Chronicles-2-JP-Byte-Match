@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct EV { u16 m_0; float m_4; u32 m_8; }; struct x; struct A2 { float t; u32 n; }; struct Tr { u32 z; A2* d; int n; }; struct AN { u32 z[3]; float m_12; u32 y[3]; Tr** m_28; int m_32; u32 g(float t, float dt, EV* o, int n) const; };
-u32 AN::g(float t, float dt, EV* o, int n) const { int c = 0; if (n) { const float e = t + dt; float w = -3.40282e+38f; if (e > m_12) w = e - m_12; for (u16 i = 0; i < m_32; i++) { const Tr& r = *m_28[i]; for (int j = 0; j < r.n; j++) { const A2& k = r.d[j]; const float f = k.t; if ((t <= f && e > f) || w > f) { o[c].m_0 = i; const A2& q = r.d[j]; o[c].m_4 = q.t; o[c].m_8 = q.n; if (++c == n) return c; } } } }  return c; }
+u32 AN::g(float t, float dt, EV* o, int n) const { u32 c = 0; if (n) { const float e = t + dt; float w = -3.40282e+38f; if (e > m_12) w = e - m_12; for (u16 i = 0; i < m_32; i++) { const Tr& r = *m_28[i]; for (int j = 0; j < r.n; j++) { const A2& k = r.d[j]; const float f = k.t; if ((f >= t && e > f) || w > f) { o[c].m_0 = i; const A2& q = r.d[j]; o[c].m_4 = q.t; o[c].m_8 = q.n; if (++c == n) return c; } } } }  return c; }
 // as ._ZNK2AN1gEffP2EViRK2x 00f5bb38

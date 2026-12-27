@@ -1,0 +1,11 @@
+from gg import *
+x=g('00dba9b0')
+x=opt(x,'o',['const float ds = r.d; const float w = ds - sum; const V4 nn = r.n.q; o->p.q = vec_madd(nn, spl(t->m_16 - ds), ps.q); hkV& on = o->n; on.q = nn; ((float*)&on)[3] = w;','const float w = r.d - sum; const V4 nn = r.n.q; o->p.q = vec_madd(nn, spl(t->m_16 - r.d), ps.q); hkV& on = o->n; on.q = nn; ((float*)&on)[3] = w;','const float q = t->m_16 - r.d; const float w = r.d - sum; const V4 nn = r.n.q; o->p.q = vec_madd(nn, spl(q), ps.q); hkV& on = o->n; on.q = nn; ((float*)&on)[3] = w;'])
+x=opt(x,'c1',['const Cv* s = a.m_0; const Cv* t = b.m_0; const hkV& ps = a.m_8->col(3); hkV tr[3];'])
+x=opt(x,'r',['rs = 1 + (e != 0);','rs = e != 0; rs++;','const bool k = e != 0; rs = k + 1;','rs = (u32)(e != 0) + 1u;','const u32 k = e ? 1 : 0; rs = k + 1;'])
+print(x)
+x=g('00de5b18')
+x=x.replace('const Tf& t, const hkV& h, const hkV& c, float r, Ab& o) {','const Tf& t, const hkV& h, const hkV& c, float r, Ab& @{on}) { @{od}')
+x=opt(x,'cb',["@{e1} @{e2} V4 p = vec_madd(vec_splat(c.q, 0), t.c0.q, t.c3.q); p = vec_madd(vec_splat(c.q, 1), t.col(1).q, p); p = vec_madd(vec_splat(c.q, 2), t.col(2).q, p); @{e3} o.m_0.q = vec_add(vec_sub(z4(), e), p); o.m_16.q = vec_add(e, p);","@{e1} @{e2} V4 p = vec_madd(vec_splat(c.q, 0), t.c0.q, t.c3.q); p = vec_madd(vec_splat(c.q, 1), t.col(1).q, p); p = vec_madd(vec_splat(c.q, 2), t.col(2).q, p); @{e3} o.m_16.q = vec_add(e, p); o.m_0.q = vec_add(vec_sub(z4(), e), p); "])
+x=opt(x,'cl',['cab(t, m_32, m_48, m_16 + f, o);']); x=re.sub(r",se=\[.*?\]\)?(?=,)",'',x)
+print(x.replace(",se=['vec_add(vec_add(ex, ey), vec_add(ez, spl(r)))','vec_add(vec_add(ez, spl(r)), vec_add(ex, ey))','vec_add(vec_add(vec_add(ex, ey), ez), spl(r))']",'')[:-1]+",on=['o'],od=[''],e1=['V4 ez = ab(vec_madd(vec_splat(h.q, 2), t.col(2).q, z4())); V4 ex = ab(vec_madd(vec_splat(h.q, 0), t.c0.q, z4())); V4 ey = ab(vec_madd(vec_splat(h.q, 1), t.col(1).q, z4()));','V4 ex = ab(vec_madd(vec_splat(h.q, 0), t.c0.q, z4())); V4 ey = ab(vec_madd(vec_splat(h.q, 1), t.col(1).q, z4())); V4 ez = ab(vec_madd(vec_splat(h.q, 2), t.col(2).q, z4()));'],e2=['ez = vec_add(ez, spl(r)); ex = vec_add(ex, ey);','const V4 k = spl(r); ex = vec_add(ex, ey); ez = vec_add(ez, k);','ex = vec_add(ex, ey);','ex = vec_add(ex, ey); ex = vec_add(ex, ez); ez = spl(r);'],e3=['V4 e = vec_add(ex, ez);','V4 e = vec_add(ex, vec_add(ez, spl(r)));'])")

@@ -29,6 +29,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 static inline V4 spl(float f) { union { V4 q; float r[4]; } u; u.r[0] = f; return vec_splat(u.q, 0); }
-extern const V4 g_0157d290[4]; extern const V4 g_012202a0; struct SP { u32 z[8]; float m_32; void f(void*, void*, void*, hkV* a, void*, hkV* b) const; }; static inline void lp(hkV& o, const V4& i, const hkV& a, float t) { const V4 z = {0,0,0,0}; V4 s = spl(t); V4 m = vec_sub(g_012202a0, s); o.q = vec_madd(s, a.q, vec_madd(m, i, z)); }
-void SP::f(void*, void*, void*, hkV* a, void*, hkV* b) const { const float t = m_32; const V4* i = g_0157d290; lp(a[0], i[0], a[0], t); lp(a[1], i[1], a[1], t); lp(b[0], i[2], b[0], t); lp(b[1], i[3], b[1], t); }
-// as ._ZNK2SP1fEPvS0_S0_P3hkVS0_S2_ 00e5533c
+extern const V4 g_0157d290[4]; extern const V4 g_012202a0; struct SP { u32 z[8]; float m_32; void f(void*, void*, void*, u64 a_, void*, hkV* b) const; }; static inline void lp(hkV& o, const V4& i, const hkV& a, float t) { const V4 z = {0,0,0,0}; V4 s = spl(t); V4 m = vec_sub(g_012202a0, s); o.q = vec_madd(s, a.q, vec_madd(m, i, z)); }
+void SP::f(void*, void*, void*, u64 a_, void*, hkV* b) const { hkV* a = (hkV*)(u32)a_; const float t = m_32; const V4* i = g_0157d290; lp(a[0], i[0], a[0], t); lp(a[1], i[1], a[1], t); lp(b[0], i[2], b[0], t); lp(b[1], i[3], b[1], t); }
+// as ._ZNK2SP1fEPvS0_S0_yS0_P3hkV 00e5533c

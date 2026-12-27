@@ -1,11 +1,8 @@
-import x7; from x7 import *
-F.clear()
-V='o->f64 = v'
-Q={'0':V,'1':'*(float*)((u32)o + 64) = v','2':'float& q = o->f64; q = v','3':'float* q = &o->f64; *q = v','4':'o->f48[4] = v','5':'o->f16[12] = v','6':'fn_cp(&o->f64, v)'}
-K={'0':C,'3':'char** w = &o->b.p; if (!*w) o->b.asg0("");','v':'ld(o);','x':'{ Oo* w = o; if (!w->b.p) w->b.asg0(""); }','y':'if (!o->nb().p) o->nb().asg0("");'}
-B1=B0.replace('void f(','static inline void ld(Oo* o) { %s }\nstatic inline void fn_cp(float* q, float v) { *q = v; }\nvoid f('%C).replace('float f64;','float f64; Bf& nb() { return b; }')
-for k,v in K.items():
-  for q,w in Q.items():
-    A_('00b18790',k+q,B1.replace('@@',v).replace(V,w))
-    if q in '01': A_('00b18790',k+q+'L',B1.replace('@@',v).replace(V,w).replace('u16 k, x, b; float v;','u16 k, x, b; float v; Oo* u = o;').replace(w,w.replace('o->','u->').replace(')o',')u')))
-if __name__=='__main__': main()
+from alt2 import R
+R('00d8b0b4',[('0.0f >= t',['t <= 0.0f']),('t >= n',['n <= t'])])
+R('00f9d91c',[('Q4 f(float s, const Q4& q) { ',['Q4 f(const float s_, const Q4& q) { float s = s_; ']),('const float t1 = q.v[1] * s;',['const float t1 = s * q.v[1];','float t1 = q.v[1]; t1 *= s;']),('r.v[0] = t0; r.v[3] = t3; r.v[2] = t2; r.v[1] = t1;',['r.v[0] = t0; r.v[1] = t1; r.v[2] = t2; r.v[3] = t3;','r.v[1] = t1; r.v[0] = t0; r.v[2] = t2; r.v[3] = t3;'])])
+R('00da0088',[('{ return !eq',['{ const hkBool r = eq','{ const bool r = !eq']),('0.001f); }',['0.001f); return r; }','0.001f); return !r; }','0.001f); return hkBool(!r); }'])])
+R('00c947a8',[('W1 w(0);',['W1 w;','W1 w = W1(0);'])])
+R('00fd5730',[('rs(); m_16 = i.m_0;',['m_16 = i.m_0; rs();']),('m_24 = q; }',['m_24 = q; } ']),('{ int q = 0; const int d = i.m_4; const int n = i.m_0; if (d) q = n / d; m_24 = q; }',['m_24 = i.m_4 ? i.m_0 / i.m_4 : 0;','{ const int d = i.m_4; m_24 = d ? i.m_0 / d : 0; }'])])
+R('00d7ce14',[('void f(void*, En* e, void* b, void*, void* c) { e->o->x(*e, b, c); }',['void f(void*, const En& e, void* b, void*, void* c) { e.o->x(e, b, c); }','void f(void*, En& e, void* b, void*, void* c) { e.o->x(e, b, c); }','void f(void*, u32 e, void* b, void*, void* c) { (*(En*)e).o->x(*(En*)e, b, c); }'])])
+R('00e89660',[('V4 s = vec_sel(m_96.q, g_0120e1d0, mk);',['V4 s = vec_sel(m_96.q, g_0120e1d0, mk); ','const V4 w = g_0120e1d0; V4 s = vec_sel(m_96.q, w, mk);','const V4 w = m_96.q; V4 s = vec_sel(w, g_0120e1d0, mk);']),('const V4 z = {0,0,0,0}; a.q = vec_sub(z, m_64.q);',['a.zero(); const V4 z = {0,0,0,0}; a.q = vec_sub(a.q, m_64.q);','const V4 z = {0,0,0,0}; const V4 u = m_64.q; a.q = vec_sub(z, u);'])])

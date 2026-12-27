@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Ck { u32 p; u32 n; u8 o; void s(u32 a, u32 k) { o = a & 15; p = a & ~15; n = (((k + 15) & ~15) + o + 15) & ~15; } }; struct SA { u32 z[10]; int m_40; int m_44; u32 y[4]; u32* m_64; u32 x[2]; u32 m_76; u32 w[8]; u32 m_112; u32 m_116; void g(u32 f, float, Ck* o) const; };
-void SA::g(u32 f, float, Ck* o) const { o[0].p = (u32)this; o[0].n = 128; int i = f / (u32)(m_44 - 1); i = i & (~i >> 31); int k; u32 e; if (i < m_40 - 1) { k = i; e = m_64[i + 1]; } else { k = m_40 - 1; e = m_116; } o[1].s(m_112 + m_64[k], e - m_64[k]); o[2].s(m_76 + k * 4, 4); }
-// as ._ZNK2SA1gEjfP2Ck 00f83168
+struct Ck { u32 p; u32 n; u8 o; void s(u32 a, u32 k) { o = a & 15; p = a & ~15; n = (((k + 15) & ~15) + o + 15) & ~15; } }; struct SA { u32 z[10]; int m_40; int m_44; u32 y[4]; u32* m_64; u32 x[2]; u32 m_76; u32 w[8]; u32 m_112; u32 m_116; void g(u32 f, float, u64 o_) const; };
+void SA::g(u32 f, float, u64 o_) const { Ck* o = (Ck*)(u32)o_; o[0].p = (u32)this; o[0].n = 128; int i = f / (u32)(m_44 - 1); i = i & (~i >> 31); int k; u32 e; if (i < m_40 - 1) { k = i; e = m_64[i + 1]; } else { k = m_40 - 1; e = m_116; } o[1].s(m_112 + m_64[k], e - m_64[k]); o[2].s(m_76 + k * 4, 4); }
+// as ._ZNK2SA1gEjfy 00f83168

@@ -27,6 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Kc { const char* gn() const __asm__("fn_00c92978"); }; struct En { u32 a; const char* m_4; const Kc* m_8; const Kc* m_12; const char* gn() const { return m_12 ? m_12->gn() : m_4; } }; extern "C" int fn_00c8701c(const char* a, const char* b); struct TR { hkArray<En> m_0; const Kc* fd(const char* n, const Kc* p) const; };
-const Kc* TR::fd(const char* n, const Kc* p) const { int i = 0; if (p) { while (i < m_0.getSize() && m_0[i++].m_8 != p) ; } for (; i < m_0.getSize(); i++) { if (m_0[i].gn() && fn_00c8701c(n, m_0[i].gn()) == 0) return m_0[i].m_8; } return 0; }
-// as ._ZNK2TR2fdEPKcPK2Kc 00cf1b38
+struct Kc { const char* gn() const __asm__("fn_00c92978"); }; struct En { u32 a; const char* m_4; const Kc* m_8; const Kc* m_12; const char* gn() const { return m_12 ? m_12->gn() : m_4; } }; extern "C" int fn_00c8701c(const char* a, const char* b); struct TR { hkArray<En> m_0; __attribute__((always_inline)) const Kc* fw_fd(const char* n, const Kc* p) const; };
+inline const Kc* TR::fw_fd(const char* n, const Kc* p)  const { int i = 0; if (p) { while (i < m_0.getSize() && m_0[i++].m_8 != p) ; } for (; i < m_0.getSize(); i++) { if (m_0[i].gn() && fn_00c8701c(n, m_0[i].gn()) == 0) return m_0[i].m_8; } return 0; }
+const Kc* f(u64 self, const char* n, const Kc* p) { return ((const TR*)(u32)self)->fw_fd(n, p); }
+// as ._Z1fyPKcPK2Kc 00cf1b38

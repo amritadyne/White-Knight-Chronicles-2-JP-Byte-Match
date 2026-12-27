@@ -28,5 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Ca { char* d; int n; int c; void rr(int k_, int s) __asm__("fn_00c86700"); void rv(int k) { const int o = c & 0x3fffffff; if (o < k) { const int c2 = o * 2; rr(k < c2 ? c2 : k, 1); } } }; static inline void* ga(int n, int c) { hkThreadMemory* t = TM; void* p = t->allocateChunk(n, c); ((hkReferencedObject*)p)->m_memSizeAndFlags = n; return p; } struct AW : hkReferencedObject { Ca* m_8; int m_12; int m_16; void* operator new(unsigned int n) { return ga(n, 27); } AW(Ca* a) : m_8(a), m_12(a->n), m_16(1) { m_8->rv(m_8->n + 1); m_8->d[m_8->n] = 0; } virtual ~AW(); }; struct OA : hkReferencedObject { hkReferencedObject* m_8; char m_12; OA(Ca* a, char b); virtual ~OA(); };
-OA::OA(Ca* a, char b) : m_12(b) { m_8 = new AW(a); }
-// as ._ZN2OAC1EP2Cac 00c9fa44
+__attribute__((always_inline)) inline OA::OA(Ca* a, char b) : m_12(b) { m_8 = new AW(a); }
+void f(OA* self, u64 a, char b) { ::new ((void*)(self)) OA((Ca*)(u32)a, b); }
+// as ._Z1fP2OAyc 00c9fa44

@@ -27,6 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-extern "C" void* fn_00bc8580(void* d, const void* s, unsigned long n); struct Lk { u32 z[26]; int m_104; char m_108; hkBool m_109; u8 y[2]; }; struct BL { u32 z[16]; Lk* m_64; u32 m_68[26]; int m_172; void a(hkBool b, int v); };
-void BL::a(hkBool b, int v) { Lk* c = m_64; c->m_109 = b; if (b) c->m_104 = v; c->m_108 = m_172; fn_00bc8580(c, m_68, 104); m_64++; }
-// as ._ZN2BL1aE6hkBooli 00ef2940
+extern "C" void* fn_00bc8580(void* d, const void* s, unsigned long n); struct Lk { u32 z[26]; int m_104; char m_108; hkBool m_109; u8 y[2]; }; struct BL { u32 z[16]; Lk* m_64; u32 m_68[26]; int m_172; __attribute__((always_inline)) void fw_a(hkBool b, int v); };
+inline void BL::fw_a(hkBool b, int v)  { Lk* c = m_64; c->m_109 = b; if (b) c->m_104 = v; c->m_108 = m_172; fn_00bc8580(c, m_68, 104); m_64++; }
+void f(u32 self, hkBool b, int v) { ((BL*)self)->fw_a(b, v); }
+// as ._Z1fj6hkBooli 00ef2940

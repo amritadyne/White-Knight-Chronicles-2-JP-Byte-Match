@@ -8,9 +8,9 @@ extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 struct hkBaseObject {  virtual ~hkBaseObject() ; virtual void __first_virtual(); };
 struct hkReferencedObject : hkBaseObject {
     u16 m_memSizeAndFlags; s16 m_referenceCount;
-    hkReferencedObject() : m_referenceCount(1) {} 
+    hkReferencedObject() { m_referenceCount = 1; } hkReferencedObject(const hkReferencedObject&) { m_referenceCount = 1; }
     hkReferencedObject(hkFinishLoadedObjectFlag) {}
-    virtual ~hkReferencedObject() { m_referenceCount = 0; }
+    virtual ~hkReferencedObject() {}
     virtual void calcContentStatistics(void* collector, const void* cls) const;
     void* operator new(__SIZE_TYPE__ n) { hkReferencedObject* b = static_cast<hkReferencedObject*>(TM->allocateChunk(n, 27)); b->m_memSizeAndFlags = (u16)n; return b; }
     void* operator new(__SIZE_TYPE__, void* p) { return p; }
@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Wo; struct A2 { u32* d; int n; int c; A2() { d = 0; n = 0; c = 0x80000000; } A2(int k) { n = 0; c = 0x80000000; d = 0; rr(k, 4); } void rr(int n, int s) __asm__("fn_00c86700"); void rs(int k) { const int o = c & 0x3fffffff; if (o < k) { const int c2 = 2 * o; rr(k < c2 ? c2 : k, 4); } } }; struct T4 { u32 a, b, c, d; void z() { a = 0; b = 0; c = 0; d = 0; } }; struct AS { u32 a; u16 b; AS() { a = -47; b = 0; } }; struct HB { u16 a, b, c; A2 m_8; HB() : m_8(4) { a = 0; b = 512; c = 512; } }; struct CO : hkReferencedObject { T4 m_8; Wo* m_24; u32 m_28; CO(Wo* w) {  } }; struct P2 { u32 a, b; P2() { __builtin_memset(this, 0, 8); } }; struct A3 { u32* d; int n; int c; A3() { d = 0; n = 0; c = 0x80000000; } }; struct SI : CO { u16 m_32; u16 m_34; u32 hi : 8, b22 : 2, b20 : 2, b18 : 2, b16 : 2, b14 : 2, b12 : 2, b10 : 2, lo : 10; AS m_40; P2 m_48; A3 m_56; float m_68; A2 m_72; HB m_84; SI(Wo* w); };
-SI::SI(Wo* w) : CO(w), m_34(0xffff), b22(0), b18(0), b14(1), b12(1), b10(0),  m_68(-10.0f) {  b16 = 0; m_8.z(); m_28 = 0; b20 = 0; m_72.rs(4); }
+struct Wo; struct A2 { u32* d; int n; int c; A2() { d = 0; n = 0; c = 0x80000000; } A2(int k) { d = 0; n = 0; c = 0x80000000; rr(k, 4); } void rr(int n, int s) __asm__("fn_00c86700"); void rs(int k) { const int o = c & 0x3fffffff; if (o < k) { const int c2 = 2 * o; rr(k < c2 ? c2 : k, 4); } } }; struct T4 { u32 a, b, c, d; void z() { d = 0; a = 0; b = 0; c = 0; } }; struct AS { u32 a; u16 b; AS() { a = -47; b = 0; } }; struct HB { u16 a, b, c; A2 m_8; HB() : m_8(4) { a = 0; b = 512; c = 512; } }; struct CO : hkReferencedObject { T4 m_8; Wo* m_24; u32 m_28; CO(Wo* w) { m_24 = w; } }; static inline void cl(void* v) { u32* p = (u32*)v; p[1] = 0; p[0] = 0; } struct U8 { u64 q; } __attribute__((packed, aligned(4))); struct P2 { u32 a, b; P2() { b = 0; a = 0; } }; struct A3 { u32* d; int n; int c; A3() { d = 0; n = 0; c = 0x80000000; } }; struct SI : CO { u16 m_32; u16 m_34; u32 hi : 8, b22 : 2, b20 : 2, b18 : 2, b16 : 2, b14 : 2, b12 : 2, b10 : 2, lo : 10; AS m_40; struct Q { u32 a, b; A3 m_56; Q() { b = 0; a = 0; } } m_48; float m_68; A2 m_72; HB m_84; SI(Wo* w); };
+SI::SI(Wo* w) : CO(w), m_34(0xffff), b22(0), b18(0), b14(1), b12(1), b10(0), m_68(-10.0f) { b16 = 0; m_8.z(); m_28 = 0; b20 = 0; m_72.rs(4); }
 // as ._ZN2SIC1EP2Wo 00e70b50

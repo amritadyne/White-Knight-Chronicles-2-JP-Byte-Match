@@ -28,5 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct B0 { virtual ~B0() {} }; struct RO : B0 { u16 size; s16 refs; void rr() const __asm__("fn_00c922e8"); void ar() const __asm__("fn_00c91ca4"); void operator delete(void* p) { TM->deallocateChunk(p, ((RO*)p)->size, 49); } }; template <class T> struct Hk { T* d; int n; int cap; int sz() const { return n; } T& operator[](int i) { return d[i]; } ~Hk() { if (cap >= 0) TM->deallocateChunk(d, (cap & 0x3fffffff) * sizeof(T), 24); } }; struct Ph : RO { u8 z[328]; virtual ~Ph() __asm__("fn_00e029c0"); }; struct SP : Ph { virtual ~SP() {} virtual void sp(); }; struct Ow : RO { Ow() { refs = 1; } virtual ~Ow() {} virtual void o(); u32 y[6]; }; struct Ag { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void o5(); virtual void o6(); virtual void o7(); virtual void cu(Ow& o); }; struct E2 { Ag* a; u32 b; }; struct CP : SP { Hk<E2> m_336; virtual ~CP(); };
-CP::~CP() { { Ow o; const int n = m_336.sz(); for (int i = m_336.sz() - 1; i >= 0; i--) m_336[i].a->cu(o); m_336.n = 0; } }
-// as ._ZN2CPD0Ev 00e6cd98
+__attribute__((always_inline)) inline CP::~CP() { { Ow o; const int n = m_336.sz(); for (int i = m_336.sz() - 1; i >= 0; i--) m_336[i].a->cu(o); m_336.n = 0; } }
+void f(u32 self) { CP* x_ = (CP*)self; x_->CP::~CP(); CP::operator delete(x_); }
+// as ._Z1fj 00e6cd98

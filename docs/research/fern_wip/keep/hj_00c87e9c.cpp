@@ -27,6 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-extern "C" void fn_00bc8580(void* d, const void* s, u32 n); extern "C" int fn_00bc8710(const char*); struct Ca { char* d; int n; int c; void rr(int n, int s) __asm__("fn_00c86700"); void rv(int k) { const int o = c & 0x3fffffff; if (o < k) { const int c2 = o * 2; rr(k < c2 ? c2 : k, 1); } } }; struct Ss { Ca a; Ss& operator+=(const char* o); };
-Ss& Ss::operator+=(const char* o) { const int l = fn_00bc8710(o); const int m = a.n - 1; const int k = l + m + 1; a.rv(k); a.n = k; fn_00bc8580(a.d + m, o, l + 1); return *this; }
-// as ._ZN2SspLEPKc 00c87e9c
+extern "C" void fn_00bc8580(void* d, const void* s, u32 n); extern "C" int fn_00bc8710(const char*); struct Ca { char* d; int n; int c; void rr(int n, int s) __asm__("fn_00c86700"); void rv(int k) { const int o = c & 0x3fffffff; if (o < k) { const int c2 = o * 2; rr(k < c2 ? c2 : k, 1); } } }; struct Ss { Ss& fw_operator__(const char* o) ; Ca a; Ss& operator+=(const char* o); };
+__attribute__((always_inline)) inline Ss& Ss::fw_operator__(const char* o) { const int l = fn_00bc8710(o); const int m = a.n - 1; const int k = l + m + 1; a.rv(k); a.n = k; fn_00bc8580(a.d + m, o, l + 1); return *this; }
+Ss& f(u64 self, const char* o) { return ((Ss*)(u32)self)->fw_operator__(o); }
+// as ._Z1fyPKc 00c87e9c

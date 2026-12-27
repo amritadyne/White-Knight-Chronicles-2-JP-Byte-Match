@@ -29,5 +29,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 struct M3 { hkV c[3]; float& operator()(int r, int k) { return c[k](r); } }; 
-void f(const hkV& p, float m, M3& t) { t(0, 0) -= m * (p(1) * p(1) + p(2) * p(2)); t(1, 1) -= m * (p(2) * p(2) + p(0) * p(0)); t(2, 2) -= m * (p(0) * p(0) + p(1) * p(1)); t.c[0](1) += m * p(0) * p(1); t.c[1](0) = t.c[0](1); t.c[1](2) += m * p(1) * p(2); t.c[2](1) = t.c[1](2); t.c[2](0) += m * p(2) * p(0); t.c[0](2) = t.c[2](0); }
-// as ._Z1fRK3hkVfR2M3 00f05260
+static inline __attribute__((always_inline)) void fw_f(const hkV& p, float m, u32 t_)  { M3& t = *(M3*)t_; t(0, 0) -= m * (p(1) * p(1) + p(2) * p(2)); t(1, 1) -= m * (p(2) * p(2) + p(0) * p(0)); t(2, 2) -= m * (p(0) * p(0) + p(1) * p(1)); t.c[0](1) += m * p(0) * p(1); t.c[1](0) = t.c[0](1); t.c[1](2) += m * p(1) * p(2); t.c[2](1) = t.c[1](2); t.c[2](0) += m * p(2) * p(0); t.c[0](2) = t.c[2](0); }
+void f(u64 p, float m, u32 t_) { fw_f(*(const hkV*)(u32)p, m, t_); }
+// as ._Z1fyfj 00f05260

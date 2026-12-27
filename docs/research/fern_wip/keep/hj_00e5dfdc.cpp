@@ -27,6 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct In { int a, b, c, d; void* e; int f; void clr() { a = 0; b = 16; c = 0; d = 0; } void add(int x, int y, int w) { b += x; c += y; d += w; } }; static inline int bo(const void* a, const void* b) { return int((const char*)b - (const char*)a); } struct IC { u32 z[3]; struct At { u32 x[3]; } m_12; int m_24; int m_28; int m_32; int m_36; void g(In& i); };
-void IC::g(In& i) { i.e = &m_12; i.f = bo(&m_12, &m_24); i.clr(); int n = m_28; i.d = 3 * n; i.c = 3 * n; i.b = 16 + ((2 * (n * 144) + n * 20 + 51) & ~15); }
-// as ._ZN2IC1gER2In 00e5dfdc
+struct In { int a, b, c, d; void* e; int f; void clr() { a = 0; b = 16; c = 0; d = 0; } void add(int x, int y, int w) { b += x; c += y; d += w; } }; static inline int bo(const void* a, const void* b) { return int((const char*)b - (const char*)a); } struct IC { u32 z[3]; struct At { u32 x[3]; } m_12; int m_24; int m_28; int m_32; int m_36; __attribute__((always_inline)) void fw_g(In& i); };
+inline void IC::fw_g(In& i)  { i.e = &m_12; i.f = bo(&m_12, &m_24); i.clr(); int n = m_28; i.d = 3 * n; i.c = 3 * n; i.b = 16 + ((2 * (n * 144) + n * 20 + 51) & ~15); }
+void f(u32 self, In& i) { ((IC*)self)->fw_g(i); }
+// as ._Z1fjR2In 00e5dfdc

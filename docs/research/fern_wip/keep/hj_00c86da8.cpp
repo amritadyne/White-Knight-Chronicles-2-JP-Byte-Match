@@ -28,5 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Ia { int* d; int n; int c; void pb(int v) { if (n == (c & 0x3fffffff)) fn_00c86620(this, 4); d[n++] = v; } void pc(const int& v) { if (n == (c & 0x3fffffff)) fn_00c86620(this, 4); d[n++] = v; } }; extern "C" int fn_00bc8710(const char* s); extern "C" char* fn_00bc9350(const char* s, const char* t);
-hkBool f(const char* s, const char* t, Ia& o, int m) { const int n = fn_00bc8710(t); const char* t0 = s; const char* p = fn_00bc9350(s, t); hkBool r = false; if (p) { do { o.pb(p - s); if (m == 0) break; p = fn_00bc9350(p + n, t); } while (p); r = true; } return r; }
+static inline __attribute__((always_inline)) hkBool fw_f(const char* s, const char* t, Ia& o, int m)  { const int n = fn_00bc8710(t); const char* t0 = s; const char* p = fn_00bc9350(s, t); hkBool r = false; if (p) { do { o.pb(p - s); if (m == 0) break; p = fn_00bc9350(p + n, t); } while (p); r = true; } return r; }
+hkBool f(const char* s, const char* t, Ia& o, int m) { return fw_f(s, t, o, m); }
 // as ._Z1fPKcS0_R2Iai 00c86da8

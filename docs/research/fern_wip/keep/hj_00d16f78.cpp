@@ -27,6 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Mp { struct E { u32 k, v; }; E* d; int n; int m; int g(void* k, u32 df) const __asm__("fn_00cb88d8"); int f(void* k) const __asm__("fn_00cb8954"); void rm(u32 i) __asm__("fn_00cb8570"); }; struct Nd { void** m_0; int m_4; }; struct MM { hkArray<Nd> m_0; Mp m_12; int m_24; void x(void* k, void* v); };
-void MM::x(void* k, void* v) { for (int i = m_12.g(k, (u32)-1); i != -1; i = m_0[i].m_4) *m_0[i].m_0 = v; const int it = m_12.f(k); int j = m_12.d[it].v; m_12.rm(it); if (j != -1) { int e = j; while (m_0[e].m_4 != -1) e = m_0[e].m_4; m_0[e].m_4 = m_24; m_24 = j; } }
-// as ._ZN2MM1xEPvS0_ 00d16f78
+struct Mp { struct E { u32 k, v; }; E* d; int n; int m; int g(void* k, u32 df) const __asm__("fn_00cb88d8"); int f(void* k) const __asm__("fn_00cb8954"); void rm(u32 i) __asm__("fn_00cb8570"); }; struct Nd { void** m_0; int m_4; }; struct MM { hkArray<Nd> m_0; Mp m_12; int m_24; __attribute__((always_inline)) void fw_x(void* k, void* v); };
+inline void MM::fw_x(void* k, void* v)  { for (int i = m_12.g(k, (u32)-1); i != -1; i = m_0[i].m_4) *m_0[i].m_0 = v; const int it = m_12.f(k); int j = m_12.d[it].v; m_12.rm(it); if (j != -1) { int e = j; while (m_0[e].m_4 != -1) e = m_0[e].m_4; m_0[e].m_4 = m_24; m_24 = j; } }
+void f(u32 self, void* k, void* v) { ((MM*)self)->fw_x(k, v); }
+// as ._Z1fjPvS_ 00d16f78

@@ -1,7 +1,7 @@
 #include <altivec.h>
 typedef vector float V4;
 struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
-struct hkFinishLoadedObjectFlag { int m_finishing; };
+struct hkFinishLoadedObjectFlag { u32 m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-static inline void sw(u8& a, u8& b) { u8 t = a; a = b; b = t; }
-int f(int fl, u8*& p) { if ((fl & 0xf0) == 0) return -1; sw(p[0], p[1]); u16* q = (u16*)p; p += 2; int n = *q; int d = p[0] + 1; p += n + d + 2; return n; }
+static inline void sw(u8& a, u8& b) { b = (a); a = b; }
+int f(int fl, u8*& p) { u16* q = (u16*)p; if ((fl & 0xf0) == 0) return -1; sw(p[0], p[1]); p += 2; int n = *q; int d = p[0] + 1; p += n + d + 2; return n; }
 // as ._Z1fiRPh 00f5d1c0
