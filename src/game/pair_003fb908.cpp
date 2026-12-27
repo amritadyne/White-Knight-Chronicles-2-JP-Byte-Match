@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct D { char z[12]; int id[64]; }; struct S { void* vt; D* d; }; struct T { virtual void w0_0(); virtual void w0_1(); virtual void w0_2(); virtual void w0_3(); virtual void w0_4(); virtual void w0_5(); virtual void w0_6(); virtual void w0_7(); virtual void w0_8(); virtual void w0_9(); virtual void w0_10(); virtual int v11(); }; struct A2 { char p[268]; void* h; }; struct A1 { char p[8]; A2* c; }; struct G0 { char p[108]; A1* b; }; extern G0* g_014a54b8; extern "C" T* fn_003a0cac(void*, u32, int);
+extern "C" T* fn_003fb908(S* s, int k) { void* h = g_014a54b8->b->c->h; for (int i = 0; i != 24; i++) { u32 id = s->d->id[i + 4]; if (id) { T* t = fn_003a0cac(h, id, 3); if (t && t->v11() == k) return t; } } return 0; }
