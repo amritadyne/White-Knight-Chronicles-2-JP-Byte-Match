@@ -1,0 +1,36 @@
+import sys
+from rj import *
+m=sys.argv[1]; SECS=float(sys.argv[2])
+EM=lambda P,Q,L:'if (c->cur + 9 > c->end) { if (@{CB}(9) != 0) return; } '+'@{W1}'.replace('W1','E'+L)
+def E(p,q,l):
+    H='u32* p = c->cur; '; A=['p[0] = 0x20230c;','p[1] = src + (bytes - col);','p[2] = dst + (bytes - col);','p[3] = %s;'%p,'p[4] = %s;'%q,'p[5] = cols;','p[6] = %s;'%l,'p[7] = 0x101;','p[8] = 0;']
+    import random; random.seed(3); X=[]
+    for o in ([0,1,2,3,4,5,6,8,7],[8,0,1,2,3,4,5,6,7],[8,7,6,5,4,3,2,1,0],[0,8,1,2,3,4,5,6,7],[0,1,2,8,3,4,5,6,7]): X.append(H+' '.join(A[i] for i in o)+' c->cur = p + 9;')
+    for _ in range(40):
+        o=list(range(9)); random.shuffle(o); X.append(H+' '.join(A[i] for i in o)+' c->cur = p + 9;')
+    return X+['c->cur[0] = 0x20230c; c->cur[1] = src + (bytes - col); c->cur[2] = dst + (bytes - col); c->cur[3] = %s; c->cur[4] = %s; c->cur[5] = cols; c->cur[6] = %s; c->cur[7] = 0x101; c->cur[8] = 0; c->cur += 9;'%(p,q,l),
+            'u32* p = c->cur; p[0] = 0x20230c; p[1] = src + (bytes - col); p[2] = dst + (bytes - col); p[3] = %s; p[4] = %s; p[5] = cols; p[6] = %s; p[7] = 0x101; p[8] = 0; c->cur = p + 9;'%(p,q,l),
+            'u32* p = c->cur; p[0] = 0x20230c; p[1] = src + (bytes - col); p[2] = dst + (bytes - col); p[3] = %s; p[4] = %s; p[5] = cols; p[6] = %s; p[7] = 0x101; p[8] = 0; c->cur += 9;'%(p,q,l)]
+if m=='a': go('00ae37a0','''struct Cx { u32* beg; u32* end; u32* cur; int (*cb)(Cx*, u32); }; struct Cx_tw : Cx {};
+static inline int res(Cx* c, u32 n) { if (c->cur + n > c->end) { if (c->cb(c, n) != 0) return 1; } return 0; }
+static inline bool ou(int v) { if (v < -32768) return true; if (v > 32767) return true; return false; } static inline bool ou2(int a, int b) { if (a < -32768) return true; if (a > 32767) return true; if (b < -32768) return true; if (b > 32767) return true; return false; } static inline bool ou3(int a, int b) { bool r = false; if (a < -32768) r = true; else if (a > 32767) r = true; else if (b < -32768) r = true; else if (b > 32767) r = true; return r; }
+static inline const int& mr(const int& a, const int& b) { return b < a ? b : a; } static inline int ox(int a, int b) { int r = 0; if (a < -32768) r = 1; else if (a > 32767) r = 1; else if (b < -32768) r = 1; else if (b > 32767) r = 1; return r; }
+static inline bool oy(int a) { bool r = false; if (a < -32768) r = true; else if (a > 32767) r = true; return r; }
+static inline bool oz(int a, int b) { bool r = true; if (a >= -32768 ) { if (a <= 32767) { if (b >= -32768) { if (b <= 32767) r = false; } } } return r; }
+static inline bool oz2(int a, int b) { bool r = false; if (a >= -32768 ) { if (a <= 32767) { if (b >= -32768) { if (b <= 32767) r = true; } } } return r; }
+static inline bool ou4(int a, int b) { if (a >= -32768) if (!(a > 32767)) if (b >= -32768) return b > 32767; return true; }
+static inline bool ou5(int a, int b) { bool r = false; if (a < -32768 || a > 32767 + 0 * b) r = true; if (!r) { if (b < -32768) r = true; else r = b > 32767; } return r; }
+static inline int mn(int a, int b) { return b < a ? b : a; }
+static inline bool ov(int a, int b) { if (a < -32768) return true; else if (a > 32767) return true; else if (b < -32768) return true; else if (b > 32767) return true; else return false; } static inline bool ow(int a, int b) { bool r = true; if (a >= -32768) if (a <= 32767) if (b >= -32768) if (b <= 32767) r = false; return r; }
+#define RS(n) if (c->cur + (n) > c->end) { if (c->cb(c, (n)) != 0) return; }
+''','''void f(Cx* c, u32 dst, int dp, u32 src, int sp, int bytes, int rows) { if (@{q1}) { bytes *= rows; rows = 1; dp = 0; sp = 0; }
+@{ST}
+RS(2) c->cur[0] = 0x42310; c->cur[1] = 0; c->cur += 2; }''',dict(ST=['if (@{RG}) { @{L1} { @{C1} dst += dp; src += sp; } } else { @{LD} @{L2} { @{LI} @{C2} @{AD} rows -= lines; @{BK} } }', 'if (sp < -32768) goto st; if (sp > 32767) goto st; if (dp < -32768) goto st; if (dp > 32767) goto st; { @{LD} @{L2} { @{LI} @{C2} @{AD} rows -= lines; @{BK} } } goto en; st: { @{L1} { @{C1} dst += dp; src += sp; } } en:', 'if (sp < -32768) goto st; if (sp > 32767) goto st; if (dp < -32768) goto st; if (dp <= 32767) { @{LD} @{L2} { @{LI} @{C2} @{AD} rows -= lines; @{BK} } } else { st: @{L1} { @{C1} dst += dp; src += sp; } }', 'if (sp >= -32768) if (sp <= 32767) if (dp >= -32768) if (dp <= 32767) goto lx; { @{L1} { @{C1} dst += dp; src += sp; } } goto en; lx: { @{LD} @{L2} { @{LI} @{C2} @{AD} rows -= lines; @{BK} } } en:', 'if (sp < -32768 || (s64)sp > 32767 || dp < -32768 || (s64)dp > 32767) { @{L1} { @{C1} dst += dp; src += sp; } } else { @{LD} @{L2} { @{LI} @{C2} @{AD} rows -= lines; @{BK} } }', 'if (!(sp >= -32768 && (s64)sp <= 32767 && dp >= -32768 && (s64)dp <= 32767)) { @{L1} { @{C1} dst += dp; src += sp; } } else { @{LD} @{L2} { @{LI} @{C2} @{AD} rows -= lines; @{BK} } }', 'if (sp < -32768 || (sp ^ 0) > 32767 || dp < -32768 || (dp ^ 0) > 32767) { @{L1} { @{C1} dst += dp; src += sp; } } else { @{LD} @{L2} { @{LI} @{C2} @{AD} rows -= lines; @{BK} } }', 'const int sp2 = sp, dp2 = dp; if (sp < -32768 || sp2 > 32767 || dp < -32768 || dp2 > 32767) { @{L1} { @{C1} dst += dp; src += sp; } } else { @{LD} @{L2} { @{LI} @{C2} @{AD} rows -= lines; @{BK} } }', 'int& s3 = sp; int& d3 = dp; if (sp < -32768 || s3 > 32767 || dp < -32768 || d3 > 32767) { @{L1} { @{C1} dst += dp; src += sp; } } else { @{LD} @{L2} { @{LI} @{C2} @{AD} rows -= lines; @{BK} } }'],BK=['','if (rows <= 0) break;'],
+ LI=['@{lt} lines = 2047; if (rows <= 2047) lines = rows;'],LJ=['@{lt} lines = 2047; if (rows < 2048) lines = rows;','@{lt} lines = rows; if (lines > 2047) lines = 2047;','@{lt} lines = rows > 2047 ? 2047 : rows;','lines = rows > 2047 ? 2047 : rows;','lines = 2047; if (rows <= 2047) lines = rows;','@{lt} lines = mr(rows, 2047);','@{lt} lines = mr(2047, rows);','@{lt} lines = mn(2047, rows);'],lt=['int','u32','s64'],LD=['','int lines;','u32 lines;'],
+ AD=['src += lines * sp; dst += lines * dp;','dst += lines * dp; src += lines * sp;'],
+ RG=['ou3(sp, dp)','unlikely(ou3(sp, dp))','ou4(sp, dp)','ou5(sp, dp)','likely(ou3(sp, dp))','ou3(sp, dp) != 0','ox(sp, dp)','oy(sp) || oy(dp)','oz(sp, dp)','!oz2(sp, dp)','ow(sp, dp)','ou(sp) || ou(dp)','ou2(sp, dp)','sp < -32768 || !(sp <= 32767) || dp < -32768 || !(dp <= 32767)','(sp < -32768) | (sp > 32767) || (dp < -32768) | (dp > 32767)'],
+ q1=['sp == bytes && dp == bytes','sp == bytes && sp == dp'],
+ L1=['while (--rows >= 0)','if (rows > 0) for (int r = 0; r != rows; r++)','int r = 0; while (r < rows && ++r)','for (int r = 0; r < rows; r++)','while (rows-- > 0)'],L2=['while (rows > 0)','if (rows > 0) for (;;)','while (0 < rows)','while (rows >= 1)'],
+ C1=['int cols; for (int col = bytes; col > 0; col -= cols) { cols = col > 0x3fffff ? 0x3fffff : col; RS(9) @{E1} }','u32 cols; for (u32 col = bytes; col > 0; col -= cols) { cols = col > 0x3fffff ? 0x3fffff : col; RS(9) @{E1} }','for (u32 col = bytes; col != 0;) { u32 cols = col > 0x3fffff ? 0x3fffff : col; RS(9) @{E1} col -= cols; }'],
+ C2=['int cols; for (int col = bytes; col > 0; col -= cols) { cols = col > 0x3fffff ? 0x3fffff : col; RS(9) @{E2} }','u32 cols; for (u32 col = bytes; col > 0; col -= cols) { cols = col > 0x3fffff ? 0x3fffff : col; RS(9) @{E2} }','for (u32 col = bytes; col != 0;) { u32 cols = col > 0x3fffff ? 0x3fffff : col; RS(9) @{E2} col -= cols; }'],
+ E1=E('0','0','1'),E2=E('sp','dp','lines')),SECS)

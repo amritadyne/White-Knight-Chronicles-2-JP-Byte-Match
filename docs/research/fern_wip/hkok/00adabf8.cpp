@@ -1,3 +1,9 @@
+extern "C" void stub_any();
+#include "wkc2.h"
+#include <ppu_intrinsics.h>
+#define likely(x) __builtin_expect(!!(x), 1)
+#define unlikely(x) __builtin_expect(!!(x), 0)
+inline void* operator new(__SIZE_TYPE__, void* p) { return p; }
 #include <ppu_intrinsics.h>
 #define likely(x) __builtin_expect(!!(x), 1)
 #define unlikely(x) __builtin_expect(!!(x), 0)
@@ -31,7 +37,7 @@ static inline bool q8(VP* p, RW* n) { return cas((volatile u32*)p, 0, (u32)n); }
 static inline RW* lq(VP* p) { RW* o = *p; __asm__ volatile("isync" : : : "memory"); return o; }
 struct AL { VP p; RW* get() { return lq(&p); } bool set(RW* o, RW* n) { return q3(&p, o, n); } RW* xs(RW* o, RW* n) { return q5(&p, o, n); } };
 static inline RW* rp(RW* volatile* p) { RW* v = *p; __isync(); return v; }
-static u8 zz[0x13020]; static VP lkv; u8* gz() { return zz; }
+static u8 zz[0x13020]; static VP lkv; extern "C" u8* stub_gz() { return zz; }
 
 void f(T* t, const char* path) { fn_00ac8310(t, path); t->vt = vtb; fn_00adf308(&t->m, "ps3media::m_dirLock"); t->a192 = -1; t->a200 = 0; fn_00ae022c((RW*)t->rw, "ps3media::m_fdLock"); t->a490 = 0; fn_00ac7a50(t->a746, path, 256); bool h = true; if (fn_00bcdd80(t->a746, "/dev_hdd0", 9) != 0) h = fn_00bcdd80(t->a746, "/dev_hdd1", 9) == 0; t->a1002 = h; t->a72 = 1; if (ld((volatile u32*)&lkv) == 0) { RW* n = mk("ps3media::g_fdIndirectionRWLock"); if (!(casr((volatile u32*)&lkv, 0, (u32)n) == 0)) dl(n); } fn_00ac9630(t, (void*)fd, 0, 0, 0); }
 // as ._Z1fP1TPKc 00adabf8

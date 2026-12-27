@@ -1,4 +1,3 @@
-import sys,importlib
-def scores(mod,x,k=30,d=0,F=None):
-    from chain import go,flags
-    flags(['-O3']); return go(x,F[x],k,d)
+import sys,bat
+for x in sys.argv[1:]:
+    a,f=x.split('='); r,D=bat.score(a,[open(f).read()]); print(a,r); bat.show(a,D[0],1500)
