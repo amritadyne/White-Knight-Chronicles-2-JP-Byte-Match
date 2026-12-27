@@ -1,0 +1,35 @@
+import os,re,itertools
+S=os.environ['S']
+exec(open(S+'/u2/i.py').read().split('# record writers')[0])
+def E(a,sig,m,bodies,rt='void'): go(a,[H+rt+' f(%s) { %s }\n// as ._Z1f%s %s\n'%(sig,b,m,a) for b in bodies])
+def stub(sig,name,args): return 'static %s __attribute__((noinline)) %s(%s) { %s }\n'%(sig,name,args,'__asm__ volatile ("" : : : "memory");' if sig=='void' else sig+' r; __asm__ volatile ("" : "=r"(r) : : "memory"); return r;')
+SN='typedef long long s64; struct Sn { char z0[4]; Sn* m_4; int m_8; int m_12; u8 m_16, m_17; short m_18; int m_20; int m_24; u32 z28; short m_32; char z34[2]; short m_36, m_38, m_40, m_42, m_44, m_46; float m_48, m_52; int z56; char m_60[52]; int m_112; char z116[96]; short m_212, m_214, m_216; char z218[70]; u8 m_288, m_289; char z290[2]; char m_292; u8 m_293; char z294[2]; u32 m_296; const char* m_300; char z304[60]; char m_364[21]; signed char m_385; short m_386; int m_388; float m_392; int z396[2]; float m_404; char z408[132]; int m_540; s64 m_544; char z552[12]; u8 m_564[12]; };\n'
+SN+='struct Gs { int z0[2]; Sn* m_8; char z12[24]; Sn* m_36; int m_40; }; extern Gs g_01538b14_; extern int g_0141b690_[]; extern u32 g_0143156c_[]; extern u32 g_01431570_[]; extern "C" { int fn_00aa5d44(u32, const char*, int, const char*, ...); Sn* fn_00a9c84c(int, const char*); void fn_00aa6e64(void*, int, int); void fn_00aa6dcc(void*, int, int); int fn_00a88508(int); void fn_00a92520(); void fn_00a91634(); int fn_00a94ce8(int*, const char*, int*, int*, int*); }\n'
+F='"d:/prj/sgx/newsgsys/source/sgx/sgxsnd.c"'
+def LOG(l,fmt,*a): return 'if (g_0141b690_[0] & 1) fn_00aa5d44(g_0143156c_[0], %s, %d, "%s", %s);'%(F,l,fmt,', '.join(a))
+H=SN
+def G(a,sig,m,n,bodies,rt='void',l=0,w='fn_00a9c84c'): E(a,sig,m,['Sn* s = %s(id, "%s"); '%(w,n)+b for b in bodies],rt)
+LG2='if (n && (g_0141b690_[0] & 2)) fn_00aa5d44(g_01431570_[0], %s, %d, "%s", n, id); return 0;'
+E('00a9c84c','int id, const char* n','iPKc',['if (id >= 0 && id <= g_01538b14_.m_40 - 1) { Sn* s = &g_01538b14_.m_36[id]; if ((s->m_12 & 1) && !(s->m_289 & 2) && s->m_385 <= 0) return s; } '+LG2%(F,91,'sgxSnd%s unknown ID (%d)\\n'),'if (id >= 0 && id <= g_01538b14_.m_40 - 1) { Sn* s = &g_01538b14_.m_36[id]; if (s->m_12 & 1) { if (!(s->m_289 & 2)) { if (s->m_385 <= 0) return s; } } } if (n) { if (g_0141b690_[0] & 2) fn_00aa5d44(g_01431570_[0], '+F+', 91, "sgxSnd%s unknown ID (%d)\\n", n, id); } return 0;'],'Sn*')
+G('00a9e884','int id, int c','ii','SetCategory',['if (s) { if ((unsigned)c >= 32) { X return; } if (s->m_32 != c) { s->m_32 = c; stub_00a9db64(s, 1); } }'.replace('X',LOG(2195,'out of range category (%d)\\n','c')),'if (!s) return; if ((unsigned)c > 31) { X } else if (s->m_32 != c) { s->m_32 = c; stub_00a9db64(s, 1); }'.replace('X',LOG(2195,'out of range category (%d)\\n','c'))]) if 0 else None
+H=SN+stub('void','stub_00a9db64','Sn*, int')
+G('00a9e884','int id, int c','ii','SetCategory',['if (s) { if ((unsigned)c >= 32) { X return; } if (s->m_32 != c) { s->m_32 = c; stub_00a9db64(s, 1); } }'.replace('X',LOG(2195,'out of range category (%d)\\n','c')),'if (!s) return; if ((unsigned)c > 31) { X } else if (s->m_32 != c) { s->m_32 = c; stub_00a9db64(s, 1); }'.replace('X',LOG(2195,'out of range category (%d)\\n','c'))])
+G('00a9e92c','int id, int v','ii','SetVolume12',['if (s) { int q = -4096; if (v > -4097) { q = v; if (v > 4096) q = 4096; } if (s->m_36 != q) { s->m_36 = q; stub_00a9db64(s, 1); } }','if (s) { short q = -4096; if (v > -4097) { q = v; if (v > 4096) q = 4096; } if (s->m_36 != q) { s->m_36 = q; stub_00a9db64(s, 1); } }'])
+CL='int q = LO; if (v > LO - 1) { q = v; if (v > HI) q = HI; } '
+def cl(lo,hi,lm): return 'int q = %d; if (v > %d) { q = v; if (v > %d) q = %d; } '%(lo,lm,hi,hi)
+H=SN
+G('00a9ef9c','int id, int c, int v','iii','SetChannelVolume',['if (s) { if ((unsigned)c >= 16) { %s return; } %s s->m_364[c] = q; fn_00aa6dcc(s->m_60, 8, 1); }'%(LOG(2639,'out of range channel (%d)\\n','c'),x) for x in (cl(0,128,-1).replace('int q','int q'),)])
+G('00aa1344','int id, int c, int v','iii','SetBusLevel',['if (s) { if ((unsigned)c >= 4) { %s return; } %s fn_00aa6e64(s->m_60, c + 20, q); }'%(LOG(1911,'out of bus index (%d)','c'),cl(0,4096,-1))])
+for a,n,hi,lo,hf,lf,k,mu in (('00aa2440','SetFilterGain',16384,0,'4.0f','0.0f',34,1),('00aa254c','SetFilterFc',24000,0,'24000.0f','0.0f',26,0),('00aa2654','SetFilterQ',8192,-8192,'2.0f','-2.0f',30,1)):
+    G(a,'int id, int c, float v','iif',n,['if (s) { if ((unsigned)c >= 4) { %s return; } int q = %d; if (v < %s) { q = %d; if (!(v < %s)) q = (int)%s; } fn_00aa6e64(s->m_60, c + %d, q); }'%(LOG(1996,'out of filter index (%d)','c'),hi,hf,lo,lf,'(v * 4096.0f)' if mu else 'v',k)])
+G('00aa22cc','int id, int c, int t','iii','SetFilterType',['if (s) { if ((unsigned)c >= 4) { %s return; } if (fn_00a88508(s->m_18)) { if ((unsigned)t >= 128) { %s return; } } else { if ((unsigned)t > 8) { %s return; } } s->m_564[c] = t; fn_00aa6dcc(s->m_60, c + 26, 1); }'%(LOG(1996,'out of filter index (%d)','c'),LOG(2013,'unknown fileter type (%d)\\n','t'),LOG(2021,'unknown fileter type (%d)\\n','t'))])
+H=SN+'extern "C" int fn_00a9c3ac(int);'+stub('int','stub_00aa1344','int, int, int')
+for h2 in (SN+stub('int','stub_00a9c3ac','int')+stub('void','stub_00aa1344','int, int, int'),SN+'extern "C" int stub_00a9c3ac(int);'+stub('void','stub_00aa1344','int, int, int')):
+    H=h2; E('00aa147c','int a, int b, int v','iii',[cl(0,128,-1)+'stub_00aa1344(a, b, stub_00a9c3ac(q));'])
+H=SN+'struct Mg { int m_0, m_4, m_8; };\n'
+G('00aa2c58','int id','i','Release',['if (s) { if (!(s->m_289 & 8)) { fn_00a92520(); s->m_288 |= 8; s->m_289 = (s->m_289 & ~8) | 8; fn_00a91634(); } fn_00a92520(); s->m_12 |= 8; fn_00a91634(); }','if (s) { u8* p = &s->m_288; if (!(p[1] & 8)) { fn_00a92520(); p[0] |= 8; p[1] = (p[1] & ~8) | 8; fn_00a91634(); } fn_00a92520(); s->m_12 |= 8; fn_00a91634(); }'])
+E('00aa2760','Sn* s, int k','P2Sni',['int t = k ? 4 : 0; if ((s->m_289 & 4) != t) { fn_00a92520(); s->m_288 |= 4; s->m_289 = (s->m_289 & ~4) | t; fn_00a91634(); } fn_00a92520(); if (k) s->m_12 |= 4; else s->m_12 &= ~4; fn_00a91634();'])
+E('00aa0e34','int* p','Pi',['int n = 0; fn_00a92520(); for (Sn* s = g_01538b14_.m_8; s->m_8 >= 0; s = s->m_4) { if (fn_00a9c84c(s->m_8, 0)) { if (p) p[n] = s->m_8; n++; } } fn_00a91634(); return n;','int n = 0; fn_00a92520(); for (Sn* s = g_01538b14_.m_8; s->m_8 >= 0; s = s->m_4) { if (fn_00a9c84c(s->m_8, 0)) { if (p) *p = s->m_8; n++; p++; } } fn_00a91634(); return n;'],'int')
+H=SN+stub('int','stub_00a95e00','const char*, int*, int*, int*')+stub('int','stub_00aa150c','int, int, int, int, int, const char*')
+UN=LOG(1183,'unknown name (%s)\\n','n')
+E('00aa1e24','int k, const char* n, int z','iPKci',['int a, b, c; int r; if (k >= 0) r = fn_00a94ce8(&k, n, &a, &b, &c); else r = stub_00a95e00(n, &k, &a, &b); if (r) return stub_00aa150c(a, k, b, c, z, n); UN return -2;'.replace('UN',UN),'int a, b, c; int r; if (k < 0) r = stub_00a95e00(n, &k, &a, &b); else r = fn_00a94ce8(&k, n, &a, &b, &c); if (!r) { UN return -2; } return stub_00aa150c(a, k, b, c, z, n);'.replace('UN',UN)],'int')

@@ -1,0 +1,7 @@
+import os,re,itertools
+S=os.environ['S']
+t=open(S+'/u2/h6.py').read(); exec(t[:t.index("H='''typedef long")])
+SW=['static inline u32 le(u32 x) { return (x << 24) | ((x << 8) & 0xff0000) | ((x >> 8) & 0xff00) | (x >> 24); }\n','static inline u32 le(u32 x) { return (x >> 24) | ((x >> 8) & 0xff00) | ((x << 8) & 0xff0000) | (x << 24); }\n','static inline u32 le(u32 x) { return ((x & 0xff) << 24) | ((x & 0xff00) << 8) | ((x & 0xff0000) >> 8) | ((x >> 24) & 0xff); }\n','static inline u32 le(u32 x) { return ((x >> 24) & 0xff) | ((x & 0xff00) << 8) | (x << 24) | ((x >> 8) & 0xff00); }\n','static inline u32 le(u32 x) { return (x << 24) | ((x << 8) & 0xff0000) | (x >> 24) | ((x >> 8) & 0xff00); }\n','static inline int le(int x) { return (x << 24) | ((x & 0xff00) << 8) | ((x >> 8) & 0xff00) | ((x >> 24) & 0xff); }\n']
+W='struct Wv { char z[8]; u32 m_8; u32 m_12; };\n'
+go('00a93794',[W+s+stub('Wv*','stub_00a9360c','void*')+'int f(void* p) { Wv* w = stub_00a9360c(p); if (w) return le(w->m_8); return -1; }\n// as ._Z1fPv 00a93794\n' for s in SW]+[W+s+stub('Wv*','stub_00a9360c','void*')+'int f(void* p) { Wv* w = stub_00a9360c(p); int r = -1; if (w) r = le(w->m_8); return r; }\n// as ._Z1fPv 00a93794\n' for s in SW])
+go('00a937e4',[W+s+stub('Wv*','stub_00a9360c','void*')+'int f(void* p) { Wv* w = stub_00a9360c(p); if (w) return le(w->m_12) & 0x7fffffff; return -1; }\n// as ._Z1fPv 00a937e4\n' for s in SW])

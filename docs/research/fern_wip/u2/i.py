@@ -1,8 +1,11 @@
-import os,bat,itertools
+import os,bat,itertools,re
 S=os.environ['S']
 def go(a,O):
     r=[];
     for i in range(0,len(O),40): x,D=bat.score(a,O[i:i+40]); r+=x
+    if min(r) and len(O)>1:
+        for i in range(len(O)):
+            if len(O)<=30 and re.search(r'\n(?!extern|static|typedef|return|struct)[\w*]+ g_\w+;',O[i]): r[i]=bat.score(a,[O[i]])[0][0]
     k=min(range(len(r)),key=lambda i:r[i]); print('==',a,r[:24],'best',k,r[k],getattr(bat.comp,'err','')[:200] if r[k]>900 else '')
     if r[k] and r[k]<900:
         kf=S+'/keep/hj_%s.cpp'%a; sf=S+'/keep/score_%s'%a
