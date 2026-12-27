@@ -3679,3 +3679,11 @@ src/game/pair_008dd56c.cpp -O2 -fexceptions
 src/game/pair_008dd77c.cpp -O2 -fexceptions
 src/game/pair_00902f18.cpp -O2 -fexceptions
 src/game/pair_0090310c.cpp -O2 -fexceptions
+src/game/pair_002217ac.cpp -O2 -fno-strict-aliasing
+src/game/pair_00275eb0.cpp -O2 -fexceptions
+src/game/pair_00276448.cpp -O2 -fexceptions
+src/game/pair_00567894.cpp -O2 -fexceptions
+src/game/pair_00567af0.cpp -O2 -fexceptions
+src/game/pair_0081d018.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_00879c9c.cpp -O2 -fexceptions
+src/game/pair_0087a8d0.cpp -O2 -fexceptions
