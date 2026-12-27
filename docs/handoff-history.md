@@ -16,6 +16,41 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, copied pairs, second round (2026-12-27): 83 functions**
+  (`src/game/pair_*.cpp`), same method as the entry below. Idioms:
+  - **A block of members cleared last word first** (`stw 60; stw 0; stw 4 ...`,
+    `sth 30; sth 0 ...`, `stb 15; stb 0 ...`) = an inlined
+    `__builtin_memset(this, 0, N)` on a struct; the menu classes hold a 64-byte
+    one (0084ccf8, 00889d18, 0086c170, 0012828c).
+  - **Constructors of the menu classes** (one vtable store, one unused saved
+    register, landing pad storing 0135dbe0): `struct Cb { char n[31]; u8 z; Cb()
+    {} virtual ~Cb() {} virtual void k(); }` as base, the clearable block as a
+    member with its own constructor, the rest as member initialisers
+    (00836c8c). Camera classes the same way with four initialised floats in
+    their own struct (005400c4). Without `// game` in the template the pads are
+    missing.
+  - `extsw`/`ble` against `beq` on a counted loop: `u32 i; i < n` with a `u8 n`
+    field gives `beq` (003fb2e0); `n != i` against `i != n` swaps the `cmpw`
+    (0055a86c). An element pointer beside the index (`i++, e++`) keeps the
+    array's own saved register; the global then has to be defined in the file.
+  - A same-file callee that reads its arguments (`return ((O**)a)[b + 8];`)
+    isn't seen as `const` or `nothrow`-only, so the loop reloads (003ee90c).
+  - `if (!x.ok(i)) return s.ret(false); W b; ...` with an inline `bool ok(int)`
+    keeps `mr r11,r3` before the test (002a5a24).
+  - An index helper `inline Mt* at(Mt* m, u32 i) { return m + i; }` on both
+    uses recomputes the address after a call (0006f1b4).
+  - `rldicl r7,r7,33,63` on an argument = `a == b` passed as `bool`; an `int`
+    parameter gives `rlwinm; extsw` (007a2f94).
+  - Loop clearing an array and a bitfield beside it: the `cmpw` operand order in
+    a destructor loop depends on the array being a member (009a6c1c, 008dd98c).
+  - `if (t) return cv(f + t->b); return cv(f);`: two inline returns end in a
+    shared epilogue or in two, depending on the converter's type (003ec7ac, 8
+    copies, 86%, not matched).
+  - Not matched, best score: 004f1edc 96%, 005c0e44 98%, 0067a414 96% (order of
+    two stores), 0048affc 96% (`mr r3,r29` after the other arguments), 0012f600
+    83%, 0053aa00 81% and 005383ac 84% (vector register reused), 0007a074 93%,
+    00200a58 80%, 0051aa1c 80%, 006134a8 64%, 0060b09c 60%, 0008e950 37%,
+    00078478 30%, 0048a7d8 12%, 004ccdc8 23%, 00208dd8, 0038bf88, 00702df8.
 - **Heron, copied pairs and constructors (2026-12-27): 79 functions**
   (`src/game/pair_*.cpp`, `src/game/pool_*.cpp`). `tools/research/copies.py
   10240 a1ff20` lists pairs of unmatched copies; those under 220 bytes were
