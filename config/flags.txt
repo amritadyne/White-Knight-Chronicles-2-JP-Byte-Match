@@ -3602,3 +3602,9 @@ src/game/pair_0003c734.cpp -O2 -fno-crossjumping
 src/game/pair_0003c8d0.cpp -O2 -fno-crossjumping
 src/game/pair_0003ca6c.cpp -O2 -fno-crossjumping
 src/game/pair_0003cc18.cpp -O2 -fno-crossjumping
+src/game/pair_0043acd8.cpp -O2 -fno-gcse -fno-tree-copyrename
+src/game/pair_0043b958.cpp -O2 -fno-gcse -fno-tree-copyrename
+src/game/pair_0043caa8.cpp -O2 -fno-gcse -fno-tree-copyrename
+src/game/pair_009a158c.cpp -O2 -fno-sched-interblock
+src/game/pair_009a1ac0.cpp -O2 -fno-sched-interblock
+src/game/pair_009a2a00.cpp -O2 -fno-sched-interblock

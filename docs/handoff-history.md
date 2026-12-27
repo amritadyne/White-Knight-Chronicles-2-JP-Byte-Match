@@ -16,7 +16,7 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Heron, families written from one source (2026-12-27): 76 functions**
+- **Heron, families written from one source (2026-12-27): 110 functions**
   (`src/game/pair_*.cpp`).
   - **A variant class, 0x39000-0x3dc00** (kind byte 0-6 = s8, u8, s16, u16,
     s32, u32, float; getters 00039b00 ... 00039ec4, setters 00039fe8 ...
@@ -48,6 +48,16 @@ Add a finished session's notes at the top of "Sessions".
     is `char p1[1]`. 0039a088 and its seven copies stop at 0.11 (`-O2
     -fno-tree-dce -fno-loop-optimize -fno-tree-loop-optimize`); 003ec7ac and
     its seven at 0.035 (`fmr f0,f31` in a cold block of its own).
+  - **Resource commands 009a158c, 009a1ac0, 009a2a00, 009a1dc8 and its three
+    copies**: `-fno-sched-interblock` for those that allocate, members written
+    through a second pointer of another class type. 009a1bfc, 009a20ec, 009a248c, 009a2830 stop
+    at 0.05 (two swapped pairs).
+  - Finds: 0043acd8, 0043b958, 0043caa8 need `-fno-gcse -fno-tree-copyrename`.
+    Sorted inserts 003f8ed4, 003f8c30, 003f8980 (152-byte records). A 32-byte
+    clear in 32 `stb`: `__builtin_memset` of a `char[32]` (0073f834).
+  - Close: 00655494 and 7 alike (`li r5,0` after r6-r8 before
+    fn_000769b4), 00024ccc (`stbu`), 00528ea8, 00529134, 005293c0 (0.03: the
+    else block's place), 006ca7ec (registers), 000e7be8, 000e52f0, 000eb2a8 (0.25).
   - `tplrand.py` now also mutates lifted sources (`m_lifted`); what the pruned
     lift leaves within 0.15 gave 7 of about 90. `port_sib.py` on the new look-alikes
     gave 2 of 100 in half an hour: not worth repeating.
