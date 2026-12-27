@@ -4052,3 +4052,11 @@ src/game/pair_006b0434.cpp -O2 -fno-tree-sink
 src/game/pair_006c9fcc.cpp -O2 -fno-tree-sink
 src/game/pair_006ca0a8.cpp -O2 -fno-tree-sink
 src/game/pair_006e7110.cpp -O2 -fno-tree-sink
+src/game/pair_006fca28.cpp -O2 -fno-tree-sink
+src/game/pair_007180e8.cpp -O2 -fno-tree-sink
+src/game/pair_007e64d8.cpp -O2 -fno-tree-sink
+src/game/pair_0080d6b8.cpp -O2 -fno-tree-sink
+src/game/pair_0080d8e4.cpp -O2 -fno-tree-sink
+src/game/pair_0080ddb4.cpp -O2 -fno-tree-sink
+src/game/pair_00827138.cpp -O2 -fno-tree-sink
+src/game/pair_0083b108.cpp -O2 -fno-tree-sink
