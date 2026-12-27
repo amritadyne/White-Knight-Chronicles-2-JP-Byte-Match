@@ -89,3 +89,10 @@ miss. `al.py` tries alias forms and second copies, `tym.py` types only,
 `clm.py` is a statement-order climber to import. `retag.py FILES` rewrites
 the `// as` lines from the compiler's own symbols; `best.py` lists the best
 candidate per unmatched address.
+
+`conv.py LO HI [K/N]` tries other pointer qualifiers, `void*` and `u32` for
+parameters and `volatile` members on the near misses of an address range
+(`MN` and `MX` bound the score), `thr.py LO HI` adds `throw()` to the callees,
+`fl3.py LO HI` scores with other compiler flags, and `inl.py LO HI` lists
+unmatched functions that contain the body of a matched one. `tryd.py` has
+`score(addr, sources, flags)` through `tools/try.py -d`.

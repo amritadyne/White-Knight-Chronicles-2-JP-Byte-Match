@@ -1306,7 +1306,7 @@ Add a finished session's notes at the top of "Sessions".
       member constructors: the sub-operation record of 00ab8688 (8 off),
       00acc974 (10) and 00ad0b98 (loop layout still open).
     - Also matched: 00ad4280, 00ad90a8, 00ae00d0, 00ae251c, 00ae4078.
-  - **Havok, first batch (27 December): 190 functions, 277 more by 06:00, 106 more by 08:00, 96 more by 10:00, 111 more by 12:00, 426 more by 14:00, 232 more by 16:00, 86 more by 18:00**, `src/game/hk3_*.cpp`,
+  - **Havok, first batch (27 December): 190 functions, 277 more by 06:00, 106 more by 08:00, 96 more by 10:00, 111 more by 12:00, 426 more by 14:00, 232 more by 16:00, 86 more by 18:00, 55 more by 20:00**, `src/game/hk3_*.cpp`,
     `-O3 -fno-strict-aliasing -fno-exceptions`: constructor, "finish" and
     destructor pairs from `copies.py` up to 512 bytes. Method: a shared prelude
     (hkReferencedObject, hkArray, hkBool, thread memory; `hk1.py`), one template
@@ -1736,6 +1736,41 @@ Add a finished session's notes at the top of "Sessions".
       - Near: 00b49c4c 6, 00b60c30 27, 00b59ccc 17, 00b58fe0 26,
         00b4aecc and 00b4b034 10, 00b426f8 24, 00b5b7a0 14,
         00b41b28 4, 00b24f4c and 00b25138 2.
+    - **Ninth round, register copies and qualifiers (27 December,
+      18:00-20:00 UTC): 55 more**, 0xa20000-0xb8b000 and some Havok.
+      - **Two registers for one pointer come from a pointer type that changes
+        its qualifiers.** GCC 4.1 does not propagate a copy across a
+        conversion from `volatile T*`, `const T*`, `void*` or `u32` to `T*`,
+        so the original's extra `mr` or `clrldi` is an inline function (or a
+        parameter) with another pointer type. `conv.py` (new,
+        `tools/research/fast/`) tries it on every near miss: 00a38cd0
+        00a3ddc8 00b58fe0 00b5b7a0 00c9b110 00d36e70 00d36fe8 00b25fc0.
+        A constructor that clears its members in an inline `volatile` method
+        has fewer uses of `this`, which swaps the saved registers (00b23a90
+        00b23cfc; near 00b23d9c 00b23e40 2, the last store moves up).
+      - **A member loaded twice in a row is `volatile`** (00b2f3c0 00b2f4a0
+        00b2fad0).
+      - **Two `lwz` joined by `rldicr rX,rX,32,31; or`** are one read of a
+        `u64` with 4-byte alignment (`typedef u64
+        __attribute__((aligned(4))) ua;`), also as an array member: the index
+        is then `extsw; add` (near 00a3224c 16, 00a5c9c4 6).
+      - **`throw()` on the last callee** lets GCC move instructions before
+        the call (`thr.py`); `-fno-strict-aliasing` and `-O3` units inside
+        -O2 code were found by scoring with other flags (`fl3.py`: 00a462b4
+        00a5d7f8 00a8a16c, 0xb2e000-0xb42000).
+      - **Look for a matched function inlined into an unmatched one**:
+        00b23834 00b238c8 00b23960 00b239f8 are `fn_00b23260` with constants
+        and 00b2f1e4 is `fn_00b2f264` with 16.
+      - `goto` gives other branch hints (`bne-`, `beq+`) than an early
+        `return` (near 00a5dabc 2).
+      - The ring allocator (00b3f180 00b3f6dc 00b3fa38): structs copied to
+        locals and a two-pass retry loop. Its static initialiser (00b2efd8)
+        needs a plain global array beside separate globals, not one struct,
+        and template static members.
+      - `int` loop counter with an `int` limit: GCC then keeps the counter
+        instead of the limit after the loop.
+      - `tryd.py` scores through `tools/try.py -d`: slower than `bat.py`, but
+        right for static initialisers and several globals.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus

@@ -26,7 +26,7 @@ def norm(L,start=None):
         if (a,t) in K[j:j+1]: j+=1
     out=[]
     for a,t in K:
-        t=re.sub(r'\s*[#<].*','',t).strip(); t=re.sub(r'-?\w+\(r2\)','X(r2)',t)
+        t=re.sub(r'\s*[#<].*','',t).strip(); t=re.sub(r'-?\w+\(r2\)','X(r2)',t); t=re.sub(r'^(addi r\d+,r2,)-?\d+$',r'\1TOC',t)
         m=re.match(r'(b\w*[+-]?)( cr\d,| )(0x)?([0-9a-f]+)$',t)
         if m and not t.startswith('bl '):
             x=int(m[4],16); t=m[1]+m[2]+('>'+re.sub(r'(\bb\w*[+-]?( cr\d,| )).*',r'\1',re.sub(r'-?\w+\(r2\)','X(r2)',K[idx[x]][1])) if x in idx and x!=a and idx[x]<len(K) else 'EXT')
@@ -102,6 +102,7 @@ def comp(L,fl):
     for i,t in A.items(): D[i]=norm(parse('\n'.join(t)))
     os.unlink(b+'.cpp'); os.unlink(b+'.o'); return D
 def score(addr,srcs,n=30,w=4,fl=None):
+    if n>1 and any(re.search(r'(?m)(?:^|[;}])\s*(?!extern|return|goto)\w+ g_[0-9a-f]{8}_(?:\[\w*\])?\s*(?:=\s*\{|;)',s) for s in srcs[:400:7]+srcs[-1:]): n=1
     CUR[0]='fn_'+addr; fl=fl or (["-O2","-fno-optimize-sibling-calls"] if "00ae0000"<=addr<"00ae8300" else None) or os.environ.get('FL','-O2').split(); T=target(addr); I=list(enumerate(srcs)); D={}
     with ThreadPoolExecutor(w) as p:
         for d in p.map(lambda c:comp(c,fl),[I[k:k+n] for k in range(0,len(I),n)]): D.update(d)

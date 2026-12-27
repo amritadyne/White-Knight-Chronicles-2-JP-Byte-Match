@@ -26,9 +26,9 @@ def fix(s):
     return None
 for p in sys.argv[1:]:
     s=open(p).read(); a=re.search(r'// as \S+ ([0-9a-f]{8})',s)[1]; hk=a>='00c70000'
-    fl=['-O3','-fno-strict-aliasing','-fno-exceptions'] if hk else ['-O2']
+    fl=['-O3','-fno-strict-aliasing','-fno-exceptions'] if hk else os.environ.get('FL','-O2').split()
     t=fix(s)
     if t is None: print(a,'NOFIX',errs(s)[:2]); continue
     r=bat.score(a,[t],fl=fl)[0][0]; print(a,r)
     if r==0:
-        q=S+'/gm/%s_%s.cpp'%('hk3' if hk else 'u2',a); open(q,'w').write(t); subprocess.run(['python3',S+'/retag.py',q])
+        q=S+'/gm/%s_%s.cpp'%('hk3' if hk else ('o3' if '-O3' in os.environ.get('FL','') else 'u2'),a); open(q,'w').write(t); subprocess.run(['python3',S+'/retag.py',q])
