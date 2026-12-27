@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct Q; extern "C" u8 fn_0037a360(Q*); struct R { s64 k; char z[8]; }; struct T { char p[76]; Q* q; R* l; int z; int n; char y[12]; bool on; };
+extern "C" R* fn_00438d48(T* a, u32 x, u16 y) { union { u64 v; struct { u32 a, b; }; } k; k.v = 0; if (!a->on) return 0; if (!a->q) return 0; if (!a->l) return 0; if (!a->n) return 0; if (!fn_0037a360(a->q)) return 0; int m = 0; int lo = 0; int hi = a->n - 1; if (lo > hi) return 0; k.a = x; k.b = (u16)y; { while (lo <= hi) { int d = (hi - lo + 1) >> 1; m = lo + d; R& e = a->l[(u32)m]; if (e.k == k.v) return &e; else if (k.v < e.k) hi = --m; else lo = ++m; } while (lo <= hi); } return 0; }

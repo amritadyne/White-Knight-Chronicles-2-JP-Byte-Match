@@ -1,0 +1,4 @@
+#include "wkc2.h"
+#include "wkc2.h"
+struct A { char z[72]; u32 a; char z1[32]; void* b; u32 c; char z2[4]; void* d; u32 e; void* f; char z3[32]; u32 h; }; extern "C" { extern A* g_014a54b8; void fn_00bcd9a0(u32, long long); void fn_00bcd9b0(u32, long long); void fn_00bcd9c0(void*, long long); void fn_00bcd9d0(void*); void fn_00bcd9e0(void*); void fn_00bcd9f0(); void fn_00bcda00(u32); void fn_00bcd920(u32); void fn_009bd484(void*, long long); }
+extern "C" void fn_009bc780(void* s, long long b) { fn_00bcd9a0(g_014a54b8->h, b); fn_00bcd9b0(g_014a54b8->e, b); if (g_014a54b8->b) fn_00bcd9c0((void*)g_014a54b8->b, b); if (g_014a54b8->f) fn_00bcd9d0((void*)g_014a54b8->f); if (g_014a54b8->d) fn_00bcd9e0((void*)g_014a54b8->d); fn_00bcd9f0(); fn_00bcda00(g_014a54b8->c); fn_00bcd920(g_014a54b8->a); fn_009bd484(s, b); }
