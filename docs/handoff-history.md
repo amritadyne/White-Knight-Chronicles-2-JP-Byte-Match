@@ -45,6 +45,14 @@ Add a finished session's notes at the top of "Sessions".
   - `(((abs(x ^ K) - 1) >> 30) & 2) + 1` returned from several places: one exit, `return x != K ? 1 : 3;` (007a4f44).
   - The return type of memset matters: `void* fn_00bc2f30(..)` puts `mr r3` in the right place (0066db4c).
   - `(char*)F(..) + i` puts r3 first in the `add`, `(int)i + F(..)` second (0066db4c).
+  - `FIELD(T, (char*)s + ((i << 2) + 112), 4)` is a member array `s->v[i]` (0072e2f0 .212 to exact, 007d0b3c .421 to .158, 0065dbc0
+    .127 to .011). A raw `FIELD(u16, p, 6)` makes GCC hoist `p + 6` out of a loop, a struct member doesn't.
+  - Clearing a bit with `mr r9,r31; lwzu r0,228(r9); rlwinm; stw r0,0(r9)`: `s->a228 &= ~2` on the whole word, not a bit field (00911998).
+  - `fn_00048e64(WW*, u32, u32)`: the second argument is `u32` (006e49c4). `-fno-tree-pre` closed 007b4c50.
+  - A float read from a stack vector that a call filled: `vec_extract(l, 1)`, not a struct member (003441b4).
+  - `Q* q = (Q*)s; return &q->a[i];` with real member arrays, one per branch, instead of base + i * 314 (007b3238).
+  - `rldicl r0,r0,33,63` on a 64-bit word: `(x >> 31) & 1`; the lifter drops the `& 1` (0041d890).
+  - The same rewrites work on any lifted draft (00618858 .329 to exact by script): `tools/research/menu/README.md`, last section.
   - Open, close: 0077eff0 .006, 00715fd0 .009 (`cmpw` order), 006ddc6c .003 (one `stb`),
     00626cc4/006279fc/00627de4 .02, 005f72c0 .027 (last call takes 64 or 96), 006086d8 .05. 134 of the 794 don't lift: 27 `bdnz that is not a latch`, 23 `too much duplicated code`,
     17 `induction variable not stepped once`, 13 `loop test reads a variable before its step`.

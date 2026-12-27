@@ -30,3 +30,19 @@ What the converter does, in order of what it brought:
 Single steps to run on their own (`OUTDIR FILE...`): `pad.py` (struct padding type, `bool` members, return type),
 `adall.py` (index sums through an inline helper), `addfix.py` (operand order of index sums). `minz.py SOLVED BASE`
 takes the random search's needless changes out of a solved template.
+
+## Any lifted draft, not only menus
+
+`run.py` over a list of open functions falls back to the lifter's own draft (`rawt.py`) when its converted form
+doesn't compile or is farther off, so every function that lifts gets a score. `follow.py OUTFILE LOG MAX` runs `greedy.py`
+on each as it arrives. `greedy.py OUTDIR FILE...` tries these rewrites, keeps the best and repeats:
+
+- `arr.py`: `FIELD(T, base + (i << k) + off, 4)` is an array element (`ARR` template); the largest gain of all.
+- `pw.py`: a pointer stepped beside the loop index is an array element; a table defined in this file instead of `extern`.
+- `zf.py`: a zero register of its own that only feeds `stw` belongs to float members.
+- `fld.py`: struct member reads, so GCC doesn't hoist `p + 6` out of a loop.
+- `clr.py`: `mr r9,r31; lwzu r0,228(r9); rlwinm; stw r0,0(r9)` is `s->m &= ~2` on the whole word.
+- `cut.py`: fewer arguments, when the draft loads argument registers the original doesn't.
+- `lvec.py`: a float read from a stack vector that a call filled is `vec_extract(l, 1)`.
+
+`fast.py` keeps scorers loaded (`fast.run(text, diff)`): 0.1 s a template instead of 0.4 s with `tpl.py`.
