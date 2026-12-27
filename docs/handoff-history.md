@@ -1178,7 +1178,7 @@ Add a finished session's notes at the top of "Sessions".
       member constructors: the sub-operation record of 00ab8688 (8 off),
       00acc974 (10) and 00ad0b98 (loop layout still open).
     - Also matched: 00ad4280, 00ad90a8, 00ae00d0, 00ae251c, 00ae4078.
-  - **Havok, first batch (27 December): 190 functions, 277 more by 06:00, 106 more by 08:00, 96 more by 10:00**, `src/game/hk3_*.cpp`,
+  - **Havok, first batch (27 December): 190 functions, 277 more by 06:00, 106 more by 08:00, 96 more by 10:00, 111 more by 12:00**, `src/game/hk3_*.cpp`,
     `-O3 -fno-strict-aliasing -fno-exceptions`: constructor, "finish" and
     destructor pairs from `copies.py` up to 512 bytes. Method: a shared prelude
     (hkReferencedObject, hkArray, hkBool, thread memory; `hk1.py`), one template
@@ -1370,6 +1370,68 @@ Add a finished session's notes at the top of "Sessions".
         00f46698 00f6bc28). 21 others still fail; `--dry -v` says why.
       - *A function that calls itself* (sine and cosine, 00c8c0e8 00c8c9e0):
         write the recursion for negative arguments; GCC inlines it 8 deep.
+    - **Fifth round, functions of 440-700 bytes (27 December, 10:00-12:00
+      UTC): 111 more**, about 75 by hand in `src/game/hk3_*.cpp`, 22
+      reflection files.
+      - **The register of a stored vtable pointer counts the class levels.**
+        Every empty constructor or destructor level above the class leaves a
+        dead vtable store that takes the next register: one level r0, two r9,
+        three r11, then r10, r8, r7. If only that register differs, add empty
+        classes: `struct L : Base { virtual ~L() {} };` for destructors, a
+        class with forwarding constructors for constructors. `lvl.py` in
+        `tools/research/fast/` tries 1-4 levels above every class of a kept
+        source; the first 40 candidates gave 14 matches that had resisted for
+        two days (00c947a8 00e54268 00d15508 00e5f6a0 00e5f7e8 00e5f918
+        00dae888 00dae5a0 00dd0268 00fd35d8; agents 00db0590 00db08d4
+        00dbd188). It should hold for the game's own classes too.
+      - **Bodies we already had.** `sib.py` compares every function our objects
+        emit, mapped or not, with every unmatched one: 17 matched at once, mostly
+        second copies of destructors and constructors (000d8d54 00938224 00938444
+        0093acd0 0093b4c0 00adf410 00ae9888 00b649bc 00c23394 00c23520 00dd75b8
+        00dde680 00ddead0 00f3a7a8 00f3aa18) and two files that shared the symbol
+        `S::in` (00612ca4 00678df8). Run it after every few landings.
+      - *Reflection reader, round two* (`tools/hkrefl.py`): members whose enum
+        or class is a loaded extern pointer, aligned members with an
+        out-of-line constructor, attributes with hkBool members and range
+        attributes. The attribute definitions come in an order the reader
+        can't see: a random search found it (`ORDERS` in the tool). Still
+        failing: 00d957cc 93%, 00deaac8 90%, 00dfea98 (one register),
+        00c897d8 00cee480 00ca973c, and 00d747c0 00d862f4 (another layout).
+      - *Thread memory* (00c8e590 00c8f588 00c8fc00 00c8fe78 00c90108
+        00c90408 00c90708): PRE inserts expressions in the order they first
+        appear, so the big-block call goes last; `const int t = m_36` read
+        once; objects built in place use ONE pointer variable.
+      - *Stack arrays* (hkLocalArray, 00f54d0c, 00e423d0): `~La()` gives the
+        memory back and then runs `~Ar()`; the array's fields are set
+        `d, c, s`. Near: 00e4223c 39, 00f7cc68 31 (`mr` of the thread
+        pointer).
+      - *A member array read more than once*: take `hkArray<T>& a = m_336;`
+        first; the original then addresses it by `addi rN,this,off`
+        (00ca7ca8 00e029c0). `m_data[m_size++] = t` is another form.
+      - *Agent dispatch*: `const Fe& fe = table->get(a, b); fe.f0(a, b, in,
+        0)`, with the collidables as `const Co& a = m_16` (00e6b8a0 00fe1008
+        00e03c80).
+      - *Queued world operations*: a base class with the type byte and one
+        class per operation, built on the stack; one struct for all of them
+        moves the stack slots (00df4a30; 00df9d50 is at 35).
+      - *Inline system calls* (`sc` with r11): semaphores 102/104/108
+        (00fd4258), usleep 141 (00c924ac), event queues and ports 100 101 105
+        138 (00fd4078 00fd4360 00cb67b8); `lwarx %0,%y1` with
+        `mfocrf %0,0x80` for the atomic loops (00cb67b8 00cb6708).
+      - *Interleaved bases*: a first base without a virtual is moved behind
+        the polymorphic one; give it a virtual (00e4e9c8).
+      - *Statistics* (`calcContentStatistics`): `extern const Kl g_...;` and
+        `&g_...` for the class object (00dd4cd4 00ddb990 00e1fc6c); a complete
+        8x8 unroll (00d77a80).
+      - *fnv_decomp* gave the statement order of hkMapBase::remove (00cb8570
+        00cb86e0).
+      - *A switch over motion types with placement new* (00df6f54): define
+        `min`/`max` operands in the order x, y, z but call `max(y, z)`; one
+        `break` per case, `default` last.
+      - Closest left: 00dec434 6, 00e2df98 4 (`add` order in a sort with a function
+        pointer), 00e0a100 2 (`mr r30,r4` for a pointer parameter), 00f59a08
+        8 (f0/f13), 00c86b80 4, 00f6c15c 00f6c228 5, 00d14500 74,
+        00cbb118 63, 00e41650 103 (block order), 00caa088 14, 00fdf7b0 42.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
