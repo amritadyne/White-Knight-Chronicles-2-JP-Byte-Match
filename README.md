@@ -62,7 +62,7 @@ redrawn from `progress/report.json` with every progress update.</sub>
 - **Units:** 4,662, inferred by [`tools/make_units.py`](tools/make_units.py)
   (3,483 named after RTTI classes).
 
-Want to help? Pick a task from [docs/help-wanted.md](docs/help-wanted.md).
+Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md) and tell us what you'd like to work on.
 [Collaborating](CONTRIBUTING.md#collaborating) says how to
 send your work; [HANDOFF.md](HANDOFF.md) has the open leads.
 
@@ -106,7 +106,6 @@ register and every instruction, has to be identical.
 | `include/` | Shared headers |
 | `config/functions.txt` | Every function's address and size in the original `.text` |
 | `config/units.txt` | Unit boundaries (inferred; edit freely) |
-| [`docs/help-wanted.md`](docs/help-wanted.md) | Tasks for outside contributors; the project's own agents stay off them |
 | `config/symbols.txt` | Which compiled function stands for which original address |
 | `progress/` | The objdiff-format progress report and the map drawn from it |
 | `tools/` | Compiler build, checker, class and unit inference, bulk generator, lifter, map scripts |

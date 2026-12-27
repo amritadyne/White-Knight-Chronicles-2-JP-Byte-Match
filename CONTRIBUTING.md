@@ -26,12 +26,11 @@ You need Git, Python 3, Docker and your own copy of the game.
 
 ## Collaborating
 
-1. **Pick a task from [docs/help-wanted.md](docs/help-wanted.md)** and start.
-   The project's own agents stay off that list, so there is nothing to claim.
-   Mention in the project's chat or in an issue what you're on. Something that
-   isn't on the list is welcome too, but tell us first: our agents may be
-   working on it. That goes above all for the tools (`tools/`), where one
-   change can lose matches everywhere.
+1. **Tell us what you'd like to work on before you start**, in the project's
+   chat or in an issue: a range of addresses, a library or a few functions. Our
+   own agents work on the whole executable, so we'll say whether it is free
+   and keep them off it. That goes above all for the tools (`tools/`), where
+   one change can lose matches everywhere.
 2. **Use your own game files.** Decrypt your own copy; nobody on the project
    will send you the executable, and please don't post it or ask for it. The
    private repository that `tools/cloud_setup.sh` names is the maintainer's
@@ -80,8 +79,8 @@ Review what an agent commits like any other contribution.
   then follows the section of that name in AGENTS.md. For example:
 
   > Read AGENTS.md. You work for an outside contributor. Your task is
-  > number 1 in docs/help-wanted.md. Match five to ten functions, then stop and
-  > report how many matched and what it cost.
+  > <the addresses you agreed with the maintainer>. Match five to ten functions,
+  > then stop and report how many matched and what it cost.
 
 - **Set a spending limit** and look at the cost per match after the first
   batch. Small functions and copies of solved ones are cheap; the cost climbs
