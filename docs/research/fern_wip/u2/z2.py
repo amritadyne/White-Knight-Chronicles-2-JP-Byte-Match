@@ -1,0 +1,10 @@
+exec(open(__import__('os').environ['S']+'/u2/base7.py').read())
+P2='struct Wv { char z[8]; u32 m_8; u32 m_12; };\nstatic inline u32 le(u32 x) { return (x << 24) | ((x << 8) & 0xff0000) | ((x >> 8) & 0xff00) | (x >> 24); }\nstatic inline void sw(u32& d, u32 x) { d = le(x); }\nstatic inline void s2(int* d, u32 x) { *d = le(x); }\n'
+ST=stub('Wv*','stub_00a9360c','void*')
+O=[]
+for b in ('int r = -1; Wv* w = stub_00a9360c(p); if (w) s2(&r, w->m_8); return r;','Wv* w = stub_00a9360c(p); int r; r = -1; if (w) s2(&r, w->m_8); return r;','volatile int k; Wv* w = stub_00a9360c(p); int r = -1; if (w != 0) { r = le(w->m_8); } return r;','u32 r = -1; Wv* w = stub_00a9360c(p); if (w) sw(r, w->m_8); return r;','u32 r = 0xffffffff; Wv* w = stub_00a9360c(p); if (w) r = le(w->m_8); return r;','Wv* w = stub_00a9360c(p); do { if (!w) break; return le(w->m_8); } while (0); return -1;','Wv* w = stub_00a9360c(p); if (w == 0) goto x; return le(w->m_8); x: return -1;','Wv* w; if ((w = stub_00a9360c(p)) != 0) return le(w->m_8); return -1;','if (Wv* w = stub_00a9360c(p)) return le(w->m_8); else return -1;','int a = -1; int r = a; Wv* w = stub_00a9360c(p); if (w) r = le(w->m_8); return r;','long long r = -1; Wv* w = stub_00a9360c(p); if (w) r = (int)le(w->m_8); return r;','Wv* w = stub_00a9360c(p); long long r = -1; if (w) r = le(w->m_8); return r;','Wv* w = stub_00a9360c(p); if (!w) return ~0; return le(w->m_8);','Wv* w = stub_00a9360c(p); if (__builtin_expect(w != 0, 1)) return le(w->m_8); return -1;'):
+  O.append((P2+ST,b))
+  O.append((P2+ST.replace('memory"); return r;','memory"); return r;').replace('void*)','const void*)'),b))
+  O.append((P2+ST.replace('static __attribute__((noinline)) Wv*','static __attribute__((noinline)) long long').replace('{ Wv* r','{ long long r').replace('Wv* stub','long long stub'),b.replace('Wv* w = stub_00a9360c(p)','Wv* w = (Wv*)stub_00a9360c(p)').replace('w = stub_','w = (Wv*)stub_')))
+G('00a93794','void* p','Pv',O,'int')
+sc,D=bat.score('00a93794',['#include "wkc2.h"\n'+h+'int f(void* p) { %s }\n// as ._Z1fPv 00a93794\n'%b for h,b in O]); print(sc); print(ST)

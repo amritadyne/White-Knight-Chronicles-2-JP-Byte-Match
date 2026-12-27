@@ -102,6 +102,7 @@ def comp(L,fl):
     for i,t in A.items(): D[i]=norm(parse('\n'.join(t)))
     os.unlink(b+'.cpp'); os.unlink(b+'.o'); return D
 def score(addr,srcs,n=30,w=4,fl=None):
+    if n>1 and any(re.search(r'(?m)(?:^|[;}])\s*(?!extern|return|goto)\w+ g_[0-9a-f]{8}_(?:\[\w*\])?\s*(?:=\s*\{|;)',s) for s in srcs[:400:7]+srcs[-1:]): n=1
     CUR[0]='fn_'+addr; fl=fl or (["-O2","-fno-optimize-sibling-calls"] if "00ae0000"<=addr<"00ae8300" else None) or os.environ.get('FL','-O2').split(); T=target(addr); I=list(enumerate(srcs)); D={}
     with ThreadPoolExecutor(w) as p:
         for d in p.map(lambda c:comp(c,fl),[I[k:k+n] for k in range(0,len(I),n)]): D.update(d)
