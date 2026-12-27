@@ -1,0 +1,16 @@
+exec(open(__import__('os').environ['S']+'/u2/f1.py').read())
+O=[]
+h='struct Ctl { u32 put, get; }; struct Gg { int z; Ctl* c; u32 g, p; }; struct Th { char z[8]; int m_8[10]; u8 m_48; }; extern "C" { void fn_0105af08(void*, u64); void fn_0105af28(void*); Ctl* fn_01058d68(); void fn_0105aba8(u32, void*); void fn_00bcc1d0(const char*, ...); void fn_00b78678(); void fn_00b795c8(); extern %s; }\nstatic inline void us(u32 n) { __asm__ volatile("sc"); }\nstatic inline void slp(u64 n) { register u64 a __asm__("11") = 141; register u64 b __asm__("3") = n; __asm__ volatile("sc" : "+r"(b), "+r"(a) : : "r0","r12","r4","r5","r6","r7","r8","r9","r10","lr","ctr","xer","cr0","cr1","cr5","cr6","cr7","memory"); }\n'
+for gd,g in (('Gg g_01550424_','g_01550424_.'),):
+ for gt in ('static inline bool st(Th* p) { fn_0105af08(p->m_8, 0); bool b = p->m_48; fn_0105af28(p->m_8); return b; }\n','struct Lk { void* p; Lk(void* q) : p(q) { fn_0105af08(p, 0); } ~Lk() { fn_0105af28(p); } };\nstatic inline bool st(Th* p) { Lk l(p->m_8); return p->m_48; }\n','static inline u8 st(Th* p) { fn_0105af08(p->m_8, 0); u8 b = p->m_48; fn_0105af28(p->m_8); return b; }\n'):
+  for lp in ('u32 n = 0; while (st(p)) { gc = fn_01058d68(); slp(50); n++; if (n >= 20000) { fn_0105aba8(gc->get, &gg); fn_0105aba8(gc->put, &gp); if (n == 20000) { fn_00bcc1d0("get=%u(%u) ", gg, gc->get); fn_00bcc1d0("put=%u(%u)\\n", gp, gc->put); fn_00b78678(); fn_00b795c8(); } } }','for (u32 n = 0; st(p); ) { gc = fn_01058d68(); slp(50); if (++n > 19999) { fn_0105aba8(gc->get, &gg); fn_0105aba8(gc->put, &gp); if (n == 20000) { fn_00bcc1d0("get=%u(%u) ", gg, gc->get); fn_00bcc1d0("put=%u(%u)\\n", gp, gc->put); fn_00b78678(); fn_00b795c8(); } } }'):
+   lp=re.sub(r'\bgc\b',g+'c',lp); lp=re.sub(r'\bgg\b',g+'g',lp); lp=re.sub(r'\bgp\b',g+'p',lp)
+   O.append((h%gd+gt,lp)); 
+   O.append(((h%gd).replace('extern Gg g_01550424_; }','}')+'extern "C" { Gg g_01550424_ = {0}; }\n'+gt,lp))
+A('00b076a4','Th* p','P2Th',O,'void',1200)
+O=[]
+h='struct Vv { char z[64]; }; struct Arr { char* p; int n; }; struct Src { int m_0, m_4; char* m_8; }; struct Ds { char z[280]; Arr m_280; }; extern "C" { void fn_00b2e380(void*, u32); void* fn_00b2e4dc(u32, int); }\nstatic inline void al(Arr* a, int n) { if (a->n != n) { if (a->p) fn_00b2e380(a->p, a->n * 64); a->n = 0; a->p = 0; a->p = (char*)fn_00b2e4dc(n * 64, 16); a->n = n; } }\nstruct It { int a; char q[12]; __vector float v[3]; }; struct __attribute__((aligned(16))) V4 { __vector float v; V4& operator=(const V4& o) { v = o.v; return *this; } }; struct It2 { int a, b; V4 v[3]; };\n'
+for cp in ('((It*)a->p)[i].a = ((It*)s->m_8)[i].a;','It2* q = (It2*)a->p + i; const It2* r = (const It2*)s->m_8 + i; q->a = r->a; q->b = r->b; q->v[0] = r->v[0]; q->v[1] = r->v[1]; q->v[2] = r->v[2];','((It2*)a->p)[i] = ((const It2*)s->m_8)[i];','It2 *q = (It2*)a->p + i; const It2* r = (const It2*)s->m_8 + i; *q = *r;'):
+ for nn in ('int n = s->m_4; if (n == 0) return; Arr* a = &d->m_280; al(a, n); for (u32 i = 0; i != (u32)s->m_4; i++) { %s }','int n = s->m_4; if (n == 0) return; Arr* a = &d->m_280; al(a, n); for (int i = 0; i < s->m_4; i++) { %s }','int n = s->m_4; if (n == 0) return; Arr* a = &d->m_280; al(a, n); int k = s->m_4; for (int i = 0; i != k; i++) { %s }'):
+  O.append((h,nn%cp))
+A('00af875c','Ds* d, const Src* s','P2DsPK3Src',O,'void',1200)

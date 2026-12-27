@@ -10,4 +10,4 @@ extern "C" void fn_00ac8550(void*, const char*, const char*);
 extern "C" void fn_00adf134(void*, const char*, const char*, void*);
 static void __attribute__((noinline)) stub_00abf44c(Da*, void*, void*, void*, void*) { __asm__ volatile ("" : : : "memory"); }
 void f(Da* p, const char* s, void* e, void* g, void* c, u8 d, void* k, void* l) { fn_00ac8550(p, "dearchiver", s); p->vt = g_01365f98_; fn_00ae022c(p->m_152, "dearchiver_rwlock"); fn_00adf308(p->m_176, "dearchiver_readgroup"); p->m_240 = c; p->m_244 = d; p->m_316 = 0; fn_00adf308(p->m_328, "dearchiver_bufferLock"); fn_00adf134(p->m_368, "dearchiver_bufferCond", g_012072d0_, p->m_328); ip(&p->m_492); fn_00adf308(p->m_536, "dearchiver_lookupCacheLock"); for (int i = 0; i < 8; i++) { Lc* q = &p->m_576[i]; q->m_0 = 0; q->m_4 = 0; } stub_00abf44c(p, e, g, k, l); }
-// as ._Z1fP2DaPKcPvS2_S2_hS2_S2_ 00abfb34
+// as ._Z1fP2DaPKcPvS3_S3_hS3_S3_ 00abfb34
