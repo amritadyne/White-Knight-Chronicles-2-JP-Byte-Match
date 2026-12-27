@@ -1,14 +1,15 @@
-import os,bat,itertools,re
-exec(open(os.environ['S']+'/u2/b1.py').read().split("W='if (n &&")[0])
-DB=D
-def st(sig,name,args): return 'static %s __attribute__((noinline)) %s(%s) { %s }\n'%(sig,name,args,'__asm__ volatile ("" : : : "memory");' if sig=='void' else sig+' r; __asm__ volatile ("" : "=r"(r) : : "memory"); return r;')
-D+='#define MN(a,b) ((a)<(b)?(a):(b))\n#define MX(a,b) ((a)>(b)?(a):(b))\nextern "C" void* fn_00bc8580(void*, const void*, u32);\n'
-D+=st('int','stub_00a79d60','int')+st('char*','stub_00a79da0','int, int')+st('int','stub_00a79b54','int, int')+st('char*','stub_00a79e60','int')+st('int','stub_00a79bdc','int')+st('char*','stub_00a79ea0','int')+st('int','stub_00a79cf8','int')+st('int','stub_00a7a2f0','int, int')+st('int','stub_00a7a434','int, int')
-D='struct Bu { u16 m_0; u8 m_2, m_3; short m_4, m_6; u32 m_8; u32 m_12; u32 m_16; int m_20; };\n'+st('Bu*','stub_00a7b1f4','Bu*')
-G('00a7b280','struct Bu { u16 m_0; u8 m_2, m_3; short m_4, m_6; u32 m_8; u32 m_12; u32 m_16; int m_20; };\n','Bu* f(Bu* p)','_Z1fP2Bu',['if (p->m_0 == 768) return p; for (Bu* q = (Bu*)p->m_16; q; q = q->m_12) { Bu* r = f(q); if (r) return r; } return 0;','if (p->m_0 == 0x300) return p; Bu* q = (Bu*)p->m_16; while (q) { Bu* r = f(q); if (r != 0) return r; q = (Bu*)q->m_12; } return 0;'])
-G('00a7b3ac',D,'Bu* f(Bu* p)','_Z1fP2Bu',['for (Bu* q = (Bu*)p->m_16; q; q = q->m_12) { if (q->m_4 <= q->m_6) continue; if (q->m_2 != 0 && q->m_4 > q->m_6 && (u16)(p->m_0 - 768) <= 1) continue; if (stub_00a7b1f4(q)) return q; if (q->m_16) { Bu* r = f(q); if (r) return r; } } return 0;','Bu* q; for (q = (Bu*)p->m_16; q; q = q->m_12) { if (q->m_4 > q->m_6) { if (q->m_2 != 0 && q->m_4 > q->m_6 && (p->m_0 == 768 || p->m_0 == 769)) continue; if (stub_00a7b1f4(q)) return q; if (q->m_16) { Bu* r = f(q); if (r) return r; } } } return 0;','Bu* q; for (q = (Bu*)p->m_16; q; q = q->m_12) { if (q->m_4 <= q->m_6) continue; if (q->m_2 && q->m_4 > q->m_6 && (p->m_0 == 768 || p->m_0 == 769)) continue; if (stub_00a7b1f4(q)) break; if (q->m_16) { Bu* r = f(q); if (r) return r; } } return q;'])
+exec(open(__import__('os').environ['S']+'/u2/base8.py').read())
 O=[]
-for a in ['int t = c->m_20; for (Bu* q = (Bu*)c->m_12; q; q = q->m_12) { int u = q->m_20; q->m_20 = t; t = u; } ((Bu*)p->m_16)->m_20 = t;','Bu* q = c; int t = q->m_20; while (q->m_12) { q = (Bu*)q->m_12; int u = q->m_20; q->m_20 = t; t = u; } c->m_20 = t;','int t = c->m_20; for (Bu* q = c; q->m_12; q = q->m_12) { int u = ((Bu*)q->m_12)->m_20; ((Bu*)q->m_12)->m_20 = t; t = u; } c->m_20 = t;']:
-    O.append('if (p->m_0 == 768) { Bu* c = (Bu*)p->m_16; if (c) { '+a+' } } for (Bu* q = (Bu*)p->m_16; q; q = q->m_12) f(q);')
-    O.append('if (p->m_0 == 768) { if (p->m_16) { Bu* c = (Bu*)p->m_16; '+a+' } } Bu* k = (Bu*)p->m_16; while (k) { f(k); k = (Bu*)k->m_12; }')
-G('00a7b49c',D,'void f(Bu* p)','_Z1fP2Bu',O)
+L=[EE('sgxps3.c',4791,'already opened (%d,%d)\\n','k','n'),EE('sgxps3.c',4802,'unsupported format (%d)\\n','k'),EE('sgxps3.c',4811,'unsupported channels (%d)\\n','n')]
+GN='g_01534ce0_'
+for gv in ('struct Gv { int m_0; volatile int m_4; char z0[476]; volatile int m_484; int z1[2]; char m_496[8192]; int m_8688; s16 m_8692, m_8694; };','struct Gv { int m_0; volatile int m_4; char z0[476]; volatile int m_484; int z1[2]; s16 m_496[8][512]; int m_8688; s16 m_8692, m_8694; };','struct St { int m_0; int z1[2]; char m_12[8192]; int m_8204; s16 m_8208, m_8210; }; struct Gv { int m_0; volatile int m_4; char z0[476]; volatile int m_484; int z1[2]; char m_496[8192]; int m_8688; s16 m_8692, m_8694; };'):
+ for ext in ('extern "C" { extern Gv g_01534ce0_; }','extern "C" { extern Gv g_01534ce0_[]; }','extern "C" { extern Gv g_01534ce0_[1]; }','Gv g_01534ce0_ = {1};'):
+  for ms in ('fn_00bc80a0(G.m_496, 0, 8192);','fn_00bc80a0(&G.m_496[0], 0, 8192);','cl(G.m_496, 8192);','cg(&G);'):
+   for wl in ('while (G.m_4 >= 0 && G.m_4 <= 5) W;','ws(&G);','wg();'):
+    for rt in ('void','void*'):
+     for wr in ('void','int'):
+      h=DL+gv+' '+ext+'\nextern "C" { %s fn_00a935d8(double); %s fn_00bc80a0(void*, int, u32); }\nstatic inline void cl(void* p, u32 n) { fn_00bc80a0(p, 0, n); } static inline void cg(Gv* g) { fn_00bc80a0(g->m_496, 0, 8192); } static inline void ws(Gv* g) { while (g->m_4 >= 0 && g->m_4 <= 5) W; } static inline void wg() { while (G.m_4 >= 0 && G.m_4 <= 5) W; }\n'%(wr,rt)
+      b='if (G.m_484) { %s return 0; } if (!((u32)k <= 1 || k == 16 || k == 17)) { %s return 0; } if ((u32)n - 1 > 1 && n != 6 && n != 8) { %s return 0; } %s G.m_484 = 1; G.m_8688 = 0; G.m_8692 = k; G.m_8694 = n; %s return 1;'%(L[0],L[1],L[2],ms,wl)
+      f=lambda x:x.replace('W;','fn_00a935d8(0.001f);').replace('&G','&'+GN+('[0]' if '[' in ext else '')).replace('G.',GN+('[0].' if '[' in ext else '.'))
+      O.append((f(h),f(b)))
+G('00a89220','int k, int n','ii',O,'int',w=1200)

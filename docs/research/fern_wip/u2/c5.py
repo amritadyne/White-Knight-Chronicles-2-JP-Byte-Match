@@ -1,31 +1,23 @@
-import os,re
-t=open(os.environ['S']+'/u2/c4.py').read(); exec(t[:t.index("O=[]\nfor b in")])
-H=H0.replace("struct By17","struct Rs { u32 z0[6]; int m_24; char s[17]; }; struct By17")
+exec(open(__import__('os').environ['S']+'/u2/base8.py').read())
 O=[]
-for dd in ['Ob* e; Ob* d; u32 t[10];','Ob* e; Ob* d; u32 t[14];']:
-  for cp in ['__builtin_memcpy(e, ((Rs*)p)->s, 17);','fn_00bc8580(e, ((Rs*)p)->s, 17);'][:1]:
-    O.append(dd+' if (p->m_24 == 0) { if (fn_00a59fdc(a, t, &d, &e, 0) != 0 || e == 0) return -1; '+cp+' } g_y.f(a, p, p, (char*)p + 24, 1, 0); return 48;')
-    O.append(dd+' int r = -1; if (p->m_24 != 0 || (fn_00a59fdc(a, t, &d, &e, 0) == 0 && e != 0)) { if (p->m_24 == 0) '+cp+' g_y.f(a, p, p, (char*)p + 24, 1, 0); r = 48; } return r;')
-    O.append(dd+' int r; if (p->m_24 == 0) { r = fn_00a59fdc(a, t, &d, &e, 0); if (r != 0) return -1; if (e == 0) return -1; '+cp+' } g_y.f(a, p, p, (char*)p + 24, 1, 0); return 48;')
-    O.append(dd+' int r = 48; if (p->m_24 == 0) { r = -1; if (fn_00a59fdc(a, t, &d, &e, 0) != 0 || e == 0) goto o; '+cp+' } g_y.f(a, p, p, (char*)p + 24, 1, 0); r = 48; o: return r;')
-mk2('00a6beac',O)
-H=H0
-O=[]
-for b in ['if (p->m_24 == 0) { int r = fn_00a59fdc(a, t, &d, &e, 1); int z = r; if (r == 0) { r = -11; if (e) { *(char*)e = z; e->m_20 &= 0x7fffffff; goto o; } } p->m_24 = r; } o:',
- 'if (p->m_24 == 0) { int z = fn_00a59fdc(a, t, &d, &e, 1); int r = z; if (z == 0) { r = -11; if (e) { *(char*)e = z; e->m_20 &= 0x7fffffff; goto o; } } p->m_24 = r; } o:',
- 'if (p->m_24 == 0) { int r = fn_00a59fdc(a, t, &d, &e, 1); if (r == 0 && e == 0) r = -11; if (r) p->m_24 = r; else { *(char*)e = 0; e->m_20 &= 0x7fffffff; } }',
- 'if (p->m_24 == 0) { int r = fn_00a59fdc(a, t, &d, &e, 1); int q = r; if (q == 0) { if (e == 0) q = -11; else { *(char*)e = r; e->m_20 &= 0x7fffffff; } } if (q) p->m_24 = q; }',
- 'if (p->m_24 == 0) { int r = fn_00a59fdc(a, t, &d, &e, 1); if (r == 0) r = e ? 0 : -11; if (r) p->m_24 = r; else { *(char*)e = 0; e->m_20 &= 0x7fffffff; } }']:
-  O.append('Ob* e = 0; Ob* d; u32 t[10]; '+b+' g_y.f(a, p, p, (char*)p + 24, 1, 0); return 28;')
-mk2('00a6bd20',O)
-H=H.replace("struct Tf { u32 z[14];","struct Fa { u32 (*f)(const void*); }; struct Fb { int (*f)(void*, u32, void*, u32**); };\nstruct Tf { u32 z0[4]; const Fb* m_16; u32 z[9];").replace("const void*); };","const void*); const Fa* m_60; };")
-t=open(os.environ['S']+'/u2/c3.py').read()
-exec(t[t.index('def fn(o'):t.index("mk1('00a6c614'")])
-def fn2(x):
-    O=[]
-    for o in fn(0,0,x):
-        o=re.sub(r'\(\(u32\*\)p\)\[(\d+)\]',r'((u32*)p)[\1]',o)
-        O.append(H+'static inline void rp(void* a, Rq* p, int k) { g_y.f(a, p, p, (char*)p + 24, k, 0); }\nstruct Pv { u32 z[%d]; int m_0; u32 m_4; };\nint f(void* a, int b, int c, Rq* p) { %s }\n// as ._Z1fPviiP2Rq %s\n'%(6+x//4,re.sub(r'g_y.f\(a, p, p, \(char\*\)p \+ 24, (\d), 0\)',r'rp(a, p, \1)',o),'00a6c614' if x else '00a6c860'))
-        O.append(H+'static inline int pre(Rq* p) { if (p->m_24 == 0) { void* w = (char*)p + %d; if (fn_00a2c72c(w) != 0) p->m_24 = -987; fn_00a5a668(w); } }\nstatic inline int go(void* a, Rq* p) { %s }\nint f(void* a, int b, int c, Rq* p) { pre(p); return go(a, p); }\n// as ._Z1fPviiP2Rq %s\n'%(68+x,re.sub(r'if \(p->m_24 == 0\) \{.*?\} fn_00a59','fn_00a59',o),'00a6c614' if x else '00a6c860'))
-    return O
-go('00a6c614',fn2(32)); go('00a6c860',fn2(0))
+HP='static inline s64 g(const u16& a, const u16& b, const u16& c) { return (b << 16) | ((s64)c << 32) | a; }\nstatic inline s64 g2(const u16* k) { return (k[1] << 16) | ((s64)k[2] << 32) | k[0]; }\nstruct K3 { u16 a, b, c; s64 get() const { return (b << 16) | ((s64)c << 32) | a; } bool bit(int n) const { return (get() >> n) & 1; } };\nstatic inline s64 g3(const K3* k) { return (k->b << 16) | ((s64)k->c << 32) | k->a; }\nunion Ku { struct { u16 a, b, c; } s; };\n'
+for kt,mg in (('const u16*','P'),('u16*','P'),('int','i'),('const K3*','P')):
+ for mk in ('g(q[0], q[1], q[2])','g2(q)','((K3*)q)->get()','g3((const K3*)q)'):
+  for pos in (0,1,2):
+   for p0 in ('int p[4]; p[0] = (b ? b[i] : 0) + a[i];','int o = a[i]; if (b) o += b[i]; int p[4]; p[0] = o;','int o = 0; if (b) o = b[i]; int p[4]; p[0] = o + a[i];'):
+    for lp in ('for (int i = 0; i < 4; i++)','for (int i = 0; i <= 3; i++)'):
+     for np in ('n','n_'):
+      qd='const u16* q = (const u16*)k; '
+      b=['%s s64 m = MK; LP { BODY }','s64 m; %s m = MK; int i; for (i = 0; i < 4; i++) { BODY }','int i = 0; %s s64 m = MK; for (; i < 4; i++) { BODY }'][pos]%qd
+      b=b.replace('LP',lp).replace('MK',mk).replace('BODY','if ((m >> (i + 20)) & 1) { '+p0+' p[1] = fn_00a83444(Kk, i + 20); for (int j = 0; j < n; j++) if (ch[j] >= 0) fn_00a8e368(ch[j], i + 9, (int)p, 0); }')
+      b=b.replace('Kk','(u16*)k')
+      if np=='n_': 
+        if kt!='u16*': continue
+        b=b.replace('(u16*)k','(u16*)(u32)k')
+      sg='Ps' if 0 else ''
+      m={'const u16*':'PKsiPKaS2_PKt','u16*':'PKsiPKaS2_Pt','int':'PKsiPKaS2_i','const K3*':'PKsiPKaS2_PK2K3'}[kt]
+      O.append((kt,m,HP+'extern "C" { int fn_00a83444(u16*, int); void fn_00a8e368(int, int, int, int); }\n',b))
+from collections import defaultdict
+Gp=defaultdict(list)
+for k,m,h,b in O: Gp[k,m].append((h,b))
+for (k,m),L in Gp.items(): G('00a83d88','const s16* ch, int n, const s8* a, const s8* b, %s k'%k,m,L,w=700)

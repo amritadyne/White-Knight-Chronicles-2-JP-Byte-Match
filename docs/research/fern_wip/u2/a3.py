@@ -1,23 +1,26 @@
-import os,bat,itertools,re
-exec(open(os.environ['S']+'/u2/a1.py').read().split("X('00a79240'")[0])
-D=D0+'extern "C" float fn_00a78040(float, float);\n'
+exec(open(__import__('os').environ['S']+'/u2/base8.py').read())
+LE='static inline u32 le(u32 x) { return (x << 24) | ((x << 8) & 0xff0000) | ((x >> 8) & 0xff00) | (x >> 24); }\nstatic inline int bs(int x) { return ((x >> 24) & 0xff) | ((x >> 8) & 0xff00) | ((x << 8) & 0xff0000) | (x << 24); }\nstatic inline int bu(u32 x) { return (x << 24) | ((x << 8) & 0xff0000) | ((x >> 8) & 0xff00) | (x >> 24); }\n'
+# GetWaveMarkerInfo
 O=[]
-H='float g; switch (fn_00a791d4(&x)) { case 2: case 0: return x; case 1: fn_00a79240(0x20000000); return nan_.f; default: if (x < -40.7 || 40.7 < x) x = fn_00a78040(x, TP); g = x * TI; long q = (int)(0.0f < g ? g + 0.5f : g - 0.5f); g = (x + (float)q * R1) + (float)q * R2; if (-eps_.f < g && g < eps_.f) return q & 1 ? -1.0f / g : g; '
-for b in ['float z = g * g; float w = (z * Q0 - Q1) * z + 1.0f; g = g * z * P0 + g; return q & 1 ? -w / g : g / w;','float z = g * g; float w = 1.0f + (z * Q0 - Q1) * z; g += g * z * P0; return q & 1 ? -w / g : g / w;','float z = g * g; float w = (z * Q0 - Q1) * z + 1.0f; float h = g * z * P0 + g; return q & 1 ? -w / h : h / w;']: O.append(H+b+' }')
-KC=dict(TP='40c90fdb',TI='3f22f983',R1='bfc90fda',R2='b3a22169')
-X('00a78c70','float f(float x)','_Z1ff',O,Q0='3c1f166d',Q1='3edbb51e',P0='bdc42983',**KC)
+H=LE+'struct Mi { int a, b, c; }; struct Wm { int a, b, c; char z[8]; }; struct Me { int z[2]; int m_8, m_12; }; struct Rs { char z[20]; u32 m_20; char z1[16]; struct Mh* m_40; int m_44; int m_48; }; struct Mh { char z[8]; int m_8[1]; }; extern "C" Rs* fn_00a93b0c(int, const char*);\n'
+for sw in ('le','bs','bu'):
+ for gu in ('if (!s || !s->m_40 || i < 0 || s->m_48 - 1 < i || j < 0) return 0;','if (!s) return 0; if (!s->m_40 || i < 0 || i > s->m_48 - 1 || j < 0) return 0;','if (s == 0) return 0; Mh* h = s->m_40; if (h == 0 || i < 0 || i > s->m_48 - 1 || j < 0) return 0;'):
+  for hd in ('s->m_40','((Mh*)((u32)s->m_40))'):
+   for a in ('const Mi* m = (const Mi*)(s->m_20 + (u32)SW(H->m_8[i * 2 + 1]) + j * 12); o->a = s->m_20 + SW(m->a); o->b = SW(m->b); o->c = SW(m->c); return 1;','const Mi* m = &((const Mi*)(s->m_20 + (u32)SW(H->m_8[i * 2 + 1])))[j]; o->b = SW(m->b); o->a = s->m_20 + SW(m->a); o->c = SW(m->c); return 1;'):
+    O.append((H,('Rs* s = fn_00a93b0c(id, "GetWaveMarkerInfo"); '+gu+' if ((int)SW(H->m_8[i * 2]) - 1 < j) return 0; '+a.replace('; ','; if (!o) return 1; ',1)).replace('SW',sw).replace('H->',hd+'->')))
+G('00a93d88','int id, int i, int j, Mi* o','iiiP2Mi',O,'int',w=900)
+# GetWaveInfo
+H=LE+'struct Wi { int m_0, m_4, m_8, m_12, m_16, m_20, m_24, m_28, m_32; }; struct Wv { char z[8]; s8 m_8, m_9; int m_12, m_16, m_20, z2, m_28, m_32, m_36, m_40, m_44, m_48, z3; }; struct Wh { char z[8]; Wv v[1]; }; struct Rs { char z[36]; Wh* m_36; int m_40, m_44; int m_48; }; extern "C" Rs* fn_00a93b0c(int, const char*);\n'
+H=H.replace('struct Wv { char z[8];','struct Wv { char z[8];').replace('m_44, m_48, z3; }','m_44, m_48, z3; }')
 O=[]
-H='float g; switch (fn_00a791d4(&x)) { case 0: if (n) return 1.0f; case 2: return x; case 1: fn_00a79240(0x20000000); return nan_.f; default: if (x < -40.7 || 40.7 < x) x = fn_00a78040(x, TP); g = x * TI; long q = (int)(0.0f < g ? g + 0.5f : g - 0.5f); NN g = (x + (float)q * R1) + (float)q * R2; if (-eps_.f < g && g < eps_.f) { if (n & 1) g = 1.0f; } else if (n & 1) { CC } else { SS } return n & 2 ? -g : g; }'
-for nn,c,s in itertools.product(['n += q & 3;','n = (q & 3) + n;'],['float z = g * g; g = ((z * A0 + A1) * z - A2) * z + 1.0f;','g *= g; g = ((A0 * g + A1) * g - A2) * g + 1.0f;'],['float z = g * g; g = ((z * B0 + B1) * z - B2) * (g * z) + g;','float z = g * g; g += g * z * ((z * B0 + B1) * z - B2);']):
-    O.append(H.replace('NN',nn).replace('CC',c).replace('SS',s))
-KC.update(A0='bab24993',A1='3d2aa036',A2='3effffdf',B0='b94c8c6e',B1='3c088342',B2='3e2aaaa1')
-O=[o.replace('case 0: if (n) return 1.0f; case 2: return x;',c) for o in O for c in ('case 0: if (n) return 1.0f; case 2: return x;','case 0: return n ? 1.0f : x; case 2: return x;','case 2: return x; case 0: return n ? 1.0f : x;')]
-for sg,m in (('float f(float x, u32 n)','_Z1ffj'),('float f(float x, int n)','_Z1ffi')): X('00a7965c',sg,m,O,**KC)
-# log
-O=[]
-H='short xc; switch (fn_00bcdd00(&xc, &x)) { case 2: return x; case 0: fn_00a79240(0x4000000); return -inf_.f; case 1: if (!sg2(x)) return x; default: if (sg2(x)) { fn_00a79240(0x20000000); return nan_.f; } '
-for a,z,w,l in itertools.product(['if (x < HR) { x += x; --xc; }'],['float y = x - 1.0f; float t = y / (x + 1.0f); float z = t * t; z = y - z * ((z * L0 + L1) * z + L2); ','float y = x - 1.0f; float t = y / (x + 1.0f); float z = t * t; z *= (z * L0 + L1) * z + L2; z = y - z; '],['float w = t * z; float e = xc;','float e = xc; float w = t * z;'],['if (n == 0) return e * M1 + (y - (e * M0 + w));','if (n == 0) return (y - (w + e * M0)) + e * M1;']):
-    for l2,l3 in itertools.product(['if (0 < n) return e * N0 + (y * N1 + (y * N2 - (w * N3 + e * N4)));'],['return e + (y * K0 + (y * K1 + w * K2));','return (y * K0 + (y * K1 - w * -K2)) + e;']):
-        O.append(H+a+z+w+l+l2+l3+' }')
-K=dict(HR='3f3504f3',L0='3e990215',L1='3eccae11',L2='3f2aaac0',M0='b3fbe8e8',M1='3f317216',N4='b3a13ef4',N3='3ede5bd9',N2='32a93728',N1='3ede5bd8',N0='3e9a2098',K2='bfb8aa3b',K1='32a57060',K0='3fb8aa3b')
-X('00a79460','float f(float x, int n)','_Z1ffi',O,**K)
+for sw in ('le','bs','bu'):
+ for gu in ('if (!s || !s->m_36 || i < 0 || s->m_48 - 1 < i) return 0; if (!o) return 1;','if (s && s->m_36 && i >= 0 && i <= s->m_48 - 1) { if (o) {','if (!s) return 0; Wh* h = s->m_36; if (!h || i < 0 || i > s->m_48 - 1) return 0; if (!o) return 1;'):
+  for m16 in ('if ((int)SW(w->m_36) < 0) o->m_16 = -1; else o->m_16 = SW(w->m_36) - SW(w->m_28); if ((int)SW(w->m_36) < 0) ; o->m_12 = SW(w->m_40) - SW(w->m_28);','int e = SW(w->m_36); if (e >= 0) { o->m_16 = e - SW(w->m_28); o->m_12 = SW(w->m_40) - SW(w->m_28); } else { o->m_16 = -1; o->m_12 = SW(w->m_32) - SW(w->m_28); }','int e = SW(w->m_36); int f; if (e < 0) { o->m_16 = -1; f = w->m_32; } else { o->m_16 = e - SW(w->m_28); f = w->m_40; } o->m_12 = SW(f) - SW(w->m_28);'):
+   for tl in ('if (o->m_0 != 4 && o->m_0 != 6) o->m_32 = SW(w->m_44) * w->m_9; else o->m_32 = SW(w->m_44); return 1;','if (o->m_0 == 4 || o->m_0 == 6) o->m_32 = SW(w->m_44); else o->m_32 = SW(w->m_44) * w->m_9; return 1;'):
+    b='Rs* s = fn_00a93b0c(id, "GetWaveInfo"); '+gu+' const Wv* w = &s->m_36->v[i]; o->m_0 = w->m_8; o->m_4 = w->m_9; o->m_8 = SW(w->m_12); '+m16+' o->m_20 = SW(w->m_16); o->m_24 = SW(w->m_20); o->m_28 = SW(w->m_48); '+tl
+    if '{ if (o) {' in gu: b+=' } return 1; } return 0;'
+    
+    for w in ('Wv* w = (Wv*)(s->m_36 + 1) + i','Wv* w = &((Wv*)(s->m_36 + 1))[i]','Wv* w = wv(s->m_36) + i','Wv* w = wx(s->m_36, i)','Wv* w = wy(s->m_36, i)','Wv* w = s->m_36->get(i)','Wv* w = (Wv*)((char*)(s->m_36 + 1) + i * 56)'):
+     O.append((H.replace('struct Wh { char z[8]; Wv v[1]; };','struct Wh { int a, b; Wv* get(int i) { return (Wv*)(this + 1) + i; } };\nstatic inline Wv* wv(Wh* h) { return (Wv*)(h + 1); } static inline Wv* wx(Wh* h, int i) { Wv* v = (Wv*)(h + 1); return &v[i]; } static inline Wv* wy(void* h, int i) { return (Wv*)((u32)h + 8) + i; }\n'),b.replace('SW',sw).replace('const Wv* w = &s->m_36->v[i]',w)))
+
+G('00a9466c','int id, int i, Wi* o','iiP2Wi',O,'int',w=1200)

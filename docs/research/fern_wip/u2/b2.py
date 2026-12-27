@@ -1,26 +1,21 @@
-import os,bat,itertools,re
-exec(open(os.environ['S']+'/u2/b1.py').read().split("W='if (n &&")[0])
+exec(open(__import__('os').environ['S']+'/u2/base8.py').read())
+t=open(S+'/u2/a1.py').read(); exec(t[t.index("LE='"):t.index("# GetWave")])
+t=open(S+'/u2/b1.py').read(); exec(t[t.index("H=DL+LE"):t.index("for sw in")])
 O=[]
-for a,b,c,e in itertools.product(['int o = 0; Bm* p = stub_00a799c0(id, "AlignBuf");','Bm* p = stub_00a799c0(id, "AlignBuf"); int o = 0;'],['int s0 = s; s = (a + s - 1) / a * a; o = s - s0;','const int t = (s + a - 1) / a * a; o = t - s; s = t;','int q = s; s = a * ((a + q - 1) / a); o = s - q;','o = s; s = (a + s - 1) / a * a; o = s - o;'],['n = n / b * b;','n = b * (n / b);'],['p->m_40 = s; p->m_44 = n; p->m_48 = a; p->m_52 = b;']):
-    O.append(a+' if (p) { int s = p->m_28; if (a > 0) { '+b+' } int n = p->m_32 - o; if (b > 0) '+c+' '+e+' }')
-G('00a79f8c',D,'void f(int id, int a, int b)','_Z1fiii',O)
-B='fn_00a92520(); p->m_22++; fn_00a91634(); p->m_72(p->m_80, p->m_76); fn_00a92520(); p->m_22--; fn_00a91634();'
-G('00a7a138',D,'void f(Bm* p)','_Z1fP2Bm',['if (p->m_22 > 0) return; if (p->m_72 == 0) return; if (p->m_64 > p->m_84) return; '+B,'if (p->m_22 > 0 || p->m_72 == 0 || p->m_64 > p->m_84) return; '+B])
-O=[]
-D+='''static inline int mn(int a, int b) { return a < b ? a : b; }
-static inline int mx(int a, int b) { return a > b ? a : b; }
-#define MN(a,b) ((a)<(b)?(a):(b))
-#define MX(a,b) ((a)>(b)?(a):(b))
-'''
-for m,st,sig in itertools.product(['n = mx(mn(p->m_44, n), 0);','n = MX(MN(p->m_44, n), 0);','n = MX(MN(n, p->m_44), 0);','n = mx(mn(n, p->m_44), 0);','n = p->m_44 > n ? n : p->m_44; if (n < 0) n = 0;','int m = p->m_44; if (m > n) m = n; if (m < 0) m = 0; n = m;'],['p->m_84 = n; p->m_72 = cb; p->m_80 = a; p->m_76 = b;','p->m_72 = cb; p->m_80 = a; p->m_76 = b; p->m_84 = n;','p->m_72 = cb; p->m_80 = a; p->m_84 = n; p->m_76 = b;'],[0]):
-    O.append('Bm* p = stub_00a799c0(id, "SetLowBufCallback"); if (p) { '+m+' fn_00a92520(); '+st+' fn_00a91634(); stub_00a7a138(p); }')
-G('00a7a204',D,'void f(int id, void (*cb)(int, int), int a, int n, int b)','_Z1fiPFviiEiii',O)
-D='struct Nd { u32 z[2]; Nd* m_8; u32 y[2]; void* m_20; };\nstruct Sm { Nd* p; };\n'
-B=['void* r = 0; while (p) { r = p->m_20; if (r) break; p = p->m_8; } return r;']
-for sg,m,pre in (('u64 q','y','Nd* p = (Nd*)q;'),('s64 q','x','Nd* p = (Nd*)q;'),('void* q','Pv','Nd* p = (Nd*)q;'),('Nd& q','R2Nd','Nd* p = &q;')):
-    G('00a7b1a8',D,'void* f(%s)'%sg,'_Z1f'+m,[pre+b for b in B]+[pre+'void* r = 0; if (q%s) { do { r = p->m_20; if (r) break; p = p->m_8; } while (p); } return r;'%(' != 0' if '&' not in sg else '.m_8 || 1')])
-O=[]
-D='struct Bu { u16 z0[2]; u16 m_4, z6; Bu* m_8; Bu* m_12; Bu* m_16; };\n'
-for a,st,b in itertools.product(['Bu** q = &p->m_16; while (*q) q = &(*q)->m_12;','Bu** q; for (q = &p->m_16; *q; q = &(*q)->m_12) ;'],list(itertools.permutations(['c->m_12 = 0; ','*q = c; ','c->m_8 = p; '])),['Bu* k = p; do { k->m_4 += c->m_4; k = k->m_8; } while (k);','do { p->m_4 += c->m_4; p = p->m_8; } while (p);']):
-    O.append('if (p && c) { '+a+' '+''.join(st)+b+' }')
-G('00a7b654',D,'void f(Bu* p, Bu* c)','_Z1fP2BuS0_',O)
+for sw in ('le','bs'):
+ for bt in ('char*','u32','int'):
+  for oo in ('OF + s->m_20','s->m_20 + OF'):
+   for q in ('int o = SW(n->m_4); if (n->m_4 == 0) return g_012043a0_;','int o = SW(n->m_4); if (!n->m_4) return ""; ','int o = n->m_4 ? SW(n->m_4) : 0; if (n->m_4 == 0) return g_012043a0_;'):
+    for d in ('case 0: n = stub_00a95398(id, a, 0); if (!n) return 0; break; case 2: n = fn_00a95188(id, a, b); if (!n) return 0; break; case 1: { int c; n = fn_00a952ac(id, a, &c); if (!n) return 0; for (int i = 0; i < c; i++) { if (n->m_24 <= b && n->m_25 >= b && n->m_4) return RR1; n = (Nm*)((char*)n + SW(n->m_8)); } return 0; } default: %s return 0;',
+    'case 0: n = stub_00a95398(id, a, 0); if (!n) return 0; break; case 2: n = fn_00a95188(id, a, b); if (!n) return 0; break; case 1: { int c; n = fn_00a952ac(id, a, &c); if (!n) return 0; for (int i = 0; i < c; i++) { if (n->m_24 <= b && n->m_25 >= b) { int o = SW(n->m_4); if (n->m_4) return RR2; } n = (Nm*)((char*)n + SW(n->m_8)); } return 0; } default: %s return 0;'):
+     cv='' if bt=='char*' else '(const char*)'
+     r=lambda of:cv+'('+oo.replace('OF',of)+')'
+     O.append((H.replace('char* m_20;','%s m_20;'%bt),('Rs* s = fn_00a93b0c(id, "ReqToName"); if (!s || !s->m_20) return 0; Nm* n; switch (k) { '+(d%e)+' } '+q+' return RR2;').replace('RR1',r('SW(n->m_4)')).replace('RR2',r('o')).replace('SW',sw)))
+G('00a95480','int id, int k, int a, int b','iiii',O,'const char*',w=1500)
+t=open(S+'/u2/b1.py').read(); i=t.index("O=[]\nfor ty in"); exec(t[i:t.index("G('00a89220'")])
+sc,D=bat.score('00a89220',['#include "wkc2.h"\n'+h+'int f(int k, int n) { %s }\n// as ._Z1fii 00a89220\n'%b for h,b in O]); print(sc)
+O=[(h,b.replace('fn_00bc80a0(g_01534ce0_.m_496, 0, 8192);',x).replace('m_484 = 1',y)) for h,b in O[:12] for x in ('fn_00bc80a0(g_01534ce0_.m_496, 0, 8192);','fn_00bc80a0(&g_01534ce0_.m_496, 0, sizeof(g_01534ce0_.m_496));') for y in ('m_484 = 1','m_484 = true')]
+O+=[(h.replace('int m_484;','volatile int m_484;'),b) for h,b in O]+[(h.replace('int m_484;','u32 m_484;').replace('int m_8688','char* m_8688'),b) for h,b in O]
+O+=[(h,b.replace('return 1;','return true;')) for h,b in O]
+G('00a89220','int k, int n','ii',O,'int',w=300)
+G('00a89220','int k, int n','ii',O,'bool',w=1200)

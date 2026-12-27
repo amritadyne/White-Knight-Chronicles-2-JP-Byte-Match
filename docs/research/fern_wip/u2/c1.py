@@ -1,14 +1,12 @@
-import os,bat,itertools,re
-t=open(os.environ['S']+'/u2/b7.py').read(); exec(t[:t.index('O=[]')])
-D=D.replace('fn_00aa5bb0(long,','fn_00aa5bb0(long long,')
+exec(open(__import__('os').environ['S']+'/u2/base8.py').read())
+t=open(S+'/u2/z30.py').read(); exec(t[t.index("LN='''"):t.index("SN='struct")])
 O=[]
-z1='g->m_0 = 0; g->l4.a = 0; g->l4.b = 0; g->l4.c = 0; g->l4.d = 0; g->l20.a = 0; g->l20.b = 0; g->l20.c = 0; g->l20.d = 0; g->m_36 = 0; g->m_40 = 0;'
-st=['X->a = X; ','X->b = X; ','X->c = -1; ','X->d = 0; ']
-for p,inv,inl in itertools.product(itertools.permutations(st),[0,1],[0,1]):
-    a=''.join(p)
-    if inl==0: b='Ls* l = &g->l4; '+a.replace('X','l')+'Ls* k = &g->l20; '+a.replace('X','k')
-    else: b='ini(&g->l4); ini(&g->l20); '
-    if inv: b=b.replace('l4','lq').replace('l20','l4').replace('lq','l20')
-    b+='fn_00aa4abc(&g->l20, m, g->m_40, 88); g->m_0 = 1;'
-    O.append(D+'static inline void ini(Ls* l) { '+a.replace('X','l')+'}\nint f() { long long z; Gi* g = &g_01534a84_; '+z1+' fn_00aa5bb0(z, "sgx-bmg-nslot", &g->m_40, 32); void* m = fn_00aa6780(g->m_40 * 88, 1); g->m_36 = (u32)m; if (m == 0) return 0; '+b+' return 1; }\n// as ._Z1fv 00a7b020\n')
-go('00a7b020',O)
+for ad in AD+['static inline void ad(Ln* h, Ln* e) { e->p = h; e->n = h->n; e->n->p = e; e->p->n = e; }\n']:
+ for gd in (0,1):
+  for m54 in ('s8','char','volatile s8'):
+   for sp in ('int, int, int, int','int, int, bool, int'):
+    for lp in ('for (int i = 0; i < p->m_54; i++) { if (p->m_56[i] >= 0) { fn_00a8e368(p->m_56[i], 3, 0, 0); fn_00a88434(p->m_56[i]); } }','for (int i = 0; i < p->m_54; i++) { int c = p->m_56[i]; if (c >= 0) { fn_00a8e368(c, 3, 0, 0); fn_00a88434(p->m_56[i]); } }','s16* c = p->m_56; for (int i = 0; i < p->m_54; i++, c++) { if (*c >= 0) { fn_00a8e368(*c, 3, 0, 0); fn_00a88434(*c); } }'):
+     for un in ('p->m_12 = 0; rm(p);','rm(p); p->m_12 = 0;','Ln* n = p->n; p->m_12 = 0; if (p != n) { n->p = p->p; p->p->n = n; p->p = p; p->n = p; }'):
+      h=LN+ad+'struct Po : Ln { int m_8, m_12; int z0; char m_20[32]; s16 m_52; %s m_54; char z55; s16 m_56[1]; }; struct Gp { char z[44]; Ln m_44; }; %s\nextern "C" { void fn_00a83570(void*); void fn_00a8e368(%s); void fn_00a88434(int); void fn_00a94c20(int); }\n'%(m54,'Gp g_01534c14_ = {{1}};' if gd else 'extern "C" { extern Gp g_01534c14_; }',sp)
+      O.append((h,'fn_00a83570(p->m_20); '+lp+' if (p->m_52 >= 0) fn_00a94c20(p->m_52); '+un+' ad(&g_01534c14_.m_44, p);'))
+G('00a83f98','Po* p','P2Po',O,w=1200)

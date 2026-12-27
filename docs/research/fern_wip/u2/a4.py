@@ -1,11 +1,15 @@
-import os,bat,itertools,re
-exec(open(os.environ['S']+'/u2/a1.py').read().split("X('00a79240'")[0])
-D=D0+'extern "C" float fn_00a78040(float, float);\n'
-KC=dict(TP='40c90fdb',TI='3f22f983',R1='bfc90fda',R2='b3a22169')
+exec(open(__import__('os').environ['S']+'/u2/base8.py').read())
+t=open(S+'/u2/a1.py').read(); exec(t[t.index("LE='"):t.index("# GetWave")])
+import itertools
 O=[]
-H='float g; switch (fn_00a791d4(&x)) { case 0: if (n) return 1.0f; case 2: return x; case 1: fn_00a79240(0x20000000); return nan_.f; default: if (x < -40.7 || 40.7 < x) x = fn_00a78040(x, TP); g = x * TI; long q = (int)(0.0f < g ? g + 0.5f : g - 0.5f); NN g = (x + (float)q * R1) + (float)q * R2; if (-eps_.f < g && g < eps_.f) { if (n & 1) g = 1.0f; } else { float z = g * g; if (n & 1) { CC } else { SS } } return n & 2 ? -g : g; }'
-for nn,c,s in itertools.product(['n += q & 3;','n = (q & 3) + n;'],['g = ((z * A0 + A1) * z - A2) * z + 1.0f;','g *= g; g = ((A0 * g + A1) * g - A2) * g + 1.0f;'],['g = ((z * B0 + B1) * z - B2) * (g * z) + g;','g += g * z * ((z * B0 + B1) * z - B2);']):
-    O.append(H.replace('NN',nn).replace('CC',c).replace('SS',s))
-KC.update(A0='bab24993',A1='3d2aa036',A2='3effffdf',B0='b94c8c6e',B1='3c088342',B2='3e2aaaa1')
-O=[o.replace('case 0: if (n) return 1.0f; case 2: return x;',c) for o in O for c in ('case 0: if (n) return 1.0f; case 2: return x;','case 0: return n ? 1.0f : x; case 2: return x;','case 2: return x; case 0: return n ? 1.0f : x;')]
-for sg,m in (('float f(float x, u32 n)','_Z1ffj'),('float f(float x, int n)','_Z1ffi')): X('00a7965c',sg,m,O,**KC)
+H=LE+'struct Mi { OT a, b, c; }; struct Mj { IT a, b, c; }; struct Rs { char z[20]; BT m_20; char z1[16]; struct Mh* m_40; int m_44; int m_48; }; struct Mh { int a, b; }; extern "C" Rs* fn_00a93b0c(int, const char*);\n'
+for ot,it in (('int','int'),('int','u32'),('u32','int'),('u32','u32')):
+ for bt in ('u32','char*'):
+  for sw in ('le','bs'):
+   for ps in itertools.permutations(('o->a = (OT)(s->m_20 + SW(m->a));','o->b = SW(m->b);','o->c = SW(m->c);')):
+    for ty in (0,1):
+     m='const Mj* m = (const Mj*)(s->m_20 + (u32)SW(p[i * 2 + 1])) + j;' if ty else 'const Mj* m = &((const Mj*)(s->m_20 + (u32)SW(p[i * 2 + 1])))[j];'
+     b='Rs* s = fn_00a93b0c(id, "GetWaveMarkerInfo"); if (!s || !s->m_40 || i < 0 || s->m_48 - 1 < i || j < 0) return 0; const IT* p = (const IT*)(s->m_40 + 1); if ((int)SW(p[i * 2]) - 1 < j) return 0; '+m+' if (!o) return 1; '+' '.join(ps)+' return 1;'
+     f=lambda x:x.replace('SW',sw).replace('OT',ot).replace('IT',it).replace('BT',bt)
+     O.append((f(H),f(b)))
+G('00a93d88','int id, int i, int j, Mi* o','iiiP2Mi',O,'int',w=1500)

@@ -1,0 +1,6 @@
+#include "wkc2.h"
+extern int g_0141b690_[]; extern void *g_0143156c_[], *g_01431570_[]; extern "C" int fn_00aa5d44(void*, const char*, int, const char*, ...);
+static inline int fx(float v) { if (v < -1.0f) return -4096; if (v > 1.0f) return 4096; return (int)(v * 4096.0f); }
+struct Wu { int m_0, m_4, m_8; float m_12; int m_16; }; struct Wo { s8 a, b; s16 c, d, e; }; struct Sn { char z[60]; char m_60[348]; Wo m_408[16]; int m_536; }; extern "C" { Sn* fn_00a9c84c(int, const char*); int fn_00a9c3ac(int); void fn_00aa6dcc(void*, int); }
+void f(int id, const Wu* ws, int n) { Sn* s = fn_00a9c84c(id, "SetWaveSurround"); if (s) { if ((u32)n > 15) { if (g_0141b690_[0] & 1) fn_00aa5d44(g_0143156c_[0], "d:/prj/sgx/newsgsys/source/sgx/sgxsnd.c", 2802, "out of range surround (%d,%d)\n", id, n); return; } Wo* o = s->m_408; for (int i = 0; i < n; i++, o++) { const Wu* w = &ws[i]; o->a = w->m_0; o->b = w->m_4; if (w->m_0 & 1) { if ((u32)w->m_8 > 7) { if (g_0141b690_[0] & 1) fn_00aa5d44(g_0143156c_[0], "d:/prj/sgx/newsgsys/source/sgx/sgxsnd.c", 2815, "unknown speaker ID (%d)\n", w->m_8); return; } o->c = w->m_8; } else { int a = w->m_8; if (a >= 0) o->c = a % 360; else o->c = 360 - -a % 360; } o->d = fx(w->m_12); int v = w->m_16; v = v > 128 ? 128 : v; v = v < 0 ? 0 : v; o->e = fn_00a9c3ac(v); } s->m_536 = n; fn_00aa6dcc(s->m_60, 8); } }
+// as ._Z1fiPK2Wui 00a9eb50

@@ -1,0 +1,6 @@
+#include "wkc2.h"
+extern int g_0141b690_[]; extern void *g_0143156c_[], *g_01431570_[]; extern "C" void fn_00aa5d44(void*, const char*, int, const char*, ...);
+struct Bf { char c[8192]; }; struct Gv { int m_0; volatile int m_4; char z0[476]; volatile int m_484; int z1[2]; Bf m_496; int m_8688; s16 m_8692, m_8694; }; Gv g_01534ce0_ = {1};
+extern "C" { void fn_00a935d8(double); void fn_00bc80a0(void*, int, u32); }
+int f(int k, int n) { if (g_01534ce0_.m_484) { if (g_0141b690_[0] & 1) fn_00aa5d44(g_0143156c_[0], "d:/prj/sgx/newsgsys/source/sgx/sgxps3.c", 4791, "already opened (%d,%d)\n", k, n); return 0; } if (!((u32)k <= 1 || k == 16 || k == 17)) { if (g_0141b690_[0] & 1) fn_00aa5d44(g_0143156c_[0], "d:/prj/sgx/newsgsys/source/sgx/sgxps3.c", 4802, "unsupported format (%d)\n", k); return 0; } if ((u32)n - 1 > 1 && n != 6 && n != 8) { if (g_0141b690_[0] & 1) fn_00aa5d44(g_0143156c_[0], "d:/prj/sgx/newsgsys/source/sgx/sgxps3.c", 4811, "unsupported channels (%d)\n", n); return 0; } fn_00bc80a0((char*)&g_01534ce0_ + 496, 0, 8192); g_01534ce0_.m_484 = 1; g_01534ce0_.m_8688 = 0; g_01534ce0_.m_8692 = k; g_01534ce0_.m_8694 = n; while (g_01534ce0_.m_4 >= 0 && g_01534ce0_.m_4 <= 5) fn_00a935d8(0.001f); return 1; }
+// as ._Z1fii 00a89220

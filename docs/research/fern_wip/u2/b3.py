@@ -1,17 +1,19 @@
-import os,bat,itertools,re
-exec(open(os.environ['S']+'/u2/b1.py').read().split("W='if (n &&")[0])
-B='fn_00a92520(); p->m_22++; fn_00a91634(); p->m_72(p->m_80, p->m_76); fn_00a92520(); p->m_22--; fn_00a91634();'
-G('00a7a138',D,'void f(Bm* p)','_Z1fP2Bm',['if (p->m_22 > 0) return; if (p->m_72 == 0) return; int k = p->m_64; if (p->m_84 < k) return; '+B,'if (p->m_22 > 0) return; if (p->m_72 == 0) return; const int k = p->m_64; const int l = p->m_84; if (l < k) return; '+B,'if (p->m_22 > 0) return; if (p->m_72 == 0) return; if (p->m_64 - p->m_84 > 0) return; '+B])
-D+='''#define MN(a,b) ((a)<(b)?(a):(b))
-#define MX(a,b) ((a)>(b)?(a):(b))
-static inline void set(Bm* p, void (*cb)(int, int), int a, int n, int b) { fn_00a92520(); p->m_84 = n; p->m_72 = cb; p->m_80 = a; p->m_76 = b; fn_00a91634(); }
-'''
+exec(open(__import__('os').environ['S']+'/u2/base8.py').read())
+t=open(S+'/u2/a1.py').read(); exec(t[t.index("LE='"):t.index("# GetWave")])
+t=open(S+'/u2/b1.py').read(); exec(t[t.index("H=DL+LE"):t.index("for sw in")])
 O=[]
-for m in ['MX(MN(p->m_44, n), 0)','MX(0, MN(p->m_44, n))','MX(MN(n, p->m_44), 0)']:
-  O.append('Bm* p = stub_00a799c0(id, "SetLowBufCallback"); if (p) { set(p, cb, a, '+m+', b); stub_00a7a138(p); }')
-  O.append('Bm* p = stub_00a799c0(id, "SetLowBufCallback"); if (p) { n = MN(n, p->m_44); set(p, cb, a, MX(n, 0), b); stub_00a7a138(p); }')
-  O.append('Bm* p = stub_00a799c0(id, "SetLowBufCallback"); if (p) { struct { int n; } s; s.n = '+m+'; fn_00a92520(); p->m_84 = s.n; p->m_72 = cb; p->m_80 = a; p->m_76 = b; fn_00a91634(); stub_00a7a138(p); }')
-  O.append('Bm* p = stub_00a799c0(id, "SetLowBufCallback"); if (p) { int m = p->m_44; if (m > n) m = n; if (m < 0) { m = 0; } fn_00a92520(); p->m_84 = m; p->m_72 = cb; p->m_80 = a; p->m_76 = b; fn_00a91634(); stub_00a7a138(p); }')
-  O.append('Bm* p = stub_00a799c0(id, "SetLowBufCallback"); if (p) { u32 m = '+m+'; fn_00a92520(); p->m_84 = m; p->m_72 = cb; p->m_80 = a; p->m_76 = b; fn_00a91634(); stub_00a7a138(p); }')
-G('00a7a204',D,'void f(int id, void (*cb)(int, int), int a, int n, int b)','_Z1fiPFviiEiii',O)
-G('00a7a204',D,'void f(int id, u32 cb, u32 a, int n, u32 b)','_Z1fijjij',[o.replace('m_72 = cb','m_72 = (void (*)(int, int))cb') for o in O if 'set(' not in o])
+for sw in ('le','bs'):
+ for bt in ('char*','u32','int'):
+  for oo in ('o + s->m_20','s->m_20 + o'):
+   for q in ('o = SW(n->m_4); if (n->m_4 == 0) return g_012043a0_;','o = SW(n->m_4); if (o == 0) return g_012043a0_;','if (n->m_4) o = SW(n->m_4); else return g_012043a0_;'):
+    for ot in ('int','u32'):
+     for lp in ('for (int i = 0; i < c; i++) { if (n->m_24 <= b && n->m_25 >= b && n->m_4) { o = SW(n->m_4); goto x; } n = (Nm*)((char*)n + SW(n->m_8)); } return 0;','int i; for (i = 0; i < c; i++) { if (n->m_24 <= b && n->m_25 >= b && n->m_4) break; n = (Nm*)((char*)n + SW(n->m_8)); } if (i >= c) return 0; o = SW(n->m_4); goto x;'):
+      cv='' if bt=='char*' else '(const char*)'
+      O.append((H.replace('char* m_20;','%s m_20;'%bt),('Rs* s = fn_00a93b0c(id, "ReqToName"); if (!s || !s->m_20) return 0; Nm* n; %s o; switch (k) { '%ot+('case 0: n = stub_00a95398(id, a, 0); if (!n) return 0; break; case 2: n = fn_00a95188(id, a, b); if (!n) return 0; break; case 1: { int c; n = fn_00a952ac(id, a, &c); if (!n) return 0; '+lp+' } default: %s return 0;'%e)+' } '+q+' x: return '+cv+'('+oo+');').replace('SW',sw)))
+G('00a95480','int id, int k, int a, int b','iiii',O,'const char*',w=1500)
+t=open(S+'/u2/b1.py').read(); i=t.index("O=[]\nfor ty in"); exec(t[i:t.index("G('00a89220'")].replace("h=(DL+(H0%ty)).replace('int m_8696; ','').replace('void* fn_','void* fn_')",'0'))
+O=[(h,b.replace('fn_00bc80a0(g_01534ce0_.m_496, 0, 8192);',x).replace('m_484 = 1',y)) for h,b in O[:12] for x in ('fn_00bc80a0(g_01534ce0_.m_496, 0, 8192);','fn_00bc80a0(&g_01534ce0_.m_496, 0, sizeof(g_01534ce0_.m_496));') for y in ('m_484 = 1','m_484 = true')]
+O+=[(h.replace('int m_484;','volatile int m_484;'),b) for h,b in O]+[(h.replace('int m_484;','u32 m_484;').replace('int m_8688','char* m_8688'),b) for h,b in O]
+O+=[(h,b.replace('return 1;','return true;')) for h,b in O]
+G('00a89220','int k, int n','ii',O,'int',w=1800)
+G('00a89220','int k, int n','ii',O,'bool',w=300)
