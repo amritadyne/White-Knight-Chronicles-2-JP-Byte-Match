@@ -32,3 +32,8 @@ def opt(x,k,v):
         j+=1
     # comprehension etc: value may continue with '+[' ; cut only this literal
     return x[:i]+','+k+'='+repr(v)+x[j+1:]
+_opt0=opt
+def opt(x,k,v):
+    import re
+    x=re.sub(r",%s=[A-Za-z_][A-Za-z0-9_]*(\[[^\]]*\])?(?=[,)])"%re.escape(k),",%s=[]"%k,x)
+    return _opt0(x,k,v)

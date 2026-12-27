@@ -2,7 +2,20 @@
 import os,re,sys,subprocess,difflib,random,time,importlib,threading
 from concurrent.futures import ThreadPoolExecutor
 S=os.environ['S']; B='tools/ppu-gcc/'
+def tls(L):
+    # local-exec TLS: lwz rX,N(r2) .. add rY,rX,r13 (unrelaxed) and addis rX,r13,0 .. addi rY,rX,-28xxx (relaxed by the original linker) read the same
+    L=[list(x) for x in L]
+    for i,(a,t) in enumerate(L):
+        t0=re.sub(r'\s*[#<].*','',t).strip()
+        m=re.match(r'add r(\d+),r(\d+),r13$',t0)
+        if m:
+            L[i][1]='addi r%s,r%s,TLS'%(m[1],m[2])
+            for j in range(i-1,-1,-1):
+                if re.match(r'lwz r%s,-?\w+\(r2\)'%m[2],L[j][1]): L[j][1]='addis r%s,r13,0'%m[2]; break
+        elif re.match(r'addi r\d+,r\d+,-2[78]\d\d\d$',t0): L[i][1]=t0[:t0.rindex(',')]+',TLS'
+    return [tuple(x) for x in L]
 def norm(L,start=None):
+    L=tls(L)
     L=[(a,re.sub(r'\s*[#<].*','',t).strip()) for a,t in L]
     # L: [(addr,text)] -> [str] with nops dropped, branch targets as indices
     K=[(a,t) for a,t in L if t.split()[0] not in('nop',)]
@@ -89,7 +102,7 @@ def comp(L,fl):
     for i,t in A.items(): D[i]=norm(parse('\n'.join(t)))
     os.unlink(b+'.cpp'); os.unlink(b+'.o'); return D
 def score(addr,srcs,n=30,w=4,fl=None):
-    CUR[0]='fn_'+addr; fl=fl or os.environ.get('FL','-O2').split(); T=target(addr); I=list(enumerate(srcs)); D={}
+    CUR[0]='fn_'+addr; fl=fl or (["-O2","-fno-optimize-sibling-calls"] if "00ae0000"<=addr<"00ae8300" else None) or os.environ.get('FL','-O2').split(); T=target(addr); I=list(enumerate(srcs)); D={}
     with ThreadPoolExecutor(w) as p:
         for d in p.map(lambda c:comp(c,fl),[I[k:k+n] for k in range(0,len(I),n)]): D.update(d)
     return [sc(T,D[i]) if i in D else 999 for i in range(len(srcs))],D

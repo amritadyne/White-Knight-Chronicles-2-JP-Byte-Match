@@ -16,6 +16,41 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, families written from one source (2026-12-27): 76 functions**
+  (`src/game/pair_*.cpp`).
+  - **A variant class, 0x39000-0x3dc00** (kind byte 0-6 = s8, u8, s16, u16,
+    s32, u32, float; getters 00039b00 ... 00039ec4, setters 00039fe8 ...
+    0003a198): 20 operators. Each is `V* f(V& a, const V& b)` with `switch
+    ((u8)promote(a, b))`; promote is 0003ac68 and *takes both operands* (that
+    is why the second is zero-extended on entry). `+ - * == != < > <= >=` are
+    plain `-O2`; `& | ^ << >>` need `-fno-crossjumping`. `/`: `T y = get(b);
+    if (y != 0) set(a, get(a) / y); else set(a, 0);`. `&&`: `bool r = false;
+    if (get(a)) r = get(b);`. Open: 0003d878, 0003da90 (one swapped pair in
+    the shared tail of the s32 and u32 cases), 0003c334 (`%`; the float case
+    jumps into the s32 case's tail).
+  - **Save-chunk writers and readers** (header `u16 0xfffe; u8 cmd; u8 pad;
+    u32 len:24, x:8`, trailer `u16 0xfeff`): `-O2 -fno-tree-sink`, `8 + p`
+    written out each time, `u32 m; u8* q = 8 + p; m = 0; Hd h(c);` for the
+    stack slots (003a5a74, 003a5250, 003abdd4, 003bb160, 0041cd84, 004121fc).
+    Open, 0.03: 003c8348, 00413448, 0041ec30, 003fb07c, 003c7f88, 003e5c7c,
+    003e64b8, 003c8530. The three cursors that start equal are copies the tree
+    passes don't merge: integer types different from the pointer's keep them
+    apart, and `-fno-tree-copyrename` helps; left are `mr r6,r10; li r5,8`,
+    which belong before the first branch. Also 003cae84, 003f3494, 003cb090,
+    003aac5c, readers 003cab94 and its five copies.
+  - **Sorts of a passed array** (004a0a1c, 004a0c54, 004418cc, 00444198,
+    00458168, 00443fe0, 0044040c, 004a8bb4): the swap copies records with
+    `__builtin_memcpy`; a call is predicted unlikely, so it moves out of line.
+  - **Lookups 00236448, 002360e8, 00236608, 00236cbc, 00236e98**: the class of
+    `cache_001f2554.cpp` with 232-byte entries. A by-value class parameter with
+    a copy constructor is a pointer used without `clrldi` (00236aac, 0.05).
+  - A byte array split off + 16: put it in a nested struct whose first member
+    is `char p1[1]`. 0039a088 and its seven copies stop at 0.11 (`-O2
+    -fno-tree-dce -fno-loop-optimize -fno-tree-loop-optimize`); 003ec7ac and
+    its seven at 0.035 (`fmr f0,f31` in a cold block of its own).
+  - `tplrand.py` now also mutates lifted sources (`m_lifted`); what the pruned
+    lift leaves within 0.15 gave 7 of about 90. `port_sib.py` on the new look-alikes
+    gave 2 of 100 in half an hour: not worth repeating.
 - **Heron, the smallest functions by hand, and a flag sweep (2026-12-27):
   731 files** (`src/game/pair_*.cpp`). Batches of 60 to 100 of the smallest
   unmatched functions below 0xa1ff20 (`dis.sh`, then one `tpl.py` template
@@ -1133,7 +1168,7 @@ Add a finished session's notes at the top of "Sessions".
       member constructors: the sub-operation record of 00ab8688 (8 off),
       00acc974 (10) and 00ad0b98 (loop layout still open).
     - Also matched: 00ad4280, 00ad90a8, 00ae00d0, 00ae251c, 00ae4078.
-  - **Havok, first batch (27 December): 190 functions, 277 more by 06:00, 106 more by 08:00**, `src/game/hk3_*.cpp`,
+  - **Havok, first batch (27 December): 190 functions, 277 more by 06:00, 106 more by 08:00, 96 more by 10:00**, `src/game/hk3_*.cpp`,
     `-O3 -fno-strict-aliasing -fno-exceptions`: constructor, "finish" and
     destructor pairs from `copies.py` up to 512 bytes. Method: a shared prelude
     (hkReferencedObject, hkArray, hkBool, thread memory; `hk1.py`), one template
@@ -1283,6 +1318,48 @@ Add a finished session's notes at the top of "Sessions".
     - FIOS stopped at: 00ae1b24 6, 00ab8688 8, 00acc974 10, 00ae37a0 8, 00ad0b98
       52, 00ad45fc 61, 00ae67fc (one pair and an order); not written 00ae8258,
       00ada7a4, 00acbf3c.
+    - **Fourth round, a second look at the near misses (27 December,
+      08:00-10:00 UTC): 96 more.** 450 kept sources, three cheap passes, all in
+      `tools/research/fast/`: `ptype.py` (each pointer or reference parameter
+      as `u32` or `u64`), `ptype2.py` (the body moved into an `always_inline`
+      helper behind a wrapper with other parameter types) and `auto2.py` (a
+      short random climb per function on `bat.py`, 20 rounds of 30 variants).
+      Score a thread variable's `lwz; add r,r,r13` and `addis; addi` as
+      equal, or the linker's relaxation hides finished functions (00e52434).
+      - *Parameter types*: `mr` where ours has `clrldi rN,rM,32` is a `u32`
+        parameter cast back in the body (00f58980 00f59f68 00d8d348 00dfd61c
+        00e67470 00f008a0 00f53d30), or `u64` (00f5cc38 00f5cc88).
+      - *Dispatch table entry*: a struct with named function members, not an
+        array of them, keeps `&table[k]` in a register and calls through
+        offset 4/8/12 (00dd0ba0 00dd1c38 00dd1d48).
+      - *A condition through a method that returns `hkBool`* stops the tree
+        optimiser from merging later loads and null checks (00f3aec0).
+      - *Operand order of an `add`*: first put the base pointer in a local of
+        the element type (`E80* b = (E80*)p; b + k`, 00f55438).
+      - *`clrldi r3,r3,63` on a result* is a two-valued enum (hkResult), not
+        bool (00c93cb0). A member stored late among zeros is a float
+        (00f48cc4 00f492e8).
+      - Free-list allocation that uses its result again (00e525f0 00e52838
+        00f3ac88 00f3b118): `void* p = q->h; if (p) { q->n--; q->h = ...; }
+        else p = slow(k, s); return p;`.
+      - Transform copy: class `Tf` with `col(i)` and a `do { } while (--i >=
+        0)` loop (00db6ddc 00dd0e58); aabb growth as two helper calls, min
+        then max (00d80ef0); ring buffer `setCapacity` (00f3ac88); array
+        assignment that compares `n` with `cap & 0x3fffffff` (00f27c58).
+      - *One class per vtable store* also holds for shape constructors
+        (00ddc874) and agents with all work in the root class (00dd1090).
+      - Same-file callee without `nop`: a `static noinline` stub (00d15af8).
+      - Order from fnv_decomp: hkpWorldCinfo (00e1f200 00e1f44c).
+      - Close: 00df3ff4 35 and 00df3c54 28 (entity listeners: a second load
+        of `m_220` that only the RTL passes remove), 00fd1408 69 and 00fd11b8
+        89 (swept transform lerp, stack slot order), 00f266fc 84 (dashpot),
+        00e1fdfc 00e20258 41 (hkpWorldObject), 00d83b70 28.
+      - *Reflection files*: `tools/hkrefl.py` skipped initializers that test
+        the priority with `xoris; cmpwi -1` instead of `lis; ori; cmpw`; it
+        now reads both (7 more: 00cb768c 00d88a10 00df62f8 00f03bcc 00f45278
+        00f46698 00f6bc28). 21 others still fail; `--dry -v` says why.
+      - *A function that calls itself* (sine and cosine, 00c8c0e8 00c8c9e0):
+        write the recursion for negative arguments; GCC inlines it 8 deep.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
