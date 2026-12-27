@@ -72,3 +72,11 @@ Second look at near misses (Havok, `$S/keep/hj_ADDR.cpp`):
   (byte and mnemonic distance); `un.py LO HI MIN MAX` lists what is unmatched.
 - `mlv.py` varies the class levels of several classes at once; `seq.py`
   applies chains of `permute.py` forms to one kept source.
+
+`rt2.py FILES` toggles the declared return types of the callees, `rt3.py` the
+way a global is declared (`extern` or defined with a value), `rt4.py` the
+parameter types too, `ss.py` moves statements inside straight runs, `mt.py`
+changes member types and shares equal returns. All take
+candidate files that end in `// as SYMBOL ADDRESS`, score them with `bat.py`
+and write to `$S/rtok/` (`S`: a scratch directory that also holds
+`m_land14.txt`, a list of matched addresses to skip).
