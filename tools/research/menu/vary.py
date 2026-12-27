@@ -244,6 +244,16 @@ def forms(s):
         add('cs%d'%m.start(),s[:m.start()]+m[2]+' == '+m[1]+s[m.end():]); add('ct%d'%m.start(),s[:m.start()]+'(int)'+m[1]+' == '+m[2]+s[m.end():]); add('cu%d'%m.start(),s[:m.start()]+m[2]+' == (int)'+m[1]+s[m.end():])
     t=re.sub(r's16\((v\d+) << (\d+)\)',lambda m:'s16((int)%s * %d)'%(m[1],1<<int(m[2])),s)
     if t!=s: add('ishl',t)
+    try:
+        import pad,adall,absx
+        for n_,t_ in pad.forms(s):
+            if '+b' not in n_ or n_=='bm+b': add('P'+n_,t_)
+        a_=re.search(r'// for: (\w+)',s)[1]
+        if 'ad(u32 i' not in s:
+            for n_,t_ in adall.forms(s,a_): add(n_,t_)
+        t_=absx.oneexit(absx.absx(s))
+        if t_!=s: add('exit1',t_)
+    except Exception as e_: pass
     # one shared unsigned copy of a loop index; 16-bit fields read through a struct
     for m in list(re.finditer(r'for \((?:\w+ )?(\w+) = [^;()]*(?:\(\d+\))?; \1 [<!]=? [^;]*; \1\+\+\) \{ ',s))[:8]:
         d=1; z=m.end()

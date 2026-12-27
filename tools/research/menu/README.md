@@ -23,3 +23,10 @@ What the converter does, in order of what it brought:
 - `walk.py`: a table search ending at -1 (`for (T* p = tab; p->a != -1; p++, i++) { int k = p->a; if (k == (short)x
   && p->b == (short)y) ...`), 14 functions.
 - `(short)f` for a float, one-bit fields, `abs(a ^ b) - 1 >> 31` as `==`.
+- `absx.py`: `(((abs(x ^ K) - 1) >> 30) & 2) + 1` is `x != K ? 1 : 3`; the same `return E;` written several times is
+  one exit. Flag bytes only set or compared with 0 and 1 are tried as `bool`.
+- `rob.py`: when a draft doesn't compile, address arithmetic in `u32`.
+
+Single steps to run on their own (`OUTDIR FILE...`): `pad.py` (struct padding type, `bool` members, return type),
+`adall.py` (index sums through an inline helper), `addfix.py` (operand order of index sums). `minz.py SOLVED BASE`
+takes the random search's needless changes out of a solved template.

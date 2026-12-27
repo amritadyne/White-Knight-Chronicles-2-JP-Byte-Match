@@ -112,8 +112,22 @@ def trunc(t,a):
 def post(s):
     F=set(re.findall(r'\bfloat (f_\w+);',s))-set(re.findall(r'\b(?:u32|u16|int|u8|char\*|void\*) (f_\w+);',s))
     s=re.sub(r'\bs16\(((?:[\w>.-]+)(?:->|\.)(f_\w+))\)',lambda m:'(short)(%s)'%m[1] if m[2] in F else m[0],s)
+    s=re.sub(r'\b(?:void|int) (fn_00bc2f30|fn_00bc2ee0|fn_00bc2f10)\(',r'void* \1(',s)
     s=re.sub(r'\bs16\((v\d+) << (\d+)\)',lambda m:'s16((int)%s * %d)'%(m[1],1<<int(m[2])),s)
     s=re.sub(r'\bFIELD\(([\w*]+), \(char\*\)((?:\(char\*\))?\w+) \+ (-?\d+), (\d+)\)',lambda m:'FIELD(%s, %s, %d)'%(m[1],m[2],int(m[3])+int(m[4])),s)
+    t=re.sub(r'\bs16\(FIELD\(u16, (t\d+), 2\)\)',r'((FF2*)\1)->f2',s)
+    if t!=s:
+        h=re.search(r'(?m)^[\w\* ]+fn_@A\(',t)
+        if h: s=t[:h.start()]+'struct FF2 { u16 z; short f2; };\n'+t[h.start():]
+    try:
+        import absx; s=absx.absx(s)
+    except Exception: pass
+    n=0; i=s.find('fn_@A(')
+    for f in set(re.findall(r'\bu8 (a\d+);',s[:i])):
+        b=s[i:]
+        if re.sub(r'->%s\b(?: (?:==|!=) 0\b| = \((?:u8|bool)\)\([01]\)| = [01];|(?= *(?:&&|\|\||\))))'%f,'',b).count('->%s '%f)==0 and not re.search(r'&\w+->%s\b'%f,b): s=re.sub(r'\bu8 %s;'%f,'FLT %s;'%f,s,count=1); n+=1; i=s.find('fn_@A(')
+    if n:
+        h=s.index('struct '); h=s.rfind('\n',0,h)+1; s=s[:h]+'@{typedef u8 FLT;@|typedef bool FLT;@}\n'+s[h:]
     try:
         import walk; t,n=walk.walk(s); s=t if n>0 else s
     except Exception: pass
