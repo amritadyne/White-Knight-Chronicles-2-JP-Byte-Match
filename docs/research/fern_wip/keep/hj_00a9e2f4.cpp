@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct Gl { u32 z[10]; int m_40; }; extern Gl g_01538b14_;
+extern "C" { void fn_00a92520(); void fn_00a91634(); int fn_00a9c218(int*, int); int fn_00a9c294(int*, int, int); int fn_00a9c3ac(int); void fn_00a9e26c(int*, int, int, float); void fn_00aa28c4(int*, int, int); void fn_00aa2f84(int*, int, int, float); }
+void f(float x, float y) { fn_00a92520(); int* b = (int*)__builtin_alloca(g_01538b14_.m_40 * 4); int n = fn_00a9c218(b, 0); fn_00a91634(); int v; if (x >= 1.0f) v = 4096; else if (x < -1.0f) v = -4096; else v = (int)(x * 4096.0f); fn_00a9e26c(b, n, v, y); }
+// as ._Z1fff 00a9e2f4

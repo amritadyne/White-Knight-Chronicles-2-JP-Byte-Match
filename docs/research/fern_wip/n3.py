@@ -1,21 +1,15 @@
-from hj import *
-vt=['struct V3 { V4 q; const float& operator()(int i) const { return ((const float*)&q)[i]; } };','struct V3 { V4 q; float operator()(int i) const { return ((const float*)&q)[i]; } };','struct V3 { V4 q; const float& operator()(int i) const { return reinterpret_cast<const float*>(this)[i]; } };','struct V3 { union { V4 q; float f[4]; }; float operator()(int i) const { return f[i]; } };']
-op=['struct Op { u8 type; void* ent; float v[3]; };','struct Op { u8 type; struct RB* ent; struct { float x[3]; void set(const V3& a) { x[0] = a(0); x[1] = a(1); x[2] = a(2); } } v; };','struct Op { u8 type; struct RB* ent; V3 v; };','struct OpB { u8 type; }; struct Op : OpB { struct RB* ent; float v[3]; Op() { type = 27; } };','struct Op { u8 type; struct RB* ent; float v[3]; float w; int pad[16]; };']
-sv=['o.v[0] = v(0); o.v[1] = v(1); o.v[2] = v(2);','for (int i = 0; i < 3; i++) o.v[i] = v(i);','(struct F3&)o.v = (const struct F3&)v;','const float* p = &v(0); o.v[0] = p[0]; o.v[1] = p[1]; o.v[2] = p[2];','o.v.set(v);','__builtin_memcpy(o.v, &v, 12);']
-wt=['W* w;','W* w; W* getWorld() const { return w; }']
-L=[]
-for a in vt:
-  for b in op:
-    for c in sv:
-      for body in ('if (w && w->crit) { Op o; o.type = 27; o.ent = this; %s w->queue(o); } else { act(); mo()->v16(v); }','if (w && w->crit) { Op o; o.type = 27; o.ent = this; %s w->queue(o); return; } act(); m.v16(v);'):
-        for sf in (0,1):
-          L.append(HK+a+'\nstruct F3 { float a, b, c; };'+b+'''
-struct W { u32 z[36]; int crit; void queue(const Op& o) __asm__("fn_00e05dc8"); };
-struct Mo : hkReferencedObject { '''+' '.join('virtual void v%d(const V3&);'%i for i in range(17))+''' };
-struct WO : hkReferencedObject { W* w; };
-struct RB : '''+('WO { ' if sf else 'hkReferencedObject { W* w; ')+'''u32 z[53]; Mo m; void act() __asm__("fn_00df2d68"); Mo* mo() { return &m; } void g(const V3& v); };
-void RB::g(const V3& v) { '''+body%c+' }\n// as ._ZN2RB1gERK2V3 0')
-r,D=bat.score('00df6978',L,fl=FL); import collections; print(sorted(collections.Counter(r).items()))
-sn=set()
-for i in sorted(range(len(r)),key=lambda i:r[i]):
-    if r[i] not in sn and len(sn)<3 and r[i]<900: sn.add(r[i]); print(r[i],L[i][-420:]); bat.show('00df6978',D[i],700)
+from nb import *
+import itertools
+exec(re.search(r"(?m)^Z=.*\ndef z.*",open(S+'/n1.py').read())[0])
+B=[('_Z10f$P11Pl$j','_Z10f$P11Hd$j'),('struct Pl$','struct Pl$; struct Hd$ { Pl$* q; };\nstruct Pl$')]
+b='Pl$* p, u32 h) { T$* t = &p->at(p->fi(h));'
+N('00b2b1b0','00b2aec8',[B+[(b,x)] for x in ['Hd$* z, u32 h) { T$* t = &z->q->at(z->q->fi(h));','Hd$* z, u32 h) { u32 k = z->q->fi(h); T$* t = &z->q->at(k);','Hd$* z, u32 h) { Pl$& p = *z->q; T$* t = &p.at(p.fi(h));','Hd$* z, u32 h) { Pl$* p = z->q; u32 k = p->fi(h); T$* t = &p->at(k);','Hd$* z, u32 h) { Pl$*& p = z->q; T$* t = &p->at(p->fi(h));','Hd$* const z, const u32 h) { Pl$* const p = z->q; T$* t = &p->at(p->fi(h));']]+
+ [B[:1]+[('struct Pl$','struct Pl$; struct Hd$ { Pl$* q; T$* gt(u32 h); };\nstruct Pl$'),('void f$(','T$* Hd$::gt(u32 h) { return &q->at(q->fi(h)); }\nvoid f$('),(b,'Hd$* z, u32 h) { T$* t = z->gt(h);')]],show=1500)
+E=[]
+for A in ['Aq','Ap','Au','Ar']:
+  for o in ['f24 = 0; f34 = 0;','f34 = 0; f24 = 0;']:
+    E.append([(Z,'struct Cv$ : B0$ { int f24; %s$<int> a; int f34; Cv$(); virtual ~Cv$(); };\nCv$::Cv$() { %s }'%(A,o))])
+  E.append([(Z,'struct Cv$ : B0$ { int f24; %s$<int> a; int f34; Cv$(); virtual ~Cv$(); };\nCv$::Cv$() : f24(0), f34(0) {}'%A)])
+  E.append([(Z,'struct Cv$ : B0$ { int f24; %s$<int> a; int f34; Cv$(); virtual ~Cv$(); };\nCv$::Cv$() : f24(0) { f34 = 0; }'%A)])
+N('00b23cfc','00b23bcc',E,show=1500)
+N('00b5159c','00b55028',[[(x,y)] for x,y in itertools.chain([('Pn$(u32 m) : p(0), n(0) { rs(m); }',q) for q in ['Pn$(u32 m) : n(0), p(0) { rs(m); }','Pn$(u32 m) : p(0), n(0) { al(m); }','Pn$(u32 m) : p(0), n(0) { if (m) al(m); }','Pn$(u32 m) : p(0), n(0) { if (m) { T$* q = (T$*)fn_00b2e4dc(m * sizeof(T$), 16); n = m; p = q; } }','Pn$(u32 m) : n(0), p(0) { if (m) { T$* q = (T$*)fn_00b2e4dc(m * sizeof(T$), 16); n = m; p = q; } }','Pn$(u32 m) { p = 0; n = 0; if (m) { T$* q = (T$*)fn_00b2e4dc(m * sizeof(T$), 16); n = m; p = q; } }','Pn$(u32 m) : p(0), n(0) { if (m) { n = m; p = (T$*)fn_00b2e4dc(m * sizeof(T$), 16); } }','Pn$(u32 m) : p(0), n(0) { if (m == n) return; p = 0; if (m) p = (T$*)fn_00b2e4dc(m * sizeof(T$), 16); n = m; }']],[('Pn$(u32 m) : p(0), n(0) { rs(m); }','Pn$(u32 m) : p(0), n(0) { rs(m); } ')])],show=1500)

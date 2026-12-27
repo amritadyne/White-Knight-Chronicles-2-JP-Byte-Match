@@ -1,0 +1,1 @@
+cp $S/u2/$1.cpp build/try/uc.cpp; python3 tools/try.py build/try/uc.cpp -d $2 | grep -v "^ \|e8410028\|^~.*REL24\|TOC16" | cut -c1-140 > $S/u2/$1.out; rm build/try/uc.cpp; grep "%" $S/u2/$1.out | tr '\n' ';'; [ -n "$3" ] && head -${3} $S/u2/$1.out || true

@@ -1,26 +1,8 @@
-from hj import *
-from hk1 import *
-T=float(sys.argv[1]); W=sys.argv[2:]
-if 'a' in W:
-    for a,vi,ty,m in (('00df6978',18,27,''),('00df6b2c',20,29,''),('00df7554',15,25,'')):
-        r=go(a,'._ZN2RB1gERK2V3',"""struct V3 { float x, y, z, w; float operator()(int i) const { return (&x)[i]; } };
-struct V3f { float a, b, c; }; struct P3 { float x, y, z; @{pc} };
-struct Op { u8 type; @{oc} };
-struct W { u32 z[36]; int crit; void queue(const Op& o) __asm__("fn_00e05dc8"); bool lk() const { return crit != 0; } };
-struct Mo : hkReferencedObject { """+' '.join('virtual void v%d(const V3&);'%i for i in range(vi-1))+""" };
-struct RB; @{EX}
-struct RB : hkReferencedObject { W* w; u32 z[53]; Mo m; void act() __asm__("fn_00df2d68"); Mo* mo() { return &m; } @{gw} void g(const V3& v); };
-static inline void e1(RB* t, const V3& v) { t->act(); t->mo()->v@{vn}(v); }
-static inline void q1(RB* t, const V3& v) { @{A1} }
-struct Lz { W* w; }; static inline bool lk(RB* t) { return t->w && t->w->crit; }
-void RB::g(const V3& v) { @{B} }""",
-        dict(vn=[str(vi-2)],A1=['OpX o; o.type = @{t}; o.ent = t; @{SV} t->w->queue(o);','OpX o; @{SV} o.type = @{t}; o.ent = t; t->w->queue(o);'],gw=['W* gw() const { return w; }','W*& gw() { return w; }','W* gw() { return w; }'],pc=['','P3(const V3& a) { x = a.x; y = a.y; z = a.z; }','P3(const V3& a) : x(a.x), y(a.y), z(a.z) {}','P3(const V3& a) { x = a(0); y = a(1); z = a(2); }','P3(const V3& a) { float* q = &x; for (int i = 0; i < 3; i++) q[i] = a(i); }'],
-         EX=['struct OpX : Op { void* ent; float v[3]; };','struct OpX : Op { void* ent; float v[3]; float w; OpX() {} };','struct OpX : Op { void* ent; P3 v; OpX() {} };','union OpX { struct { u8 type; void* ent; float v[3]; }; };','struct OpX : Op { void* ent; P3 v; OpX(void* e, const V3& a) : ent(e), v(a) { type = @{t}; } };','struct OpX : Op { void* ent; P3 v; OpX(void* e, const V3& a) : Op(@{t}), ent(e), v(a) {} };','struct OpX : Op { RB* ent; float v[3]; OpX(RB* e, const V3& a) : Op(@{t}) { ent = e; v[0] = a.x; v[1] = a.y; v[2] = a.z; } };','struct OpX : Op { RB* ent; P3 v; OpX(RB* e, const V3& a) : v(a) { type = @{t}; ent = e; } };'],oc=['','Op() {}','Op(u8 t) : type(t) {}','u32 pad_; '][:3],C=['lk(this)','w && w->crit','w != 0 && w->crit != 0','w && w->lk()','gw() && gw()->lk()','gw() && gw()->crit'],
-         SV=['o.v[0] = v.x; o.v[1] = v.y; o.v[2] = v.z;','o.v[0] = v(0); o.v[1] = v(1); o.v[2] = v(2);','for (int i = 0; i < 3; i++) o.v[i] = v(i);','(V3f&)o.v = (const V3f&)v;','const float* p = &v.x; float* q = &o.v[0]; q[0] = p[0]; q[1] = p[1]; q[2] = p[2];'],A=['q1(this, v);','q1(this, v);','OpX o; o.type = @{t}; o.ent = this; @{SV} w->queue(o);','OpX o; o.type = @{t}; o.ent = this; @{SV} gw()->queue(o);','OpX o; @{SV} o.type = @{t}; o.ent = this; w->queue(o);','OpX o(this, v); w->queue(o);','OpX o(this, v); gw()->queue(o);','w->queue(OpX(this, v));','gw()->queue(OpX(this, v));','W* q = w; q->queue(OpX(this, v));'],E=['e1(this, v);','e1(this, v);','act(); mo()->v%d(v);'%(vi-2),'act(); m.v%d(v);'%(vi-2),'act(); Mo* q = mo(); q->v%d(v);'%(vi-2)],t=[str(ty)],B=['OpX o; if (@{C}) { o.type = @{t}; o.ent = this; @{SV} w->queue(o); return; } @{E}','if (!(@{C})) { @{E} } else { @{A} }','if (@{C}) { @{A} return; } @{E}','if (@{C}) { @{A} } else { @{E} }','if (unlikely(@{C})) { @{A} return; } @{E}']),T)
-        if r: break
-if 'b' in W:
-    go('00dfa088','._ZN2CIC1Ev','''struct hkVector4 { V4 q; @{ze} @{z2} float& operator()(int i) { return ((float*)&q)[i]; } @{as} };
-extern const V4 kId; struct M3 { hkVector4 c0, c1, c2; float& operator()(int r, int c) { return (&c0)[c](r); } hkVector4& col(int i) { return (&c0)[i]; } void setId() { @{ID} } };
-struct CI { u32 a0; void* a4; void* a8; s8 a12; u16 a14; hkVector4 pos, rot, lv, av; M3 in; hkVector4 com; float mass, ld, ad, a156, fr, re, mlv, mav, pen; @{bt} a180, a181; s8 a182, a183; @{bz} a184, a185, a186; CI(); };
-CI::CI() { @{P} }''',dict(bt=['s8','u8','hkBool'],bz=['hkBool','s8','u8','bool'],ze=['void zero() { const V4 z = {0,0,0,0}; q = z; }','void zero() { q = (V4){0,0,0,0}; }'],z2=['','void zero2() { V4 z = {0,0,0,0}; q = z; }'],as_=[''],**{'as':['']},ID=['c0.zero(); c1.zero(); c2.zero(); c0(0) = 1.0f; c1(1) = 1.0f; c2(2) = 1.0f;','hkVector4& a = col(0); hkVector4& b = col(1); hkVector4& c = col(2); a.zero(); b.zero(); c.zero(); a(0) = 1.0f; b(1) = 1.0f; c(2) = 1.0f;','c0.zero(); c0(0) = 1.0f; c1.zero(); c1(1) = 1.0f; c2.zero(); c2(2) = 1.0f;','col(0).zero(); col(1).zero(); col(2).zero(); (*this)(0, 0) = 1.0f; (*this)(1, 1) = 1.0f; (*this)(2, 2) = 1.0f;','col(0).zero(); col(1).zero(); col(2).zero(); c0(0) = 1.0f; c1(1) = 1.0f; c2(2) = 1.0f;','hkVector4* a = &c0; a[0].zero(); a[1].zero(); a[2].zero(); a[0](0) = 1.0f; a[1](1) = 1.0f; a[2](2) = 1.0f;','for (int i = 0; i < 3; i++) col(i).zero(); for (int i = 0; i < 3; i++) (*this)(i, i) = 1.0f;','c0.zero(); c1.zero(); c2.zero(); (*this)(0, 0) = 1.0f; (*this)(1, 1) = 1.0f; (*this)(2, 2) = 1.0f;'],
-     P=Perm(['pos.zero();','rot.q = kId;','lv.zero();','av.zero();','in.setId();','a12 = 1;','mass = 1.0f;','com.zero();','ld = 0;','ad = 0.05f;','a156 = 1.0f;','fr = 0.5f;','re = 0.4f;','mlv = 200.0f;','mav = 200.0f;','pen = -1.0f;','a180 = 1;','a181 = 1;','a14 = 0xffff;','a182 = 2;','a183 = -1;','a0 = 0;','a4 = 0;','a8 = 0;','a184 = false;','a185 = false;','a186 = false;'])),T,[('._ZN2CIC2Ev','00dfa174')])
+from nb import *
+N('00b1793c','00b17b78',[[('case 31:','case 51:'),('char x[16]','char x[28]')]])
+N('00b5159c','00b55028',[[],[('Pn$<S8$> a; T$(Rx$* p','Px$<S8$> a; T$(Rx$* p')]])
+N('00b2b1b0','00b2aec8',[[('void f(Pl$* p, u32 h) {','struct Hd$ { Pl$* q; }; void f(Hd$* z, u32 h) { Pl$* p = z->q;'),('_Z10f$P11Pl$j','_Z10f$P11Hd$j')]])
+Z='struct Cv$ : B0$ { int f24, f28, f2c; Cv$(); virtual ~Cv$(); };\nCv$::Cv$() { f2c = 0; f28 = 0; f24 = 0; }'
+def z(n,o,t='int'): return [(Z,'struct Cv$ : B0$ { %s %s; Cv$(); virtual ~Cv$(); };\nCv$::Cv$() { %s }'%(t,', '.join('g%d'%i for i in range(n)),' '.join('g%d = 0;'%i for i in o)))]
+import itertools
+for a in ['00b23cfc','00b23a90']: N(a,'00b23bcc',[z(5,o) for o in [(0,1,2,3,4),(4,3,2,1,0)]])

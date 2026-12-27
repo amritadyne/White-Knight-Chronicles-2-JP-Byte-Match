@@ -1,15 +1,7 @@
-import re
-from hj import *
-src=open(S+'/keep/hj_00d91960.cpp').read()
-import ast
-t=open(S+'/n6.py').read(); LL=ast.literal_eval(re.search(r'^LL=(\[.*?\])$',t,re.S|re.M)[1])
-k=src.index('static float cal()'); 
-R=[]
-for l in LL:
-    m=re.search(r'static void ini\(\).*?virtual void s3',src,re.S)
-    if not m: print('no'); break
-    a='static void ini() { if (g_x < 0.0f) { '+l+' } }'
-    b='static void ini() { if (g_x < 0.0f) g_x = cal(); } static float cal() { '+l.replace('g_x = 0; return;','return 0;').replace('g_x = 1.0f - x; return;','return 1.0f - x;').replace('g_x = ','return ')+' }'
-    for x in (a,b): R.append(src[:m.start()]+x+' Cy(hkFinishLoadedObjectFlag f); virtual void s3'+src[m.end():])
-r,D=bat.score('00d91960',R,fl=FL); print(r)
-i=min((i for i in range(len(r)) if i//2 in (0,1,2)),key=lambda i:r[i]); print(i,R[i][-900:]); bat.show('00d91960',D[i],1500)
+from nb import *
+E=[]
+A='static inline void sw$(Q$* q, void* p)'; s=src('00b590c4')[1]; print(A in s.replace('00b590c4','00b585a0'))
+for ty in ['u8','int','u32']:
+  for sm in ['k','(u8)k']:
+    x=[('void fn_00b78d88(void*, Sm$*)','void fn_00b78ec0_(void*, u8, Sm$*) __asm__("fn_XX")')]
+    E.append((ty,sm))

@@ -1,0 +1,14 @@
+import os,bat,itertools,re
+exec(open(os.environ['S']+'/u2/b1.py').read().split("W='if (n &&")[0])
+DB=D
+def st(sig,name,args): return 'static %s __attribute__((noinline)) %s(%s) { %s }\n'%(sig,name,args,'__asm__ volatile ("" : : : "memory");' if sig=='void' else sig+' r; __asm__ volatile ("" : "=r"(r) : : "memory"); return r;')
+D+='#define MN(a,b) ((a)<(b)?(a):(b))\n#define MX(a,b) ((a)>(b)?(a):(b))\nextern "C" void* fn_00bc8580(void*, const void*, u32);\n'
+D+=st('int','stub_00a79d60','int')+st('char*','stub_00a79da0','int, int')+st('int','stub_00a79b54','int, int')+st('char*','stub_00a79e60','int')+st('int','stub_00a79bdc','int')+st('char*','stub_00a79ea0','int')+st('int','stub_00a79cf8','int')+st('int','stub_00a7a2f0','int, int')+st('int','stub_00a7a434','int, int')
+D='struct Bu { u16 m_0; u8 m_2, m_3; short m_4, m_6; u32 m_8; u32 m_12; u32 m_16; int m_20; };\n'+st('Bu*','stub_00a7b1f4','Bu*')
+G('00a7b280','struct Bu { u16 m_0; u8 m_2, m_3; short m_4, m_6; u32 m_8; u32 m_12; u32 m_16; int m_20; };\n','Bu* f(Bu* p)','_Z1fP2Bu',['if (p->m_0 == 768) return p; for (Bu* q = (Bu*)p->m_16; q; q = q->m_12) { Bu* r = f(q); if (r) return r; } return 0;','if (p->m_0 == 0x300) return p; Bu* q = (Bu*)p->m_16; while (q) { Bu* r = f(q); if (r != 0) return r; q = (Bu*)q->m_12; } return 0;'])
+G('00a7b3ac',D,'Bu* f(Bu* p)','_Z1fP2Bu',['for (Bu* q = (Bu*)p->m_16; q; q = q->m_12) { if (q->m_4 <= q->m_6) continue; if (q->m_2 != 0 && q->m_4 > q->m_6 && (u16)(p->m_0 - 768) <= 1) continue; if (stub_00a7b1f4(q)) return q; if (q->m_16) { Bu* r = f(q); if (r) return r; } } return 0;','Bu* q; for (q = (Bu*)p->m_16; q; q = q->m_12) { if (q->m_4 > q->m_6) { if (q->m_2 != 0 && q->m_4 > q->m_6 && (p->m_0 == 768 || p->m_0 == 769)) continue; if (stub_00a7b1f4(q)) return q; if (q->m_16) { Bu* r = f(q); if (r) return r; } } } return 0;','Bu* q; for (q = (Bu*)p->m_16; q; q = q->m_12) { if (q->m_4 <= q->m_6) continue; if (q->m_2 && q->m_4 > q->m_6 && (p->m_0 == 768 || p->m_0 == 769)) continue; if (stub_00a7b1f4(q)) break; if (q->m_16) { Bu* r = f(q); if (r) return r; } } return q;'])
+O=[]
+for a in ['int t = c->m_20; for (Bu* q = (Bu*)c->m_12; q; q = q->m_12) { int u = q->m_20; q->m_20 = t; t = u; } ((Bu*)p->m_16)->m_20 = t;','Bu* q = c; int t = q->m_20; while (q->m_12) { q = (Bu*)q->m_12; int u = q->m_20; q->m_20 = t; t = u; } c->m_20 = t;','int t = c->m_20; for (Bu* q = c; q->m_12; q = q->m_12) { int u = ((Bu*)q->m_12)->m_20; ((Bu*)q->m_12)->m_20 = t; t = u; } c->m_20 = t;']:
+    O.append('if (p->m_0 == 768) { Bu* c = (Bu*)p->m_16; if (c) { '+a+' } } for (Bu* q = (Bu*)p->m_16; q; q = q->m_12) f(q);')
+    O.append('if (p->m_0 == 768) { if (p->m_16) { Bu* c = (Bu*)p->m_16; '+a+' } } Bu* k = (Bu*)p->m_16; while (k) { f(k); k = (Bu*)k->m_12; }')
+G('00a7b49c',D,'void f(Bu* p)','_Z1fP2Bu',O)

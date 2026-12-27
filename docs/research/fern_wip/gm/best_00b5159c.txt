@@ -1,0 +1,16 @@
+extern "C" void stub_any();
+#include "wkc2.h"
+extern "C" { void fn_00b2decc(void*); void fn_00b2df78(void*); void fn_00b2e380(void*, u32); void fn_00b2f4a0(void*); void fn_00b2e6fc(void*); void* fn_00b2e4dc(u32, u32); void* fn_00b2e000(u32); void fn_00b2dfdc(void*, u32); }
+struct stub_C_00b5159c { stub_C_00b5159c(); virtual ~stub_C_00b5159c(); };
+struct Rx_00b5159c { int z[4]; int a, b; };
+struct Op_00b5159c { Rx_00b5159c* p; Op_00b5159c(Rx_00b5159c* q) : p(q) { if (p) fn_00b2df78(p); } Op_00b5159c(const Op_00b5159c& o) : p(o.p) { if (p) fn_00b2df78(p); } ~Op_00b5159c() { if (p) { fn_00b2decc(p); p = 0; } } };
+struct Of_00b5159c { void* p; int n; Of_00b5159c(const Of_00b5159c& o) : p(o.p) { if (p) fn_00b2e6fc(p); n = o.n; } ~Of_00b5159c() { if (p) { fn_00b2f4a0(p); p = 0; } } };
+template <class T_00b5159c> struct Ar_00b5159c { u32 cap; u32 n; T_00b5159c** d; Ar_00b5159c() : cap(0), n(0), d(0) {} ~Ar_00b5159c() { if (d) { for (u32 i = 0; i < n; i++) { T_00b5159c*& e = d[i]; if (e) { fn_00b2decc(e); e = 0; } } fn_00b2e380(d, cap * 4); d = 0; cap = 0; n = 0; } } };
+template <int K> struct Kt_00b5159c { char c[K]; };
+template <class T_00b5159c> struct Pn_00b5159c { T_00b5159c* p; u32 n; void rs(u32 m) { if (m == n) return; if (p) fn_00b2e380(p, n * sizeof(T_00b5159c)); p = 0; if (m) p = (T_00b5159c*)fn_00b2e4dc(m * sizeof(T_00b5159c), 16); n = m; } void cp(const T_00b5159c* s) { for (u32 i = 0; i < n; i++) p[i] = s[i]; } void al(u32 m) { p = (T_00b5159c*)fn_00b2e4dc(m * sizeof(T_00b5159c), 16); n = m; } Pn_00b5159c() : p(0), n(0) {} Pn_00b5159c(u32 m) : n(0), p(0) { rs(m); } Pn_00b5159c(int, u32 m) : p(0), n(0) { if (m) { p = (T_00b5159c*)fn_00b2e4dc(m * sizeof(T_00b5159c), 16); n = m; } } ~Pn_00b5159c() { if (p) fn_00b2e380(p, n * sizeof(T_00b5159c)); p = 0; n = 0; } T_00b5159c& operator[](int i) { return p[i]; } };
+struct S8_00b5159c { u16 a, b, c, d; };
+struct L0_00b5159c : stub_C_00b5159c { virtual ~L0_00b5159c() {} };
+struct L1_00b5159c : L0_00b5159c { int z; int w; Op_00b5159c h; L1_00b5159c(Rx_00b5159c* p, int v) : w(v), h(p) {} virtual ~L1_00b5159c() {} };
+struct T_00b5159c : L1_00b5159c { Pn_00b5159c<S8_00b5159c> a; T_00b5159c(Rx_00b5159c* p, int, int v, const S8_00b5159c* s, int n); virtual ~T_00b5159c(); };
+T_00b5159c::T_00b5159c(Rx_00b5159c* p, int, int v, const S8_00b5159c* s, int n) : L1_00b5159c(p, v) , a(n) { for (u32 i = 0; i < (u32)n; i++) a[i] = s[i]; }
+// as ._ZN10T_00b5159cC1EP11Rx_00b5159ciiPK11S8_00b5159ci 00b5159c

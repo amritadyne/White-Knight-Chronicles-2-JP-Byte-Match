@@ -1,0 +1,5 @@
+#include "wkc2.h"
+typedef void (*Cb)(void*, int, int); struct Sl { void* m_0; u32 a; int m_8; u32 b[11]; Cb m_56; u32 c; } __attribute__((aligned(8))); struct El { u32 m_0; void* m_4; void* m_8; char z[48]; u8 m_60, m_61; char y[10]; }; struct Gt { u32 a; El* m_4; int m_8, m_12; }; extern Gt g_0153d1c0_;
+extern "C" { void fn_00aae83c(void*); int fn_00aaf2ac(void*, int); Sl* fn_00aaf228(void*, int, int); void fn_00aae880(void*); void* fn_00bc80a0(void*, int, u32); }
+void f(void* id) { Gt* g = &g_0153d1c0_; Cb* a = (Cb*)__builtin_alloca(sizeof(int) * (g->m_8 * 2 * g->m_12)); int* b = (int*)__builtin_alloca(sizeof(int) * (g->m_8 * 2 * g->m_12)); int c = 0; for (int i = 0; i < g->m_8; i++) { El* e = &g->m_4[i]; fn_00aae83c(e->m_4); if (e->m_8 == id) { e->m_61 = 1; e->m_60 = 0; } for (int j = 0; j < 2; j++) { int n = fn_00aaf2ac(e->m_4, j); for (int k = 0; k < n; k++) { Sl* q = fn_00aaf228(e->m_4, j, k); if (q->m_0 == id) { a[c] = q->m_56; b[c] = q->m_8; c++; __builtin_memset(q, 0, 64); } } } fn_00aae880(e->m_4); } for (int i = 0; i < c; i++) a[i](id, b[i], -1); }
+// as ._Z1fPv 00ab0ad0
