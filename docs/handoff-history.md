@@ -39,6 +39,12 @@ Add a finished session's notes at the top of "Sessions".
   - One-scheduled-instruction misses no flag moves: 005529cc, 00552d90, 005aaa00, 0065a010/0065a268, 0001ebdc, 001d44a4,
     00900e78, 004695c8 (`bne+` on the last of 15 calls). Written, still far: 003c7f88/003c8530/003e5c7c/003e64b8 (packet
     writers whose copy block is inline), 00280f00, 00272068, 00268cd4, 00268f10, 002698fc (`next_same` in caches), 0086dfcc.
+  - Wider look-alike list (`resemble.py` at 0.68): 39 more from about 50 written. `clrlwi r9,r3,24; extsw r3,r9` and binary
+    searches that end in `li r0,0; clrldi r3,r0,32` (00127668, 00423d08) are `-fno-tree-copyrename`; `add r9,index,base` is
+    `-fno-tree-copy-prop` (003b42ec, 003f916c). In a binary search `cmpw lo,hi` against `cmpw hi,lo` is the order in which the
+    two are declared. Net requests: the header struct filled *after* the parameter array, `b` before `a` (006b3d44, 006baaf8).
+    Open and close: 003476cc 0.03, 004481bc 0.06, 00490294 0.09, 00923edc 0.09, 0006d0bc 0.05, 005476d8 0.04, 0049923c 0.05,
+    00401684 0.07; far: 0012165c, 001217f8, 007a1fe0, 0090fb98, 0076d21c, 000cc8d0 (null test kept in cr4), 0002e280, 0052ea38.
 - **Heron, look-alikes, untried near-twins and constructors with unwinding
   (2026-12-27): since 38,177** (`src/game/pair_*.cpp`, `fn_*.cpp`). What
   decided them:

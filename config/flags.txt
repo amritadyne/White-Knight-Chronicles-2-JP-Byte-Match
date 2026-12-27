@@ -3750,3 +3750,41 @@ src/game/pair_0093878c.cpp -O2 -fexceptions
 src/game/pair_0093db20.cpp -O2 -fexceptions
 src/game/pair_00960a24.cpp -O2 -fexceptions -fforce-addr
 src/game/pair_00960c98.cpp -O2 -fexceptions -fforce-addr
+src/game/pair_0003939c.cpp -O2 -fno-tree-sink
+src/game/pair_000fb7f8.cpp -O2 -fno-tree-sink
+src/game/pair_0011de24.cpp -O2 -fno-tree-sink
+src/game/pair_00127668.cpp -O2 -fno-tree-sink -fno-tree-copyrename
+src/game/pair_0014ff28.cpp -O2 -fforce-addr -fno-gcse
+src/game/pair_00167058.cpp -O2 -fno-tree-fre
+src/game/pair_003062a8.cpp -O2 -fno-strict-aliasing
+src/game/pair_003064dc.cpp -O2 -fno-strict-aliasing
+src/game/pair_00377ed8.cpp -O2 -fno-tree-sink
+src/game/pair_003a1ae0.cpp -O2 -fno-tree-sink
+src/game/pair_003b42ec.cpp -O2 -fno-tree-sink -fno-tree-copy-prop
+src/game/pair_003d1a54.cpp -O2 -fno-tree-sink
+src/game/pair_003d1c40.cpp -O2 -fno-tree-sink
+src/game/pair_003f7fa8.cpp -O2 -fno-tree-vrp
+src/game/pair_003f916c.cpp -O2 -fno-tree-sink -fno-tree-copy-prop
+src/game/pair_00423d08.cpp -O2 -fno-tree-sink -fno-tree-copyrename
+src/game/pair_00428b30.cpp -O2 -fno-tree-sink
+src/game/pair_0042d284.cpp -O2 -fno-tree-sink -fno-tree-vrp -fno-tree-ccp
+src/game/pair_0054a2a0.cpp -O2 -fno-tree-copyrename
+src/game/pair_0054e5e0.cpp -O2 -fno-tree-sink
+src/game/pair_00559d74.cpp -O2 -fno-tree-sink
+src/game/pair_0055a564.cpp -O2 -fno-tree-sink
+src/game/pair_0055bdcc.cpp -O2 -fno-tree-sink
+src/game/pair_00577274.cpp -O2 -fno-strict-aliasing
+src/game/pair_0066cbac.cpp -O2 -fno-tree-sink
+src/game/pair_006bebc0.cpp -O2 -fno-tree-sink
+src/game/pair_006d2ff4.cpp -O2 -fno-tree-sink
+src/game/pair_006fa1b8.cpp -O2 -fno-tree-sink
+src/game/pair_007ed7c8.cpp -O2 -fno-tree-pre
+src/game/pair_0085f554.cpp -O2 -fno-tree-sink -fno-strict-aliasing
+src/game/pair_008f8964.cpp -O2 -fno-tree-sink
+src/game/pair_00910af0.cpp -O2 -fno-tree-sink
+src/game/pair_00927684.cpp -O2 -fno-tree-sink
+src/game/pair_00997168.cpp -O2 -fno-strict-aliasing -fno-schedule-insns
+src/game/pair_009b0998.cpp -O2 -fno-branch-count-reg
+src/game/pair_006b3d44.cpp -O2 -fno-tree-sink
+src/game/pair_006baaf8.cpp -O2 -fno-tree-sink
+src/game/pair_009a3690.cpp -O2 -fexceptions
