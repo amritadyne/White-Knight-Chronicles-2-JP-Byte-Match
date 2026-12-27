@@ -16,6 +16,72 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, the smallest functions by hand, and a flag sweep (2026-12-27):
+  NNN functions** (`src/game/pair_*.cpp`). Batches of 60 to 100 of the smallest
+  unmatched functions below 0xa1ff20 (`dis.sh`, then one `tpl.py` template
+  each): 45% match at the first try, 20% at the second. More than two or three
+  rounds on one function don't pay. **`tools/research/tplflags.py` then tries
+  each optimisation flag on every open template: 40 solved, most in seconds.**
+  A flag is a guess about the file: some of these may have a plain `-O2`
+  source nobody found, so try that first when a neighbour is written. Seen:
+  - an index that is multiplied again on each turn (`rlwinm r0,r9,6; addi
+    r9,1; add`): `-fno-loop-optimize`/`-fno-strength-reduce` (00127278,
+    001425dc, 0014c3e0, 00577884, 005958a8, 00953364, 004a945c);
+    a loop that ends `cmpwi r31,3; addi; bne`: `-fno-tree-loop-optimize`
+    (009693b4, 00967b54); `-fno-ivopts` (00445694, 005c9104).
+  - `-fno-tree-ter` (00011b94, 00011bc8, 001d0474, 002305dc, 0023061c,
+    00210a4c, 003f6fd4, 0062cb78, 00953544); `-fno-schedule-insns` (0007c1d4,
+    0037065c, 0059b038, 007ad494, 009a6000); `-fno-strict-aliasing` (000d8d1c,
+    00525838, 0051c2ec, 008dab14); `-fno-tree-copyrename` (0014fed4, 002389e4,
+    008c4d5c); `-fno-tree-pre` (005b38d0, 005bc588, 005c0a40);
+    `-fno-tree-dominator-opts` (00910ecc, 0091b63c, 009218f8);
+    `-fno-reorder-blocks` (00324088, 0048fa28); `-fno-gcse` (008e5e34,
+    0080ed20); `-fno-tree-sink` (002804d4); `-fno-if-conversion` (005dbc28);
+    `-fno-regmove` (005179f8).
+  Idioms:
+  - **A run of zero stores: the first `st` in the listing is the last statement
+    of the source**, the others keep their order (000fd9e8, 000faa58).
+  - **Tables behind one TOC slot** (`lwz 2428(r3)`): the file's statics share an
+    anchor. Put `static char pad_@A[2428]; extern "C" { static char*
+    __attribute__((used)) stub_anchor_@A() { return pad_@A; } }` before
+    `static T tb[16];` (0054bbd4, 000356c0, 0006f050, 005a2c78, 008bc090); for
+    constants the same with `static const` (007fb304, 003eb2a4).
+  - `cmpwi r3,k` with the first entry's return at the end: a lookup in a
+    `const E ta[]` whose first key is known (00925360, 001ce1e4, 0082724c,
+    008272b0); a key loaded from the table: a plain static one (0073099c).
+  - An offset is split into a multiple of 16 and a rest under 16 for each level
+    of nesting: use nested structs (005716d4, 0057183c, 005ebd68, 004ce5bc).
+  - `li r9,0; mr r3,r9` in a find loop: `E* r = 0; for (..) if (..) { r =
+    &s->e[i]; break; } return r;` (0045a058, 0039cd0c, 00212cb0). `clrlwi
+    r0,r11,16` in the loop: a `u16` index (009564c8 stays open).
+  - `cntlzw; rlwinm 27,5,31` for a negated test: `!id(x != 0)` with an inline
+    `id` (over 50). `rldicl r0,r0,N,63; cmpwi`: a bit-field cast to `int`, or
+    returned by an inline getter. `clrldi r3,r0,61` (62, 63): an enum of 3 (2,
+    1) bits as return type (00280da0, 00980634, 00280ad0).
+  - `cmpw` order: copy one side to a local, or swap the operands (0084c274). A
+    byte read once as `char c = *s` and compared as `c == *p` (00085f68).
+  - `if (k) f(s, 1); else f(s, 0);` gives `li r4,1 .. bne .. li r4,0` before one
+    call (004e1014, 004e750c). An out-of-line call that comes back (`bne` to
+    the end, `b`): the tested field is a `u32`, not a pointer (00154124).
+  - `srawi; xor; subf; srawi; and` on `r3 ^ k`: `if (r) r = r == k ? 0 : r`
+    (00a140c4). `r > 0 ? 0 : r` (000e8200).
+  - Switch cases with the same body written twice give `cmpwi 2; beq; cmpwi 3;
+    beq; cmpwi 1; beq` instead of a range test (00280ad0).
+  - `ori r9,r9,1; stw; lwz; ori r0,r0,8`: a `volatile` member (000f7828). `lbz`
+    from the middle of a flag word whose other bits use `ld`: a union with
+    `u8 b[8]` (0017cb48). `w &= ~0xc000ULL` (0017b90c) against a bit-field.
+  - A local float struct read from a vector parameter: `(const v4*)(u32)&v`;
+    `li r0,0; std; stw` before it: the struct is cleared through a union
+    (000c45e8). `P q; q.a = ..; fn(.., q)` for a struct by value (008029d4).
+  - Struct-returning functions (`bl memcpy`, `mr r3,r28`): `E f(S* s, s16 i) {
+    return fn(s->p)->e[i]; }` (00710044, 00723f00, 00728cb8).
+  - Closest left: 005782a4, 002218a8, 00083080, 00131838 0.04 with a flag;
+    00a1389c, 00891118, 008c250c/008e03dc (order of two stores); 00143e58,
+    004d5548, 0055e700, 00491b50 (scheduling); 0097186c family 0.12;
+    004673ac/004682e4 (a tail call where the original has `bl`); 0057ca60,
+    005b4b50, 005bd00c (one template: a list in a pool); 001bc92c/001bfad4;
+    00099830/00099ac8/0009b1fc; 0018c5f4/0018c65c.
+
 - **Heron, ports of matched functions to their look-alikes (2026-12-27): 270
   functions** (`src/game/pair_*.cpp`, `sib_*.cpp`). `tools/research/resemble.py`
   lists the unmatched functions whose opcodes resemble a matched one anywhere

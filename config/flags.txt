@@ -3509,3 +3509,7 @@ src/game/pair_00953544.cpp -O2 -fno-tree-ter
 src/game/pair_00967b54.cpp -O2 -fno-tree-loop-optimize
 src/game/pair_q10_005179f8.cpp -O2 -fno-regmove
 src/game/pair_q10_00517b14.cpp -O2 -fno-regmove
+src/game/pair_002804d4.cpp -O2 -fno-tree-sink
+src/game/pair_0080ed20.cpp -O2 -fno-gcse
+src/game/pair_009693b4.cpp -O2 -fno-tree-loop-optimize
+src/game/pair_009a6000.cpp -O2 -fno-schedule-insns

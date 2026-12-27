@@ -84,7 +84,7 @@ Grep the history for an address before you start on it.
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in
   `tools/vmath.py`; the lifter then uses it everywhere. Next: node matrices
   in larger functions (0018fb7c, 004d105c), a transform's inverse (00b65280).
-- Byte arrays at a large offset (deltas group 7, 48 functions, fn_00570e24): the original splits 3168 into 3152 + 16; ours gives `lbzx`. Put the array in a nested struct at another offset than a multiple of 16 (`byte_tables_wide.cpp`).
+- **Small functions by hand** pay well: batches of the smallest unmatched ones as `tpl.py` templates (45% at the first try), then `tools/research/tplflags.py` on what is left. Idioms: grep the history for "the smallest functions by hand". Next: 116 bytes and up.
 - **Large functions, written instead of lifted** (`src/game/script_*.cpp`: the
   script commands, `int f(script_value* v, int n)`, 0x4ef468-0x508658, and
   `cache_*.cpp`): 160 unmatched functions inline the same sorted-cache
