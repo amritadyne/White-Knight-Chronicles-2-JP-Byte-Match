@@ -4209,3 +4209,5 @@ src/game/pair_0074dff4.cpp -O2 -fno-tree-dce
 src/game/pair_007834e8.cpp -O2 -fno-tree-dce
 src/game/pair_008d11a8.cpp -O2 -fno-tree-sink
 src/game/pair_00748af4.cpp -O2 -fno-regmove
+src/game/pair_00888040.cpp -O2 -fno-tree-sink
+src/game/pair_00917dc4.cpp -O2 -fno-tree-ch
