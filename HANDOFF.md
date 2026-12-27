@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**37,895 of 51,929 functions match** (25.52% of the code, 1,783 units
+**38,023 of 51,929 functions match** (25.86% of the code, 1,821 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -107,9 +107,7 @@ Grep the history for an address before you start on it.
 - Timers: about 300 functions read `mftb`; most don't lift yet. Needed: the
   two-name begin, a struct-typed thread-local, a stream pointer read before
   the `if` (`include/wkc2_hktimer.h`).
-- Reflection files (`tools/hkrefl.py --dry -v`): 24 of 93 left: a constructor
-  called out of line (0xe013ac), a default value read from another global
-  (0xdec488, 0xc94920), float members (0xf25cd8).
+- Reflection files (`tools/hkrefl.py --dry -v`): 8 left, grep "round two".
 - **C++ library, 0x101c000-0x1058000** (`python3 tools/research/unm.py
   101c000 1058000` lists what is left, about 85). It is Dinkumware's source, so
   write the published shape at plain `-O2` with `include/wkc2_xstring.h`.
@@ -121,6 +119,8 @@ Grep the history for an address before you start on it.
 - **Unsolved templates are in `docs/research/hk_leads/`** (37 files; the first
   lines name the addresses, most have copies). Copy one to `build/try/hk/`
   and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
+- **Vtable pointer in the wrong register?** r0 is one class level, r9 two, r11
+  three, then r10, r8: add empty bases (`lvl.py`, grep "counts the class levels").
 - **Havok** (Fern) pays best: `copies.py` pairs and small singles with `hj.py` in
   `tools/research/fast/`; FIOS is down to hard ones. Grep "Havok, first batch".
 - **The middleware (0xa1ff20-0xa2a31c, 0xae88ac-0xb8b000, 0xc5f000-0x1016000)

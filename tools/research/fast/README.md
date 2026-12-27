@@ -61,3 +61,8 @@ Second look at near misses (Havok, `$S/keep/hj_ADDR.cpp`):
 - `ptype2.py ADDR...` the body as an inline helper behind a wrapper
 - `auto2.py ADDR...` random climb with `bat.py`; `kp.py` verifies and keeps
 - `alt2.py` `R(addr, [(old, [new, ...]), ...])` tries every combination of edits
+- `lvl.py ADDR...` inserts 1-4 empty class levels above each class of a kept
+  source. Use it when only the register of a stored vtable pointer differs.
+- `sib.py build/check.log`: which unmatched functions are already emitted by
+  one of our objects under an unmapped name (destructor and constructor copies,
+  functions with twins). Takes a minute; map the name or copy the file.
