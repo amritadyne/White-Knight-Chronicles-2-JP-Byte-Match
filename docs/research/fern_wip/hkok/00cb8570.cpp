@@ -1,4 +1,5 @@
 // flags: -O3 -fno-strict-aliasing -fno-exceptions
+// The statement order follows hkmapbase in momusdigital/fnv_decomp (CC0).
 extern "C" void stub_any();
 #include "wkc2.h"
 #include <ppu_intrinsics.h>

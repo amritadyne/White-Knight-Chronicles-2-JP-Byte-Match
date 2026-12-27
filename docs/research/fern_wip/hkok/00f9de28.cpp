@@ -34,5 +34,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-extern "C" void fn_010571c4(void* a, int n, int s); int f(hkArray<float>& a, int n) { int j = 0; for (int i = 0; i < n; i++) { if (a[i] == a[i + 1]) { a[j] = a[i]; j++; } } a.m_data[j] = a.m_data[n]; { const int s = j + 1; const int c = a.m_capacityAndFlags & 0x3fffffff; if (s > c) fn_010571c4(&a, s > c * 2 ? s : c * 2, 4); a.m_size = s; } return n - j - 1; }
+extern "C" void fn_010571c4(void* a, int n, int s); 
+int f(hkArray<float>& a, int n) { int j = 0; for (int i = 0; i < n; i++) { if (a[i] == a[i + 1]) { a[j] = a[i]; j++; } } a.m_data[j] = a.m_data[n]; { const int s = j + 1; const int c = a.m_capacityAndFlags & 0x3fffffff; if (s > c) fn_010571c4(&a, s > c * 2 ? s : c * 2, 4); a.m_size = s; } return n - j - 1; }
 // as ._Z1fR7hkArrayIfEi 00f9de28

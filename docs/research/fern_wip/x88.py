@@ -1,0 +1,5 @@
+from alt2 import R
+R('00d17860',[('return gi(k) <= m_8;',['const int i = gi(k); return i <= m_8;','return !(gi(k) > m_8);','const int i = gi(k); return !(i > m_8);','int i = gi(k); if (i > m_8) return false; return true;']),
+('void rm(u32 k, u32 v)',['int rm(u32 k, u32 v)','void rm(u32 k, int v)','void rm(u32 k, void* v)','hkBool rm(u32 k, u32 v)']),
+('m.rm((u32)k, 0);',['const u32 kk = (u32)k; m.rm(kk, 0);','m.rm((u32)r.m_8, 0);','Mp* mp = &m; mp->rm((u32)k, 0);']),('hkBool has(',['bool has(','int has('])],show=400)
+R('00caa088',[('Fl& l = m_40[r]; void* p = l.get(); if (!p) p = sl(r, c); return p;',['Fl& l = m_40[r]; Fe* p = l.m_0; if (p) { l.m_4--; l.m_0 = p->m_n; return p; } return sl(r, c);','Fl& l = m_40[r]; void* p = l.m_0; if (p) { l.m_4--; l.m_0 = ((Fe*)p)->m_n; } else p = sl(r, c); return p;','Fl& l = m_40[r]; void* p; Fe* q = l.m_0; if (q) { l.m_4--; l.m_0 = q->m_n; p = q; } else p = sl(r, c); return p;','Fl& l = m_40[r]; Fe* p = l.m_0; if (p) { l.m_4--; l.m_0 = p->m_n; } else p = (Fe*)sl(r, c); return p;'])],show=1500)

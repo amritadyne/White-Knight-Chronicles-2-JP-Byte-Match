@@ -5,10 +5,10 @@ struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
-struct hkBaseObject { hkBaseObject() { }  hkBaseObject(int) {} virtual ~hkBaseObject() ; virtual void __first_virtual(); };
+struct hkBaseObject {  virtual ~hkBaseObject() ; virtual void __first_virtual(); };
 struct hkReferencedObject : hkBaseObject {
-    s16 m_memSizeAndFlags; mutable s16 m_referenceCount;
-    hkReferencedObject() { m_referenceCount = 1; } hkReferencedObject(const hkReferencedObject&) { m_referenceCount = 1; }
+    s16 m_memSizeAndFlags; s16 m_referenceCount;
+    hkReferencedObject() : m_referenceCount(1) {} 
     hkReferencedObject(hkFinishLoadedObjectFlag) {}
     virtual ~hkReferencedObject() { m_referenceCount = 0; }
     virtual void calcContentStatistics(void* collector, const void* cls) const;
@@ -27,5 +27,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-extern "C" void fn_010572f4(void* a, int s); struct Mp { struct E { u32 k; const void* v; }; E* m_0; int m_4; int m_8; int gi() const { int i = 0; for (; i <= m_8; ++i) { if (m_0[i].k != 0xffffffff) return i; } return i; } int gn(int i) const { int j; for (j = i + 1; j <= m_8; j++) { if (m_0[j].k != 0xffffffff) break; } return j; } bool ok(int i) const { return i <= m_8; } const void* gv(int i) const { return m_0[i].v; } }; static inline void pb(hkArray<const void*>& a, const void* v) { if (a.m_size == (a.m_capacityAndFlags & 0x3fffffff)) fn_010572f4(&a, 4); a.m_data[a.m_size++] = v; } struct Vr : hkReferencedObject { Mp m_8; void gc(hkArray<const void*>& a) const; }; void Vr::gc(hkArray<const void*>& a) const { const Mp& m = m_8; for (int i = m.gi(); m.ok(i); i = m.gn(i)) pb(a, m.gv(i)); }
+typedef const void* VT; extern "C" void fn_010572f4(void* a, int s); struct Du; typedef Du* It; struct Mp { struct E { u32 k; VT v; }; E* m_0; int m_4; int m_8; It gi() const { int i; for (i = 0; i <= m_8; i++) { if (m_0[i].k != 0xffffffff) break; } return (It)(long)i; } It gn(It it) const { int i = (int)(long)it; for (i += 1; i <= m_8; i++) { if (m_0[i].k != 0xffffffff) break; } return (It)(long)i; } hkBool ok(It it) const { const int& i = (int)(long)it; return i <= m_8; } const VT& gv(It it) const { const int& i = (int)(long)it; return m_0[i].v; }  }; static inline void pb(hkArray<const void*>& a, const void* v) { if (a.m_size == (a.m_capacityAndFlags & 0x3fffffff)) fn_010572f4(&a, 4); a.m_data[a.m_size++] = v; } struct Vr : hkReferencedObject { Mp m_8; void gc(hkArray<const void*>& a) const; }; void Vr::gc(hkArray<const void*>& a) const { { int i = (int)m_8.gi(); while (m_8.ok((It)i)) { pb(a, m_8.gv((It)i)); i = (int)m_8.gn((It)i); } } }
 // as ._ZNK2Vr2gcER7hkArrayIPKvE 00fd3cf0

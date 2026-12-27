@@ -1,6 +1,6 @@
 #include <altivec.h>
 typedef vector float V4;
-struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return 0 != m_bool; } };
 struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
@@ -27,5 +27,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-extern "C" void fn_00bc8580(void* d, const void* s, u32 n); void f(char* d, const char* s, int l, const hkArray<char>& a, const hkArray<char>& b, const hkArray<int>& x) { const int al = a.m_size - 1; const int bl = b.m_size - 1; int di = 0; int si = 0; for (int i = 0; i < x.m_size; i++) { const int p = i == 0 ? x[0] : x[i] - x[i - 1] - al; const int e = p + di; fn_00bc8580(d + di, s + si, p); si += p + al; fn_00bc8580(d + e, b.m_data, bl); di = bl + e; } fn_00bc8580(d + di, s + si, l - x[x.m_size - 1] - al); }
+extern "C" void fn_00bc8580(void* d, const void* s, u32 n); void f(char* d, const char* s, int l, const hkArray<char>& a, const hkArray<char>& b, const hkArray<int>& x) { int al = a.m_size; al -= 1; int bl = b.m_size; bl -= 1; int si = 0; int di = 0; for (int i = 0; i < x.m_size; i++) { const int p = i == 0 ? x[0] : x[i] - x[i - 1] - al; int e = p; e += di; fn_00bc8580(d + di, s + si, p); si += p + al; fn_00bc8580(d + e, b.m_data, bl); di = bl + e; } fn_00bc8580(d + di, s + si, l - x[x.m_size - 1] - al); }
 // as ._Z1fPcPKciRK7hkArrayIcES5_RKS2_IiE 00c86b80

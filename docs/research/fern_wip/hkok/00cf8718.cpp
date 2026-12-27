@@ -34,5 +34,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Hd { u32 a, b; Hd(const void* r, const char* n) __asm__("fn_00cd8a30"); hkBool ok() const __asm__("fn_00cd86b4"); void* p() const __asm__("fn_00cd86d8"); const void* t() const __asm__("fn_00cd88ac"); }; extern "C" { int fn_00c94bcc(const void*); void fn_00c86d2c(void* d, const void* s, int n); } void f(const void* r, const char* a, const void* q, const char* b) { Hd x(r, a); Hd y(q, b); if (x.ok() && y.ok()) { fn_00c86d2c(y.p(), x.p(), fn_00c94bcc(y.t())); } }
+struct Hd { u32 a, b; Hd(const void* r, const char* n) __asm__("fn_00cd8a30"); hkBool ok() const __asm__("fn_00cd86b4"); void* p() const __asm__("fn_00cd86d8"); const void* t() const __asm__("fn_00cd88ac"); }; extern "C" { int fn_00c94bcc(const void*); void fn_00c86d2c(void* d, const void* s, int n); } 
+void f(const void* r, const char* a, const void* q, const char* b) { Hd x(r, a); Hd y(q, b); if (x.ok() && y.ok()) { fn_00c86d2c(y.p(), x.p(), fn_00c94bcc(y.t())); } }
 // as ._Z1fPKvPKcS0_S2_ 00cf8718

@@ -34,5 +34,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Ts { u32 z[4]; u32 y[4]; const void* m_32; u32 m_36; const void* m_40; u32 m_44; int m_48; u32 m_52;  }; extern u32 g_01557280[]; struct Ar { Ts* d; int n; int c; void rs(int k) __asm__("fn_00c86620"); }; struct Fm { u32 z[13]; Ar m_52; }; void f(Fm* m, const Ts& p) { Ar& a = m->m_52; if (a.n == (a.c & 0x3fffffff)) a.rs(sizeof(Ts)); Ts& t = a.d[a.n]; a.n++; t = p; if ((int)t.m_32 == 0) { t.m_48 = 1; t.m_40 = g_01557280; t.m_32 = g_01557280; } }
+struct Ts { u32 z[4]; u32 y[4]; const void* m_32; u32 m_36; const void* m_40; u32 m_44; int m_48; u32 m_52;  }; extern u32 g_01557280[]; struct Ar { Ts* d; int n; int c; void rs(int k) __asm__("fn_00c86620"); }; struct Fm { u32 z[13]; Ar m_52; }; 
+void f(Fm* m, const Ts& p) { Ar& a = m->m_52; if (a.n == (a.c & 0x3fffffff)) a.rs(sizeof(Ts)); Ts& t = a.d[a.n]; a.n++; t = p; if ((int)t.m_32 == 0) { t.m_48 = 1; t.m_40 = g_01557280; t.m_32 = g_01557280; } }
 // as ._Z1fP2FmRK2Ts 00d95a54

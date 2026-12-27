@@ -6,7 +6,7 @@ struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
 struct hkBaseObject {  virtual ~hkBaseObject() {} virtual void __first_virtual(); };
-struct hkReferencedObject : hkBaseObject {
+struct hkReferencedObject_L0 : hkBaseObject { virtual ~hkReferencedObject_L0() {} }; struct hkReferencedObject : hkReferencedObject_L0 {
     u16 m_memSizeAndFlags; u16 m_referenceCount;
     hkReferencedObject() { m_referenceCount = 1; } 
     hkReferencedObject(hkFinishLoadedObjectFlag) {}

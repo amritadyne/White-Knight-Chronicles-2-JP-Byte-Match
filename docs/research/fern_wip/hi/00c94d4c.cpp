@@ -1,0 +1,8 @@
+#include "wkc2.h"
+enum hkType { TYPE_VOID, TYPE_MAX = 34 }; 
+template <class T, class S> struct hkEnum { S m_storage; hkEnum() {} hkEnum(T t) : m_storage((S)t) {} };
+struct TP { hkEnum<hkType, u8> m_type; const char* m_name; s16 m_size, m_align; };
+static const TP g_tp[] = {{(hkType)0, "void", -1, -1}, {(hkType)1, "hkBool", 1, 1}, {(hkType)2, "hkChar", 1, 1}, {(hkType)3, "hkInt8", 1, 1}, {(hkType)4, "hkUint8", 1, 1}, {(hkType)5, "hkInt16", 2, 2}, {(hkType)6, "hkUint16", 2, 2}, {(hkType)7, "hkInt32", 4, 4}, {(hkType)8, "hkUint32", 4, 4}, {(hkType)9, "hkInt64", 8, 8}, {(hkType)10, "hkUint64", 8, 8}, {(hkType)11, "hkReal", 4, 4}, {(hkType)12, "hkVector4", 16, 16}, {(hkType)13, "hkQuaternion", 16, 16}, {(hkType)14, "hkMatrix3", 48, 16}, {(hkType)15, "hkRotation", 48, 16}, {(hkType)16, "hkQsTransform", 48, 16}, {(hkType)17, "hkMatrix4", 64, 16}, {(hkType)18, "hkTransform", 64, 16}, {(hkType)19, "hkZero", -1, -1}, {(hkType)20, "hkPointer", 4, 4}, {(hkType)21, "hkFunctionPointer", 4, 4}, {(hkType)22, "hkArray", 12, 4}, {(hkType)23, "hkInplaceArray", -1, -1}, {(hkType)24, "hkEnum", -1, -1}, {(hkType)25, "hkStruct", -1, -1}, {(hkType)26, "hkSimpleArray", 8, 4}, {(hkType)27, "hkHomogeneousArray", 12, 4}, {(hkType)28, "hkVariant", 8, 4}, {(hkType)29, "char*", 4, 4}, {(hkType)30, "hkUlong", 4, 4}, {(hkType)31, "hkFlags", -1, -1}, {(hkType)32, "hkHalf", 2, 2}, {(hkType)33, "hkStringPtr", 4, 4}, {(hkType)34, "hkTypeMax", -1, -1}};
+const TP* tpx() { return g_tp; }
+// as ._Z41__static_initialization_and_destruction_0ii 00c94d4c
+// flags: -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors

@@ -27,5 +27,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-extern "C" void* fn_00bcc110(const char* n, const char* m); struct S1 : hkReferencedObject { S1() {} virtual void b0(); }; struct S2 : S1 { S2() {} virtual void b1(); }; struct SR : S2 { int m_8; void* m_12; hkBool m_16; SR(const char* n); virtual void b2(); }; SR::SR(const char* n) : m_16(true) { m_8 = -1;  m_12 = fn_00bcc110(n, "rb"); m_16 = m_12 != 0; }
+extern "C" void* fn_00bcc110(const char* n, const char* m); struct S1_L0 : hkReferencedObject { virtual ~S1_L0() {} }; struct S1_L1 : S1_L0 { virtual ~S1_L1() {} }; struct S1 : S1_L1 { S1() {} virtual void b0(); }; struct S2 : S1 { S2() {} virtual void b1(); }; struct SR : S2 { int m_8; void* m_12; hkBool m_16; SR(const char* n); virtual void b2(); }; SR::SR(const char* n) : m_16(true) { m_8 = -1;  m_12 = fn_00bcc110(n, "rb"); m_16 = m_12 != 0; }
 // as ._ZN2SRC1EPKc 00ca49cc

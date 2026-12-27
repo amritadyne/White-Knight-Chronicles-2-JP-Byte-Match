@@ -1,0 +1,4 @@
+from alt2 import R
+R('00f7cc68',[('void sf(int k, T f) { rv(k); for (int i = n; i < k; i++) d[i] = f; n = k; }',['void sf(int k, T f) { const int o = n; if (k > o) { rv(k); for (int i = o; i < k; i++) d[i] = f; } n = k; }','void sf(int k, T f) { const int o = n; if (o < k) { rv(k); for (int i = o; i < k; i++) d[i] = f; } n = k; }','void sf(int k, T f) { const int o = n; if (k > o) rv(k); for (int i = o; i < k; i++) d[i] = f; n = k; }','void sf(int k, T f) { const int o = n; if (k > o) { rv(k); for (int i = 0; i < k - o; i++) d[o + i] = f; } n = k; }']),
+('o.pb((s16)i);',['const s16 t = i; o.pb(t);','o.pb(i);']),
+('for (int i = 0; i < m_16; i++) { if (!a.d[i])',['int i = 0; while (i < m_16) { const int j = i; i++; if (!a.d[j])','for (s16 i = 0; i < m_16; i++) { if (!a.d[i])','for (int i = 0; i < m_16; ++i) { const int j = i; if (!a.d[j])'])],show=1600)
