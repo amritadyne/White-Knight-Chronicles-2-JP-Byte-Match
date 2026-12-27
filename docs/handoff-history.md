@@ -96,6 +96,8 @@ Add a finished session's notes at the top of "Sessions".
     `lhz`: test them through inline getters (0072712c).
   - An offset split as `s->e + i` (`addi r0,r10,4; add r0,r0,r9`): return
     `(E*)((u32)s + 4 + i * 8)` or a local pointer to the array (0030f760).
+  - `lift.py` took a prototype with more code after it on the line for a
+    definition and dropped its own copy (0007bb20 lost in a merge): fixed.
   - A direct `b fn_...` at the end is a callee in the same file, too: `stub_`.
   - Closest left: 005782a4, 002218a8, 00083080, 00131838 0.04 with a flag;
     00a1389c, 00891118, 008c250c/008e03dc (order of two stores); 00143e58,

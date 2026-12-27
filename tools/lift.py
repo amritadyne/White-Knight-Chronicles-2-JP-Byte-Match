@@ -8022,6 +8022,15 @@ def blamed(source, errors):
     return out
 
 
+def prototype(line, at):
+    """Whether the parameter list that starts at `at` ends in `;`: a prototype with more code after it."""
+    depth = 1
+    while depth and at < len(line):
+        depth += {'(': 1, ')': -1}.get(line[at], 0)
+        at += 1
+    return depth == 0 and line[at:].lstrip().startswith((';', ','))
+
+
 def main():
     global WHY
     if '--why' in sys.argv:
@@ -8098,7 +8107,7 @@ def main():
             # a prototype (those end in ");").
             for line in src.read_text(encoding='utf-8').splitlines():
                 m = re.match(r'[^\s{};=#][^{};=]*?\bfn_([0-9a-f]{8})\(', line)    # not a call in a one-line struct or macro
-                if m and not line.rstrip().endswith(');'):
+                if m and not line.rstrip().endswith(');') and not prototype(line, m.end()):
                     elsewhere.add(int(m.group(1), 16))
     for extra in ('symbols_cls.txt', 'symbols_hk.txt'):                           # functions matched as C++ classes
         path = ROOT / 'config' / extra
