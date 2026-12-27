@@ -1,0 +1,5 @@
+#include "wkc2.h"
+extern "C" { extern int g_0141c3d0_[]; extern void* g_014324a8_[]; void fn_00ab5c10(void*, const char*, int, const char*, ...); }
+struct At { int a, b; char c[8]; }; struct Gg { int m_0; int y; u8 m_8[24]; u8 m_32[24]; s64 m_56; }; extern "C" { extern Gg g_0153d178_; int fn_0105afe8(void*, At*); void fn_00aae5d8(); }
+int f() { if (g_0153d178_.m_0) return 1; __builtin_memset(&g_0153d178_, 0, 64); g_0153d178_.m_0 = 1; { At t; t.a = 2; t.b = 32; t.c[0] = 0;  int r = fn_0105afe8(g_0153d178_.m_8, &t); if (r) { if (g_0141c3d0_[0] & 1) fn_00ab5c10(g_014324a8_[0], "d:/prj/sgx/newsgsys/source/sgsfile/fileps3.c", 79, "failed to create critical section (%X)\n", r); goto er; } } { At t; t.a = 2; t.b = 32; t.c[0] = 0;  int r = fn_0105afe8(g_0153d178_.m_32, &t); if (r) { if (g_0141c3d0_[0] & 1) fn_00ab5c10(g_014324a8_[0], "d:/prj/sgx/newsgsys/source/sgsfile/fileps3.c", 89, "failed to create suspend mutex (%X)\n", r); goto er; } } return 1; er: fn_00aae5d8(); return 0; }
+// as ._Z1fv 00aae648

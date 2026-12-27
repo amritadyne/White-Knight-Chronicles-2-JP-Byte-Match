@@ -47,6 +47,26 @@ H='''    - **Seventh round, sound and network middleware of 200-440 bytes by han
         two equal `return` blocks (00a619ec).
       - `ss.py` (new) climbs over statement moves inside straight runs; it
         solved 3 of 100 near misses, so statement order is mostly right.
+      - **SGX flag words of 48 bits** (three `u16` of the voice registers read
+        through a `u16*` cast): `z = (((p[1] << 16) | ((u64)p[2] << 32)) |
+        p[0]) | m`, then three stores of `z`, `z >> 16`, `z >> 32`
+        (00aa6dcc 00aa6e64 00aa7214 00a9db64).
+      - **`volatile` members changed by another thread** keep the store order
+        and put a load after the store before it: ring counters of the SGS
+        file slots (00ab3764), list links of the SGX threads (00a7a020 open).
+      - **A tail call or `bl` + `nop`** before the epilogue tells whether the
+        callee is local: `extern "C" fn_` for `bl`/`nop`, a static `stub_`
+        for `b` (00aa6dcc 00aa6e64 00aa65d0).
+      - **`s64` for a result only passed on** (no `extsw` between the call and
+        the use): callee, variable and callback parameter all `s64`
+        (00ab0d38 00ab4bac 00a4db34; `s64` function for 00aae458 00aaf37c).
+      - `u32 m = 1 << b; if (p[i] & m)` keeps `slw`/`and` (00a457f0);
+        `if (!cond) { log; return 0; } return x;` with the error branch first
+        (00aa97c4); a handle check written out in the function with an
+        assignment inside the condition (00ab2c48 00ab3f0c).
+      - 0xaa0000-0xab8000, near: 00aa81d8 58, 00aa9c3c 41, 00aa85ec 17,
+        00aabe78 8, 00aae648 4, 00aaecdc 24, 00ab1400 61, 00ab1768 4,
+        00ab1e44 54, 00ab2160 8, 00ab2c48 2, 00ab5204 10.
       - Near (words that differ), 0xa28000-0xa60000: 00a5e114 1,
         00a2ffc4 00a3103c 00a385dc 00a3ddc8 00a3dfa0 00a43938 00a58744
         00a5dabc 2, 00a33aa8 00a3e0ac 00a40e04 00a41c68 00a41d8c 00a463cc
