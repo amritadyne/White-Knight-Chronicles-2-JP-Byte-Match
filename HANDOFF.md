@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**38,177 of 51,929 functions match** (26.12% of the code, 1,836 units
+**38,603 of 51,929 functions match** (26.64% of the code, 1,850 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -121,8 +121,8 @@ Grep the history for an address before you start on it.
   and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
 - **Vtable pointer in the wrong register?** r0 is one class level, r9 two, r11
   three, then r10, r8: add empty bases (`lvl.py`, grep "counts the class levels").
-- **Havok** (Fern) pays best: `copies.py` pairs and small singles with `hj.py` in
-  `tools/research/fast/`; FIOS is down to hard ones. Grep "Havok, first batch".
+- **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch".
+- **SGX sound code 0xa2a31c-0xac0000 (`-O2`) by hand pays best**: `un.py`, `fixnop.py`, grep "Sixth round".
 - **The middleware (0xa1ff20-0xa2a31c, 0xae88ac-0xb8b000, 0xc5f000-0x1016000)
   is built at `-O3`** (`config/flags.txt`). Lead: 0xae88ac-0xb8b000 by hand; near
   misses are listed in the history (grep "Closest left"). Try `const T&`, field

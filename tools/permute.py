@@ -6735,11 +6735,78 @@ def ctor_floats(decls, code):
         out += ctor_tails(fd, code)[:24]
     return out
 
+
+def const_globals(decls):
+    """decls with the extern objects a function reads declared const, all of
+    them, then each alone (up to four): a load from a const object can't be
+    changed by a store, so it does not wait for the saved link register
+    (which has no alias set) and the arguments are set up in another order
+    (fn_00a6a4e0: 33 calls through the const table of the middleware)."""
+    form = re.compile(r'extern (?!const\b|"C")([\w ]+?)(\**) ?(g_\w+)((?:\[\d*\])*);')
+    at = {i: m for i, d in enumerate(decls) if (m := form.fullmatch(d.strip()))
+          and not (m.group(1) == 'char' and m.group(4) == '[]')}
+
+    def with_const(some):
+        out = list(decls)
+        for i in some:
+            t, stars, name, dims = at[i].groups()
+            out[i] = f'extern {t}{stars} const {name}{dims};' if stars else f'extern const {t} {name}{dims};'
+        return out
+    if not at:
+        return []
+    return [with_const(at)] + ([with_const([i]) for i in list(at)[:4]] if len(at) > 1 else [])
+
+
+def _split_top(s):
+    out, depth, start = [], 0, 0
+    for i, ch in enumerate(s):
+        depth += (ch in '([{') - (ch in ')]}')
+        if ch == ',' and depth == 0:
+            out.append(s[start:i].strip())
+            start = i + 1
+    return out + [s[start:].strip()]
+
+
+def shorter_calls(code):
+    """code with the last one or two arguments of every call through a
+    pointer dropped: a register that holds a copy of a parameter at the call
+    looks like one more argument (r9 in fn_00a6a4e0)."""
+    def cut(n):
+        out, pos, changed = '', 0, False
+        for m in re.finditer(r'\(\(([\w ]+\**) \(\*\)\(([^()]*)\)\)\(', code):
+            if m.start() < pos:
+                continue
+            i, depth = m.end(), 1                        # the end of the callee expression
+            while depth and i < len(code):
+                depth += (code[i] == '(') - (code[i] == ')')
+                i += 1
+            if code[i:i + 2] != ')(':
+                continue
+            j, depth = i + 2, 1
+            while depth and j < len(code):
+                depth += (code[j] == '(') - (code[j] == ')')
+                j += 1
+            types, args = _split_top(m.group(2)), _split_top(code[i + 2:j - 1])
+            if len(types) != len(args) or len(args) <= n or any(re.search(r'\bfn_|\(\*\)', a) for a in args[-n:]):
+                continue
+            out += code[pos:m.start()] + f'(({m.group(1)} (*)({", ".join(types[:-n])}))(' + code[m.end():i] + ')(' \
+                + ', '.join(args[:-n]) + ')'
+            pos, changed = j, True
+        return out + code[pos:] if changed else None
+    return [c for c in (cut(1), cut(2)) if c]
+
+
 def only_forms(decls, code, calls, address):
     """The forms named in WKC2_PERM_ONLY, as _forms makes them."""
     forms = []
     if 'hoist_args' in ONLY:
         forms += [(decls, v, calls) for v in hoist_args(code)]
+    if 'const_globals' in ONLY:
+        for cdecls in const_globals(decls):
+            for short in shorter_calls(code):
+                forms += [(cdecls, x, calls) for x in [short] + flips(short)[:4] + reorders(short)[:8]]
+            forms += [(cdecls, x, calls) for x in dict.fromkeys([code] + flips(code)[:6] + tail_flips(code)[:2] + reorders(code)[:24])]
+            forms += [(cdecls, c, k) for c, k in u32_objects_unread(code, calls)]
     if 'held_stores' in ONLY:
         for v in held_stores(code):
             forms += [(decls, x, calls) for x in [v] + store_swaps(v, 80)]
