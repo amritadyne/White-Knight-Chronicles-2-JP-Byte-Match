@@ -1,23 +1,16 @@
-# rank.py LIST OUT: best first score of each function's lifts; "addr size score name"
-import sys; sys.path.insert(0,'tools'); from beam import *
-import beam,multiprocessing
-def part(L):
-    P._worker_init(); beam._W.update(P._W)
-    T={};I={}
-    for a in L:
-        for i,v in enumerate(beam._lifted(a)[1][:2]):
-            T[f'{a:08x}_{i}']=file_text([],v[3],[(a,v[1],v[2])])
-    res=compile_texts(T,{k:P.flags_at(int(k[:8],16)) for k in T}) if T else {}
-    b={}
-    for k,r in res.items():
-        if not isinstance(r,str):
-            s=beam._score((k,r,int(k[:8],16)))[1]
-            if s: b[int(k[:8],16)]=min(b.get(int(k[:8],16),1<<30),s[0])
-    return [(a,b.get(a,-1)) for a in L]
-if __name__=='__main__':
-    F_=load_functions(); L=[int(l[:8],16) for l in open(sys.argv[1])]; L=[a for a in L if F_[a]<=int(sys.argv[3])]
-    ch=[L[i:i+100] for i in range(0,len(L),100)]
-    with multiprocessing.get_context('fork').Pool(int(sys.argv[4])) as p, open(sys.argv[2],'w') as f:
-        for r in p.imap_unordered(part,ch):
-            for a,s in r: f.write(f'{a:08x} {F_[a]} {s}\n')
-            f.flush()
+# scores every candidate file per address with the unit's flags; writes ADDR=FILE lists by flag, best first
+import json,os,re,bat
+S=os.environ['S']; B=json.load(open(S+'/best.json')); out={'-O2':[],'-O3':[]}
+for a,fs in B.items():
+    n=int(a,16); fl='-O2' if 0xac7000<=n<0xae8300 else '-O3'
+    ss=[]
+    for f in dict.fromkeys(fs):
+        try: s=open(f).read()
+        except OSError: continue
+        s=re.sub(r'\n// as.*','',s); s=re.sub(r'^#include.*\n','',s,flags=re.M); ss.append((f,s))
+    if not ss: continue
+    try: r,_=bat.score(a,[s+'\n// as ._Z1f 0' for _,s in ss],fl=(['-O2','-fno-optimize-sibling-calls'] if 0xae0000<=n<0xae8300 else [fl]))
+    except Exception as e: print(a,repr(e)[:80]); continue
+    i=min(range(len(r)),key=lambda i:r[i]); out[fl].append((r[i],a,ss[i][0]))
+for k in out:
+    out[k].sort(); open(S+'/near%s.txt'%k,'w').write('\n'.join('%s=%s'%(a,f) for r,a,f in out[k] if r<120)); print(k,len(out[k]),[(r,a) for r,a,_ in out[k]][:80])

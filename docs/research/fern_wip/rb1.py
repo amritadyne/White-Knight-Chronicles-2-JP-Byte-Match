@@ -1,0 +1,26 @@
+import sys
+from rj import *
+if sys.argv[1]=='a': go('00ae4970','''struct Cu { u8 b0, b1; @{bf} u32 w4; @{i8} w8; u32 z[6]; };
+struct R_ { u32 z; const char* p4; u32 w8; u8 b12; bool b13; @{wt} w16, w20; Cu cu; u32 w60; @{v} w64; }; struct Ou { bool b0; @{b1} b1; @{v} w4; };
+extern "C" { static __attribute__((noinline)) @{r1} fn_00ae3b84(R_* a) { @{r1} r; __asm__("" : "=r"(r) : "r"(a)); stub_any(); return r; } static __attribute__((noinline)) void fn_00ae3bac(R_* a) { __asm__ volatile("" : : "r"(a) : "memory"); stub_any(); } static __attribute__((noinline)) void fn_00ae4680(Cu* a, const void* b, @{pr} c) { __asm__ volatile("" : : "r"(a), "r"(b), "r"(c) : "memory"); stub_any(); } }
+struct R_tw : R_ {}; struct Ou_tw : Ou {};
+static inline bool en(R_* r) { return r->p4 == 0 || fn_00ae3b84(r); }
+static inline bool en2(R_* r) { if (r->p4 == 0) return true; return fn_00ae3b84(r); }
+static inline bool en3(R_* r) { bool x = true; if (r->p4 != 0) x = fn_00ae3b84(r); return x; }
+static inline bool en4(R_* r) { if (r->p4 != 0) return fn_00ae3b84(r); return true; }
+static inline bool mo(R_* r) { return r->p4 != 0 && !fn_00ae3b84(r); }
+static inline bool mo2(R_* r) { if (r->p4 == 0) return false; return !fn_00ae3b84(r); }
+static inline bool mo3(R_* r) { bool x = false; if (r->p4 != 0) x = !fn_00ae3b84(r); return x; }
+''','''int f(R_* r, Ou* o) { @{I} }''',dict(W=['r->w16 = r->w20; fn_00ae4680(@{C}, @{A}, r->b12);','u32 q = r->w20; r->w16 = q; fn_00ae4680(@{C}, p + q, r->b12);','u32 q = r->w20; r->w16 = q; fn_00ae4680(@{C}, (const void*)(q + (u32)p), r->b12);','fn_00ae4680(@{C}, p + (r->w16 = r->w20), r->b12);','fn_00ae4680(@{C}, (r->w16 = r->w20) + p, r->b12);','const char* q = p; q += r->w16 = r->w20; fn_00ae4680(@{C}, q, r->b12);','const char* q = p + r->w20; r->w16 = r->w20; fn_00ae4680(@{C}, q, r->b12);'],wt=['u32','int'],M=['@{CC} @{W} @{S} if (@{F}) fn_00ae3bac(r); if (@{O} != 0) { @{T} }'],
+ bf=['u16 h;'],i8=['int','u32'],v=['u32','void*','int'],b1=['bool','u8'],r1=['bool','u8','int'],pr=['u8','int','u32'],
+ I=[x.replace('@e',e) for e in ('bool e','u8 e','int e') for x in ('const char* p = r->p4; if (p == 0) return 0; @e = fn_00ae3b84(r); if (e) return 0; @{M} return 1;','const char* p = r->p4; @e; if (p == 0 || (e = fn_00ae3b84(r)) != 0) return 0; @{M} return 1;')]+['const bool e = false; const char* const& p = r->p4; if (@D) return 0; @{M} return 1;'.replace('@D',d) for d in ('en(r)','!mo(r)','r->p4 == 0 || fn_00ae3b84(r)')],
+ CC=['','Cu* c = &r->cu;'],cu=['r->cu.','c->'],C=['&r->cu','c'],P=['r->p4','p'],A=['@{P} + r->w20','r->w20 + @{P}','&@{P}[r->w20]','@{P} + r->w16','(const void*)(r->w16 + (u32)@{P})','r->w16 + @{P}','(const u8*)@{P} + r->w16','(const void*)((u32)@{P} + r->w16)','(const void*)((u32)@{P} + r->w20)','(const void*)(r->w20 + (u32)@{P})'],
+ S=[' '.join(p) for p in __import__('itertools').permutations(['r->w60 = e;','bool k = @{K};','r->b13 = 1;','r->w20 = r->w16 + @{cu}w4;'])]+[' '.join(p) for p in __import__('itertools').permutations(['r->w60 = 0;','bool k = @{K};','r->b13 = 1;','r->w20 = r->w16 + @{cu}w4;'])],
+ K=['(@{cu}h >> 14) & 1','(@{cu}h & 0x4000) != 0','((u32)@{cu}h >> 14) & 1'],F=['k','unlikely(k)'],O=['o','(Ou_tw*)o'],T=[' '.join(p) for p in __import__('itertools').permutations(['o->b1 = k;','o->w4 = r->w64;','o->b0 = @{cu}w8 != 0;'])]),float(sys.argv[2]))
+elif sys.argv[1]=='b': go('00ae251c','''struct Al { virtual void* v0(u32, u32, int, int); }; struct Bk { @{bn} nx; u32 us; }; struct A_ { Al* al; u32 tg; u32 bk; @{bn} hd; u32 nb; u32 ct; };
+extern "C" { void* fn_00bc8580(void*, const void*, u32); }''','''void* f(A_* a, const void* s, u32 n, u32 l) { @{B} }''',dict(bn=['Bk*','u32'],
+ B=[x.replace('@I',i).replace('@P',p).replace('@Q',q).replace('@E',e) for x in ('if (n + 8 + l > a->bk) return 0; @I @E return f(a, s, n, l);','while (n + 8 + l <= a->bk) { @I @E } return 0;','if (n + 8 + l > a->bk) return 0; for (;;) { @I @E if (n + 8 + l > a->bk) return 0; }')
+  for i in ('for (Bk* b = (Bk*)a->hd; b != 0; b = (Bk*)b->nx) { @P if (@Q) { a->ct++; b->us = p + n - (u32)b; fn_00bc8580((void*)p, s, n); return (void*)p; } }','Bk* b = (Bk*)a->hd; while (b) { @P if (@Q) { a->ct++; b->us = p + n - (u32)b; fn_00bc8580((void*)p, s, n); return (void*)p; } b = (Bk*)b->nx; }')
+  for p in ('u32 p = ((u32)b + b->us + l - 1) & -l;','u32 p = (l + ((u32)b + b->us) - 1) & -l;','u32 p = ((u32)b + b->us + (l - 1)) & ~(l - 1);')
+  for q in ('(int)((u32)b + a->bk) >= (int)p + (int)n','!((int)((u32)b + a->bk) < (int)(p + n))','!((int)b + (int)a->bk < (int)p + (int)n)','(int)b + (int)a->bk >= (int)(p + n)','(int)(p + n) <= (int)b + (int)a->bk','(int)((char*)b + a->bk) >= (int)((char*)p + n)','(int)(p + n) <= (int)((u32)b + a->bk)','(int)((u32)b + a->bk) >= (int)(p + n)','(s32)((u32)b + a->bk - (p + n)) >= 0','(char*)p + n <= (char*)b + a->bk')
+  for e in ('Bk* k = (Bk*)a->al->v0(a->bk, a->tg, 0, 0); if (k == 0) return 0; k->nx = a->hd; a->hd = (@{bn})k; k->us = 8; a->nb++;','Bk* k = (Bk*)a->al->v0(a->bk, a->tg, 0, 0); if (!k) return 0; k->us = 8; k->nx = a->hd; a->nb++; a->hd = (@{bn})k;','Bk* k = (Bk*)a->al->v0(a->bk, a->tg, 0, 0); if (!k) return 0; k->nx = a->hd; k->us = 8; a->nb++; a->hd = (@{bn})k;')]),float(sys.argv[2]))

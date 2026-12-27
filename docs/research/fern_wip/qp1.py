@@ -19,6 +19,6 @@ def types(x,name):
     def one(w):
         n[0]+=1; key=name+str(n[0]); t=w[1]; o[key]=[t]+[y for y in (['u32','int'] if t in('u32','int') else ['u64','s64'] if t in ('u64','s64') else ['void*','const void*','u32']) if y!=t]; return '@{%s} %s;'%(key,w[2])
     s=s[:k]+re.sub(r'(?<=[;{ ])(u32|int|void\*|const void\*|u64|s64) ([\w, ]+);',one,body)+s[e:]
-for n in ('Op','Fh','At'): types(s,n)
+for n in ('Op','Fh','At','S','I','Nm','G_','SG','Ob'): types(s,n)
 def g(c): return re.sub(r'@\{(\w+)\}|@([VPQR])\b',lambda m:c[m[1] or m[2]],s)
 if __name__=='__main__': desc(a,o,g,float(T))

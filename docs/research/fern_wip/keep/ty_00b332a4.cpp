@@ -1,0 +1,2 @@
+struct N { u32 a, b, c, d, e, f; N* n; }; struct S { u8 x;  u32 b; u8 y;  int lo; u32 hi; char z[36]; N* l; s8 k; inline void* al(s8 n) { if (hi - lo < n) return 0; hi -= n; return (char*)hi + b; } };
+void f(S* s, u32 a, u32 b, u32 d, u32 c, u32 e, u32 f) { N* p = (N*)s->al(sizeof(N)); u8 q66 = p->b; p->f = f; s->l->n = p; s->k = s->k + b; s->l = p; p->n = 0; p->a = a; q66 = b; p->c = c; p->e = e; p->d = d; }

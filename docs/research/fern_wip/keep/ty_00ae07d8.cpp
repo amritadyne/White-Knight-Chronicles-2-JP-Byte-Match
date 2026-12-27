@@ -1,0 +1,3 @@
+extern const u16 tab[] __asm__("lbl_0141c664");
+extern "C" { void fn_00adea8c(const char*, ...); int fn_0105aa08(); int fn_01057a08(u16); }
+void f() { int r = fn_0105aa08(); if (r != 0 && r != (int)0x80012001) { fn_00adea8c("FIOS: cellSysmoduleInitialize() failed: 0x%08X\n", r); return; } const u16* p = tab; u16 m = *p; if (m != 0xffff) { p++; do { r = fn_01057a08(m); if (r != 0 && r != (int)0x80012001) fn_00adea8c("FIOS: cellSysmoduleLoadModule(0x%04X) failed: 0x%08X\n", m, r); m = *p++; } while (m != 0xffff); } }

@@ -1,0 +1,4 @@
+struct C { u32* b; u32* e; u32* c; int (*cb)(C*, u32); };
+extern "C" void fn_00ae37a0(C*, u32, int, u32, int, int, int);
+static inline int sl(C* c, u32 x, u32 y) { if (c->c + 3 > c->e) { if (c->cb(c, 3) != 0) return 0x802100ff; } c->c[1] = x; c->c[0] = 0x82184; c->c[2] = y; c->c += 3; return 0; }
+u32 f(C* c, u32 op, u32 a, int b, u32 d, int e, int g, int h) { u32 x, y; switch (op) { case 0: y = 0xfeed0000; x = 0xfeed0000; break; case 1: y = 0xfeed0000; x = 0xfeed0001; break; case 2: x = 0xfeed0000; y = 0xfeed0001; break; case 3: y = 0xfeed0001; x = 0xfeed0001; break; default: return 0x802100ff; } if (sl(c, x, y) != 0) return 0x802100ff; fn_00ae37a0(c, a, b, d, e, g, h); return 0; }
