@@ -69,6 +69,16 @@ Add a finished session's notes at the top of "Sessions".
     (008034d0, 0092c2bc, 0069e14c).
   - Two flag bits around a pointer test merge unless read into locals first
     (009823f8, 00786310). `(k == 43) * 2 + 1` instead of `?:` (00786310).
+  - **A saved register for the root vtable means your callees may throw.** If
+    the original loads `0135dbe0` into a scratch register and has no landing
+    pad, declare every callee `__attribute__((nothrow))`: scores went from 0.7
+    to 0.1 at once (the `CMenu_GeoNet_*` constructors 0079ba08, 00756d4c).
+  - **An extra landing pad that only resumes** comes from a member with an
+    empty inline destructor (`struct Em { int a[2]; ~Em() {} };` as the first
+    member, 00567894).
+  - Runs of `lis; ori; and` clearing one bit each are plain 1-bit fields: the
+    first two or more merge into one mask, the rest stay single (00879c9c,
+    00275eb0, 00882ee4); a wider field is cleared with a rotate instead.
   - Not solved: 990f80 (inner struct's address isn't folded), 0011803c 0.22,
     002a2340 0.065 (two copies of `this` swapped), 0002a060 0.046, 007e020c
     0.19, 00417f74/004175cc 0.055, 00965684 0.30, 0014b764 0.25.

@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct S { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void m(u32); char g0[36]; int f40, f44; u32 a : 1, k0 : 1, b : 1, k1 : 2, c : 1, d : 1, e : 1, f : 1, k2 : 23; char g1[152]; int f204; char g2[64]; s16 f272; int f276, f280, f284; float f288; u32 g3; float f296; s16 f300, f302; int g4[2]; float f312; };
+extern "C" void fn_008860d8(S* s) { s->m(0); s->a = 0; s->b = 0; s->c = 0; s->e = 0; s->d = 0; s->f = 0; s->f40 = 0; s->f44 = 0; s->f204 = 0; s->f272 = 0; s->f276 = 0; s->f280 = 0; s->f284 = 0; s->f296 = 0; s->f300 = 0; s->f312 = 0; s->f302 = 0; s->f288 = 0;}
