@@ -84,7 +84,7 @@ Grep the history for an address before you start on it.
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in
   `tools/vmath.py`; the lifter then uses it everywhere. Next: node matrices
   in larger functions (0018fb7c, 004d105c), a transform's inverse (00b65280).
-- **Small functions by hand** pay well: `tpl.py` templates (45% at the first try), then `tools/research/tplflags.py`. Now by families: `tools/research/families.py` (alike shapes; `-c`: a shared callee) and `resemble.py`. Idioms and open families: grep the history for "the smallest functions by hand". Single ones: 165 bytes and up.
+- **Small functions by hand** pay well: `tpl.py` templates (45% at the first try), then `tools/research/tplflags.py`. Now by families: `tools/research/families.py` (alike shapes; `-c`: a shared callee), `vslot.py` (users of one class) and `resemble.py`. Idioms and open families: grep the history for "the smallest functions by hand". Single ones: 165 bytes and up.
 - **Large functions, written instead of lifted** (`src/game/script_*.cpp`: the
   script commands, `int f(script_value* v, int n)`, 0x4ef468-0x508658, and
   `cache_*.cpp`): 160 unmatched functions inline the same sorted-cache

@@ -99,7 +99,7 @@ Add a finished session's notes at the top of "Sessions".
   - `lift.py` took a prototype with more code after it on the line for a
     definition and dropped its own copy (0007bb20 lost in a merge): fixed.
   - A direct `b fn_...` at the end is a callee in the same file, too: `stub_`.
-  **Second part: 230 more (36,852 to 37,082), by families.** `resemble.py` after
+  **Second part: 273 more (36,852 to 37,125), by families.** `resemble.py` after
   each install, then `tools/research/families.py` (unmatched functions of one
   shape, or with `-c` sharing a callee): solve one, port the rest. More idioms:
   - **`rldicl r,r,N,63; cmpwi` is a `bool f : 1`** (about 50 solved; a plain
@@ -134,6 +134,40 @@ Add a finished session's notes at the top of "Sessions".
   - An enum return of two values: `clrldi r3,r3,63` (00993d10); a pointer read
     before the flag test (`void* r = e->r; if (s->f)`) for the effect loops
     `for (int i = 1; i >= 0; i--)` over a `u16` table (006368c8).
+  - **An array in a union** (`union U { s16 v[3]; struct { s16 x, y, z; }; }`,
+    stored through `u.v[i]`) aliases everything: stores GCC would move past the
+    epilogue's loads stay in place. 003b84e4 and 5 copies match so with plain
+    `-O2`, where `-fno-strict-aliasing` only came close: try a union before
+    accepting that flag. 003bc798 writes the colour's field instead of the
+    alpha's in one branch (a slip in the original).
+  - **The class at 0x38a000-0x3c5000** (55 unmatched functions called its
+    `virtual u8 on(u32)`, vtable offset 1100; 26 matched, about 30 left, see
+    `src/game/pair_003963f0.cpp`, `pair_0038bd44.cpp`): `E e[30]` at 592 (84
+    bytes: `u8 id; u32 n : 7, f : 1; char s[48]; int w[8]`), `C b[28]` at 368
+    and `C a[14]` at 3624 (`int k; s16 h; u8 b`), `u32 w[768]` at 3112 (2 bits
+    an entry, `(w[i >> 4] >> (((i & 15) ^ 15) * 2)) & 3`), colour arrays in
+    unions. What closed them: take the array's pointer first (`E* e = s->d.e;`
+    gives the second copy of `this`), `u16` loop indices, the flag kept as `int`.
+    A 7-bit count read through `int cnt()` gives `rldicl ..,57`. Open there:
+    003acc90, 003bcec0 0.07, 003aefc0 0.04, 003961d8 0.26, 003bbabc 0.18,
+    003bbbec 0.22, 0038dcac 0.27, 00396070 0.37.
+  - **`tools/research/vslot.py`** lists the unmatched functions that call one
+    vtable slot (`-t`: the slots with the most users: 404 has 41, 1096 has 19),
+    which finds such a class at once.
+  - **Destructors with arrays of handles** (0015d114, 0015d82c, 0015f8d4): `P h;
+    P hs[19];` members and an empty body. The order of the loops' `cmpw` turns
+    with the handle's inline methods, or with `-fno-tree-dominator-opts`
+    (D2) and `-fno-tree-copy-prop` (D0). 00208dd8 and 3 copies: two handles
+    around a member the body closes.
+  - Stack arrays cleared with `stvx` and then single fields set to 0 again
+    (0013a820 and 2 copies, 0.21): `R r[4] = { { name, type }, .. }` where the
+    missing members have a default constructor (`P() : x(0)`).
+  - The byte colour setters (0039a088 and 7 copies): 0.24 to 0.29 with
+    `u8 b[3][4]`, `-fno-tree-loop-optimize`, `c ? c[i] : 0`; the loop's counter
+    and the fourth byte's register are left. Operators on a typed value
+    (0003c598, 0003c734, 0003c8d0): 0.07 with `-fno-crossjumping`, ours extends
+    the second pointer. List lookups 005bc5c8, 009b0528, 009b0a4c, 009b1710,
+    009b1c50: 0.02, one `clrldi` of the element too many.
   - Closest of this part (distance): 003ec7ac and 7 copies 0.03 (`fmr f0,f31`
     belongs in an else block at the end); 008fcda4, 008fccb4, 008fce90,
     00655494 and 4 copies 0.07 (`li r5,0` comes after r6-r8); 00702fc8 and 4
