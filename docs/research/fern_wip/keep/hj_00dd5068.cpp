@@ -5,12 +5,12 @@ struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
-struct hkBaseObject {  virtual ~hkBaseObject() {} virtual void __first_virtual(); };
+struct hkBaseObject { hkBaseObject() {} virtual ~hkBaseObject() ; virtual void __first_virtual(); };
 struct hkReferencedObject : hkBaseObject {
-    u16 m_memSizeAndFlags; u16 m_referenceCount;
-    hkReferencedObject() { m_referenceCount = 1; } 
+    u16 m_memSizeAndFlags; mutable s16 m_referenceCount;
+    hkReferencedObject() { m_referenceCount = 1; } hkReferencedObject(const hkReferencedObject&) { m_referenceCount = 1; }
     hkReferencedObject(hkFinishLoadedObjectFlag) {}
-    virtual ~hkReferencedObject() {}
+    virtual ~hkReferencedObject() { m_referenceCount = 0; }
     virtual void calcContentStatistics(void* collector, const void* cls) const;
     void* operator new(__SIZE_TYPE__ n) { hkReferencedObject* b = static_cast<hkReferencedObject*>(TM->allocateChunk(n, 27)); b->m_memSizeAndFlags = (u16)n; return b; }
     void* operator new(__SIZE_TYPE__, void* p) { return p; }
@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Tr { u32 a, b, c; u32 m_12; }; extern "C" void fn_00da39f8(u32 i, void* s, bool k, u32* w); struct SM { u32 z[5]; u8 m_20; u32 y[3]; hkArray<Tr> m_36; u32 x[4]; u8 m_64; void w(void* s, int k); };
-void SM::w(void* s, int k) { m_64 = k; const bool q = k == 5; for (int i = 0; i < m_36.getSize(); i++) fn_00da39f8(i, s, q, &m_36[i].m_12); m_20 = 1; }
-// as ._ZN2SM1wEPvi 00dd5068
+struct Q; struct Tr { u32 a, b, c; u32 m_12; }; extern "C" void fn_00da39f8(u32 i, const struct Q& s, u32 k, u32* w); struct SM { u32 z[5]; u8 m_20; u32 y[3]; hkArray<Tr> m_36; u32 x[4]; u8 m_64; void w(const struct Q& s, int k); };
+void SM::w(const struct Q& s, int k) { m_64 = k; const u32 q = k != 5; for (int i = 0; i < m_36.getSize(); i++) fn_00da39f8(i, s, (u32)q, &m_36[i].m_12); m_20 = 1; }
+// as ._ZN2SM1wERK1Qi 00dd5068

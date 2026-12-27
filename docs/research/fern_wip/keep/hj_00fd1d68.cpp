@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-extern "C" { void* fn_01057264(void* t, int n, int c); void fn_01057664(void* s, const char* f, ...); } struct St { char* p; int n; u32 c; St() { p = (char*)fn_01057264(TM, 1, 24); n = 1; c = 1; p[0] = 0; } St(const St&); ~St(); };struct V3 { float x, y, z; };
-St f(const float* v, char c) { St s; fn_01057664(&s, "%f%c%f%c%f", v[0], c, v[1], c, v[2]); return s; }
+extern "C" { void* fn_01057264(void* t, int n, int c); } struct St { char* p; int n; u32 c; St() { p = (char*)fn_01057264(TM, 1, 24); n = 1; c = 1; p[0] = 0; } St(const St&); ~St(); void pf(const char* f, ...) __asm__("fn_01057664"); };
+St f(const float* v, char c) { St s; s.pf("%f%c%f%c%f", v[0], c, v[1], c, v[2]); return s; }
 // as ._Z1fPKfc 00fd1d68
