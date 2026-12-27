@@ -710,6 +710,11 @@ Add a finished session's notes at the top of "Sessions".
     initialised at the loop exits. `else if (b || (u32)c != 0)` keeps two
     tests where `b || c` on two pointers becomes one `or` (00acc2d0).
     `twin.py` no longer edits string literals.
+  - **Lifter pitfall, fixed**: a `#define X(p, t) fn_<address>(...)` line in a
+    `src/game` file counted as a definition of that function, so the next full
+    rebuild stopped lifting it (12 matches after the `pool_*.cpp` landing).
+    `lift.py` now skips preprocessor lines, and 0002b48c, mapped as `K::K(int)`
+    without a definition, has one (`fn_0002b48c.cpp`).
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus

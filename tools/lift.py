@@ -8097,7 +8097,7 @@ def main():
             # Definitions only: fn_<address>( on a line in column 0 that is not
             # a prototype (those end in ");").
             for line in src.read_text(encoding='utf-8').splitlines():
-                m = re.match(r'[^\s{};=][^{};=]*?\bfn_([0-9a-f]{8})\(', line)     # not a call in a one-line struct
+                m = re.match(r'[^\s{};=#][^{};=]*?\bfn_([0-9a-f]{8})\(', line)    # not a call in a one-line struct or macro
                 if m and not line.rstrip().endswith(');'):
                     elsewhere.add(int(m.group(1), 16))
     for extra in ('symbols_cls.txt', 'symbols_hk.txt'):                           # functions matched as C++ classes
