@@ -21,7 +21,7 @@ extern "C" void fn_00c86620(void* a, int n);
 template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
   hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
   hkArray(hkFinishLoadedObjectFlag) {}
-  ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
+  ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (0x3fffffff & m_capacityAndFlags) * sizeof(T), 24); }
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
@@ -29,5 +29,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 extern const V4 g_0120e230; static inline V4 isq(V4 l) { const V4 z = {0,0,0,0}; V4 r = vec_rsqrte(l); vector bool int m = vec_cmpeq(z, l); V4 rr = vec_madd(r, r, z); V4 h = vec_madd(r, g_0120e230, z); V4 e = vec_madd(vec_nmsub(l, rr, (V4){1.0f,1.0f,1.0f,1.0f}), h, r); return vec_sel(e, z, m); } static inline V4 d3(V4 a) { const V4 z = {0,0,0,0}; V4 m = vec_madd(a, a, z); V4 s = vec_add(m, vec_sld(m, m, 8)); return vec_add(s, vec_sld(m, m, 4)); } static inline float ln(const hkV& a) { const V4 z = {0,0,0,0}; V4 l = d3(vec_ld(0, (const V4*)&a)); V4 s = vec_madd(isq(l), l, z); union { V4 q; float r[4]; } u; u.q = s; return u.r[0]; } static inline void nm(hkV& v) { const V4 z = {0,0,0,0}; V4 m = vec_madd(v.q, v.q, z); V4 s = vec_add(m, vec_sld(m, m, 8)); s = vec_add(s, vec_sld(s, s, 4)); v.q = vec_madd(v.q, vec_splat(isq(s), 0), z); }
-void f(const u8* p, u32 o_) { hkV& o = *(hkV*)o_; o.zero(); const u8 a = p[0]; const u8 b = p[1]; o(0) = ((a & 15) - 7) * (1.0f / 7.0f); o(1) = ((a >> 4) - 7) * (1.0f / 7.0f); o(2) = ((b & 15) - 7) * (1.0f / 7.0f); o(3) = ((b >> 4) - 7) * (1.0f / 7.0f); nm(o); }
+void f(const u8* p, u32 o_) { hkV& o = *(hkV*)o_; const u8 a = p[0]; const u8 b = p[1]; o.zero(); o(1) = ((a >> 4) - 7) * (1.0f / 7.0f); o(0) = ((a & 15) - 7) * (1.0f / 7.0f); o(3) = ((b >> 4) - 7) * (1.0f / 7.0f); o(2) = ((b & 15) - 7) * (1.0f / 7.0f); nm(o); }
 // as ._Z1fPKhj 00f9b6e4

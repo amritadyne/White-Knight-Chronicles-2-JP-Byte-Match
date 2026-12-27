@@ -1,7 +1,7 @@
 #include <altivec.h>
 typedef vector float V4;
 struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
-struct hkFinishLoadedObjectFlag { int m_finishing; };
+struct hkFinishLoadedObjectFlag { u32 m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
@@ -27,7 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-struct Rt { hkV c[3]; void s(const hkV& q) __asm__("fn_01057334"); }; struct MS { Rt r; hkV m_48, m_64, m_80, m_96, m_112, m_128, m_144; }; static inline void rm(hkV& o, const Rt& r, const hkV& v) { const V4 z = {0,0,0,0}; V4 a = vec_madd(vec_splat(v.q, 0), r.c[0].q, z); a = vec_madd(vec_splat(v.q, 1), r.c[1].q, a); o.q = vec_madd(vec_splat(v.q, 2), r.c[2].q, a); } static inline void cm(MS& o) { hkV c; rm(c, o.r, o.m_128); c.q = vec_add(o.m_48.q, c.q); float t = o.m_64(3); o.m_64 = c; o.m_80 = c; o.m_64(3) = t; o.m_80(3) = 0.0f; }
-void f(const hkV& p, const hkV& q, u32 o_) { MS& o = *(MS*)o_; o.m_144.zero(); o.m_96 = q; o.m_112 = q; o.r.s(q); o.m_48 = p; cm(o); }
+struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; q = t.q; t.r[3] = d; } };
+struct Rt { hkV c[3]; void s(const hkV& q) __asm__("fn_01057334"); }; struct MS { Rt r; hkV m_48, m_64, m_80, m_96, m_112, m_128, m_144; }; static inline void rm(hkV& o, const Rt& r, const hkV& v) { const V4 z = {0,0,0,0}; V4 a = vec_madd(vec_splat(v.q, 0), r.c[0].q, z); a = vec_madd(vec_splat(v.q, 1), r.c[1].q, a); o.q = vec_madd(vec_splat(v.q, 2), r.c[2].q, a); } static inline void cm(MS& o) { hkV c; rm(c, o.r, o.m_128); o.m_64 = o.m_80 = c; c.q = vec_add(o.m_48.q, c.q); float t = o.m_64(3); o.m_64(3) = t; o.m_80(3) = 0.0f; }
+void f(const hkV& p, const hkV& q, u32 o_) { MS& o = *(MS*)o_; o.m_144.zero(); o.m_96 = q; o.m_112 = q; o.m_48 = p; o.r.s(q); cm(o); }
 // as ._Z1fRK3hkVS1_j 00fd0ac4

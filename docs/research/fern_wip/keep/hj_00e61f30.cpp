@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-extern "C" void fn_00e551d4(void* a, void* t); struct AI { u16 m_0; u32 y[2]; AI() : m_0(1) {} void in(void* t) { fn_00e551d4(this, t); } }; struct SI { u32 a, b, c, d; void cl() { b = 16; d = 0; a = 0; c = 0; } }; struct SC { SI i; hkArray<u32> m_16, m_28, m_40, m_52; SC() {  } }; struct CB : hkReferencedObject { u32 m_8; CB() : m_8(0) {} virtual ~CB(); virtual void c0(); }; struct GD : CB { AI m_12; SC m_24; GD(); virtual ~GD(); virtual void c0(); };
-GD::GD() {  m_12.in(this); }
+extern "C" void fn_00e551d4(void* a, void* t); struct AI { u16 m_0; u32 y[2]; AI() : m_0(1) {} void in(void* t) { fn_00e551d4(this, t); } }; struct SI { u32 a, b, c, d; void cl() { c = 0; b = 16; d = a = 0; } }; struct SC { SI i; hkArray<u32> m_16, m_28, m_40, m_52; SC() {  } }; struct CB : hkReferencedObject { int m_8; CB() : m_8(0) {} virtual ~CB(); virtual void c0(); }; struct GD : CB { AI m_12; SC m_24; GD(); virtual ~GD(); virtual void c0(); };
+GD::GD() { __typeof__(m_12) b470 = m_12;  b470.in(this); }
 // as ._ZN2GDC2Ev 00e61f30

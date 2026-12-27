@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Cm { u8 a, b, c, d; u16 m_4, m_6; int m_8, m_12; u32 z[8]; }; struct Cx { u32 w[4]; }; struct B { u32 z[64]; int m_256; u32 y[7]; int m_288; u32 x[3]; int m_304; void a(Cm*& c, int k, u8 t); };
-void B::a(Cm*& p, int k, u8 t) { Cm* c = p; c->d = 1; c->b = t; c->m_4 = m_288; c->m_6 = m_304; c->m_8 = k; c->m_12 = m_256; p = (Cm*)((char*)c + 16); }
+struct Cm { u8 a, b, c, d; u16 m_4, m_6; int m_8, m_12; u32 z[8]; }; struct Cx { u32 w[4]; }; struct B { u32 z[64]; int m_256; u32 y[7]; u32 m_288; u32 x[3]; int m_304; void a(Cm*& c, int k, u8 t); };
+void B::a(Cm*& p, int k, u8 t) { Cm* c = p; c->d = 1; u32 q5 = c->b; q5 = t; u32 q478 = c->m_4; q478 = m_288; c->m_6 = m_304; c->m_8 = k; u32 q650 = c->m_12; q650 = m_256; p = (Cm*)((char*)c + 16); }
 // as ._ZN1B1aERP2Cmih 00fe58fc

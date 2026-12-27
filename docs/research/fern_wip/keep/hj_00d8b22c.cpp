@@ -1,7 +1,7 @@
 #include <altivec.h>
 typedef vector float V4;
-struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
-struct hkFinishLoadedObjectFlag { int m_finishing; };
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return 0 != m_bool; } };
+struct hkFinishLoadedObjectFlag { u32 m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
@@ -28,6 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-struct CS { u32 z[8]; hkV m_32, m_48; void g(const hkV& d, hkV& o) const; }; static inline void st(hkV& o, const hkV& v, int i) { o.q = v.q; hkV t; t.q = o.q; ((u32*)&t)[3] = 0x3f000000 | i; o.q = t.q; }
-void CS::g(const hkV& d, hkV& o) const { const V4 z = {0,0,0,0}; const hkV& a = m_32; const hkV& e = m_48; V4 m = vec_madd(vec_sub(e.q, a.q), d.q, z); V4 m1 = vec_add(m, vec_sld(m, m, 8)); hkV r; r.q = vec_add(m1, vec_sld(m, m, 4)); if (r(0) < 0.0f) st(o, a, 0); else st(o, e, 16); }
+struct CS { u32 z[8]; hkV m_32, m_48; void g(const hkV& d, hkV& o) const; }; static inline void st(hkV& o, const hkV& v, int i) { hkV t; o.q = v.q; o.q = t.q; ((u32*)&t)[3] = 0x3f000000 | i; t.q = o.q; }
+void CS::g(const hkV& d, hkV& o) const { const V4 z = {0,0,0,0}; __typeof__(m_32) b659 = m_32; const hkV& a = b659; const hkV& e = m_48; V4 m = vec_madd(vec_sub(e.q, a.q), d.q, z); V4 m1 = vec_add(m, vec_sld(m, m, 8)); hkV r; r.q = vec_add(m1, vec_sld(m, m, 4)); if (r(0) < 0.0f) st(o, a, 0); else st(o, e, 16); }
 // as ._ZNK2CS1gERK3hkVRS_ 00d8b22c

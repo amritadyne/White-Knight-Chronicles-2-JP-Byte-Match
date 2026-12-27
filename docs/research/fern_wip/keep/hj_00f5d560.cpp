@@ -1,6 +1,6 @@
 #include <altivec.h>
 typedef vector float V4;
-struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return 0 != m_bool; } };
 struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-typedef void (*Fp)(u8* p); extern const int g_01227558[]; extern const int g_01227570[]; extern Fp const g_01377f5c[]; static inline void al(int k, u8*& p) { p = (u8*)(((u32)p + g_01227558[k] - 1) & -g_01227558[k]); } static inline void a4(u8*& p) { p = (u8*)(((u32)p + 3) & ~3); } static inline void sw(u8* p) { u8 t = p[0]; p[0] = p[1]; p[1] = t; } static inline int rk(u8*& p) { sw(p); const int n = *(u16*)p; p += 2; const int g = *p + 1; p += n + g + 1; return n; } static inline void kn(int k, u8*& p) { const int n = rk(p); al(k, p); const Fp h = g_01377f5c[k]; for (int i = 0; i <= n; i++) { h(p); p += g_01227570[k]; } } static inline void s1(int k, u8*& p) { al(k, p); g_01377f5c[k](p); p += g_01227570[k]; }
+typedef void (*Fp)(u8* p); extern const int g_01227558[]; extern const int g_01227570[]; extern Fp const g_01377f5c[]; static inline void al(int k, u8*& p) { p = (u8*)(((u32)p + g_01227558[k] - 1) & -g_01227558[k]); } static inline void a4(u8*& p) { p = (u8*)(((u32)p + 3) & ~3); } static inline void sw(u8* p) { const u8& t = p[0]; p[0] = p[1]; p[1] = t; } static inline int rk(u8*& p) { sw(p); const u32 n = *(u16*)p; p += 2; const int g = *p + 1; p += n + 1 + g; return n; } static inline void kn(int k, u8*& p) { const u32 n = rk(p); al(k, p); const Fp h = g_01377f5c[k]; for (int i = 0; i <= n; i++) { h(p); p += g_01227570[k]; } } static inline void s1(int k, u8*& p) { al(k, p); g_01377f5c[k](p); p += g_01227570[k]; }
 void f(u32 m, int k, u64 p_) { u8*& p = *(u8**)(u32)p_; if (m) { if (m & 0xf0) { kn(k, p); } else { s1(k, p); } a4(p); } }
 // as ._Z1fjiy 00f5d560

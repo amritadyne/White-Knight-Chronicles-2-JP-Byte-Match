@@ -5,12 +5,12 @@ struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
-struct hkBaseObject { hkBaseObject() { }  hkBaseObject(int) {} virtual ~hkBaseObject() {} virtual void __first_virtual(); };
+struct hkBaseObject {  virtual ~hkBaseObject() {} virtual void __first_virtual(); };
 struct hkReferencedObject : hkBaseObject {
-    u16 m_memSizeAndFlags; u16 m_referenceCount;
-    hkReferencedObject() { m_referenceCount = 1; } hkReferencedObject(const hkReferencedObject&) { m_referenceCount = 1; }
+    u16 m_memSizeAndFlags; s16 m_referenceCount;
+    hkReferencedObject() : m_referenceCount(1) {} hkReferencedObject(const hkReferencedObject&) { m_referenceCount = 1; }
     hkReferencedObject(hkFinishLoadedObjectFlag) {}
-    virtual ~hkReferencedObject() {}
+    virtual ~hkReferencedObject() ;
     virtual void calcContentStatistics(void* collector, const void* cls) const;
     void* operator new(__SIZE_TYPE__ n) { hkReferencedObject* b = static_cast<hkReferencedObject*>(TM->allocateChunk(n, 27)); b->m_memSizeAndFlags = (u16)n; return b; }
     void* operator new(__SIZE_TYPE__, void* p) { return p; }
@@ -27,5 +27,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Sp { u8 z[17]; u8 m_17; u8 y[38]; }; struct Sh : hkReferencedObject { u32 m_8; u32 m_12; Sh(hkFinishLoadedObjectFlag f) : hkReferencedObject(f) { if (f.m_finishing) m_12 = 0; } virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); }; struct Ct { u8 m_4, m_5; Ct() {} virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); }; struct SC : Sh, Ct { u32 x; SC(hkFinishLoadedObjectFlag f) : Sh(f) { if (f.m_finishing) { m_5 = 3; m_12 = 7; } } virtual void q0(); }; struct MS : SC { u32 y[5]; struct { Sp* m_data; int m_size; int c; Sp& operator[](int i) { return m_data[i]; } } m_52; MS(hkFinishLoadedObjectFlag f); virtual void l0(); virtual void l1(); virtual void l2(); virtual void l3(); virtual void l4(); }; MS::MS(hkFinishLoadedObjectFlag f) : SC(f) { if (f.m_finishing) { for (int i = 0; i < m_52.m_size; i++) { if (m_52[i].m_17 == 0) m_52[i].m_17 = 1; } m_12 = 23; } }
+struct Sp { u8 z[17]; u8 m_17; u8 y[38]; }; struct Sh : hkReferencedObject { u32 m_8; u32 m_12; Sh(hkFinishLoadedObjectFlag f) : hkReferencedObject(f) { if (f.m_finishing) m_12 = 0; } virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); }; struct Ct { u8 m_4, m_5; Ct() {} virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); }; struct SC : Sh, Ct { u32 x; u32 xx; SC(hkFinishLoadedObjectFlag f) : Sh(f) { if (f.m_finishing) { m_12 = 7; m_5 = 3; } }  }; struct MS : SC { u32 y[5]; struct Sa { Sp* m_data; int m_size; int c; Sp& operator[](int i) { return m_data[i]; } } m_52; MS(hkFinishLoadedObjectFlag f); virtual void l0(); virtual void l1(); virtual void l2(); virtual void l3(); virtual void l4(); }; MS::MS(hkFinishLoadedObjectFlag f) : SC(f) { if (f.m_finishing) { Sa& a = m_52; for (int i = 0; i < a.m_size; i++) { Sp& s = a[i]; if (!s.m_17) s.m_17 = 1; } m_12 = 23; } }
 // as ._ZN2MSC1E24hkFinishLoadedObjectFlag 00d96528

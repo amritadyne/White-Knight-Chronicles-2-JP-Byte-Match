@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct ST { char* d; int n; int c; ST() {} ST(const ST& o); ST rp(char a, char b, int k) const; }; extern "C" void* fn_00bc8580(void* d, const void* s, u32 n);
+struct ST { char* d; u32 n; int c; ST() {} ST(const ST& o); ST rp(char a, char b, int k) const; }; extern "C" void* fn_00bc8580(void* d, const void* s, u32 n);
 ST ST::rp(char a, char b, int k) const { char* p = (char*)TM->allocateChunk(n, 23); fn_00bc8580(p, d, n); if (n > 1) { if (k) { for (int i = 0; i < n - 1; i++) if (p[i] == a) p[i] = b; } else { for (int i = 0; i < n - 1; i++) if (p[i] == a) { p[i] = b; break; } } } p[n - 1] = 0; ST r; r.d = p; r.n = r.c = n; return r; }
 // as ._ZNK2ST2rpEcci 00c87aa0

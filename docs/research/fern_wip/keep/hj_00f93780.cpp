@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Ch { u32 p; int n; u8 o; void s0(u32 q, int m) { p = q; n = m; o = q & 15; } void al() { n = (n + 15 + o) & ~15; } void sp(u32 q) { p = q & ~15; o = q & 15; } }; struct An { u32 z[10]; u32 m_40; u32 y[9]; u32 m_80; int m_84; int m_88; int m_92; u32 m_96; void bl(u32 k, Ch& c) const { const u32* t = (const u32*)(m_96 + m_80 + k * 4); c.sp(m_96 + m_88 + t[0]); if (m_84 - 1 == (int)k) c.n = m_92 - t[0]; else c.n = t[1] - t[0]; c.al(); } void ch(u32 f, int k, u32 o_, int n) const; };
+struct Ch { u32 p; int n; u8 o; void s0(u32 q, int m) { p = q; n = m; o = q & 15; } void al() { n = (n + 15 + o) & ~15; } void sp(u32 q) { o = q & 15; p = q & ~15; } }; struct An { u32 z[10]; u32 m_40; u32 y[9]; u32 m_80; int m_84; int m_88; int m_92; u32 m_96; void bl(u32 k, Ch& c) const { const u32* t = (const u32*)(m_96 + m_80 + k * 4); c.sp(m_96 + m_88 + t[0]); if (m_84 - 1 == (int)k) c.n = m_92 - t[0]; else c.n = t[1] - t[0]; c.al(); } void ch(u32 f, int k, u32 o_, int n) const; };
 void An::ch(u32 f, int k, u32 o_, int n) const { Ch* o = (Ch*)o_; Ch& c0 = o[0]; c0.s0((u32)this, 112); Ch& c1 = o[1]; c1.s0(m_96, (m_88 + 15) & ~15); const u32 b = f / m_40; Ch& c2 = o[2]; Ch& c3 = o[3]; bl(b, c2); if (n == 4) bl((b + 1) % m_84, c3); }
 // as ._ZNK2An2chEjiji 00f93780

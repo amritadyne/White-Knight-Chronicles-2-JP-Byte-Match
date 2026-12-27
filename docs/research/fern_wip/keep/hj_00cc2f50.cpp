@@ -21,14 +21,14 @@ extern "C" void fn_00c86620(void* a, int n);
 template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
   hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
   hkArray(hkFinishLoadedObjectFlag) {}
-  ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
+  ~hkArray() { if ((0x80000000 & m_capacityAndFlags) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
-  void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
+  void pushBack(const T& t) { if (m_size == (0x3fffffff & m_capacityAndFlags)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct ND { ND* nx; }; struct FL { ND* h; int n; ND* get() { ND* r = h; if (r) { n--; h = r->nx; } return r; } void put(ND* p) { n++; p->nx = h; h = p; } }; struct MM; extern "C" void fn_00c8e590(MM*, int, void*, int); extern "C" void* fn_00c8e418(MM*, int, int); struct MM { char z[36]; int lim; FL f[17]; void rel(void* p, int k, int s) { if (f[k].n < lim) { FL* q = &f[k]; q->put((ND*)p); } else fn_00c8e590(this, k, p, s); } void* al(int k, int s) { FL* q = &f[k]; void* p = q->get(); if (p) return p; return fn_00c8e418(this, k, s); } };
+struct ND { ND* nx; }; struct FL { ND* h; int n; ND* get() { ND* r = h; if (r) { n--; h = r->nx; } return r; } void put(ND* p) { n++; p->nx = h; h = p; } }; struct MM; extern "C" void fn_00c8e590(MM*, int, void*, int); extern "C" void* fn_00c8e418(MM*, int, int); struct MM { char z[36]; int lim; FL f[17]; void rel(void* p, int k, int s) { if (f[k].n < lim) { (&f[k])->put((ND*)p); } else fn_00c8e590(this, k, p, s); } void* al(int k, int s) { void* p = (&f[k])->get(); if (p) return p; return fn_00c8e418(this, k, s); } };
 #define MT ((MM*)TM)
 struct Mn { void* m_0; u32 a[3]; void* m_16; u32 b[3]; void* m_32; u32 c[3]; void* m_48; u32 d[3]; hkBool m_64; Mn() { m_0 = m_16 = m_32 = m_48 = 0; m_64 = false; } static void* operator new(unsigned int) { return MT->al(5, 28); } }; extern __thread Mn* tmn __asm__("tls_00e36834_0");
-void f() { Mn* p = (Mn*)MT->al(5, 28); tmn = p; p->m_48 = 0; p->m_64 = false; p->m_0 = 0; p->m_32 = 0; p->m_16 = 0; }
+void f() { Mn* p = (Mn*)MT->al(5, 28); tmn = p; p->m_48 = 0; int q307 = p->m_64; q307 = false; p->m_0 = p->m_32 = 0; p->m_16 = 0; }
 // as ._Z1fv 00cc2f50

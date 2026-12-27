@@ -1,7 +1,7 @@
 #include <altivec.h>
 typedef vector float V4;
 struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
-struct hkFinishLoadedObjectFlag { int m_finishing; };
+struct hkFinishLoadedObjectFlag { u32 m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
@@ -27,5 +27,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct hkV { V4 q; void sn(const hkV& v) { const V4 z = {0,0,0,0}; q = vec_sub(z, v.q); } }; struct M3 { hkV a, b, c; void operator=(const M3& o) { a.q = o.a.q; b.q = o.b.q; c.q = o.c.q; } void s(V4 v) __asm__("fn_00cc0324"); }; struct Ge { float m_0, m_4; u32 z[2]; hkV m_16; M3 m_32; }; struct Mp { u32 z[20]; M3 m_80; hkV m_128; float m_144; }; static inline V4 sv(float f) { union { V4 q; float r[4]; } u; u.r[0] = f; return u.q; } void f(const Ge* g, float d, Mp& o) { float k = d * g->m_0; o.m_144 = k; k /= g->m_4; o.m_128 = g->m_16; M3& w = o.m_80; w = g->m_32; w.s(sv(k)); }
+struct hkV { V4 q; void sn(const hkV& v) { const V4 z = {0,0,0,0}; q = vec_sub(z, v.q); } }; struct M3 { hkV a, b, c; void operator=(const M3& o) { a.q = o.a.q; b.q = o.b.q; c.q = o.c.q; } void s(V4 v) __asm__("fn_00cc0324"); }; struct Ge { float m_0, m_4; u32 z[2]; hkV m_16; M3 m_32; }; struct Mp { u32 z[20]; M3 m_80; hkV m_128; float m_144; }; static inline V4 sv(float f) { union { V4 q; float r[4]; } u; u.r[0] = f; return u.q; } void f(const Ge* g, float d, Mp& o) { float k = d * g->m_0; k /= g->m_4; o.m_144 = k; o.m_128 = g->m_16; M3& w = o.m_80; w = g->m_32; w.s(sv(k)); }
 // as ._Z1fPK2GefR2Mp 00f06a20

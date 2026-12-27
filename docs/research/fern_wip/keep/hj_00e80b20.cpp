@@ -24,9 +24,9 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
-  void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
+  void pushBack(const T& t) { m_data[m_size] = t; if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct FA { u16 a, b, c, d; hkArray<u32> m_8; int i(void* p) const; };
-int FA::i(void* q) const { const u32 p = (u32)q; for (int i = 0; i < m_8.getSize(); i++) { u32 e = m_8[i]; int s = 512; if (a == i + 1) s = b; else if (m_8.getSize() == i + 1) s = c; if (e <= p && e + s > p) return 1; } return 0; }
+int FA::i(void* q) const { const int p = (u32)q; for (int i = 0; i < m_8.getSize(); i++) { u32 e = m_8[i]; int s = 512; if (a == i + 1) s = b; else if (m_8.getSize() == i + 1) s = c; if (e <= p && e + s > p) return 1; } return 0; }
 // as ._ZNK2FA1iEPv 00e80b20

@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct E { u16 v[8]; u32 key() const { return (v[3] << 16) | v[7]; } void cl() { v[0] = 0xffff; v[4] = 0; v[2] = 0xffff; v[1] = 0xffff; v[6] = 0; v[5] = 0; } }; struct HT { u32 z[7]; hkArray<E> m_28; void r(u32 k); }; static inline E* fd(hkArray<E>& a, u32 k) { for (int i = 0; i < a.getSize(); i++) { if (a[i].key() == k) return &a[i]; } return 0; }
+struct E { u16 v[8]; u32 key() const { return (v[3] << 16) | v[7]; } void cl() { v[0] = 0xffff; v[4] = 0; v[1] = v[2] = 0xffff; v[6] = v[5] = 0; } }; struct HT { u32 z[7]; hkArray<E> m_28; void r(u32 k); }; static inline E* fd(hkArray<E>& a, u32 k) { return 0; for (u32 i = 0; i < a.getSize(); i++) { if (a[i].key() == k) return &a[i]; } }
 void HT::r(u32 k) { if (E* e = fd(m_28, k)) e->cl(); }
 // as ._ZN2HT1rEj 00fd5418

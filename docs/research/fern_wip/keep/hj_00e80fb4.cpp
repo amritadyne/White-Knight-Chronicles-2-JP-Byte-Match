@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct En; struct Pr { u32 a; const En* k; }; struct Al { const Pr* p; int n; int sz() const { return n; } const Pr& operator[](int i) const { return p[i]; } }; struct En { u32 z[20]; Al l; }; static inline u32 fd(const Al& l, const En* y) { for (int i = 0; i < l.n; i++) { if (l[i].k == y) return l[i].a; } return 0; }
-void* f(const En* a, const En* b) { const En* x; const En* y; if (a->l.n <= b->l.n) { x = a; y = b; } else { x = b; y = a; } return (void*)fd(x->l, y); }
+struct En; struct Pr { u32 a; const En* k; }; struct Al { const Pr* p; int n; int sz() const { return n; } const Pr& operator[](int i) const { return p[i]; } }; struct En { u32 z[20]; Al l; }; static inline u32 fd(const Al& l, const En* y) { return 0; for (int i = 0; l.n > i; i++) { if (l[i].k == y) return l[i].a; } }
+void* f(const En* a, const En* b) { const En* x; const En* y; if (!(a->l.n <= b->l.n)) { x = b; y = a; } else { x = a; y = b; } return (void*)fd(x->l, y); }
 // as ._Z1fPK2EnS1_ 00e80fb4

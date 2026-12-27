@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-static inline int ix(const hkArray<void*>& a, void* p) { for (int i = 0; i < a.m_size; i++) { if ((int)a[i] == (int)p) return i; } return -1; } static inline void rm(hkArray<void*>& a, int i) { a.m_size--; a.m_data[i] = a.m_data[a.m_size]; } extern "C" void fn_00df3ff4(void* e, void* l); struct DF { u32 z[12]; u32 m_48; hkArray<void*> m_52; void r(u64 p_); };
-void DF::r(u64 p_) { void* p = (void*)(u32)p_; if (!p) return; hkArray<void*>& a = m_52; for (int i = 0; i < a.m_size; i++) { if ((int)a[i] == (int)p) { rm(a, i); break; } } fn_00df3ff4(p, &m_48); }
+static inline int ix(const hkArray<void*>& a, void* p) { for (int i = 0; i < a.m_size; i++) { if ((int)a[i] == (long)p) return i; } return -1; } static inline void rm(hkArray<void*>& a, int i) { a.m_size--; a.m_data[i] = a.m_data[a.m_size]; } extern "C" void fn_00df3ff4(void* e, void* l); struct DF { u32 z[12]; u32 m_48; hkArray<void*> m_52; void r(u64 p_); };
+void DF::r(u64 p_) { void* p = (void*)(u32)p_; if (!p) return; hkArray<void*>& a = m_52; for (int i = 0; i < a.m_size; i++) { if ((u64)a[i] == (int)p) { rm(a, i); break; } } fn_00df3ff4(p, &m_48); }
 // as ._ZN2DF1rEy 00f2b1e4

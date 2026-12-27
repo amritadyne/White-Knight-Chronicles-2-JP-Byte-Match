@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Mp { u32 d; int n; int m_8; u32 y; u64 g(u64 k, u64 d) const __asm__("fn_00cb89d4"); void rm(u64 k) __asm__("fn_00cb8c50"); void in(u64 k, u64 v) __asm__("fn_00cb97f4"); int fk(u64 k) const __asm__("fn_00cb8a50"); }; static inline u64 ky(u64 a, u64 b) { return a < b ? (a << 32) + b : (b << 32) + a; } struct CF { u32 z[12]; Mp m_48; hkBool c(void* a, void* b) const; };
+struct Mp { u32 d; int n; u32 m_8; u32 y; u64 g(u64 k, u64 d) const __asm__("fn_00cb89d4"); void rm(u64 k) __asm__("fn_00cb8c50"); void in(u64 k, u64 v) __asm__("fn_00cb97f4"); int fk(u64 k) const __asm__("fn_00cb8a50"); }; static inline u64 ky(u64 a, u64 b) { return a < b ? (a << 32) + b : (b << 32) + a; } struct CF { u32 z[12]; Mp m_48; hkBool c(void* a, void* b) const; };
 hkBool CF::c(void* a, void* b) const { if (!a || !b) return true; const Mp& m = m_48; if (m.fk(ky((u32)a, (u32)b)) <= m.m_8) return false; return true; }
 // as ._ZNK2CF1cEPvS0_ 00f01d68

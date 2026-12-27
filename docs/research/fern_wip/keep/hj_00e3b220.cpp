@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct En { u16 t; u16 a; u32 b[4]; En* n; int ty() const { return t; } }; struct AT { u32 z[4]; En* m_16; En* m_20; En* l() const; };
-En* AT::l() const { En* e = m_16; if (!e) return e; for (En* n = m_20; n->ty() > 22; n = n->n) e = n; return e; }
+En* AT::l() const { En* e = m_16; if (!e) return e; __typeof__(m_20) b950 = m_20; for (En* n = b950; n->ty() > 22; n = n->n) e = n; return e; }
 // as ._ZNK2AT1lEv 00e3b220

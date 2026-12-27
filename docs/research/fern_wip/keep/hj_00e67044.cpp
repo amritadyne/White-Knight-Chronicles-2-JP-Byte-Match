@@ -21,12 +21,12 @@ extern "C" void fn_00c86620(void* a, int n);
 template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
   hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
   hkArray(hkFinishLoadedObjectFlag) {}
-  ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
+  ~hkArray() { if ((0x80000000 & m_capacityAndFlags) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
-  void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
+  void pushBack(const T& t) { if (m_size == (0x3fffffff & m_capacityAndFlags)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Bu { void* m_0; void* m_4; void* m_8; int m_12, m_16, m_20, m_24, m_28, m_32, m_36, m_40, m_44, m_48, m_52, m_56, m_60, m_64, m_68, m_72, m_76; }; static inline int al(int x) { return x & ~15; }
-void f(void* a, void* b, void* c, int d, int n, Bu& o) { n = (n / 16) << 4; o.m_0 = a; o.m_4 = b; o.m_8 = c; int p = al(d + 15); o.m_12 = p; o.m_20 = p; p = al(p + n * 10 / 64); o.m_16 = p; o.m_24 = p; p = al(p + n / 16); o.m_28 = p; o.m_32 = p; o.m_40 = p; o.m_44 = p; const float k = (float)(n * 40); p = al(p + (int)(k * 0.6f * 0.015625f)); o.m_36 = p; o.m_48 = p; o.m_56 = p; o.m_60 = p; p = al(p + (int)(k * 0.4f * 0.015625f)); o.m_52 = p; o.m_64 = p; o.m_72 = p; o.m_76 = p; o.m_68 = d + n; }
+void f(void* a, void* b, void* c, int d, int n, Bu& o) { n = (n / 16) << 4; o.m_4 = b; o.m_8 = c; o.m_0 = a; u32 p = al(d + 15); o.m_12 = o.m_20 = p; p = al(p + n * 10 / 64); o.m_24 = o.m_16 = p; p = al(p + n / 16); o.m_40 = o.m_44 = p; o.m_32 = o.m_28 = p; float k = (float)(n * 40); p = al(p + (u32)(k * 0.6f * 0.015625f)); o.m_56 = o.m_60 = p; o.m_48 = o.m_36 = p; p = al(p + (int)(k * 0.4f * 0.015625f)); o.m_64 = o.m_52 = p; o.m_76 = o.m_72 = p; o.m_68 = d + n; }
 // as ._Z1fPvS_S_iiR2Bu 00e67044

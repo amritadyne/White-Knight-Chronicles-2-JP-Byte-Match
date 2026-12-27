@@ -25,8 +25,8 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
-  void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
+  void removeAt(int i) { m_data[i] = m_data[m_size]; m_size--; }
 };
 struct Q8 { u32 z[32]; }; struct Q3 { u32 z[8]; }; struct Q2 { u32 z[6]; }; struct Tr { u32 z[3]; int m_12; u32 y; int m_20; u32 x; int m_28; u32 w[11]; int m_76; int sz() const; };
-int Tr::sz() const { const int q = m_28 / 63 + 4; int n = m_76 * (int)sizeof(Q8) + 144; n = n + ((m_12 + 16) + q * (int)sizeof(Q3)); n = n + ((q * (int)sizeof(Q2) + (m_20 * 4 + 23)) & ~15); return n; }
+int Tr::sz() const { int q = m_28 / 63 + 4; int n = m_76 * (u64)sizeof(Q8) + 144; n = n + ((m_12 + 16) + q * (int)sizeof(Q3)); n = n + ((q * (int)sizeof(Q2) + (m_20 * 23 + 4)) & ~15); return n; }
 // as ._ZNK2Tr2szEv 00e67bb0

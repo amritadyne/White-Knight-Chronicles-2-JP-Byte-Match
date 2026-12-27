@@ -35,6 +35,11 @@ HKCLASS = (0xc92cd0, 0x1057184)          # hkClass::hkClass and a linker stub to
 STUB = 0x1057184
 
 
+# The attribute objects' source order, where address order is not it (found by trying permutations;
+# numbers count the attributes in the order of their first store).
+ORDERS = {
+    0xf25cd8: (2, 0, 1), 0xf25eb4: (0, 3, 1, 2), 0xf25508: (1, 3, 4, 0, 8, 2, 5, 6, 11, 9, 10, 7, 12, 13),
+    0xef5b98: (0, 1, 4, 2, 5, 3, 6, 9, 10, 8, 12, 11, 7, 13, 14)}
 FLAG0 = 'hkFinishLoadedObjectFlag() : m_finishing(0) {}'
 
 
@@ -42,12 +47,15 @@ class Fail(Exception):
     pass
 
 
+MEMBER = 'struct hkMember { const char* m_name; const void* m_class; const void* m_enum; u8 m_type, m_subtype; short m_cArraySize; u16 m_flags, m_offset; const void* m_attributes; };'
+
+
 def walk(o, a, size, toc):
     """The events of the initializer: ('class', args) and ('info', slot, {offset: value}),
     values as ('g', address, offset) | ('c', n) | ('vt', stores) | ('load', value, offset)."""
     w = struct.unpack('>%dI' % (size // 4), o.read(a, size))
     r = {1: ('sp', 0), 2: ('toc', 0), 3: ('p', 0), 4: ('p', 1)}
-    stack, events, infos, local, frame, ctors = {}, [], {}, {}, 0, []
+    stack, events, infos, local, frame, ctors, fr = {}, [], {}, {}, 0, [], {}
     s16 = lambda x: (x & 0xffff ^ 0x8000) - 0x8000
     def add(v, k):
         if v is None: raise Fail('unknown base')
@@ -74,12 +82,15 @@ def walk(o, a, size, toc):
         else: raise Fail('store')
     for i, x in enumerate(w):
         op, d, b = x >> 26, x >> 21 & 31, x >> 16 & 31
+        if op in (36, 38, 44) and r.get(d) == ('p', 0): r[d] = ('c', 1)      # inside `if (initialize == 1)`
         if op == 14 and d == 1: pass                 # epilogue
         elif op == 14: r[d] = add(r.get(b), s16(x)) if b else ('c', s16(x))
         elif op == 15: r[d] = ('c', s16(x) << 16) if b == 0 else add(r[b], s16(x) << 16)
         elif op == 24: r[b] = r[d] if x & 0xffff == 0 else (('c', r[d][1] | x & 0xffff) if r[d] and r[d][0] == 'c' else None)
         elif op == 32: r[d] = load(add(r.get(b), s16(x)))
         elif op in (38, 44): store(add(r.get(b), s16(x)), ('h' if op == 44 else 'b', r[d][1]) if r.get(d) and r[d][0] == 'c' else None, 4)
+        elif op == 48 and b == 2: fr[d] = ('f', struct.unpack('>f', o.read(toc + s16(x), 4))[0])
+        elif op == 52: store(add(r.get(b), s16(x)), fr.get(d), 4)
         elif op == 21 and x & 0xffff == 0x0036: r[b] = r[d]            # & ~15 of an aligned address
         elif op == 36: store(add(r.get(b), s16(x)), r.get(d), 4)
         elif op == 62 and x & 3 == 0: store(add(r.get(b), s16(x & ~3)), r.get(d), 8)
@@ -90,7 +101,7 @@ def walk(o, a, size, toc):
         elif op == 31 and x >> 1 & 0x3ff == 444 and False: pass
         elif op == 31 and x >> 1 & 0x3ff in (0, 339, 467): pass
         elif op == 31 and x & 0xfc0007fe == 0x7c0002a6: pass
-        elif op in (11, 16, 19): pass
+        elif op in (11, 16, 19, 27): pass
         elif x == 0x60000000: pass
         elif op == 18 and x & 1:
             t = a + 4 * i + (((x & 0x3fffffc) ^ 0x2000000) - 0x2000000)
@@ -144,7 +155,7 @@ struct stub_Referenced : stub_BaseObject { u16 m_memSizeAndFlags, m_referenceCou
 def object_class(C, size, loc, ctors, level, opts):
     """The class getVtable() constructs: loc is what its constructor stores."""
     if ctors and not loc:                       # its own constructor is out of line
-        return 'struct %s : stub_Referenced { char pad[%d]; %s(hkFinishLoadedObjectFlag f) __asm__("fn_%08x"); virtual void k(); };' % (C, max(1, size - 8), C, ctors[0])
+        return 'struct %s : stub_Referenced { char pad[%d]; %s(hkFinishLoadedObjectFlag f) __asm__("fn_%08x"); virtual void k(); };' % (C, max(1, size - 8), C, ctors[0][0])
     if loc.get(0, (0,))[0] != 'g': raise Fail('no vptr %r' % loc)
     root = 'stub_Referenced'
     fields, vtab = {}, {}
@@ -157,8 +168,11 @@ def object_class(C, size, loc, ctors, level, opts):
     at_f, at_v = min(opts.get('fields', 0), level), min(opts.get('second', 0), level)
     decl, bases, inits, stm, out = [[] for _ in cls], [[] for _ in cls], [[] for _ in cls], [[] for _ in cls], []
     pos = 8
+    member = [c for c in ctors if c[1]]         # (function, offset): an aligned member's constructor
+    ctors = [c[0] for c in ctors if not c[1]]
+    if member and len(member) > 1: raise Fail('several member constructors')
     if ctors:                                   # an out-of-line base constructor
-        base_size = min(vtab) if vtab else size - 4
+        base_size = min(list(vtab) + list(fields) or [size - 4])
         out.append('struct %s_r : stub_Referenced { char pad[%d]; %s_r(hkFinishLoadedObjectFlag f) __asm__("fn_%08x"); };' % (C, base_size - 8, C, ctors[0]))
         root, pos = C + '_r', base_size
     slots, grown = 0, [0]
@@ -199,10 +213,21 @@ def object_class(C, size, loc, ctors, level, opts):
         elif t == 'v':
             pad(at_v, z)
             if y[2]: raise Fail('member vtable offset')
+            nx = [i for i in items[k:] if i[1] == 'v' and i[2][1] == y[1]]
+            if len(nx) == 1:                    # a member with two bases
+                items.remove(nx[0]); w = nx[0][0] - z
+                nv = nx[0][2][2] // 4 - 4
+                M = '%s_m%x' % (C, z)
+                out.append('struct %s_a { %s_a() {} %s virtual ~%s_a() {} %s };' % (M, M, ' '.join('virtual void a%d();' % j for j in range(nv)), M, 'char pad[%d];' % (w - 4) if w > 4 else ''))
+                out.append('struct %s_b { %s_b() {} virtual void b(); virtual ~%s_b() {} };' % (M, M, M))
+                out.append('struct %s : %s_a, %s_b { %s() {} virtual void a0(); };' % (M, M, M, M))
+                decl[at_v].append('%s m_%x;' % (M, z)); pos = z + w + 4
+                continue
             out.append('struct %s_m%x { %s_m%x() {} virtual void m(); virtual ~%s_m%x() {} };' % ((C, z) * 3))
             decl[at_v].append('%s_m%x m_%x;' % (C, z, z)); pos = z + 4
         else:
-            q = level
+            q = min(opts.get('inner', level), level)
+            if len(items) - k < opts.get('last', 0) * 3: q = level
             rest = dict((i[0], i[2]) for i in items[k:k + 2])
             if y == ('c', 0) and rest.get(z + 4) == ('c', 0) and rest.get(z + 8) == ('c', -0x80000000):
                 pad(q, z); decl[q].append('stub_Array m_%x;' % z); pos = z + 12; k += 2
@@ -211,11 +236,16 @@ def object_class(C, size, loc, ctors, level, opts):
             elif y[0] in 'chb':
                 pad(q, z); decl[q].append('%s m_%x;' % ({'c': 'int', 'h': 's16', 'b': 'char'}[y[0]], z)); stm[q].append('m_%x = %d;' % (z, y[1])); pos = z + {'c': 4, 'h': 2, 'b': 1}[y[0]]
             else: raise Fail('member %r' % (y,))
+    if member:
+        fn, z = member[0]
+        out.append('struct %s_c { __vector float m_q; %s_c(hkFinishLoadedObjectFlag f) __asm__("fn_%08x"); };' % (C, C, fn))
+        q = min(opts.get('inner', level), level)
+        pad(q, z); decl[q].append('%s_c m_c;' % C); pos = z + 16
     if size > pos: decl[-1].append('char pad_%x[%d];' % (pos, size - pos))
     prev = root
     for q, c in enumerate(cls):
         if q == level: decl[q].append('virtual void k();' + ''.join(' virtual void k%d();' % j for j in range(slots)))
-        out.append('struct %s : %s { %s %s(hkFinishLoadedObjectFlag f) : %s(f) {%s} };' % (c, ', '.join([prev] + bases[q]), ' '.join(decl[q]), c, prev, ' '.join(stm[q])))
+        out.append('struct %s : %s { %s %s(hkFinishLoadedObjectFlag f) : %s(f) {%s} };' % (c, ', '.join([prev] + bases[q]), ' '.join(decl[q]), c, prev + ('(f), m_c' if member and q == min(opts.get('inner', level), level) else ''), ' '.join(stm[q])))
         prev = c
     return '\n'.join(out)
 
@@ -241,12 +271,17 @@ def source(o, events, level, opts):
                 names[a] = uniq('%s_%x' % (kind, a))
                 body.append('static const int %s[4] = {1, 2, 3, 4};' % names[a])
             else: raise Fail(kind)
-        return ('&' if names[a].startswith('data_') else '') + names[a]
+        return names[a]
     def cls_name(v):
         if v[0] != 'g': raise Fail('name')
         return cstring(o, v[1])
     sizes = {}
     ctor = 'c92cd0'
+    if opts.get('order'):                       # attributes in the order found by a search, else by address
+        at = [i for i, e in enumerate(events) if e[0] == 'info' and all(y and y[0] in ('f', 'c', 'b', 'load') for y in e[2].values())]
+        p = [at[i] for i in opts['order']] if isinstance(opts['order'], tuple) else sorted(at, key=lambda i: events[i][1])
+        events = list(events)
+        for i, e in zip(at, [events[i] for i in p]): events[i] = e
     for k, e in enumerate(events):
         if e[0] == 'class':
             A = e[1]
@@ -267,11 +302,34 @@ def source(o, events, level, opts):
                 v, v, nm, parent, c[0][1], ifs, c[1][1], en, c[2][1], mem, c[3][1], defs, att, c[4][1] & 0xffffffff, c[5][1] & 0xffffffff))
         else:
             st = e[2]
-            if len(st) == 1 and list(st.values())[0][:1] == ('load',):
-                (z, y), = st.items()
-                if y[1][0] != 'g' or y[1][2]: raise Fail('data')
+            if all(y and y[0] == 'load' for y in st.values()):       # members whose enum or class is loaded
+                if any(y[1][0] != 'g' or y[1][2] for y in st.values()): raise Fail('data')
+                if any(z % 24 not in (0, 4, 8, 20) for z in st): raise Fail('member offsets %s' % sorted(st))
                 v = names[e[1]] = uniq('data_%x' % e[1])
-                body.append('extern u32 g_%x;\nstatic const struct { u32 m_0[%d]; u32 m_last; } %s = { {1, 2}, g_%x };' % (y[1][1], z // 4, v, y[1][1]))
+                if 'hkMember' not in seen: seen.add('hkMember'); body.append(MEMBER)
+                rows = [['0', '0', '0', '1', '0', '0', '0', '4', '0'] for _ in range(max(st) // 24 + 1)]
+                for z, y in sorted(st.items()):
+                    g = 'g_%x' % y[1][1]
+                    if g not in seen: seen.add(g); body.append('extern const void* %s;' % g)
+                    rows[z // 24][{0: 0, 4: 1, 8: 2, 20: 8}[z % 24]] = ('(const char*)' if z % 24 == 0 else '') + g
+                body.append('static const hkMember %s[] = {%s};' % (v, ', '.join('{%s}' % ', '.join(q) for q in rows)))
+                continue
+            if e[1] < 0x1550000 and all(y and y[0] == 'b' for y in st.values()):         # an attribute with hkBool members
+                v = names[e[1]] = uniq('data_%x' % e[1])
+                if 'hkFlag' not in seen: seen.add('hkFlag'); body.append('struct hkFlag { char m_b; hkFlag(bool b) : m_b(b) {} };')
+                f, z = [], 0
+                while z <= max(st):
+                    if z in st: f.append(('hkFlag m_%x;' % z, 'hkFlag(%s)' % ('true' if st[z][1] else 'false'))); z += 1
+                    elif z % 4: f.append(('char m_%x;' % z, '0')); z += 1
+                    else: f.append(('int m_%x;' % z, '1')); z += 4
+                body.append('static struct { %s } %s = { %s };' % (' '.join(q[0] for q in f), v, ', '.join(q[1] for q in f)))
+                continue
+            if e[1] >= 0x1550000 and all(y and y[0] in 'fcb' for y in st.values()):    # an attribute with a constructor
+                v = names[e[1]] = uniq('data_%x' % e[1])
+                real = any(y[0] == 'f' for y in st.values())
+                f = [(z, 'float' if real else 'int' if y[0] == 'c' else 'char', '%.9ef' % y[1] if real else str(y[1])) for z, y in sorted(st.items())]
+                body.append('struct T_%s { %s T_%s(%s) : %s {} };\nextern T_%s %s;\nT_%s %s(%s);' % (v, ' '.join('%s m_%x;' % (c, z) for z, c, y in f), v,
+                    ', '.join('%s a%x' % (c, z) for z, c, y in f), ', '.join('m_%x(a%x)' % (z, z) for z, c, y in f), v, v, v, v, ', '.join(y for z, c, y in f)))
                 continue
             if set(st) != {0, 4, 8, 12}: raise Fail('info stores %s' % sorted(st))
             nm = cls_name(st[0]); C = 'stub_' + nm.replace('::', '_')
@@ -279,7 +337,7 @@ def source(o, events, level, opts):
             v = uniq(nm.replace('::', '_') + 'TypeInfo')
             if st[12][0] == 'vt':
                 loc = {z - st[12][2]: y for z, y in st[12][1].items() if z - st[12][2] < max(size, 8)}
-                body.append(object_class(C, size, loc, [t for t, at in st[12][3] if at == st[12][2]], level, opts))
+                body.append(object_class(C, size, loc, [(t, at - st[12][2]) for t, at in st[12][3] if 0 <= at - st[12][2] < max(size, 8)], level, opts))
                 vt = 'getVtable_%s()' % C
                 F = '(f)'
             else:
@@ -318,7 +376,7 @@ def main():
         if only and a not in only or a < 0xbd0000 or a in matched and a not in mine and not only: continue
         if not 60 <= s <= 4000: continue
         h = struct.unpack('>24I', o.read(a, 96)) if s >= 96 else struct.unpack('>15I', o.read(a, 60))
-        if 0x2f830001 not in h[:6] or 0x6000ffff not in h: continue
+        if 0x2f830001 not in h[:6] or 0x6000ffff not in h and 0x6c80ffff not in h: continue
         order.append(a)
         toc = tocs.get(a)
         if toc is None: k = bisect.bisect(starts, a); toc = tocs[starts[min(k, len(starts) - 1)]]
@@ -333,16 +391,16 @@ def main():
         texts = {}
         for a, ev in todo.items():
             if a in hit: continue
-            vts = [e[2][12] for e in ev if e[0] == 'info' and e[2].get(12, (0,))[0] == 'vt']
+            vts = [e[2][12] for e in ev if e[0] == 'info' and (e[2].get(12) or (0,))[0] == 'vt']
             multi, typed = any(len(v[1]) > 1 for v in vts), any(v[2] + 12 in v[1] for v in vts)
             for level in range(5):
                 if stage < 2:
-                    opts = [dict(static=st, flag=fl) for st in ('', 'static ') for fl in ('', FLAG0)] if stage == 0 else \
-                           [dict(fields=f, second=v, flag=fl) for f in range(level + 1) for v in range(level + 1) for fl in ('', FLAG0)] if multi else []
+                    opts = [dict(static=st, flag=fl) for st in ('', 'static ') for fl in ('', FLAG0)] + [dict(order=ORDERS.get(a, 1), flag=fl) for fl in ('', FLAG0)] if stage == 0 else \
+                           [dict(fields=f, second=v, flag=fl) for f in range(level + 1) for v in range(level + 1) for fl in ('', FLAG0)] * bool(multi) + [dict(inner=f, last=n, flag=fl) for f in range(level) for n in range(3 if multi else 1) for fl in ('', FLAG0)]
                 else: opts = [dict(fields=level, second=v, types=k) for k in range(1, 1 << level) for v in range(level + 1)] if typed else []
                 for q in opts:
                     try: texts[(a, level, *sorted(q.items()))] = source(o, ev, level, q)
-                    except Fail as e: why[a] = str(e)
+                    except (Fail, TypeError, KeyError) as e: why[a] = str(e)
         res = compile_texts(texts, FLAGS.split())
         for k, r in res.items():
             a = k[0]

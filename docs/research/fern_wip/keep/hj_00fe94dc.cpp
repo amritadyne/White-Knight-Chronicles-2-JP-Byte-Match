@@ -1,6 +1,6 @@
 #include <altivec.h>
 typedef vector float V4;
-struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return 0 != m_bool; } };
 struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
@@ -29,5 +29,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 struct M3 { hkV a, b, c; }; struct C6 { union { V4 q; u8 b[16]; } u; hkV b, c; M3 m; };
-void f(const M3& v, const M3& w, C6*& p) { C6* c = p; M3& d = c->m; ((M3*)c)->a = v.a; ((M3*)c)->b = v.b; ((M3*)c)->c = v.c; d.a = w.a; d.b = w.b; d.c = w.c; c->u.b[3] = 27; p = c + 1; }
+void f(const M3& v, const M3& w, C6*& p) { C6* c = p; M3& d = c->m; d.a = w.a; ((M3*)c)->a = v.a; ((M3*)c)->b = v.b; ((M3*)c)->c = v.c; d.c = w.c; d.b = w.b; __typeof__(c->u) b48 = c->u; b48.b[3] = 27; p = c + 1; }
 // as ._Z1fRK2M3S1_RP2C6 00fe94dc

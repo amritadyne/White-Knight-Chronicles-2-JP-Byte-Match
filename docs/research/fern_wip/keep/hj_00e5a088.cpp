@@ -27,7 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
+struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 static inline void si(hkV* m) { m[0].zero(); m[1].zero(); m[2].zero(); m[0](0) = 1.0f; m[1](1) = 1.0f; m[2](2) = 1.0f; } struct Pa { void ar() __asm__("fn_00c91ca4"); void rr() __asm__("fn_00c922e8"); }; struct T4 { hkV c[3]; hkV t; void id() { si(c); t.zero(); } }; struct PP { u32 z[6]; Pa* m_24; u32 y[5]; T4 m_48, m_112; void sp(const hkV& a, const hkV& b, Pa* p); };
-void PP::sp(const hkV& a, const hkV& b, Pa* p) { if (p) p->ar(); if (m_24) m_24->rr(); m_24 = p; m_48.id(); m_112.id(); m_48.t = a; m_112.t = b; }
+void PP::sp(const hkV& a, const hkV& b, Pa* p) { if (p) p->ar(); if (m_24) m_24->rr(); m_24 = p; m_48.id(); m_112.id(); m_48.t = a; __typeof__(m_112) b216 = m_112; b216.t = b; }
 // as ._ZN2PP2spERK3hkVS2_P2Pa 00e5a088

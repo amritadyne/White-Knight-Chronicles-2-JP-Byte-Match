@@ -24,11 +24,11 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
-  void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
+  void pushBack(const T& t) { if (m_size == (0x3fffffff & m_capacityAndFlags)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct ND { ND* nx; }; struct FL { ND* h; int n; ND* get() { ND* r = h; if (r) { n--; h = r->nx; } return r; } void put(ND* p) { n++; p->nx = h; h = p; } }; struct MM; extern "C" void fn_00c8e590(MM*, int, void*, int); extern "C" void* fn_00c8e418(MM*, int, int); struct MM { char z[36]; int lim; FL f[17]; void rel(void* p, int k, int s) { if (f[k].n < lim) { FL* q = &f[k]; q->put((ND*)p); } else fn_00c8e590(this, k, p, s); } void* al(int k, int s) { FL* q = &f[k]; void* p = q->get(); if (p) return p; return fn_00c8e418(this, k, s); } };
+struct ND { ND* nx; }; struct FL { ND* h; int n; ND* get() { ND* r = h; if (r) { n--; h = r->nx; } return r; } void put(ND* p) { n++; p->nx = h; h = p; } }; struct MM; extern "C" void fn_00c8e590(MM*, int, void*, int); extern "C" void* fn_00c8e418(MM*, int, int); struct MM { char z[36]; int lim; FL f[17]; void rel(void* p, int k, int s) { if (f[k].n < lim) { (&f[k])->put((ND*)p); } else fn_00c8e590(this, k, p, s); } void* al(int k, int s) { void* p = (&f[k])->get(); if (p) return p; return fn_00c8e418(this, k, s); } };
 #define MT ((MM*)TM)
 struct Bf { void* m_0; u32 z[15]; u8 m_64; }; struct Mn { u32 z[7]; void operator delete(void* p) { MT->rel(p, 5, 28); } }; extern __thread Mn* tmn __asm__("tls_00e36834_0");
-void f(Bf& b) { if (b.m_0 && !b.m_64) TM->freeStack(b.m_0); Mn* m = tmn; if (m) delete m; tmn = 0; }
+void f(Bf& b) { if (b.m_0 && !b.m_64) TM->freeStack(b.m_0); Mn* m = tmn; tmn = 0; if (m) delete m; }
 // as ._Z1fR2Bf 00cc2e68

@@ -1,6 +1,6 @@
 #include <altivec.h>
 typedef vector float V4;
-struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return 0 != m_bool; } };
 struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
@@ -28,6 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-struct Te { hkV a, b; }; struct TI { u32 z[2]; int m_8, m_12; Te* m_16; const Te& at(int k) const { return m_16[(k + m_8) % m_12]; } void cp(Te* o) const { for (int k = 0; k < m_12; k++) { Te& d = o[k]; const Te& s = at(k); d.a.q = s.a.q; d.b.q = s.b.q; } } }; struct TW { u32 z[4]; TI** m_16; void g(void*, int i, Te* o); };
+struct Te { hkV a, b; }; struct TI { u32 z[2]; u32 m_8; int m_12; Te* m_16; const Te& at(int k) const { return m_16[(k + m_8) % m_12]; } void cp(Te* o) const { for (u32 k = 0; k < m_12; k++) { Te& d = o[k]; const Te& s = at(k); d.b.q = s.b.q; d.a.q = s.a.q; } } }; struct TW { u32 z[4]; TI** m_16; void g(void*, int i, Te* o); };
 void TW::g(void*, int i, Te* o) { m_16[i]->cp(o); }
 // as ._ZN2TW1gEPviP2Te 00f579c0

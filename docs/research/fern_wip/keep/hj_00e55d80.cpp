@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct At { u16 m_0, m_2; u32 m_4[7]; }; struct Bk { u16 m_0, m_2, m_4, m_6; u8 m_8, m_9, m_10, y; u16 m_12, w; At m_16; }; static inline int es(int a, int b) { return (a + b) * 4 + 20; }
-Bk* f(int n, int a, int b, int t) { const int s = ((32 + es(a, b)) * n + 48 + 15) & ~15; Bk* p = (Bk*)TM->allocateChunk(s, 4); At& q = p->m_16; q.m_0 = 0; q.m_2 = 3; q.m_4[6] = 0; q.m_4[0] = 0; q.m_4[1] = 0; q.m_4[2] = 0; q.m_4[3] = 0; q.m_4[4] = 0; q.m_4[5] = 0; p->m_0 = 22; p->m_4 = 0; p->m_2 = s; p->m_6 = n; p->m_8 = a; p->m_9 = b; p->m_12 = t; p->m_10 = es(a, b); return p; }
+Bk* f(int n, int a, int b, int t) { int s = ((32 + es(a, b)) * n + 48 + 15) & ~15; Bk* p = (Bk*)TM->allocateChunk(s, 4); __typeof__(p->m_16) b679 = p->m_16; At& q = b679; q.m_0 = 0; q.m_2 = 3; q.m_4[6] = q.m_4[0] = 0; q.m_4[4] = q.m_4[3] = 0; q.m_4[2] = q.m_4[1] = 0; q.m_4[5] = 0; p->m_0 = 22; u32 q295 = p->m_4; q295 = 0; p->m_2 = s; p->m_6 = n; p->m_8 = a; p->m_9 = b; p->m_12 = t; p->m_10 = es(a, b); return p; }
 // as ._Z1fiiii 00e55d80

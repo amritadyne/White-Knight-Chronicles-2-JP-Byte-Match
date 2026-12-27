@@ -24,9 +24,9 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
-  void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
+  void pushBack(const T& t) { m_data[m_size] = t; if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct WC { u32 z[20]; int m_80; int m_84; u32 m_88, m_92, m_96; int m() const; u32 bs(u32 i, u32 l) const { const u32* t = (const u32*)(m_96 + m_80) + i; const u32 o = t[0]; const u32 s = (i == l ? m_92 : t[1]) - o; return (((m_88 + m_96 + o) & 15) + s + 15) & ~15; } };
-int WC::m() const { int r = 0; const u32 n = m_84; for (u32 i = 0; i < n; i++) { int k = ((m_88 + 15) & ~15) + 112 + bs(i, n - 1); if (i < n - 1) k += bs(i + 1, n - 1); if (r < k) r = k; } return r; }
+struct WC { u32 z[20]; int m_80; int m_84; u32 m_88, m_92, m_96; int m() const; u32 bs(u32 i, u32 l) const { const u32* t = (const u32*)(m_96 + m_80) + i; const u32 o = t[0]; return (((m_88 + m_96 + o) & 15) + ((i == l ? m_92 : t[1]) - o) + 15) & ~15; } };
+int WC::m() const { int r = 0; const int n = m_84; for (u32 i = 0; i < n; i++) { int k = ((15 + m_88) & ~15) + 112 + bs(i, n - 1); if (i < n - 1) k += bs(i + 1, n - 1); if (r < k) r = k; } return r; }
 // as ._ZNK2WC1mEv 00f93684

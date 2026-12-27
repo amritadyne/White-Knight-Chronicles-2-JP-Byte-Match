@@ -21,12 +21,12 @@ extern "C" void fn_00c86620(void* a, int n);
 template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
   hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
   hkArray(hkFinishLoadedObjectFlag) {}
-  ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
+  ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (0x3fffffff & m_capacityAndFlags) * sizeof(T), 24); }
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct En { u32 z; void ar() __asm__("fn_00c91ca4"); }; typedef En* EnP;  struct Ar { EnP* d; int n; int c; void rs(int k) __asm__("fn_00c86620"); EnP& ex() { if (n == (c & 0x3fffffff)) rs(sizeof(EnP)); EnP& r = d[n]; n++; return r; } void pb(const EnP& v) { if (n == (c & 0x3fffffff)) rs(sizeof(EnP)); d[n] = v; n++; } }; struct CC { u32 z[5]; En* m_20[9]; Ar m_56; void a(En* e); };
-void CC::a(En* e) { if (m_56.n < 2 && m_20[m_56.n] == 0) m_20[m_56.n] = e; m_56.pb(e); e->ar(); }
+void CC::a(En* e) { __typeof__(m_56)& b63 = m_56; if (b63.n < 2 && m_20[m_56.n] == 0) m_20[m_56.n] = e; m_56.pb(e); e->ar(); }
 // as ._ZN2CC1aEP2En 00e5d8c8

@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Mb { u32 z; int sz() const __asm__("fn_00c94bcc"); }; struct Cl { int n() const __asm__("fn_00c92b90"); const Mb& m(int i) const __asm__("fn_00c92b9c"); }; struct TM2 { void* al(int n, int c) __asm__("fn_00c8fe78"); }; extern "C" void fn_00c86d2c(void* d, const void* s, int n);
-void* f(void*, const Cl& c, const int* p) { void* r = 0; if (p) { int s = 0; for (int i = c.n() - 1; i >= 0; i--) { if (p[i] != -1) { s = p[i] + c.m(i).sz(); break; } } r = ((TM2*)TM)->al(s, 6); fn_00c86d2c(r, p, s); } return r; }
+void* f(void*, const Cl& c, const int* p) { void* r = 0; if (p) { int s = 0; for (int i = c.n() - 1; 0 <= i; i--) { if (p[i] != -1) { s = p[i] + c.m(i).sz(); break; } } fn_00c86d2c(r, p, s); r = ((TM2*)TM)->al(s, 6); } return r; }
 // as ._Z1fPvRK2ClPKi 00d169d8

@@ -21,7 +21,7 @@ extern "C" void fn_00c86620(void* a, int n);
 template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
   hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
   hkArray(hkFinishLoadedObjectFlag) {}
-  ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
+  ~hkArray() { if ((0x80000000 & m_capacityAndFlags) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
@@ -29,5 +29,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 };
 struct CF : hkBaseObject { u16 m_4, m_6; virtual ~CF() {} virtual void c0(); void operator delete(void* p) { TM->deallocateChunk(p, static_cast<CF*>(p)->m_4, 4); } }; struct CM : hkBaseObject { virtual ~CM() {} virtual void m0(); }; struct NM : CM { }; struct NF : CF { NM m_8; virtual ~NF(); virtual void n0(); };
 __attribute__((always_inline)) inline NF::~NF() {}
-void f(u64 self) { NF* x_ = (NF*)(u32)self; x_->NF::~NF(); NF::operator delete(x_); }
+void f(u64 self) { NF* x_ = (NF*)(u32)self; NF::operator delete(x_); x_->NF::~NF(); }
 // as ._Z1fy 00e0c9f0

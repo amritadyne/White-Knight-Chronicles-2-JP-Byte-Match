@@ -24,9 +24,9 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
-  void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
+  void pushBack(const T& t) { if (m_size == (0x3fffffff & m_capacityAndFlags)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct En { u16 t; u16 a; u32 b[4]; En* n; }; struct AT { u32 z[4]; En* m_16; En* m_20; En* f(int k) const; };
-En* AT::f(int k) const { if (!m_16) return 0; if (m_16->t == k) return m_16; for (En* e = m_20; e->t > 22; e = e->n) { if (e->t == k) return e; } return 0; }
+En* AT::f(int k) const { if (!m_16) return 0; __typeof__(m_16) b444 = m_16; if (m_16->t == k) return b444; for (En* e = m_20; e->t > 22; e = e->n) { if (e->t == k) return e; } return 0; }
 // as ._ZNK2AT1fEi 00e3b2f0

@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Ck { const void* m_0; int m_4; u8 m_8; }; struct IA { u32 z[4]; int m_16, m_20; u32 y[3]; const char* m_36; u32 x; u32 m_44; void c(int f, int g, Ck* o) const; };
-void IA::c(int f, int, Ck* o) const { o[0].m_0 = this; o[0].m_4 = 64; int n = 1; if (m_16 > 0) { o[1].m_0 = m_36 + f * (m_16 * 48); o[1].m_4 = m_16 * 96; n = 2; } if (m_20 > 0) { const u32 a = m_44 + f * (m_20 * 4); Ck& c = o[n]; c.m_0 = (void*)(a & ~15u); c.m_8 = a & 15; c.m_4 = (m_20 * 8 + 15 + (a & 15)) & ~15; } }
+void IA::c(int f, int, Ck* o) const { o[0].m_0 = this; o[0].m_4 = 64; int n = 1; if (m_16 > 0) { o[1].m_0 = m_36 + f * (m_16 * 48); o[1].m_4 = m_16 * 96; n = 2; } __typeof__(m_20) b406 = m_20; if (m_20 > 0) { const u32 a = m_44 + f * (m_20 * 4); Ck& c = o[n]; c.m_0 = (void*)(a & ~15u); c.m_8 = a & 15; c.m_4 = (b406 * 8 + 15 + (a & 15)) & ~15; } }
 // as ._ZNK2IA1cEiiP2Ck 00f818f0

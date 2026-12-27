@@ -25,8 +25,8 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
-  void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
+  void removeAt(int i) { m_data[i] = m_data[m_size]; m_size--; }
 };
-struct Va { void** d; int n; int c; void rr(int k_, int s) __asm__("fn_00c86700"); void rv(int k) { const int o = c & 0x3fffffff; if (o < k) { const int c2 = o * 2; rr(k < c2 ? c2 : k, 4); } } void ss(int k) { rv(k); n = k; } }; struct C48 { void* m_0; u32 y[11]; }; struct A6 { C48* d; u16 n, c; }; struct AA { void** d; int n; int c; }; struct EN { u32 z[42]; A6 m_168; AA m_176; void gc(Va& o); };
-void EN::gc(Va& o) { const int n = m_168.n + m_176.n; o.ss(n); int i; for (i = 0; i < m_168.n; i++) { o.d[i] = m_168.d[i].m_0; } for (int j = 0; j < m_176.n; j++) { o.d[i + j] = m_176.d[j]; } }
+struct Va { void** d; int n; int c; void rr(int k_, int s) __asm__("fn_00c86700"); void rv(int k) { const int o = 0x3fffffff & c; if (o < k) { int c2 = o; c2 *= 2; rr(c2 > k ? c2 : k, 4); } } void ss(int k) { rv(k); n = k; } }; struct C48 { void* m_0; u32 y[11]; }; struct A6 { C48* d; u16 n, c; }; struct AA { void** d; int n; int c; }; struct EN { u32 z[42]; A6 m_168; AA m_176; void gc(Va& o); };
+void EN::gc(Va& o) { int n = m_168.n; n += m_176.n; o.ss(n); int i; __typeof__(o.d) b8 = o.d; for (i = 0; i < m_168.n; i++) { b8[i] = m_168.d[i].m_0; } for (int j = 0; j < m_176.n; j++) { o.d[i + j] = m_176.d[j]; } }
 // as ._ZN2EN2gcER2Va 00df3980

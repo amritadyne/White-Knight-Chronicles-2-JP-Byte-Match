@@ -1,6 +1,6 @@
 #include <altivec.h>
 typedef vector float V4;
-struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return 0 != m_bool; } };
 struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
@@ -25,8 +25,8 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
-  void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
+  void removeAt(int i) { m_data[i] = m_data[m_size]; m_size--; }
 };
 struct E8 { u8 v; E8& operator=(int x) { v = (u8)x; return *this; } operator int() const { return v; } }; struct Ot { int a, b; E8 c; }; struct DC { u32 z[16]; int m_64; u32 y[7]; int m_96, m_100, m_104; void g(int i, int n, u32 o_) const; };
-void DC::g(int i, int n, u32 o_) const { Ot* o = (Ot*)o_; int p = m_64 + m_104 + i * m_96; o->a = p & ~15; o->c = p & 15; if (i == n - 1) o->b = (m_100 + (o->c + 15)) & ~15; else o->b = (m_96 + (o->c + 15)) & ~15; }
+void DC::g(int i, int n, u32 o_) const { Ot* o = (Ot*)o_; int p = m_64 + m_104 + i * m_96; u32 q183 = o->a; q183 = p & ~15; o->c = p & 15; if (i == n - 1) o->b = (m_100 + (o->c + 15)) & ~15; else o->b = (m_96 + (o->c + 15)) & ~15; }
 // as ._ZNK2DC1gEiij 00f7eb40

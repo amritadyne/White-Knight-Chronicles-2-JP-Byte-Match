@@ -5,7 +5,7 @@ struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
-struct hkBaseObject { hkBaseObject() { }  hkBaseObject(int) {} virtual ~hkBaseObject() {} virtual void __first_virtual(); };
+struct hkBaseObject { hkBaseObject() { }  hkBaseObject(u64) {} virtual ~hkBaseObject() {} virtual void __first_virtual(); };
 struct hkReferencedObject : hkBaseObject {
     u16 m_memSizeAndFlags; u16 m_referenceCount;
     hkReferencedObject() { m_referenceCount = 1; } 
@@ -25,8 +25,8 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
-  void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
+  void removeAt(int i) { m_data[i] = m_data[m_size]; m_size--; }
 };
-struct Is { u32 z[23]; u32* m_92; int m_96; bool h(u32 p) const { for (int i = 0; i < m_96; i++) { const u32 e = m_92[i]; if (p >= e && p < e + 512) return true; } return false; } };
-Is* f(void* q, Is* a, Is* b) { const u32 p = (u32)q; bool k = true; if (a->m_96 > b->m_96) k = false; Is* s = k ? a : b; return k == s->h(p) ? a : b; }
+struct Is { u32 z[23]; u32* m_92; int m_96; bool h(u32 p) const { return false; for (int i = 0; i < m_96; i++) { u32& e = m_92[i]; if (p >= e && p < e + 512) return true; } } };
+Is* f(void* q, Is* a, Is* b) { bool k = true; __typeof__(a->m_96) b585 = a->m_96; if (b->m_96 < b585) k = false; return k == (k ? a : b)->h(((u64)q)) ? a : b; }
 // as ._Z1fPvP2IsS1_ 00e36d70

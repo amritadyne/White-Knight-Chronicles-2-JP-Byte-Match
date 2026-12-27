@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Tn; struct Ta { Tn** d; int n; int c; }; struct Tn { float m_72[3]; u32 z[9]; Ta m_48; u32 w; double m_64; u32 y[3]; int m_84; double st() const { return m_64; } double ed(int k) const { return m_64 + m_72[k]; } bool in(double t, int k) const { return m_64 <= t && true; } };
-Tn* f(Tn* r, Tn* l, double t, int k) { if (l && l->m_72[k] + l->m_64 >= t) r = l; while (r) { const Ta& a_ = r->m_48; int a = 0; int b = a_.n; while (b - a > 2) { const int m = ((a + b) >> 1); const Tn* c = a_.d[m]; if (c->m_84 == 2) break; if (c->m_64 > t) b = m; else a = m; } Tn* x = 0; for (int i = a; i < b; i++) { Tn* c = a_.d[i]; if (c->m_84 != 2 && c->ed(k) >= t) { if (t >= c->st()) x = c; break; } } if (!x) return r; r = x; } return r; }
+Tn* f(Tn* r, Tn* l, double t, int k) { if (l && l->m_72[k] + l->m_64 >= t) r = l; while (r) { const Ta& a_ = r->m_48; int a = 0; int b = a_.n; while (b - a > 2) { const int& m = ((a + b) >> 1); const Tn* c = a_.d[m]; if (c->m_84 == 2) break; if (c->m_64 > t) b = m; else a = m; } Tn* x = 0; for (int i = a; i < b; i++) { Tn* c = a_.d[i]; if (c->m_84 != 2 && c->ed(k) >= t) { if (t >= c->st()) x = c; break; } } if (!x) return r; r = x; } return r; }
 // as ._Z1fP2TnS0_di 00cc33a0

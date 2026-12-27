@@ -18,7 +18,7 @@ struct hkReferencedObject : hkBaseObject {
     void addReference() const __asm__("fn_00c91ca4"); void removeReference() const __asm__("fn_00c922e8");
 };
 extern "C" void fn_00c86620(void* a, int n);
-template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
+template <class T> struct hkArray { T* m_data; int m_size; u32 m_capacityAndFlags;
   hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
   hkArray(hkFinishLoadedObjectFlag) {}
   ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
@@ -27,7 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
+struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 struct TS { u32 z[4]; float m_16; u8 y[3]; u8 m_23; u32 x[2]; hkV m_32, m_48, m_64, m_80; void g(hkV* o) const; };
-void TS::g(hkV* o) const { o->q = m_32.q; (*o)(3) = m_16; o++; o->q = m_48.q; (*o)(3) = m_16; o++; o->q = m_64.q; (*o)(3) = m_16; o++; if (m_23) { o->q = vec_add(m_32.q, m_80.q); (*o)(3) = m_16; o++; o->q = vec_add(m_48.q, m_80.q); (*o)(3) = m_16; o++; o->q = vec_add(m_64.q, m_80.q); (*o)(3) = m_16; o++; } }
+void TS::g(hkV* o) const { o->q = m_32.q; (*o)(3) = m_16; o++; o->q = m_48.q; (*o)(3) = m_16; o++; o->q = m_64.q; (*o)(3) = m_16; o++; __typeof__(m_32) b994 = m_32; if (m_23) { o->q = vec_add(b994.q, m_80.q); (*o)(3) = m_16; o++; o->q = vec_add(m_48.q, m_80.q); (*o)(3) = m_16; o++; o->q = vec_add(m_64.q, m_80.q); (*o)(3) = m_16; o++; } }
 // as ._ZNK2TS1gEP3hkV 00d93d78

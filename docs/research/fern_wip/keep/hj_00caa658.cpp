@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct E { u8 a, b, c, d, e, f, g, h; }; struct Je { u8 a, b, c; }; struct TP { u32 z[20]; int m_80, m_84; E m_88[2]; int m_104; int g(const Je& j) const; };
-int TP::g(const Je& j) const { const int k = j.b; for (int i = 0; i < m_104; i++) { const E& e = m_88[i]; if (e.d == k && e.e == j.a) return e.f; } if (j.c == 1) return j.b; return j.b + m_80; }
+int TP::g(const Je& j) const { for (int i = 0; i < m_104; i++) { E e = m_88[i]; if (e.d == (j.b) && e.e == j.a) return e.f; } if (j.c == 1) return j.b; return j.b + m_80; }
 // as ._ZNK2TP1gERK2Je 00caa658

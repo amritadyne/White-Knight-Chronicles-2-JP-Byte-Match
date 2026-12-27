@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 static inline u8 cv(float f) { return (u8)(f * 7.0f) + 7; }
-void f(const float* p, u8* o) { u8 z = cv(p[2]), y = cv(p[1]), w = cv(p[3]), x = cv(p[0]); o[0] = x | (y << 4); o[1] = z | (w << 4); }
+void f(const float* p, u8* o) { const u8& z = cv(p[2]), y = cv(p[1]), w = cv(p[3]), x = cv(p[0]); o[1] = z | (w << 4); o[0] = x | (y << 4); }
 // as ._Z1fPKfPh 00f9ba30

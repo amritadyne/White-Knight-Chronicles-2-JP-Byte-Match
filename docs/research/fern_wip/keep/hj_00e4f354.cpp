@@ -1,6 +1,6 @@
 #include <altivec.h>
 typedef vector float V4;
-struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return 0 != m_bool; } };
 struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
@@ -21,7 +21,7 @@ extern "C" void fn_00c86620(void* a, int n);
 template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
   hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
   hkArray(hkFinishLoadedObjectFlag) {}
-  ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
+  ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (0x3fffffff & m_capacityAndFlags) * sizeof(T), 24); }
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
@@ -29,5 +29,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 struct Ry { hkV a, b; }; struct B1 { virtual void b1(); }; struct B2 { virtual void b2(); }; struct B0 { u32 z[4]; }; struct Cx : B0, B1, B2 { }; struct Cc { virtual ~Cc() {} virtual void c0(); }; struct Rs { u32 a[6]; }; extern "C" Rs fn_01056e24(const void* t, const hkV& a, const hkV& b, Cc& c); struct Kc : Cc { const Ry* m_4; B2* m_8; B1* m_12; u32 m_16; u32 m_20; Kc(const Ry& r, Cx* b, u32 k) : m_4(&r), m_8(b), m_12(b), m_16(k), m_20(0) {} virtual void c0(); }; struct KR { u32 z[5]; void* m_20; void c(const Ry& r, Cx* x, u32 k) const; };
-void KR::c(const Ry& r, Cx* x, u32 k) const { Kc c(r, x, k); Rs s = fn_01056e24(m_20, r.a, r.b, c); }
+void KR::c(const Ry& r, Cx* x, u32 k) const { Kc c(r, x, k); __typeof__(r.b) b233 = r.b; Rs s = fn_01056e24(m_20, r.a, b233, c); }
 // as ._ZNK2KR1cERK2RyP2Cxj 00e4f354

@@ -1,0 +1,2 @@
+from alt2 import R
+R('00fd2240',[('void in(u64 k, u64 v)',['void in(u64 k, u32 v)','void in(u64 k, const Cl* v)','int in(u64 k, u64 v)']),('const u32 v = m',['const u64 v = m','u32 v = (u32)m','const int v = m']),('m.in((u64)(u32)c, v | 1);',['m.in((u64)(u32)c, (u32)v | 1);','m.in((u64)(u32)c, (u32)((int)v | 1));','{ const u32 w = v | 1; m.in((u64)(u32)c, w); }','m.in((u64)(u32)c, (const Cl*)(v | 1));','m.in((u64)(u32)c, (const Cl*)((u32)v | 1));'])])

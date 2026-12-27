@@ -1,6 +1,6 @@
 #include <altivec.h>
 typedef vector float V4;
-struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return 0 != m_bool; } };
 struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Pr; extern "C" void fn_00cb92e4(Pr& p, const void* a, const void* b);
-void f(u64 a_, const char* const* b, Pr* w) { const char* const* a = (const char* const*)(u32)a_; while (a < b) { if (*a <= (const char*)9) { a++; } else { fn_00cb92e4(*w, *a, *a); switch (**a) { case 'E': case 'S': case 'T': case 'l': a += 3; break; case 'L': case 'O': fn_00cb92e4(*w, a[3], a[3]); a += 4; break; case 'M': a += 2; break; case 'N': case 'P': case 'p': a++; break; default: return; } } } }
+void f(u64 a_, const char* const* b, Pr* w) { const char* const* a = (const char* const*)(u32)a_; while (a < b) { if (*a <= (const char*)9) { a++; } else { fn_00cb92e4(*w, *a, *a); switch (**a) { case 'E': case 'S': case 'T': case 'l': a += 3; break; a += 4; break; case 'M': a += 2; case 'L': case 'O': fn_00cb92e4(*w, a[3], a[3]); break; case 'N': case 'P': case 'p': a++; break; default: return; } } } }
 // as ._Z1fyPKPKcP2Pr 00cc41f8

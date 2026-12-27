@@ -28,6 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Pv { unsigned long long v; }; struct Pr { u32 k; u32 al; Pv v; }; struct WO { u32 z[30]; hkArray<Pr> m_120; __attribute__((always_inline)) Pv fw_rp(u32 k); };
-inline Pv WO::fw_rp(u32 k)  { hkArray<Pr>& a = m_120; for (int i = 0; i < a.getSize(); i++) { if (a[i].k == k) { Pv v = a[i].v; a.m_size--; for (; i < a.getSize(); i++) a[i] = a[i + 1]; return v; } } Pv n; n.v = 0; return n; }
+inline Pv WO::fw_rp(u32 k)  { hkArray<Pr>& a = m_120; for (u32 i = 0; i < a.getSize(); i++) { if (a[i].k == k) { Pv v = a[i].v; a.m_size--; for (; i < a.getSize(); i++) a[i] = a[i + 1]; return v; } } Pv n; n.v = 0; return n; }
 Pv f(u64 self, int k) { return ((WO*)(u32)self)->fw_rp((u32)k); }
 // as ._Z1fyi 00e2004c

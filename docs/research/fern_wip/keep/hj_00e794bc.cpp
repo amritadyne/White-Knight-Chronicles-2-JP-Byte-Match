@@ -24,9 +24,9 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
-  void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
+  void pushBack(const T& t) { if (m_size == (0x3fffffff & m_capacityAndFlags)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 extern "C" void fn_00e79080(); extern "C" void fn_00e7920c(); extern "C" void fn_00e79494(); extern "C" void fn_00e79454(); extern "C" void fn_00e79414(); extern "C" void fn_00e793d4(); extern "C" void fn_00e790cc(); extern "C" void fn_00e79314(); extern "C" void fn_00e792d0(); extern "C" void fn_00e79290(); extern "C" void fn_00e791a0(); extern "C" void fn_00e795d0(); struct Fe { void (*f[12])(); hkBool a, b, c; }; extern "C" void fn_00d7ad00(void* d, const Fe& f, int a, int b);
-void f(void* d) { Fe e; e.f[0] = fn_00e79080; e.f[1] = fn_00e7920c; e.f[2] = fn_00e79494; e.f[3] = fn_00e79454; e.f[4] = fn_00e79414; e.f[5] = fn_00e793d4; e.f[6] = fn_00e790cc; e.f[7] = fn_00e79314; e.f[8] = fn_00e792d0; e.f[9] = fn_00e79290; e.f[10] = fn_00e791a0; e.f[11] = fn_00e795d0; e.a = true; e.b = false; e.c = false; fn_00d7ad00(d, e, 17, 22); fn_00d7ad00(d, e, 22, 22); }
+void f(void* d) { Fe e; e.f[0] = fn_00e79080; e.f[1] = fn_00e7920c; e.f[2] = fn_00e79494; e.f[3] = fn_00e79454; e.f[4] = fn_00e79414; e.f[5] = fn_00e793d4; e.f[6] = fn_00e790cc; e.f[7] = fn_00e79314; e.f[8] = fn_00e792d0; e.f[9] = fn_00e79290; e.f[10] = fn_00e791a0; e.f[11] = fn_00e795d0; e.a = true; e.c = e.b = false; fn_00d7ad00(d, e, 22, 22); fn_00d7ad00(d, e, 17, 22); }
 // as ._Z1fPv 00e794bc

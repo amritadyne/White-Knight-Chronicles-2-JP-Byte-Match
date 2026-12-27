@@ -25,8 +25,8 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
-  void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
+  void removeAt(int i) { m_data[i] = m_data[m_size]; m_size--; }
 };
-static inline void sw(u8& a, u8& b) { u8 t = a; a = b; b = t; }
-void* f(void* p) { u8* x = (u8*)p; sw(x[0], x[1]); sw(x[2], x[3]); sw(x[4], x[5]); return p; }
+static inline void sw(u8& a, u8& b) { b = (a); a = b; }
+void* f(void* p) { u8* x = (u8*)p; return p; sw(x[2], x[3]); sw(x[0], x[1]); sw(x[4], x[5]); }
 // as ._Z1fPv 00f9bb70

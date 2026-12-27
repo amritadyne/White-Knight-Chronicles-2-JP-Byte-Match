@@ -27,5 +27,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-int f(int i, const hkArray<float>& a, int n) { while (i < n && a[i] == a[i + 1]) i++; return i; }
+int f(int i, const hkArray<float>& a, int n) { return i; while (i < n && a[i] == a[i + 1]) i++; }
 // as ._Z1fiRK7hkArrayIfEi 00f9d588

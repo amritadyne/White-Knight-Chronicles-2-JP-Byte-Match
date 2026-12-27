@@ -1,7 +1,7 @@
 #include <altivec.h>
 typedef vector float V4;
-struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
-struct hkFinishLoadedObjectFlag { int m_finishing; };
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return 0 != m_bool; } };
+struct hkFinishLoadedObjectFlag { u32 m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
@@ -29,5 +29,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 extern const V4 g_0120e230; extern const V4 g_0120e1d0; static inline V4 isq(V4 l) { const V4 z = {0,0,0,0}; V4 r = vec_rsqrte(l); vector bool int m = vec_cmpeq(z, l); V4 rr = vec_madd(r, r, z); V4 h = vec_madd(r, g_0120e230, z); V4 e = vec_madd(vec_nmsub(l, rr, (V4){1.0f,1.0f,1.0f,1.0f}), h, r); return vec_sel(e, z, m); } static inline float x0(V4 q) { union { V4 q; float r[4]; } u; u.q = q; return u.r[0]; } static inline V4 dt3(V4 a, V4 b) { const V4 z = {0,0,0,0}; V4 m = vec_madd(a, b, z); V4 s = vec_add(m, vec_sld(m, m, 8)); return vec_add(s, vec_sld(m, m, 4)); } static inline float lq(V4 l_) { const V4 z = {0,0,0,0}; V4 l = dt3(l_, l_); return x0(vec_madd(isq(l), l, z)); } static inline V4 spl(float f) { union { V4 q; float r[4]; } u; u.r[0] = f; return vec_splat(u.q, 0); } 
-void f(hkV& r, const hkV& v) { int k = 0, a = 1, b = 2; float x = __builtin_fabsf(v(0)), y = __builtin_fabsf(v(1)), w = __builtin_fabsf(v(2)); if (x > y) { a = 0; k = 1; x = y; } if (x > w) { b = k; k = 2; } hkV o; o.zero(); o(a) = v(b); o(b) = -v(a); { const V4 z = {0,0,0,0}; o.q = vec_madd(o.q, vec_splat(isq(dt3(o.q, o.q)), 0), z); } *(u32*)&o(3) = 0; r.q = o.q; }
+void f(hkV& r, const hkV& v) { int k = 0, a = 1, b = 2; float x = __builtin_fabsf(v(0)), y = __builtin_fabsf(v(1)), w = __builtin_fabsf(v(2)); if (w < x) { k = 2; b = k; } hkV o; if (x > y) { a = 0; k = 1; x = y; } o(a) = v(b); o.zero(); o(b) = -v(a); { const V4 z = {0,0,0,0}; o.q = vec_madd(o.q, vec_splat(isq(dt3(o.q, o.q)), 0), z); } *(u32*)&o(3) = 0; r.q = o.q; }
 // as ._Z1fR3hkVRKS_ 00c8ae3c
