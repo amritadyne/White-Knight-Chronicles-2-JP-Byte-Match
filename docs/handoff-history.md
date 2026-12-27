@@ -16,6 +16,39 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, copied pairs and constructors (2026-12-27): 79 functions**
+  (`src/game/pair_*.cpp`, `src/game/pool_*.cpp`). `tools/research/copies.py
+  10240 a1ff20` lists pairs of unmatched copies; those under 220 bytes were
+  written by hand as `tpl.py` templates and searched with `climb.py`.
+  - **An unused saved register and two vtable stores in a row in a
+    constructor** (fn_00536fd4's neighbours, fn_009038e8): the base class has
+    an inline virtual destructor (`virtual ~Cb() {}`) and an inline empty
+    constructor, and the calls after it are `nothrow`. The landing pad goes
+    away, its register save stays. With a call that may throw the pad stays
+    (`stw r30,0(r31); bl _Unwind_Resume`, fn_00733540).
+  - A `u64` parameter goes unextended to a function of the same file and is
+    `extsw`/`clrldi` later (00146db4). `lwz; extsw` = u32 field to an int
+    parameter (0069dde0).
+  - `lwz; rldicl r0,r0,49,63` = a `bool b : 1` field tested directly. On a
+    64-bit unit, `u8 b() const { return b; }` gives `rldicl; cmpwi`, a direct
+    `(u32)(v >> 63)` gives `rldicl; cmpdi` (00508fa4, 001a7e4c).
+  - `if (x->b) n++` with a `u16 n` gives `srawi; xor; subf; neg; rlwinm`
+    (003c9f30).
+  - Two zeros in separate registers: one of the members is a `float`
+    (004e2f60, 0052efd0).
+  - `std::min`/`max` by reference: arguments stored to the stack and read
+    through the chosen address (0018acd4).
+  - `lvlx; vspltw` of a constant = `vsplat(1.0f)` (`include/wkc2_ppu.h`),
+    1bdbcc and its copies.
+  - A call through a table of member function pointers: `(a->*t[i].f)()`
+    (00125104).
+  - `return e` where the pointer is extended again (`ext r3,r3`): the return
+    type is another pointer type than the variable's (0046f32c).
+  - Not matched, best score: 00432e70 91% (order of `mr r27,r3`), 0053bff4
+    29%, 004d56f0 50%, 00733540 58%, 002a4464 and its three copies (one more
+    register for a local's address), 001ffec4 (the `return 0` block comes
+    first), 0046865c 86%, 0056f254, 002f3638 (`li r5,0` hoisted), 0044ba84,
+    0019875c 72%, 001513c0 92%.
 - **Heron, functions with allocator handles (2026-12-26): 84 functions, `src/game/pool_*.cpp`.**
   `fn_0002b48c(tag)` is the *constructor* `K::K(int)` of a 12-byte handle
   (`struct K { u32 a, b, c; K(int); K() {} };`), not a function that returns a
