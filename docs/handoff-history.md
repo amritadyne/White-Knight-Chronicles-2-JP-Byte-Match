@@ -16,7 +16,7 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Heron, ports of matched functions to their look-alikes (2026-12-27): 240
+- **Heron, ports of matched functions to their look-alikes (2026-12-27): 270
   functions** (`src/game/pair_*.cpp`, `sib_*.cpp`). `tools/research/resemble.py`
   lists the unmatched functions whose opcodes resemble a matched one anywhere
   (390 at 0.86 or more). Take the sibling's own source, its flags included
@@ -45,11 +45,28 @@ Add a finished session's notes at the top of "Sessions".
     in ours: the callee returns `void` or a pointer (00101024, 002a4464).
     `(u32)f` is `fctidz`, `(int)f` `fctiwz` (00325c14).
   - 003d7fd4 (chains of tail calls) needs `-fno-crossjumping`.
+  - Loops over button ids (`fn(w, v, base + i)`) with v/w or s/v in swapped
+    registers: put the loop in an inline helper `rel(W*, void*, u32 b, int n)`
+    (00804dcc). A bounds check returning `clrldi r3`: `int i; (u32)i < n` with a
+    `u32` return (004300f4). `mulli` kept in a loop: go through a member
+    `at(i)` (002912d4). `clrldi r4` before a call: a `void*` parameter given
+    an int field (002f3288 family).
+  - `li r0,0` early and one exit: `u32 found = 0; ... found = r; break; }
+    return found;` (0042ed74). A byte clear at an odd offset is one
+    `__builtin_memset(a + 310, 0, 32)` (0076e210, 0076a844, 0032b61c).
+  - `std` then `ld` of a pair of words: `Id id = {k1, k2}; u64 key =
+    *(u64*)&id` inside the lookup (0047dfc8, 0047e2dc).
+  - Loader callees returning `int` also decide which tail `mr r3` goes where
+    (0045c6a4). An array walked through a `void*` (`p = (char*)p + 4`) keeps
+    its own pointer instead of base + index (005c1b20).
   - Not matched: 005f2500 91% (three stores through the same pointer),
     001229fc 96% (r30/r31 swapped), 00436f84 and 00462de0 99% (`add` and `cmpw`
     operand order), 0037ae64 98%, 0048e9b0 (first swap buffer in the red zone,
     second one through an address in r5), 0038de48 66%, 004480c4 94%,
-    00495dd4 87%, 000e9958 61%, 00814af4 86%.
+    00495dd4 87%, 000e9958 61%, 00814af4 86%, 00441650 95% and 004a6938 99%
+    (`cmpw` order), 00965e4c 95%, 001776a8 67%, 0056fb48 83%, 00607230 85%,
+    00798168 83%, 004408e8 87%, 004855cc and 0048590c 97% (`mr r10,r3` and
+    `li r8,0` swapped), 001444e4 84%, 007951b0 and 006d5708 76%, 0023425c 52%.
 
 - **2026-12-27, Warden: the doctor's findings as automatic forms: 3 matches,
   not worth running again as it is.** `tools/research/doctor/auto.py` on

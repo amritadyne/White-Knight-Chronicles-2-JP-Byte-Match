@@ -1,0 +1,5 @@
+#include "wkc2.h"
+extern "C" { int fn_00038f84(void*); int fn_00038fc0(void*, void*, int); int fn_0003928c(void*, void*); int fn_000394a4(void*, const char*); int fn_00039a08(void*); int fn_0037a360(void*); void* fn_0037a3c4(void*, int); void fn_00bc66e0(void*, u32, int, int (*)(const void*, const void*)); }
+extern "C" int fn_0045c190(const void*, const void*);
+struct S { void* a; void* list; u16 cap; u16 n; u32 b0 : 1, b1 : 31; }; static void __attribute__((noinline)) stub_0045c2e4(void* p) { __asm__ volatile ("" : : "r"(p)); } extern S* g_0045c6a4_0; extern const char g_0045c6a4_1[];
+extern "C" int fn_0045c6a4(S* s, void* a, void* b, int n) { if (a == 0 || b == 0 || n == 0) return 0; if (!(u8)fn_0037a360(a)) return 0; stub_0045c2e4(s); s->a = a; g_0045c6a4_0 = s; char l[2096] __attribute__((aligned(8))); fn_00038f84(l); fn_000394a4(l, g_0045c6a4_1); fn_00038fc0(l, b, n); fn_0003928c(l, fn_0037a3c4(a, 1)); fn_00039a08(l); if (s->n > 1) fn_00bc66e0(s->list, s->n, 24, fn_0045c190); s->b0 = 1; return 1; }

@@ -3464,3 +3464,4 @@ src/game/pair_0002d750.cpp -O2 -fno-schedule-insns
 src/game/pair_003d7fd4.cpp -O2 -fno-crossjumping
 src/game/pair_00556a2c.cpp -O2 -fno-tree-dce
 src/game/pair_007c62d8.cpp -O2 --param max-pending-list-length=1
+src/game/pair_0045c6a4.cpp -O2 -fno-strict-aliasing
