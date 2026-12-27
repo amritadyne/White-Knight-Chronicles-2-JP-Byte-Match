@@ -3,9 +3,10 @@ of resemble.py): renames the callees, globals and strings, then hill-climbs over
 small edits of the source: a number replaced by the new one or moved by the same
 difference, operands swapped, a comparison turned round.
   python tools/research/port_sib.py LIST OUTDIR [SECONDS]
-LIST: lines of resemble.py. Solved ones go to OUTDIR/ADDR.cpp (ready for
+LIST: lines of resemble.py; WKC2_FAR=0.4 edits farther ones too. Solved ones go to OUTDIR/ADDR.cpp (ready for
 src/game/); the best of the others to OUTDIR/best_ADDR.txt with its distance."""
 import difflib
+import os
 import re
 import sys
 import time
@@ -22,7 +23,7 @@ for l in open('config/flags.txt'):
     p = l.split(None, 1)
     if len(p) == 2 and p[0].endswith('.cpp'): FLAGS[Path(p[0]).name] = p[1].split()
 KEEP = 6
-FAR = 0.12          # farther than this from the original: needs a human, not small edits
+FAR = float(os.environ.get('WKC2_FAR') or 0.12)          # farther than this from the original: needs a human, not small edits
 
 
 SYM = {}
@@ -235,4 +236,4 @@ def main():
         print('round %d: %d versions, %d solved, %d left, %d s' % (rnd, len(texts), solved, len(S), time.time() - t0), flush=True)
 
 
-main()
+if __name__ == '__main__': main()

@@ -183,8 +183,15 @@ Add a finished session's notes at the top of "Sessions".
     004673ac/004682e4 (a tail call where the original has `bl`); 0057ca60,
     005b4b50, 005bd00c (one template: a list in a pool); 001bc92c/001bfad4;
     00099830/00099ac8/0009b1fc; 0018c5f4/0018c65c.
-  **Third part (37,402 to 37,565): table sorts, look-alikes, Havok-allocator
+  **Third part (37,402 to 37,582): table sorts, look-alikes, Havok-allocator
   landing pads.**
+  - **`tools/research/tplrand.py`: random mutations of hand-written templates**
+    (statements moved, compares turned, temporaries added or inlined, int types
+    exchanged, tests split) scored by instruction, 100 tries a second. On the
+    first 40 of 180 templates that had stopped at 0.01-0.12 it solved 17, most
+    within 64 to 900 tries (0033dee8, 00340a38, 006139ec, 00575d60, 00473ce8,
+    0049bd24). Write a function until it is within 0.1, then leave it to this.
+    `port_sib.py` with `WKC2_FAR=0.45` makes such templates from look-alikes.
   - **Table sorts** (a cocktail sort over a global table, 46 of about 50):
     `int lo = 0; int hi = g->n - 1; do { sw = false; { R* p = &g->list[lo]; R* q
     = p + 1; for (i = lo + 1; i <= hi; i++) { if (p->key >= q->key) { swap; sw =
