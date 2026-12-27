@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 24.782% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">37,551 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 24.811% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">37,561 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 17.51% matched, 17.51% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="69.84" width="3.90" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
@@ -415,13 +415,13 @@
 <rect x="4.04" y="205.54" width="11.46" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
 <rect x="4.04" y="205.54" width="11.46" height="2.04" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_00098248: 44.06% matched, 44.06% fuzzy, 1,988 bytes</title>
+<g><title>auto_00098248: 58.35% matched, 58.35% fuzzy, 1,988 bytes</title>
 <rect x="0.00" y="207.59" width="5.79" height="9.23" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="0.00" y="212.75" width="5.79" height="4.07" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="0.00" y="211.43" width="5.79" height="5.38" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>Havok_hkMySimpleShapePhantom: 34.07% matched, 34.07% fuzzy, 1,984 bytes</title>
+<g><title>Havok_hkMySimpleShapePhantom: 68.95% matched, 68.95% fuzzy, 1,984 bytes</title>
 <rect x="5.79" y="207.59" width="5.77" height="9.23" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="5.79" y="213.67" width="5.77" height="3.14" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="5.79" y="210.45" width="5.77" height="6.36" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>Havok_MyCdPointCollector: 0.00% matched, 0.00% fuzzy, 1,352 bytes</title>
 <rect x="11.56" y="207.59" width="3.94" height="9.23" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -492,9 +492,9 @@
 <rect x="20.00" y="227.60" width="10.11" height="2.50" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="20.00" y="229.92" width="10.11" height="0.17" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>Havok_HavokDynamic: 3.43% matched, 3.43% fuzzy, 15,180 bytes</title>
+<g><title>Havok_HavokDynamic: 12.86% matched, 12.86% fuzzy, 15,180 bytes</title>
 <rect x="0.00" y="230.09" width="22.82" height="17.87" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="0.00" y="247.35" width="22.82" height="0.61" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="0.00" y="245.67" width="22.82" height="2.30" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>Havok_CFootRaycastInterface: 20.31% matched, 20.31% fuzzy, 2,344 bytes</title>
 <rect x="22.82" y="230.09" width="7.30" height="8.63" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -1186,9 +1186,9 @@
 <rect x="169.57" y="180.48" width="10.27" height="5.23" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="169.57" y="185.20" width="10.27" height="0.51" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_00176934: 29.80% matched, 29.80% fuzzy, 1,208 bytes</title>
+<g><title>auto_00176934: 54.97% matched, 54.97% fuzzy, 1,208 bytes</title>
 <rect x="179.84" y="124.70" width="3.36" height="9.65" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="179.84" y="131.48" width="3.36" height="2.88" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="179.84" y="129.05" width="3.36" height="5.31" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CEffectCharacter: 21.96% matched, 21.96% fuzzy, 2,496 bytes</title>
 <rect x="183.20" y="124.70" width="6.94" height="9.65" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -2051,10 +2051,9 @@
 <g><title>auto_002cd658: 0.00% matched, 0.00% fuzzy, 1,308 bytes</title>
 <rect x="60.42" y="472.76" width="5.65" height="6.21" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_002cdb74: 26.36% matched, 26.36% fuzzy, 4,628 bytes</title>
+<g><title>auto_002cdb74: 49.35% matched, 49.35% fuzzy, 4,628 bytes</title>
 <rect x="66.08" y="466.30" width="9.81" height="12.68" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="66.08" y="475.64" width="9.81" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="66.08" y="475.64" width="9.81" height="3.34" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="66.08" y="472.72" width="9.81" height="6.26" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMapCmdBuffInternal: 90.40% matched, 90.40% fuzzy, 708 bytes</title>
 <rect x="75.88" y="453.39" width="14.82" height="1.28" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -8971,8 +8970,9 @@
 <rect x="622.48" y="79.31" width="8.64" height="14.88" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="622.48" y="92.57" width="8.64" height="1.63" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CDioramaPart: 0.00% matched, 0.00% fuzzy, 604 bytes</title>
+<g><title>CDioramaPart: 100.00% matched, 100.00% fuzzy, 604 bytes</title>
 <rect x="631.12" y="64.00" width="4.30" height="3.77" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="631.12" y="64.00" width="4.30" height="3.77" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMemRefOffsetObject_2: 0.00% matched, 0.00% fuzzy, 544 bytes</title>
 <rect x="635.42" y="64.00" width="3.87" height="3.77" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -9014,9 +9014,9 @@
 <rect x="648.23" y="64.00" width="10.91" height="1.76" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="648.23" y="64.00" width="10.91" height="1.76" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CDioramaResourceLibrary: 12.55% matched, 12.55% fuzzy, 3,760 bytes</title>
+<g><title>CDioramaResourceLibrary: 24.57% matched, 24.57% fuzzy, 3,760 bytes</title>
 <rect x="648.23" y="65.76" width="10.91" height="9.26" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="648.23" y="73.86" width="10.91" height="1.16" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="648.23" y="72.75" width="10.91" height="2.28" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CDioramaFileWriter: 100.00% matched, 100.00% fuzzy, 36 bytes</title>
 <rect x="648.23" y="75.02" width="0.38" height="2.53" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
