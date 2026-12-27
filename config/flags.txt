@@ -3788,3 +3788,11 @@ src/game/pair_009b0998.cpp -O2 -fno-branch-count-reg
 src/game/pair_006b3d44.cpp -O2 -fno-tree-sink
 src/game/pair_006baaf8.cpp -O2 -fno-tree-sink
 src/game/pair_009a3690.cpp -O2 -fexceptions
+src/game/pair_001d2354.cpp -O2 -fno-tree-sink
+src/game/pair_004288e8.cpp -O2 -fno-tree-sink
+src/game/pair_0059d03c.cpp -O2 -fno-tree-sink
+src/game/pair_006768f4.cpp -O2 -fno-tree-sink
+src/game/pair_006a0f58.cpp -O2 -fno-tree-sink
+src/game/pair_00837110.cpp -O2 -fno-tree-sink
+src/game/pair_0086ba10.cpp -O2 -fno-tree-sink
+src/game/pair_009bc3e0.cpp -O2 -fno-tree-sink
