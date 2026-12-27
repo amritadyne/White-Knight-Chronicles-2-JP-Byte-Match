@@ -16,7 +16,7 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Heron, ports of matched functions to their look-alikes (2026-12-27): 195
+- **Heron, ports of matched functions to their look-alikes (2026-12-27): 240
   functions** (`src/game/pair_*.cpp`, `sib_*.cpp`). `tools/research/resemble.py`
   lists the unmatched functions whose opcodes resemble a matched one anywhere
   (390 at 0.86 or more). Take the sibling's own source, its flags included
