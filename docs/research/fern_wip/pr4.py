@@ -1,18 +1,15 @@
-exec(open(__import__('os').environ['S']+'/pr2.py').read().split('P=iter')[0])
-import re,os,itertools
-s=rd(0x4958d4); T={'0':s}
-decl=re.search(r'struct Rec \{.*?\};',s)[0]
-for bits in itertools.product((0,1),repeat=6):
-    u=s.replace(decl,'struct Rec { '+' '.join(f'{"Any" if b else ("char*" if i==0 else "int")} {n};' for i,(n,b) in enumerate(zip('abcdef',bits)))+' };')
-    for n,b in zip('abcdef',bits):
-        if not b: u=re.sub(rf'r->{n}\.[is]\b',f'r->{n}',u)
-    T[''.join(map(str,bits))]=u
-fam.sv(0x4958d4,T,2)
-s=rd(0x490294); T={}
-d=re.search(r'struct M_ \{.*?\};',s)[0]
-T['0']=s; T['k']=s.replace(d,d.replace('u16 k; char p[38];','int k; char p[36];')); T['k2']=T['k'].replace('Rec* r = &M->recs[M->cur++];','Rec* r = &M->recs[M->cur]; M->cur++;')
-T['k3']=T['k'].replace('Rec* r = &M->recs[M->cur++];','int i = M->cur++; Rec* r = &M->recs[i];'); T['k4']=T['k'].replace('Rec* r = &M->recs[M->cur++];','Rec* r = M->recs + M->cur; M->cur = M->cur + 1;')
-print(d); fam.sv(0x490294,T,2)
-s=rd(0x495a68); al(0x495a68,'r->c = y; r->b = x;',['r->b = x; r->c = y;'])
-al(0x495a68,'u16 b; u16 c;',['u16 b; short c;','short b; u16 c;'])
-al(0x495a68,'int x = fn_00041b4c(a++); int y = fn_00041b4c(a++);',['u16 x = fn_00041b4c(a++); u16 y = fn_00041b4c(a++);','u32 x = fn_00041b4c(a++); int y = fn_00041b4c(a++);'])
+import pr3,pr1,pr2
+from pr3 import *
+g12=o1['G'][12]; print(g12)
+o1['G']=[g12]+[g12.replace(x,y) for x,y in (('P* q = &b->p; ',''),)]+[x for x in o1['G'] if 'vq(a->p.v, b->p.v)' in x][:8]
+o1['Q']=['a == o.a && b == o.b && c == o.c && d == o.d && e == o.e','o.a == a && o.b == b && o.c == c && o.d == d && o.e == e']
+o1['VQ']=['return !nv.eq(av) && bv.eq(av);','return !av.eq(nv) && av.eq(bv);','return !nv.eq(av) && av.eq(bv);','return !av.eq(nv) && bv.eq(av);','return !(nv == av) && bv == av;','return !(av == nv) && av == bv;','return av != nv && av == bv;','return av != nv && bv == av;','return !veq(av, nv) && veq(av, bv);','return !veq(nv, av) && veq(bv, av);','return !veq(av, nv) && veq(bv, av);','return !veq(nv, av) && veq(av, bv);']
+pr1.h=pr1.h.replace('return !nv.eq(av) && bv.eq(av); }','@W }').replace('struct Op {','static inline bool operator==(const V& x, const V& o) { return x.a == o.a && x.b == o.b && x.c == o.c && x.d == o.d && x.e == o.e; }\nstatic inline bool operator!=(const V& x, const V& o) { return !(x == o); }\nstatic inline bool veq(V x, const V& o) { return x.a == o.a && x.b == o.b && x.c == o.c && x.d == o.d && x.e == o.e; }\nstruct Op {',1)
+o1['Y']=['y >= x && y < e','x <= y && y < e','x <= y && e > y','y >= x && e > y']
+o1['X3']+=['if (x < y + a->a128 && e > y + a->a128)','if (x < y + a->a128 && y + a->a128 < e)','if (y + a->a128 > x && e > y + a->a128)']
+o1['Z']=['a->a128 -= n; a->a112 += n; a->a176 += n; a->a144 = d + n;','a->a112 += n; a->a176 += n; a->a144 = d + n; a->a128 -= n;','a->a144 = d + n; a->a112 += n; a->a176 += n; a->a128 -= n;','a->a112 += n; a->a144 = d + n; a->a176 += n; a->a128 -= n;','a->a144 = d + n; a->a128 -= n; a->a112 += n; a->a176 += n;','a->a128 -= n; a->a144 = d + n; a->a112 += n; a->a176 += n;','a->a112 += n; a->a128 -= n; a->a144 = d + n; a->a176 += n;']
+def g3(c):
+    pr1.body_=body
+    s=g2(c).replace('@W',c['VQ'])
+    return s.replace('y >= x && y < e',c['Y']).replace(o1['Z'][0],c['Z'])
+if __name__=='__main__': desc(a,o1,g3,100)

@@ -1,13 +1,28 @@
-# vt.py ADDR...: score of the lift with every vector op in a variable
-import sys,struct,re; S='/tmp/claude-0/s/551377546439/scratchpad'; sys.argv=['x','reorders','/dev/null','/dev/null']+sys.argv[1:]; sys.path.insert(0,S); sys.path.insert(0,'tools')
-import formrun as R, lift
-R.init(); W=R._W if hasattr(R,'_W') else R.beam._W
-for s in sys.argv[4:]:
-    a=int(s,16); w=struct.unpack(f'>{W["functions"][a]//4}I',W['orig'].read(a,W['functions'][a])); o=[]
-    for n in (240,0):
-        lift.VEC_LONG=n; r=lift.lift(a,w,W['arity'])
-        if not r: o.append('-'); continue
-        t=R.file_text([],r[2],[(a,r[0],r[1])]); res=R.compile_texts({'x':t},{'x':R.P.flags_at(a)})['x']
-        o.append(res if isinstance(res,str) and len(res)<80 else re.findall('error: .*',res)[:1] if isinstance(res,str) else R.beam._score(('x',res,a))[1])
-        if n==0: open('/tmp/vt.cpp','w').write(t)
-    print(s,o)
+# vt.py [-t SECS] ADDR=FILE...: coordinate descent over field types of the 20-byte V block and the integer members of every struct
+import sys,re
+from pk8 import desc
+from itertools import product
+T=30; av=sys.argv[1:]; sys.argv=sys.argv[:1]
+if av[0]=='-t': T=float(av[1]); av=av[2:]
+for p in av:
+    a,f=p.split('=')
+    s=re.sub(r'\n// as.*','',open(f).read()); s=re.sub(r'^#include.*\n','',s,flags=re.M)
+    o={}
+    m=re.search(r'struct V \{[^\n]*?((?:u32|int|void\*) a[^\n]*?\be;)',s)
+    if m:
+        o['V']=[m[1]]+[' '.join(t) for t in product(['void* a;','u32 a;'],['void* b;','u32 b;','int b;'],['void* c;','u32 c;','int c;'],['u64 d;','s64 d;'],['void* e;','u32 e;','int e;'])]
+        s=s[:m.start(1)]+'@{V}'+s[m.end(1):]
+    n=0
+    def r(q):
+        global n
+        body=q[0]
+        def one(w):
+            global n
+            n+=1; k='m%d'%n; t=w[1]
+            o[k]=[t]+[x for x in (['u32','int','void*'] if t in('u32','int','void*') else ['u64','s64']) if x!=t]; return '@{%s} %s;'%(k,w[2])
+        return re.sub(r'(?<=[;{ ])(u32|int|void\*|u64|s64) (\w+);',one,body)
+    s=re.sub(r'^struct (?!V )[^\n(]*?\};',r,s,flags=re.M)
+    g=lambda c,s=s: re.sub(r'@\{(\w+)\}',lambda m:c[m[1]],s)
+    print(a,len(o)); 
+    try: desc(a,o,g,T)
+    except Exception as e: print(a,'ERR',repr(e))
