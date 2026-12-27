@@ -22,6 +22,7 @@ for l in open('config/flags.txt'):
     p = l.split(None, 1)
     if len(p) == 2 and p[0].endswith('.cpp'): FLAGS[Path(p[0]).name] = p[1].split()
 KEEP = 6
+FAR = 0.12          # farther than this from the original: needs a human, not small edits
 
 
 SYM = {}
@@ -228,7 +229,7 @@ def main():
                 print('SOLVED', a, 'from', s['b'], flush=True); continue
             s['stale'] = 0 if (d, z) < old else s['stale'] + 1
             (out / ('best_%s.txt' % a)).write_text('%.4f %.1f from %s %s\n%s' % (d, -z, s['b'], s['f'], t))
-            if s['stale'] > 2: del S[a]; continue
+            if s['stale'] > 2 or d > FAR: del S[a]; continue
             s['todo'] = set()
             for _, _, x in s['beam'][:1 if rnd < 3 else 3]: s['todo'] |= edits(x, s['imm'])
         print('round %d: %d versions, %d solved, %d left, %d s' % (rnd, len(texts), solved, len(S), time.time() - t0), flush=True)

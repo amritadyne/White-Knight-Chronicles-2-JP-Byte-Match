@@ -3460,3 +3460,6 @@ src/game/hklock_*.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/00424a08.cpp -O2 -fno-tree-dce
 src/game/008828b4.cpp -O2 -fno-schedule-insns
 src/game/00889948.cpp -O2 -fno-schedule-insns
+src/game/pair_0002d750.cpp -O2 -fno-schedule-insns
+src/game/pair_003d7fd4.cpp -O2 -fno-crossjumping
+src/game/pair_00556a2c.cpp -O2 -fno-tree-dce

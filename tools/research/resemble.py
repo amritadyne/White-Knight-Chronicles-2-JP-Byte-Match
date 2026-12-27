@@ -6,11 +6,11 @@ Needs a current build/check.log.
 Prints: size, address, matched address, its size, share of equal opcodes, where
 the matched source is."""
 import re
-import subprocess
 import struct
 import sys
 from collections import Counter, defaultdict
 from difflib import SequenceMatcher
+from pathlib import Path
 
 sys.path.insert(0, 'tools')
 from common import Original, load_functions
@@ -57,10 +57,9 @@ for a in sorted(T):
         if r > best[0]: best = (r, b)
     if best[0] >= MIN: hits.append((-best[0], a, best[1]))
 src = {}
-names = subprocess.run(['grep', '-rnoE', r'[0-9a-f]{8}', 'src', '--include=*.cpp', '-h', '-H'],
-                       capture_output=True, text=True).stdout
-for l in names.splitlines():
-    p, _, h = l.split(':')
-    if 'stub' not in l: src.setdefault(h, p)
+for p in sorted(Path('src').rglob('*.cpp')):
+    t = p.read_text()
+    for h in re.findall(r'fn_([0-9a-f]{8})\([^;{}]*\)\s*\{', t) + re.findall(r'\w*?([0-9a-f]{8})::~?\w+\([^;{}]*\)[^;{}]*\{', t):
+        src.setdefault(h, p)
 for r, a, b in sorted(hits, key=lambda h: h):
     print('%5d %08x %08x %5d %.3f %s' % (F[a], a, b, F[b], -r, src.get('%08x' % b, '')))

@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct Q; extern "C" bool fn_0037a360(Q*); struct K { int z; u32 key; }; struct Rec { int z; K* k; }; struct Tab { char p0[72]; Q* data; char p1[16]; int count; Rec* list; char p3[20]; bool on; };
+extern "C" Rec* fn_00490ed0(Tab* a, u32 key) { if (!a->on) return 0; if (!key) return 0; if (!a->list) return 0; if (!a->count) return 0; if (!a->data) return 0; if (!fn_0037a360(a->data)) return 0; int lo = 0; int hi = a->count - 1; while (lo <= hi) { int m = lo + (hi - lo + 1) / 2; Rec& e = a->list[m]; if (e.k->key == key) return &e; if (key < e.k->key) hi = m - 1; else lo = m + 1; } return 0; }
