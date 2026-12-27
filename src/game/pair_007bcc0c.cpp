@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct M { char z[404]; u32 id; }; extern "C" void fn_0004dfc8(M*, u32, u32, int, int);
+extern "C" void fn_007bcc0c(void* s, M* m, int k) { u32 id = m->id; fn_0004dfc8(m, id, 415, 1, 0); fn_0004dfc8(m, id, 692, 1, 0); fn_0004dfc8(m, id, 416, 1, 0); fn_0004dfc8(m, id, 1767, 1, 0); fn_0004dfc8(m, id, 1770, 1, 0); fn_0004dfc8(m, id, 1778, 1, 0); fn_0004dfc8(m, id, 1780, 1, 0); fn_0004dfc8(m, id, 1967, 1, 0); fn_0004dfc8(m, id, 1969, 1, 0); if (k != -1) { fn_0004dfc8(m, id, k, 1, 1); if (k == 415) fn_0004dfc8(m, id, 692, 1, 1); else if (k == 1767) fn_0004dfc8(m, id, 1770, 1, 1); else if (k == 1778) fn_0004dfc8(m, id, 1780, 1, 1); else if (k == 1967) fn_0004dfc8(m, id, 1969, 1, 1); } }

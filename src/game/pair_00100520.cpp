@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct S; struct T;
+extern "C" { static T* __attribute__((noinline)) stub_000f9420(S* a0, int a1) { T* r; __asm__ volatile ("" : "=r"(r) : "r"(a0), "r"(a1)); return r; } }
+struct T { u32 a; u16 b, c; int d, e; int f; void clr() { __builtin_memset(this, 0, 20); } }; struct S { char z[715440]; int k; }; struct O; struct W; struct G { char z[144]; W* w; }; extern "C" { extern G* g_014a54b8; O* fn_001393ac(W*, u32); int fn_0013b6ac(O*, int, int); void fn_000c07d4(S*, u16, u32, int, u32); void fn_00133390(W*, u32); }
+extern "C" void fn_00100520(S* s, u32 id, int x) { T* t = stub_000f9420(s, 12); if (!t) return; if (x != 0) { fn_000c07d4(s, t->b, t->a, 0, 4503); t->clr(); return; } W* w = g_014a54b8->w; O* o = fn_001393ac(w, id); if (o) { int k = fn_0013b6ac(o, 0, 0); if (k != 0) { fn_000c07d4(s, t->b, t->a, 0, k == 800 ? 4501 : 4503); t->clr(); } else { int j = fn_0013b6ac(o, 19, 0); if (s->k != j) { fn_000c07d4(s, t->b, t->a, 0, 4507); t->clr(); } else t->c = 1; } } else { fn_000c07d4(s, t->b, t->a, 0, 4503); t->clr(); } fn_00133390(w, id); }
