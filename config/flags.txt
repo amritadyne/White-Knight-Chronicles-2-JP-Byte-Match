@@ -3539,3 +3539,6 @@ src/game/pair_0080f32c.cpp -O2 -fno-tree-copy-prop
 src/game/pair_000d0868.cpp -O2 -fno-reorder-blocks
 src/game/pair_000d5bf0.cpp -O2 -fno-reorder-blocks
 src/game/pair_000d5c74.cpp -O2 -fno-reorder-blocks
+src/game/pair_00310258.cpp -O2 -fno-tree-ter
+src/game/pair_00508658.cpp -O2 -fno-tree-copy-prop
+src/game/pair_0059a28c.cpp -O2 -fno-gcse

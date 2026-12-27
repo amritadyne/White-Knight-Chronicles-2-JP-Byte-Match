@@ -17,11 +17,11 @@ Add a finished session's notes at the top of "Sessions".
 ## Sessions
 
 - **Heron, the smallest functions by hand, and a flag sweep (2026-12-27):
-  698 files** (`src/game/pair_*.cpp`). Batches of 60 to 100 of the smallest
+  731 files** (`src/game/pair_*.cpp`). Batches of 60 to 100 of the smallest
   unmatched functions below 0xa1ff20 (`dis.sh`, then one `tpl.py` template
   each): 45% match at the first try, 20% at the second. More than two or three
   rounds on one function don't pay. **`tools/research/tplflags.py` then tries
-  each optimisation flag on every open template: 73 of the matches carry one.**
+  each optimisation flag on every open template: 76 of the matches carry one.**
   A flag is a guess about the file: some of these may have a plain `-O2`
   source nobody found, so try that first when a neighbour is written. Seen:
   - an index that is multiplied again on each turn (`rlwinm r0,r9,6; addi
@@ -90,6 +90,12 @@ Add a finished session's notes at the top of "Sessions".
     0078d38c); a parameter passed on without any extension is `u64` (00643430,
     00651cf8). A call that leaves r3 alone takes the object as its first
     argument (0020d1f4). `mulhw` by 0x20005 is `% 32767` (00968db0).
+  - A parameter kept across a call in r31 with a 128-byte frame, where ours takes
+    r29 and 144: it is a `u8` or `bool`, not an `int` (003e2f84, 00212d04).
+  - Four neighbouring bytes tested one by one where ours merges them into an
+    `lhz`: test them through inline getters (0072712c).
+  - An offset split as `s->e + i` (`addi r0,r10,4; add r0,r0,r9`): return
+    `(E*)((u32)s + 4 + i * 8)` or a local pointer to the array (0030f760).
   - A direct `b fn_...` at the end is a callee in the same file, too: `stub_`.
   - Closest left: 005782a4, 002218a8, 00083080, 00131838 0.04 with a flag;
     00a1389c, 00891118, 008c250c/008e03dc (order of two stores); 00143e58,

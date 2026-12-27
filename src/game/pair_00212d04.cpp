@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct P { char p[212]; union { u32 w; struct { u32 a : 13, g : 1, b : 15, f : 1, c : 2; }; }; char q[60]; float u; char r[88]; float t; bool x2() { return (w >> 2) & 1; } bool x18() { return (w >> 18) & 1; } int q2() { return f; } int q18() { return g; } };extern "C" { static P* __attribute__((noinline)) stub_00212cb0(void* p0, int p1) { P* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } } 
+extern "C" void fn_00212d04(void* s, int k, u8 on) { P* p = stub_00212cb0(s, k); if (!p || !on) return; if (!p->x2() && !p->x18()) { p->t = p->u; if (p->t == 0.0f) p->t = 0.100000001f; } p->w |= 4; }
