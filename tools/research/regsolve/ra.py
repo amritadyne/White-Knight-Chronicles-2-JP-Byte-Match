@@ -1,7 +1,8 @@
 """What is still wrong with a large draft once registers are set aside?
   python tools/research/regsolve/ra.py ADDR SOURCE.cpp [-v]
-Uses the compiler with controls if its container runs (not in this repository,
-see README.md), else tools/ppu-gcc: same score, but no forced registers. The method is
+Uses the compiler with controls (not in this repository, see README.md) if its
+container runs or it is in build/instr/ppu-gcc (Linux), else tools/ppu-gcc:
+same score, but no forced registers. The method is
 boktai3-decomp's (github.com/moozilla/boktai3-decomp, MIT): line both listings
 up at their calls, count what differs with and without registers, then ask the
 compiler for the original's registers (WKC_FORCE) and count again."""
@@ -11,7 +12,7 @@ from collections import Counter, defaultdict
 from difflib import SequenceMatcher
 from pathlib import Path
 import logic as L, permute as P
-BOX = 'wkc2-instr'
+BOX = 'wkc2-instr'; HERE = Path('build/instr/ppu-gcc')
 Path('build/instr').mkdir(parents=True, exist_ok=True)
 REG = re.compile(r'(?<![\w.])(?:cr[0-7]|[rfv]\d+)\b')
 JOBS = int(os.environ.get('WKC2_JOBS', 14))
@@ -22,7 +23,7 @@ def boxed():
     if _box is None:
         try: _box = subprocess.run(['docker', 'exec', BOX, 'true'], capture_output=True).returncode == 0
         except OSError: _box = False
-        if not _box: print('(ordinary compiler: no forced registers)', file=sys.stderr)
+        if not _box and not HERE.exists(): print('(ordinary compiler: no forced registers)', file=sys.stderr)
     return _box
 _box = None
 
@@ -51,18 +52,18 @@ def run(jobs, dumps=False):
     return out
 
 def run_here(jobs, dumps):
-    """run() with tools/ppu-gcc on Linux: every knob is ignored"""
+    """run() without Docker, on Linux: the knobs work if HERE exists, else they are ignored"""
     import tempfile
     from concurrent.futures import ThreadPoolExecutor
-    B = Path('tools/ppu-gcc/bin').resolve(); I = Path('include').resolve()
+    B = ((HERE if HERE.exists() else Path('tools/ppu-gcc')) / 'bin').resolve(); I = Path('include').resolve()
     def one(j):
-        t, fl, _ = j; r = {}
+        t, fl, knobs = j; r = {}; E = {**os.environ, **knobs, **({'WKC_DUMP': 'd'} if dumps else {})}
         with tempfile.TemporaryDirectory() as w:
             w = Path(w); (w / 'x.cpp').write_text(t, encoding='utf8')
-            go = lambda *a: subprocess.run([str(B / a[0]), *a[1:]], cwd=w, capture_output=True, text=True)
+            go = lambda *a: subprocess.run([str(B / a[0]), *a[1:]], cwd=w, capture_output=True, text=True, env=E)
             c = go('ppu-lv2-g++', *fl, f'-I{I}', *(['-dl'] if dumps else []), '-dp', '-S', 'x.cpp', '-o', 's'); r['e'] = c.stderr
             if c.returncode == 0 and go('ppu-lv2-g++', '-c', '-x', 'assembler', 's', '-o', 'o').returncode == 0:
-                r.update(o=(w / 'o').read_bytes(), s=(w / 's').read_text(errors='replace'), t=go('ppu-lv2-objdump', '-dr', 'o').stdout, d='')
+                r.update(o=(w / 'o').read_bytes(), s=(w / 's').read_text(errors='replace'), t=go('ppu-lv2-objdump', '-dr', 'o').stdout, d=(w / 'd').read_text() if (w / 'd').exists() else '')
                 r['l'] = ''.join(p.read_text(errors='replace') for p in w.glob('x.cpp.*lreg'))
         return r
     with ThreadPoolExecutor(JOBS) as ex: return list(ex.map(one, jobs))
