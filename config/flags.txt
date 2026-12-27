@@ -3547,3 +3547,8 @@ src/game/pair_0004c7f0.cpp -O2 -fno-tree-pre
 src/game/pair_00168764.cpp -O2 -fno-reorder-blocks
 src/game/pair_002bdeb0.cpp -O2 -fno-ivopts
 src/game/pair_0084c370.cpp -O2 -fno-reorder-blocks
+src/game/pair_000484f0.cpp -O2 -fno-tree-ter
+src/game/pair_00048548.cpp -O2 -fno-tree-ter
+src/game/pair_00142590.cpp -O2 -fno-strength-reduce
+src/game/pair_003f9edc.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_00965e4c.cpp -O2 -fno-tree-loop-optimize
