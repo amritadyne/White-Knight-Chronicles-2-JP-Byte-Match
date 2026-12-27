@@ -3577,3 +3577,7 @@ src/game/pair_00378104.cpp -O2 -fno-tree-dominator-opts
 src/game/pair_00392ed8.cpp -O2 -fno-tree-dominator-opts
 src/game/pair_003a2534.cpp -O2 -fno-tree-sink
 src/game/pair_007988b0.cpp -O2 -fno-gcse
+src/game/pair_00166090.cpp -O2 -fno-schedule-insns
+src/game/pair_0045c1b4.cpp -O2 -fno-strict-aliasing
+src/game/pair_0045d548.cpp -O2 -fno-strict-aliasing
+src/game/pair_005257f0.cpp -O2 -fno-strict-aliasing

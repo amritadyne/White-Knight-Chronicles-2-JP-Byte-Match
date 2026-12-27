@@ -1,0 +1,5 @@
+#include "wkc2.h"
+extern "C" { static int __attribute__((noinline)) stub_00742af4(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } }
+extern "C" { void fn_0004dfc8(void*, u32, int, int, int); struct S { char p[348]; int k; }; struct W { char p[404]; u32 v; };
+static inline void on(W* w, u32 v, int id) { fn_0004dfc8(w, v, id, 1, 1); }
+extern "C" void fn_00743624(S* s, W* w) { u32 v = w->v; fn_0004dfc8(w, v, 449, 1, 0); fn_0004dfc8(w, v, 450, 1, 0); fn_0004dfc8(w, v, 451, 1, 0); if (!(u8)stub_00742af4(s)) { fn_0004dfc8(w, v, 449, 1, 1); return; } if (s->k == 3) { fn_0004dfc8(w, v, 450, 1, 1); return; } fn_0004dfc8(w, v, 451, 1, 1); } }
