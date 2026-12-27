@@ -1,0 +1,7 @@
+#include "wkc2.h"
+#include "wkc2.h"
+struct Y { char z[264]; void *a264, *a268, *a272; char z1[8]; void* a284; char z2[8]; void* a296; }; struct Q8 { char z[8]; Y* y; }; struct G { char z[76]; void* a76; char z1[28]; Q8* q; char z2[16]; void* a128; char z3[12]; void* a144; }; extern G* g_014a54b8;
+struct S; struct L { char z[6]; u16 k; }; extern "C" { void* fn_001393ac(void*, u32); int fn_0013b6ac(void*, int, int); L* fn_0013b440(void*, int, int); void fn_003f59e8(void*, L*); void fn_00133390(void*, u32); }
+extern "C" { static L* __attribute__((noinline)) stub_000f9420(S* p0, int p1) { L* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } }
+extern "C" { static void __attribute__((noinline)) stub_0011860c(S* p0, const char* p1, u16 p2, int p3, int p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); } }
+extern "C" void fn_00118688(S* s, u32 id, int er) { L* l = stub_000f9420(s, 28); if (!l || l->k == 32) return; if (er) { stub_0011860c(s, "wm_warm_connect_00", 4504, 0, 0); l->k = 32; return; } void* app = g_014a54b8->a144; void* h = fn_001393ac(app, id); if (h) { int c = fn_0013b6ac(h, 0, 0); if (c) { stub_0011860c(s, "wm_warm_connect_00", c == 800 ? 4501 : 4504, 0, 0); l->k = 32; } else { L* v = fn_0013b440(h, 15, 0); if (v) { fn_003f59e8(g_014a54b8->q->y->a284, v); l->k = 8; } else { stub_0011860c(s, "wm_warm_connect_00", 4504, 0, 0); l->k = 32; } } } fn_00133390(app, id); }

@@ -16,6 +16,21 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, never-tried small functions in address order (2026-12-27): since 39,168**
+  - **What paid:** list every unmatched function below 0xa1ff20 that no template covers, smallest first, write about 40 drafts from
+    compact listings in one go, fix them once, then let `flagall.py` and `tplrand.py` finish. 40-60% become exact.
+  - Compare forms: `cmpwi rN,0; beq` before a counted loop with `mtctr` is an unsigned count (`u32 n, u32 i`); `ble` is an int one.
+    A count made of `x != 0` terms ends in `neg; rlwinm 1,31,31` when written `if (x) n++` and in `subf; rlwinm` when `n += x != 0`.
+  - A handle compared with -1 and passed on without `clrldi`/`extsw` is a pointer (`h == (void*)-1`): 0051a830, 00525880.
+  - Null tests with `beq-` (predicted) come from an early `return -1` (GCC expects negative returns to be rare): 00372e98.
+  - The address of a member kept in a register before a `switch` or `if` (`addi r29,r3,off` first) is a local pointer in the source.
+  - Clamps through stack temporaries are `max`/`min` templates that take and return `const T&` (0018a584); `clrldi r3,r11,62` on
+    return is an enum with four values (00197dbc); a two-field iterator struct with byte arrays is copied by a loop per array.
+  - Frame 16 bytes too large after an array walk: the original walks a pointer (`p++`) instead of indexing (001aafd0).
+  - Flags that finished several: `-fno-tree-dce` (0048c864, 00438e68, 0040ffe8), `-fno-tree-copyrename` (00323c84, 004e03ec),
+    `-fno-loop-optimize` (003f9578), `-fno-tree-dominator-opts` (003fd0e4), `-fno-strict-aliasing` (001cfa30).
+  - Open, close: iterator pops with volatile members (004ea358), 40-byte vertex setters (004d6100, 004d64e4), the
+    `vsldoi` pair 0040ffe8/0041007c/00410110/004101a4 (0.12), message builders with uninitialised bitfields (004a4ce0).
 - **Heron, flag sweeps over the open templates and more look-alikes (2026-12-27): since 38,801**
   - **Sweep every near miss over every `-fno-*` flag** (`tools/research/flagall.py`, one or two flags at a time, over all
     open templates at distance < 0.15): 1 in 6 gets closer and 1 in 25 becomes exact with no new thinking (0003fc70 ×3
