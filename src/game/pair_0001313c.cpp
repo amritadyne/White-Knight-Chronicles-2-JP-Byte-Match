@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct R { int a, b, c; }; struct S { char p[54780]; char t[36720]; int m; u32 rows; int tot; R r[200]; int x; char g1[8]; char b[4]; float f; int n; };
+extern "C" { static void __attribute__((noinline)) stub_000113a4(S* s) { __asm__ volatile ("" : : "r"(s)); } static int __attribute__((noinline)) stub_00012c30(S* s, char* t, u32 n, float f, char* b) { __asm__ volatile ("" : : "r"(s), "r"(t), "r"(n), "f"(f), "r"(b)); return n; } static void __attribute__((noinline)) stub_00010ae0(S* s, int n) { __asm__ volatile ("" : : "r"(s), "r"(n)); } }
+extern "C" void fn_0001313c(S* s) { if (s->n + 1 >= s->rows) { if (s->rows + s->m == s->tot) return; s->m++; float f = s->f; stub_000113a4(s); s->f = f; } s->n++; int r = stub_00012c30(s, &s->t[s->r[s->n].c], s->r[s->n].b, s->f, s->b); stub_00010ae0(s, r + s->r[s->n].a - s->x); }

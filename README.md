@@ -37,7 +37,7 @@ redrawn from `progress/report.json` with every progress update.</sub>
   of v01.01's functions are unchanged in v01.15 apart from addresses.
 - **Code:** 51,929 functions in 17.0 MB of PowerPC code (not counting 3,232
   linker stubs), found by [`tools/find_functions.py`](tools/find_functions.py).
-  **33,419 match** (18.41% of the code; 1,397 units complete; 12 of them up to loop-alignment `nop`s, `check.py --strict` leaves them out):
+  **39,581 match** (28.32% of the code; 1,893 units complete; 12 of them up to loop-alignment `nop`s, `check.py --strict` leaves them out):
   - 8,678 small functions written by [`tools/gen_simple.py`](tools/gen_simple.py)
     from their instruction shape;
   - the rest lifted to C from their machine code by [`tools/lift.py`](tools/lift.py),
@@ -62,8 +62,9 @@ redrawn from `progress/report.json` with every progress update.</sub>
 - **Units:** 4,662, inferred by [`tools/make_units.py`](tools/make_units.py)
   (3,483 named after RTTI classes).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to get started and [HANDOFF.md](HANDOFF.md)
-for the open leads.
+Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md) and tell us what you'd like to work on.
+[Collaborating](CONTRIBUTING.md#collaborating) says how to
+send your work; [HANDOFF.md](HANDOFF.md) has the open leads.
 
 ## Getting started
 
@@ -105,7 +106,6 @@ register and every instruction, has to be identical.
 | `include/` | Shared headers |
 | `config/functions.txt` | Every function's address and size in the original `.text` |
 | `config/units.txt` | Unit boundaries (inferred; edit freely) |
-| `config/claims.txt` | Who is working on which unit or tool topic (read before starting) |
 | `config/symbols.txt` | Which compiled function stands for which original address |
 | `progress/` | The objdiff-format progress report and the map drawn from it |
 | `tools/` | Compiler build, checker, class and unit inference, bulk generator, lifter, map scripts |
@@ -128,3 +128,6 @@ built from Sony's published GPL source package, which keeps its own license.
 The Squirrel script engine in `src/game/squirrel/` and `include/squirrel/` is
 Alberto Demichelis's, altered, under
 [its own license](include/squirrel/COPYRIGHT).
+The logic and class layouts of some Havok functions were read with the help of
+the [Fallout: New Vegas decompilation](https://github.com/momusdigital/fnv_decomp)
+(CC0); those files in `src/game/` say so at the top. The code here is our own.

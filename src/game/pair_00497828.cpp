@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct SV { int t, v; }; struct Q { char p[260]; u32 h; }; struct R { int a, b; Q* q; }; struct G { char p[108]; R* r; }; extern G* g_014a54b8; struct F { char z[8]; u8 on; }; extern F* g_014fad7c; struct D { u8 a, b, c, d; u32 e; }; struct O { char z[128]; char y[1296]; D d; }; extern "C" { u32 fn_00041b4c(SV*); O* fn_0040b90c(u32);
+extern "C" int fn_00497828(SV* v) { if (!g_014fad7c->on) return 1; u32 a = fn_00041b4c(v++); u32 b = fn_00041b4c(v++); u32 c = fn_00041b4c(v++); u32 d = fn_00041b4c(v); O* o = fn_0040b90c(g_014a54b8->r->q->h); if (!o) return 0; struct T { char y[1296]; D d; }; T* t = (T*)((char*)o + 128); t->d.a = a; t->d.b = b; t->d.c = c; t->d.e = d; return 1; } }

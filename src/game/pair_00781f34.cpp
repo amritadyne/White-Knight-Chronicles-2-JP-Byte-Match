@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct E { char p[404]; void* r; }; struct P { char z[1000]; E e; }; struct S { char z[528]; P* p; char y[204472]; s16 a, b; char x0[8]; s16 c, d; char x1[2]; s16 f; char x2[4]; s16 g; char x3[8]; s16 h; }; extern "C" { void fn_0004e444(E*, void*, u32, s16); void fn_0004dbfc(E*, void*, u32, int, u16); void fn_0004e738(E*, void*, u32, s16);
+extern "C" void fn_00781f34(S* s) { E* e = &s->p->e; void* r = e->r; fn_0004e444(e, r, 1760, s->h); fn_0004dbfc(e, r, 1827, 3, s->a); fn_0004dbfc(e, r, 1889, 3, s->c); fn_0004dbfc(e, r, 1902, 3, s->f); fn_0004e738(e, r, 1824, s->b); fn_0004e738(e, r, 1887, s->d); fn_0004e738(e, r, 1895, s->g); } }

@@ -1,0 +1,4 @@
+#include "wkc2.h"
+#include "wkc2.h"
+struct G { char z[40]; u32 c; u32 z1; u32 a, b; }; extern G g_0150c110; struct H { H() {} const char* s; u32 n; int t; const void* v; }; extern const H g_014a54cc; extern "C" { u32 fn_00bc8710(const char*); int fn_00bc8890(char*, const char*, int); void fn_00bc8780(char*, const char*, H*, int, int, int, int, int); static const char* __attribute__((noinline)) stub_008f5b1c(void* a0, u32 a1) { const char* r; __asm__ volatile ("" : "=r"(r) : "r"(a0), "r"(a1)); return r; } }
+extern "C" void fn_00900e78(void* s, char* d, void* a, int n) { char b[64] = { 0 }; fn_00bc8890(b, "%+d", n); H h[3]; const char* p = stub_008f5b1c(s, g_0150c110.a); h[0].s = p; h[0].v = 0; h[0].n = p ? fn_00bc8710(p) : 0; h[0].t = 2; h[0].v = a; p = stub_008f5b1c(s, g_0150c110.b); h[1].s = p; h[1].v = 0; h[1].n = p ? fn_00bc8710(p) : 0; h[1].t = 2; h[1].v = b; h[2] = g_014a54cc; fn_00bc8780(d, stub_008f5b1c(s, g_0150c110.c), h, 0, 0, 123, 125, 58); }

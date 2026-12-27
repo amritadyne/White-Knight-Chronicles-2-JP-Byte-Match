@@ -1,0 +1,6 @@
+#include "wkc2.h"
+struct U { u32 v; U() {} }; struct H { u16 v; H() {} }; struct C { char v; C() {} }; template <class X> struct TU { X v; TU() {} }; template <class X> struct TV { X v; TV() : v(0) {} }; template <class X> struct TB { X v; }; struct R { u32 key; TU<u32> z[1];  }; struct G { char p[88]; R* list; int z; int n; }; struct GP { char p[12]; G* g; }; extern "C" GP g_014fd470;
+
+struct R2 : R { R2(const R* r) { __builtin_memcpy(this, r, sizeof(R)); } };
+static inline R* record_at(int i) { return &g_014fd470.g->list[i]; }
+extern "C" bool fn_004e08c4() { R t; if (!g_014fd470.g->list) return true; if (!g_014fd470.g->n) return true; u8 sw; int hi = g_014fd470.g->n - 1; int i, j; s32 lo = 0; do { sw = false; { int last = hi; int first = lo; R* p = &g_014fd470.g->list[first]; R* q = p + 1; for (i = first + 1; i <= last; i++) { if (p->key >= q->key) { __builtin_memcpy(&t, p, sizeof(R)); __builtin_memcpy(p, q, sizeof(R)); __builtin_memcpy(q, &t, sizeof(R)); sw = true; } p = q; q++; } } if (!sw) break; hi--; sw = false; { int first = lo; int last = hi; R* p = &g_014fd470.g->list[last]; R* q = p - 1; for (j = last - 1; j >= first; j--) { if (q->key >= p->key) { __builtin_memcpy(&t, q, sizeof(R)); __builtin_memcpy(q, p, sizeof(R)); __builtin_memcpy(p, &t, sizeof(R)); sw = true; } p = q; q--; } } lo++; } while (sw); return 1; }

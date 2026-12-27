@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct SV { int t, v; }; extern "C" { extern void* g_01498f24; u32 fn_0003f9e4(SV*); float fn_0003fa18(SV*); void fn_0004fb48(void*, u32, u32, float, float, float, u32); void fn_0004fbe4(void*, u32, u32, float, float, u32);
+extern "C" int fn_00061954(SV* v, int n) { void* m = g_01498f24; if (m) { u32 a = fn_0003f9e4(v++); u32 b = fn_0003f9e4(v++); if (n > 5) { float c = fn_0003fa18(v++); float d = fn_0003fa18(v++); float f = fn_0003fa18(v++); fn_0004fb48(m, a, b, c, d, f, fn_0003f9e4(v)); } else { float c = fn_0003fa18(v++); float f = fn_0003fa18(v++); fn_0004fbe4(m, a, b, c, f, fn_0003f9e4(v)); } } return 0; } }

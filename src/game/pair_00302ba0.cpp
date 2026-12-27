@@ -1,0 +1,9 @@
+#include "wkc2.h"
+struct T { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7(); virtual void w8(); virtual void w9(); virtual void w10(); virtual void w11(); virtual void w12(); virtual void w13(); virtual void w14(); virtual void w15(); virtual void w16(); virtual void w17(); virtual void w18(); virtual void w19(); virtual void w20(); virtual void w21(); virtual void w22(); virtual void w23(); virtual void w24(); virtual void w25(); virtual void w26(); virtual void w27(); virtual void w28(); virtual void w29(); virtual void w30(); virtual void w31(); virtual void w32(); virtual void w33(); virtual void w34(); virtual void w35(); virtual void w36(); virtual void a(int); virtual void b(int); }; struct S { char z[276]; u16 id; };
+extern "C" { static T* __attribute__((noinline)) stub_002e4124(S* a0) { T* r; __asm__ volatile ("" : "=r"(r) : "r"(a0)); return r; } }
+extern "C" { static void __attribute__((noinline)) stub_003018a8(S* a0, float a1, int a2) { __asm__ volatile ("" : : "r"(a0), "r"(a1), "r"(a2)); } }
+extern "C" { static void __attribute__((noinline)) stub_002ef4d8(S* a0, float a1, float a2) { __asm__ volatile ("" : : "r"(a0), "r"(a1), "r"(a2)); } }
+extern "C" { static void __attribute__((noinline)) stub_002ef330(S* a0, float a1, float a2) { __asm__ volatile ("" : : "r"(a0), "r"(a1), "r"(a2)); } }
+
+inline bool in(u16 i) { return i >= 305 && i <= 308; }
+extern "C" int fn_00302ba0(S* s, int k) { T* t = stub_002e4124(s); u16 id = s->id; switch (k) { case 3: if (in(id)) stub_003018a8(s, 0.0f, 0); stub_002ef4d8(s, 1.0f, 0.4f); stub_002ef330(s, 1.0f, 0.4f); break; case 4: if (t) t->b(8); break; case 1: if (t) t->a(8); if (in(id)) stub_003018a8(s, 0.0f, 0); stub_002ef4d8(s, 0.6f, 0.4f); stub_002ef330(s, 0.6f, 0.4f); break; } return 1; }

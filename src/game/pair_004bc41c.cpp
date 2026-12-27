@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct v2 { float x, y; v2() {} v2(float a, float b) : x(a), y(b) {} float dot(const v2& o) const { return x * o.x + y * o.y; } }; struct v2p { float x, y; float dot(const v2& o) const { return x * o.x + y * o.y; } operator const v2&() const { return *(v2*)this; } }; union M2 { struct { float a, b, c, d; }; v2p r[2]; }; extern "C" void fn_004bc41c(M2* m, v2* v, v2* o) { *o = v2(v->dot(m->r[0]), v->dot(m->r[1])); }

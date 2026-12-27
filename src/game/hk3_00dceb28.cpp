@@ -1,0 +1,39 @@
+// flags: -O3 -fno-strict-aliasing -fno-exceptions
+extern "C" void stub_any();
+#include "wkc2.h"
+#include <ppu_intrinsics.h>
+#define likely(x) __builtin_expect(!!(x), 1)
+#define unlikely(x) __builtin_expect(!!(x), 0)
+inline void* operator new(__SIZE_TYPE__, void* p) { return p; }
+#include <altivec.h>
+typedef vector float V4;
+struct hkBool_00dceb28 { char m_bool; hkBool_00dceb28() {} hkBool_00dceb28(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
+struct hkFinishLoadedObjectFlag_00dceb28 { int m_finishing; };
+struct hkThreadMemory_00dceb28 { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
+extern __thread hkThreadMemory_00dceb28* hkThreadMemory__s_threadMemoryInstance;
+#define TM hkThreadMemory__s_threadMemoryInstance
+struct hkBaseObject_00dceb28 {  virtual ~hkBaseObject_00dceb28() ; virtual void __first_virtual(); };
+struct hkReferencedObject_00dceb28 : hkBaseObject_00dceb28 {
+    u16 m_memSizeAndFlags; mutable s16 m_referenceCount;
+    hkReferencedObject_00dceb28() : m_referenceCount(1) {} 
+    hkReferencedObject_00dceb28(hkFinishLoadedObjectFlag_00dceb28) {}
+    virtual ~hkReferencedObject_00dceb28() { m_referenceCount = 0; }
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    void* operator new(__SIZE_TYPE__ n) { hkReferencedObject_00dceb28* b = static_cast<hkReferencedObject_00dceb28*>(TM->allocateChunk(n, 27)); b->m_memSizeAndFlags = (u16)n; return b; }
+    void* operator new(__SIZE_TYPE__, void* p) { return p; }
+    void operator delete(void* p) { hkReferencedObject_00dceb28* b = static_cast<hkReferencedObject_00dceb28*>(p); TM->deallocateChunk(p, b->m_memSizeAndFlags, 27); }
+    void addReference() const __asm__("fn_00c91ca4"); void removeReference() const __asm__("fn_00c922e8");
+};
+extern "C" void fn_00c86620(void* a, int n);
+template <class T_00dceb28> struct hkArray_00dceb28 { T_00dceb28* m_data; int m_size; int m_capacityAndFlags;
+  hkArray_00dceb28() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+  hkArray_00dceb28(hkFinishLoadedObjectFlag_00dceb28) {}
+  ~hkArray_00dceb28() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T_00dceb28), 24); }
+  T_00dceb28& operator[](int i) { return m_data[i]; } const T_00dceb28& operator[](int i) const { return m_data[i]; }
+  int getSize() const { return m_size; } T_00dceb28* begin() { return m_data; }
+  void pushBack(const T_00dceb28& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T_00dceb28)); m_data[m_size] = t; m_size++; }
+  void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
+};
+struct MSt_00dceb28 { u32 z[4]; u32 m_16; u32 y[7]; u32 m_48; }; extern __thread MSt_00dceb28* tms __asm__("tls_00e36834_0"); static inline u32 tb() { u32 v; __asm__ volatile ("mftb %0" : "=r"(v)); return v; } struct E3_00dceb28 { const char* n; u32 t; u32 w; }; struct E4_00dceb28 { const char* n; u32 t; u32 w; const char* m; }; static inline void tm(const char* n) { MSt_00dceb28* s = tms; if (s->m_48 > s->m_16) { E3_00dceb28* e = (E3_00dceb28*)s->m_16; e->n = n; e->t = tb(); s->m_16 = (u32)(e + 1); } } static inline void tl(const char* n, const char* m) { MSt_00dceb28* s = tms; const u32 p = s->m_16; if (s->m_48 > p) { E4_00dceb28* e = (E4_00dceb28*)p; e->n = n; e->m = m; e->t = tb(); s->m_16 = (u32)(e + 1); } } struct hkV_00dceb28 { V4 q; void sn(const hkV_00dceb28& v) { const V4 z = {0,0,0,0}; q = vec_sub(z, v.q); } }; struct Sh_00dceb28 { u32 z[3]; int m_12; const Sh_00dceb28* m_16; u32 y; const Sh_00dceb28* m_24; }; struct Cd_00dceb28 { const Sh_00dceb28* m_0; u32 m_4; const void* m_8; const Cd_00dceb28* m_12; Cd_00dceb28(const Cd_00dceb28* p, const void* t) { m_8 = t; m_12 = p; } void ss(const Sh_00dceb28* s, u32 k) { m_0 = s; m_4 = k; } }; struct In_00dceb28; struct BC_00dceb28 { virtual ~BC_00dceb28() {} hkBool_00dceb28 m_4; BC_00dceb28() : m_4(false) {} virtual void b1(); }; struct FC_00dceb28 : BC_00dceb28 { virtual ~FC_00dceb28() {} virtual void b1(); }; struct SF_00dceb28 : BC_00dceb28 { BC_00dceb28& m_8; SF_00dceb28(BC_00dceb28& o) : m_8(o) {}  virtual void b1(); }; struct PC_00dceb28 { virtual ~PC_00dceb28() {} float m_4; PC_00dceb28() { m_4 = 3.40282e+38f; } virtual void b1(); }; struct SP_00dceb28 : PC_00dceb28 { PC_00dceb28& m_8; SP_00dceb28(PC_00dceb28& o) : m_8(o) {}  virtual void b1(); }; struct Cp_00dceb28 { hkV_00dceb28 p, n; }; struct CC_00dceb28 : PC_00dceb28 { hkBool_00dceb28 m_8; Cp_00dceb28 m_16; CC_00dceb28() {  }  virtual void b1(); }; struct Mg_00dceb28; typedef struct Ag_00dceb28* (*Fp0)(const Cd_00dceb28& a, const Cd_00dceb28& b, const In_00dceb28& i, Mg_00dceb28* m); typedef void (*Fp1)(const Cd_00dceb28& a, const Cd_00dceb28& b, const In_00dceb28& i, BC_00dceb28& o); typedef void (*Fp2)(const Cd_00dceb28& a, const Cd_00dceb28& b, const In_00dceb28& i, PC_00dceb28& o); typedef void (*Fp3)(const Cd_00dceb28& a, const Cd_00dceb28& b, const In_00dceb28& i, PC_00dceb28& o, PC_00dceb28* s); struct Fe_00dceb28 { Fp0 f0; Fp1 f1; Fp2 f2; Fp3 f3; void* f4; }; struct Di_00dceb28 { u8 z[416]; u8 m_416[32][32]; u8 m_1440[32][32]; Fe_00dceb28 m_2464[4]; int nt(int a, int b, u32 k) const { return k ? m_1440[a][b] : m_416[a][b]; } int nt(int a, int b, const In_00dceb28& i) const; struct Ag_00dceb28* ne(const Cd_00dceb28& a, const Cd_00dceb28& b, const In_00dceb28& i, Mg_00dceb28* m) const; }; struct Pd_00dceb28 { const Di_00dceb28* v; const Di_00dceb28* operator->() const { return v; } const Di_00dceb28& operator*() const { return *v; } }; struct In_00dceb28 { Pd_00dceb28 m_0; u32 z[19]; u32 m_80; }; struct Ag_00dceb28 : hkReferencedObject_00dceb28 { Mg_00dceb28* m_8; virtual void gp(const Cd_00dceb28& a, const Cd_00dceb28& b, const In_00dceb28& i, BC_00dceb28& o); virtual void gc(const Cd_00dceb28& a, const Cd_00dceb28& b, const In_00dceb28& i, PC_00dceb28& o); virtual void lc(const Cd_00dceb28& a, const Cd_00dceb28& b, const In_00dceb28& i, PC_00dceb28& o, PC_00dceb28* s); }; struct Ap_00dceb28 { Ag_00dceb28* v; Ag_00dceb28* operator->() const { return v; } bool operator!() const { return !v; } void operator=(Ag_00dceb28* p) { v = p; } }; struct BA_00dceb28 : Ag_00dceb28 { void q(const Cd_00dceb28& a, const Cd_00dceb28& b, const In_00dceb28& i, PC_00dceb28& o); Ag_00dceb28* m_12; Ag_00dceb28* m_16; void m(const Cd_00dceb28& a, const Cd_00dceb28& b, const In_00dceb28& i, PC_00dceb28& o); }; inline int Di_00dceb28::nt(int a, int b, const In_00dceb28& i) const { if (i.m_80) return m_1440[a][b]; else return m_416[a][b]; } inline Ag_00dceb28* Di_00dceb28::ne(const Cd_00dceb28& a, const Cd_00dceb28& b, const In_00dceb28& i, Mg_00dceb28* m) const { return m_2464[nt(a.m_0->m_12, b.m_0->m_12, i.m_80)].f0(a, b, i, m); } static inline Ag_00dceb28* gn(const In_00dceb28& i, const Cd_00dceb28& a, const Cd_00dceb28& b, Mg_00dceb28* m) { return i.m_0->ne(a, b, i, m); } static inline void sq(const BA_00dceb28* t_, const Cd_00dceb28& a, const Cd_00dceb28& b, const In_00dceb28& i, PC_00dceb28& o) { tl("LthkpBvAgent", "StcheckBvShape"); { const Sh_00dceb28* s = a.m_0; Cd_00dceb28 c(&a, a.m_8); c.ss(s->m_16, (u32)-1); FC_00dceb28 f; ((BA_00dceb28*)t_)->m_12->gp(c, b, i, f); if (f.m_4) { tm("Stchild"); c.ss(s->m_24, 0); if (!((BA_00dceb28*)t_)->m_16) { Mg_00dceb28* m = ((BA_00dceb28*)t_)->m_8; ((BA_00dceb28*)t_)->m_16 = i.m_0->ne(c, b, i, m); }  ((BA_00dceb28*)t_)->m_16->gc(c, b, i, o); } } tm("Et"); }
+void BA_00dceb28::m(const Cd_00dceb28& b, const Cd_00dceb28& a, const In_00dceb28& i, PC_00dceb28& o) { SP_00dceb28 q_(o); sq(this, a, b, i, q_); }
+// as ._ZN11BA_00dceb281mERK11Cd_00dceb28S2_RK11In_00dceb28R11PC_00dceb28 00dceb28

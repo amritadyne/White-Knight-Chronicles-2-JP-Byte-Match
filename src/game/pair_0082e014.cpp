@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct T; struct H { char z[8]; T* t; }; struct Y { char z[8]; H* h; }; struct G { char z[108]; Y* y; }; extern char g_011aff30[]; extern "C" { extern G* g_014a54b8; u32 fn_00bc86f0(void*, const char*, int, int, int, int); const char** fn_00bc8700(T*, u32, int); u32 fn_00bc8710(const char*); }
+extern "C" int fn_0082e014(char* o, const char* k, int n) { T* t = g_014a54b8->y->h->t; o[0] = 0; if (!t) return 0; const char** r = fn_00bc8700(t, fn_00bc86f0(&g_011aff30, k, 0, -1, 0, 0), 1); if (!r) return 0; const char* s = *r; if (!s) s = ""; if (fn_00bc8710(s) == 0) return 0; char* e = o + n; char* q = o; while (*s && q < e) { if (*s == '\\' && s[1] == 'n') { *q++ = '\n'; s += 2; } else *q++ = *s++; } if (q >= e) q = e - 1; *q = 0; return q - o; }

@@ -1,0 +1,5 @@
+#include "wkc2.h"
+extern "C" { void* fn_00bc2f30(void*, int, u32); u32 fn_006ab6d0(void*); u8 fn_006ab5e0(void*); u32* fn_006aba1c(void*); u32* fn_006ab8a0(void*); u32* fn_006ab8b0(void*); char* fn_00bc31f0(char*, const char*); }
+struct E { char z[76]; }; struct R { int t; char n[64]; u32 p68; u8 k; char z1[3]; E e; u16 h152; u8 b154, b155; u16 h156; char z2[2]; long a160, a164, a168, a172, a176, a180; char z3[40]; bool on; char z4[23]; void set(u32 a, u8 b) { k = b; p68 = a; } R() { h156 = 0; fn_00bc2f30(this, 0, 248); } };
+struct X { int z[2]; void* w; E e[1]; E& at(int i) { return e[i]; } E& get(int i) { return *(E*)((char*)this + i * 76 + 12); } }; struct S { char y0[48]; u32 x; char y1[1676]; X l; char y2[228]; int sel; };
+extern "C" R fn_006fd29c(S* s) { R r; r.t = 0; fn_00bc31f0(r.n, (char*)s->l.w + 15050); u32 t = fn_006ab6d0(s->l.w); int x1 = s->sel; r.k = x1; E& e = s->l.e[s->sel]; r.p68 = t; r.e = e; r.h152 = 0; r.b154 = 0; int x0 = fn_006ab5e0(s->l.w);  r.b155 = x0; r.a160 = s->x; r.a164 = 31011; r.a168 = *fn_006ab8a0(s->l.w); r.a172 = 31091; u32 q = *fn_006ab8b0(s->l.w); r.a180 = 31040; r.a176 = q; return r; }

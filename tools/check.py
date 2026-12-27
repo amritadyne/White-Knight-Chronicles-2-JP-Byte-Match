@@ -495,7 +495,7 @@ def main():
                 # the vtable of an inline helper class: side products, not functions someone forgot to map.
                 if re.search(r'D[012]Ev$', name) and (name in weak or name[:-4] + 'D0Ev' in symbols):
                     continue
-                if not rel.startswith(('src/gen/', 'src/cls/', 'src/usa/', 'src/hk/', 'src/hkrefl/')):   # generated files carry extra
+                if not rel.startswith(('src/gen/', 'src/cls/', 'src/usa/', 'src/hk/', 'src/hkrefl/', 'src/init/')):   # generated files carry extra
                     problems.append(f'{src.relative_to(ROOT)}: {name} is not in config/symbols.txt')
                 continue                  # compiler-made variants (D0/D2 destructors)
             if address not in functions:
@@ -506,7 +506,9 @@ def main():
             ours = obj.section_bytes(section)[start:start + size]
             theirs = orig.read(address, functions[address])
             fuzzy, exact = compare(ours, theirs, reloc_masks(obj, section, start, size))
-            results[address] = (fuzzy, exact, name, src)
+            # Keep the best copy: a second definition (a noinline stand-in, a template copy) never hides a match.
+            if address not in results or (exact, fuzzy) > (results[address][1], results[address][0]):
+                results[address] = (fuzzy, exact, name, src)
             if verbose:
                 print(f'{address:08x} {fuzzy:6.2f}% {"MATCH" if exact else "     "} {name}')
     if compile_only:

@@ -23,26 +23,36 @@ work for hours without supervision and without breaking things.
    (`gh auth` does not work there, and a plain clone fails with "could not
    read Username" until it is attached), then run `sh tools/cloud_setup.sh`.
    It must print the GCC 4.1.1 version line; on Linux no Docker is needed.
-   (`tools/agent_start.sh`, step 5, runs it for you when it is missing.)
+   (`tools/agent_start.sh`, step 4, runs it for you when it is missing.)
    Never print, copy or commit anything from `orig/` or that repository.
-3. **Respect claims.** `git pull`, then read
-   [config/claims.txt](config/claims.txt). Don't work on a unit or tool
-   topic claimed there unless the claim is expired (older than 14 days, no
-   commit from its claimant since). You may start right away: adding your
-   own claim (`agent:<the human's name>`, scoped to the unit you will
-   hand-match or the tool pattern you will research) is optional, and it
-   does not need to be pushed first. Include it in your commits if the work
-   will take a while.
-4. **Check the job queue.** [config/jobs.txt](config/jobs.txt) lists jobs the
+3. **Check the job queue.** [config/jobs.txt](config/jobs.txt) lists jobs the
    maintainer's coordinating session wants done next. Read it now and again
    (after `git pull`) before choosing each new job; an open job there comes
    before your own choice. Mark it taken, then done, in your commits.
-5. Find the baseline. In a new session run `sh tools/agent_start.sh` once, in
+4. Find the baseline. In a new session run `sh tools/agent_start.sh` once, in
    the background: it leaves the baseline (`build/check.log`), every
    near-miss's score, the near-miss groups and a summary
    (`build/start/summary.txt`). Otherwise `tail -1 build/check.log`, or
    `python tools/check.py -v > build/check.log` (a few minutes). Every claim
    of progress is measured against this number.
+
+## If you work for an outside contributor
+
+Someone without write access to this repository, working on a fork. Read
+[Collaborating](CONTRIBUTING.md#collaborating) and
+[Pull requests](CONTRIBUTING.md#pull-requests); they replace the maintainer's
+steps in this file:
+
+- `orig/EBOOT.elf` is your human's own copy. If it is missing, ask them. Don't
+  try to reach `amritadyne/wkc2-orig` or look for the file online.
+- Do the task your human gives you. Skip `config/jobs.txt`: those jobs are for the maintainer's agents.
+- Don't run `tools/land.py`, push to main, or edit the totals, HANDOFF.md or
+  `docs/handoff-history.md`. Commit to a branch of the fork. What you learned
+  goes in the pull request's description; open it only if your human said so.
+- "The 5-hour limit" describes the maintainer's plan. Follow your human's
+  budget, and report the matches and the cost after each batch.
+
+The hard rules below apply to everyone.
 
 ## Hard rules
 
@@ -198,7 +208,6 @@ function after a fair number of attempts and note what was tried in
   main, rebuilds, checks that nothing is lost and nothing warns, fills in the
   totals and pushes. Write the history entry and leads first; then read only
   its last line (`LANDED ...` or `NOT LANDED: why`).
-- Remove your line from `config/claims.txt`, if you added one.
 - **Leave no `warning:` lines in `build/check.log`.** The GitHub build runs
   `check.py --compile-only` on every push and fails on each of them, and the
   maintainer gets an email. "is not in config/symbols.txt" means: map the

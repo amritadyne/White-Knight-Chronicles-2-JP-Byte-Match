@@ -10,3 +10,11 @@
 [x] 3f1cd1bd Add a total-bytes column to tools/deltas.py and tools/nearmiss.py (and
     the lifter's failure-reason counts), so leads are chosen by code bytes
     unlocked rather than by function count.
+
+[~] Havok, 0xc80000-0x1000000 (taken by Fern, 2026-12-27; once the FIOS library is done; Heron only
+    if Fern has stopped). Read docs/research/middleware.md first. In order: the
+    copy pairs of tools/research/copies.py up to 512 bytes, the drafts in
+    docs/research/hk_leads/, the classes around what matches, the reflection
+    files (tools/hkrefl.py --dry -v). Leave functions of 1 KB and more. Solve
+    families, not single functions. After about 3 hours, write matches per hour
+    next to FIOS's in the history, so the coordinator can compare.

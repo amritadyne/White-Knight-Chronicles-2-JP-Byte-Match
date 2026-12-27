@@ -5,8 +5,6 @@ Read this first; it is short on purpose. Everything older is in
 for an address or a form name, don't read it.** The rules are in
 [AGENTS.md](AGENTS.md).
 
-_Last updated: 2026-12-23._
-
 ## What this is
 
 A matching decompilation of **White Knight Chronicles II**, Japanese release
@@ -18,8 +16,8 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**33,419 of 51,929 functions match** (18.41% of the code, 1,397 units
-complete), 2026-12-23. Update this number and the README's with every push.
+**39,581 of 51,929 functions match** (28.32% of the code, 1,893 units
+complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
 `python3 tools/research/remaining.py` prints it again):
@@ -50,10 +48,10 @@ By size, the unmatched game functions are 620 of up to 64 bytes, 1,471 of
 3. **Havok and library classes as real C++** (`tools/research/README_hk.md`):
    constructors, destructors and finish functions depend on the number of
    inheritance levels. One wrong level shows up as swapped registers.
+   Open again (job in `config/jobs.txt`). Strategy: [docs/research/middleware.md](docs/research/middleware.md).
 4. **Open-source libraries: compile the real source.** Squirrel 2.2.3
    (`src/game/squirrel/`, `include/squirrel/README.md`) matched all but one of
-   its functions within an afternoon. `tools/research/libmap.py` compiles a library
-   and finds each function's address through the calls of those already exact.
+   its functions. `tools/research/libmap.py` finds a library's functions by calls.
 
 Exhausted, don't repeat: single and paired compiler flags over all
 near-misses, `randperm.py` below 80%, plain statement reordering, and a full
@@ -74,17 +72,20 @@ Grep the history for an address before you start on it.
   copies the loop test's load).
 
 **Game code**
-- **Landing pads**: about 2,000 unmatched game functions end in code that
-  calls `_Unwind_Resume` (0xbc80b0, 0xbc3340): they hold objects with
-  destructors. `forms.py` writes such classes (`cleanup_objects`,
-  `base_objects`, `member_objects`, `new_objects`, `handle_objects`).
+- **Look-alikes of matched functions** pay best: `python3 tools/research/resemble.py 10240 a1ff20 0.9` lists them with their source; copy it with its flags, edit what the listing diff shows (over half match at once).
+- **Landing pads**: 1,300 unmatched functions call `_Unwind_Resume` (0xbc3340)
+  as they hold objects with destructors, mostly in pairs. List: `kin.py -p`;
+  read: `asm.py`; write the *class* as a template and search it with `climb.py`
+  (all in `tools/research/`). Rules: grep the history for "Heron". Handles:
+  `include/wkc2_ref.h`; a callee in the same file: a noinline stub. About 330 use the
+  allocator's handle, `K(tag)`: `src/game/pool_*.cpp`. 12 static initializers left (`tools/staticinit.py`).
 - `member_arrays_at`: 326 have the shape, 13 matched. Close: fn_0068b4c4, fn_003fa8b8.
 - **Inlined vector maths** (1,400 functions, Sony vectormath and Havok): solve
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in
-  `tools/vmath.py`; the lifter then uses it everywhere. Next: quaternion to
-  matrix (00c8945c, about 40 functions), `sincosf4` rotations (00558ee8).
-- Byte arrays at a large offset (deltas group 7, 48 functions, fn_00570e24): the original splits 3168 into 3152 + 16; ours gives `lbzx`. Put the array in
-  a nested struct at another offset than a multiple of 16 (`byte_tables_wide.cpp`).
+  `tools/vmath.py`; the lifter then uses it everywhere. Next: node matrices
+  in larger functions (0018fb7c, 004d105c), a transform's inverse (00b65280).
+- **Small functions by hand** pay well: `tpl.py` templates (45% at the first try), then `tools/research/tplflags.py`. **What stops within 0.1 goes to `tools/research/tplrand.py`** (random mutations; solves about 4 of 10). Now by families: `tools/research/families.py` (alike shapes; `-c`: a shared callee), `vslot.py` (users of one class) and `resemble.py`. Idioms and open families: grep the history for "the smallest functions by hand". Single ones: 165 bytes and up.
+- **Functions of 1-4 KB: `tools/research/regsolve/README.md`** (8 of 10 exact in the trial): score, recipe, idioms.
 - **Large functions, written instead of lifted** (`src/game/script_*.cpp`: the
   script commands, `int f(script_value* v, int n)`, 0x4ef468-0x508658, and
   `cache_*.cpp`): 160 unmatched functions inline the same sorted-cache
@@ -94,8 +95,7 @@ Grep the history for an address before you start on it.
 - **Only an operand order differs** (`add`, `cmplw`): it follows the number of
   declarations before the function. Sweep `header_decls<N>`, N 1-479
   (`script_0050655c.cpp`). Or an inline accessor (`record_params`).
-- `ptr_hoists` has not run below 0xbd0000 (56 near-misses have the shape).
-- Factory functions, 8 at 96-99%: `docs/research/nearmiss_0102eda0.cpp`.
+- `ptr_hoists` has not run below 0xbd0000 (56 near-misses). **500 bytes and up, unclear why it differs:** `tools/research/doctor/logic.py` names the block at fault.
 
 **Havok and libraries**
 - Unmatched constructor and destructor pairs: `tools/research/pairs.py`
@@ -108,9 +108,7 @@ Grep the history for an address before you start on it.
 - Timers: about 300 functions read `mftb`; most don't lift yet. Needed: the
   two-name begin, a struct-typed thread-local, a stream pointer read before
   the `if` (`include/wkc2_hktimer.h`).
-- Reflection files (`tools/hkrefl.py -v`): 24 of 93 left: a constructor
-  called out of line (0xe013ac), a default value read from another global
-  (0xdec488, 0xc94920), float members (0xf25cd8).
+- Reflection files (`tools/hkrefl.py --dry -v`): 8 left, grep "round two".
 - **C++ library, 0x101c000-0x1058000** (`python3 tools/research/unm.py
   101c000 1058000` lists what is left, about 85). It is Dinkumware's source, so
   write the published shape at plain `-O2` with `include/wkc2_xstring.h`.
@@ -119,14 +117,17 @@ Grep the history for an address before you start on it.
   wide numpunct init 1032698, money code 104b6ac/104e458, 1054970.
   Close: moneypunct init 104a720 (98.5%, two saves swapped), its wide
   _Getcat 1033270 (93%), collate do_compare 1031774/104f17c (84%).
-- `beam.py` on unmatched functions over 128 bytes stopped at 0xdea1a8 (+22):
-  run it from there up.
 - **Unsolved templates are in `docs/research/hk_leads/`** (37 files; the first
   lines name the addresses, most have copies). Copy one to `build/try/hk/`
   and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
-- hkMemoryResource: removeExternalLink 0xd13108 (98.7%), setName 0xd13244
-  (95%), findContainerByName 0xd12e70 (30%).
-- Only nops at branch targets differ: try `-O3` or `-falign-labels=8`.
+- **Vtable pointer in the wrong register?** r0 is one class level, r9 two, r11
+  three, then r10, r8: add empty bases (`lvl.py`, grep "counts the class levels").
+- **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch".
+- **SGX sound code 0xa2a31c-0xac0000 (`-O2`) by hand pays best**: `un.py`, `fixnop.py`, grep "Sixth round", "Seventh round", "Ninth round". Near miss: `rt2.py`, `mix.py`, `conv.py`.
+- **The middleware (0xa1ff20-0xa2a31c, 0xae88ac-0xb8b000, 0xc5f000-0x1016000)
+  is built at `-O3`** (`config/flags.txt`). Lead: 0xae88ac-0xb8b000 by hand; near
+  misses are listed in the history (grep "Closest left"). Try `const T&`, field
+  types of stored zeros, start-address padding (Havok not yet retried).
 
 ## Pitfalls
 
@@ -134,6 +135,7 @@ Grep the history for an address before you start on it.
   replaces it (it cost matches on main once). Grep for the name first.
 - After changing what `lift.py` writes, run `hkgen.py` and check that nothing
   in `src/hk/` was deleted: the generators parse the lifter's text.
+- Wrong callees still match (targets masked): `tools/research/callees.py` lists 6.
 - Compare matched **sets**, not totals: `tools/research/lost.sh`, or
   `matchset.py` when one address has two results (check.py keeps the last).
 - Extra typedefs in `include/wkc2.h` change operand order elsewhere; use a
@@ -188,8 +190,7 @@ python tools/deltas.py build/nearmiss_check.log [N]  # near-misses grouped by in
 
 - The maintainer's commits are authored as amritadyne (set in this
   repository's git config). Contributors commit as themselves. Progress
-  commits are titled
-  `N functions match: <what changed>`.
+  commits are titled `N functions match: <what changed>`.
 - Every progress commit: run the pipeline to convergence, compare the matched
   set with the last commit (lost/gained), redraw the map, update the README
   and HANDOFF numbers.

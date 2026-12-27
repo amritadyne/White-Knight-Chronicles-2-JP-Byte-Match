@@ -1,0 +1,3 @@
+#include "wkc2.h"
+extern "C" { static void* __attribute__((noinline)) stub_000197e4(void* p0, void* p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } } extern "C" { static void* __attribute__((noinline)) stub_0001983c(void* p0, void* p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } } extern "C" { static void __attribute__((noinline)) stub_0001d070(void* p0, void* p1, void* p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); } } 
+extern "C" void fn_0001d230(void* s, void* k, void* q) { void* n = stub_000197e4(s, k); if (!n) n = stub_0001983c(s, k); stub_0001d070(s, n, q); }

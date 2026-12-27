@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct B { B() {} char z[64]; u8 on; }; struct L { B** a; int n; }; struct Q { char z[12]; L l; }; struct S { S() {} char z[12]; Q* q; signed char y[8]; bool on; }; extern "C" { void* fn_00096b70(); int fn_00bc3a20(void*); int fn_00bc3a40(void*); int fn_00bc3f90(void*, B*);
+extern "C" void fn_000a8058(S* s) { __typeof__(s->on) x_0 = s->on; if (x_0) { __typeof__(s->q) x_1 = s->q; Q* q = x_1; if (q) { L* l = &q->l; fn_00bc3a20(fn_00096b70()); for (int i = 0; l->n > i; i++) { B* b = l->a[i]; if (b->on) fn_00bc3f90(fn_00096b70(), b); } fn_00bc3a40(fn_00096b70()); }} s->on = 0;} }

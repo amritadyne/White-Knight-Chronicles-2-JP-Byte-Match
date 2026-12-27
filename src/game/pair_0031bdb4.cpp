@@ -1,0 +1,5 @@
+#include "wkc2.h"
+#include "wkc2.h"
+struct O { char z[1480]; u64 z1 : 37; u64 b : 1; u64 z2 : 26; }; struct C { char z[44]; O* o; }; extern C* g_014fae3c;
+struct X { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10(); virtual void a11(); virtual void a12(); virtual void a13(); virtual void a14(); virtual void a15(); virtual void a16(); virtual void a17(); virtual void a18(); virtual void a19(); virtual void a20(); virtual void a21(); virtual void a22(); virtual void a23(); virtual void a24(); virtual void a25(); virtual void a26(); virtual void a27(); virtual void a28(); virtual void a29(); virtual void f(int*, s8*); }; struct S { int z; void* h; char z1[240]; u32 r; }; extern "C" X* fn_002e4124(void*);
+extern "C" u32 fn_0031bdb4(S* s, int* a, s8* b) { if (a) *a = 0; if (b) *b = -1; if ((int)g_014fae3c->o->b) { X* x = fn_002e4124(s->h); if (x) x->f(a, b); } return s->r; }

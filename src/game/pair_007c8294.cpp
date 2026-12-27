@@ -1,0 +1,4 @@
+#include "wkc2.h"
+extern "C" { void* fn_00bc2f30(void*, int, u32); u32 fn_006ab6d0(void*); u8 fn_006ab5e0(void*); u32* fn_006aba1c(void*); u32* fn_006ab8a0(void*); u32* fn_006ab8b0(void*); char* fn_00bc31f0(char*, const char*); void fn_00077d04(char*, const char*, int); }
+struct E { char z[76]; }; struct R { int t; char n[64]; u32 p68; u8 k; char z1[3]; E e; u16 h152; u8 b154, b155; u16 h156, h158; long a160, a164, a168, a172, a176, a180, a184, a188; char z3[32]; bool on; int a228, a232; u64 a240; R() { h156 = 0; fn_00bc2f30(this, 0, 248); } };
+extern "C" struct S { char z36[36]; void* w; char z44[4]; E e[1]; int sel; }; extern "C" R fn_007c8294(S* s) { R r; r.t = 51; u32 t = fn_006ab6d0(s->w); u32 x1 = s->sel; r.k = x1; E& e = s->e[s->sel]; r.p68 = t; r.e = e; r.h152 = 0; r.b155 = fn_006ab5e0(s->w); r.on = 1; r.a160 = *fn_006aba1c(s->w); r.a164 = 31922; return r; }

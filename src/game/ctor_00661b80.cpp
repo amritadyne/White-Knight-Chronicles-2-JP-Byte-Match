@@ -1,0 +1,42 @@
+#include "wkc2.h"
+extern "C" void stub_any();
+extern "C" void fn_00046278(void*);
+struct Root { virtual ~Root() {} virtual void k(); };
+extern "C" void* memset(void*, int, __SIZE_TYPE__) __asm__("fn_00bc2f30");
+struct O { char c[76]; void reset() { fn_00046278(this); } };
+struct D_00661b80 : Root { char p[32]; u32 f36; O o; u16 f116; u16 z; char buf[128]; u32 b0 : 1, b1 : 2, b3 : 29; char q[64]; u32 f316; u8 f320; u16 f322; char r[4]; u32 f328, f332; char s[8]; float f344; u16 f348; char u[6]; u32 f356; D_00661b80(); virtual void k(); };
+D_00661b80::D_00661b80() { memset(buf, 0, 128);
+O* t = &o;
+b0 = 0;
+f36 = 0;
+f348 = 0;
+fn_00046278(t);
+b1 = 0;
+f348 = 0;
+f344 = 0;
+f322 = 0;
+f320 = 0;
+f328 = 1;
+f356 = 0;
+f316 = 0;
+f116 = 2;
+f332 = 1;
+}
+struct D_00661c54 : Root { char p[32]; u32 f36; O o; u16 f116; u16 z; char buf[128]; u32 b0 : 1, b1 : 2, b3 : 29; char q[64]; u32 f316; u8 f320; u16 f322; char r[4]; u32 f328, f332; char s[8]; float f344; u16 f348; char u[6]; u32 f356; D_00661c54(); virtual void k(); };
+D_00661c54::D_00661c54() { memset(buf, 0, 128);
+O* t = &o;
+b0 = 0;
+f36 = 0;
+f348 = 0;
+fn_00046278(t);
+b1 = 0;
+f348 = 0;
+f344 = 0;
+f322 = 0;
+f320 = 0;
+f328 = 1;
+f356 = 0;
+f316 = 0;
+f116 = 2;
+f332 = 1;
+}

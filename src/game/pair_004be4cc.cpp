@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct O { virtual void z0(); virtual void z1(); virtual void z2(); virtual void z3(); virtual void z4(); virtual void z5(); virtual void z6(); virtual void z7(); virtual void z8(); virtual void z9(); virtual void z10(); virtual void z11(); virtual void z12(); virtual void hh(); virtual void z14(); virtual void z15(); virtual void z16(); virtual void z17(); virtual void z18(); virtual u8 ff(); virtual void z20(); virtual u8 gg(); char z[1276]; u64 fl; bool bit() { return (fl >> 26) & 1; } bool t() { return ff() || bit(); } bool t2() { return ff() | bit(); } }; struct G { char z[44]; O* o; };
+extern "C" { extern G* g_014fae3c; void fn_004be4cc() { O* o = g_014fae3c->o; if (o) { if (o->t2() && !o->gg()) o->hh(); } } }

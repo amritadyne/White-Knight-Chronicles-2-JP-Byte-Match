@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct M; struct T; struct S { char p[1040]; u64 z : 3; bool g : 1; bool f : 1; u64 y : 59; int w; M* m; T* t; int v; char x[176]; u64 u : 63; bool h : 1; }; extern "C" void* fn_00096b70(); extern "C" void fn_00bc3a20(void*); extern "C" void fn_00bc3a40(void*); extern "C" void fn_000983e0(void*); extern "C" void fn_000acc48(void*); extern "C" void fn_0009b754(void*); extern "C" { static void __attribute__((noinline)) stub_0017b7dc(S* p0) { __asm__ volatile ("" : : "r"(p0)); } } 
+extern "C" void fn_0017c6ec(S* s) { fn_00bc3a20(fn_00096b70()); if (s->f) fn_000983e0(s->x); M* m = s->m; if (m) { if (s->h) { stub_0017b7dc(s); m = s->m; } fn_000acc48(m); } T* t = s->t; s->h = false; if (t) fn_0009b754(t); s->g = false; fn_00bc3a40(fn_00096b70()); }

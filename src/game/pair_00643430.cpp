@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct S { char p[492]; int on; };extern "C" { static u8 __attribute__((noinline)) stub_00641c14(void* p0, u64 p1, void* p2, void* p3, void* p4) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; } } extern "C" { static u8 __attribute__((noinline)) stub_00642c40(void* p0, u64 p1, void* p2, void* p3, void* p4) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); return r; } } 
+extern "C" int fn_00643430(S* s, u64 a, void* b, void* c, void* d) { if (!s->on) return stub_00641c14(s, a, b, c, d); return stub_00642c40(s, a, b, c, d); }

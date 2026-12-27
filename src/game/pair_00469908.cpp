@@ -1,0 +1,4 @@
+#include "wkc2.h"
+extern "C" { int fn_00041b4c(void*); char* fn_00041bd0(void*); } struct V { int t, v; }; struct R { char* c; int a, x; union { int i; float f; } b; }; extern void* g_00469908_0;
+extern "C" { static u8 __attribute__((noinline)) stub_0045e48c(void* p0) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } }extern "C" { static int __attribute__((noinline)) stub_0046975c(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } }extern "C" { static R* __attribute__((noinline)) stub_0045e890(void* p0) { R* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } }
+extern "C" int fn_00469908(V* a) { void* g = g_00469908_0; if (!stub_0045e48c(g)) return 0; if (!stub_0046975c(g)) return 0; R* r = stub_0045e890(g_00469908_0); int x = fn_00041b4c(a++); int y = fn_00041b4c(a++); char* z = fn_00041bd0(a); *(int*)&r->c = (int)z; *(int*)&r->a = x; r->b.i = y; return 1; }

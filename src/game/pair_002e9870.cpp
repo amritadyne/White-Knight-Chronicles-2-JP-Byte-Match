@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct F { char p[1008]; u8 z : 2; bool f : 1; u8 z2 : 5; }; struct K { int a, k; }; struct P { char p[732]; float v; }; struct Q { int a, k; char p0[44]; P* p; int w; K* x; char u[288]; char y[656]; }; struct N { Q* q; int z; N* n; }; struct L { char p[4248]; N* n; }; struct G { int z; L* a; };
+extern G* g_014fae3c; extern "C" void fn_00156c74(void*, float); extern "C" { static int __attribute__((noinline)) stub_002e9830(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } } 
+extern "C" int fn_002e9870(void* s, u8 b) { for (N* n = g_014fae3c->a->n; n; n = n->n) { if (b && (n->q->k == stub_002e9830(s) || (n->q->x && n->q->x->k == stub_002e9830(s)))) { n->q->p->v = 0.0f; if (!n->q->x && ((F*)n->q)->f) fn_00156c74(n->q->y, 0.0f); } else n->q->p->v = 50.0f; } return 1; }

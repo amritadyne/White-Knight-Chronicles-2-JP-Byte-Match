@@ -1,0 +1,4 @@
+#include "wkc2.h"
+extern "C" { static u8 __attribute__((noinline)) stub_0045e48c(void* a0) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(a0)); return r; } }
+extern "C" extern void* g_014fab20; struct V0 { char* b; int z; int n; int z1; char* end() { return b + n * 92; } }; struct V1 { char* b; int z; int n; int z1; char* end() { return b + n * 92; } }; struct V2 { char* b; int z; int n; int z1; char* end() { return b + n * 120; } }; struct V3 { char* b; int z; int n; int z1; char* end() { return b + n * 132; } };
+extern "C" struct S { u32 k; char z[68]; V0 v0; V1 v1; V2 v2; V3 v3; }; extern "C" void* fn_0045e7bc(S* s) { if (!stub_0045e48c(g_014fab20)) return 0; switch (s->k) { case 4: return s->v0.b + s->v0.n * 92; case 5: return s->v1.b + s->v1.n * 92; case 6: return s->v2.b + s->v2.n * 120; case 7: return s->v3.b + s->v3.n * 132; default: return 0; } return 0; }

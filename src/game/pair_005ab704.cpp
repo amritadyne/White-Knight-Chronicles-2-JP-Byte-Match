@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct E { u8 a, b, c, d; char p[16]; }; struct O { u32 a, b; char p8[60]; u32 k; char p72[40]; u32 n; char p116[84]; E* e; E* at(u32 i) { E* r = 0; if (i < n) { r = e; if (r) r += i; } return r; } }; extern "C" void* fn_005b0908(void*); extern "C" void* fn_005b05c8(void*); extern "C" u8 fn_005b0884(void*); extern "C" { static O* __attribute__((noinline)) stub_005aa354(void* p0) { O* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } } 
+extern "C" int fn_005ab704(char* a, int n, void* c) { O* o = stub_005aa354(c); E* e = o->at(o->k); bool r = false; if (e) { e->a = fn_005b0884(a); e->b = fn_005b0884(a + 8); e->c = fn_005b0884(a + 16); if (n > 3) e->d = fn_005b0884(24 + a); r = true; } return r; }

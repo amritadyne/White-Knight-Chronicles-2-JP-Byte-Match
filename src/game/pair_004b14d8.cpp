@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct SV { int t, v; }; extern "C" { u32 fn_00041b4c(SV*); float fn_00041b94(SV*); const char* fn_00041bd0(SV*); u32 fn_0003f3ec(const char*, const char*); }
+struct R { u32 a, b, c, d, e, f; void* g; bool h; char z[3]; }; struct G { int on; R* l; int m; int n; }; extern G* g_014fadf4;
+extern "C" int fn_004b14d8(SV* v) { if (!g_014fadf4->on || !g_014fadf4->l || !g_014fadf4->m) return 0; { R* r = (R*)((u32)g_014fadf4->n * 32 + (u32)g_014fadf4->l); u32 a = fn_00041b4c(v++); u32 b = fn_00041b4c(v++); u32 c = fn_00041b4c(v++); u32 d = fn_00041b4c(v++); u32 e = fn_00041b4c(v++); u32 f = fn_00041b4c(v++); const char* s = fn_00041bd0(v); r->a = a; r->b = b; r->c = c; r->d = d; r->e = e; r->f = f; r->g = (void*)fn_0003f3ec(s, s); r->h = 0; g_014fadf4->n++; return 1; } return 0; }

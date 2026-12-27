@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct SV { int t; int v; }; extern "C" { int fn_0003f9e4(SV*); float fn_0003fa18(SV*); const char* fn_0003faac(SV*); void fn_0003fab4(SV*, int); } struct GP { char p[4]; };
+extern char* g_014a54b8; extern char* g_014fae3c; union V4 { struct { float x, y, z, w; }; float v[4]; }; static inline V4 mk(float x, float y, float z, float w) { V4 t; t.x = x; t.y = y; t.z = z; t.w = w; return t; } static inline V4 dv(const V4& a, float k) { V4 r; r.x = a.x / k; r.y = a.y / k; r.z = a.z / k; r.w = a.w / k; return r; } extern "C" { static char* __attribute__((noinline)) stub_004e11c4() { char* r; __asm__ volatile ("" : "=r"(r) : ); return r; } } 
+extern "C" int fn_004e17a4(SV* v) { float x = fn_0003fa18(v++); float y = fn_0003fa18(v++); float z = fn_0003fa18(v); char* p = stub_004e11c4(); FIELD(V4, p, 160) = mk(x, y, z, 0.0f); return 1; }

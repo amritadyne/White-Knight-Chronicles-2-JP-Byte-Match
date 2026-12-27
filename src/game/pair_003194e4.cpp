@@ -1,0 +1,4 @@
+#include "wkc2.h"
+#include "wkc2_vmath.h"
+struct P { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7(); virtual void w8(); virtual void w9(); virtual void w10(); virtual void w11(); virtual void w12(); virtual void w13(); virtual void w14(); virtual void w15(); virtual void w16(); virtual void w17(); virtual void w18(); virtual void w19(); virtual void w20(); virtual void w21(); virtual void w22(); virtual void w23(); virtual void w24(); virtual void w25();  virtual u32* v(vf4, u32*, void*, s8*, u8); }; struct S { int z; u32 h; char p[240]; u32 d; char q[3360]; u32 k; }; extern "C" P* fn_002e4124(u32);
+extern "C" void* fn_003194e4(S* s, vf4 x, u32* a, u32* b, s8* c, u8 k) { if (s->k) { P* p = fn_002e4124(s->h); if (p) { void* r = p->v(x, a, b, c, k); if (r && *(u32*)r != s->k) return r; } } if (b) *b = 0; if (c) *c = -1; return (void*)s->d; }

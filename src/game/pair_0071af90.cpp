@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct T { char z[4]; int n; }; struct R { char z[91504]; T t; char z1[2444]; }; struct B { R r[2]; int cur; }; struct U { char z[404]; void* q; }; struct W { char z[544]; B* b; char z1[452]; U u; }; struct S { char z[44]; W* w; char y0[45678]; s16 mx; char y1[6]; s16 ps; };
+extern "C" { int fn_00010764(R*); void fn_0004dbfc(U*, void*, int, int, u16); void fn_006ae9b8(W*, U*, void*, int, u16, u16, int, void*); void fn_0004dfc8(U*, void*, int, int, int);
+extern "C" void fn_0071af90(S* s) { W* w = s->w; U* u = &w->u; B* b = w->b; void* q = u->q; int k = fn_00010764(&b->r[b->cur]); int n1 = b->r[b->cur].t.n; s->mx = n1 - k; if (s->mx < 0) s->mx = 0; fn_0004dbfc(u, q, 1097, 1, s->ps); if (s->mx > 0) { fn_006ae9b8(s->w, u, q, 9, s->ps, n1, 1097, (char*)s + 45728); fn_0004dfc8(u, q, 1098, 1, 1); } else fn_0004dfc8(u, q, 1098, 1, 0); bool on = s->mx > 0; fn_0004dfc8(u, q, 1097, 1, on); fn_0004dfc8(u, q, 1096, 1, on); } }

@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct R { int key; char v[56]; }; struct T { void* data; int z; int count; R* list; }; extern "C" u8 fn_0037a360(void*); 
+extern "C" R* fn_004416f8(T* a, u32 key) { __typeof__(a->data) x_4 = a->data; __typeof__(a->data) x_1 = x_4; if (!x_1) return 0;  int m = 0; __typeof__(fn_0037a360(a->data)) x_2 = fn_0037a360(a->data); if (x_2 == 0) return 0; int lo = 0; int hi = a->count - 1; __typeof__(a->list) x_3 = a->list; R* l = x_3; while (hi >= lo) { int d = (hi - lo + 1) >> 1; m = lo + d; R& e = l[m]; int x_0 = e.key; if (e.key == key) return &e; else if (key < x_0) hi = --m; else lo = ++m;} return 0;}

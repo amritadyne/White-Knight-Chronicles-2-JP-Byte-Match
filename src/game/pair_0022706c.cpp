@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct K { int a; u32 n; char q[31]; u8 t; }; struct R { char p[16]; u32 z : 16; bool a : 1; u32 y : 2; bool b : 1; u32 x : 12; K* k; }; extern "C" u8 fn_00207d74(void*); extern "C" void* fn_0020cb44(void*, u32); extern "C" void fn_0020b544(void*, void*, float, int, u8); struct S { char p1[56]; void* p; void* q() const { return p; } void set(K* k) { if (q()) fn_0020b544(q(), fn_0020cb44(q(), k->n), 0.2f, 0, k->t); } }; static inline void set(S* s, K* k) { void* p = s->p; if (!p) return; void* e = fn_0020cb44(p, k->n); fn_0020b544(s->p, e, 0.2f, 0, k->t); } 
+extern "C" int fn_0022706c(S* s, R* r) { if (fn_00207d74(s->p)) r->a = false; else { K* k = r->k; if (!r->b) set(s, k); } return 1; }

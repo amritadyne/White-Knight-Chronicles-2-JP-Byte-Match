@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct E { u32 k; char q[60]; }; static inline E* find(E* e, int lo, int hi, u32 k) { while (lo <= hi) { int m = lo + ((hi - lo + 1) >> 1); E* p = &e[m]; if (p->k == k) return p; if (k < p->k) hi = m - 1; else lo = m + 1; } return 0; } static inline E* find(E* e, int n, u32 k) { int lo = 0, hi = n - 1; while (lo <= hi) { int m = lo + ((hi - lo + 1) >> 1); E* p = &e[m]; if (p->k == k) return p; if (k < p->k) hi = m - 1; else lo = m + 1; } return 0; }
+extern "C" E* fn_004ab1c0(void* s, E* e, int n, u32 k) { int lo = 0, hi = n - 1; while (lo <= hi) { int c = (hi - lo + 1) >> 1; int m = c + lo; E* p = &e[m]; if (p->k == k) return p; if (k < p->k) hi = m - 1; else lo = m + 1; } return 0; }

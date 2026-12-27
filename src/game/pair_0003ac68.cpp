@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct V { u8 t; };
+extern "C" int fn_0003ac68(const V* a, const V* b) { switch (a->t) { case 0: switch (b->t) { case 0: return 0; case 1: case 2: return 2; case 6: return 6; } break; case 1: switch (b->t) { case 1: return 1; case 0: case 2: return 2; case 3: return 3; case 5: return 5; case 6: return 6; } break; case 2: switch (b->t) { case 0: case 1: case 2: return 2; case 6: return 6; } break; case 3: switch (b->t) { case 1: case 3: return 3; case 5: return 5; } break; case 4: switch (b->t) { case 6: return 6; } break; case 5: switch (b->t) { case 1: case 3: case 5: return 5; case 6: return 6; } break; case 6: switch (b->t) { case 0: case 1: case 2: case 3: case 4: case 5: case 6: return 6; } break; } return 4; }

@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct T { char z[4]; int n; }; struct R { char z[91504]; T t; char z1[2444]; }; struct B { R r[2]; int cur; }; struct U { char z[404]; void* q; }; struct W { char z[548]; B* b; char z1[448]; U u; };
+struct S { char y0[40]; W* w; char y1[144270]; s16 mx; s16 ps; char y3[2]; char ob[4]; };
+extern "C" { void* fn_00bc2f30(void*, int, u32); char* fn_00bc31f0(char*, const char*); int fn_00078894(const char*); int fn_00010764(R*); void fn_0004dbfc(U*, void*, int, int, int); void fn_006ae9b8(W*, U*, void*, int, int, int, int, void*); void fn_0004dfc8(U*, void*, int, int, bool);
+extern "C" void fn_0077f26c(S* s) { W* w = s->w; U* u = &w->u; B* b = w->b; void* q = u->q; int k = fn_00010764(&b->r[b->cur]); int n = b->r[b->cur].t.n; s->mx = n - k; if ((s16)s->mx < 0) s->mx = 0; fn_0004dbfc(u, q, 1840, 3, (u16)s->ps); if ((s16)s->mx > 0) fn_006ae9b8(s->w, u, q, 10, (u16)s->ps, (u16)n, 1840, s->ob); bool on = (s16)s->mx > 0; fn_0004dfc8(u, q, 1840, 1, on); fn_0004dfc8(u, q, 1839, 1, on); fn_0004dfc8(u, q, 1841, 1, on); } }

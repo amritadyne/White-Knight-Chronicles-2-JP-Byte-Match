@@ -1,0 +1,3 @@
+#include "wkc2.h"
+extern "C" { int fn_00bc89e0(void*, void*, u32); int fn_00bc8110(void*, void*, int, int, int); struct S { char p[944]; char *a, *b, *c, *d; char q[48]; bool on; }; struct W { char p[404]; void* v; };
+extern "C" void fn_008ea238(S* s, W* w) { if (!w) return; void* v = w->v; if (!s->on) return; for (int i = 0; i < 8; i++) fn_00bc89e0(w, v, (u32)(s->a + i)); for (int i = 0; i < 8; i++) fn_00bc89e0(w, v, (u32)(s->b + i)); for (int i = 0; i < 8; i++) fn_00bc89e0(w, v, (u32)(s->c + i)); for (int i = 0; i < 8; i++) fn_00bc89e0(w, v, (u32)(s->d + i)); fn_00bc8110(w, v, 2, 1, 0); s->on = false; } }

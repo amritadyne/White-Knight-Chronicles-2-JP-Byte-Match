@@ -1,0 +1,7 @@
+#include "wkc2.h"
+static inline bool id(bool b) { return b; }
+#define NO(x) (id(x) ? 0 : 1)
+struct v3 { float x, y, z; v3() {} v3(float a, float b, float c) : x(a), y(b), z(c) {} v3(const v3& o) : x(o.x), y(o.y), z(o.z) {} v3& operator=(const v3& o) { x = o.x; y = o.y; z = o.z; return *this; } void set(float a, float b, float c) { x = a; y = b; z = c; } };
+struct v4 { float x, y, z, w; v4() {} v4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} v4(const v4& o) : x(o.x), y(o.y), z(o.z), w(o.w) {} v4& operator=(const v4& o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; } void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
+struct P { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();  virtual u32* v(u32*, s8*, u8); }; struct S { int z; u32 h; char p[240]; u32 d; char q[3360]; u32 k; }; extern "C" P* fn_002e4124(u32); 
+extern "C" void* fn_0031960c(S* s, u32* a, s8* b, u8 k) { if (s->k) { P* p = fn_002e4124(s->h); if (p) { void* r = p->v(a, b, k); if (r && *(u32*)r != s->k) return r; } } if (a) *a = 0; if (b) *b = -1; return (void*)s->d; }

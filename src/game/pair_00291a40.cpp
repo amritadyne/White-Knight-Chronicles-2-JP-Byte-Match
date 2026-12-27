@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct E { u8 z[2]; u8 k, m; u8 z1; u8 st; }; struct R { char z[728]; }; struct G { char z[288]; R r[40]; }; struct X { u32 z; u16 id; }; struct A; extern "C" { extern G* g_014dcb38; u16 fn_00189ed4(); X* fn_00189e78(u16); void* fn_0054bb50(); void fn_00563c90(void*, A*, u16); void fn_00556538(A*); void fn_00556554(A*); u8 fn_0055b318(A*); void fn_0055bdcc(A*, u8); E* fn_00238a30(G*, R*); }
+struct A { int a[3]; A() { fn_00556538(this); } ~A() { fn_00556554(this); } };
+extern "C" int fn_00291a40(int, u32 k) { u16 i = fn_00189ed4(); if (i > 39) return 0; X* x = fn_00189e78(i); void* d = fn_0054bb50(); if (!d) return 0; A a; fn_00563c90(d, &a, x->id); int r = 0; if (fn_0055b318(&a)) { fn_0055bdcc(&a, k); E* e = fn_00238a30(g_014dcb38, &g_014dcb38->r[i]); r = 1; if (e) { e->k = k; if (e->m <= k) e->st = 4; else e->st = 3; } } return r; }

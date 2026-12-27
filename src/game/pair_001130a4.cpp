@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct X { int a, b, c, d; }; struct E { const char* n; int k; int a; int v; }; struct L { E e[3]; X x; }; extern "C" { extern X g_014a54cc; u8 fn_0007a2cc(char*, const char*, void*, int, int, int, int, int); }
+extern "C" int fn_001130a4(char* s, int a, int b, int c) { if (!s) return 0; L l; l.e[0].k = 6; l.e[0].n = "RoomId"; l.e[0].v = a; l.e[0].a = 0; l.e[1].n = "DioWorldId"; l.e[1].a = 5; l.e[1].k = 10; l.e[2].n = "CreateOnlineID"; l.e[1].v = c; l.e[2].k = 14; l.e[2].a = 2; l.e[2].v = b; l.x = g_014a54cc; return fn_0007a2cc(s, "WK2_G{RoomId:02}_{CreateOnlineID}_{DioWorldId:08}", &l, 0, 0, 123, 125, 58);}

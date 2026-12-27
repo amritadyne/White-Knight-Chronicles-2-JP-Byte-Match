@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct X { int a, b, c, d; }; struct E { const char* n; int k; int a; int v; }; struct L { E e[3]; X x; }; extern "C" { extern X g_014a54cc; u8 fn_0007a2cc(char*, const char*, void*, int, int, int, int, int); }
+extern "C" int fn_00112aac(char* s, int a, int b, int c) { if (!s) return 0; L l; l.e[0].n = "DioWorldId"; l.e[0].k = 10; l.e[0].a = 5; l.e[0].v = a; l.e[1].n = "CreateTime"; l.e[1].k = 10; l.e[1].a = 5; l.e[1].v = b; l.e[2].n = "QuestID"; l.e[2].k = 7; l.e[2].a = 2; l.e[2].v = c; l.x = g_014a54cc; return fn_0007a2cc(s, "WK2_Q{DioWorldId:08}_{CreateTime:08}_{QuestID}", &l, 0, 0, 123, 125, 58); }

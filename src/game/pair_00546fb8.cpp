@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct P { int a, b, c; u8 d; int e; u8 f; }; struct E { int a; u8 b; u8 c[2]; }; union U { char z[636]; E e[1]; }; extern "C" { int fn_00bc5730(int*, int, int, int, int, int, P*); void fn_000f3818(int); void fn_000f382c(int); }
+extern "C" void fn_00546fb8() { P p; __builtin_memset(&p, 0, sizeof(p)); int h = 0; p.a = 200; p.b = 1; p.d = 16; p.f = 1; U u; for (s64 i = 0; i < 40; i++) { fn_00bc5730(&h, (int)((char*)&u.e[i].a - u.z), 1, 1, 4, 0, &p); fn_000f3818(1); fn_000f382c(h); fn_00bc5730(&h, (int)((char*)&u.e[i].b - u.z), 1, 1, 1, 0, &p); fn_000f3818(1); fn_000f382c(h); fn_00bc5730(&h, (int)((char*)&u.e[i].c - u.z), 1, 1, 2, 0, &p); fn_000f3818(1); fn_000f382c(h); } }

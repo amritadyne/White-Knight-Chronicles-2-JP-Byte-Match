@@ -1,0 +1,4 @@
+#include "wkc2.h"
+#include "wkc2.h"
+struct F { char z[3784]; }; struct S { int n; void* p; void* h; }; extern "C" { u8 fn_0037a360(void*); void* fn_0037a39c(void*, int); void* fn_00031c3c(void*, u32, int, int); void* fn_00bc2f30(void*, int, u32); void fn_000430e4(F*); void fn_00041c84(F*, void*); void fn_00042dd8(F*, void*, int); void fn_00042d9c(F*); extern S* g_014faa5c; extern char g_0142a214[]; static void __attribute__((noinline)) stub_0043a370(S* a0) { __asm__ volatile ("" : : "r"(a0)); } }
+extern "C" int fn_0043aa7c(S* s, void* h, void* d, int n) { if (!h || !d || !n) return 0; if (!fn_0037a360(h)) return 0; stub_0043a370(s); s->h = h; void* a = fn_0037a39c(h, 0); if (!a) return 0; void* b = fn_00031c3c(a, 96, 16, 0); s->p = b; if (b) fn_00bc2f30(b, 0, 96); s->n = 0; F f; g_014faa5c = s; fn_000430e4(&f); fn_00041c84(&f, g_0142a214); fn_00042dd8(&f, d, n); fn_00042d9c(&f); g_014faa5c = 0; return 1; }

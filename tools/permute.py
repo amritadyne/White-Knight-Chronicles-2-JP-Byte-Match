@@ -5998,6 +5998,53 @@ def bf_narrow(code):
     return [(decls, new)] if decls else []
 
 
+def bool_bits(code):
+    """[(new declarations, code)]: one bit read from a word or doubleword in
+    memory, ((u32)(X) >> N) & 0x1, as a bool bit-field of a struct at X. GCC
+    folds a shift that is only tested into a mask of the word (rlwinm; cmpwi);
+    a bool member keeps the extraction (lwz; rldicl rA,rS,64-N,63; cmpwi, and
+    for the top bit of a doubleword rldicl 1,63; cmpdi cr0), as the game's
+    flags do (fn_00108228, fn_003c82b4)."""
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', code.split('\n', 1)[0])
+    if not m0:
+        return []
+    decls, out, i, last = {}, [], 0, 0
+    for m in re.finditer(r' >> (\d+)\)(?: & 0x1\))?', code):
+        n, one = int(m.group(1)), m.group(0).endswith('0x1)')
+        if not one and n != 63:
+            continue
+        # the operand's opening parenthesis: ((u32)(X) >> N) or (X >> N)
+        depth, j = 0, m.start() - 1
+        while j >= last:
+            if code[j] == ')':
+                depth += 1
+            elif code[j] == '(':
+                if depth == 0:
+                    break
+                depth -= 1
+            j -= 1
+        if j < last or code[j] != '(' or (one and code[j - 1:j] != '('):
+            continue
+        x, bits = code[j + 1:m.start()], 64
+        c = re.fullmatch(r'\(u32\)\((.*)\)', x)
+        if c:
+            x, bits = c.group(1), 32
+        if n >= bits or not re.search(r'->|\bFIELD\(|^\*', x) or x.startswith('(') and not x.startswith('(&'):
+            continue
+        if bits == 64 and not x.startswith('FIELD(') and not re.fullmatch(r'[\w>.()&-]+', x):
+            continue
+        word, name = ('u32', 'u64')[bits == 64], f'bb_{m0.group(1)}_{bits}_{n}'
+        fields = ([f'{word} p : {bits - 1 - n};'] if n < bits - 1 else []) + ['bool b : 1;'] \
+            + ([f'{word} q : {n};'] if n else [])
+        decls[name] = f'struct {name} {{ {" ".join(fields)} }};'
+        start = j - 1 if one else j
+        out.append(code[last:start] + f'((({name}*)&({x}))->b)')
+        last = m.end()
+    if not out:
+        return []
+    return [(list(decls.values()), ''.join(out) + code[last:])]
+
+
 def pointer_compares(code):
     """[code]: equality tests of a void* variable against an int-cast value,
     (int)(v3) != (int)(X), written as pointer tests, v3 != (void*)(X):
@@ -6688,11 +6735,78 @@ def ctor_floats(decls, code):
         out += ctor_tails(fd, code)[:24]
     return out
 
+
+def const_globals(decls):
+    """decls with the extern objects a function reads declared const, all of
+    them, then each alone (up to four): a load from a const object can't be
+    changed by a store, so it does not wait for the saved link register
+    (which has no alias set) and the arguments are set up in another order
+    (fn_00a6a4e0: 33 calls through the const table of the middleware)."""
+    form = re.compile(r'extern (?!const\b|"C")([\w ]+?)(\**) ?(g_\w+)((?:\[\d*\])*);')
+    at = {i: m for i, d in enumerate(decls) if (m := form.fullmatch(d.strip()))
+          and not (m.group(1) == 'char' and m.group(4) == '[]')}
+
+    def with_const(some):
+        out = list(decls)
+        for i in some:
+            t, stars, name, dims = at[i].groups()
+            out[i] = f'extern {t}{stars} const {name}{dims};' if stars else f'extern const {t} {name}{dims};'
+        return out
+    if not at:
+        return []
+    return [with_const(at)] + ([with_const([i]) for i in list(at)[:4]] if len(at) > 1 else [])
+
+
+def _split_top(s):
+    out, depth, start = [], 0, 0
+    for i, ch in enumerate(s):
+        depth += (ch in '([{') - (ch in ')]}')
+        if ch == ',' and depth == 0:
+            out.append(s[start:i].strip())
+            start = i + 1
+    return out + [s[start:].strip()]
+
+
+def shorter_calls(code):
+    """code with the last one or two arguments of every call through a
+    pointer dropped: a register that holds a copy of a parameter at the call
+    looks like one more argument (r9 in fn_00a6a4e0)."""
+    def cut(n):
+        out, pos, changed = '', 0, False
+        for m in re.finditer(r'\(\(([\w ]+\**) \(\*\)\(([^()]*)\)\)\(', code):
+            if m.start() < pos:
+                continue
+            i, depth = m.end(), 1                        # the end of the callee expression
+            while depth and i < len(code):
+                depth += (code[i] == '(') - (code[i] == ')')
+                i += 1
+            if code[i:i + 2] != ')(':
+                continue
+            j, depth = i + 2, 1
+            while depth and j < len(code):
+                depth += (code[j] == '(') - (code[j] == ')')
+                j += 1
+            types, args = _split_top(m.group(2)), _split_top(code[i + 2:j - 1])
+            if len(types) != len(args) or len(args) <= n or any(re.search(r'\bfn_|\(\*\)', a) for a in args[-n:]):
+                continue
+            out += code[pos:m.start()] + f'(({m.group(1)} (*)({", ".join(types[:-n])}))(' + code[m.end():i] + ')(' \
+                + ', '.join(args[:-n]) + ')'
+            pos, changed = j, True
+        return out + code[pos:] if changed else None
+    return [c for c in (cut(1), cut(2)) if c]
+
+
 def only_forms(decls, code, calls, address):
     """The forms named in WKC2_PERM_ONLY, as _forms makes them."""
     forms = []
     if 'hoist_args' in ONLY:
         forms += [(decls, v, calls) for v in hoist_args(code)]
+    if 'const_globals' in ONLY:
+        for cdecls in const_globals(decls):
+            for short in shorter_calls(code):
+                forms += [(cdecls, x, calls) for x in [short] + flips(short)[:4] + reorders(short)[:8]]
+            forms += [(cdecls, x, calls) for x in dict.fromkeys([code] + flips(code)[:6] + tail_flips(code)[:2] + reorders(code)[:24])]
+            forms += [(cdecls, c, k) for c, k in u32_objects_unread(code, calls)]
     if 'held_stores' in ONLY:
         for v in held_stores(code):
             forms += [(decls, x, calls) for x in [v] + store_swaps(v, 80)]
@@ -7033,6 +7147,15 @@ def only_forms(decls, code, calls, address):
     if 'counted_records' in ONLY:
         for extra, v in counted_records(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'bool_bits' in ONLY:
+        for extra, v in bool_bits(code):
+            forms += [(decls + extra, x, calls) for x in [v] + variants(v)]
+            for v2 in pointer_compares(v) + char_params(v) + goto_returns(v):
+                forms += [(decls + extra, x, calls) for x in [v2] + flips(v2)[:4] + reorders(v2)[:4]]
+            for more, v2 in counted_records(v) + pointer_walks(v) + index_loops(v):
+                forms += [(decls + extra + more, x, calls) for x in [v2] + flips(v2)[:4] + reorders(v2)[:4]]
+            forms += [(decls + extra, c, k) for c, k in fewer_args(v, calls) + int_args(v, calls) + wide_params(v, calls)
+                      + pointer_params(v, calls) + u32_objects(v, calls) + u32_voids(v, calls)]
     if 'builtin_calls' in ONLY:
         forms += [(decls, c, k) for c, k in builtin_calls(code, calls)]
     if 'pointer_params' in ONLY:
@@ -7282,6 +7405,10 @@ def _forms(item):
     # 64-bit bit fields of up to 32 bits stored as unsigned int (bf_narrow).
     for extra, v in bf_narrow(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    # Bits read from words as bool bit-fields (bool_bits). Every form of that
+    # matched 2 functions in 195,000 variants: WKC2_PERM_ONLY=bool_bits tries them.
+    for extra, v in bool_bits(code):
+        forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
     # Equality tests of void* variables as pointer tests (pointer_compares).
     for v in pointer_compares(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]

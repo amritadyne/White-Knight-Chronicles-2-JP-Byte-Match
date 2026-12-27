@@ -1,0 +1,3 @@
+#include "wkc2.h"
+typedef unsigned int size_t; struct P3 { int a, b, c; }; extern "C" P3 fn_00bc8a30(int); void* operator new(size_t, P3) throw() __asm__("fn_00bc8aa0"); struct S; extern "C" { void fn_0089345c(void*); void fn_0088e844(void*); int fn_00bc8ab0(void*, void*); } struct A { char z[36]; void* o; char z1[2564]; A() { fn_0089345c(this); } }; struct B { char z[36]; void* o; char z1[732]; B() { fn_0088e844(this); } }; struct S { char z[272]; char l[10744]; A* a; B* b; int h[3]; };
+extern "C" int fn_008a29e0(S* s) { A* a = new (fn_00bc8a30(14)) A; s->a = a; a->o = s; B* b = new (fn_00bc8a30(14)) B; s->b = b; b->o = s; s->h[0] = fn_00bc8ab0(s->l, s->a); s->h[1] = fn_00bc8ab0(s->l, s->b); s->h[2] = s->h[0]; return 0; }
