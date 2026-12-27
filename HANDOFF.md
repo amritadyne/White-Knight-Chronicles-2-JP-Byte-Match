@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**39,168 of 51,929 functions match** (27.72% of the code, 1,874 units
+**39,254 of 51,929 functions match** (27.84% of the code, 1,881 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -122,7 +122,7 @@ Grep the history for an address before you start on it.
 - **Vtable pointer in the wrong register?** r0 is one class level, r9 two, r11
   three, then r10, r8: add empty bases (`lvl.py`, grep "counts the class levels").
 - **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch".
-- **SGX sound code 0xa2a31c-0xac0000 (`-O2`) by hand pays best**: `un.py`, `fixnop.py`, grep "Sixth round", "Seventh round". Near miss: `rt2.py` first.
+- **SGX sound code 0xa2a31c-0xac0000 (`-O2`) by hand pays best**: `un.py`, `fixnop.py`, grep "Sixth round", "Seventh round", "Eighth round". Near miss: `rt2.py`, then `mix.py`.
 - **The middleware (0xa1ff20-0xa2a31c, 0xae88ac-0xb8b000, 0xc5f000-0x1016000)
   is built at `-O3`** (`config/flags.txt`). Lead: 0xae88ac-0xb8b000 by hand; near
   misses are listed in the history (grep "Closest left"). Try `const T&`, field

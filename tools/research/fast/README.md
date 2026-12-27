@@ -80,3 +80,12 @@ changes member types and shares equal returns. All take
 candidate files that end in `// as SYMBOL ADDRESS`, score them with `bat.py`
 and write to `$S/rtok/` (`S`: a scratch directory that also holds
 `m_land14.txt`, a list of matched addresses to skip).
+
+`mix.py FILES` searches types, statement order and operand order together
+(`RND` rounds, `NP` candidates a round, `MXT` seconds, `SEED`) and writes to
+`$S/tym/`: `ADDR.cpp` is a match, `p0_ADDR.cpp` one that needs
+`-fpermissive` (`fixcast.py` inserts the casts), `pN_ADDR.cpp` the best near
+miss. `al.py` tries alias forms and second copies, `tym.py` types only,
+`clm.py` is a statement-order climber to import. `retag.py FILES` rewrites
+the `// as` lines from the compiler's own symbols; `best.py` lists the best
+candidate per unmatched address.
