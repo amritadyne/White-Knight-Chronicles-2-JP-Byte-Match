@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct W; struct Ac { u32 z[2]; struct Bw { u32 z[9]; u32 lo : 0; u32 m_36; }* m_8; }; extern "C" void fn_00e3b438(Ac* a); struct WO { u32 z[34]; int m_136, m_140, m_144; u32 y; hkBool m_152; u32 x; int m_160; u32 w[37]; void* m_312; void lk() __asm__("fn_00e3ac80"); void p1() __asm__("fn_00e05e24"); void p2() __asm__("fn_00e05df0"); void ck() { if (m_144 == 0 && !m_152) { if (m_136) p1(); if (m_160 == 1 && m_140) p2(); } } void r(Ac* a, int f); };
-void WO::r(Ac* a, int f) { a->m_8->m_36 |= 0x400000; if (m_144) { if (f) if (m_312) lk(); fn_00e3b438(a); } else { m_144 = 1; if (f) if (m_312) lk(); fn_00e3b438(a); m_144--; ck(); } }
+struct W; struct Ac { void rm() __asm__("fn_00e3b438"); u32 z[2]; struct Bw { u32 z[9]; u32 f1 : 8; u32 f0 : 2; u32 f2 : 22; }* m_8; };  struct WO { u32 z[34]; int m_136, m_140, m_144; u32 y; hkBool m_152; u32 x; int m_160; u32 w[37]; void* m_312; void lk() __asm__("fn_00e3ac80"); void p1() __asm__("fn_00e05e24"); void p2() __asm__("fn_00e05df0"); void ck() { if (m_144 == 0 && !m_152) { if (m_136) p1(); if (m_160 == 1 && m_140) p2(); } } void r(Ac* a, int f); void un(Ac* a, int f) { if (f) if (m_312) lk(); } };
+void WO::r(Ac* a, int f) { a->m_8->f0 = 1; if (m_144) { if (f) if (m_312) lk(); a->rm(); } else { m_144 = 1; if (f) if (m_312) lk(); a->rm(); m_144--; ck(); } }
 // as ._ZN2WO1rEP2Aci 00e3f708

@@ -5,12 +5,12 @@ struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
-struct hkBaseObject {  virtual ~hkBaseObject() {} virtual void __first_virtual(); };
+struct hkBaseObject { hkBaseObject() { }  hkBaseObject(int) {} virtual ~hkBaseObject() ; virtual void __first_virtual(); };
 struct hkReferencedObject : hkBaseObject {
-    u16 m_memSizeAndFlags; u16 m_referenceCount;
+    s16 m_memSizeAndFlags; s16 m_referenceCount;
     hkReferencedObject() { m_referenceCount = 1; } 
     hkReferencedObject(hkFinishLoadedObjectFlag) {}
-    virtual ~hkReferencedObject() {}
+    virtual ~hkReferencedObject() ;
     virtual void calcContentStatistics(void* collector, const void* cls) const;
     void* operator new(__SIZE_TYPE__ n) { hkReferencedObject* b = static_cast<hkReferencedObject*>(TM->allocateChunk(n, 27)); b->m_memSizeAndFlags = (u16)n; return b; }
     void* operator new(__SIZE_TYPE__, void* p) { return p; }
@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Ca { char* d; int n; int c; void rr(int k_, int s) __asm__("fn_00c86700"); void rv(int k) { const int o = c & 0x3fffffff; if (o < k) { const int c2 = o * 2; rr(k < c2 ? c2 : k, 1); } } }; static inline void* ga(int n, int c) { hkThreadMemory* t = TM; void* p = t->allocateChunk(n, c); ((hkReferencedObject*)p)->m_memSizeAndFlags = n; return p; } struct SW : hkReferencedObject { }; struct AW : SW { Ca* m_8; int m_12; int m_16; void* operator new(unsigned long n) { return ga(n, 27); } AW(Ca* a) : m_8(a), m_12(a->n), m_16(1) { a->rv(a->n + 1); m_8->d[m_8->n] = 0; } virtual ~AW(); }; struct Ar0 : hkReferencedObject { }; struct OA : Ar0 { hkReferencedObject* m_8; hkBool m_12; OA(Ca* a, hkBool b); virtual ~OA(); };
-OA::OA(Ca* a, hkBool b) : m_12(b) { m_8 = new AW(a); }
-// as ._ZN2OAC1EP2Ca6hkBool 00c9f69c
+struct Ca { char* d; int n; int c; void rr(int k_, int s) __asm__("fn_00c86700"); void rv(int k) { const int o = c & 0x3fffffff; if (o < k) { const int c2 = o * 2; rr(k < c2 ? c2 : k, 1); } } }; static inline void* ga(int n, int c) { hkThreadMemory* t = TM; void* p = t->allocateChunk(n, c); ((hkReferencedObject*)p)->m_memSizeAndFlags = n; return p; } struct AW : hkReferencedObject { Ca* m_8; int m_12; int m_16; void* operator new(unsigned int n) { return ga(n, 27); } AW(Ca* a) : m_8(a), m_12(a->n), m_16(1) { m_8->rv(m_8->n + 1); m_8->d[m_8->n] = 0; } virtual ~AW(); }; struct OA : hkReferencedObject { hkReferencedObject* m_8; char m_12; OA(Ca* a, char b); virtual ~OA(); };
+OA::OA(Ca* a, char b) : m_12(b) { m_8 = new AW(a); }
+// as ._ZN2OAC1EP2Cac 00c9f69c

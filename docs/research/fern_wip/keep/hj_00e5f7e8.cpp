@@ -27,8 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-static inline void rr(const hkReferencedObject* p) { if (p) p->removeReference(); }
-struct CI { u32 z[16]; hkReferencedObject* a; hkReferencedObject* b; hkReferencedObject* c; u32 p; }; struct CCD : hkReferencedObject { u32 z[4]; virtual ~CCD() {} virtual void x(); };
-struct CD : CCD { hkArray<CI> m_i; virtual ~CD(); virtual void y(); };
-CD::~CD() { hkArray<CI>& q = m_i; for (int i = 0; i < q.m_size; i++) { if (q[i].a) q[i].a->removeReference(); if (q[i].b) q[i].b->removeReference(); if (q[i].c) q[i].c->removeReference(); } }
-// as ._ZN2CDD1Ev 00e5f7e8
+struct B0 { virtual ~B0() {} }; struct RO : B0 { u16 size; s16 refs; void rr() const __asm__("fn_00c922e8"); void ar() const __asm__("fn_00c91ca4"); void operator delete(void* p) { TM->deallocateChunk(p, ((RO*)p)->size, 44); } }; template <class T> struct Hk { T* d; int n; int cap; int sz() const { return n; } T& operator[](int i) { return d[i]; } ~Hk() { if (cap >= 0) TM->deallocateChunk(d, (cap & 0x3fffffff) * sizeof(T), 24); } }; struct E8 { u32 z[16]; RO* a[3]; u32 y; }; struct C2x : RO { u32 m[4]; virtual ~C2x() {} }; struct C3 : C2x { Hk<E8> m_24; u32 y[2]; virtual ~C3(); };
+C3::~C3() { for (int i = 0; i < m_24.sz(); i++) { for (int j = 0; j < 3; j++) { if (m_24[i].a[j]) m_24[i].a[j]->rr(); } } }
+// as ._ZN2C3D2Ev 00e5f7e8

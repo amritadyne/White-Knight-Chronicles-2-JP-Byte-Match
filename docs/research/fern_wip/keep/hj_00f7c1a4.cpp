@@ -5,10 +5,10 @@ struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
-struct hkBaseObject { hkBaseObject() {} virtual ~hkBaseObject() ; virtual void __first_virtual(); };
+struct hkBaseObject { hkBaseObject() {} virtual ~hkBaseObject() {} virtual void __first_virtual(); };
 struct hkReferencedObject : hkBaseObject {
-    s16 m_memSizeAndFlags; u16 m_referenceCount;
-    hkReferencedObject() : m_referenceCount(1) {} 
+    u16 m_memSizeAndFlags; mutable s16 m_referenceCount;
+    hkReferencedObject() { m_referenceCount = 1; } 
     hkReferencedObject(hkFinishLoadedObjectFlag) {}
     virtual ~hkReferencedObject() ;
     virtual void calcContentStatistics(void* collector, const void* cls) const;
@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-extern "C" int fn_00c872e8(const char* a, const char* b); struct Bo { const char* m_0; }; struct SK { u32 z[3]; Bo** m_12; int m_16; int i(const char* n, int (*c)(const char*, const char*)) const; };
-int SK::i(const char* s, int (*c)(const char*, const char*)) const { const int n = m_16; if (!c) c = fn_00c872e8; int r = -1; for (int i = 0; i < n; i++) { if (c(s, m_12[i]->m_0) == 0) { r = i; break; } } return r; }
-// as ._ZNK2SK1iEPKcPFiS1_S1_E 00f7c1a4
+extern "C" int fn_00c872e8(const char* a, const char* b); struct Bn { const char* m_0; }; struct SK { u32 z[3]; Bn** m_12; int m_16; int f(const char* n, int (*c)(const char*, const char*)) const; };
+int SK::f(const char* n, int (*c)(const char*, const char*)) const { const int k = m_16; if (!c) c = fn_00c872e8; int r = -1; for (int i = 0; i < k; i++) if (c(n, m_12[i]->m_0) == 0) { r = i; break; } return r; }
+// as ._ZNK2SK1fEPKcPFiS1_S1_E 00f7c1a4

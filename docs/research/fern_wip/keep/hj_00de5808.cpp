@@ -29,5 +29,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 struct Ch { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void o5(); virtual void o6(); virtual void o7(); virtual void o8(); virtual void o9(); virtual void o10(); virtual void o11(); virtual void o12(); virtual void g(const u16* k, int n, hkV* o) const; }; struct CL { u32 z[17]; Ch** m_68; void g(const u16* k, int n, hkV* o) const; };
-void CL::g(const u16* k, int n, hkV* o) const { for (int i = 0; i < n; i++) {  int s = k[i] >> 8;  u16 l = (u16)(k[i] & 0xff); m_68[s]->g(&l, 1, o); hkV t = *o; const int w = (((u32*)&t)[3] & 0x3fffff) ; ((u32*)&t)[3] = (w + (s << 8)) | 0x3f000000; *o++ = t; } }
+void CL::g(const u16* k, int n, hkV* o) const { for (int i = 0; i < n; i++) { const int s = k[i] >> 8; u16 l = k[i] & 0xff; m_68[s]->g(&l, 1, o); hkV t = *o; hkV u = *o; ((u32*)&u)[3] = (((u32*)&t)[3] & 0x3fffffff) + (s << 8) | 0x3f000000; *o++ = u; } }
 // as ._ZNK2CL1gEPKtiP3hkV 00de5808

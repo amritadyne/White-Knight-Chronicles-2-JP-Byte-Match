@@ -9,7 +9,7 @@ for p in sorted(glob.glob(S+'/dtok/*.cpp')+glob.glob(S+'/hkok/*.cpp')):
     tags=[t for t in tags if t[1] not in LANDED]
     if not tags: continue
     a=tags[0][1]; body=s[:s.index('// as')]
-    names=sorted(set(re.findall(r'\b(?:struct|class|union) (\w+)',body))-{'RefBase','Ref','Res','RefItem','RefArr','RefBlock'})
+    names=sorted(set(re.findall(r'\b(?:struct|class|union) (?:__attribute__\(\(aligned\(16\)\)\) )?(\w+)',body))-{'__attribute__','RefBase','Ref','Res','RefItem','RefArr','RefBlock'})
     m={}
     for x in names: m[x]=f'{x.rstrip("_")}_{a}'
     for x in names:

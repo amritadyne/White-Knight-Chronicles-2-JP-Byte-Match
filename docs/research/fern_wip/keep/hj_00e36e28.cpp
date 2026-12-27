@@ -5,12 +5,12 @@ struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
-struct hkBaseObject {  virtual ~hkBaseObject() {} virtual void __first_virtual(); };
+struct hkBaseObject { hkBaseObject() { }  hkBaseObject(int) {} virtual ~hkBaseObject() {} virtual void __first_virtual(); };
 struct hkReferencedObject : hkBaseObject {
-    u16 m_memSizeAndFlags; u16 m_referenceCount;
-    hkReferencedObject() : m_referenceCount(1) {} 
+    u16 m_memSizeAndFlags; s16 m_referenceCount;
+    hkReferencedObject() { m_referenceCount = 1; } 
     hkReferencedObject(hkFinishLoadedObjectFlag) {}
-    virtual ~hkReferencedObject() {}
+    virtual ~hkReferencedObject() ;
     virtual void calcContentStatistics(void* collector, const void* cls) const;
     void* operator new(__SIZE_TYPE__ n) { hkReferencedObject* b = static_cast<hkReferencedObject*>(TM->allocateChunk(n, 27)); b->m_memSizeAndFlags = (u16)n; return b; }
     void* operator new(__SIZE_TYPE__, void* p) { return p; }
@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-extern "C" void fn_00e80cb0(char* c, float a, float b, const void* i); struct BL { u32 z[21]; u16 m_84, m_86, m_88; u16 x; hkArray<char*> m_92; void r(float a, float b, const int& i); };
-void BL::r(float a, float b, const int& i) { for (int k = 0; k < m_92.getSize();) { char* c = m_92[k]; k++; char* e; if (m_84 == k) e = c + m_86; else if (m_92.getSize() == k) e = c + m_88; else e = c + 512; while (c < e) { fn_00e80cb0(c, a, b, &i); c += ((u8*)c)[3]; } } }
+extern "C" void fn_00e80cb0(char* c, float a, float b, const void* i); struct Tm { u8 z[3]; u8 n; }; static inline const Tm* ad(const Tm* t, int n) { return (const Tm*)((const char*)t + n); } struct BL { u32 z[21]; u16 m_84, m_86, m_88; u16 x; hkArray<char*> m_92; int ln(int k) const { if (m_84 == k + 1) return m_86; if (m_92.getSize() == k + 1) return m_88; return 512; } u32 en(int k) const { const u32 c = (u32)m_92[k]; if (m_84 == k + 1) return c + m_86; if (m_92.getSize() == k + 1) return c + m_88; return c + 512; } void r(float a, float b, const int& i); };
+void BL::r(float a, float b, const int& i) { for (int k = 0; k < m_92.getSize();) { const u32 e = en(k); u32 c = (u32)m_92[k]; k++; for (; e > c;) { const Tm* t = (const Tm*)c; fn_00e80cb0((char*)c, a, b, &i); c += t->n; } } }
 // as ._ZN2BL1rEffRKi 00e36e28

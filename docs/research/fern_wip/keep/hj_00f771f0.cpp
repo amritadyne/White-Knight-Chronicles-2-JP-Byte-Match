@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Bn { u32 l; }; struct Sk { u32 z[4]; int n; }; struct SM { const Sk* m_0; u32 z[6]; u32* m_28; u32 y[2]; u8 m_40, m_41; hkBool ok() const; };
-hkBool SM::ok() const { const int n = m_0->n; for (int i = 0; i < n; i++) { if ((m_28[i] & 1) && (m_28[i] & 2)) return false; } if (m_41) for (int i = 0; i < n; i++) if (m_28[i] & 1) return false; if (m_40) for (int i = 0; i < n; i++) if (m_28[i] & 2) return false; return true; }
+struct Bn { u32 l; }; struct Sk { u32 z[4]; int n; }; struct SM { const Sk* m_0; u32 z[6]; u32* m_28; u32 y[2]; u8 m_40, m_41; bool h1(int i) const { return (m_28[i] & 1) != 0; } bool h2(int i) const { return (m_28[i] & 2) != 0; } u32 g(int i) const { return m_28[i]; } hkBool ok() const; }; typedef SM Sm;
+hkBool SM::ok() const { const int n = m_0->n; for (int i = 0; i < n; i++) { const Sm& s = *(const Sm*)this; if (s.g(i) & 1 && s.g(i) & 2) return false; } if (m_41) for (int i = 0; i < n; i++) if (m_28[i] & 1) return false; if (m_40) for (int i = 0; i < n; i++) if (m_28[i] & 2) return false; return true; }
 // as ._ZNK2SM2okEv 00f771f0
