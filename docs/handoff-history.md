@@ -16,6 +16,62 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, look-alikes, untried near-twins and constructors with unwinding
+  (2026-12-27): since 38,177** (`src/game/pair_*.cpp`, `fn_*.cpp`). What
+  decided them:
+  - **Constructors and destructors of menu objects** (008dd56c, 0080e37c,
+    00902f18, 006d20f8, 00314c7c, 0052dbac, 006a79d4, 002503d4, each with its
+    twin): `struct D { X x; E e[3]; M m; D(); }`, where `X : Bs` has the owner
+    pointer at 268 and calls `fin()` in its destructor. The 28-byte element is
+    **two classes**, `struct E : Z { E() { c(); } ~E() { clr(1); } }`, with all
+    stores in `Z::c()`: written as one class the loop counts up, not down.
+    Same-file callees that may throw need a body that calls an extern
+    (`stub_any()`), or the element's landing pad disappears. An array member
+    wrapped in its own struct (`struct { E d[3]; } d;`) swaps the operands of
+    the loop's compare (00314c7c, 006d20f8). An owned `void*` keeps the release
+    in line, a `u32` moves it out.
+  - **A second zero register means another type.** `li r0,0` and `li r7,0`
+    both stored with `stw`: the second holds `0.0f` (007e020c, 0011803c); a
+    third one stored with `sth` belongs to shorts assigned before the ints.
+  - `u64` flags with a bit cleared by `ld; rldicl; rldicl; std` right after a
+    char array: `u64 a:16, b:1` continues in the same 8 bytes (0011803c).
+  - Network requests (0012d13c, 0012d2ec, 0012c438, 0012c5ec, 0012cac0): an
+    array of `{ name, type, V(value) }` with a 16-byte aligned `V` and a
+    `{ 0, 0, V() }` at the end; the `fn_00138ec8` result is returned as
+    `h == 0 ? 0 : 1`, not `h != 0`.
+  - Reference counts: `static inline int dec(volatile int* c)` on `&p->n`
+    (005dc1c4, 0008e024, 0052dbac).
+  - `if (a == 1 || b == 1) { ...; r = 0; } return r;` with `int r = -1`
+    (005ee79c). Handles kept as `u32` avoid an `extsw` before a call.
+  - `for (int i = 0; i != n; i++, e++)`: `beq` and `mtctr` without a minimum;
+    `(E*)((u32)n * 8 + (u32)b)` for `add r9,r9,r27` (005ca1bc, 005287e4).
+  - `bool b = (int)i == s->sel;` before the call in a `for (s64 i...)`
+    (00775ed0, 0077601c). `cmpw n,i+1`: `-fno-tree-dominator-opts` (003f7c60,
+    003f9400, 002503d4). `for (u16 j...)` counts with `n-1`/`+1` (008f5e54,
+    008f5fb8, 006bb844, 006adbdc).
+  - `extern struct Hx g;` and `&g` instead of `extern char g[]` keeps the
+    address from being hoisted (00356e64). `(u32)(f >> 63)` for a test of bit
+    63 (00246a48). A handle returned as `u32` changes the block order
+    (003a7028) and saves an `extsw` (0043ee48, 00415f08); a two-valued enum
+    gives `clrldi r3,r3,63` (005df4f4).
+  - `cmpdi rN,0` on a parameter: a pointer that is only tested, or a `u64` id
+    (003a0e08). `clrldi rN,r4,32` on entry: `u32` cast to the pointer (0073bea4).
+  - Flags that solved near misses: `-fno-strict-aliasing` (00356a80, 001129d0,
+    0079ab2c, 005caa80, 0045c230, 00112aac), `-fno-tree-dce` (0014dc20,
+    0012a864), `-fno-ivopts` for loops over 2 to 5 fixed elements (0072d9bc,
+    0062dc08, 00910c74, 00732a58), `-fno-tree-copyrename` (003f42d4),
+    `-fno-loop-optimize` (003a1398), `-fno-tree-loop-optimize` (003fb908),
+    `-fno-if-conversion` (0009ed48), `-fno-reorder-blocks` (006126f4),
+    `-fno-gcse` (0087643c).
+  - Cocktail sorts: one template matched 21; 00463258 swaps 60-byte records
+    through a 40-byte temporary, a bug of the original. A table ended by -1
+    copied to the stack: `T t = g_...; for (int i = 0; t.a[i] >= 0; i++)`
+    (008034d0, 0092c2bc, 0069e14c).
+  - Two flag bits around a pointer test merge unless read into locals first
+    (009823f8, 00786310). `(k == 43) * 2 + 1` instead of `?:` (00786310).
+  - Not solved: 990f80 (inner struct's address isn't folded), 0011803c 0.22,
+    002a2340 0.065 (two copies of `this` swapped), 0002a060 0.046, 007e020c
+    0.19, 00417f74/004175cc 0.055, 00965684 0.30, 0014b764 0.25.
 - **Heron, more families, mostly pairs (2026-12-27): 154 functions**
   (`src/game/pair_*.cpp`, families from `build/heron/fam3.txt`, then the
   random template search for the last registers). What decided them:

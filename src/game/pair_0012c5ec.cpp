@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct V { union { int i; const void* p; }; int pad; int a, b; V() : i(0), a(0), b(0) {} V(int x) : i(x), a(0), b(0) {} V(const void* x) : p(x), a(0), b(0) {} } __attribute__((aligned(16)));
+struct P { const char* n; u16 t; V v; }; struct R { u16 sz; int id; int a, b; }; struct App { char z[86326]; char code[4]; }; struct G { char z[144]; App* app; }; extern G* g_014a54b8; extern "C" int fn_00138ec8(App*, const char*, P*, R*, int);
+extern "C" struct S { char z[300]; int h; }; extern "C" int fn_0012c5ec(S* s, int x) { App* app = g_014a54b8->app; R r = { 40, 30007, 0, 1 }; P p[] = { { "i_app_id", 5, V() }, { "o_my_id", 6, V() }, { "b_auth_code", 14, V(app->code) }, { "d_now", 15, V() }, { "o_online_id", 1, V(x) }, { 0, 0, V() } }; s->h = fn_00138ec8(app, "gn_sub_get_user_online_info", p, &r, 1); return (s->h == 0) ^ 1; }

@@ -1,0 +1,3 @@
+#include "wkc2.h"
+static inline int inc(volatile int* c) { ++*c; return *c; } static inline int dec(volatile int* c) { --*c; return *c; } struct O { virtual ~O(); int n; void add() { inc(&n); } void rel() { if (dec(&n) == 0) delete this; } }; struct Rp { O* p; Rp() : p(0) {} Rp(O* q) : p(q) { if (p) p->add(); } ~Rp() { if (p) { p->rel(); p = 0; } } Rp& operator=(const Rp& o) { if (this != &o) { if (p) { p->rel(); p = 0; } p = o.p; if (p) p->add(); } return *this; } };
+extern "C" struct E { Rp r; int id; int x; }; struct S { char z[500]; E e[8]; }; extern "C" void fn_0008e024(S* s, int id) { E* e = s->e; for (int i = 0; i < 8; i++, e++) if (e->id && e->id == id) { e->r = Rp(); e->id = 0; return; } }

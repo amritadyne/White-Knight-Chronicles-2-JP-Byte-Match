@@ -3659,3 +3659,22 @@ src/game/pair_005caa80.cpp -O2 -fno-strict-aliasing
 src/game/pair_00732a58.cpp -O2 -fno-ivopts
 src/game/pair_00745104.cpp -O2 -fno-ivopts
 src/game/pair_0087643c.cpp -O2 -fno-gcse
+src/game/pair_0008e024.cpp -O2 -fexceptions
+src/game/pair_002503d4.cpp -O2 -fexceptions -fno-tree-dominator-opts
+src/game/pair_00250698.cpp -O2 -fexceptions -fno-tree-dominator-opts
+src/game/pair_00314a1c.cpp -O2 -fexceptions
+src/game/pair_00314c7c.cpp -O2 -fexceptions
+src/game/pair_00314ed0.cpp -O2 -fexceptions
+src/game/pair_0052dbac.cpp -O2 -fexceptions
+src/game/pair_0052ddbc.cpp -O2 -fexceptions
+src/game/pair_005dc1c4.cpp -O2 -fexceptions
+src/game/pair_006a79d4.cpp -O2 -fexceptions
+src/game/pair_006a7c80.cpp -O2 -fexceptions
+src/game/pair_006d20f8.cpp -O2 -fexceptions
+src/game/pair_006d234c.cpp -O2 -fexceptions
+src/game/pair_0080e37c.cpp -O2 -fexceptions
+src/game/pair_0080e59c.cpp -O2 -fexceptions
+src/game/pair_008dd56c.cpp -O2 -fexceptions
+src/game/pair_008dd77c.cpp -O2 -fexceptions
+src/game/pair_00902f18.cpp -O2 -fexceptions
+src/game/pair_0090310c.cpp -O2 -fexceptions
