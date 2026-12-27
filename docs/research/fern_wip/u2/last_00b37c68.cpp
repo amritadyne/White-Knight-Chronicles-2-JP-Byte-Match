@@ -1,0 +1,8 @@
+#include "wkc2.h"
+typedef unsigned long long u64;
+extern "C" { extern char size_[]; extern char bin_[]; extern char g_01550c80_[]; }
+struct C { u8 b0, b1; u16 x2; u32 y[3]; char* a16; u16 h20, h22; char* a24; char* a28; u16 h32, h34, h36, h38, h40, h42, h44, h46, h48, h50, h52, h54; u32 w56; char* a60; u32 w64, w68; u32 z[10]; u32 w112; u32 w116; char* a120; };
+struct Hd { u64 bin; u16 sz; u16 dl; u32 w12, w16, w20, w24; u16 h28, h30; u32 w32, w36; u32 p[2]; u64 l[19]; u64 u200, u208, u216, u224; };
+static inline u64 E(u64 p, u32 n) { return ((u64)n << 32) | p; }
+void f(Hd* d, u32 u, const C* c, u32 o) { u64* l = d->l; l[0] = 0; if (c->a16) { u32 p = (u32)(c->a16 + o); l[1] = E(p, c->h20); l[2] = E(p + c->h20, c->h22); } else { l[1] = 0; l[2] = 0; } l[3] = E(c->h44, c->h48); l[4] = E(c->h46, c->h50); if (c->a60) { u32 p = (u32)(c->a60 + o); l[5] = E(p, c->h52); l[6] = E(p + c->h52, c->h54); } else { l[5] = 0; l[6] = 0; } l[7] = 0; if (c->a24) { u32 p = (u32)(c->a24 + o); l[8] = E(p, c->h32); l[9] = E(p + c->h32, c->h34); l[10] = E(p + c->h32 + c->h34, c->h36); } else { l[8] = 0; l[9] = 0; l[10] = 0; } if (c->a28) { u32 p = (u32)(c->a28 + o); l[11] = E(p, c->h38); l[12] = E(p + c->h38, c->h40); l[13] = E(p + c->h38 + c->h40, c->h42); } else { l[11] = 0; l[12] = 0; l[13] = 0; } l[14] = 0; l[15] = 0; l[16] = E((u32)c, 16); if (c->a120) { u32 p = (u32)(c->a120 + o); l[17] = E(p, c->w112); } else { l[17] = 0; } l[18] = 0; d->bin = (u32)bin_; d->sz = ((u32)size_ + 15) >> 4; d->w12 = 0; d->w16 = 1; d->w20 = c->w64; d->w32 = 0; d->w24 = 0; d->dl = 152; d->w20 += 1024; d->h30 = c->w68; d->h28 = 0; d->w36 = 0; d->u200 = u; d->u208 = c->b1 << 4; d->u216 = 0; d->u224 = (u32)g_01550c80_; }
+// as ._Z1fP2HdjPK1Cj 00b37c68
