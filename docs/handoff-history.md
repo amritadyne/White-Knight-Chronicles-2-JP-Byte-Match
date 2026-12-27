@@ -16,6 +16,41 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, 230-300 byte functions and long, regular ones (2026-12-27): since 39,518**
+  - **Long but regular functions pay best.** Rank open functions by how repetitive their instructions are (few branches, the same
+    call block many times), read one block and let a script generate the source from the listing. Of 21 functions of 1-3 KB
+    (32,000 bytes) 13 were exact after one to three rounds, about 50 minutes: 004bf560 (shader constants), 00973614 (allocate and
+    name), 008402b0, 002843c4 (script setter), and 0038d160, 00398008, 005490c0, 0039bc98 (virtual calls), 008f96b0,
+    008f9c0c, 000750ac (delete/new through an allocator), 003dfbf0, 003d6204. Of 17 functions of 400-1,020 bytes 7 were exact in 40
+    minutes. Never-tried small functions (230-300 bytes, about 100 drafts) end at 40-60% exact but bring 250 bytes each.
+    `tools/research/regsolve/ra.py` was useful to show that registers follow the shape; no function needed forced registers.
+  - A callee's return type changes the order of its arguments: with a `void` callee GCC loads `li r3,N` last, with an `int` one in
+    order. A memset/insert helper declared `void` where the original returned something shows as `li`/`clrldi r3` one place off
+    (0006cb08, 0006bf38, 0006bd50, 003dfbf0). Try `int` before anything else when only argument order differs.
+  - `extsw r3,r3` before the return of a function that sets 0/1: a `u32` local returned as `int` (003d6204).
+  - `if (v) call(v)` with the call out of line: `v` is a pointer, not an int (pointers are expected non-null) (005490c0).
+  - Vtable loads repeated after the inner call: `T v = s->get(k); s->set(k, v);` as two statements (0039bc98).
+  - Struct copies through `lhz/sth` or `lbz/stb` groups with `clrldi` on both addresses: `memcpy` between typed pointers (003d6204).
+  - A loop that stores from the last element down (`addi -2` with a positive start): `for (i = n - 1; i >= 0; i--) p[i] = 0`.
+  - `delete` through an allocator: `Del(p, alloc(n), p)` where the callee takes `(void*, P3, X*)` by value (008f96b0, 000750ac).
+  - `new (alloc(16)) T; s->m = a; a->owner = s;`: the constructor is an inline wrapper of the real one (008f9c0c).
+  - `std r17,112(r1)` before a call is a ninth argument (00363eb4). `GA g;` defined in the file gives one base register (0006cb08).
+  - Network battle messages (000f9420/000faf54): `union { vector v; u32 w[4]; struct {..}; }` with a constructor that zeroes the word,
+    then the vector, then the kind byte.
+  - Loops: `mulli` recomputed each round with `bdnz` is a `u64` index; `(u32)(n-1)+1` with `cmpd` is a plain `u32` loop (00202600).
+    A chain `cmpwi cr7,x,1; cmpwi cr6,x,0` is `if`s, not a `switch`.
+  - A one-bit field tested through an inline `int` wrapper gives `rldicl N,63; cmpwi` instead of `rlwinm; cmpdi` (001ecaa4).
+  - A function that ends in `clrldi r3,r3,63` returns a two-value enum (00280bb8, 005ddaa4), `clrldi r3,r3,60` one with 9-16 values.
+  - Script command arguments: walk with `a++`; `fn_00041b4c` int, `fn_00041bd0` string, `fn_00041b94` float (001e3c04).
+  - A swap of 44-byte records with the array pointer reloaded for each copy: `-fno-strict-aliasing` (0045bc94, one `cmpw` operand
+    order left); the same flag brought 004c0724 from .21 to .014.
+  - A pointer member typed as its real class, not `void*`, makes GCC reload other members of that type (00840780).
+  - Function-local `static T t[] = { { hash("A"), 1 }, .. }; static M m(t, 0, n);` inside an inline function: two guard bytes 8 apart
+    (002313b0, .005).
+  - Open, close (distance): 003d6934 (one `sth` one place early), 00363eb4 .01, 007cfa48 .01, 0041e24c .018 `-fno-crossjumping
+    -fno-strict-aliasing`, 006b10d8 .02, 00218cbc .017, 000fc650 .01, 000e9df4 .01, 0010acac .02, 0007c804 .02, 00088c38 .02,
+    00a0b800 .045 (order of the zero stores), 005dc36c .05, 00140f48 .06. Not solved: 00545f00 (five 24-byte stack slots, two
+    unused), 001fd188/001fdf98 (store order inside inlined constructors), 00808124.
 - **Warden, ten large functions with a better score (2026-12-27)**: `tools/research/regsolve/` (README there: recipe,
   survey, idioms; method after boktai3-decomp). 8 of 10 functions of 1-2.5 KB exact: 003ec034, 008ebb34, 0091ac68,
   0006a62c, 0086cda8, 006d6a08, 00486a30, 0054a34c. Open: 007b0888 (2 registers of 781), 00199384 (stack slots of four
