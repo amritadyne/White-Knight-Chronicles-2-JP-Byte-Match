@@ -16,6 +16,30 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, menu and UI setup functions by converter and search (2026-12-27): since 39,721**
+  - **794 open functions (1.36 MB, 9% of the code) set up menus through the same API** (0x5c0000-0x91ffff). The lifter reads
+    them right but writes them wrong in the same few ways, so `tools/research/menu/` (README there) rewrites the draft and searches
+    source forms. Exact with little or no editing: 004c9a28, 000ff660, 006d8efc, 0071240c, 007246d8, 0072b610, 0070d5bc, 00715c5c,
+    0074dff4, 007834e8, 008c8610, 0065d664, 007a5190, 0090f998, 0071ae60, 0063e37c, 0076bf40, 0076d21c, 00651d74, 007cc258,
+    0071b8f0, 007068ac, 0077a14c, 0079c44c, 00738588, 0071b6d8, 00748af4, 0071aaac, 00746d3c.
+  - The lifter invents extra last arguments from leftover registers (`fn_00048f90` has 6, not 7). True counts: `argc.json`.
+    A literal last argument is real (`fn_00bcac80(.., 0)`).
+  - `for (;;)` with an exit test in every branch is a plain counted loop after jump threading. A first round written out before the
+    loop is `for (i..) { if (i != 0) {A} else {B} }` (0071b8f0).
+  - A ladder `if (x != 0) { if (x != 1) ..` that is no `switch`: `int k = (short)x; if ((short)k == 0) .. else if` (0077a14c).
+  - A table search ending at -1: `for (T* p = tab; p->a != -1; p++, i++) { int k = p->a; if (k == (short)x && p->b == (short)y)`
+    with `u32 x; u16 y` locals (007068ac, 13 others).
+  - `add r28,r28,r3; clrldi r5,r28,32` for index + call: one shared copy, `u32 k = i;`, used in a compare and in the sum (0079c44c).
+    `(short)((int)i * 32)` gives `rlwinm`, `i << 5` with a 64-bit index `rldicr`.
+  - A separate `li rX,0; stw` beside shared zero registers: that field is a float (`= 0.0f`) (00911eb4, 007b0888, 006086d8).
+  - A 16-bit field behind a returned pointer: read it through a struct; `*(u16*)((char*)p + 2)` makes GCC add the 2 first (0079c44c).
+  - `abs(a ^ b) - 1 >> 31` is `a == b` as a `bool`; the operand order of `==` decides the `xor`. `x & 0x7fffffff` clears a bit field.
+  - A `u64` local for a value read before a store and passed after it avoids an extra `clrldi` (007068ac).
+  - Prologue saves in another order: the type of an unused parameter (`long a2`, 00748af4) or a `bool` return (0071b6d8).
+  - Open, close: 0077eff0, 00715fd0 .009 (`cmpw` order), 006ddc6c .003 (one `stb`), 00917dc4 (`-fno-tree-ch`, only the `add` form),
+    00626cc4/006279fc/00627de4 .02, 007443ac .023, 005f72c0 .027 (last call takes 64 or 96), 006086d8 .05, 0066db4c .06,
+    007c16cc .07, 00911dbc .08. 134 of the 794 don't lift: 27 `bdnz that is not a latch`, 23 `too much duplicated code`,
+    17 `induction variable not stepped once`, 13 `loop test reads a variable before its step`.
 - **Heron, 230-300 byte functions and long, regular ones (2026-12-27): since 39,518**
   - **Long but regular functions pay best.** Rank open functions by how repetitive their instructions are (few branches, the same
     call block many times), read one block and let a script generate the source from the listing. Of 21 functions of 1-3 KB
