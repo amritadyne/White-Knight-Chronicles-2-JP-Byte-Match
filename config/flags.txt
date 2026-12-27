@@ -4030,3 +4030,25 @@ src/game/pair_0054c4e8.cpp -O2 -fno-tree-sink
 src/game/pair_0054f3f8.cpp -O2 -fno-tree-sink
 src/game/pair_00563890.cpp -O2 -fno-tree-sink
 src/game/pair_00571ac8.cpp -O2 -fno-tree-sink
+src/game/pair_00577c90.cpp -O2 -fno-tree-sink
+src/game/pair_00577dac.cpp -O2 -fno-tree-sink
+src/game/pair_005878bc.cpp -O2 -fno-tree-sink
+src/game/pair_00589bec.cpp -O2 -fno-tree-sink
+src/game/pair_005948a0.cpp -O2 -fno-tree-sink
+src/game/pair_00594eb8.cpp -O2 -fno-tree-sink -fno-delete-null-pointer-checks -fno-tree-copy-prop
+src/game/pair_005b4948.cpp -O2 -fno-tree-sink
+src/game/pair_005c64d8.cpp -O2 -fno-tree-sink
+src/game/pair_005cdfbc.cpp -O2 -fno-tree-sink
+src/game/pair_005e0ff8.cpp -O2 -fno-tree-sink
+src/game/pair_005e3190.cpp -O2 -fno-tree-sink
+src/game/pair_005eb7b0.cpp -O2 -fno-tree-sink
+src/game/pair_0061b278.cpp -O2 -fno-tree-sink
+src/game/pair_00626b18.cpp -O2 -fno-tree-sink
+src/game/pair_00626bfc.cpp -O2 -fno-tree-sink
+src/game/pair_00694744.cpp -O2 -fno-tree-sink
+src/game/pair_0069e800.cpp -O2 -fno-tree-sink
+src/game/pair_006b00c0.cpp -O2 -fno-tree-sink
+src/game/pair_006b0434.cpp -O2 -fno-tree-sink
+src/game/pair_006c9fcc.cpp -O2 -fno-tree-sink
+src/game/pair_006ca0a8.cpp -O2 -fno-tree-sink
+src/game/pair_006e7110.cpp -O2 -fno-tree-sink
