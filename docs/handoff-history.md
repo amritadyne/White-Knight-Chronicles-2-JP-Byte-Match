@@ -21,7 +21,8 @@ Add a finished session's notes at the top of "Sessions".
     them right but writes them wrong in the same few ways, so `tools/research/menu/` (README there) rewrites the draft and searches
     source forms. Exact with little or no editing: 004c9a28, 000ff660, 006d8efc, 0071240c, 007246d8, 0072b610, 0070d5bc, 00715c5c,
     0074dff4, 007834e8, 008c8610, 0065d664, 007a5190, 0090f998, 0071ae60, 0063e37c, 0076bf40, 0076d21c, 00651d74, 007cc258,
-    0071b8f0, 007068ac, 0077a14c, 0079c44c, 00738588, 0071b6d8, 00748af4, 0071aaac, 00746d3c.
+    0071b8f0, 007068ac, 0077a14c, 0079c44c, 00738588, 0071b6d8, 00748af4, 0071aaac, 00746d3c,
+    0066db4c, 007c16cc, 008cd3e0, 00911dbc.
   - The lifter invents extra last arguments from leftover registers (`fn_00048f90` has 6, not 7). True counts: `argc.json`.
     A literal last argument is real (`fn_00bcac80(.., 0)`).
   - `for (;;)` with an exit test in every branch is a plain counted loop after jump threading. A first round written out before the
@@ -36,9 +37,13 @@ Add a finished session's notes at the top of "Sessions".
   - `abs(a ^ b) - 1 >> 31` is `a == b` as a `bool`; the operand order of `==` decides the `xor`. `x & 0x7fffffff` clears a bit field.
   - A `u64` local for a value read before a store and passed after it avoids an extra `clrldi` (007068ac).
   - Prologue saves in another order: the type of an unused parameter (`long a2`, 00748af4) or a `bool` return (0071b6d8).
-  - Open, close: 0077eff0, 00715fd0 .009 (`cmpw` order), 006ddc6c .003 (one `stb`), 00917dc4 (`-fno-tree-ch`, only the `add` form),
-    00626cc4/006279fc/00627de4 .02, 007443ac .023, 005f72c0 .027 (last call takes 64 or 96), 006086d8 .05, 0066db4c .06,
-    007c16cc .07, 00911dbc .08. 134 of the 794 don't lift: 27 `bdnz that is not a latch`, 23 `too much duplicated code`,
+  - Same symptom, more often: flag bytes are `bool` members, not `u8` (007c16cc, 008cd3e0; 0077eff0 .044 to .006).
+  - `char` padding in a struct can alias anything, so it changes scheduling and operand order. `bool z[404]` for the unknown bytes
+    made 00911dbc exact.
+  - The return type of memset matters: `void* fn_00bc2f30(..)` puts `mr r3` in the right place (0066db4c).
+  - `(char*)F(..) + i` puts r3 first in the `add`, `(int)i + F(..)` second (0066db4c).
+  - Open, close: 0077eff0 .006, 00715fd0 .009 (`cmpw` order), 006ddc6c .003 (one `stb`), 00917dc4 (`-fno-tree-ch`, only the `add` form),
+    00626cc4/006279fc/00627de4 .02, 007443ac .023, 005f72c0 .027 (last call takes 64 or 96), 006086d8 .05. 134 of the 794 don't lift: 27 `bdnz that is not a latch`, 23 `too much duplicated code`,
     17 `induction variable not stepped once`, 13 `loop test reads a variable before its step`.
 - **Heron, 230-300 byte functions and long, regular ones (2026-12-27): since 39,518**
   - **Long but regular functions pay best.** Rank open functions by how repetitive their instructions are (few branches, the same
