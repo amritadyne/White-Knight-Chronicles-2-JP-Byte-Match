@@ -4,7 +4,7 @@ extern char g_00486a30_1[];
 extern "C" u32 fn_000769b4(const char*, const char*, int, int, int, int);
 struct place { int id; u32 name; };
 static u32 stub_prev[2];
-u32 stub_read() { return stub_prev[0]; }
+extern "C" u32 stub_00486a30_read() { return stub_prev[0]; }
 extern "C" u32 fn_00486a30(int id) {
     static int t[][2] = {
         { fn_000769b4(g_00486a30_1, "t01", 0, -1, 0, 0), fn_000769b4(g_00486a30_1, "map_name_bt01", 0, -1, 0, 0) },
