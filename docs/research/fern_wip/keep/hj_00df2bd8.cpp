@@ -5,12 +5,12 @@ struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
-struct hkBaseObject {  virtual ~hkBaseObject() {} virtual void __first_virtual(); };
+struct hkBaseObject { hkBaseObject() {} virtual ~hkBaseObject() ; virtual void __first_virtual(); };
 struct hkReferencedObject : hkBaseObject {
-    u16 m_memSizeAndFlags; u16 m_referenceCount;
-    hkReferencedObject() { m_referenceCount = 1; } 
+    u16 m_memSizeAndFlags; mutable s16 m_referenceCount;
+    hkReferencedObject() { m_referenceCount = 1; } hkReferencedObject(const hkReferencedObject&) { m_referenceCount = 1; }
     hkReferencedObject(hkFinishLoadedObjectFlag) {}
-    virtual ~hkReferencedObject() {}
+    virtual ~hkReferencedObject() { m_referenceCount = 0; }
     virtual void calcContentStatistics(void* collector, const void* cls) const;
     void* operator new(__SIZE_TYPE__ n) { hkReferencedObject* b = static_cast<hkReferencedObject*>(TM->allocateChunk(n, 27)); b->m_memSizeAndFlags = (u16)n; return b; }
     void* operator new(__SIZE_TYPE__, void* p) { return p; }
@@ -27,7 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct Rf { u32 z[4]; u32 m_16; }; struct Ob { u32 z[2]; void* m_8; }; struct Pr { Ob* a; void* k; }; struct EN { u32 z[24]; hkArray<Pr> m_96; void* g(Rf* r); };
-static inline Pr* fd(hkArray<Pr>& a, void* k) { const int n = a.getSize(); for (int i = 0; i < n; i++) { Pr& p = a[i]; if (p.k == k) return &p; } return 0; }
-void* EN::g(Rf* r) { Pr* p = fd(m_96, &r->m_16); if (p) return p->a->m_8; return 0; }
+struct Rf { u32 z[4]; u32 m_16; }; struct Ob { u32 z[2]; u32 m_8; }; struct Pr { Ob* a; void* k; }; struct EN { u32 z[24]; hkArray<Pr> m_96; void* g(Rf* r); };
+static inline u32 fd(hkArray<Pr>& a, void* k) { Pr* p = a.begin(); for (int i = 0; i < a.getSize(); i++) { if (p->k == k) return p->a->m_8; p++; } return 0; }
+void* EN::g(Rf* r) { return (void*)fd(m_96, &r->m_16); }
 // as ._ZN2EN1gEP2Rf 00df2bd8

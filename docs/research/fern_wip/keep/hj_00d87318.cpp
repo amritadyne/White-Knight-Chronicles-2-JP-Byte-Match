@@ -7,10 +7,10 @@ extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
 struct hkBaseObject {  virtual ~hkBaseObject() {} virtual void __first_virtual(); };
 struct hkReferencedObject : hkBaseObject {
-    u16 m_memSizeAndFlags; u16 m_referenceCount;
-    hkReferencedObject() { m_referenceCount = 1; } 
+    s16 m_memSizeAndFlags; mutable s16 m_referenceCount;
+    hkReferencedObject() : m_referenceCount(1) {} hkReferencedObject(const hkReferencedObject&) { m_referenceCount = 1; }
     hkReferencedObject(hkFinishLoadedObjectFlag) {}
-    virtual ~hkReferencedObject() {}
+    virtual ~hkReferencedObject() { m_referenceCount = 0; }
     virtual void calcContentStatistics(void* collector, const void* cls) const;
     void* operator new(__SIZE_TYPE__ n) { hkReferencedObject* b = static_cast<hkReferencedObject*>(TM->allocateChunk(n, 27)); b->m_memSizeAndFlags = (u16)n; return b; }
     void* operator new(__SIZE_TYPE__, void* p) { return p; }
@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct LS { u32 z[7]; int m_28; u32 y[12]; u32 m_80[8]; bool en(u32 i) const { return (m_80[i >> 5] & (1 << (i & 31))) != 0; } u32 nx(u32 o) const { for (int i = o + 1; i < m_28; i++) { if (en(i)) return i; } return 0xffffffff; } u32 g() const; };
-u32 LS::g() const { return nx(0xffffffff); }
+struct LS { u32 z[7]; int m_28; u32 y[12]; u32 m_80[8]; bool en(int i) const { if ((u32)i < 256) return (m_80[(u32)i >> 5] & (1 << (i & 31))) != 0; return true; } u32 g() const; u32 h(u32 k) const; };
+u32 LS::g() const { const int n = m_28; for (int i = 0; n > i; i++) { if (en(i)) return i; } return 0xffffffff; }
 // as ._ZNK2LS1gEv 00d87318

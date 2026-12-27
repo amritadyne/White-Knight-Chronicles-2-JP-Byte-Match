@@ -5,10 +5,10 @@ struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
-struct hkBaseObject { virtual ~hkBaseObject() {} virtual void __first_virtual(); };
+struct hkBaseObject { hkBaseObject() {} virtual ~hkBaseObject() ; virtual void __first_virtual(); };
 struct hkReferencedObject : hkBaseObject {
     u16 m_memSizeAndFlags; u16 m_referenceCount;
-    hkReferencedObject() { m_referenceCount = 1; }
+    hkReferencedObject() { m_referenceCount = 1; } 
     hkReferencedObject(hkFinishLoadedObjectFlag) {}
     virtual ~hkReferencedObject() {}
     virtual void calcContentStatistics(void* collector, const void* cls) const;
@@ -27,7 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct AM { virtual void* al(int a, int n, int c); };
-struct Pr { char* s; u32 a[1]; u64 b; } __attribute__((aligned(16))); struct MS { Pr m_0; Pr m_16; char* m_end; u32 z[3]; hkBool m_48; void g(int n); };
-void MS::g(int n) { Pr& q = m_16; char* p = (char*)((AM*)TM)->al(128, n, 20); q.s = p; m_end = p + n; m_48 = false; m_0 = q; }
-// as ._ZN2MS1gEi 00cd8284
+struct Al { virtual void* al(int a, int n, int c); }; struct Pd { char* p; u32 z[3]; void operator=(char* x) { p = x; } } __attribute__((aligned(16))); struct SB { Pd m_0, m_16, m_32; hkBool m_48; void i(int n); };
+void SB::i(int n) { char* p = (char*)((Al*)TM)->al(128, n, 20); Pd& q = m_16; q = p; m_0 = q; m_48 = false; m_32 = p + n; }
+// as ._ZN2SB1iEi 00cd8284
