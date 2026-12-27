@@ -28,3 +28,13 @@ compilation unit, each in its own namespace.
 - `desc.py`: `desc(addr, {name: [forms]}, gen, secs)`, coordinate descent over
   named alternatives in a template. `climb.py`: the same for the order of
   statements in several bodies at once.
+- `rj.py`: `go(addr, header, body, {name: [forms]}, secs)`, joint random
+  sampling of named alternatives (`@{name}` in the templates, also for struct
+  member types). It prints the first compile error, the best score with the
+  chosen forms, a histogram and the closest diff, and keeps a match. The
+  quickest way to a first draft: one minute per run, then change the forms the
+  diff points at. `h0.py` is its prelude, `ce.py` prints compile errors.
+  Globals defined in the file share `.bss` across a batch, so their offsets
+  differ there: score such a candidate alone (`bat.score(addr, [src])`).
+- `tyord.py -t SECS ADDR=FILE...`: joint random walk over the member types of
+  the structs and the order of simple statements, keeping ties.

@@ -1,4 +1,4 @@
-# Middleware strategy (Havok 6.6.0), paused 2026-12-23
+# Middleware strategy (Havok 6.6.0), resumed 2026-12-27
 
 Where it stands at 34,733 matches, 0xc80000-0x1000000 (approximate edges):
 4,744 of 7,255 functions, but only 11.6% of the bytes.

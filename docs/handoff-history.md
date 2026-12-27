@@ -16,6 +16,52 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, ports of matched functions to their look-alikes (2026-12-27): 195
+  functions** (`src/game/pair_*.cpp`, `sib_*.cpp`). `tools/research/resemble.py`
+  lists the unmatched functions whose opcodes resemble a matched one anywhere
+  (390 at 0.86 or more). Take the sibling's own source, its flags included
+  (`config/flags.txt`), and make the one or two edits the listing diff shows:
+  over half match at the first try. `port_sib.py` does the pure renames by
+  itself; its search over small edits found nothing after round 1. Idioms:
+  - Callee prototypes that return `int` instead of `void` move the argument
+    set-up (`lwz r4,TOC` before `mr r3,r29`): the table loaders 004896dc,
+    0048ab48, 0048affc, 0048b170, 0049ce3c.
+  - Lookups with `cmpdi r4`/`cmpd`: the id is `u64` (0031aad0, 00322b4c).
+    Sorted caches (0004c184, 001f1e80, 001f2084, 001f2288, 00201534, 001f2984):
+    always `u16* t = indices()`, `mid = (hi - lo) >> 1; mid += lo`.
+  - Binary search: `cmpw hi,lo; blt` against `cmpw lo,hi; bgt` is the order
+    in which `hi` and `lo` are declared (GCC compares the older variable
+    first); `add r3; clrldi r3,r3` comes from an inline `Rec& rf(Rec*, int)`
+    (0042cebc, 0042d000, 0042d144).
+  - `li r0,0` and `stw r0` beside other zeros in r31: a `float` cleared with 0
+    (007ff17c, 008001e4); a `void*` member instead of an `int` moves the store
+    past the next `mr` (00481c98, 00483d9c).
+  - A destructor copy that also calls `fn_01056574`/`fn_00bc8190` is the
+    deleting one: `D0Ev` in the `// as` line (000d7744, 000da1d8, 004c893c).
+  - `u16 >> 15` is a one-bit field (00556a2c); a 36-byte clear is inlined for
+    a `u32 b[9]` struct and calls `memset` for a `char b[36]` (00956bfc).
+  - A getter stub without a side effect (`{ return g_any; }`) lets the caller
+    keep `mr rN,r3` after `li r4,k` (002d9780, 00432e70). `extsw r3,r3` too much
+    in ours: the callee returns `void` or a pointer (00101024, 002a4464).
+    `(u32)f` is `fctidz`, `(int)f` `fctiwz` (00325c14).
+  - 003d7fd4 (chains of tail calls) needs `-fno-crossjumping`.
+  - Not matched: 005f2500 91% (three stores through the same pointer),
+    001229fc 96% (r30/r31 swapped), 00436f84 and 00462de0 99% (`add` and `cmpw`
+    operand order), 0037ae64 98%, 0048e9b0 (first swap buffer in the red zone,
+    second one through an address in r5), 0038de48 66%, 004480c4 94%,
+    00495dd4 87%, 000e9958 61%, 00814af4 86%.
+
+- **2026-12-27, Warden: the doctor's findings as automatic forms: 3 matches,
+  not worth running again as it is.** `tools/research/doctor/auto.py` on
+  all 12,437 unmatched functions that lift (no Havok; 5 minutes): one name per
+  global instead of one per reload, the original's strings as literals, switch
+  cases ascending, descending or reversed, single-bit `|=` and `&= ~` as a
+  bitfield's assignment. 2,455 have such a form; 1 matched (001ceb38,
+  strings) and 413 got closer, only 28 of them to 400 or less.
+  `auto.py stack` (`permute.py`'s forms on those 413 drafts) matched 0006a2c0
+  and 002826fc before it was stopped after 9 minutes, unfinished. Close:
+  004e7df0 (108 -> 42, bitfield).
+
 - **Heron, copied pairs, second round (2026-12-27): 112 functions**
   (`src/game/pair_*.cpp`), same method as the entry below. Idioms:
   - **A block of members cleared last word first** (`stw 60; stw 0; stw 4 ...`,
@@ -830,6 +876,32 @@ Add a finished session's notes at the top of "Sessions".
     rebuild stopped lifting it (12 matches after the `pool_*.cpp` landing).
     `lift.py` now skips preprocessor lines, and 0002b48c, mapped as `K::K(int)`
     without a definition, has one (`fn_0002b48c.cpp`).
+  - **FIOS, ninth batch (18)**: drafted as named alternatives and sampled
+    together (`rj.go`), one minute per run. What decided them:
+    - *Member types are alias classes*: pointer, int and 64-bit members may
+      pass each other in the scheduler, equal classes may not. The 20-byte V
+      block is `{void* a; void* b; void* c; s64 d; void* e;}` (00ad30cc,
+      00ad3c88, 00ad3880). A pointer member tested against 0 is also predicted
+      non-null, which moves the early return out of line (00ae4970).
+    - `unlikely(unlikely(p == 0) || unlikely(*p == 0))` gives `addic. r9,r0,-1;
+      blt-` (00ad3c88); a `strlen` declared pure keeps the length in its
+      register across the next call (00ace5c0, 00ae4680).
+    - *Separate statics share one TOC base*: `static u8 pool[0x13020]; static
+      T* lock;` addresses the lock from the pool's base, with other registers
+      than one struct (00adabf8, 00adae74: the ps3media constructor twins).
+    - A long log message whose `if` is laid out of line needed `if
+      (a != X) {log} else if (b != Y) {log} else {...}`, with both values read
+      into locals first (00ac7b74, FIOSInit). A printed condition kept in a
+      `bool` and tested twice gives the unfolded `li 1; blt; li 0`
+      (00ae2e00, the Edge zlib queue).
+    - A call that alone zero-extends its pointer takes it as another type
+      (`(const Sx*)this`, 00ae6978: an inlined Dinkumware `assign`). Merged
+      zero blocks: `bool v = false; if (..) {if (f()) v = true;} else {..}
+      return !v;` (00ae0320, 00ae0590).
+    - `R r = {0};` with constructor members clears with `stvx`, then runs the
+      member constructors: the sub-operation record of 00ab8688 (8 off),
+      00acc974 (10) and 00ad0b98 (loop layout still open).
+    - Also matched: 00ad4280, 00ad90a8, 00ae00d0, 00ae251c, 00ae4078.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus

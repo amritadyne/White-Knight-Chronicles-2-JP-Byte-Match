@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**35,666 of 51,929 functions match** (22.77% of the code, 1,582 units
+**35,687 of 51,929 functions match** (22.84% of the code, 1,584 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -48,7 +48,7 @@ By size, the unmatched game functions are 620 of up to 64 bytes, 1,471 of
 3. **Havok and library classes as real C++** (`tools/research/README_hk.md`):
    constructors, destructors and finish functions depend on the number of
    inheritance levels. One wrong level shows up as swapped registers.
-   Paused here, offered to others in [docs/help-wanted.md](docs/help-wanted.md). Strategy: [docs/research/middleware.md](docs/research/middleware.md).
+   Open again (job in `config/jobs.txt`). Strategy: [docs/research/middleware.md](docs/research/middleware.md).
 4. **Open-source libraries: compile the real source.** Squirrel 2.2.3
    (`src/game/squirrel/`, `include/squirrel/README.md`) matched all but one of
    its functions. `tools/research/libmap.py` finds a library's functions by calls.
@@ -72,6 +72,7 @@ Grep the history for an address before you start on it.
   copies the loop test's load).
 
 **Game code**
+- **Look-alikes of matched functions** pay best: `python3 tools/research/resemble.py 10240 a1ff20 0.9` lists them with their source; copy it with its flags, edit what the listing diff shows (over half match at once).
 - **Landing pads**: 1,300 unmatched functions call `_Unwind_Resume` (0xbc3340)
   as they hold objects with destructors, mostly in pairs. List: `kin.py -p`;
   read: `asm.py`; write the *class* as a template and search it with `climb.py`
