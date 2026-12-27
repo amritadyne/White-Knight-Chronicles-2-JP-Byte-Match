@@ -1327,7 +1327,7 @@ Add a finished session's notes at the top of "Sessions".
       member constructors: the sub-operation record of 00ab8688 (8 off),
       00acc974 (10) and 00ad0b98 (loop layout still open).
     - Also matched: 00ad4280, 00ad90a8, 00ae00d0, 00ae251c, 00ae4078.
-  - **Havok, first batch (27 December): 190 functions, 277 more by 06:00, 106 more by 08:00, 96 more by 10:00, 111 more by 12:00, 426 more by 14:00, 232 more by 16:00, 86 more by 18:00, 55 more by 20:00**, `src/game/hk3_*.cpp`,
+  - **Havok, first batch (27 December): 190 functions, 277 more by 06:00, 106 more by 08:00, 96 more by 10:00, 111 more by 12:00, 426 more by 14:00, 232 more by 16:00, 86 more by 18:00, 55 more by 20:00, 42 more by 22:00**, `src/game/hk3_*.cpp`,
     `-O3 -fno-strict-aliasing -fno-exceptions`: constructor, "finish" and
     destructor pairs from `copies.py` up to 512 bytes. Method: a shared prelude
     (hkReferencedObject, hkArray, hkBool, thread memory; `hk1.py`), one template
@@ -1792,6 +1792,53 @@ Add a finished session's notes at the top of "Sessions".
         instead of the limit after the loop.
       - `tryd.py` scores through `tools/try.py -d`: slower than `bat.py`, but
         right for static initialisers and several globals.
+    - **Tenth round, the allocator (27 December, 20:00-22:00 UTC): 42
+      more**, most of 0xb9c4f0-0xba1074 and the sound and socket code.
+      - **`dlmalloc` 2.8.3** (public domain, from the copy in the
+        `libffi-sys` crate): `src/game/dlmalloc.c` with
+        `include/wkc2_dlmalloc.h` and `wkc2_dlmalloc_body.h` holds the whole
+        allocator, compiled as **C** at -O2: 21 functions, `free` (3,588
+        bytes, 00b9dac4) among them. Sony's check functions return 1 instead
+        of stopping, every call ends in a trace record (00b9d070) and memory
+        comes from system calls. `mparams` is **static**: an extern one
+        reloads its members in the trace loop.
+      - **GCC 4.1 visits variables in the order of their declaration
+        numbers** (a hash of `DECL_UID`, so mostly modulo a prime such as
+        251). In big functions the *number of declarations in the file*
+        therefore decides register names, operand order of `add`/`or`, loop
+        rotation and block order. `free` went from 95 differing lines to 0 by
+        that number alone; where the declarations stand hardly matters.
+        `decls.py` (new, `tools/research/fast/`) sweeps it. Small functions
+        do not move. Before giving up on a big function whose only
+        differences are registers and operand order, sweep.
+      - **MALLOC**: 00b9e8e8 (6,896 bytes) is at 45 of 1,724; every line but four is right for some number. Those
+        four: `cmpw r26,r0` of `m == mparams.gm` (twice; a `volatile` read
+        fixes it) and `lwz` before `add` in the loop over segments. Also near:
+        00ba0988 (one `clrldi` two places early).
+      - **A cast on a call's result keeps an extra register copy**: declare
+        the callee with the right return type (`ret.py`: 00a4ac80 00a4b704
+        00a4ba44 00a61604).
+      - **Mixed `int` and `u32` operands stop GCC from regrouping** `a | b |
+        c`: 00a2de14 needs `(u32)(b << s) | a` (near 00a2dff4 4).
+      - `(u8)(1 << j) & m[i]` keeps the shift, `1 << j` becomes `m >> j & 1`;
+        a class whose constructor clears it with `memset(this, 0, n)` gives
+        the `stvx` run (near 00a4c2dc 22).
+      - **About 24 open functions of 1.5-2.4 KB in 0xcc1b40-0xfc4598 are one
+        template**: Havok's recursive quicksort inlined into itself (they
+        call themselves once). The template must be `inline` when the
+        comparison is a function pointer, the middle element is a variable
+        declared `aligned(16)` outside the loop, and the number of
+        declarations before it (0-1,020) decides the register order. Exact:
+        00e8c270 00e8a9f0 00e85e98; ten more are within 20 lines.
+      - A parameter that is copied and passed on with plain `mr` (never
+        `clrldi`) is 64 bits wide or a **one-word struct passed by value**
+        (00fd4644).
+      - `memcpy(p, array, 35)` from an `extern const char a[35]` is a byte
+        copy (00a2d238).
+      - `n = x = 0` in one statement shares one zero register; `u32 h =
+        o->m_0` read before an indirect call keeps the original's load order
+        (00a49ecc). Its bigger sibling 00a499a8 (1,316 bytes) is at 170: the
+        pointer parameter and its per-part copies swap r28 and r31.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
