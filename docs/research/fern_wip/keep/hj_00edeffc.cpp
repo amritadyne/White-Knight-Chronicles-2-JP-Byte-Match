@@ -5,12 +5,12 @@ struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
-struct hkBaseObject {  virtual ~hkBaseObject() {} virtual void __first_virtual(); };
+struct hkBaseObject {  virtual ~hkBaseObject() ; virtual void __first_virtual(); };
 struct hkReferencedObject : hkBaseObject {
-    u16 m_memSizeAndFlags; u16 m_referenceCount;
-    hkReferencedObject() { m_referenceCount = 1; } 
+    s16 m_memSizeAndFlags; s16 m_referenceCount;
+    hkReferencedObject() { m_referenceCount = 1; } hkReferencedObject(const hkReferencedObject&) { m_referenceCount = 1; }
     hkReferencedObject(hkFinishLoadedObjectFlag) {}
-    virtual ~hkReferencedObject() {}
+    virtual ~hkReferencedObject() { m_referenceCount = 0; }
     virtual void calcContentStatistics(void* collector, const void* cls) const;
     void* operator new(__SIZE_TYPE__ n) { hkReferencedObject* b = static_cast<hkReferencedObject*>(TM->allocateChunk(n, 27)); b->m_memSizeAndFlags = (u16)n; return b; }
     void* operator new(__SIZE_TYPE__, void* p) { return p; }
@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Co { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void c0(const char* n, const void* p, const void* q); virtual void c1(); virtual void ac(int k, const char* n, const void* p, int u, int a); }; extern "C" int fn_00cd9adc(int n); struct Mp { u32 m_0; u32 a, b; int sz() const __asm__("fn_00cb7cc8"); }; struct Rb { void st(Co& c, const void* k) const __asm__("fn_00c91590"); }; struct Ev { u32 z[28]; }; template<class T> static inline void aa(Co& c, const char* n, int k, const hkArray<T>& a) { if (a.m_capacityAndFlags >= 0) { const int al = fn_00cd9adc((a.m_capacityAndFlags & 0x3fffffff) * sizeof(T)); c.ac(k, n, a.m_data, a.m_size * sizeof(T), al); } } struct MS : Rb { u32 z[12]; hkArray<Ev> m_48; Mp m_60; void* m_72; void st(Co& c) const; }; extern const char ck[] __asm__("lbl_0157d240"); extern const void* g_0157d240;
-void MS::st(Co& c) const { const Mp& mp = m_60; aa(c, "toiEvents", 3, m_48); c.c0("toiResourceManager", m_72, 0); { const int n = mp.sz(); const int al = fn_00cd9adc(n); c.ac(1, "entitiesNeedingPsiCollisionDetection", (const void*)mp.m_0, n, al); } Rb::st(c, ck); }
+void MS::st(Co& c) const { aa(c, "toiEvents", 3, m_48); const Mp& mp = m_60; c.c0("toiResourceManager", m_72, 0); { const int n = mp.sz(); const int al = fn_00cd9adc(n); c.ac(1, "entitiesNeedingPsiCollisionDetection", (const void*)mp.m_0, n, al); } Rb::st(c, ck); }
 // as ._ZNK2MS2stER2Co 00edeffc
