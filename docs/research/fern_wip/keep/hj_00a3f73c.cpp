@@ -1,0 +1,6 @@
+#include "wkc2.h"
+struct Cc { int a[7]; }; struct Kd { int a[42]; const u8* m_168; void* m_172; }; struct Fp { void (*f)(Kd*); void* a; }; extern "C" { extern Fp g_0157f5d8_[2]; }
+extern "C" { int fn_00a402dc(const u8*, u32*); void fn_00a41a38(Cc*, const u8*, const u8*, int); void fn_00a419b0(Cc*, int*); }
+static void __attribute__((noinline)) stub_00a3f6c4(Cc*, Kd*) { __asm__ volatile ("" : : : "memory"); }
+int f(int, int, int, const u8* k) { u32 n; int m; Cc c; Kd d; fn_00a402dc(k, &n); if (g_0157f5d8_[0].f) { fn_00a41a38(&c, k + 4, k + 180, 2); stub_00a3f6c4(&c, &d); fn_00a419b0(&c, &m); d.m_168 = k + 4 + m; d.m_172 = g_0157f5d8_[0].a; g_0157f5d8_[0].f(&d); } return n; }
+// as ._Z1fiiiPKh 00a3f73c

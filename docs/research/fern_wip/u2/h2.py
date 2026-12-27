@@ -1,23 +1,33 @@
-import os,re,itertools
-t=open(os.environ['S']+'/u2/h1.py').read()
-exec(t[:t.index("H=SN+'extern")])
-H=stub('int','stub_00a9c3ac','int')+stub('void','stub_00a9d480','int, int')+stub('void','stub_00a9dde4','int, int')+stub('void','stub_00a9e92c','int, int')
-for a,t_ in (('00a9d53c','stub_00a9d480'),('00a9dfcc','stub_00a9dde4'),('00a9ea14','stub_00a9e92c')):
-    E(a,'int id, int x','ii',[t_+'(id, stub_00a9c3ac(x < -128 ? -128 : x > 128 ? 128 : x));','int q = -128; if (x >= -128) { q = x; if (x > 128) q = 128; } '+t_+'(id, stub_00a9c3ac(q));','if (x < -128) x = -128; else if (x > 128) x = 128; '+t_+'(id, stub_00a9c3ac(x));'])
-H=SN.replace('Sn* m_4;','u32 m_4;')+'struct G1 { u32 z[2]; u32 m_8; u32 y; u32 m_16; }; extern G1 g_01538b14_, g_01538a80_;\n#define P(x) ((Sn*)(x))\n'
-for a,g in (('00a9c1c4','g_01538b14_.m_8'),('00a93740','g_01538a80_.m_16')):
-    E(a,'u32* o','Pj',['int n = 0; u32 s = %s; while (P(s)->m_8 >= 0) { *o++ = s; n++; s = P(s)->m_4; } return n;'%g,'int n = 0; for (u32 s = %s; P(s)->m_8 >= 0; s = P(s)->m_4) { *o = s; o++; n++; } return n;'%g,'int n = 0; for (u32 s = %s; P(s)->m_8 >= 0; s = P(s)->m_4) { o[n] = s; n++; } return n;'%g],'int')
-    H1=H; H=SN+'struct G1 { u32 z[2]; Sn* m_8; u32 y; Sn* m_16; }; extern G1 g_01538b14_, g_01538a80_;\n'
-    E(a,'Sn** o','PP2Sn',['int n = 0; Sn* s = %s; while (s->m_8 >= 0) { Sn* x = s->m_4; *o++ = s; n++; s = x; } return n;'%g,'int n = 0; for (Sn* s = %s, *x; s->m_8 >= 0; s = x) { x = s->m_4; *o++ = s; n++; } return n;'%g],'int'); H=H1
-L=lambda c:['int n = 0; for (u32 s = g_01538b14_.m_8; P(s)->m_8 >= 0; s = P(s)->m_4) { if (P(s)->m_289 & 2) continue; if (all || P(s)->m_385 <= 0) { %s *o++ = s; n++; } } return n;'%c,'int n = 0; for (u32 s = g_01538b14_.m_8; P(s)->m_8 >= 0; s = P(s)->m_4) { if ((P(s)->m_289 & 2) || (!all && P(s)->m_385 > 0)) continue; %s *o++ = s; n++; } return n;'%c,'int n = 0; for (u32 s = g_01538b14_.m_8; P(s)->m_8 >= 0; s = P(s)->m_4) { if (P(s)->m_289 & 2) continue; if (all == 0) { if (P(s)->m_385 > 0) continue; } %s *o++ = s; n++; } return n;'%c]
-E('00a9c218','u32* o, int all','Pji',L(''),'int'); E('00a9c294','u32* o, int k, int all','Pjii',L('if (P(s)->m_18 != k) continue;'),'int'); E('00a9c320','u32* o, int k, int all','Pjii',L('if (P(s)->m_32 != k) continue;'),'int')
-Hd='''struct Dv { char z[272]; int m_272; char y[36]; void* m_312; }; struct Rc { int id; Dv* m_4; u32 m_8; int m_12; }; struct Gr { u32 a; Rc* m_4; int m_8, m_12; }; extern Gr g_0153abd0_; extern "C" int fn_00aacba8(); extern "C" void fn_00ab5f84();
-'''
-FI=['static inline Rc* fi() { int t = fn_00aacba8(); for (int i = 0; i < g_0153abd0_.m_8; i++) { Rc* r = &g_0153abd0_.m_4[i]; if (r->id == t) return r; } return &g_0153abd0_.m_4[g_0153abd0_.m_12]; }',
-'static inline Rc* fi() { int t = fn_00aacba8(); Gr* g = &g_0153abd0_; for (int i = 0; i < g->m_8; i++) { Rc* r = g->m_4 + i; if (r->id == t) return r; } return g->m_4 + g->m_12; }',
-'static inline Rc* fi() { int t = fn_00aacba8(); for (int i = 0; i < g_0153abd0_.m_8; i++) { u32 r = (u32)g_0153abd0_.m_4 + i * 16; if (((Rc*)r)->id == t) return (Rc*)r; } return &g_0153abd0_.m_4[g_0153abd0_.m_12]; }',
-'static inline Rc* fi() { int t = fn_00aacba8(); Rc* a = g_0153abd0_.m_4; int n = g_0153abd0_.m_8; for (int i = 0; i < n; i++) if (a[i].id == t) return &a[i]; return &g_0153abd0_.m_4[g_0153abd0_.m_12]; }',
-'static inline Rc* fi() { int t = fn_00aacba8(); Rc* a = 0; int i; for (i = 0; i < g_0153abd0_.m_8; i++) if (g_0153abd0_.m_4[i].id == t) break; if (i < g_0153abd0_.m_8) return &g_0153abd0_.m_4[i]; return &g_0153abd0_.m_4[g_0153abd0_.m_12]; }',
-'static inline Rc* fi() { int t = fn_00aacba8(); Rc* a = g_0153abd0_.m_4; for (int i = 0; i < g_0153abd0_.m_8; i++, a++) if (a->id == t) return a; return &g_0153abd0_.m_4[g_0153abd0_.m_12]; }']
-O=[Hd+f+'\nstatic inline Dv* dv() { Rc* r = fi(); return &r->m_4[r->m_12]; }\nint f() { return dv()->m_272; }\n// as ._Z1fv 00aaa568\n' for f in FI]
-go('00aaa568',O)
+exec(open(__import__('os').environ['S']+'/u2/f00.py').read())
+ST='struct St { u32 m_0; int m_4; u32 m_8; u32 m_12; int m_16; int m_20; int m_24; };\n'
+CK='static inline int ck(St* s, u32 n) { if (s->m_0 != 0xABCDBCBA) return 5; if (s->m_24) return s->m_24; if (s->m_8 <= s->m_12) return 2; if (!s->m_12) return 2; if (s->m_8 - s->m_12 LT n) return 8; return 0; }\n'
+CD='static inline int cd(St* s, void* d, u32 n) { if (s->m_0 != 0xABCDBCBA) return 5; if (s->m_24) return s->m_24; if (s->m_8 <= s->m_12) return 2; if (!s->m_12) return 2; if (!d) return 2; if (s->m_8 - s->m_12 < n) return 8; return 0; }\n'
+CX='static inline int cx(St* s, u32 n) { int e = 0; if (s->m_0 != 0xABCDBCBA) e = 5; else if (s->m_24) e = s->m_24; else if (s->m_8 <= s->m_12 || !s->m_12) e = 2; else if (s->m_8 - s->m_12 < n) e = 8; return e; }\n'
+for a,fa,fb,t,n in (('00a4163c','fn_00a40210','fn_00a40248','int',4),('00a4176c','fn_00a40158','fn_00a4017c','s16',2),('00a4189c','fn_00a400d0','fn_00a400ec','s8',1)):
+ O=[]
+ for r in ('int',):
+  X='extern "C" { %s %s(void*, int); %s %s(const void*, void*); }\n'%(r,fa,r,fb)
+  for ch in (CK.replace('LT','<'),):
+   if n==1: ch=ch.replace('if (s->m_8 - s->m_12 < n) return 8; ','')
+   for b in ('int e = ck(s, %d); if (e == 0) { int r = 1; if (s->m_16 == 1) r = A((void*)s->m_12, *v); else if (s->m_16 == 2) r = B((void*)s->m_12, v); if (r == 0) { s->m_12 += %d; return true; } } s->m_24 = e; return false;'%(n,n),'int e = ck(s, %d); if (e) { s->m_24 = e; return false; } int r = -1; switch (s->m_16) { case 1: r = A((void*)s->m_12, *v); break; case 2: r = B((void*)s->m_12, v); break; } if (r) { s->m_24 = e; return false; } s->m_12 += %d; return true;'%(n,n),'int e = ck(s, %d); if (e) { s->m_24 = e; return false; } int r; switch (s->m_16) { case 1: r = A((void*)s->m_12, *v); break; case 2: r = B((void*)s->m_12, v); break; default: s->m_24 = 0; return false; } if (r) { s->m_24 = 0; return false; } s->m_12 += %d; return true;'%(n,n)):
+    O.append((ST+X+ch,b.replace('A(',fa+'(').replace('B(',fb+'(')))
+ go(a,'St* s, %s* v'%t,'P2StP'+{'int':'i','s16':'s','s8':'a'}[t],O,'bool')
+M='extern "C" { void* fn_00bc8580(void*, const void*, u32); void* fn_00bc80a0(void*, int, u32); }\n'
+O=[(ST+M+CD,b) for b in ('int e = cd(s, d, n); if (e == 0) { if (s->m_16 == 1) fn_00bc8580((void*)s->m_12, d, n); else if (s->m_16 == 2) fn_00bc8580(d, (void*)s->m_12, n); s->m_12 += n; return true; } s->m_24 = e; return false;','int e = cd(s, d, n); if (e) { s->m_24 = e; return false; } switch (s->m_16) { case 1: fn_00bc8580((void*)s->m_12, d, n); break; case 2: fn_00bc8580(d, (void*)s->m_12, n); break; } s->m_12 += n; return true;')]
+go('00a41278','St* s, void* d, u32 n','P2StPvj',O,'bool')
+O=[(ST+M+CK.replace('LT','<'),b) for b in ('int e = ck(s, n); if (e == 0) { if (s->m_16 == 1) fn_00bc80a0((void*)s->m_12, 0, n); s->m_12 += n; return true; } s->m_24 = e; return false;','int e = ck(s, n); if (e) { s->m_24 = e; return false; } if (s->m_16 == 1) fn_00bc80a0((void*)s->m_12, 0, n); s->m_12 += n; return true;')]
+go('00a413ac','St* s, u32 n','P2Stj',O,'bool')
+QQ='struct Qq { u32 m_0, m_4, m_8, m_12; void* m_16; int m_20, m_24; };\n'
+U=lambda n,a: stub('u32','stub_'+n,a)
+go('00a3c3fc','Qq* q, int m, void* p','P2QqiPv',[(QQ+U('00a3be08','Qq*, u32*')+U('00a3c0fc','void*, Qq*, u32')+U('00a3bde0','Qq*')+U('00a3c25c','void*, Qq*, u32'),b) for b in ('if (!q) return 2; u32 a = 0; if (m == 0) { if (q->m_24) return 2; } else if (!p) return 2; if (!q->m_0) return 0; u32 r = stub_00a3be08(q, &a); if (r) return r; if (!a) { q->m_4 = 0; q->m_0 = 0; return 0; } if (m != 1) return r; r = stub_00a3c0fc(p, q, a); if (r) return r; r = stub_00a3bde0(q); if (r) return r; return stub_00a3c25c(p, q, a);','if (!q) return 2; u32 a = 0; if ((m == 0 && q->m_24) || (m != 0 && !p)) return 2; u32 r = 0; if (q->m_0) { r = stub_00a3be08(q, &a); if (r == 0) { if (a == 0) { q->m_4 = 0; q->m_0 = 0; } else if (m == 1) { r = stub_00a3c0fc(p, q, a); if (r == 0) { r = stub_00a3bde0(q); if (r == 0) r = stub_00a3c25c(p, q, a); } } } } return r;')],'u32')
+for a,cb,k,op in (('00a3c598','00a3be90','m_4','+='),('00a3c6b4','00a3be08','m_0','-=')):
+ O=[(QQ+U(cb,'Qq*, u32*')+U('00a3c544','Qq*, int'),b.replace('CB','stub_'+cb).replace('KK',k).replace('+OP',op)) for b in ('if (!q) return 2; if (!n) return 0; u32 a = 0; u32 r = CB(q, &a); if (r) return r; if (n > a) return 200; if (n < q->m_8 - q->KK) q->KK += n; else q->KK = n - (q->m_8 - q->KK); q->m_12 +OP n; if (q->m_24) return r; return stub_00a3c544(q, 0);','if (!q) return 2; if (!n) return 0; u32 a = 0; u32 r = CB(q, &a); if (r) return r; if (n > a) return 200; u32 x = q->m_8 - q->KK; if (n < x) q->KK += n; else q->KK = n - x; q->m_12 +OP n; if (!q->m_24) r = stub_00a3c544(q, 0); return r;')]
+ go(a,'Qq* q, u32 n','P2Qqj',O,'u32')
+O=[('struct Hb { int m_0, m_4; };\n'+U('00a3fdbc','Hb*, u32'),b) for b in ('if (!h || !n) return 100; h->m_4 = 0; h->m_0 = 0; if (al > 1) n = (n + al - 1) / al * al + al; u32 r = stub_00a3fdbc(h, n); if (r) return r; if (!h->m_0) return 100; h->m_4 = h->m_0; if (al > 1) { int m = h->m_4 % al; if (m) h->m_4 += al - m; } return r;','if (!h || !n) return 100; h->m_4 = 0; h->m_0 = 0; if (al > 1) n = al + (n + al - 1) / al * al; u32 r = stub_00a3fdbc(h, n); if (r == 0) { int p = h->m_0; if (!p) return 100; h->m_4 = p; if (al > 1) { int m = p % al; if (m) h->m_4 = p + (al - m); } } return r;')]
+for t,m in (('u16','t'),('u32','j')): go('00a3fe60','Hb* h, u32 n, %s al'%t,'P2Hbj'+m,O if t=='u16' else [(h,b.replace('al','((u16)al)')) for h,b in O],'u32')
+IN=stub('int','stub_00a3ca28','Dv*'); D0=stub('void','stub_00a3d0cc','int, int, int')
+O=[(DV+FT(40,'int, void*, void*, void*, void*, int*')+i+D0,'if (!o) return 2; *o = 0; if (!c || !stub_00a3ca28(d)) return 2; if (d->m_12 != 1) return 50005; u32 r = g_0153165c_->m_f(d->m_8, a, b, c, e, o); if (r == 0) stub_00a3d0cc(0, *o, 28); return r;') for i in (IN,)]
+O+=[(h.replace('(Dv*)','(u32)'),b.replace('28(d)','28((u32)d)')) for h,b in O]
+go('00a3d320','Dv* d, void* a, void* b, void* c, void* e, int* o','P2DvPvS1_S1_S1_Pi',O,'u32')
+O=[(DV+FT(24,'int, void*, int*')+IN+D0+stub('u32','stub_00a3ca70','Dv*, int*'),b) for b in ('*o = 0; if (!stub_00a3ca28(d)) return 2; if (d->m_12 != 0 && d->m_12 != 2) return 50005; if (!d->m_32 && !d->m_12) { int n = 0; u32 r = stub_00a3ca70(d, &n); if (r) return r; if (!n) { *o = 0; return 0; } d->m_32 = 1; } u32 r = g_0153165c_->m_f(d->m_8, a, o); if (r) return r; stub_00a3d0cc(*o, 0, 40); return 0;','*o = 0; if (!stub_00a3ca28(d)) return 2; if (d->m_12 != 0 && d->m_12 != 2) return 50005; u32 r; if (!d->m_32 && !d->m_12) { int n = 0; r = stub_00a3ca70(d, &n); if (r) return r; if (!n) { *o = 0; return r; } d->m_32 = 1; } r = g_0153165c_->m_f(d->m_8, a, o); if (r) return r; stub_00a3d0cc(*o, 0, 40); return r;')]
+go('00a3d91c','Dv* d, void* a, int* o','P2DvPvPi',O,'u32')

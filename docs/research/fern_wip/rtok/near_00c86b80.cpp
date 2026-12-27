@@ -17,7 +17,7 @@ struct hkReferencedObject : hkBaseObject {
     void operator delete(void* p) { hkReferencedObject* b = static_cast<hkReferencedObject*>(p); TM->deallocateChunk(p, b->m_memSizeAndFlags, 27); }
     void addReference() const __asm__("fn_00c91ca4"); void removeReference() const __asm__("fn_00c922e8");
 };
-extern "C" void fn_00c86620(void* a, int n);
+extern "C" void fn_00c86620(void* a, u32 n);
 template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
   hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
   hkArray(hkFinishLoadedObjectFlag) {}
