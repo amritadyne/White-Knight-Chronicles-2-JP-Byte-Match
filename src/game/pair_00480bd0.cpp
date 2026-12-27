@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct R { u32 key; u32 y[5]; }; struct Tb { bool p[8]; int n; R* l; }; struct T { char p[232]; void* q; char r[72]; void* t; }; extern "C" { u8 fn_0037a360(void*); static Tb* __attribute__((noinline)) stub_00480b48(T* a) { Tb* r; __asm__ volatile ("" : "=r"(r) : "r"(a)); return r; } }
+extern "C" R* fn_00480bd0(T* a, u32 b, u32 c) { if (!a->q) return 0; if (!fn_0037a360(a->q)) return 0; if (!a->t) return 0; Tb* t = stub_00480b48(a); int m; m = 0; if (0 == t) return 0; int lo = 0; __typeof__(t->n) x_0 = t->n; int hi = x_0 - 1; while (hi >= lo) { int d = (hi - lo + 1) >> 1; u32 key = b & c; m = d + lo; R& e = t->l[m]; if (e.key == key) return &e; else if (key < e.key) hi = --m; else lo = ++m;} return 0;}

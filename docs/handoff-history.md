@@ -16,6 +16,29 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, flag sweeps over the open templates and more look-alikes (2026-12-27): since 38,801**
+  - **Sweep every near miss over every `-fno-*` flag** (`tools/research/flagall.py`, one or two flags at a time, over all
+    open templates at distance < 0.15): 1 in 6 gets closer and 1 in 25 becomes exact with no new thinking (0003fc70 ×3
+    `-fno-schedule-insns`, 00356e64/00359654 `-fno-strict-aliasing`, 00960a24/00960c98 `-fforce-addr`, 00197d38
+    `-fno-tree-loop-optimize`, 004ffb78 `-fno-tree-fre`, 0086e6d4 `-fno-exceptions`). Run it before giving one up.
+  - Script value readers (`li r8,0` scheduled before `mr r11,r3`): `-O2 -fno-tree-dce`, the
+    `if (!a || !b || !c) return 0; .. return 1;` form, `R* r = (R*)((u32)n * SIZE + (u32)list)`, hashed names stored as `void*`;
+    a field stored right after the last call, before the global is reloaded, is a union with `char[4]` (0042f9e8, 0049912c,
+    00499c28, 004b14d8, 0042f410).
+  - A null test that lays its block inline although the block contains calls tests a *pointer* field; an integer field sends the
+    block out of line (000617d4, 00062258, 009bc780). A comparison chain testing 1, 2, then 0 is a `switch` (00302738).
+  - When only the first branch differs, invert the source test: `if (!ok) return; ..` where both ends repeat the epilogue
+    (005526f4, 005e7f98, 00673e08), `if (!(t > 0.0f)) {..} else {..}` (005033bc).
+  - `cntlzw` after a 0/1 value: the inline predicate is `if (x) return 1; return 0;` and the caller writes `p() ? 0 : 1`
+    (007fadc4, 00718d88). `cror`-less `bge`: `!(a < 1.0f)`.
+  - `mr r10,r3` copying an argument early: the value loaded into r3 is the next call's first argument (002afea0).
+  - Struct copies call memcpy without the `clrldi` a written call would give: `s->d = *b` (000fc4ec).
+  - Sorted caches with other entry sizes: only the padding before `key` changes; the index is
+    `(u16)(((u32)e - (u32)base) / sizeof(e))` through an int function (001d0ebc, 001d1d58, 00226984).
+  - A sort whose swap address is computed once: the temporary is built by a constructor from a pointer (0048a220, 004abef4).
+  - One-scheduled-instruction misses no flag moves: 005529cc, 00552d90, 005aaa00, 0065a010/0065a268, 0001ebdc, 001d44a4,
+    00900e78, 004695c8 (`bne+` on the last of 15 calls). Written, still far: 003c7f88/003c8530/003e5c7c/003e64b8 (packet
+    writers whose copy block is inline), 00280f00, 00272068, 00268cd4, 00268f10, 002698fc (`next_same` in caches), 0086dfcc.
 - **Heron, look-alikes, untried near-twins and constructors with unwinding
   (2026-12-27): since 38,177** (`src/game/pair_*.cpp`, `fn_*.cpp`). What
   decided them:
