@@ -1,0 +1,3 @@
+static inline int bi(float f) { union { float f; int i; } u; u.f = f; return u.i; }
+float f(float r) { int i = bi(r); int e = i & 0x7f800000; int n = (int)r; float f = (float)n; if (bi(r - f) == 0) return r; if (e > 0x4b7fffff) return r; if (i < 0) return f; return (float)(n + 1); }
+// as ._Z1ff 00c8bd54

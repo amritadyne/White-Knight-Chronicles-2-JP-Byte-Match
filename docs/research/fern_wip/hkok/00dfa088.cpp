@@ -1,4 +1,5 @@
 // flags: -O3 -fno-strict-aliasing -fno-exceptions
+// Statement order and structure after fnv_decomp (https://github.com/momusdigital/fnv_decomp, CC0), a decompilation that contains Havok.
 extern "C" void stub_any();
 #include "wkc2.h"
 #include <ppu_intrinsics.h>

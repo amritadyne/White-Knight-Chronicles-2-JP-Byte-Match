@@ -1,32 +1,24 @@
-import sys,pickle,glob,re; sys.path.insert(0,'tools'); from common import *
-S='/tmp/claude-0/s/551377546439/scratchpad/'; Z=load_functions(); m={l[:8] for l in open('/home/user/land/build/check_base3.log') if re.search(r'\bMATCH\b',l)}
-D={}
-for i in glob.glob(S+'lat*.pkl'): D.update(pickle.load(open(i,'rb')))
-def args(c,i):
-    d=0;p=i;out=[]
-    for j in range(i,len(c)):
-        if c[j]=='(': d+=1
-        elif c[j]==')':
-            if d==0: out.append(c[p:j]); return out,j
-            d-=1
-        elif c[j]==',' and d==0: out.append(c[p:j]); p=j+1
-    return out,len(c)
-from collections import Counter
-A=Counter(); L={}; ex=[]
-for a,v in D.items():
-    if '%08x'%a in m: continue
-    c=v[1]; n=0
-    for x in re.finditer(r'FIELD\(',c):
-        q,_=args(c,x.end())
-        if len(q)!=3: continue
-        y=re.search(r'\+ \(int\)\((.*) \+ (\d+)\)$',q[1].strip())
-        if y and int(y.group(2))>=16 and q[2].strip().isdigit():
-            n+=1; A[int(y.group(2))%16]+=1; ex.append((Z[a],a,q[0],q[1].strip()[:150],q[2]))
-    if n: L[a]=n
-print(len(L),A.most_common()); ks=sorted(L,key=lambda a:Z[a]); open(S+'n17.lst','w').write('\n'.join('%08x'%a for a in ks)+'\n')
-print([sum(Z[a]<=n for a in L) for n in (128,256,400,600,1000)]); ex.sort()
-seen=set()
-for e in ex:
-    if e[1] in seen: continue
-    seen.add(e[1])
-    if len(seen)%12==1: print('%d %08x %s %s,%s'%e)
+from hj import *
+from hk1 import HKV,O1
+T=float(sys.argv[1]); W=sys.argv[2:]
+VF=lambda p,n: ' '.join('virtual void %s%d();'%(p,i) for i in range(n))
+L=[('00ca08f8','float','f',4),('00ca0fd0','u32','j',4),('00c9fc28','s32','i',4),('00ca0ad0','u64','y',8),('00ca0d50','s64','x',8),('00ca1db8','double','d',8),('00c9fe00','s16','s',2),('00ca0010','u16','t',2)]
+SWB='''case 2: { @{pi} for (int i = 0; i < h; ++i) { sx(p[0], p[1]); p += 2; } } break;
+case 4: { @{pi} for (int i = 0; i < h; ++i) { sx(p[0], p[3]); sx(p[1], p[2]); p += 4; } } break;
+case 8: { @{pi} for (int i = 0; i < h; ++i) { sx(p[0], p[7]); sx(p[1], p[6]); sx(p[2], p[5]); sx(p[3], p[4]); p += 8; } } break;'''
+SW2=SWB.replace('p += 2;','').replace('p += 4;','').replace('p += 8;','')
+SWC=re.sub(r'p\[(\d)\]',lambda m:'p[i * ES + %s]'%m[1],SW2)
+def fixes(t):
+    o=[]
+    for l in t.split('\n'):
+        k=re.match(r'case (\d)',l)[1]; o.append(l.replace('ES',k))
+    return '\n'.join(o)
+for ad,ty,mg,es in L:
+    if ad in W:
+        go(ad,'._ZN2OA1wE'+mg,'''struct SW : hkReferencedObject { '''+VF('s',1)+''' virtual int write(const void* b, int n); }; extern "C" void fn_00c86d2c(void* d, const void* s, int n);
+static inline void sx(@{ct}& a, @{ct}& b) { @{ct} t = a; a = b; b = t; }
+struct OA : hkReferencedObject { SW* m_w; hkBool m_sw; void w(%s f); void g(const void* p, int es, int n); };
+void OA::w(%s f) { g(&f, %d, 1); }
+@{il} void OA::g(const void* d, int es, int n) { @{G} }'''%(ty,ty,es),dict(O1,wr=['m_w->write(b, k); s += k; len -= k;','m_w->write(b, k); len -= k; s += k;','m_w->write(@{BB}, k); s += k; len -= k;'],BB=['bs','&bs[0]','(char*)&bs'],DP=Perm(['int k = 512;','const char* s = (const char*)d;','int len = es * n;','int h = 512 / es;','int rem = len % 512;','int hr = rem / es;'],before=[(2,4),(4,5)]) if 0 else ['int k = 512; int h = k / es; const char* s = (const char*)d; int len = es * n; int rem = len % 512; int hr = rem / es;','int k = 512; const char* s = (const char*)d; int len = es * n; int rem = len % 512; int hr = rem / es; int h = k / es;','int len = n * es; int rem = len % 512; int hr = rem / es; int k = 512; int h = k / es; const char* s = (const char*)d;','const char* s = (const char*)d; int k = 512; int h = 512 / es; int len = n * es; int rem = len % k; int hr = rem / es;'],hk=['h = hr; k = rem;','k = rem; h = hr;'],ct=['char','u8'],il=['inline'],bt=['char bs[512]; char* b = bs;','char bs[512]; char* const b = bs;','int bs[128]; char* b = (char*)bs;','char bs[512] __attribute__((aligned(16))); char* b = bs;','char b[512];','int b[128];','u8 b[512];','struct { char x[512]; } bs; char* b = bs.x;'],pi=['@{ct}* p = (@{ct}*)b;'],SW=[SWB,fixes(SWC),fixes(SWC).replace('p[i * ','(&p[i * ').replace('(&p[i * ','p[i * ')],
+        D=['@{DP}',"int k = 512;"][:1]+['int k = 512; int h = k / es; const char* s = (const char*)d; int len = es * n; int rem = len % 512; int hr = rem / es;','int len = es * n; int k = 512; int h = 512 / es; int rem = len % 512; int hr = rem / es; const char* s = (const char*)d;'],
+        G=['if (!m_sw) { m_w->write(d, es * n); return; } @{bt} @{D} while (len > 0) { if (len < 512) { @{hk} } fn_00c86d2c(b, s, k); switch (es) { @{SW} } @{wr} }','if (m_sw) { @{bt} @{D} while (len > 0) { if (len < 512) { @{hk} } fn_00c86d2c(b, s, k); switch (es) { @{SW} } @{wr} } } else m_w->write(d, es * n);']),T,[],hk=HKV)

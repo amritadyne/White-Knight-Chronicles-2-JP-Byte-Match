@@ -41,4 +41,4 @@ struct CM : hkReferencedObject { int m_8; CM() { m_8 = 0; } virtual void a0(); }
 struct SC : DCM { u16 m_16, m_18; SCD m_c; CI m_i; SC(WO* w, EN* a, EN* b); virtual void a2(); };
 SC::SC(WO* w, EN* a, EN* b) : m_c(&m_i, a, b), m_i(1) { m_i.m_12 = &m_c; m_i.m_20 = a; m_i.m_24 = b; m_w = w; m_i.m_52 = -1; m_18 = 0; m_16 = 0; m_c.m_memSizeAndFlags = 0; m_i.m_memSizeAndFlags = 0; CF* f = w->m_124; int t = f->m_t[a->m_42 * 10 + b->m_42]; m_i.setPriority(f->m_e[t].m_8); }
 // as ._ZN2SCC1EP2WOP2ENS3_ 00e530c0
-// as ._ZN2SCC2EP2WOP2ENS3_ 00e53208
+// as ._ZN2SCC2EP2WOP2ENS3_ 00e532a4

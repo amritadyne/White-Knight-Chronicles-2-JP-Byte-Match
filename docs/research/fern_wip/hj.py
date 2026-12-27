@@ -42,11 +42,11 @@ def sub(x,c):
         if y==x: break
         x=y
     return x
-def final(a,src,sym,more=()):
+def final(a,src,sym,more=(),quick=False):
     "real check, with padding when needed"
     from pad import pads
     src=bat.PRE+src
-    for ks,kd in (((0,),('d',)),(range(1,41),('d','f'))):
+    for ks,kd in (((0,),('d',)),(range(1,41),('d','f')))[:1 if quick else 2]:
         L=[src] if len(ks)==1 else pads(src,ks,kd)
         def one(x):
             i,s=x; f='build/try/hf_%s_%d.cpp'%(a,i); open(f,'w').write(s+'\n// as %s %s\n'%(sym,a))
@@ -54,7 +54,7 @@ def final(a,src,sym,more=()):
         with ThreadPoolExecutor(4) as p: R=list(p.map(one,enumerate(L)))
         for ok,m,s in R:
             if ok: open(S+'/hkok/%s.cpp'%a,'w').write('// flags: -O3 -fno-strict-aliasing -fno-exceptions\n'+s+''.join('\n// as %s %s'%(y,z) for y,z in [(sym,a)]+list(more))+'\n'); print('KEPT',a,more); return True
-        print(a,'final',R[0][1])
+        if not quick: print(a,'final',R[0][1])
     return False
 def go(a,sym,B,o,T=40,more=(),hk=HK,seed=0):
     o=dict(o); g=lambda c:sub(hk+B,c); ks=[k for k in o if len(o[k])>1]; v0=lambda k: o[k].first() if isinstance(o[k],Perm) else o[k][0]
@@ -64,7 +64,7 @@ def go(a,sym,B,o,T=40,more=(),hk=HK,seed=0):
     bat.comp.err=''; w='\n// as '+sym+' '+a; bat.CUR[0]='fn_'+a
     r,D=bat.score(a,[g({k:v0(k) for k in o})+w],fl=FL)
     if r[0]>=999: print(a,'first variant:',bat.comp.err)
-    best=None; random.seed(seed or int(time.time())); t=time.time(); Q=[]; seen=set(); D0=None
+    tls=fz=nz=0; best=None; random.seed(seed or int(time.time())); t=time.time(); Q=[]; seen=set(); D0=None
     while time.time()-t<T:
         B_=[]; tries=0
         while len(B_)<120 and tries<1500:
@@ -78,8 +78,16 @@ def go(a,sym,B,o,T=40,more=(),hk=HK,seed=0):
         r,D=bat.score(a,[g(c)+w for c in B_],n=12,fl=FL); Q+=r; i=min(range(len(B_)),key=lambda j:r[j])
         if best is None or r[i]<best: best=r[i]; D0=D.get(i); cur=B_[i]; json.dump(cur,open(jf,'w')); open(S+'/keep/hj_%s.cpp'%a,'w').write(g(cur)+w)
         elif r[i]==best: cur=B_[i]
-        if best==0 and final(a,g(cur),sym,more): return 0
-        if best==0: break
+        if best==0 and not fz and final(a,g(cur),sym,more): return 0
+        if best==0: fz=1
+        if best==2 and not tls and 'TLS' in str(D0): 
+            tls=1
+            if final(a,g(cur),sym,more): return 0
+        if best==0:
+            for j in [j for j in range(len(B_)) if r[j]==0 and j!=i][:16]:
+                nz+=1
+                if final(a,g(B_[j]),sym,more,True): return 0
+            if nz>60: break
     print(a,'best',best,{k:o[k].index(cur[k]) for k in ks if not isinstance(o[k],Perm)},sorted(collections.Counter(Q).items())[:5],sum(x>=999 for x in Q),len(Q))
     if D0: bat.show(a,D0,int(os.environ.get('SH','1200')))
     return best

@@ -1,0 +1,3 @@
+struct Ve; static inline Ve mk(const Ve& a, const Ve& b); struct Ve { float x, y, z, w; void zero() { w = 0; x = 0; y = 0; z = 0; } Ve() { w = 0; x = 0; y = 0; z = 0; } Ve(const Ve& a, const Ve& b) { zero(); x = a.x < b.x ? a.x : b.x; y = a.y < b.y ? a.y : b.y; z = a.z < b.z ? a.z : b.z; w = a.w < b.w ? a.w : b.w; } Ve(const Ve& o) : x(o.x), y(o.y), z(o.z), w(o.w) {} void mi(const Ve& a, const Ve& b) { x = a.x < b.x ? a.x : b.x; y = a.y < b.y ? a.y : b.y; z = a.z < b.z ? a.z : b.z; w = a.w < b.w ? a.w : b.w; } };
+Ve f(const Ve& a, const Ve& b) { Ve r; r.mi(a, b); return r; }
+// as ._Z1fRK2VeS1_ 00f9dba0

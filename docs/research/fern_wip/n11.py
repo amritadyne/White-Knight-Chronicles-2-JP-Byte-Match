@@ -28,7 +28,7 @@ struct CI : hkReferencedObject { u32 m_8; void* m_12; void* m_16; void* m_20; vo
 struct CM : hkReferencedObject { int m_8; CM() @{c1} virtual void a0(); }; struct DCM : CM { WO* m_w; @{c2} virtual void a1(); };
 struct SC : DCM { u16 m_16, m_18; SCD m_c; CI m_i; SC(WO* w, EN* a, EN* b); virtual void a2(); };
 SC::SC(WO* w, EN* a, EN* b) : m_c(&m_i, a, b), m_i(1) { @{P} @{Q} }''',dict(O1,c1=[': m_8(0) {}','{ m_8 = 0; }'],c2=['','DCM() {}'],P=Perm(['m_i.m_memSizeAndFlags = 0;','m_i.m_12 = &m_c;','m_i.m_20 = a;','m_i.m_24 = b;','m_w = w;','m_18 = 0;','m_16 = 0;','m_c.m_memSizeAndFlags = 0;','m_i.m_52 = -1;']),
-   Q=['m_i.setPriority(w->m_124->m_e[w->m_124->m_t[a->m_42 * 10 + b->m_42]].m_8);','CF* f = w->m_124; m_i.setPriority(f->m_e[f->m_t[a->m_42 * 10 + b->m_42]].m_8);','CF* f = w->m_124; int t = f->m_t[a->m_42 * 10 + b->m_42]; m_i.setPriority(f->m_e[t].m_8);']),T,both('._ZN2SCC1EP2WOP2ENS3_','00e53208'),hk=HKV)
+   Q=['m_i.setPriority(w->m_124->m_e[w->m_124->m_t[a->m_42 * 10 + b->m_42]].m_8);','CF* f = w->m_124; m_i.setPriority(f->m_e[f->m_t[a->m_42 * 10 + b->m_42]].m_8);','CF* f = w->m_124; int t = f->m_t[a->m_42 * 10 + b->m_42]; m_i.setPriority(f->m_e[t].m_8);']),T,both('._ZN2SCC1EP2WOP2ENS3_','00e532a4'),hk=HKV)
 
 if '5' in W: # ostream mgr dtor
     go('00e548a0','._ZN2SCD1Ev',"""struct At { u16 t; u16 m_size; u16 m_n; }; struct CD : hkReferencedObject { u32 m_8; @{c0} virtual void d0(); }; void* gp(void*);
