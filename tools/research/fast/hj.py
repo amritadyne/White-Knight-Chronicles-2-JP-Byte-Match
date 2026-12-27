@@ -6,13 +6,13 @@ S=os.environ['S']; FL=['-O3','-fno-strict-aliasing','-fno-exceptions']
 _n=bat.norm
 def norm(L,start=None):
     "TLS: the linked local-exec pair and GCC's initial-exec pair read the same"
-    out=[re.sub(r'>(addi (r\d+),(r\d+),-28104|add (r\d+),(r\d+),r13)$','>TLS',t) for t in _n(L)]
+    out=[re.sub(r'>(addi (r\d+),(r\d+),-(?:28104|28092)|add (r\d+),(r\d+),r13)$','>TLS',t) for t in _n(L)]
     for i,t in enumerate(out):
         m=re.match(r'addis (r\d+),r13,',t)
         if m:
             r=m[1]; out[i]='addis %s,r13,TLS'%r
             for k in range(i+1,len(out)):
-                q=re.match(r'addi (r\d+),%s,-28104$'%r,out[k])
+                q=re.match(r'addi (r\d+),%s,-(?:28104|28092)$'%r,out[k])
                 if q:
                     out[k]='addi %s,%s,TLS'%(q[1],r)
                     if q[1]==r: break
@@ -80,7 +80,7 @@ def go(a,sym,B,o,T=40,more=(),hk=HK,seed=0):
         elif r[i]==best: cur=B_[i]
         if best==0 and not fz and final(a,g(cur),sym,more): return 0
         if best==0: fz=1
-        if best==2 and not tls and 'TLS' in str(D0): 
+        if best in (2,4) and not tls and 'TLS' in str(D0): 
             tls=1
             if final(a,g(cur),sym,more): return 0
         if best==0:
