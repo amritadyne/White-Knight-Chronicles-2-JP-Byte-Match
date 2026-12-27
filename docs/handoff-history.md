@@ -99,7 +99,51 @@ Add a finished session's notes at the top of "Sessions".
   - `lift.py` took a prototype with more code after it on the line for a
     definition and dropped its own copy (0007bb20 lost in a merge): fixed.
   - A direct `b fn_...` at the end is a callee in the same file, too: `stub_`.
-  - Closest left: 005782a4, 002218a8, 00083080, 00131838 0.04 with a flag;
+  **Second part: 230 more (36,852 to 37,082), by families.** `resemble.py` after
+  each install, then `tools/research/families.py` (unmatched functions of one
+  shape, or with `-c` sharing a callee): solve one, port the rest. More idioms:
+  - **`rldicl r,r,N,63; cmpwi` is a `bool f : 1`** (about 50 solved; a plain
+    `u32 f : 1` folds to `rlwinm`). Bit from the top: N-33 of an `lwz`, N-1 of
+    an `ld`, N-57 of an `lbz`. `= false`: `rlwinm 1,31; rotlwi`; `= true`:
+    `oris`/`ori`. `lbz` when the struct holds only bytes. `permute.py` got the
+    form `bool_bits`; all its variants gave 2 matches in 195,000, so only the
+    shortest run by default (`WKC2_PERM_ONLY=bool_bits` for all).
+  - Two flag tests with a second `lwz` between them: `volatile u32` (0013ea44).
+  - **Pool lists:** `struct L { E e[N]; int h, z, n; E* first() { if (h < 0 ||
+    !n) return 0; return &e[h]; } E* next(E* p) { if (p->n < 0) return 0;
+    return &e[p->n]; } }`; the second kind has `u16` 1-based links. A lookup
+    returning the element needs iterators returning `u32`.
+  - **Binary searches:** `int lo = 0, hi = n - 1; while (lo <= hi) { int c = (hi
+    - lo + 1) >> 1; int m = c + lo; .. }` (00487ae8, copies), also with `/ 2`
+    (00033138, 0037a568) and `while (!(hi < lo))` with `(hi + lo) / 2`.
+  - **Script commands** `int f(SV* v, int n)`, `struct SV { int t, v; }`:
+    fn_0003f9e4 reads an int, fn_0003fa18 a float, fn_0003faac a string,
+    fn_0003fab4 pushes the result; `v++` in each argument, also in both arms
+    of an `if` (0034db0c). Colours (004f3160): `float a[4]`, divided by an
+    inline that takes `const float*` and stores through named locals, with a
+    `stub_` that has a visible body (`g_any++`), or the local lives in
+    registers and other `-O2` forms never match.
+  - `cmpdi cr0,rN,0` on a pointer parameter: only tested and dereferenced,
+    the walking pointer is another variable. `cmpdi cr7,r4,3`: an `s64`.
+  - `addi r9,r5,176; extsw; add r9,r3,r9; stb 16(r9)`: an int index into an array
+    two levels down (`struct In { char z[8]; u8 b[256]; }; struct S { char
+    z[8]; In n; }`); with the array directly in the struct GCC adds 176 and 16.
+  - `if (e) { void* r = e->r; if (f(e, r, k, 1) && g(e, r, k) > 0.0f) b = 1; }` with
+    `-fno-tree-dominator-opts`: 006adb20, 0083f9ec, 008c0e44 (more copies:
+    008deaa8, 008f8534, 007e5b94).
+  - An enum return of two values: `clrldi r3,r3,63` (00993d10); a pointer read
+    before the flag test (`void* r = e->r; if (s->f)`) for the effect loops
+    `for (int i = 1; i >= 0; i--)` over a `u16` table (006368c8).
+  - Closest of this part (distance): 003ec7ac and 7 copies 0.03 (`fmr f0,f31`
+    belongs in an else block at the end); 008fcda4, 008fccb4, 008fce90,
+    00655494 and 4 copies 0.07 (`li r5,0` comes after r6-r8); 00702fc8 and 4
+    copies 0.04 with `-fno-ivopts` (`ld r29` first); 0012f600 and 2 copies
+    0.09 with `-fno-ivopts`; 006ac318 and 2 copies 0.10 with
+    `-fno-strict-aliasing`; 003f7fa8, 003f7dc8, 003f7eb8 0.05 (operand order);
+    002e43d8, 002e44a0, 002e4568 0.10; 005aaab8 and 4 copies 0.17 (`o + 8`
+    computed before the calls); 00336530, 001bd830, 00340a38, 0033dee8,
+    001658b0 0.02; 0039a9e8 and 2 copies 0.5.
+  - Closest of the first part: 005782a4, 002218a8, 00083080, 00131838 0.04 with a flag;
     00a1389c, 00891118, 008c250c/008e03dc (order of two stores); 00143e58,
     004d5548, 0055e700, 00491b50 (scheduling); 0097186c family 0.12;
     004673ac/004682e4 (a tail call where the original has `bl`); 0057ca60,

@@ -1,0 +1,3 @@
+#include "wkc2.h"
+extern "C" int fn_00bc89d0(void*, void*, int, int); extern "C" float fn_00bc8fc0(void*, void*, int); struct E { char p[404]; void* r; }; static inline bool pos(E* e, void* r, int k) { return fn_00bc8fc0(e, r, k) > 0.0f; } static inline bool has(E* e, void* r, int k) { if (!fn_00bc89d0(e, r, k, 1)) return false; return fn_00bc8fc0(e, r, k) > 0.0f; } static inline bool on(E* e, int k) { if (!e) return false; return has(e, e->r, k); } 
+extern "C" int fn_0083f9ec(char* s) { E* e = (E*)(s + 304); int b = 0; if (e) { void* r = e->r; if (fn_00bc89d0(e, r, 88, 1) && fn_00bc8fc0(e, r, 88) > 0.0f) b = 1; } return b; }
