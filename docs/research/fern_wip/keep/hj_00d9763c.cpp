@@ -28,6 +28,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-struct Rs { hkV n; float m_16; int m_20; u32 z[2]; int m_32[8]; int m_64; }; struct Pt { hkV n; float m_16; int m_20; }; struct NH { void* v; float m_4; hkBool m_8; Rs* m_12; void a(void*, const Pt& p); };
-void NH::a(void*, const Pt& p) { if (!(p.m_16 < m_4)) return; m_4 = p.m_16; m_12->n = p.n; m_12->m_16 = p.m_16; m_12->m_20 = p.m_20; m_12->m_32[m_12->m_64] = -1; m_8 = true; }
+struct Rs { hkV n; float m_16; int m_20; u32 z[2]; int m_32[8]; int m_64; }; struct Pt { hkV n; float m_16; int m_20; }; struct NH { int v; float m_4; hkBool m_8; Rs* m_12; void a(void*, const Pt& p); };
+void NH::a(void*, const Pt& p) { if (!(p.m_16 < m_4)) return; m_4 = p.m_16; m_12->n = p.n; u32 q808 = m_12->m_16; q808 = p.m_16; m_12->m_20 = p.m_20; m_12->m_32[m_12->m_64] = -1; m_8 = true; }
 // as ._ZN2NH1aEPvRK2Pt 00d9763c

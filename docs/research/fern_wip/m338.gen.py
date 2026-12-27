@@ -1,0 +1,18 @@
+import os
+S=os.environ['S']; b=open(S+'/m337.body').read()
+b=b.replace("TMC='struct Me","TMC='enum Cl { C0 }; struct Me").replace("int sz, int cl)","int sz, Cl cl)").replace("al(int n, int cl)","al(int n, Cl cl)").replace("re(int r, int cl)","re(int r, Cl cl)").replace("ac(int n, int cl)","ac(int n, Cl cl)").replace("a1(int n, int cl)","a1(int n, Cl cl)").replace("aa(int al, int n, int cl)","aa(int al, int n, Cl cl)").replace("Ev2a1","Ev2a1").replace("_ZN2Tm2a1Eii","_ZN2Tm2a1Ei2Cl").replace("_ZN2Tm2aaEiii","_ZN2Tm2aaEii2Cl")
+b=b.replace("ac=['const int r = rw(n); Fe* p = m_40[r].get(); if (p) return p; return re(r, cl);',","ac=['const int r = rw(n); Fe* p = m_40[r].get(); if (p) return p; return re(r, cl);','const int r = rw(n); void* p = m_40[r].get(); if (p == 0) p = re(r, cl); return p;','const int r = rw(n); void* p = m_40[r].get(); return p ? p : re(r, cl);','const int r = rw(n); Fl& l = m_40[r]; if (l.m_0) return l.get(); return re(r, cl);','const int r = rw(n); Fl* l = &m_40[r]; Fe* q = l->m_0; if (q) { l->m_4--; l->m_0 = q->m_n; } else q = (Fe*)re(r, cl); return q;',")
+b=b.replace("h->m_12 = q - p; h->m_0 = 0x2345656; h->m_4 = s; h->m_8 = cl;","@{hs}").replace("F('00c8fc00','._ZN2Tm2aaEii2Cl',","F('00c8fc00','._ZN2Tm2aaEii2Cl',")
+b=b.replace("return (void*)q;'],**TO)","return (void*)q;'],hs=['h->m_12 = q - p; h->m_0 = 0x2345656; h->m_4 = s; h->m_8 = cl;','h->m_0 = 0x2345656; h->m_4 = s; h->m_8 = cl; h->m_12 = q - p;','h->m_0 = 0x2345656; h->m_12 = q - p; h->m_4 = s; h->m_8 = cl;','h->m_4 = s; h->m_12 = q - p; h->m_0 = 0x2345656; h->m_8 = cl;'],**TO)")
+b=b.replace("void* al(int n) { void* p = fn_00c8fe78(TM, n, 5); m_52.pb(p); return p; }","").replace("b = m_24->al(64);","{ @{al} }".replace('@{al}','b = fn_00c8fe78(TM, 64, 5); m_24->m_52.pb(b);')).replace("b = m_24->al(m_28->m_20 * 48);","{ b = fn_00c8fe78(TM, m_28->m_20 * 48, 5); m_24->m_52.pb(b); }")
+b=b.replace("rt=['hkBool','bool']","rt=['Rs']").replace("RD='extern","RD='enum Rs { OK_, FAIL_ }; extern").replace("return false;","return OK_;").replace("return true;","return FAIL_;")
+b=b.replace("p[i].m_44 = p[i].m_36 = p[i].m_40 = p[i].m_40;","p[i].m_44 = p[i].m_36 = p[i].m_40 = p[i].m_40;','Se& q = p[i]; const int t = q.m_40; q.m_40 = t; q.m_36 = t; q.m_44 = t;','Se& q = p[i]; q.m_40 = q.m_36 = q.m_44 = q.m_40;','Se& q = p[i]; int& x = q.m_40; x = x; q.m_36 = x; q.m_44 = x;','Se& q = p[i]; q.m_44 = q.m_40 = q.m_36 = q.m_40;','p[i].m_36 = p[i].m_40; p[i].m_44 = p[i].m_40;','Se& q = p[i]; q.m_36 = q.m_40 = q.m_44 = q.m_40;','Se& q = p[i]; q.m_36 = q.m_44 = q.m_40 = q.m_40;")
+b=b.replace("rs=['int q = 2 * cp(); if (q < k) q = k;'","rs=['const int m = 2 * cp(); re(m < k ? k : m, 1); return;','const int m = 2 * cp(); if (m >= k) { re(m, 1); } else { re(k, 1); } return;','const int m = 2 * cp(); re(k > m ? k : m, 1); return;','int q = 2 * cp(); if (q < k) q = k;'").replace("in=['m_8(1)","in=['m_8(1)").replace("'m_8(1), m_12","'m_8(0), m_12")
+i=b.index("F('00f9a4e0'"); l=b[i:]
+l=l.replace("if (b) { @{bd} }","@{gd}").replace("bd=[","gd=['if (b) { @{bd} }','if (b == 0) return; @{bd}'],bd=[") if '@{bd}' in l else l
+b=b[:i]+l
+# c8fe78
+b+='''
+F('00c8fe78','._ZN2Tm2abEi2Cl',TMC.replace('void* aa(','void* ab(int n, Cl cl); void* aa(')+'struct Hd { u32 m_0; int m_4, m_8, m_12; }; void* Tm::ab(int n, Cl cl) { @{bo} }',bo=['Hd* h = (Hd*)ac(n + 16, cl); h->m_0 = 0x2345656; h->m_4 = n; h->m_8 = cl; return h + 1;','Hd* h = (Hd*)ac(n + 16, cl); h->m_8 = cl; h->m_4 = n; h->m_0 = 0x2345656; return h + 1;','const int s = n + 16; Hd* h = (Hd*)ac(s, cl); h->m_4 = n; h->m_8 = cl; h->m_0 = 0x2345656; return h + 1;'],**TO)
+'''
+open(S+'/m338.body','w').write(b)

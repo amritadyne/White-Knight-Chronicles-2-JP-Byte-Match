@@ -29,5 +29,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
 };
 struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
 struct Cp { u8 m_0, m_1; u32 a[5]; float m_24; u32 b; hkV m_32, m_48; }; struct In; typedef void (*Fn)(Cp& c, hkV& o, const In& i); struct Te { Fn f; u32 z[15]; }; struct Di { u8 z[5840]; Te t[64]; }; struct In { const Di* m_0; };
-void f(Cp* c, const In& i) { const int t = c->m_0; __typeof__(c->m_32) b484 = c->m_32; switch (t) { case 2: case 6: case 10: case 14: { Fn f = i.m_0->t[c->m_1].f; if (f) f(*c, c->m_32, i); break; } case 4: case 12: { c->m_24 = -1.0f; b484.zero(); Fn f = i.m_0->t[c->m_1].f; if (f) f(*c, c->m_48, i); break; } } }
+void f(Cp* c, const In& i) { __typeof__(c->m_0) b552 = c->m_0; u32 q540 = b552; const int t = q540; __typeof__(c->m_32) b484 = c->m_32; switch (t) { case 2: case 6: case 10: case 14: { Fn f = i.m_0->t[c->m_1].f; if (f) f(*c, c->m_32, i); break; } case 4: case 12: { c->m_24 = -1.0f; b484.zero(); Fn f = i.m_0->t[c->m_1].f; if (f) f(*c, c->m_48, i); break; } } }
 // as ._Z1fP2CpRK2In 00e80bc0

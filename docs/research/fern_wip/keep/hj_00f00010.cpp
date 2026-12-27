@@ -21,13 +21,13 @@ extern "C" void fn_00c86620(void* a, int n);
 template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
   hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
   hkArray(hkFinishLoadedObjectFlag) {}
-  ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
+  ~hkArray() { if ((0x80000000 & m_capacityAndFlags) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
   T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
   int getSize() const { return m_size; } T* begin() { return m_data; }
   void pushBack(const T& t) { if (m_size == (0x3fffffff & m_capacityAndFlags)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[3] = d; q = t.q; t.r[1] = b; t.r[0] = a; t.r[2] = c; } };
+struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; q = t.q; t.r[1] = b; t.r[3] = d; t.r[0] = a; t.r[2] = c; } };
 struct In { float m_0, m_4; u32 z[6]; hkV m_32, m_48, m_64, m_80, m_96, a, b, c, d, e, f, m_208; }; struct Mv { float m_0; hkV m_16, m_32, m_48, m_64, m_80; float m_96; hkV m_112; }; struct Ou; extern "C" void fn_00f00e70(Mv& m, Ou& o); struct Cx; struct SC { void up(Cx& c, u64 i_, Ou& o); };
 void SC::up(Cx& c, u64 i_, Ou& o) { const In& i = *(const In*)(u32)i_; hkV v; v.set(i.m_4 * 10.0f, 10.0f * i.m_0, -0.1f, 0.0f); Mv m; m.m_0 = 1.0f; m.m_16 = i.m_32; m.m_32 = i.m_80; m.m_48 = i.m_80; m.m_64 = i.m_208; m.m_80 = v; m.m_96 = 100.0f; m.m_112 = i.m_96; fn_00f00e70(m, o); }
 // as ._ZN2SC2upER2CxyR2Ou 00f00010

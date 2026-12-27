@@ -18,7 +18,7 @@ struct hkReferencedObject : hkBaseObject {
     void addReference() const __asm__("fn_00c91ca4"); void removeReference() const __asm__("fn_00c922e8");
 };
 extern "C" void fn_00c86620(void* a, int n);
-template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
+template <class T> struct hkArray { T* m_data; int m_size; u32 m_capacityAndFlags;
   hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
   hkArray(hkFinishLoadedObjectFlag) {}
   ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Pr; extern "C" void fn_00cb92e4(Pr& p, const void* a, const void* b);
-void f(u64 a_, const char* const* b, Pr* w) { const char* const* a = (const char* const*)(u32)a_; while (a < b) { if (*a <= (const char*)9) { a++; } else { fn_00cb92e4(*w, *a, *a); switch (**a) { case 'E': case 'S': case 'T': case 'l': a += 3; break; a += 4; break; case 'M': a += 2; case 'L': case 'O': fn_00cb92e4(*w, a[3], a[3]); break; case 'N': case 'P': case 'p': a++; break; default: return; } } } }
+void f(u64 a_, const char* const* b, Pr* w) { const char* const* a = (const char* const*)(u32)a_; while (a < b) { if (*a <= (const char*)9) { a++; } else { fn_00cb92e4(*w, *a, *a); switch (**a) { case 'E': case 'S': case 'T': case 'l': a += 3; break; a += 4; break; case 'L': case 'O': fn_00cb92e4(*w, a[3], a[3]); case 'M': a += 2; break; case 'N': case 'P': case 'p': a++; break; default: return; } } } }
 // as ._Z1fyPKPKcP2Pr 00cc41f8

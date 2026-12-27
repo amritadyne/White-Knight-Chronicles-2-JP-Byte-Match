@@ -15,7 +15,7 @@ def R(a,rs,sym=None,show=900):
     if sym:
         r0,d0=bat.score(a,W[:1]); r1,d1=bat.score(a,W[1:]); r=r0+r1; D={0:d0.get(0)}; D.update({k+1:v for k,v in d1.items()})
     else: r,D=bat.score(a,W)
-    k=min(range(len(W)),key=lambda i:r[i]); print(a,r[:14],'best',k,r[k],flush=True)
+    k=min(range(len(W)),key=lambda i:r[i]); print(a,r[:int(os.environ.get("NR","14"))],'best',k,r[k],flush=True)
     if r[k]==0:
         f='build/try/kp_%s.cpp'%a; open(f,'w').write('// flags: %s\n'%os.environ['FL']+bat.PRE+W[k])
         o=subprocess.run([sys.executable,'tools/try.py',f]+os.environ['FL'].split(),capture_output=True,text=True).stdout; print(o.strip()[-160:])

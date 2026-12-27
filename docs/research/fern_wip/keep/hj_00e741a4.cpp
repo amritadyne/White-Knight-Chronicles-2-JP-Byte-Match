@@ -28,5 +28,5 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 extern "C" void fn_00e7a0f0();extern "C" void fn_00e7a0c4();extern "C" void fn_00e740a8();extern "C" void fn_00e74008();extern "C" void fn_00e73fdc();extern "C" void fn_00e73fb0();extern "C" void fn_00e74868();struct CF_ { void* m_112; void* m_4; void* m_8; void* m_12; void* m_16; void* m_20; void* m_24; void* m_28; void* m_32; void* m_36; u32 m_40; void* m_44; hkBool m_48, m_49, m_50; u32 y[3]; CF_() { m_48 = true; m_50 = m_49 = false; } }; struct Ds { void rg(const CF_& f, int a, int b) __asm__("fn_00d7ad00"); };
-void f(Ds& d) { CF_ s; s.m_40 = 0; s.m_112 = (void*)fn_00e7a0f0; s.m_4 = (void*)fn_00e7a0c4; s.m_12 = s.m_8 = 0; s.m_20 = s.m_16 = 0; s.m_24 = (void*)fn_00e740a8; s.m_28 = (void*)fn_00e74008; s.m_32 = (void*)fn_00e73fdc; s.m_36 = (void*)fn_00e73fb0; s.m_50 = false; s.m_48 = true; s.m_49 = false; s.m_44 = (void*)fn_00e74868; d.rg(s, -1, 8); }
+void f(Ds& d) { CF_ s; s.m_40 = 0; s.m_112 = (void*)fn_00e7a0f0; s.m_4 = (void*)fn_00e7a0c4; s.m_12 = s.m_8 = 0; s.m_20 = s.m_16 = 0; s.m_24 = (void*)fn_00e740a8; s.m_28 = (void*)fn_00e74008; s.m_32 = (void*)fn_00e73fdc; s.m_36 = (void*)fn_00e73fb0; s.m_48 = true; s.m_44 = (void*)fn_00e74868; d.rg(s, -1, 8); s.m_49 = s.m_50 = false; }
 // as ._Z1fR2Ds 00e741a4

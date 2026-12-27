@@ -1,6 +1,6 @@
 #include <altivec.h>
 typedef vector float V4;
-struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return 0 != m_bool; } };
 struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
@@ -18,7 +18,7 @@ struct hkReferencedObject : hkBaseObject {
     void addReference() const __asm__("fn_00c91ca4"); void removeReference() const __asm__("fn_00c922e8");
 };
 extern "C" void fn_00c86620(void* a, int n);
-template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
+template <class T> struct hkArray { T* m_data; int m_size; u32 m_capacityAndFlags;
   hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
   hkArray(hkFinishLoadedObjectFlag) {}
   ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
@@ -27,6 +27,6 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-extern "C" void fn_00bc8580(void* d, const void* s, u32 n); struct Ca { char* d; int n; int c; void rr(int n, int s) __asm__("fn_00c86700"); void rv(int k) { const int o = c & 0x3fffffff; if (k > o) { const int c2 = 2 * o; rr(k > c2 ? k : c2, 1); } } }; struct Ss { Ca a; Ss& operator+=(const Ss& o); };
-Ss& Ss::operator+=(const Ss& o) { const int l = o.a.n - 1; const int m = a.n - 1; const int k = a.n + l; a.rv(k); a.n = k; fn_00bc8580(a.d + m, o.a.d, l + 1); return *this; }
+extern "C" void fn_00bc8580(void* d, const void* s, u32 n); struct Ca { char* d; int n; int c; void rr(int n, int s) __asm__("fn_00c86700"); void rv(int k) { const int o = c & 0x3fffffff; if (k > o) { int c2 = 2; c2 *= o; rr(k > c2 ? k : c2, 1); } } }; struct Ss { Ca a; Ss& operator+=(const Ss& o); };
+Ss& Ss::operator+=(const Ss& o) { int l = o.a.n; l -= 1; int k = a.n; k += l; a.rv(k); a.n = k; fn_00bc8580(a.d + (a.n - 1), o.a.d, l + 1); return *this; }
 // as ._ZN2SspLERKS_ 00c87f80
