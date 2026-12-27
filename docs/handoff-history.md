@@ -16,7 +16,7 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Heron, copied pairs, second round (2026-12-27): 83 functions**
+- **Heron, copied pairs, second round (2026-12-27): 92 functions**
   (`src/game/pair_*.cpp`), same method as the entry below. Idioms:
   - **A block of members cleared last word first** (`stw 60; stw 0; stw 4 ...`,
     `sth 30; sth 0 ...`, `stb 15; stb 0 ...`) = an inlined
@@ -46,6 +46,13 @@ Add a finished session's notes at the top of "Sessions".
   - `if (t) return cv(f + t->b); return cv(f);`: two inline returns end in a
     shared epilogue or in two, depending on the converter's type (003ec7ac, 8
     copies, 86%, not matched).
+  - A record with a cleared sub-struct filled only after the "queue is full"
+    test: a member with a clearing constructor and two plain fields set in the
+    push (004eadec).
+  - A 12-byte struct passed by value goes in r3 and the top half of r4
+    (`ld r3; rldimi r4,r9,32,0`), 000dd1bc.
+  - A loop entered by a jump to its test at the bottom (0046bbc8, 00078478) or
+    with `i * 8`, `i * 128` recomputed each round (003f49c8): not reproduced.
   - Not matched, best score: 004f1edc 96%, 005c0e44 98%, 0067a414 96% (order of
     two stores), 0048affc 96% (`mr r3,r29` after the other arguments), 0012f600
     83%, 0053aa00 81% and 005383ac 84% (vector register reused), 0007a074 93%,
