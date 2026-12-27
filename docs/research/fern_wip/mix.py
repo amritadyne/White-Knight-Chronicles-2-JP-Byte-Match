@@ -2,14 +2,18 @@
 import bat,os,re,sys,random,time
 S=os.environ['S']; FL=os.environ.get('FL','-O2').split(); RND=int(os.environ.get('RND','10')); N=int(os.environ.get('NP','120'))
 T=['u32','int','void*','char*','u32','char*','u16*','s8','u8','bool','u16','long long']
-BASE=r'unsigned int|unsigned char|unsigned short|signed char|u32|int|s32|void\*|char\*|const char\*|u8|s8|bool|u16|s16'
+BASE=r'ua|unsigned int|unsigned char|unsigned short|signed char|u32|int|s32|void\*|char\*|const char\*|u8|s8|bool|u16|s16'
 def mt(s,R):
+    u=mt_(s,R)
+    if u and re.search(r'\bua ',u) and 'typedef u32 __attribute__' not in u: u=u.replace('#include "wkc2.h"\n','#include "wkc2.h"\ntypedef u32 __attribute__((may_alias)) ua; // read and written through a union in the original\n',1)
+    return u
+def mt_(s,R):
     e=s.index('// as'); M=list(re.finditer(r'(?<=[{;(,] )('+BASE+r'|[A-Z]\w*\*) (?=\w+\s*(?:[;,)=]))',s[:e]))
     if not M: return None
     m=R.choice(M); w=m[1]
     if w in ('u8','s8','bool','unsigned char','signed char'): c=['u8','s8','bool']
     elif w in ('u16','s16','unsigned short'): c=['u16','s16']
-    else: c=['u32','int','void*','char*','s32','const char*','u16*']
+    else: c=['u32','int','void*','char*','ua','const char*','u16*','ua']
     # split a list field
     r=re.match(r'(\w+(?:, \w+)+);',s[m.end():e])
     if r and '*' not in w and R.random()<.7:
@@ -37,6 +41,18 @@ def mo(s,R):
     e=s.index('// as'); M=list(re.finditer(r'(?<=[(= ,])([\w.>\-\[\]]+) (\+|\||==|!=|&) ([\w.>\-\[\]]+)(?=[;), ])',s[:e]))
     if not M: return None
     m=R.choice(M); return s[:m.start()]+m[3]+' '+m[2]+' '+m[1]+s[m.end():]
+def ra(s,R):
+    e=s.index('// as'); M=list(re.finditer(r'(\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|[\w.>\-]+) ([|+]) (\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|[\w.>\-]+)(?=[;), ])',s[:e]))
+    if not M: return None
+    m=R.choice(M); a,o,b=m[1],m[2],m[3]
+    k=R.random()
+    if k<.5: r='%s %s %s'%(b,o,a)
+    elif k<.8 and ' %s '%o in b and b[0]=='(':
+        x=b[1:-1].split(' %s '%o)
+        if any(q.count('(')!=q.count(')') for q in x): r='%s %s %s'%(b,o,a)
+        else: r='(%s %s %s) %s %s'%(a,o,x[0],o,(' %s '%o).join(x[1:]))
+    else: r='(%s %s %s)'%(a,o,b)
+    return s[:m.start()]+r+s[m.end():]
 def run(p):
     s=open(p).read(); a=re.search(r'// as \S+ ([0-9a-f]{8})',s)[1]; R=random.Random(int(os.environ.get('SEED','1'))); fl=FL+['-fpermissive']; t0=time.time()
     try: b=bat.score(a,[s],fl=fl)[0][0]
@@ -47,7 +63,7 @@ def run(p):
         for _ in range(N*3):
             t=R.choice(pool)[1]
             for _ in range(R.choice((1,1,2,2,3))):
-                u=R.choice((mt,mt,ms,mv,mo))(t,R)
+                u=R.choice((mt,mt,ms,mv,mo,ra))(t,R)
                 if u: t=u
             if t not in seen: seen[t]=999; L.append(t)
             if len(L)>=N: break

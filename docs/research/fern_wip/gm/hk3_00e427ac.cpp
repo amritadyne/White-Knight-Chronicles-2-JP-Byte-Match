@@ -1,0 +1,33 @@
+#include <altivec.h>
+typedef vector float V4;
+struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
+struct hkFinishLoadedObjectFlag { int m_finishing; };
+struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
+extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
+#define TM hkThreadMemory__s_threadMemoryInstance
+struct hkBaseObject {  virtual ~hkBaseObject() {} virtual void __first_virtual(); };
+struct hkReferencedObject : hkBaseObject {
+    unsigned short m_memSizeAndFlags; unsigned short m_referenceCount;
+    hkReferencedObject() { m_referenceCount = 1; } 
+    hkReferencedObject(hkFinishLoadedObjectFlag) {}
+    virtual ~hkReferencedObject() {}
+    virtual void calcContentStatistics(void* collector, const void* cls) const;
+    void* operator new(__SIZE_TYPE__ n) { hkReferencedObject* b = static_cast<hkReferencedObject*>(TM->allocateChunk(n, 27)); b->m_memSizeAndFlags = (unsigned short)n; return b; }
+    void* operator new(__SIZE_TYPE__, void* p) { return p; }
+    void operator delete(void* p) { hkReferencedObject* b = static_cast<hkReferencedObject*>(p); TM->deallocateChunk(p, b->m_memSizeAndFlags, 27); }
+    void addReference() const __asm__("fn_00c91ca4"); void removeReference() const __asm__("fn_00c922e8");
+};
+extern "C" void fn_00c86620(void* a, int n);
+template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
+  hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
+  hkArray(hkFinishLoadedObjectFlag) {}
+  ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
+  T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
+  int getSize() const { return m_size; } T* begin() { return m_data; }
+  void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
+  void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
+};
+struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; q = t.q; t.r[3] = d; } };
+struct Bb { unsigned long long x[4] __attribute__((aligned(16))); }; struct Tm { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void* al(int n); virtual void fr(void* p); int z[3]; char* m_16; int y; char* m_24; char* m_28; void dc(void* p, int n, int k) __asm__("fn_00c8f930"); char* gt(int n) { char* r = m_16; char* e = n + r; if ((unsigned int)m_28 < (unsigned int)e) return (char*)al(n); m_16 = e; return r; } void rl(void* p) { m_16 = (char*)p; if ((int)m_24 == (int)p) fr(m_24); } }; extern __thread Tm* tls_m __asm__("hkThreadMemory__s_threadMemoryInstance"); struct Ph { unsigned int z[4]; struct Cl { void* m_0; unsigned int y[4]; unsigned int m_20; } m_16; unsigned int y[2]; Bb m_48; }; struct Wd { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void o5(); virtual void o6(); virtual void o7(); virtual void o8(); virtual void rm(Ph** p, int n, struct Si* s, int k); }; struct Pr { unsigned int a, b; }; struct Ar { Pr* d; int n; int c; void rel() { if (c >= 0) tls_m->dc(d, c * 8, 24); } Ar() { d = 0; n = 0; c = 0x80000000; } ~Ar() { if (c >= 0) tls_m->dc(d, c * 8, 24); } }; struct La : Ar { Pr* s; La(int k) { Pr* q = (Pr*)tls_m->gt((k * 8 + 16) & ~15); d = q; c = k | 0x80000000; s = q; } ~La() { tls_m->rl(s); } }; struct Bp { virtual void o0(); virtual void o1(); virtual void o2(); virtual void o3(); virtual void o4(); virtual void ro(unsigned int* h, const Bb& b, La& o); }; extern "C" void fn_01056c54(void* f, Pr* p, int n, void* k); extern "C" void fn_00dfab38(void* m, Ph** p, int n); struct Si { unsigned int z[2]; Wd* m_8; unsigned int y[18]; Bp* m_84; unsigned int x[2]; void* m_96; unsigned int w0[4]; struct Mz { void ad(Ph** p, int n) __asm__("fn_00dfab38"); }* m_116; struct Fi { unsigned int z[2]; unsigned int m_8; }* m_120; unsigned int w[183]; int m_856; void rp(Ph* p); };
+void Si::rp(Ph* p) { Ph::Cl& c = p->m_16; if (c.m_0) { La a(m_856); fn_00dfab38(m_116, &p, 1); Bb b = p->m_48; m_84->ro(&c.m_20, b, a); if (a.n > 0) fn_01056c54(m_96, a.d, a.n, m_120 ? &m_120->m_8 : 0); } }
+// as ._ZN2Si2rpEP2Ph 00e427ac
