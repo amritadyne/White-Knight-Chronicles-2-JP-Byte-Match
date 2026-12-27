@@ -167,8 +167,20 @@ def object_class(C, size, loc, ctors, level, opts):
         if z > pos: decl[q].append('char pad_%x[%d];' % (pos, z - pos)); pos = z
     items = sorted([(z, 'f', y) for z, y in fields.items()] + [(z, 'v', y) for z, y in vtab.items()])
     k = 0
+    seconds = [(z, y[2]) for z, t, y in items if t == 'v' and y[1] == loc[0][1]]
+    chain = at_v                                # several bases (hkpCollisionFilter): a gap starts a new level
     while k < len(items):
         z, t, y = items[k]; k += 1
+        if t == 'v' and y[1] == loc[0][1] and len(seconds) > 1:
+            j = seconds.index((z, y[2]))
+            if pos < z:
+                if chain >= level: raise Fail('second base needs a level')
+                pad(chain, z); chain += 1
+            nv = (seconds[j + 1][1] - y[2] - 8) // 4 - 2 if j + 1 < len(seconds) else 1
+            bases[chain].append('%s_i%d' % (C, j)); pos = z + 4
+            out.append('struct %s_i%d { %s virtual ~%s_i%d() {} };' % (C, j, ' '.join('virtual void i%d_%d();' % (j, v) for v in range(nv)), C, j))
+            if j == 0: slots = (y[2] - 8) // 4 - 3
+            continue
         if t == 'f' and z == 12 and not ctors:  # hkpShape::m_type: declared first, set in a derived class
             decl[0].append('u32 m_8; int m_type;'); pos = 16
             stm[at_f].append('m_type = %d;' % y[1])
@@ -259,7 +271,7 @@ def source(o, events, level, opts):
                 (z, y), = st.items()
                 if y[1][0] != 'g' or y[1][2]: raise Fail('data')
                 v = names[e[1]] = uniq('data_%x' % e[1])
-                body.append('extern const u32 g_%x;\nstatic const struct { u32 m_0[%d]; u32 m_last; } %s = { {1, 2}, g_%x };' % (y[1][1], z // 4, v, y[1][1]))
+                body.append('extern u32 g_%x;\nstatic const struct { u32 m_0[%d]; u32 m_last; } %s = { {1, 2}, g_%x };' % (y[1][1], z // 4, v, y[1][1]))
                 continue
             if set(st) != {0, 4, 8, 12}: raise Fail('info stores %s' % sorted(st))
             nm = cls_name(st[0]); C = 'stub_' + nm.replace('::', '_')
@@ -305,8 +317,8 @@ def main():
     for a, s in sorted(fs.items()):
         if only and a not in only or a < 0xbd0000 or a in matched and a not in mine and not only: continue
         if not 60 <= s <= 4000: continue
-        h = struct.unpack('>16I', o.read(a, 64)) if s >= 64 else ()
-        if 0x2f830001 not in h[:6] or 0x6000ffff not in h[:12]: continue
+        h = struct.unpack('>24I', o.read(a, 96)) if s >= 96 else struct.unpack('>15I', o.read(a, 60))
+        if 0x2f830001 not in h[:6] or 0x6000ffff not in h: continue
         order.append(a)
         toc = tocs.get(a)
         if toc is None: k = bisect.bisect(starts, a); toc = tocs[starts[min(k, len(starts) - 1)]]

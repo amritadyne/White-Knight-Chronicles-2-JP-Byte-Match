@@ -1133,7 +1133,7 @@ Add a finished session's notes at the top of "Sessions".
       member constructors: the sub-operation record of 00ab8688 (8 off),
       00acc974 (10) and 00ad0b98 (loop layout still open).
     - Also matched: 00ad4280, 00ad90a8, 00ae00d0, 00ae251c, 00ae4078.
-  - **Havok, first batch (27 December): 190 functions, 277 more by 06:00**, `src/game/hk3_*.cpp`,
+  - **Havok, first batch (27 December): 190 functions, 277 more by 06:00, 106 more by 08:00**, `src/game/hk3_*.cpp`,
     `-O3 -fno-strict-aliasing -fno-exceptions`: constructor, "finish" and
     destructor pairs from `copies.py` up to 512 bytes. Method: a shared prelude
     (hkReferencedObject, hkArray, hkBool, thread memory; `hk1.py`), one template
@@ -1235,6 +1235,49 @@ Add a finished session's notes at the top of "Sessions".
         00f026c8 00e67470 00c87d00 00c87c1c 2, 00cf31c0 00eef7f4 00cc3a74
         00cc5600 4, 00fcb048 00dd0ba0 00dd1c38 00dd1d48 5, 00f59718 00f5bb38
         00edeea8 6, 00fc66b0 00e655ec 12, 00e36e28 14, 00c87920 18.
+    - **Third round, functions of 300-500 bytes (27 December, 06:00-08:00 UTC):
+      106 more**, 10 of them reflection initialisers (`tools/hkrefl.py` now
+      reads the member table through a non-const `extern u32` and allows
+      classes with several second bases) and 4 the hand-written initialisers
+      `hkt_sing_00c8ab28.cpp` and `hkt_sing_00c916b8.cpp`.
+      - *Collector classes must be root classes* (no base): that alone solved
+        eight flip-cast wrappers (00daebcc 00db0eec 00db1080 00db2e50 00db3224
+        00db35c0 00db7c68 00dbbc74); the derived collector sets `m_4` again
+        (00dbedf8 00dbf6ec 00dbf530 00dbff64). *Agent factories* need one
+        class between the agent and hkReferencedObject (00dc5a20 00dc58a8
+        00da56d8 00dccae8).
+      - *Chunk allocator* (00cb8010 00cb9b60 00fce540): one row per size
+        class, a pop that returns a reference. With `return *r` the raw and
+        the `clrldi` copy both stay live (`new`: 00e52434 00d164bc, close).
+      - *A virtual call through a second base* loads the vtable from
+        `lwz r10,16(r11)` with `addi r3,r3,16`: write the shape as `struct Ms
+        : Base, Container` and call `m_32->cs()` (00ddc510).
+      - *Array loops in destructors* read the size through a member function
+        (`sz()`), inner `for (j < 3)` loops are unrolled (00e5f2ec 00effe38
+        00d7a508 00e897e8 00dd7400); reverse loops are `m[n - 1 - i]`
+        (00dd3ea8 00dd3be8 00dd3d48 00dff558).
+      - *A second copy of `this` or of an array* (`mr r30,r3` twice) comes
+        from a local reference (`Ca& q = m_28;`) placed just before its first
+        use, or from a padded aligned pointer member (00f9a300 00e6d4b8).
+      - *Statistics functions* share one template: `sa(c, "Name", array)`
+        with `if (capacity >= 0)` (00ef60ec 00df2e98 00edeffc).
+      - A two-result function that returns an enum or hkBool avoids the
+        null-pointer branch guess; `__builtin_expect` only shows which way a
+        branch must go, a different return type usually gives it for free
+        (00ca6630 00f3c0d8 00e0bed8: `push` that stores before the size).
+      - Ray caster family: order of the input struct's assignments (00d7ea70
+        00fdcea0 00fdd00c 00fdd164), a local caster with a two-level virtual
+        destructor (00e06a60 00e072c4).
+      - Index writers 00d76408/00d75fb8: `p[i] = (u16)(b + i)` against
+        `*p++` in the second loop; packed values are `(x & 0xc0ffffff) / 16`
+        through a union (00ddc510).
+      - Close (instructions): 00e644c0 1, 00ef6988 2,
+        00d36e70 00d36fe8 3, 00e520d8 00c947a8 00e54268 00fcd760 00f963d8
+        00e89660 00fd5730 00fd5ac4 4, 00d164bc 00ced9a8 00cedb60 6, 00f586f8
+        7, 00d15508 8, 00d16af8 00e52434 9, 00d78c20 15, 00de4f68 00ca9c70
+        17, 00fdeae8 00e71f80 21, 00e07700 25, 00df6570 30, 00e51ef4 31,
+        00e29a98 33. Far: 00e716a0 117, 00df1760 113 (a tail call to itself),
+        00d77ec8 148.
     - Rate: 190 functions in 1 h 45 min of Havok against 10-12 in 75 minutes at
       the end of FIOS.
     - FIOS stopped at: 00ae1b24 6, 00ab8688 8, 00acc974 10, 00ae37a0 8, 00ad0b98

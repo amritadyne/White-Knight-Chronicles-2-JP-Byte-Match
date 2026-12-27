@@ -3,7 +3,7 @@ import sys,re,struct,os; sys.path.insert(0,'tools'); sys.path.insert(0,os.enviro
 import bat
 from classgen import *
 from unitof import unit
-L='/home/user/land/'
+L=os.environ.get('WKC2_ROOT','.')+'/'
 o=Original(); fs=load_functions(); T=toc_bases(o)
 N={}
 for f in ('symbols_hk.txt','symbols_cls.txt','symbols_gen.txt','symbols.txt'):
