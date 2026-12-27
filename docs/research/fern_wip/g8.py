@@ -1,21 +1,28 @@
-exec(open(__import__('os').environ['S']+'/fam.py').read())
-TAB='extern "C" int fn_0003f3ec(char*, char*);\n'
-RC=L('Rec','12 int a','16 int b','20 int c','24 int d','28 int g','32 int h','36 int e','40 int f','64 int k','68 int s','72 int l',size=80)
-ZE=' '.join(f'r->{x} = 0;' for x in ('k','a','b','c','d','e','f','g','h'))
-E_='extern M_* M;\n'
-go1(0x44ca60,RC+M2+E_+CUR,V1,W2('r->l = IV(a);'))
-go1(0x44c9b4,RC+M2+E_+CUR,V1,W2(ZE+' r->a = IV(a);'))
-go1(0x44eb78,TAB+RC+M2+E_+CUR,V1,W2('char* s = fn_00041bd0(a); r->s = fn_0003f3ec(s, s);'))
-go1(0x44cb0c,L('Rec','0 int a','4 u8 b',size=80)+M2+E_+CUR,V1,W2('r->a = IV(a); r->b = 0;'))
-go1(0x44c8fc,L('Rec','44 u8 a','45 u8 b','46 u8 c',size=80)+M2+E_+CUR,V1,W2('r->a = IV(a++); r->b = IV(a++); r->c = IV(a);'))
-for a,s,k,ty in ((0x45f554,'0045e6f8','== 13','int'),(0x460b58,'0045e7bc','== 4','u8')):
-  go1(a,f'struct Sub {{ {ty} v; }};\nstatic inline void put(Sub* s, {{{{int||{ty}}}}} v) {{ if (s) s->v = v; }}\n'+L('Rec','80 Sub s')+L('M_','0 int state'),V1,(f'Rec* r = stub_{s}(M); if (!r) return 0; {{{{int||{ty}}}}} v = IV(a); '+'{{Sub* s = &r->s; if (M->state K && s) s->v = v;||if (M->state K) put(&r->s, v);||Sub* s = &r->s; if (M->state K) { if (s) s->v = v; }||Sub* s = &r->s; if (M->state K) put(s, v);}} return 1;').replace('K',k),st(s,'M_* m','Rec*'))
-go1(0x46fa2c,L('Obj','24 u32 flags','28 int a','32 int b','36 int c')+L('M_','0 Obj* o'),V1,'if (!stub_0046f168()) return 0; {{||M_* m = M; }}M->o->flags |= 0x8000000; M->o->a = IV(a++); M->o->b = IV(a++); M->o->c = IV(a{{||++}}); return 1;'.replace('M->','m->').replace('{{||M_* m = M; }}','M_* m = M; '),st('0046f168','','u8'))
-go1(0x448a0c,'struct P { int a, b, c; };\n'+L('Rec','4 int x','8 P v[9]').replace('v[9]','v[9]')+L('M_','64 int cur','68 Rec* recs'),V1,'if (!M->recs) return 0; Rec* r = {{&M->recs[M->cur]||M->recs + M->cur}}; {{Value* v = a; P* p = r->v; for (int i = 0; i < 2; i++) { p->c = IV(v++); p++; } r->x = IV(&a[2]);||P* p = r->v; Value* v = a; for (int i = 0; i < 2; i++, p++, v++) p->c = IV(v); r->x = IV(&a[2]);||P* p = r->v; for (int i = 0; i < 2; i++) { p->c = IV(&a[i]); p++; } r->x = IV(&a[2]);||P* p = r->v; for (int i = 0; i < 2; i++) (p++)->c = IV(a + i); r->x = IV(a + 2);}} return 1;')
-go1(0x4e0ad8,L('Rec','0 int a','4 char* b')+L('Obj','88 Rec* list','92 int n','96 int cur')+L('M_','0 int z')+'struct G_ { char p[12]; Obj* o; };\nextern G_ GG;\n',V1,'{{if (!GG.o->list && GG.o->cur < GG.o->n) return 0; Rec* r = &GG.o->list[GG.o->cur++]; r->a = IV(a++); r->b = fn_00041bd0(a); return 1;||if (GG.o->list || GG.o->cur >= GG.o->n) { Rec* r = &GG.o->list[GG.o->cur++]; r->a = IV(a++); r->b = fn_00041bd0(a); return 1; } return 0;||if (GG.o->list || GG.o->cur >= GG.o->n) { Rec* r = &GG.o->list[GG.o->cur]; GG.o->cur++; r->a = IV(a); r->b = fn_00041bd0(a + 1); return 1; } return 0;}}')
-go1(0x44861c,P8+L('Rec','8 P w[12]','104 P v[1]',size=116)+L('M_','64 int cur','68 Rec* recs','88 int k'),V1,'if (!M->recs) return 0; Rec* r = {{&M->recs[M->cur]||M->recs + M->cur}}; {{r->v[M->k].a = IV(a++); r->v[M->k].b = IV(a);||r->v[M->k].a = IV(a); r->v[M->k].b = IV(a + 1);}} M->k++; return 1;')
-go1(0x1c8660,'struct M_;\nextern "C" void fn_001d5d80(M_*, char*, char*, u8);\n',V2,'if (n < 2) return 1; char* s = fn_00041bd0(a++); char* t = fn_00041bd0(a++); {{u32 v = 0; if (n > 2) { v = IV(a); if (v > 255) v = 255; }||u32 v = 0; if (n != 2) { v = IV(a); if (v > 255) v = 255; }||u32 v = 0; if (n > 2) { v = IV(a); v = v > 255 ? 255 : v; }||u8 v = 0; if (n > 2) { u32 w = IV(a); if (w > 255) w = 255; v = w; }||u8 v = 0; if (n > 2) { u32 w = IV(a); v = w > 255 ? 255 : w; }}} fn_001d5d80(M, s, t, v); return 0;')
-go1(0x428fac,U+L('Rec','4 {{int||Any}} a','8 {{int||Any}} b',size=24)+L('M_','2388 Rec* recs','2394 u16 cur'),V2,'{{if (n < 1 || n > 2) return 0;||if ((u32)(n - 1) > 1) return 0;}} {{Rec* r = &M->recs[M->cur]; *(int*)&r->a = IV(a++); if (n > 1) *(int*)&r->b = IV(a);||*(int*)&M->recs[M->cur].a = IV(a++); if (n > 1) *(int*)&M->recs[M->cur].b = IV(a);||*(int*)&M->recs[M->cur].a = IV(a++); if (n > 1) { Rec* r = &M->recs[M->cur]; *(int*)&r->b = IV(a); return 1; } }} return 1;')
-for a,ty in ((0x428100,'struct Rec { char p[16]; u32 z : 20; u32 bits : 12; };\n'+L('M_','2916 Rec* recs','2922 u16 cur')),(0x42871c,'struct Rec { u16 z, y : 12, bits : 4; int q, w; };\n'+L('M_','2892 Rec* recs','2898 u16 cur'))):
-  go1(a,ty,V2,'{{Rec* r; Value* v = a; int i; r = &M->recs[M->cur]; for (i = 0; i < n; i++) if (IV(v++)) r->bits |= 1 << i;||Rec* r = &M->recs[M->cur]; for (int i = 0; i < n; i++) if (IV(&a[i])) r->bits |= 1 << i;||int i; Rec* r = M->recs + M->cur; for (i = 0; i < n; i++) { if (IV(a + i)) r->bits |= 1 << i; }||Rec* r = &M->recs[M->cur]; for (int i = 0; i < n; i++) { int v = IV(a++); if (v) r->bits |= 1 << i; }||Rec* r = &M->recs[M->cur]; for (int i = 0; i < n; i++) { if (IV(&a[i]) != 0) r->bits = r->bits | (1 << i); }}} return 1;')
-go1(0x446d34,L('Rec','4 u32 flags',size=8)+L('M_','0 {{int||void*}} ok','20 int cur','24 Rec* recs'),V1,'if (!M->ok) return 0; {{Rec* r = &M->recs[M->cur];||Value* p = a; Rec* r = &M->recs[M->cur];}} {{for (int i = 0; i < 19; i++) { int v = IV(PP); if (v) r->flags |= 1 << v; }||int i = 0; do { int v = IV(PP); if (v) r->flags |= 1 << v; } while (++i != 19);||for (int i = 0; i != 19; i++) { int v = IV(PP); if (v != 0) r->flags |= 1 << v; }}} return 1;'.replace('PP','a++')) 
+from gt import *
+G='/home/user/land/src/game/'
+t=open(G+'hkpGroupCollisionFilter_shapes.cpp').read(); i=t.index('extern "C" hkBool stub_00f2c3d0'); H=t[:i]
+i0=H.index('struct hkpGroupCollisionFilter {'); B=H[H.index('inline hkBool hkpGroupCollisionFilter::'):]
+HD=H[:i0]
+C='''struct hkpGroupCollisionFilter { int z[12]; hkBool noGroupCollisionEnabled; u32 groups[32];
+hkBool isCollisionEnabled(u32 a, u32 b) const __asm__("fn_00f2bc48");
+hkBool e1(const hkpCollidable& a, const hkpCollidable& b) const __asm__("fn_00f2c3d0");
+hkBool e2(const hkpWorldRayCastInput& a, const hkpCollidable& b) const __asm__("fn_00f2c76c");
+hkBool e3(const hkpShapeRayCastInput& a, const void* s, const hkpShapeContainer& c, u32 key) const __asm__("fn_00f2cb08");
+hkBool e4(const void* in, const hkpCdBody& a, const hkpCdBody& b, const hkpShapeContainer& ca, const hkpShapeContainer& cb, u32 ka, u32 kb) const __asm__("fn_00f2cefc");
+hkBool e5(const void* in, const hkpCdBody& a, const hkpCdBody& b, const hkpShapeContainer& c, u32 key) const __asm__("fn_00f2d330"); };
+'''
+F1='hkBool hkpGroupCollisionFilter::e1(const hkpCollidable& a, const hkpCollidable& b) const { return isCollisionEnabled(a.filterInfo, b.filterInfo); }\n'
+F2='hkBool hkpGroupCollisionFilter::e2(const hkpWorldRayCastInput& a, const hkpCollidable& b) const { return isCollisionEnabled(a.filterInfo, b.filterInfo); }\n'
+F3='hkBool hkpGroupCollisionFilter::e3(const hkpShapeRayCastInput& a, const void* s, const hkpShapeContainer& c, u32 key) const { %s }\n'
+F4='hkBool hkpGroupCollisionFilter::e4(const void* in, const hkpCdBody& a, const hkpCdBody& b, const hkpShapeContainer& ca, const hkpShapeContainer& cb, u32 ka, u32 kb) const { %s }\n'
+F5='hkBool hkpGroupCollisionFilter::e5(const void* in, const hkpCdBody& a, const hkpCdBody& b, const hkpShapeContainer& c, u32 key) const { %s }\n'
+v3=['u32 i = c.getCollisionFilterInfo(key); return isCollisionEnabled(a.filterInfo, i);','return isCollisionEnabled(a.filterInfo, c.getCollisionFilterInfo(key));']
+v4=['u32 i = ca.getCollisionFilterInfo(ka); u32 j = cb.getCollisionFilterInfo(kb); return isCollisionEnabled(i, j);','return isCollisionEnabled(ca.getCollisionFilterInfo(ka), cb.getCollisionFilterInfo(kb));']
+v5=['u32 i = c.getCollisionFilterInfo(key); const hkpCdBody* r = &a; while (r->parent) r = r->parent; return isCollisionEnabled(reinterpret_cast<const hkpCollidable*>(r)->filterInfo, i);','const hkpCdBody* r = &a; while (r->parent) r = r->parent; return isCollisionEnabled(reinterpret_cast<const hkpCollidable*>(r)->filterInfo, c.getCollisionFilterInfo(key));']
+srcs=[]
+for b in [B.replace('inline ','',1),B.replace('inline ','',1).replace('(f & b) != 0','f & b ? true : false')]:
+    for x in v3:
+        for y in v4:
+            for z in v5: srcs.append(HD+C+b+F1+F2+F3%x+F4%y+F5%z)
+if __name__=='__main__':
+    for a in ['00f2bc48','00f2c3d0','00f2c76c','00f2cb08','00f2cefc','00f2d330']: V(a,srcs,show=500,save=False)

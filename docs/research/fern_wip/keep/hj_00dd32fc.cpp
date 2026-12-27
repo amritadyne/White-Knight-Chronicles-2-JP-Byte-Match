@@ -1,33 +1,8 @@
-#include <altivec.h>
-typedef vector float V4;
-struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
-struct hkFinishLoadedObjectFlag { int m_finishing; };
-struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
-extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
-#define TM hkThreadMemory__s_threadMemoryInstance
-struct hkBaseObject {  virtual ~hkBaseObject() {} virtual void __first_virtual(); };
-struct hkReferencedObject : hkBaseObject {
-    u16 m_memSizeAndFlags; u16 m_referenceCount;
-    hkReferencedObject() { m_referenceCount = 1; } 
-    hkReferencedObject(hkFinishLoadedObjectFlag) {}
-    virtual ~hkReferencedObject() {}
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    void* operator new(__SIZE_TYPE__ n) { hkReferencedObject* b = static_cast<hkReferencedObject*>(TM->allocateChunk(n, 27)); b->m_memSizeAndFlags = (u16)n; return b; }
-    void* operator new(__SIZE_TYPE__, void* p) { return p; }
-    void operator delete(void* p) { hkReferencedObject* b = static_cast<hkReferencedObject*>(p); TM->deallocateChunk(p, b->m_memSizeAndFlags, 27); }
-    void addReference() const __asm__("fn_00c91ca4"); void removeReference() const __asm__("fn_00c922e8");
-};
-extern "C" void fn_00c86620(void* a, int n);
-template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlags;
-  hkArray() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
-  hkArray(hkFinishLoadedObjectFlag) {}
-  ~hkArray() { if ((m_capacityAndFlags & 0x80000000) == 0) TM->deallocateChunk(m_data, (m_capacityAndFlags & 0x3fffffff) * sizeof(T), 24); }
-  T& operator[](int i) { return m_data[i]; } const T& operator[](int i) const { return m_data[i]; }
-  int getSize() const { return m_size; } T* begin() { return m_data; }
-  void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
-  void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
-};
-struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-extern const V4 g_01219aa0; struct Cp { hkV p, n; void fl(const Cp& o, const hkV& m) { const hkV& on = o.n; p.q = vec_madd(m.q, vec_splat(on.q, 3), o.p.q); n.q = vec_xor(on.q, g_01219aa0); } }; struct Ev { Cp c; void* a; void* b; Ev() {} Ev(void* x, void* y) : a(x), b(y) {} }; struct Cl { virtual ~Cl() {} virtual void c(const Ev& e); float m_4; }; struct FC : Cl { hkV m_16; Cl* m_32; void a(const Ev& e); };
-void FC::a(const Ev& e) { Ev t(e.b, e.a); t.c.fl(e.c, m_16); m_32->c(t); m_4 = m_32->m_4; }
-// as ._ZN2FC1aERK2Ev 00dd32fc
+typedef unsigned int u32; typedef vector float V4;
+struct hkV { V4 q; };
+extern const V4 g_01219a90;
+struct Cp { hkV v[2]; hkV& n() { return v[1]; } const hkV& n() const { return v[1]; } hkV& p() { return v[0]; } const hkV& p() const { return v[0]; } };
+struct Ev { Cp c; void* a; void* b; Ev() {} Ev(void* x, void* y) : a(x), b(y) {} }; struct Cl { virtual ~Cl() {} virtual void c(const Ev& e); float m_4; };
+struct FT : Cl { u32 y[2]; hkV off; Cl* m_32; void a(const Ev& e); };
+void FT::a(const Ev& e) { Ev t(e.b, e.a); t.c.p().q = vec_madd(off.q, vec_splat(e.c.n().q, 3), e.c.p().q); t.c.n().q = vec_xor(e.c.n().q, g_01219a90); m_32->c(t); m_4 = m_32->m_4; }
+// as ._ZN2FT1aERK2Ev 00dd32fc

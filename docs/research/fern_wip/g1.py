@@ -1,26 +1,18 @@
-import s4; from s4 import *
-z=dict(F['00b1c7b4'])['0']; F.clear()
-import r1
-SS=r1.SS; AA=r1.AA
-s0=[x for x in SS if x in z]; a0=[x for x in AA if x in z]
-print(len(s0),len(a0)); print(z[z.index('struct Bf'):][:900]); print(z[-1500:])
-F.clear()
-def main(): pass
-s0=max(s0,key=len) if s0 else None; a0=max(a0,key=len) if a0 else None
-if s0 and a0:
-  for i,s in enumerate(SS):
-    for j,a in enumerate(AA): F.setdefault('00b1c7b4',[]).append(('s%d_%d'%(i,j),z.replace(s0,s).replace(a0,a)))
-import itertools
-A=F['00b1c7b4']; zz=z
-def add(k,t): A.append((k,t))
-add('i',z.replace('virtual void v16(void*, int)','virtual int v16(void*, int)'))
-add('j',z.replace('virtual void en()','virtual int en()'))
-add('k',z.replace('virtual void lv()','virtual int lv()'))
-add('l',z.replace('virtual int kd()','virtual u32 kd()'))
-add('m',z.replace('r->v16(&v, 4); o->f16 = v;','u32 v; r->v16(&v, 4); o->f16 = v;').replace('r->v16(&v, 4); o->f20 = v;','u32 v; r->v16(&v, 4); o->f20 = v;').replace('u32 v; for','for'))
-add('n',z.replace('goto dn; } } } dn: ;','} } }'))
-add('o',z.replace('fn_00b1c454(t, r, o);','fn_00b1c454(t, r, (char*)o);'))
-add('p',z.replace('void fn_00b239f8(void*);','int fn_00b239f8(void*);'))
-add('q',z.replace('{  o->b.asg(r->st());','{ const char* s = r->st(); o->b.asg(s);'))
-add('r',z.replace('o->b.asg(r->st())','((Bf*)&o->b.n)->asg(r->st())'))
-add('s',z.replace('o->b.asg(r->st())','((Bf*)((char*)o + 8))->asg(r->st())'))
+import os,re,subprocess,shutil
+S=os.environ['S']; FL=os.environ['FL'].split()
+def tr(a,t):
+    f='build/try/g_%s.cpp'%a; open(f,'w').write(t+'\n// as .fn_%s %s\n'%(a,a)); r=subprocess.run(['python3','tools/try.py',f]+FL,capture_output=True,text=True); o=(r.stdout+r.stderr).strip()
+    print(o[-300:]); os.remove(f)
+    if '100.00% MATCH' in o: open(S+'/gm/hk3_%s.cpp'%a,'w').write(t if t.endswith('\n') else t+'\n')
+if __name__=='__main__':
+    G='/home/user/land/src/game/'
+    c=open(G+'hkpBvTreeAgent_closest.cpp').read(); p=open(G+'hkpBvTreeAgent_penetrations.cpp').read()
+    tr('00da60b8',c.replace('fn_00dab4c8(void* t, ','fn_00da60b8('))
+    tr('00da5d08',p.replace('fn_00dabff8(void* t, ','fn_00da5d08('))
+    x=open(G+'hkpCharacterProxy_phantomRemoved.cpp').read()
+    for ea in ['== p) m.removeAt','== p) m.removeAt']:
+        y=x.replace('fn_00ef6640(','fn_00ef67e8(').replace('int z[29]','int z[26]').replace('type == 2','type == 1').replace('+ 12)','+ 8)').replace('hkArray<hkpRootCdPoint> manifold; hkArray<void*> bodies; int y[3];','hkArray<hkpRootCdPoint> manifold; hkArray<void*> bodies;')
+    print(y[-700:])
+    tr('00ef67e8',y)
+    k=open(G+'hkpConstraintConstructionKit.cpp').read(); i=k.index('extern "C" {\nint fn_00e719d8')
+    tr('00e71f80',k[:i]+'extern "C" {\nint fn_00e71f80(Kit* t, const hkVector4& v, int k) { t->s->commands.pushBack(5); t->s->commands.pushBack(k); int i = t->s->data.getSize(); t->s->data.pushBack(v); t->ang[k] = 1; return i; }\n}\n')

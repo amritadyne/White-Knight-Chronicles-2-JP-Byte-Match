@@ -1,0 +1,6 @@
+from alt2 import R
+A='const hkV& on = o.n; p.q = vec_madd(d.q, vec_splat(on.q, 3), o.p.q); n.q = vec_xor(on.q, g_01219a90);'
+R('00dd32fc',[(A,['p.q = vec_madd(d.q, vec_splat(o.n.q, 3), o.p.q); n.q = vec_xor(o.n.q, g_01219a90);','const V4 w = vec_splat(o.n.q, 3); p.q = vec_madd(d.q, w, o.p.q); n.q = vec_xor(o.n.q, g_01219a90);','const V4 w = vec_splat(o.n.q, 3); const V4 dd = d.q; p.q = vec_madd(dd, w, o.p.q); n.q = vec_xor(o.n.q, g_01219a90);']),
+('t.c.fl2(e.c, off);',['const Cp& o = e.c; t.c.fl2(o, off);','t.c.p.q = vec_madd(off.q, vec_splat(e.c.n.q, 3), e.c.p.q); t.c.n.q = vec_xor(e.c.n.q, g_01219a90);','{ const Cp& o = e.c; t.c.p.q = vec_madd(off.q, vec_splat(o.n.q, 3), o.p.q); t.c.n.q = vec_xor(o.n.q, g_01219a90); }']),
+('hkV off;',['Cp off_;'])] if 0 else [(A,['p.q = vec_madd(d.q, vec_splat(o.n.q, 3), o.p.q); n.q = vec_xor(o.n.q, g_01219a90);','const V4 w = vec_splat(o.n.q, 3); p.q = vec_madd(d.q, w, o.p.q); n.q = vec_xor(o.n.q, g_01219a90);']),
+('t.c.fl2(e.c, off);',['const Cp& o = e.c; t.c.fl2(o, off);','t.c.p.q = vec_madd(off.q, vec_splat(e.c.n.q, 3), e.c.p.q); t.c.n.q = vec_xor(e.c.n.q, g_01219a90);','{ const Cp& o = e.c; t.c.p.q = vec_madd(off.q, vec_splat(o.n.q, 3), o.p.q); t.c.n.q = vec_xor(o.n.q, g_01219a90); }'])])

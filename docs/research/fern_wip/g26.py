@@ -1,13 +1,10 @@
-exec(open(__import__('os').environ['S']+'/fam.py').read())
-SZ['float']=4
-TAB='extern "C" int fn_0003f3ec(char*, char*);\n'
-go1(0x7e9580,'struct Rec { u8 a, b, c; };\nstruct Set { Rec* recs; int z[2]; };\n'+'struct G_ { u16 k; char p[66]; Set sets[7]; u16 cur; Rec* list() { return {{sets[cur].recs||(sets + cur)->recs}}; } Rec& at(int i) { return sets[cur].recs[i]; } };\nextern G_ GG;\nstruct M_ { int z; };\n',V1,'{{GG.list()[GG.k].a = IV(a++); GG.list()[GG.k].b = IV(a++); GG.list()[GG.k].c = IV(a);||GG.at(GG.k).a = IV(a++); GG.at(GG.k).b = IV(a++); GG.at(GG.k).c = IV(a);||(GG.sets + GG.cur)->recs[GG.k].a = IV(a++); (GG.sets + GG.cur)->recs[GG.k].b = IV(a++); (GG.sets + GG.cur)->recs[GG.k].c = IV(a);||(&GG)->sets[GG.cur].recs[GG.k].a = IV(a++); (&GG)->sets[GG.cur].recs[GG.k].b = IV(a++); (&GG)->sets[GG.cur].recs[GG.k].c = IV(a);}} GG.k++; return 0;')
-for a,o1 in ((0x4856f4,384),(0x485a34,344)):
-  go1(a,TAB.replace('int fn','{{void*||float*}} fn').replace('{{void*||float*}}','void*')+'struct Rec { int a; void* b; {{bool||u8}} c; };\n'+L('M_',f'{o1} void* ok',f'{o1+4} Rec* recs',f'{o1+8} u32 n',f'{o1+12} u32 cur'),V1,'if (!M->ok) return 0; if (!M->recs) return 0; if (!M->n) return 0; if (M->cur >= M->n) return 0; int x = IV(a++); char* s = fn_00041bd0(a); Rec* r = &M->recs[M->cur]; r->a = x; {{r->b = fn_0003f3ec(s, s); r->c = 0;||void* id = fn_0003f3ec(s, s); r->c = 0; r->b = id;}} M->cur++; return 1;')
-G='if (!M->ok) return 0; if (!M->l.v) return 0; if (!M->l.n) return 0; '
-GG_='if (M->ok && M->l.v && M->l.n) { '
-T='int x = IV(a++); int y = IV(a++); int z = IV(a); '
-R_='Rec* r = &M->l.v[M->l.cur]; '; ST='r->x = x; r->y = y; r->z = z; M->l.cur++; '
-go1(0x49912c,'struct Rec { int x, y, z; };\nstruct Li { Rec* v; int n; int cur; bool ok() { return v && n; } };\nstruct M_ { {{void*||int}} ok; char p[52]; Li l; };\n',V1,'{{'+'||'.join([G+R_+T+ST+'return 1;','int ret = 0; '+GG_+R_+T+ST+'ret = 1; } return ret;',GG_+R_+T+ST+'return 1; } return 0;','Value* v = a; '+G+R_+T.replace('(a','(v')+ST+'return 1;','if (!M->ok) return 0; if (!M->l.ok()) return 0; '+R_+T+ST+'return 1;',G+'Rec& r_ = M->l.v[M->l.cur]; Rec* r = &r_; '+T+ST+'return 1;','M_* m = M; '+(G+R_+T+ST).replace('M->','m->')+'return 1;','Li* l = &M->l; if (!M->ok) return 0; if (!l->v) return 0; if (!l->n) return 0; Rec* r = &l->v[l->cur]; '+T+ST+'return 1;'])+'}}')
-RD='extern "C" float fn_00041b94(Value*);\nstatic inline {{Value*||Value*}} get3(float* d, Value* {{||&}}v) { {{Value* p = v; for (int i = 0; i < 3; i++) d[i] = fn_00041b94(p++); v += 3; return v;||for (int i = 0; i < 3; i++) d[i] = fn_00041b94(&v[i]); v += 3; return v;}} }\n'
-go1(0x52361c,RD+L('Q','400 {{u8||bool}} on','6644 float a[4]','6660 float b[4]','6676 float c[4]')+'struct T_ { Q* q; };\nstruct M_ { int z; };\n','Value* a, int n, T_* t','Q* q = t->q; {{a = get3(q->a, a); a = get3(q->b, a); a = get3(q->c, a);||for (int j = 0; j < 3; j++) { for (int i = 0; i < 3; i++) (&q->a)[j][i] = fn_00041b94(&a[i]); a += 3; }}} q->on = IV(a) {{!= 0||? 1 : 0}}; return 0;')
+from gt import *
+t=open(S+'/gm/best_00dcd51c.txt').read()
+A='in.d->make(n, b, in, t->mgr)'; assert A in t
+F='extern "C" void fn_00dcd51c'
+G2='static inline hkpCollisionAgent* gn(const hkpCdBody& a, const hkpCdBody& b, const LInput& in, Mgr* m) { return in.d->make(a, b, in, m); }\n'
+O=[t.replace(F,G2+F).replace(A,'gn(n, b, in, t->mgr)')]
+O+=[t.replace('if (!t->child) t->child = '+A,'if (!t->child) { %s }'%x) for x in ['Mgr* m = t->mgr; t->child = in.d->make(n, b, in, m);','hkpCollisionDispatcher* d = in.d; t->child = d->make(n, b, in, t->mgr);','hkpCollisionDispatcher* d = in.d; Mgr* m = t->mgr; t->child = d->make(n, b, in, m);','Mgr* m = t->mgr; hkpCollisionDispatcher* d = in.d; t->child = d->make(n, b, in, m);']]
+O+=[t.replace('int ta = a.shape->type; int tb = b.shape->type; int k;',x) for x in ['int tb = b.shape->type; int ta = a.shape->type; int k;','int k; const int ta = a.shape->type; const int tb = b.shape->type;']]
+O+=[t.replace('if (in.pred) k = predTypes[ta][tb]; else k = types[ta][tb];',x) for x in ['if (in.pred == 0) k = types[ta][tb]; else k = predTypes[ta][tb];','k = in.pred ? predTypes[ta][tb] : types[ta][tb];']]
+V('00dcd51c',O,show=1200)
