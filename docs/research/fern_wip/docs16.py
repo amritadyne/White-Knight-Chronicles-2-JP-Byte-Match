@@ -26,10 +26,19 @@ H='''    - **Seventh round, sound and network middleware of 200-440 bytes by han
         g_0135441c_): `struct { union { struct { int a, b; }; u64 v; }; }`,
         returned through an explicit out-pointer, passed by value, copied by
         fields (00a5c8a8 00a58548).
-      - A 64-bit id passed by value in a struct of two ints is stored in the
-        parameter home slot and read back; `*(u64*)&i` at the call passes it
-        on (`std` of the argument, `ld` at the call). Not solved: 00a3e0ac
-        00a332d8, where the register copy is dropped.
+      - **A 64-bit id passed by value** (struct of two ints) kept in its home
+        slot (`std` on entry, `ld` at a later call, no register copy): the two
+        reads go through different alias forms, `*(const u64*)&p` in one
+        inline and the same with a `may_alias` u64 in the other
+        (00a3da6c 00a3d7b4 00a3d614). Not solved: 00a3e0ac 00a332d8.
+      - **Error blocks laid out in another order** (serialisers
+        0xa410f8-0xa4189c): the cursor member is a **pointer** compared with
+        a `u32` limit (`s->end <= (u32)s->cur`), which sets the prediction of
+        `if (!s->cur)`. A pointer-typed member or argument also explains
+        `bne+` and a then-branch placed out of line (00a57f30 00a2fed8).
+      - **The same `return K` both inline and shared**: `goto bad;` with
+        `bad: return K;` at the end (00a58134 00a582d4 00a57f30).
+        `mt.py` tries member types, shared returns and swapped comparisons.
       - The order of stack declarations gives the slots (later = lower);
         `*(int may_alias*)o = 0` for the first `*out = 0`; `m.tot = l; m.tot
         += n;` for the operand order of `add` (00a4b1fc 00a4b480 00a4a7c4);
@@ -38,22 +47,23 @@ H='''    - **Seventh round, sound and network middleware of 200-440 bytes by han
         two equal `return` blocks (00a619ec).
       - `ss.py` (new) climbs over statement moves inside straight runs; it
         solved 3 of 100 near misses, so statement order is mostly right.
-      - Near (words that differ), 0xa28000-0xa60000: 00a3d320 1, 00a5e114 1,
+      - Near (words that differ), 0xa28000-0xa60000: 00a5e114 1,
         00a2ffc4 00a3103c 00a385dc 00a3ddc8 00a3dfa0 00a43938 00a58744
         00a5dabc 2, 00a33aa8 00a3e0ac 00a40e04 00a41c68 00a41d8c 00a463cc
-        00a53d40 00a540fc 00a586d4 00a5bacc 4, 00a2fed8 00a3232c 00a3eed0
-        00a4163c 00a4176c 6.
+        00a53d40 00a540fc 00a586d4 00a5bacc 4, 00a3232c 6, 00a57f30-style
+        candidates: 00a3d21c 12.
 ''' % N
 s=s[:j]+H+s[j:]; open(p,'w').write(s)
 
 D=R+'tools/research/fast/'
-for f in ('rt2.py','rt3.py','rt4.py','ss.py'): shutil.copy(S+'/'+f,D)
+for f in ('rt2.py','rt3.py','rt4.py','ss.py','mt.py'): shutil.copy(S+'/'+f,D)
 p=D+'README.md'; t=open(p).read().rstrip('\n')
 t+="""
 
 `rt2.py FILES` toggles the declared return types of the callees, `rt3.py` the
 way a global is declared (`extern` or defined with a value), `rt4.py` the
-parameter types too, `ss.py` moves statements inside straight runs. All take
+parameter types too, `ss.py` moves statements inside straight runs, `mt.py`
+changes member types and shares equal returns. All take
 candidate files that end in `// as SYMBOL ADDRESS`, score them with `bat.py`
 and write to `$S/rtok/` (`S`: a scratch directory that also holds
 `m_land14.txt`, a list of matched addresses to skip).

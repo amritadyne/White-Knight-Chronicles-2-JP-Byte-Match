@@ -1,0 +1,8 @@
+#include "wkc2.h"
+struct Q12 { char z[12]; int m_12, m_16, m_20, m_24, m_28; }; struct Cx { char z[1024]; Q12* m_1024; int m_1028; char y[52]; int m_1084, m_1088; };
+struct Hd { u8 a, b; u16 c, d, e; int f, g; }; struct P76 { Cx* m_0; u8 m_4; int m_8; int m_12[10]; int m_52, m_56, m_60, m_64, m_68; Hd* m_72; }; struct Bu { char z[48]; } ;
+static int __attribute__((noinline)) stub_00a2f928(int) { int r; __asm__ volatile ("" : "=r"(r) : : "memory"); return r; }
+static int __attribute__((noinline)) stub_00a2e30c(Cx*, int*) { int r; __asm__ volatile ("" : "=r"(r) : : "memory"); return r; }
+static int __attribute__((noinline)) stub_00a343e4(P76*, Bu*, int) { int r; __asm__ volatile ("" : "=r"(r) : : "memory"); return r; }
+void f(Cx* c, int a, int b) { if (c->m_1028 == 256) return; Q12* q = c->m_1024; if (!q) return; Hd h; Bu u; P76 s; h.b = stub_00a2f928(c->m_1028); h.a = q->m_12; h.c = q->m_16; h.d = q->m_20; h.f = q->m_28; h.g = c->m_1088; h.e = b; __builtin_memset(&s, 0, 76); s.m_0 = c; s.m_4 = 80; s.m_12[0] = a; s.m_8 = 22; s.m_52 = c->m_1084; s.m_56 = 16; s.m_72 = &h; if (a == -1) stub_00a2e30c(c, s.m_12); stub_00a343e4(&s, &u, 0); }
+// as ._Z1fP2Cxii 00a376f0

@@ -1,7 +1,6 @@
 #include "wkc2.h"
-typedef long long s64; struct Mk { u16 a, b, c; }; struct Rs { Mk m_0, m_6; s16 r[32]; }; extern "C" { void fn_00a92520(); void fn_00a91634(); }
-static inline s64 g(const u16& a, const u16& b, const u16& c) { return (b << 16) | ((s64)c << 32) | a; } static inline void o(u16& a, u16& b, u16& c, s64 v) { s64 t = ((b << 16) | ((s64)c << 32) | a) | v; a = t; b = t >> 16; c = t >> 32; }
-#define GM(m) g((m).a, (m).b, (m).c)
-#define OM(m, v) o((m).a, (m).b, (m).c, v)
-void f(Rs* d, Rs* q) { s64 k = GM(q->m_6); if (k) { for (int i = 6; i < 38; i++) if ((k >> i) & 1) ((s16*)d)[i] = ((s16*)q)[i]; OM(d->m_6, k); } OM(d->m_0, GM(q->m_0)); }
-// as ._Z1fP2RsS0_ 00aa7214
+struct Rg { u16 a0, b0, c0, a6, b6, c6; s16 v[32]; };
+#define GM(t,k) ((((u16*)t)[k/2+1] << 16) | (((u64)((u16*)t)[k/2+2] << 32) | (((u16*)t)[k/2])))
+#define OM(t,k,m) { u16* p = (u16*)t; s64 z = ((((p[k/2+1] << 16) | ((u64)p[k/2+2] << 32)) | (p[k/2])) | (m)); p[k/2] = z; p[k/2+1] = z >> 16; p[k/2+2] = z >> 32; }
+void f(Rg* d, Rg* q) { s64 k = GM(q, 6); if (k) { for (int i = 6; i < 38; i++) if ((k >> i) & 1) ((s16*)d)[i] = ((s16*)q)[i]; OM(d, 6, k); } s64 k2 = GM(q, 0); OM(d, 0, k2); }
+// as ._Z1fP2RgS0_ 00aa7214

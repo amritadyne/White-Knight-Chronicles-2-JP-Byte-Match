@@ -1,0 +1,8 @@
+exec(open(__import__('os').environ['S']+'/u2/f1.py').read())
+LG='extern "C" { extern int g_0141b690_[]; extern void* g_0143156c_[]; void fn_00aa5d44(void*, const char*, int, const char*, ...); void fn_00aa5b28(const char*, ...); }\n'
+names='00a97178 00a906a4 00a895cc 00a88570 00aa8188 00a7d0ec 00aa05dc 00a9b6f8 00a80500 00a85f3c 00a9682c 00a7af84 00a89d84'.split()
+h=LG+'struct Gg { int m_0, m_4; int z[4]; void* m_24; int y[2]; void* m_36; void* m_40; char x[3388]; }; extern "C" { extern Gg g_01538dd0_; void fn_00aa30c4(int); void fn_00aa5524(float); void fn_00a92840(void*); void fn_00aa47f0(void*); void* fn_00bc80a0(void*, int, u32); '+' '.join('void fn_%s();'%n for n in names)+' }\n'
+h+='static inline void slp(u32 us) { register u64 r3 __asm__("3") = us; register u64 r11 __asm__("11") = 141; __asm__ volatile ("sc" : "+r"(r3), "+r"(r11) : : "r0", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r12", "lr", "ctr", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); }\n'
+b='if (!g_01538dd0_.m_0) { if (g_0141b690_[0] & 1) fn_00aa5d44(g_0143156c_[0], "d:/prj/sgx/newsgsys/source/sgx/sgxsys.c", 837, "system not initialized\\n"); return; } g_01538dd0_.m_4 = 1; if (g_0141b690_[0] & 4) fn_00aa5b28("=== SGX system terminate ... ===\\n"); fn_00aa30c4(0); fn_00aa5524(0.0f); slp(10000); '+' '.join('fn_%s();'%n for n in names)+' if (g_01538dd0_.m_40) fn_00a92840(g_01538dd0_.m_40); if (g_01538dd0_.m_36) fn_00a92840(g_01538dd0_.m_36); if (g_01538dd0_.m_24) fn_00aa47f0(g_01538dd0_.m_24); fn_00bc80a0(&g_01538dd0_, 0, sizeof(g_01538dd0_)); if (g_0141b690_[0] & 4) fn_00aa5b28("=== ... SGX system terminate ===\\n");'
+O=[(h,b)]
+A('00aa65d0','','v',O,'void',1100)
