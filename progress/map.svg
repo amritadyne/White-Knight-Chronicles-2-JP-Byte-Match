@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 26.064% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">38,147 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 26.106% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">38,169 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 17.51% matched, 17.51% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="69.84" width="3.90" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
@@ -223,10 +223,9 @@
 <rect x="85.82" y="121.97" width="3.91" height="3.95" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="85.82" y="125.70" width="3.91" height="0.22" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CLiaManager_2: 48.62% matched, 48.62% fuzzy, 10,984 bytes</title>
+<g><title>CLiaManager_2: 51.46% matched, 51.46% fuzzy, 10,984 bytes</title>
 <rect x="89.74" y="95.84" width="29.65" height="9.95" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="89.74" y="100.95" width="29.65" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="89.74" y="100.95" width="29.65" height="4.84" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="89.74" y="100.67" width="29.65" height="5.12" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CLayoutParts_2: 42.55% matched, 42.55% fuzzy, 22,224 bytes</title>
 <rect x="89.74" y="105.79" width="29.65" height="20.13" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -457,9 +456,10 @@
 <g><title>hkpClosestCdPointCollector: 0.00% matched, 0.00% fuzzy, 5,204 bytes</title>
 <rect x="33.92" y="192.72" width="13.95" height="10.02" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_0009e960: 54.60% matched, 54.60% fuzzy, 1,260 bytes</title>
+<g><title>auto_0009e960: 79.37% matched, 79.37% fuzzy, 1,260 bytes</title>
 <rect x="47.87" y="184.39" width="11.43" height="2.96" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="47.87" y="185.73" width="11.43" height="1.62" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="47.87" y="185.00" width="11.43" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="47.87" y="185.00" width="11.43" height="2.35" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>hkReferencedObject: 0.00% matched, 0.00% fuzzy, 6,552 bytes</title>
 <rect x="47.87" y="187.35" width="11.43" height="15.39" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -493,9 +493,9 @@
 <rect x="20.00" y="227.60" width="10.11" height="2.50" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="20.00" y="229.92" width="10.11" height="0.17" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>Havok_HavokDynamic: 12.86% matched, 12.86% fuzzy, 15,180 bytes</title>
+<g><title>Havok_HavokDynamic: 14.91% matched, 14.91% fuzzy, 15,180 bytes</title>
 <rect x="0.00" y="230.09" width="22.82" height="17.87" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="0.00" y="245.67" width="22.82" height="2.30" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="0.00" y="245.30" width="22.82" height="2.67" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>Havok_CFootRaycastInterface: 20.31% matched, 20.31% fuzzy, 2,344 bytes</title>
 <rect x="22.82" y="230.09" width="7.30" height="8.63" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -753,9 +753,10 @@
 <rect x="101.81" y="199.44" width="9.09" height="16.22" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="101.81" y="207.82" width="9.09" height="7.84" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_000e97e0: 37.05% matched, 37.05% fuzzy, 5,128 bytes</title>
+<g><title>auto_000e97e0: 42.59% matched, 42.59% fuzzy, 5,128 bytes</title>
 <rect x="110.90" y="199.44" width="8.49" height="16.22" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="110.90" y="209.65" width="8.49" height="6.01" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="110.90" y="208.75" width="8.49" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="110.90" y="208.75" width="8.49" height="6.91" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMovieRenderer: 30.92% matched, 30.92% fuzzy, 2,872 bytes</title>
 <rect x="89.18" y="215.66" width="15.79" height="4.89" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -853,9 +854,9 @@
 <rect x="88.97" y="242.85" width="30.42" height="1.71" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="88.97" y="244.43" width="30.42" height="0.13" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_00102ae0: 8.41% matched, 8.41% fuzzy, 65,264 bytes</title>
+<g><title>auto_00102ae0: 9.33% matched, 9.33% fuzzy, 65,264 bytes</title>
 <rect x="88.97" y="244.56" width="30.42" height="57.62" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="88.97" y="297.33" width="30.42" height="4.85" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="88.97" y="296.80" width="30.42" height="5.37" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CGameNetworkManager_CMyMQEx: 2.26% matched, 2.26% fuzzy, 43,064 bytes</title>
 <rect x="119.39" y="64.00" width="39.58" height="29.22" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -1057,17 +1058,18 @@
 <rect x="214.65" y="94.72" width="7.08" height="7.89" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="214.65" y="100.73" width="7.08" height="1.88" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_0014d934: 62.75% matched, 62.75% fuzzy, 1,192 bytes</title>
+<g><title>auto_0014d934: 86.24% matched, 86.24% fuzzy, 1,192 bytes</title>
 <rect x="214.65" y="102.61" width="7.08" height="4.52" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="214.65" y="104.30" width="7.08" height="2.84" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="214.65" y="103.23" width="7.08" height="3.90" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_0014dddc: 38.80% matched, 38.80% fuzzy, 4,516 bytes</title>
 <rect x="207.57" y="107.13" width="14.16" height="8.57" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="207.57" y="112.38" width="14.16" height="3.32" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_0014ef80: 6.97% matched, 6.97% fuzzy, 2,524 bytes</title>
+<g><title>auto_0014ef80: 18.07% matched, 18.07% fuzzy, 2,524 bytes</title>
 <rect x="207.57" y="115.70" width="7.53" height="9.00" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="207.57" y="124.07" width="7.53" height="0.63" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="207.57" y="123.08" width="7.53" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="207.57" y="123.08" width="7.53" height="1.63" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_0014f95c: 51.35% matched, 51.35% fuzzy, 2,220 bytes</title>
 <rect x="215.10" y="115.70" width="6.62" height="9.00" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -2318,9 +2320,9 @@
 <rect x="120.56" y="512.55" width="0.14" height="9.25" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="120.56" y="512.55" width="0.14" height="9.25" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CScene_Event: 46.25% matched, 46.25% fuzzy, 15,724 bytes</title>
+<g><title>CScene_Event: 48.18% matched, 48.18% fuzzy, 15,724 bytes</title>
 <rect x="97.49" y="521.80" width="23.20" height="18.20" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="97.49" y="531.58" width="23.20" height="8.42" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="97.49" y="531.23" width="23.20" height="8.77" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CScene_Base_4: 100.00% matched, 100.00% fuzzy, 12 bytes</title>
 <rect x="120.70" y="302.18" width="11.30" height="0.03" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -2354,9 +2356,10 @@
 <rect x="143.04" y="302.18" width="9.99" height="2.25" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="143.04" y="302.18" width="9.99" height="2.25" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CScene_Game: 62.91% matched, 62.91% fuzzy, 5,220 bytes</title>
+<g><title>CScene_Game: 68.74% matched, 68.74% fuzzy, 5,220 bytes</title>
 <rect x="142.90" y="304.43" width="10.14" height="13.83" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="142.90" y="309.55" width="10.14" height="8.70" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="142.90" y="308.75" width="10.14" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="142.90" y="308.75" width="10.14" height="9.51" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CScene_Game_2: 45.57% matched, 45.57% fuzzy, 21,312 bytes</title>
 <rect x="120.70" y="318.25" width="32.34" height="17.70" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -3136,10 +3139,9 @@
 <rect x="151.15" y="519.96" width="15.52" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
 <rect x="151.15" y="519.96" width="15.52" height="3.55" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_003f7c60: 36.57% matched, 36.57% fuzzy, 9,528 bytes</title>
+<g><title>auto_003f7c60: 44.29% matched, 44.29% fuzzy, 9,528 bytes</title>
 <rect x="151.15" y="523.51" width="15.52" height="16.49" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="151.15" y="533.97" width="15.52" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="151.15" y="533.97" width="15.52" height="6.03" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="151.15" y="532.70" width="15.52" height="7.30" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_003fa198: 73.69% matched, 73.69% fuzzy, 2,220 bytes</title>
 <rect x="166.67" y="513.67" width="14.20" height="4.20" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -4108,9 +4110,9 @@
 <rect x="382.72" y="91.53" width="6.55" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
 <rect x="382.72" y="91.53" width="6.55" height="1.82" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>TREASUREBOX_TRGPOINT_2: 14.64% matched, 14.64% fuzzy, 12,572 bytes</title>
+<g><title>TREASUREBOX_TRGPOINT_2: 17.37% matched, 17.37% fuzzy, 12,572 bytes</title>
 <rect x="359.20" y="93.35" width="26.92" height="12.54" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="359.20" y="104.06" width="26.92" height="1.84" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="359.20" y="103.71" width="26.92" height="2.18" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CTreasureBoxManager_CMyMQEx: 0.00% matched, 0.00% fuzzy, 364 bytes</title>
 <rect x="386.11" y="93.35" width="3.16" height="3.09" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -4601,9 +4603,9 @@
 <rect x="374.70" y="251.41" width="16.02" height="19.78" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="374.70" y="265.93" width="16.02" height="5.26" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>LOGICSTONE_TRGPOINT: 62.37% matched, 62.37% fuzzy, 4,868 bytes</title>
+<g><title>LOGICSTONE_TRGPOINT: 69.35% matched, 69.35% fuzzy, 4,868 bytes</title>
 <rect x="359.20" y="271.18" width="13.48" height="9.70" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="359.20" y="274.83" width="13.48" height="6.05" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="359.20" y="274.16" width="13.48" height="6.73" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CLogicStoneManager_CMyMQEx: 0.00% matched, 0.00% fuzzy, 1,020 bytes</title>
 <rect x="372.68" y="271.18" width="2.82" height="9.70" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -6001,9 +6003,9 @@
 <rect x="271.55" y="427.73" width="5.23" height="5.88" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="271.55" y="427.73" width="5.23" height="5.88" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_006ad8e0: 58.10% matched, 58.10% fuzzy, 1,556 bytes</title>
+<g><title>auto_006ad8e0: 82.01% matched, 82.01% fuzzy, 1,556 bytes</title>
 <rect x="276.78" y="427.73" width="7.11" height="5.88" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="276.78" y="430.19" width="7.11" height="3.41" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="276.78" y="428.78" width="7.11" height="4.82" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_006adef4: 0.00% matched, 0.00% fuzzy, 1,532 bytes</title>
 <rect x="271.55" y="433.60" width="12.34" height="3.33" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -6023,9 +6025,9 @@
 <rect x="283.89" y="433.66" width="15.91" height="12.95" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="283.89" y="445.20" width="15.91" height="1.41" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_006b3230: 33.36% matched, 33.36% fuzzy, 120,148 bytes</title>
+<g><title>auto_006b3230: 33.67% matched, 33.67% fuzzy, 120,148 bytes</title>
 <rect x="239.80" y="446.61" width="60.00" height="53.78" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="239.80" y="482.45" width="60.00" height="17.94" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="239.80" y="482.29" width="60.00" height="18.11" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CGeoNetMenu_Controller_CMyMQEx: 0.00% matched, 0.00% fuzzy, 7,708 bytes</title>
 <rect x="239.80" y="500.39" width="16.28" height="12.72" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -6848,9 +6850,10 @@
 <rect x="365.07" y="410.66" width="13.08" height="11.60" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="365.07" y="416.61" width="13.08" height="5.64" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CGraphicMenuObject_97: 29.35% matched, 29.35% fuzzy, 4,280 bytes</title>
+<g><title>CGraphicMenuObject_97: 45.14% matched, 45.14% fuzzy, 4,280 bytes</title>
 <rect x="378.14" y="410.66" width="9.91" height="11.60" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="378.14" y="418.85" width="9.91" height="3.40" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="378.14" y="417.02" width="9.91" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="378.14" y="417.02" width="9.91" height="5.24" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMenu_GeoNet_BBSTop_3: 3.05% matched, 3.05% fuzzy, 40,520 bytes</title>
 <rect x="388.06" y="360.37" width="33.97" height="32.03" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -8033,9 +8036,10 @@
 <rect x="575.13" y="125.60" width="24.48" height="10.39" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="575.13" y="134.90" width="24.48" height="1.09" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CTargetMenu_Controller_CMyMQEx: 4.90% matched, 4.90% fuzzy, 43,308 bytes</title>
+<g><title>CTargetMenu_Controller_CMyMQEx: 5.62% matched, 5.62% fuzzy, 43,308 bytes</title>
 <rect x="575.13" y="135.99" width="24.48" height="47.52" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="575.13" y="181.18" width="24.48" height="2.33" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="575.13" y="180.84" width="24.48" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="575.13" y="180.84" width="24.48" height="2.67" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_008ad048: 34.86% matched, 34.86% fuzzy, 1,572 bytes</title>
 <rect x="479.43" y="183.51" width="3.93" height="10.75" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -8295,10 +8299,9 @@
 <rect x="479.43" y="287.82" width="6.45" height="14.98" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="479.43" y="295.88" width="6.45" height="6.92" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CQuesetInfoMenu_Mission: 21.95% matched, 21.95% fuzzy, 2,824 bytes</title>
+<g><title>CQuesetInfoMenu_Mission: 32.15% matched, 32.15% fuzzy, 2,824 bytes</title>
 <rect x="485.88" y="287.82" width="8.81" height="8.61" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="485.88" y="294.54" width="8.81" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="485.88" y="294.54" width="8.81" height="1.89" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="485.88" y="293.66" width="8.81" height="2.77" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CQuesetInfoMenu_Mission_2: 65.58% matched, 65.58% fuzzy, 1,964 bytes</title>
 <rect x="485.88" y="296.43" width="8.27" height="6.37" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -8540,9 +8543,9 @@
 <rect x="564.00" y="205.78" width="4.97" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
 <rect x="564.00" y="205.78" width="4.97" height="5.39" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_008f5b1c: 57.13% matched, 57.13% fuzzy, 13,772 bytes</title>
+<g><title>auto_008f5b1c: 62.33% matched, 62.33% fuzzy, 13,772 bytes</title>
 <rect x="539.65" y="211.17" width="21.62" height="17.11" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="539.65" y="218.50" width="21.62" height="9.78" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="539.65" y="217.61" width="21.62" height="10.67" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_008f90e8: 34.34% matched, 34.34% fuzzy, 1,060 bytes</title>
 <rect x="561.27" y="211.17" width="7.70" height="3.70" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

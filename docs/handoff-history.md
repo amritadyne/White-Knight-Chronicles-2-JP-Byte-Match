@@ -16,7 +16,7 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Heron, more families, mostly pairs (2026-12-27): 124 functions**
+- **Heron, more families, mostly pairs (2026-12-27): 146 functions**
   (`src/game/pair_*.cpp`, families from `build/heron/fam3.txt`, then the
   random template search for the last registers). What decided them:
   - **An `int`-returning callee instead of `void`** changes the argument order

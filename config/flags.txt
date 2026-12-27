@@ -3626,3 +3626,13 @@ src/game/pair_006128a0.cpp -O2 -fno-reorder-blocks
 src/game/pair_0011718c.cpp -O2 -fno-strict-aliasing
 src/game/pair_0043beb0.cpp -O2 -fno-tree-dce -fno-tree-dominator-opts
 src/game/pair_0043cea8.cpp -O2 -fno-tree-dce -fno-tree-dominator-opts
+src/game/pair_008a29e0.cpp -O2 -fno-tree-sink
+src/game/pair_008d90a0.cpp -O2 -fno-tree-sink
+src/game/pair_003f7c60.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_003f9400.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_005287e4.cpp -O2 -fno-strict-aliasing
+src/game/pair_005ca1bc.cpp -O2 -fno-strict-aliasing
+src/game/pair_006adbdc.cpp -O2 -fno-tree-sink
+src/game/pair_006bb844.cpp -O2 -fno-tree-sink
+src/game/pair_008f5e54.cpp -O2 -fno-tree-sink
+src/game/pair_008f5fb8.cpp -O2 -fno-tree-sink
