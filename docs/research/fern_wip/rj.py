@@ -7,10 +7,11 @@ def rand(a,o,g,T,keys,base=None,seed=1):
         B=[]
         while len(B)<200:
             c=dict(cur)
-            for k in random.sample(keys,random.randint(2,len(keys))): c[k]=random.choice(o[k])
+            for k in random.sample(keys,random.choice((1,1,1,2,2,3,random.randint(2,len(keys)))) if best is not None or base else random.randint(2,len(keys))): c[k]=random.choice(o[k])
             B.append(c)
         r,D=bat.score(a,[g(c)+'\n// as ._Z1f 0' for c in B]); Q+=[x for x in r]; i=min(range(len(B)),key=lambda j:r[j])
         if best is None or r[i]<best: best=r[i]; print(best,{k:o[k].index(B[i][k]) for k in keys}); D0=D[i]; cur=B[i]; json.dump(cur,open(os.environ['S']+'/keep/rj_%s.json'%a,'w')); open(os.environ['S']+'/keep/rj_%s.cpp'%a,'w').write(g(cur)+'\n// as ._Z1f 0')
+        elif r[i]==best: cur=B[i]
         if best==0: F.clear(); add(a,g(B[i])); sys.argv=sys.argv[:1]; run(100); return
     import collections; print('hist',sorted(collections.Counter(Q).items())[:6],sum(x>=999 for x in Q),len(Q)); bat.show(a,D0,900)
 

@@ -1,27 +1,19 @@
-import l3; from l3 import *
-import l8,l9
-from l7 import tm
-from pure import pure
-F.clear()
-x='00b0ca50'
-Is={'b':'struct CI { Nd* p; CI(Nd* q) : p(q) {} CI() {} bool operator==(const CI& o) const { return p == o.p; } bool operator!=(const CI& o) const { return !(*this == o); } }; struct It : CI { It(Nd* q) : CI(q) {} It() {} }; It en() { return It(h); } ',
-'c':'struct It { Nd* p; It(Nd* q) : p(q) {} It(const It& o) : p(o.p) {} bool operator==(const It& o) const { return p == o.p; } bool operator!=(const It& o) const { return p != o.p; } }; It en() { return It(h); } ',
-'d':'struct CI { Nd* p; CI() : p(0) {} CI(Nd* q) : p(q) {} bool operator==(const CI& o) const { return p == o.p; } bool operator!=(const CI& o) const { return p != o.p; } }; struct It : CI { It() {} It(Nd* q) : CI(q) {} }; It en() { return It(h); } '}
-FF={'l':'It find(const Bf& k) { It w(lb(k)); return (w == en() || lt(k.p, w.p->k.p)) ? en() : w; }',
-'1':'It find(const Bf& k) { It w = lbi(k); return (w == en() || lt(k.p, w.p->k.p)) ? en() : w; } It lbi(const Bf& k) { return It(lb(k)); }',
-'2':'It find(const Bf& k) { It w = lbi(k); if (w == en() || lt(k.p, w.p->k.p)) return en(); return w; } It lbi(const Bf& k) { return It(lb(k)); }',
-'3':'It find(const Bf& k) { It w = lbi(k); if (w != en() && !lt(k.p, w.p->k.p)) return w; return en(); } It lbi(const Bf& k) { return It(lb(k)); }',
-'4':'It find(const Bf& k) { It w = lbi(k); if (w == en()) return w; if (lt(k.p, w.p->k.p)) return en(); return w; } It lbi(const Bf& k) { return It(lb(k)); }',
-'5':'It find(const Bf& k) { It w = lbi(k); if (w == en()) return en(); return lt(k.p, w.p->k.p) ? en() : w; } It lbi(const Bf& k) { return It(lb(k)); }'}
-G={'C':'It w = find(Bf(s)); if (w == en()) return 0; return w.p->v;','G':'It w = find(Bf(s)); if (w != en()) return w.p->v; return 0;','S':'It w(0); { Bf k(s); w = find(k); } if (w == en()) return 0; return w.p->v;','R':'It w = fs(s); if (w == en()) return 0; return w.p->v;'}
-for c in (0,1,5,7,9,10):
-  for i in Is:
-    for f in FF:
-      for g in G:
-        l3.FI['z']=Is[i]+FF[f]+(' It fs(const char* s) { return find(Bf(s)); }' if g=='R' else '')
-        s=mk(x,c,'z','0','C')
-        s=re.sub(r'Rx\* gt\(const char\* s\) \{.*?\} \};',lambda m:'Rx* gt(const char* s) { '+G[g]+' } };',s)
-        F.setdefault(x,[]).append(('%d%s%s%s'%(c,i,f,g),pure(tm(s,3)).replace('w.p->k.p)','w.p->k.p)')))
-flags(['-O3'])
-if __name__=='__main__':
-  for x in F: go(x,F[x],14,60)
+from hj import *
+from m1b import *
+import sys
+which=sys.argv[2:]; T=float(sys.argv[1])
+def ch(xs):  # all orders of statements
+    import itertools; return [' '.join(p) for p in itertools.permutations(xs)]
+C=dict(sm=SM,ty=['s8','u8'],cm=CM,lc=LC,lm=LM,S2=S2)
+if '1' in which:
+    go('00e65b04','._ZN2CMC1Ejj',MOT+'struct CM : hkpLimitedForceConstraintMotor { @{ut} m_20; @{ut} m_24; CM(u32 a, u32 b); virtual void step(); @{V} };\nCM::CM(u32 a, u32 b) @{il} { @{bd} }',
+     dict(C,V=['','virtual ~CM() {}'],ut=['u32'],il=['',': m_24(a)',': m_20(b)',': m_20(b), m_24(a)'],bd=ch(['m_type = 4;','@{S2}','m_20 = b;','m_24 = a;'])+ch(['m_type = 4;','@{S2}','m_20 = b;'])+ch(['m_type = 4;','@{S2}','m_24 = a;'])+ch(['m_type = 4;','@{S2}'])),T,[('._ZN2CMC2Ejj','00e65b54')])
+if '2' in which:
+    go('00e65cd0','._ZN2PMC1Ev',MOT+'struct PM : hkpLimitedForceConstraintMotor { float m_tau, m_damping, m_prop, m_const; PM(); virtual void step(); @{V} };\nPM::PM() { @{bd} }',
+     dict(C,V=['','virtual ~PM() {}'],z=['1','1.0f'],bd=ch(['m_type = 1;','@{S2}','m_tau = 0.8f;','m_damping = 1.0f;','m_prop = 2.0f;','m_const = 1.0f;'])),T,[('._ZN2PMC2Ev','00e65d30')])
+if '3' in which:
+    go('00e65eac','._ZN2SMC1Efff',MOT+'struct SM : hkpLimitedForceConstraintMotor { float m_springConstant, m_springDamping; SM(float a, float b, float c); virtual void step(); @{V} };\nSM::SM(float a, float b, float c) @{il} { @{bd} }',
+     dict(C,S2=[x.replace('1e6f','c') for x in S2],il=['',': m_springConstant(a), m_springDamping(b)'],V=['','virtual ~SM() {}'],bd=ch(['m_type = 3;','@{S2}','m_springConstant = a;','m_springDamping = b;'])+ch(['m_type = 3;','@{S2}'])),T,[('._ZN2SMC2Efff','00e65fa0')])
+if '4' in which:
+    go('00e65ef8','._ZN2SMC1Ev',MOT+'struct SM : hkpLimitedForceConstraintMotor { float m_springConstant, m_springDamping; SM(); virtual void step(); @{V} };\nSM::SM() @{il} { @{bd} }',
+     dict(C,il=['',': m_springConstant(0), m_springDamping(0)'],V=['','virtual ~SM() {}'],bd=ch(['m_type = 3;','@{S2}','m_springConstant = 0;','m_springDamping = 0;'])+ch(['m_type = 3;','@{S2}'])+ch(['m_type = 3;','@{S2}','m_springDamping = m_springConstant = 0;'])),T,[('._ZN2SMC2Ev','00e65f4c')])

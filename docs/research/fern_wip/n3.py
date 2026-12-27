@@ -1,18 +1,21 @@
-import n2; from n2 import *
-F.clear()
-HS={'s':H.replace('struct Sr { Pt p; Q2 q; int g; };','struct Sr { int a, b, c; u32 m; int e, f, g; };').replace('struct Ds { Pt p; Q2 q;','struct Ds { int a, b, c; u32 m; Q2 q;'),
-'p':H.replace('struct Sr { Pt p; Q2 q; int g; };','struct Sr { int a, b, c; u32 m; int e, f, g; };')}
-C2={'2':'Q2& q = o.q; o.p.c = s->c; q.f = s->f; o.p.b = s->b; q.e = s->e; o.p.a = s->a; ',
-'4':'Q2& q = o.q; o.p.c = s->c; o.p.b = s->b; q.f = s->f; o.p.a = s->a; q.e = s->e; ',
-'5':'Q2* q_ = &o.q; Q2& q = *q_; q.f = s->f; q.e = s->e; o.p.c = s->c; o.p.b = s->b; o.p.a = s->a; ',
-'6':'Q2& q = o.q; o.p.a = s->a; o.p.b = s->b; o.p.c = s->c; q.e = s->e; q.f = s->f; ',
-'b':'Q2& q = o.q; o.p.c = s->c; o.p.b = s->b; o.p.a = s->a; q.f = s->f; q.e = s->e; '}
-M={'0':'o.p.m = s->m; if (mx < s->m) mx = s->m; sm += s->e;','1':'u32 m = s->m; o.p.m = m; if (mx < m) mx = m; sm += q.e;','2':'o.p.m = s->m; if (mx < o.p.m) mx = o.p.m; sm += q.e;','3':'o.p.m = s->m; sm += s->e; if (mx < s->m) mx = s->m;'}
-for h in HS:
- for l in 'AFG':
-  for c in C2:
-    for m in M:
-      b=L[l]%(C2[c]+M[m])
-      if h=='s': b=b.replace('o.p.','o.')
-      F.setdefault('00af887c',[]).append((h+l+c+m,W+PLN+PF.replace(RI,R['n']).replace('T& operator[](int i) { return p[i]; }','T* dt() { return p; } T& operator[](u32 i) { return p[i]; }')+HS[h]+'void f(T* t, Dc* d) { if (d->n == 0) return; t->h = Op((Rx*)d); t->a.rs(d->n); u32 mx = 0; u32 sm = 0; %s t->tot += sm * mx; }\n// as ._Z1fP1TP2Dc 00af887c\n'%b))
-if __name__=='__main__': main()
+from hj import *
+vt=['struct V3 { V4 q; const float& operator()(int i) const { return ((const float*)&q)[i]; } };','struct V3 { V4 q; float operator()(int i) const { return ((const float*)&q)[i]; } };','struct V3 { V4 q; const float& operator()(int i) const { return reinterpret_cast<const float*>(this)[i]; } };','struct V3 { union { V4 q; float f[4]; }; float operator()(int i) const { return f[i]; } };']
+op=['struct Op { u8 type; void* ent; float v[3]; };','struct Op { u8 type; struct RB* ent; struct { float x[3]; void set(const V3& a) { x[0] = a(0); x[1] = a(1); x[2] = a(2); } } v; };','struct Op { u8 type; struct RB* ent; V3 v; };','struct OpB { u8 type; }; struct Op : OpB { struct RB* ent; float v[3]; Op() { type = 27; } };','struct Op { u8 type; struct RB* ent; float v[3]; float w; int pad[16]; };']
+sv=['o.v[0] = v(0); o.v[1] = v(1); o.v[2] = v(2);','for (int i = 0; i < 3; i++) o.v[i] = v(i);','(struct F3&)o.v = (const struct F3&)v;','const float* p = &v(0); o.v[0] = p[0]; o.v[1] = p[1]; o.v[2] = p[2];','o.v.set(v);','__builtin_memcpy(o.v, &v, 12);']
+wt=['W* w;','W* w; W* getWorld() const { return w; }']
+L=[]
+for a in vt:
+  for b in op:
+    for c in sv:
+      for body in ('if (w && w->crit) { Op o; o.type = 27; o.ent = this; %s w->queue(o); } else { act(); mo()->v16(v); }','if (w && w->crit) { Op o; o.type = 27; o.ent = this; %s w->queue(o); return; } act(); m.v16(v);'):
+        for sf in (0,1):
+          L.append(HK+a+'\nstruct F3 { float a, b, c; };'+b+'''
+struct W { u32 z[36]; int crit; void queue(const Op& o) __asm__("fn_00e05dc8"); };
+struct Mo : hkReferencedObject { '''+' '.join('virtual void v%d(const V3&);'%i for i in range(17))+''' };
+struct WO : hkReferencedObject { W* w; };
+struct RB : '''+('WO { ' if sf else 'hkReferencedObject { W* w; ')+'''u32 z[53]; Mo m; void act() __asm__("fn_00df2d68"); Mo* mo() { return &m; } void g(const V3& v); };
+void RB::g(const V3& v) { '''+body%c+' }\n// as ._ZN2RB1gERK2V3 0')
+r,D=bat.score('00df6978',L,fl=FL); import collections; print(sorted(collections.Counter(r).items()))
+sn=set()
+for i in sorted(range(len(r)),key=lambda i:r[i]):
+    if r[i] not in sn and len(sn)<3 and r[i]<900: sn.add(r[i]); print(r[i],L[i][-420:]); bat.show('00df6978',D[i],700)

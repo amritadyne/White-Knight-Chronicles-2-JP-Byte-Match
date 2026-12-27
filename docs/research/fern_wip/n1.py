@@ -1,21 +1,26 @@
-import m8; from m8 import *
-F.clear()
-L={'A':'const Sr* s = d->s; Pn<Ds>& a = t->a; for (u32 i = 0; i < d->n; i++, s++) { Ds& o = a[i]; %s }',
-'B':'const Sr* s = d->s; Ds* z = t->a.dt(); for (u32 i = 0; i < d->n; i++, s++) { Ds& o = z[i]; %s }',
-'C':'const Sr* s = gs(d); Ds* z = t->a.dt(); for (u32 i = 0; i < d->n; i++, s++) { Ds& o = z[i]; %s }',
-'D':'const Sr* s = gs(d); Ds* z = t->a.dt(); for (u32 i = 0; i < d->n; i++, s++, z++) { Ds& o = *z; %s }',
-'E':'Ds* z = t->a.dt(); const Sr* s = gs(d); for (u32 i = 0; i < d->n; i++) { Ds& o = z[i]; %s s++; }'}
-C2={'0':'o.p = s->p; st(&o.q, &s->q); ','1':'sp(&o.p, &s->p); st(&o.q, &s->q); ','2':'Q2& q = o.q; o.p.c = s->p.c; q.f = s->q.f; o.p.b = s->p.b; q.e = s->q.e; o.p.a = s->p.a; o.p.m = s->p.m; ',
-'3':'Q2& q = o.q; o.p.a = s->p.a; o.p.b = s->p.b; o.p.c = s->p.c; q.e = s->q.e; q.f = s->q.f; o.p.m = s->p.m; ','4':'o.p.c = s->p.c; o.p.b = s->p.b; o.p.a = s->p.a; o.p.m = s->p.m; st(&o.q, &s->q); '}
-X='''static inline void st(Q2* a, const Q2* b) { a->f = b->f; a->e = b->e; }
-static inline void sp(Pt* a, const Pt* b) { a->c = b->c; a->b = b->b; a->a = b->a; a->m = b->m; }
-'''
-R={'n':'void rs(u32 m) { if (m == n) return; if (p) fn_00b2e380(p, n * sizeof(T)); n = 0; p = 0; if (m) { p = (T*)fn_00b2e4dc(m * sizeof(T), 16); n = m; } }',
-'c':'void rs(u32 m) { if (m == n) return; if (p) fn_00b2e380(p, n * sizeof(T)); p = 0; n = 0; if (m) { p = (T*)fn_00b2e4dc(m * sizeof(T), 16); n = m; } }'}
-for l in L:
-  for c in C2:
-    for m in '01':
-     for r in R:
-      b=L[l]%(C2[c]+M[m])
-      F.setdefault('00af887c',[]).append((l+c+m+r,W+PF.replace(RI,R[r]).replace('T& operator[](int i) { return p[i]; }','T* dt() { return p; } T& operator[](u32 i) { return p[i]; }')+H+X+'static inline const Sr* gs(const Dc* d) { return d->s; }\nvoid f(T* t, Dc* d) { if (d->n == 0) return; t->h = Op((Rx*)d); t->a.rs(d->n); u32 mx = 0; u32 sm = 0; %s t->tot += sm * mx; }\n// as ._Z1fP1TP2Dc 00af887c\n'%b))
-if __name__=='__main__': main()
+from hj import *
+from hk1 import *
+T=float(sys.argv[1]); W=sys.argv[2:]
+if 'a' in W:
+    for a,vi,ty,m in (('00df6978',18,27,''),('00df6b2c',20,29,''),('00df7554',15,25,'')):
+        r=go(a,'._ZN2RB1gERK2V3',"""struct V3 { float x, y, z, w; float operator()(int i) const { return (&x)[i]; } };
+struct V3f { float a, b, c; }; struct P3 { float x, y, z; @{pc} };
+struct Op { u8 type; @{oc} };
+struct W { u32 z[36]; int crit; void queue(const Op& o) __asm__("fn_00e05dc8"); bool lk() const { return crit != 0; } };
+struct Mo : hkReferencedObject { """+' '.join('virtual void v%d(const V3&);'%i for i in range(vi-1))+""" };
+struct RB; @{EX}
+struct RB : hkReferencedObject { W* w; u32 z[53]; Mo m; void act() __asm__("fn_00df2d68"); Mo* mo() { return &m; } @{gw} void g(const V3& v); };
+static inline void e1(RB* t, const V3& v) { t->act(); t->mo()->v@{vn}(v); }
+static inline void q1(RB* t, const V3& v) { @{A1} }
+struct Lz { W* w; }; static inline bool lk(RB* t) { return t->w && t->w->crit; }
+void RB::g(const V3& v) { @{B} }""",
+        dict(vn=[str(vi-2)],A1=['OpX o; o.type = @{t}; o.ent = t; @{SV} t->w->queue(o);','OpX o; @{SV} o.type = @{t}; o.ent = t; t->w->queue(o);'],gw=['W* gw() const { return w; }','W*& gw() { return w; }','W* gw() { return w; }'],pc=['','P3(const V3& a) { x = a.x; y = a.y; z = a.z; }','P3(const V3& a) : x(a.x), y(a.y), z(a.z) {}','P3(const V3& a) { x = a(0); y = a(1); z = a(2); }','P3(const V3& a) { float* q = &x; for (int i = 0; i < 3; i++) q[i] = a(i); }'],
+         EX=['struct OpX : Op { void* ent; float v[3]; };','struct OpX : Op { void* ent; float v[3]; float w; OpX() {} };','struct OpX : Op { void* ent; P3 v; OpX() {} };','union OpX { struct { u8 type; void* ent; float v[3]; }; };','struct OpX : Op { void* ent; P3 v; OpX(void* e, const V3& a) : ent(e), v(a) { type = @{t}; } };','struct OpX : Op { void* ent; P3 v; OpX(void* e, const V3& a) : Op(@{t}), ent(e), v(a) {} };','struct OpX : Op { RB* ent; float v[3]; OpX(RB* e, const V3& a) : Op(@{t}) { ent = e; v[0] = a.x; v[1] = a.y; v[2] = a.z; } };','struct OpX : Op { RB* ent; P3 v; OpX(RB* e, const V3& a) : v(a) { type = @{t}; ent = e; } };'],oc=['','Op() {}','Op(u8 t) : type(t) {}','u32 pad_; '][:3],C=['lk(this)','w && w->crit','w != 0 && w->crit != 0','w && w->lk()','gw() && gw()->lk()','gw() && gw()->crit'],
+         SV=['o.v[0] = v.x; o.v[1] = v.y; o.v[2] = v.z;','o.v[0] = v(0); o.v[1] = v(1); o.v[2] = v(2);','for (int i = 0; i < 3; i++) o.v[i] = v(i);','(V3f&)o.v = (const V3f&)v;','const float* p = &v.x; float* q = &o.v[0]; q[0] = p[0]; q[1] = p[1]; q[2] = p[2];'],A=['q1(this, v);','q1(this, v);','OpX o; o.type = @{t}; o.ent = this; @{SV} w->queue(o);','OpX o; o.type = @{t}; o.ent = this; @{SV} gw()->queue(o);','OpX o; @{SV} o.type = @{t}; o.ent = this; w->queue(o);','OpX o(this, v); w->queue(o);','OpX o(this, v); gw()->queue(o);','w->queue(OpX(this, v));','gw()->queue(OpX(this, v));','W* q = w; q->queue(OpX(this, v));'],E=['e1(this, v);','e1(this, v);','act(); mo()->v%d(v);'%(vi-2),'act(); m.v%d(v);'%(vi-2),'act(); Mo* q = mo(); q->v%d(v);'%(vi-2)],t=[str(ty)],B=['OpX o; if (@{C}) { o.type = @{t}; o.ent = this; @{SV} w->queue(o); return; } @{E}','if (!(@{C})) { @{E} } else { @{A} }','if (@{C}) { @{A} return; } @{E}','if (@{C}) { @{A} } else { @{E} }','if (unlikely(@{C})) { @{A} return; } @{E}']),T)
+        if r: break
+if 'b' in W:
+    go('00dfa088','._ZN2CIC1Ev','''struct hkVector4 { V4 q; @{ze} @{z2} float& operator()(int i) { return ((float*)&q)[i]; } @{as} };
+extern const V4 kId; struct M3 { hkVector4 c0, c1, c2; float& operator()(int r, int c) { return (&c0)[c](r); } hkVector4& col(int i) { return (&c0)[i]; } void setId() { @{ID} } };
+struct CI { u32 a0; void* a4; void* a8; s8 a12; u16 a14; hkVector4 pos, rot, lv, av; M3 in; hkVector4 com; float mass, ld, ad, a156, fr, re, mlv, mav, pen; @{bt} a180, a181; s8 a182, a183; @{bz} a184, a185, a186; CI(); };
+CI::CI() { @{P} }''',dict(bt=['s8','u8','hkBool'],bz=['hkBool','s8','u8','bool'],ze=['void zero() { const V4 z = {0,0,0,0}; q = z; }','void zero() { q = (V4){0,0,0,0}; }'],z2=['','void zero2() { V4 z = {0,0,0,0}; q = z; }'],as_=[''],**{'as':['']},ID=['c0.zero(); c1.zero(); c2.zero(); c0(0) = 1.0f; c1(1) = 1.0f; c2(2) = 1.0f;','hkVector4& a = col(0); hkVector4& b = col(1); hkVector4& c = col(2); a.zero(); b.zero(); c.zero(); a(0) = 1.0f; b(1) = 1.0f; c(2) = 1.0f;','c0.zero(); c0(0) = 1.0f; c1.zero(); c1(1) = 1.0f; c2.zero(); c2(2) = 1.0f;','col(0).zero(); col(1).zero(); col(2).zero(); (*this)(0, 0) = 1.0f; (*this)(1, 1) = 1.0f; (*this)(2, 2) = 1.0f;','col(0).zero(); col(1).zero(); col(2).zero(); c0(0) = 1.0f; c1(1) = 1.0f; c2(2) = 1.0f;','hkVector4* a = &c0; a[0].zero(); a[1].zero(); a[2].zero(); a[0](0) = 1.0f; a[1](1) = 1.0f; a[2](2) = 1.0f;','for (int i = 0; i < 3; i++) col(i).zero(); for (int i = 0; i < 3; i++) (*this)(i, i) = 1.0f;','c0.zero(); c1.zero(); c2.zero(); (*this)(0, 0) = 1.0f; (*this)(1, 1) = 1.0f; (*this)(2, 2) = 1.0f;'],
+     P=Perm(['pos.zero();','rot.q = kId;','lv.zero();','av.zero();','in.setId();','a12 = 1;','mass = 1.0f;','com.zero();','ld = 0;','ad = 0.05f;','a156 = 1.0f;','fr = 0.5f;','re = 0.4f;','mlv = 200.0f;','mav = 200.0f;','pen = -1.0f;','a180 = 1;','a181 = 1;','a14 = 0xffff;','a182 = 2;','a183 = -1;','a0 = 0;','a4 = 0;','a8 = 0;','a184 = false;','a185 = false;','a186 = false;'])),T,[('._ZN2CIC2Ev','00dfa174')])
