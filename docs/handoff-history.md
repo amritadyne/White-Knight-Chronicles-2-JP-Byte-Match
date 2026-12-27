@@ -16,6 +16,12 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Warden, ten large functions with a better score (2026-12-27)**: `tools/research/regsolve/` (README there: recipe,
+  survey, idioms; method after boktai3-decomp). 8 of 10 functions of 1-2.5 KB exact: 003ec034, 008ebb34, 0091ac68,
+  0006a62c, 0086cda8, 006d6a08, 00486a30, 0054a34c. Open: 007b0888 (2 registers of 781), 00199384 (stack slots of four
+  temporaries; tried: all case orders, helpers, named locals, `-fno-*` flags, 14,000 random edits).
+  - Dead end: forcing registers. In 140 raw drafts of 1-4 KB it made none exact; the shape is what is wrong.
+
 - **Heron, flag sweeps over the open templates and more look-alikes (2026-12-27): since 38,801**
   - **Sweep every near miss over every `-fno-*` flag** (`tools/research/flagall.py`, one or two flags at a time, over all
     open templates at distance < 0.15): 1 in 6 gets closer and 1 in 25 becomes exact with no new thinking (0003fc70 ×3
