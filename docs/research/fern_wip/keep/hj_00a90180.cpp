@@ -1,4 +1,4 @@
 #include "wkc2.h"
-typedef long long s64; typedef unsigned long long u64; struct Tt { char z0[48]; s64 m_48[2122]; int m_17024; char z17028[2068]; int m_19096; char z19100[1124]; u32 m_20224; union { int m_20228; struct { unsigned short q, m_20230; } h; }; };
-void f(Tt* s) { s->m_48[s->m_17024 * 16 + 82] = s->h.m_20230 | 0x30000; s->m_20224 += (s->m_20228 + 3) & ~3; int i = s->m_17024; if (i > 0 && s->m_48[i * 16 + 64] >= 0) { s->m_19096 += 3; } else { s->m_19096 += 2; } s->m_17024 = i + 1; }
-// as ._Z1fP2Tt 00a90180
+typedef long long s64; union Wa { s64 d[10]; u64 u[10]; }; struct Jb { char h[48]; Wa w; }; struct Jq { Jb jobs[133]; int m_17024; int y; s64 cmd[258]; int m_19096, m_19100; char x[1120]; int m_20224, m_20228; };
+void f(Jq* q) { q->jobs[q->m_17024 + 5].w.d[2] = (u16)q->m_20228 | 0x30000; q->m_20224 += (q->m_20228 + 3) & ~3; if (q->m_17024 > 0 && (int)q->jobs[q->m_17024 + 4].w.d[0] >= 0) q->m_19096 += 3; else q->m_19096 += 2; q->m_17024++; }
+// as ._Z1fP2Jq 00a90180

@@ -1,0 +1,8 @@
+#include "wkc2.h"
+typedef long long s64;
+static inline s64 sy1(u32 k, u64 a) { register u64 r3 __asm__("3") = a; register u64 r11 __asm__("11") = k; __asm__ volatile ("sc" : "+r"(r3), "+r"(r11) : : "r0", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); return r3; }
+static inline s64 sy2(u32 k, u64 a, u64 b) { register u64 r3 __asm__("3") = a; register u64 r4 __asm__("4") = b; register u64 r11 __asm__("11") = k; __asm__ volatile ("sc" : "+r"(r3), "+r"(r4), "+r"(r11) : : "r0", "r5", "r6", "r7", "r8", "r9", "r10", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); return r3; }
+static inline s64 sy4(u32 k, u64 a, u64 b, u64 c, u64 d) { register u64 r3 __asm__("3") = a; register u64 r4 __asm__("4") = b; register u64 r5 __asm__("5") = c; register u64 r6 __asm__("6") = d; register u64 r11 __asm__("11") = k; __asm__ volatile ("sc" : "+r"(r3), "+r"(r4), "+r"(r5), "+r"(r6), "+r"(r11) : : "r0", "r7", "r8", "r9", "r10", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); return r3; }
+struct Sn { char z[16]; u8 m_16, m_17; s16 m_18; int m_20, m_24; char y[512]; int m_540; s64 m_544; }; extern "C" { Sn* fn_00a9c84c(int, const char*); double fn_00a95be4(int, int, s64, int, int); }
+double f(int id) { Sn* s = fn_00a9c84c(id, "GetPlayTotalTime"); if (!s) return 0.0; switch (s->m_16) { case 0: return fn_00a95be4(s->m_18, s->m_20, s->m_544 - s->m_540, 0, s->m_17); case 3: return (double)(s->m_544 - s->m_540) / (double)s->m_24; case 1: case 2: case 4: return (double)(s->m_544 - s->m_540) / 48000.0; } return 0.0; }
+// as ._Z1fi 00a9f534

@@ -24,7 +24,7 @@ struct Ob { char z[140]; u32 (*m_140)(void*, void*); char y[28]; u32 (*m_172)(vo
 Ob* fn_00a4957c(void*);
 struct E8 { u32 z[2]; u32 v; }; struct Wv { char z[40]; E8* m_40; E8* m_44; int m_48; };
 ST2(Wv*, stub_00a93b0c, int, const char*)
-static inline u32 bsw(u32 v) { return (v << 24) | ((v << 8) & 0xff0000) | (v >> 24) | ((v >> 8) & 0xff00); }
+static inline int bsw(int x) { return ((x >> 24) & 0xff) | ((x >> 8) & 0xff00) | ((x << 8) & 0xff0000) | (x << 24); }
 int fn_00a93f0c(int id, int i) { Wv* w = stub_00a93b0c(id, "GetWaveMarkerCount"); int r = 0; if (w && w->m_40 && i >= 0 && i <= w->m_48 - 1) { r = bsw(((E8*)((u32)w->m_40 + i * 8))->v); } return r; }
 struct Vs { u32 z[4]; u32 m_16; u32 y[5]; u32 n, m_44; };
 void* fn_00bc80a0(void*, int, u32);

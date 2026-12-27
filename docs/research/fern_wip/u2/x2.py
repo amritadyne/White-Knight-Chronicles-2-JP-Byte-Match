@@ -1,0 +1,5 @@
+t=open(__import__('os').environ['S']+'/u2/x1.py').read(); exec(t[:t.index("O=[]\nfor u in")])
+H1=H
+for bs in ('static inline int bs(int r) { return (r << 24) | ((r << 8) & 0xff0000) | ((u32)r >> 24) | ((r >> 8) & 0xff00); }\n','static inline int bs(int r) { return (r << 24) | ((r << 8) & 0xff0000) | ((r >> 8) & 0xff00) | ((r >> 24) & 0xff); }\n','static inline int bs(u32 r) { return (r << 24) | ((r << 8) & 0xff0000) | ((r >> 8) & 0xff00) | (r >> 24); }\n','static inline int bs(int r) { return ((r >> 24) & 0xff) | ((r >> 8) & 0xff00) | ((r << 8) & 0xff0000) | (r << 24); }\n','static inline int bs(u32 r) { return (r << 24) | ((r << 8) & 0xff0000) | (r >> 24) | ((r >> 8) & 0xff00); }\n','static inline int bs(int r) { return ((r & 0xff) << 24) | ((r & 0xff00) << 8) | ((r >> 8) & 0xff00) | ((r >> 24) & 0xff); }\n'):
+ H=H1+bs
+ E('00a95be4','int a, int b, s64 n, int x, int y','iixii',['Fm* m = stub_00a95398(a, b, 0); if (!m) return -1.0f; int r = m->m_12; if (x) n = stub_00a959b4(m, n, y); return (double)n / bs(r);','Fm* m = stub_00a95398(a, b, 0); if (!m) return -1.0f; int r = m->m_12; if (x) n = stub_00a959b4(m, n, y); r = bs(r); return (double)n / r;'],'double')
