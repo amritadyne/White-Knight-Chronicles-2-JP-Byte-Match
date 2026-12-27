@@ -85,7 +85,7 @@ Grep the history for an address before you start on it.
   `tools/vmath.py`; the lifter then uses it everywhere. Next: node matrices
   in larger functions (0018fb7c, 004d105c), a transform's inverse (00b65280).
 - **Small functions by hand** pay well: `tpl.py` templates (45% at the first try), then `tools/research/tplflags.py`. **What stops within 0.1 goes to `tools/research/tplrand.py`** (random mutations; solves about 4 of 10). Now by families: `tools/research/families.py` (alike shapes; `-c`: a shared callee), `vslot.py` (users of one class) and `resemble.py`. Idioms and open families: grep the history for "the smallest functions by hand". Single ones: 165 bytes and up.
-- **Functions of 1-4 KB: `tools/research/regsolve/README.md`** (8 of 10 exact in the trial): score, recipe, idioms.
+- **Functions of 1-4 KB: `tools/research/regsolve/README.md`** (score, recipe, idioms). Repetitive ones first, written by script from the listing: 9 of 11 exact in 25 minutes (history: "long, regular ones").
 - **Large functions, written instead of lifted** (`src/game/script_*.cpp`: the
   script commands, `int f(script_value* v, int n)`, 0x4ef468-0x508658, and
   `cache_*.cpp`): 160 unmatched functions inline the same sorted-cache
