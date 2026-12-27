@@ -3585,3 +3585,4 @@ src/game/pair_001660f4.cpp -O2 -fno-schedule-insns
 src/game/pair_00441650.cpp -O2 -fno-tree-ter
 src/game/pair_00607230.cpp -O2 -fno-tree-ter
 src/game/pair_00798168.cpp -O2 -fno-schedule-insns
+src/game/pair_00517c30.cpp -O2 -fno-regmove
