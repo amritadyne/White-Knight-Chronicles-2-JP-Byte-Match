@@ -26,21 +26,15 @@ claim and no approval to wait for.
 
 ## Larger tasks
 
-3. **Havok copy pairs**, `0xc80000-0x1000000`: about 150 pairs of neighbouring
-   functions with the same code. Solve one and its copy usually follows. Take
-   those up to 512 bytes first. List: `python tools/research/copies.py` (size
-   and the two addresses). Read [research/middleware.md](research/middleware.md)
-   first: it has the flags, the recipes and the rules for outside references.
-4. **Unfinished Havok drafts** in [research/hk_leads/](research/hk_leads/): the
-   first lines of each file name its addresses, and most have copies.
-5. **Havok reflection files**: 24 of 93 are left (`python tools/hkrefl.py --dry -v`).
-   Leads: HANDOFF.md, "Reflection files".
-6. **`dlmalloc` 2.8.3**, `0xb9c4f0-0xba1074`. Its source is in the public
+3. **`dlmalloc` 2.8.3**, `0xb9c4f0-0xba1074`. Its source is in the public
    domain, so the job is finding Sony's build settings: asserts on, lwmutex
    locks and extra checking functions.
 
+Havok (`0xc80000-0x1000000`) is not on this list: the project's own agents work
+on it. Talk to us first if you want part of it.
+
 ## Hard, talk to us first
 
-7. **Functions over 1 KB.** Most of the code that is left is here, and there is
+4. **Functions over 1 KB**, outside Havok (`0xc80000-0x1000000`). Most of the code that is left is here, and there is
    no reliable method yet. A new method would be worth more than any number of
    single matches. Agree on a budget before you spend one.

@@ -48,7 +48,7 @@ By size, the unmatched game functions are 620 of up to 64 bytes, 1,471 of
 3. **Havok and library classes as real C++** (`tools/research/README_hk.md`):
    constructors, destructors and finish functions depend on the number of
    inheritance levels. One wrong level shows up as swapped registers.
-   Paused here, offered to others in [docs/help-wanted.md](docs/help-wanted.md). Strategy: [docs/research/middleware.md](docs/research/middleware.md).
+   Open again (job in `config/jobs.txt`). Strategy: [docs/research/middleware.md](docs/research/middleware.md).
 4. **Open-source libraries: compile the real source.** Squirrel 2.2.3
    (`src/game/squirrel/`, `include/squirrel/README.md`) matched all but one of
    its functions. `tools/research/libmap.py` finds a library's functions by calls.
