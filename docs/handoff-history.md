@@ -183,6 +183,45 @@ Add a finished session's notes at the top of "Sessions".
     004673ac/004682e4 (a tail call where the original has `bl`); 0057ca60,
     005b4b50, 005bd00c (one template: a list in a pool); 001bc92c/001bfad4;
     00099830/00099ac8/0009b1fc; 0018c5f4/0018c65c.
+  **Third part (37,402 to 37,565): table sorts, look-alikes, Havok-allocator
+  landing pads.**
+  - **Table sorts** (a cocktail sort over a global table, 46 of about 50):
+    `int lo = 0; int hi = g->n - 1; do { sw = false; { R* p = &g->list[lo]; R* q
+    = p + 1; for (i = lo + 1; i <= hi; i++) { if (p->key >= q->key) { swap; sw =
+    true; } p = q; q++; } } if (!sw) break; hi--; .. lo++; } while (sw);`. The
+    operand order of the compares moves with an unused inline `record_at`, the
+    temporary's scope, a copy-constructor temporary (`R2 t(p)`), a record tail
+    of a class with an empty constructor, `first`/`last` copies, declaration
+    order: random draws from these natural forms solved most within 400 to
+    2,500 tries (`src/game/pair_0046*.cpp`). Open: 0037ab98, 0037ae64, 00436a40
+    0.01, 0049c890, 00471b04, 00473ce8, 004953b4 0.02-0.06 (one compare),
+    0049c64c, 0048ee2c, 00474130, 004720ac; 0001ebdc, 0003e2a4 not written.
+  - **Classes in Havok's thread memory** (about 32 users of fn_00bc3b50 and
+    fn_00bc3c50): `extern __thread tlsr t;`, `operator new(n)` storing `n` in the
+    `u16` at 4, `operator delete` reading it back, one macro for the class tag
+    (`pair_000986dc.cpp`, `pair_000ba618.cpp`, `pair_000aa7e4.cpp`). Flags that are
+    `bool`, not `u8`, let the scheduler move the vtable store. No `local-exec`
+    model: it matches through the plain `extern __thread`.
+  - **Objects of the pool g_0150c410**: a root class with `u32 f4, f8, f12` and an
+    `operator delete` calling the pool's second virtual (`pair_0093b63c.cpp`,
+    `pair_00935664.cpp`, `pair_00937fc8.cpp`); refcounted handles `{ u32* p; u32 off; }`.
+  - Open there: constructors 000aee7c, 000affa0, 000afba0, 000afda0 (0.20),
+    000ac450, 000ac638 (0.30: the zeros use two registers); 009364dc 0.02, 009361a0
+    alike; 00098de8 0.14, 001e60fc 0.11, 0017d2d4 0.36, 000baedc 0.20 (its twin
+    000ba618 matches). Not written: 002ce708, 002ce998, 000af4c8, 000af834,
+    000ada44, 000aa4f8.
+  - `(int a, int b)` set-up functions tested against 65535 are static
+    initialisers written `if (!(a != 1)) {..} else { if (a == 0) {..} }`
+    (00268a30, 00109640, 00244468).
+  - A result kept in a one-member struct and returned through a cast gives
+    the shared `li r3,0; clrldi` exit (0045c1b4, 0045d548, 0045d4cc). As a
+    permuter form: 42,369 variants on 1,600 functions, 0 matches, dropped.
+  - A handle passed by value: `clrldi rN,r3,32` on entry (00166090, 001660f4).
+    `return (void*)s->d` with a `u32 d` saves an extension (0031960c).
+  - Closest look-alikes left: 004a6938 0.01 (`add`), 004408e8 0.02, 00446c08
+    0.03, 005f2500 0.04, 008590ec 0.05, 00612d3c 0.05, 004480c4 0.06, 004416f8
+    0.07, 00410c2c, 004450f4 0.10, 00458ae0/00458b38 0.13, 001444e4 0.24,
+    001774d4/0017754c/001776a8 0.3.
 
 - **Heron, ports of matched functions to their look-alikes (2026-12-27): 270
   functions** (`src/game/pair_*.cpp`, `sib_*.cpp`). `tools/research/resemble.py`
