@@ -22,3 +22,9 @@ compilation unit, each in its own namespace.
 - `pad.py ADDR=FILE...`: adds unused declarations before the function. Two
   operands in the wrong order can depend on their number alone.
 - `bat.py`: the scorer itself (`score`, `sweep_`, `show`).
+- `twin.py -t SECS ADDR=FILE...`: reads a pointer through two types (a base
+  and a derived struct), split over its uses at random. For a target that
+  copies one pointer into two registers.
+- `desc.py`: `desc(addr, {name: [forms]}, gen, secs)`, coordinate descent over
+  named alternatives in a template. `climb.py`: the same for the order of
+  statements in several bodies at once.

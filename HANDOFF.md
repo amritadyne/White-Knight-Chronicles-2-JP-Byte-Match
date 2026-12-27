@@ -93,7 +93,7 @@ Grep the history for an address before you start on it.
 - **Only an operand order differs** (`add`, `cmplw`): it follows the number of
   declarations before the function. Sweep `header_decls<N>`, N 1-479
   (`script_0050655c.cpp`). Or an inline accessor (`record_params`).
-- `ptr_hoists` has not run below 0xbd0000 (56 near-misses have the shape). Factory functions, 8 at 96-99%: `docs/research/nearmiss_0102eda0.cpp`.
+- `ptr_hoists` has not run below 0xbd0000 (56 near-misses). **500 bytes and up, unclear why it differs:** `tools/research/doctor/logic.py` names the block at fault.
 
 **Havok and libraries**
 - Unmatched constructor and destructor pairs: `tools/research/pairs.py`

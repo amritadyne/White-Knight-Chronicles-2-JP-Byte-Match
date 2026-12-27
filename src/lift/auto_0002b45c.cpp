@@ -14,10 +14,6 @@ void* fn_0002b45c(int a0) {
     return (void*)((char*)g_0002b45c_0 + (int)((u32)(a0) * 160));
 }
 
-void fn_0002b48c(int a0, int a1) {
-    stub_0002b478((int)(a0), (int)(a1));
-}
-
 void fn_0002b490(int a0, int a1) {
     stub_0002b478((int)(a0), (int)(a1));
 }

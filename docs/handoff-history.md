@@ -49,6 +49,27 @@ Add a finished session's notes at the top of "Sessions".
     register for a local's address), 001ffec4 (the `return 0` block comes
     first), 0046865c 86%, 0056f254, 002f3638 (`li r5,0` hoisted), 0044ba84,
     0019875c 72%, 001513c0 92%.
+- **2026-12-26, Warden: the difference doctor on 20 hard functions.** 20
+  unmatched functions of 512 to 2,048 bytes drawn at random before any tool
+  was written (outside 0xc80000-0x1058000): **4 matched, 3 more improved.**
+  Tools: `tools/research/doctor/` (README there).
+  - 003e008c (1,428 bytes): the strings as real literals (the lifter names each
+    reload of one string anew, so GCC ranks the registers differently), then
+    `T* p = a0->f_4; for (int i = n - 1; i >= 0; i--) p->a[i] = 0;`.
+  - 006bfa38 (988): a table copied to a local `int a[170]` out of a global
+    defined in the file, a local `int b[4] = {...}`, and
+    `for (int* p = a; *p != -1; p++)` over each.
+  - 001719c0 (548): an argument the lifter dropped (`fn_002e4124(*g)`), and a
+    flag set through a 1-bit bitfield instead of `|= 0x800`.
+  - 0034c7ec (516): the switch cases in ascending order.
+  - Open: 001d24a8 (851 -> 707, all blocks the same; `mr r3` comes before the
+    `li` arguments: not a method, temporary or prototype), 0077eff0 (555 -> 297,
+    the prologue's schedule), 008e494c (875: a counter tested as a byte but
+    added as an int), 008c8610 (389 -> 372, an extra copy of a float global's
+    address).
+  - Not worth it: literals and defined globals applied to all the rest blindly
+    improved 1 of 17. The phrasebook (`phrase.py`) finds 40% or more known
+    code in only 6 to 11% of the unmatched functions.
 - **Heron, functions with allocator handles (2026-12-26): 84 functions, `src/game/pool_*.cpp`.**
   `fn_0002b48c(tag)` is the *constructor* `K::K(int)` of a 12-byte handle
   (`struct K { u32 a, b, c; K(int); K() {} };`), not a function that returns a
@@ -718,6 +739,36 @@ Add a finished session's notes at the top of "Sessions".
     - Taking a list: `static inline N* xp(N** p) { N* o = *p; *p = 0; return o; }` gives the
       `lwzu rX,216(r9)` ... `stw r29,0(r9)` pair (00acaa14).
     - A 64-byte event cleared with four `stvx`: `Ev e = {0};` with an aligned(16) struct.
+  - **FIOS, seventh batch (4: 00ae2938 00ac999c 00ac85a8 00aca6b4).** What
+    paid is **type twins**: a pointer read through two types keeps two
+    registers, because GCC 4.1 doesn't propagate a copy across a
+    pointer-to-pointer cast that changes the type. `mr r30,r3; mr r31,r3` (or
+    an argument register copied and still used) means a base class and its
+    derived class, or a `void*`/`u8*` parameter copied to a `char*` local:
+    00ac85a8 is `f(const u8* s, void* d)` with `char* p = (char*)d`, compares
+    `d == (void*)p` and a `const u8* n = (const u8*)q + 2; … q = (const char*)n`
+    (the copy then stays where it is written: 89 → 0). 00aca6b4 (27 → 0) reads
+    the state through the base class and the rest through the derived one.
+    `tools/research/fast/twin.py` tries such splits on a near miss.
+    00ac999c: the lock is an object with a destructor and both arms leave
+    through it. 00ae2938: a `switch` on the seek origin with
+    `if (unlikely(p < 0) || !unlikely(h->sz >= p))`.
+  - **FIOS, eighth batch** (00ad5620 00acc2d0 00ad27d4 00ad824c, and 00b58788
+    00b76a1c by `twin.py` alone). The functions that fill in an op read both
+    the op and the file handle through two types (`Op_tw`, `Fh_tw`); written
+    that way from the start, 00ad27d4 matched at the first run and 00ad824c
+    went from 151 to 4. Its last step was a field type: the first word of the
+    20-byte "V" block is a pointer, not a `u32`, so its load may pass an int
+    store (alias classes order the scheduler). Small list objects (00ad5620):
+    `Op* can[1] = {0}` as an array or struct changes where the zeros are
+    initialised at the loop exits. `else if (b || (u32)c != 0)` keeps two
+    tests where `b || c` on two pointers becomes one `or` (00acc2d0).
+    `twin.py` no longer edits string literals.
+  - **Lifter pitfall, fixed**: a `#define X(p, t) fn_<address>(...)` line in a
+    `src/game` file counted as a definition of that function, so the next full
+    rebuild stopped lifting it (12 matches after the `pool_*.cpp` landing).
+    `lift.py` now skips preprocessor lines, and 0002b48c, mapped as `K::K(int)`
+    without a definition, has one (`fn_0002b48c.cpp`).
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
