@@ -1,0 +1,8 @@
+#include "wkc2.h"
+struct WW; typedef int LT; struct W { char z[404]; void* v; }; struct S;  struct S { bool z0[59608]; u32 a59608; u32 a59612; long a59616; };
+ 
+extern "C" {
+int fn_0005a600(WW*, void*, int, int); int fn_0005a71c(WW*, void*, int, int, int); void fn_0004dfc8(WW*, void*, u32, int, bool); void fn_0004ea9c(WW*, void*, int, int, int); void fn_0004fe94(WW*, void*, int, float); u32 fn_00048e64(WW*, int, u32); void fn_0004e738(WW*, void*, u32, short); void fn_0004e784(WW*, void*, u32, int); int fn_0004ec5c(WW*, void*, u32, int, u32, int);
+
+extern "C" void fn_00715c5c(S* s, void* v, WW* d) { LT v0; LT v25; s->a59608 = (u32)(fn_0005a600(d, v, 100, 290)); s->a59612 = (u32)(fn_0005a71c(d, v, 521, 4, 290)); s->a59616 = (u32)(fn_0005a71c(d, v, 1156, 2, 290)); fn_0004dfc8(d, v, 1049, 1, 1); fn_0004dfc8(d, v, 388, 1, 1); fn_0004dfc8(d, v, 440, 1, 1); fn_0004ea9c(d, v, 473, 0, 1); fn_0004ea9c(d, v, 496, 0, 1); fn_0004fe94(d, v, 388, 0.0f); fn_0004fe94(d, v, 440, 0.0f); fn_0004fe94(d, v, 1049, 0.0f); fn_0004dfc8(d, v, (u32)(fn_00048e64(d, 102, 290)), 1, 1); fn_0004dfc8(d, v, (u32)(s->a59608), 1, 0); for (v0 = (int)(0); v0 != 4; v0++) { fn_0004e738(d, v, (u32)((char*)s->a59612 + v0), s16(v0 * 34)); fn_0004e784(d, v, (u32)((char*)s->a59612 + v0), -20); fn_0004dfc8(d, v, (u32)((char*)fn_00048e64(d, 523, 290) + v0), 1, 0); fn_0004dfc8(d, v, (u32)((char*)fn_00048e64(d, 807, 290) + v0), 1, 0); fn_0004dfc8(d, v, (u32)((char*)s->a59612 + v0), 1, 1); int x_0 = fn_00048e64(d, 524, 290); fn_0004ec5c(d, v, (u32)((char*)x_0 + v0), 0, 268435968, 1);} for (v25 = (int)(0); v25 != 2; v25++) { fn_0004dfc8(d, v, (u32)((char*)s->a59616 + v25), 1, 1); } fn_0004dfc8(d, v, 521, 1, 0); fn_0004dfc8(d, v, 1156, 1, 0); }
+}
