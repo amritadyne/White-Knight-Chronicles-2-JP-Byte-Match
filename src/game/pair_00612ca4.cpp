@@ -1,0 +1,3 @@
+#include "wkc2.h"
+extern "C" { void* fn_00bc8af0(void*, const void*, int) __attribute__((nothrow)); void* fn_00bc2f10(void*, const void*, int) __attribute__((nothrow)); } extern const char g_00612ca4_0[]; struct Cb { char n[31]; u8 z; Cb() {} void nm(const char* s) { fn_00bc2f10(n, s, 32); z = 0; } virtual ~Cb() {} virtual void k(); };
+extern "C" void* fn_00bc2f30(void*, int, u32); struct S : Cb { char q[234]; u16 h; char r[168]; u32 a : 1, b : 1, c : 2, d : 2, e : 26; char t[96]; char m[512]; u16 k; int in(); }; int S::in() { nm(g_00612ca4_0); b = 0; fn_00bc2f30(m, 0, 512); d = 0; k = 0; h = 0; return 1; }

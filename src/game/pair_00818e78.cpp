@@ -1,0 +1,3 @@
+#include "wkc2.h"
+#include "wkc2_vmath.h"
+extern "C" struct V3a { float x, y, z; } __attribute__((aligned(16))); static inline vf4 mk(float x, float y, float z) { V3a t; V3a* p = (V3a*)(u32)&t; p->x = x; p->y = y; p->z = z; return *(vf4*)&t; } static inline vf4 m2(float x, float y, float z) { V3a t; float* p = (float*)(u32)&t; p[0] = x; p[1] = y; p[2] = z; return *(vf4*)&t; } static inline vf4 m3(float x, float y, float z) { vf4 t; float* p = (float*)(u32)&t; p[0] = x; p[1] = y; p[2] = z; return t; } struct S { char p[4448]; vf4 v; }; extern "C" void fn_00818e78(S* s, float x, float y, float z) { s->v = m2(x, y, z); }

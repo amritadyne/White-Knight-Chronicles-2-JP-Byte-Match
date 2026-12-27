@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct A { u32 v[6]; }; struct B { u32 a; u16 b; u16 c; }; struct S { int z; u32 a, b; A l; u32 c0; u16 c1; u16 p1; u32 d0; u16 d1; u16 p2; u32 e[7]; float f; }; extern "C" void fn_007e3020(S* s, u32 a, u32 b) { s->a = a; s->b = b; __builtin_memset(&s->l, 0, 24); s->c0 = 0; s->c1 = 0; s->d0 = 0; s->d1 = 0; s->e[0] = 0; s->e[1] = 0; s->e[2] = 0; s->e[3] = 0; s->e[4] = 0; s->e[5] = 0; s->e[6] = 0; s->f = 0; }
