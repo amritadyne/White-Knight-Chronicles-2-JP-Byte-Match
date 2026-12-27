@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 24.120% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">37,101 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 24.159% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">37,123 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 17.51% matched, 17.51% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="69.84" width="3.90" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
@@ -2590,21 +2590,21 @@
 <rect x="199.82" y="420.33" width="1.69" height="0.06" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="199.82" y="420.33" width="1.69" height="0.06" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CGDDCharaStatusPlayer: 48.69% matched, 48.69% fuzzy, 52,344 bytes</title>
+<g><title>CGDDCharaStatusPlayer: 58.13% matched, 58.13% fuzzy, 52,344 bytes</title>
 <rect x="201.51" y="368.37" width="38.29" height="36.72" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="201.51" y="387.21" width="38.29" height="17.88" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="201.51" y="383.75" width="38.29" height="21.35" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CGDDCharaStatusAvatar: 78.19% matched, 78.19% fuzzy, 1,944 bytes</title>
+<g><title>CGDDCharaStatusAvatar: 86.63% matched, 86.63% fuzzy, 1,944 bytes</title>
 <rect x="201.51" y="405.09" width="3.41" height="15.30" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="201.51" y="408.43" width="3.41" height="11.96" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="201.51" y="407.14" width="3.41" height="13.25" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CGDDCharaStatusGuest: 54.81% matched, 54.81% fuzzy, 19,864 bytes</title>
 <rect x="204.93" y="405.09" width="34.87" height="15.30" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="204.93" y="412.00" width="34.87" height="8.39" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CGDDCharaStatusEnemy: 60.56% matched, 60.56% fuzzy, 24,116 bytes</title>
+<g><title>CGDDCharaStatusEnemy: 61.80% matched, 61.80% fuzzy, 24,116 bytes</title>
 <rect x="120.70" y="420.39" width="23.22" height="27.89" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="120.70" y="431.39" width="23.22" height="16.89" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="120.70" y="431.04" width="23.22" height="17.24" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CGDDCharaStatusAvatar_2: 55.12% matched, 55.12% fuzzy, 1,328 bytes</title>
 <rect x="143.92" y="420.39" width="6.41" height="5.57" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -2648,9 +2648,9 @@
 <g><title>CGDDCharaStatusGuest_4: 0.00% matched, 0.00% fuzzy, 472 bytes</title>
 <rect x="139.05" y="458.84" width="3.69" height="3.44" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CGDDCharaStatusPlayer_3: 38.68% matched, 38.68% fuzzy, 972 bytes</title>
+<g><title>CGDDCharaStatusPlayer_3: 76.13% matched, 76.13% fuzzy, 972 bytes</title>
 <rect x="142.74" y="458.84" width="7.59" height="3.44" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="142.74" y="460.95" width="7.59" height="1.33" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="142.74" y="459.66" width="7.59" height="2.62" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CGDDCharaStatusEnemy_5: 12.92% matched, 12.92% fuzzy, 4,952 bytes</title>
 <rect x="120.70" y="462.28" width="15.10" height="8.81" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -2843,9 +2843,9 @@
 <rect x="180.31" y="420.39" width="2.65" height="1.05" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="180.31" y="420.39" width="2.65" height="1.05" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CGDDCharaStatusAvatar_23: 40.16% matched, 40.16% fuzzy, 976 bytes</title>
+<g><title>CGDDCharaStatusAvatar_23: 80.33% matched, 80.33% fuzzy, 976 bytes</title>
 <rect x="180.31" y="421.45" width="2.65" height="9.90" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="180.31" y="427.37" width="2.65" height="3.98" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="180.31" y="423.39" width="2.65" height="7.95" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CGDDCharaStatusPlayer_11: 0.00% matched, 0.00% fuzzy, 4,960 bytes</title>
 <rect x="182.96" y="420.39" width="12.16" height="10.95" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -2858,9 +2858,9 @@
 <rect x="199.08" y="420.39" width="4.32" height="0.30" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="199.08" y="420.39" width="4.32" height="0.30" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CGDDCharaStatusAvatar_24: 25.21% matched, 25.21% fuzzy, 3,284 bytes</title>
+<g><title>CGDDCharaStatusAvatar_24: 31.55% matched, 31.55% fuzzy, 3,284 bytes</title>
 <rect x="195.12" y="420.69" width="8.28" height="10.66" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="195.12" y="428.66" width="8.28" height="2.69" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="195.12" y="427.98" width="8.28" height="3.36" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CGDDCharaStatusGuest_22: 100.00% matched, 100.00% fuzzy, 48 bytes</title>
 <rect x="203.40" y="420.39" width="2.69" height="0.48" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -2914,9 +2914,9 @@
 <rect x="207.80" y="448.15" width="1.59" height="2.02" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="207.80" y="448.15" width="1.59" height="2.02" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CGDDCharaStatusPlayer_16: 4.99% matched, 4.99% fuzzy, 2,888 bytes</title>
+<g><title>CGDDCharaStatusPlayer_16: 13.02% matched, 13.02% fuzzy, 2,888 bytes</title>
 <rect x="209.39" y="420.39" width="10.96" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="209.39" y="427.11" width="10.96" height="0.35" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="209.39" y="426.55" width="10.96" height="0.92" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CGDDCharaStatusEnemy_19: 46.34% matched, 46.34% fuzzy, 1,148 bytes</title>
 <rect x="209.39" y="427.47" width="3.85" height="8.00" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
