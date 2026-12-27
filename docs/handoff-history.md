@@ -18,8 +18,9 @@ Add a finished session's notes at the top of "Sessions".
 
 - **Heron, 230-300 byte functions and long, regular ones (2026-12-27): since 39,518**
   - **Long but regular functions pay best.** Rank open functions by how repetitive their instructions are (few branches, the same
-    call block many times), read one block and let a script generate the source from the listing. Of 11 functions of 1-3 KB
-    (18,000 bytes) 9 were exact after three rounds, about 25 minutes: 0038d160, 00398008, 005490c0, 0039bc98 (virtual calls), 008f96b0,
+    call block many times), read one block and let a script generate the source from the listing. Of 21 functions of 1-3 KB
+    (32,000 bytes) 13 were exact after one to three rounds, about 50 minutes: 004bf560 (shader constants), 00973614 (allocate and
+    name), 008402b0, 002843c4 (script setter), and 0038d160, 00398008, 005490c0, 0039bc98 (virtual calls), 008f96b0,
     008f9c0c, 000750ac (delete/new through an allocator), 003dfbf0, 003d6204. Of 17 functions of 400-1,020 bytes 7 were exact in 40
     minutes. Never-tried small functions (230-300 bytes, about 100 drafts) end at 40-60% exact but bring 250 bytes each.
     `tools/research/regsolve/ra.py` was useful to show that registers follow the shape; no function needed forced registers.
@@ -41,6 +42,11 @@ Add a finished session's notes at the top of "Sessions".
   - A one-bit field tested through an inline `int` wrapper gives `rldicl N,63; cmpwi` instead of `rlwinm; cmpdi` (001ecaa4).
   - A function that ends in `clrldi r3,r3,63` returns a two-value enum (00280bb8, 005ddaa4), `clrldi r3,r3,60` one with 9-16 values.
   - Script command arguments: walk with `a++`; `fn_00041b4c` int, `fn_00041bd0` string, `fn_00041b94` float (001e3c04).
+  - A swap of 44-byte records with the array pointer reloaded for each copy: `-fno-strict-aliasing` (0045bc94, one `cmpw` operand
+    order left); the same flag brought 004c0724 from .21 to .014.
+  - A pointer member typed as its real class, not `void*`, makes GCC reload other members of that type (00840780).
+  - Function-local `static T t[] = { { hash("A"), 1 }, .. }; static M m(t, 0, n);` inside an inline function: two guard bytes 8 apart
+    (002313b0, .005).
   - Open, close (distance): 003d6934 (one `sth` one place early), 00363eb4 .01, 007cfa48 .01, 0041e24c .018 `-fno-crossjumping
     -fno-strict-aliasing`, 006b10d8 .02, 00218cbc .017, 000fc650 .01, 000e9df4 .01, 0010acac .02, 0007c804 .02, 00088c38 .02,
     00a0b800 .045 (order of the zero stores), 005dc36c .05, 00140f48 .06. Not solved: 00545f00 (five 24-byte stack slots, two
