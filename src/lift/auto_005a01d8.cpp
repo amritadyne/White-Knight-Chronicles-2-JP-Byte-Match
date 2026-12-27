@@ -5,7 +5,7 @@
 extern "C" {
 
 static int __attribute__((noinline)) stub_0059a0f4(void* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
-float fn_005a2b20_2(float);
+float fn_005a2b20(float);
 
 float fn_005a03a4(void) {
     return (float)(0.0f);
@@ -94,7 +94,7 @@ float fn_005a1230(unk_005a1230_a0* a0, u32 a1) {
     float v2;
     if ((int)(a0->f_0->f_0) == (int)(0)) {
         v0 = (int)((int)(short)(a0->f_0->f_16));
-        t0 = fn_005a2b20_2((float)((float)(int)((int)(short)(a0->f_0->f_18))));
+        t0 = fn_005a2b20((float)((float)(int)((int)(short)(a0->f_0->f_18))));
         v1 = (float)((float)(int)(v0));
         v2 = (float)(t0);
     } else {
@@ -121,7 +121,7 @@ float fn_005a1370(unk_005a1370_a0* a0, u32 a1) {
     float v2;
     if ((int)(a0->f_0->f_0) == (int)(0)) {
         v0 = (int)((int)(short)(a0->f_0->f_16));
-        t0 = fn_005a2b20_2((float)((float)(int)((int)(short)(a0->f_0->f_18))));
+        t0 = fn_005a2b20((float)((float)(int)((int)(short)(a0->f_0->f_18))));
         v1 = (float)((float)(int)(v0));
         v2 = (float)(t0);
     } else {
@@ -148,7 +148,7 @@ float fn_005a1410(unk_005a1410_a0* a0, u32 a1) {
     float v2;
     if ((int)(a0->f_0->f_0) == (int)(0)) {
         v0 = (int)((int)(short)(a0->f_0->f_16));
-        t0 = fn_005a2b20_2((float)((float)(int)((int)(short)(a0->f_0->f_18))));
+        t0 = fn_005a2b20((float)((float)(int)((int)(short)(a0->f_0->f_18))));
         v1 = (float)((float)(int)(v0));
         v2 = (float)(t0);
     } else {
@@ -538,10 +538,6 @@ float fn_005a2a5c(void) {
 
 float fn_005a2b14(float f0) {
     return (float)(f0 * 100.0f);
-}
-
-float fn_005a2b20(float f0) {
-    return (float)(f0 / 100.0f);
 }
 
 int fn_005a2b2c(float f0) {
