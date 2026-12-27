@@ -1,0 +1,6 @@
+#include "wkc2.h"
+struct Pr_00a32148 { u32 a, b; }; struct E16_00a32148 { char z[16]; }; struct Cf_00a32148 { char m_0[256]; u8 m_256; char y[15]; void (*m_272)(E16_00a32148*); }; struct L3_00a32148 { char b[256]; u32 m_256[2]; void (*m_264)(void*); }; struct Gs_00a32148 { char z[1408]; char m_1408[256]; void (*m_1664)(E16_00a32148*); E16_00a32148 m_1668[16]; u32 m_1924, m_1928; }; Gs_00a32148 g_01531688_ = {1};
+extern "C" { void fn_00bc80a0(void*, int, u32); int fn_00bc8af0(void*, const void*, u32); void fn_00a3cfac(u32*, const u8*); u32 fn_00a3e2c0(L3_00a32148*); void fn_00a3224c(void*); static u32 __attribute__((noinline)) stub_00a2e6f8(u32) { u32 r; __asm__ volatile ("" : "=r"(r) : : "memory"); return r; } void fn_00a3cf08(E16_00a32148*, u64); }
+extern "C" { static u32 __attribute__((noinline)) stub_00a31fb8(int) { u32 r; __asm__ volatile ("" : "=r"(r) : : "memory"); return r; } }
+u32 f_00a32148(const Cf_00a32148* s) { if (!s || !s->m_272) return 3; u32 r; if (s->m_256) { L3_00a32148 l; fn_00bc80a0(&l, 0, 268); fn_00bc8af0(l.b, s, 256); fn_00a3cfac(l.m_256, &s->m_256); l.m_264 = fn_00a3224c; r = stub_00a2e6f8(fn_00a3e2c0(&l)); } else { fn_00bc8af0(g_01531688_.m_1408, s, 256); r = stub_00a31fb8(0); } if (!r) g_01531688_.m_1664 = s->m_272; return r; }
+// as ._Z10f_00a32148PK11Cf_00a32148 00a32148

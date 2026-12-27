@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct Un_00a58548 { int m_0, m_4, m_8; int z[2]; int m_20; char y[56]; int m_80; }; struct Pp_00a58548 { union { struct { int a, b; }; u64 v; }; };struct Vu_00a58548 { int z[4]; void* (*m_16)(u32, Pp_00a58548); void (*m_20)(Pp_00a58548*, u32); void (*m_24)(Pp_00a58548*, u32, Pp_00a58548); int (*m_28)(u32, Pp_00a58548); Un_00a58548* (*m_32)(u32, Pp_00a58548); }; extern "C" { extern const Vu_00a58548 g_013547b8_; extern u32 g_015349c8_[]; }
+int f_00a58548(void* o, int a, int b, Un_00a58548** r) { u32 l = g_015349c8_[1]; if (!o || !r) return -21; if (a) { Pp_00a58548 i; Pp_00a58548 q __attribute__((aligned(16))); g_013547b8_.m_20(&i, l); while (!g_013547b8_.m_28(l, i)) { Un_00a58548* u = g_013547b8_.m_32(l, i); *r = u; if (u && u->m_80 == a && u->m_20 == b) return 0; g_013547b8_.m_24(&q, l, i); i.a = q.a; i.b = q.b; } } return -12; }
+// as ._Z10f_00a58548PviiPP11Un_00a58548 00a58548
