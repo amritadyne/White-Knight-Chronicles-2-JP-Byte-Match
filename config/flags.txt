@@ -3636,3 +3636,5 @@ src/game/pair_006adbdc.cpp -O2 -fno-tree-sink
 src/game/pair_006bb844.cpp -O2 -fno-tree-sink
 src/game/pair_008f5e54.cpp -O2 -fno-tree-sink
 src/game/pair_008f5fb8.cpp -O2 -fno-tree-sink
+src/game/pair_00356a80.cpp -O2 -fno-strict-aliasing
+src/game/pair_00358f84.cpp -O2 -fno-strict-aliasing
