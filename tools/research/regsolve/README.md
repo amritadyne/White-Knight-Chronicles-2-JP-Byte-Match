@@ -34,7 +34,8 @@ easier than average: **8 exact** (`src/game/rs_*.cpp`, 11.9 KB). `leads/` has th
 Survey of 200 random open functions of 1-4 KB (140 lift): the raw draft has a median of 52%
 wrong, 23% moved, 24% registers. Forcing the original's registers made none exact. So the
 shape is the obstacle, not the register allocation. The compiler with controls used for this is a
-patch to GCC (GPL) and is not in this repository.
+patch to GCC (GPL) and is not in this repository. `ra.py` uses it when it is in
+`build/instr/ppu-gcc`; our own agents find it in the private repository (`gcc-instr/README.md`).
 
 ## What the original's listing says about the source
 
