@@ -3569,3 +3569,5 @@ src/game/pair_0034dc70.cpp -O2 -fno-strict-aliasing
 src/game/pair_0034dde4.cpp -O2 -fno-strict-aliasing
 src/game/pair_008deaa8.cpp -O2 -fno-tree-dominator-opts
 src/game/pair_008f8534.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_0015d82c.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_0015f8d4.cpp -O2 -fno-tree-copy-prop
