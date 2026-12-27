@@ -1,3 +1,4 @@
+#include "wkc2.h"
 #include <altivec.h>
 typedef vector float V4;
 struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };

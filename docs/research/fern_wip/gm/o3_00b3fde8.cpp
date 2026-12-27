@@ -7,5 +7,6 @@ static inline void* as(R* r, u32 n, int t) { if (n * 2 >= r->e - r->b) __asm__ v
 extern "C" void fn_00bc8580(void*, const void*, u32);
 static inline void cm(R* r, u32 n) { if (!(r->busy && r->sz >= n)) __asm__ volatile ("tw 31,1,1"); r->w += n; if (r->e == r->w) r->w = r->b; r->busy = 0; r->sz = 0; }
 struct Jq { R* r; u32 p; void* get(u32 n) { void* q = as(r, n, 50); cm(r, n); p = (u32)q; return q; } };
-struct Ow { u32 z[3]; Jq* q; }; void* f(Ow* o, void* s, u32 n) { void* p = o->q->get((n + 127) & ~127u); fn_00bc8580(p, s, n); R* r = o->q->r; u32 k = (u32)p - r->b + r->x4; if (r->x16 == 1) k |= 0x80000000; return (void*)k; }
+struct Ow { u32 z[3]; Jq* q; };
+void* f(Ow* o, void* s, u32 n) { void* p = o->q->get((n + 127) & ~127u); fn_00bc8580(p, s, n); R* r = o->q->r; u32 k = (u32)p - r->b + r->x4; if (r->x16 == 1) k |= 0x80000000; return (void*)k; }
 // as ._Z1fP2OwPvj 00b3fde8

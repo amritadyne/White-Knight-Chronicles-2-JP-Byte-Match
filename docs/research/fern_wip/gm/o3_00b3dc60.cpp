@@ -1,4 +1,6 @@
 extern "C" void stub_any();
+// the function starts at 0 mod 16 in the original file (the stub before it is one instruction)
+__asm__(".text\n\tnop\n\tnop\n\tnop\n");
 #include "wkc2.h"
 typedef unsigned long long u64;
 static inline int sc3(u64 a, int k) { register u64 p1 __asm__("3") = a; register u64 n __asm__("11") = k; __asm__ volatile ("sc" : "+r"(p1), "+r"(n) : : "r0", "r4", "r5", "r6", "r7", "r8", "r9", "r10", "r12", "lr", "ctr", "xer", "cr0", "cr1", "cr5", "cr6", "cr7", "memory"); return p1; }

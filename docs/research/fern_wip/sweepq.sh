@@ -1,0 +1,1 @@
+for a in 0 200 400 600 800 1000 1200 1400; do python3 $S/u2/pad.py 00b9dac4 $a $((a+200)) $S/dl_ffi/dl_m5.c > $S/pad_qf$a.out 2>&1; python3 $S/u2/pad.py 00b9e8e8 $a $((a+200)) $S/dl_ffi/dl_m5.c > $S/pad_qm$a.out 2>&1; done
