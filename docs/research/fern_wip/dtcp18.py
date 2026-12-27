@@ -2,12 +2,12 @@ import glob,os,re
 S=os.environ['S']
 CL=['Bs','M1','M2','D','E','T','It','Bk','Arr','Z_','Rt','Em','Ptr','Own','Item','M','Q','V','W','Vc','S_','St','Z','P_','Bx','U','G1','G2','C_','E_']
 LANDED=set(open(S+'/m_now.txt').read().split())
-PF=lambda p:{'u2_':'sg_','x2_':'x2_','o3_':'o3_','hk3':'hk3_'}[os.path.basename(p)[:3]]
+PF=lambda p:{'u2_':'sg_','x2_':'x2_','o3_':'o3_','hk3':'hk3_','sn_':'sn_'}[os.path.basename(p)[:3]]
 n=0; done=set(); SY=[]
 for p in sorted(glob.glob(S+'/hkok/*.cpp')+glob.glob(S+'/gm/*.cpp'),key=lambda p:(os.path.basename(p)[-12:],p)):
     s=open(p).read(); tags=re.findall(r'^// as (\S+) ([0-9a-f]{8}).*$',s,re.M)
     tags=[t for t in dict.fromkeys(tags) if t[1] not in done]
-    tags=[t for t in tags if t[1] not in LANDED]
+    tags=[t for t in tags if t[1] not in LANDED or (t[0].startswith('._GLOBAL__') and '/gm/' in p)]
     if not tags: continue
     a=tags[0][1]; body=s[:s.index('// as')]
     names=sorted(set(re.findall(r'\b(?:struct|class|union) (?:__attribute__\(\(aligned\(16\)\)\) )?(\w+)',body))-{'__attribute__','RefBase','Ref','Res','RefItem','RefArr','RefBlock'})
@@ -41,7 +41,7 @@ for p in sorted(glob.glob(S+'/hkok/*.cpp')+glob.glob(S+'/gm/*.cpp'),key=lambda p
     for sy,ad in tags:
         if ad not in ('00cca938',) and sy.endswith('D2Ev') and sy[:-4]+'D1Ev' not in nm: sy=sy[:-4]+'D1Ev'
         z=fix(sy).replace('._Z1f','._Z10f_'+a,1); t+=f'// as {z} {ad}\n'; done.add(ad)
-        if not re.match(r'\.(fn_|stub_)',z): SY.append(f'{ad} {z}')
+        if not re.match(r'\.(fn_|stub_)',z): SY.append(f'{ad} '+('src/game/%s%s.cpp:'%(PF(p),a) if re.match(r'\._(Z41__static|GLOBAL__)',z) else '')+z)
         if 'C2E' in z and sy.replace('C2E','C1E',1) not in nm: SY.append(f'{ad} '+z.replace('C2E','C1E',1))
     open(f'{S}/hand/'+(PF(p) if '/gm/' in p else 'dtor_' if 'hkok' not in p or a<'00100000' else 'u1_' if '00ac7000'<=a<'00ae0000' else 'u2_' if '00ae0000'<=a<'00ae8300' else 'o3_' if a<'00b8b000' else 'o3_' if '00c5f000'<=a<'00c86000' else 'hk3_' if open(p).readline().startswith('// flags: -O3 -fno-strict') else 'hklock_')+f'{a}.cpp','w').write(t); n+=1
 print(n,len(done))

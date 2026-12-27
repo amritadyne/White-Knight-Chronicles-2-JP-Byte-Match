@@ -26,7 +26,7 @@ def norm(L,start=None):
         if (a,t) in K[j:j+1]: j+=1
     out=[]
     for a,t in K:
-        t=re.sub(r'\s*[#<].*','',t).strip(); t=re.sub(r'-?\w+\(r2\)','X(r2)',t)
+        t=re.sub(r'\s*[#<].*','',t).strip(); t=re.sub(r'-?\w+\(r2\)','X(r2)',t); t=re.sub(r'^(addi r\d+,r2,)-?\d+$',r'\1TOC',t)
         m=re.match(r'(b\w*[+-]?)( cr\d,| )(0x)?([0-9a-f]+)$',t)
         if m and not t.startswith('bl '):
             x=int(m[4],16); t=m[1]+m[2]+('>'+re.sub(r'(\bb\w*[+-]?( cr\d,| )).*',r'\1',re.sub(r'-?\w+\(r2\)','X(r2)',K[idx[x]][1])) if x in idx and x!=a and idx[x]<len(K) else 'EXT')
