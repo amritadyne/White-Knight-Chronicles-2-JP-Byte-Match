@@ -1,0 +1,3 @@
+#include "wkc2.h"
+union V { float f[4]; u64 q[2]; } __attribute__((aligned(8))); struct X { int z[2]; }; struct S { char a[52]; void* q; int b; S* p; char c[272]; V v; X x; char d[648]; u8 e : 2; bool f : 1; u8 g : 5; }; extern "C" { static void __attribute__((noinline)) stub_00156cc8(X* p0) { __asm__ volatile ("" : : "r"(p0)); } } extern "C" { static float __attribute__((noinline)) stub_00156aac(X* p0) { float r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } } 
+extern "C" void fn_00158318(S* s) { X* x = &s->x; stub_00156cc8(x); V v = s->v; v.f[3] = 1.0f; if (!s->f) { float k = 1.0f; if (s->p) k = ((float*)s->p)[87]; v.f[3] = k * stub_00156aac(x); } else if (s->q) { S* p = s; while (p->p) p = p->p; v.f[3] = stub_00156aac(&p->x); } s->v = v; }

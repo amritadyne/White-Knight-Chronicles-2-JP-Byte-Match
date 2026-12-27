@@ -5998,6 +5998,53 @@ def bf_narrow(code):
     return [(decls, new)] if decls else []
 
 
+def bool_bits(code):
+    """[(new declarations, code)]: one bit read from a word or doubleword in
+    memory, ((u32)(X) >> N) & 0x1, as a bool bit-field of a struct at X. GCC
+    folds a shift that is only tested into a mask of the word (rlwinm; cmpwi);
+    a bool member keeps the extraction (lwz; rldicl rA,rS,64-N,63; cmpwi, and
+    for the top bit of a doubleword rldicl 1,63; cmpdi cr0), as the game's
+    flags do (fn_00108228, fn_003c82b4)."""
+    m0 = re.search(r'\bfn_([0-9a-f]{8})\(', code.split('\n', 1)[0])
+    if not m0:
+        return []
+    decls, out, i, last = {}, [], 0, 0
+    for m in re.finditer(r' >> (\d+)\)(?: & 0x1\))?', code):
+        n, one = int(m.group(1)), m.group(0).endswith('0x1)')
+        if not one and n != 63:
+            continue
+        # the operand's opening parenthesis: ((u32)(X) >> N) or (X >> N)
+        depth, j = 0, m.start() - 1
+        while j >= last:
+            if code[j] == ')':
+                depth += 1
+            elif code[j] == '(':
+                if depth == 0:
+                    break
+                depth -= 1
+            j -= 1
+        if j < last or code[j] != '(' or (one and code[j - 1:j] != '('):
+            continue
+        x, bits = code[j + 1:m.start()], 64
+        c = re.fullmatch(r'\(u32\)\((.*)\)', x)
+        if c:
+            x, bits = c.group(1), 32
+        if n >= bits or not re.search(r'->|\bFIELD\(|^\*', x) or x.startswith('(') and not x.startswith('(&'):
+            continue
+        if bits == 64 and not x.startswith('FIELD(') and not re.fullmatch(r'[\w>.()&-]+', x):
+            continue
+        word, name = ('u32', 'u64')[bits == 64], f'bb_{m0.group(1)}_{bits}_{n}'
+        fields = ([f'{word} p : {bits - 1 - n};'] if n < bits - 1 else []) + ['bool b : 1;'] \
+            + ([f'{word} q : {n};'] if n else [])
+        decls[name] = f'struct {name} {{ {" ".join(fields)} }};'
+        start = j - 1 if one else j
+        out.append(code[last:start] + f'((({name}*)&({x}))->b)')
+        last = m.end()
+    if not out:
+        return []
+    return [(list(decls.values()), ''.join(out) + code[last:])]
+
+
 def pointer_compares(code):
     """[code]: equality tests of a void* variable against an int-cast value,
     (int)(v3) != (int)(X), written as pointer tests, v3 != (void*)(X):
@@ -7033,6 +7080,15 @@ def only_forms(decls, code, calls, address):
     if 'counted_records' in ONLY:
         for extra, v in counted_records(code):
             forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
+    if 'bool_bits' in ONLY:
+        for extra, v in bool_bits(code):
+            forms += [(decls + extra, x, calls) for x in [v] + variants(v)]
+            for v2 in pointer_compares(v) + char_params(v) + goto_returns(v):
+                forms += [(decls + extra, x, calls) for x in [v2] + flips(v2)[:4] + reorders(v2)[:4]]
+            for more, v2 in counted_records(v) + pointer_walks(v) + index_loops(v):
+                forms += [(decls + extra + more, x, calls) for x in [v2] + flips(v2)[:4] + reorders(v2)[:4]]
+            forms += [(decls + extra, c, k) for c, k in fewer_args(v, calls) + int_args(v, calls) + wide_params(v, calls)
+                      + pointer_params(v, calls) + u32_objects(v, calls) + u32_voids(v, calls)]
     if 'builtin_calls' in ONLY:
         forms += [(decls, c, k) for c, k in builtin_calls(code, calls)]
     if 'pointer_params' in ONLY:
@@ -7282,6 +7338,10 @@ def _forms(item):
     # 64-bit bit fields of up to 32 bits stored as unsigned int (bf_narrow).
     for extra, v in bf_narrow(code):
         forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:8]]
+    # Bits read from words as bool bit-fields (bool_bits). Every form of that
+    # matched 2 functions in 195,000 variants: WKC2_PERM_ONLY=bool_bits tries them.
+    for extra, v in bool_bits(code):
+        forms += [(decls + extra, x, calls) for x in [v] + reorders(v)[:4]]
     # Equality tests of void* variables as pointer tests (pointer_compares).
     for v in pointer_compares(code):
         forms += [(decls, x, calls) for x in [v] + flips(v)[:4] + reorders(v)[:4]]
