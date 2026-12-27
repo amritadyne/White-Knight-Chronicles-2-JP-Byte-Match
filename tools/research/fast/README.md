@@ -54,3 +54,10 @@ allocator, statistics, virtual fillers) that the Havok batches start with;
 `gg.py` takes the last version of a function's line out of earlier `m*.body`
 files, replaces text in it and adds options. A batch is `cat base.body
 new_lines > mN.body`, turned into a script for `hj.py`.
+
+Second look at near misses (Havok, `$S/keep/hj_ADDR.cpp`):
+
+- `ptype.py ADDR...` pointer and reference parameters as `u32`/`u64`
+- `ptype2.py ADDR...` the body as an inline helper behind a wrapper
+- `auto2.py ADDR...` random climb with `bat.py`; `kp.py` verifies and keeps
+- `alt2.py` `R(addr, [(old, [new, ...]), ...])` tries every combination of edits

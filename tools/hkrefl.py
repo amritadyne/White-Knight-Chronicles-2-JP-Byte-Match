@@ -90,7 +90,7 @@ def walk(o, a, size, toc):
         elif op == 31 and x >> 1 & 0x3ff == 444 and False: pass
         elif op == 31 and x >> 1 & 0x3ff in (0, 339, 467): pass
         elif op == 31 and x & 0xfc0007fe == 0x7c0002a6: pass
-        elif op in (11, 16, 19): pass
+        elif op in (11, 16, 19, 27): pass
         elif x == 0x60000000: pass
         elif op == 18 and x & 1:
             t = a + 4 * i + (((x & 0x3fffffc) ^ 0x2000000) - 0x2000000)
@@ -318,7 +318,7 @@ def main():
         if only and a not in only or a < 0xbd0000 or a in matched and a not in mine and not only: continue
         if not 60 <= s <= 4000: continue
         h = struct.unpack('>24I', o.read(a, 96)) if s >= 96 else struct.unpack('>15I', o.read(a, 60))
-        if 0x2f830001 not in h[:6] or 0x6000ffff not in h: continue
+        if 0x2f830001 not in h[:6] or 0x6000ffff not in h and 0x6c80ffff not in h: continue
         order.append(a)
         toc = tocs.get(a)
         if toc is None: k = bisect.bisect(starts, a); toc = tocs[starts[min(k, len(starts) - 1)]]
@@ -333,7 +333,7 @@ def main():
         texts = {}
         for a, ev in todo.items():
             if a in hit: continue
-            vts = [e[2][12] for e in ev if e[0] == 'info' and e[2].get(12, (0,))[0] == 'vt']
+            vts = [e[2][12] for e in ev if e[0] == 'info' and (e[2].get(12) or (0,))[0] == 'vt']
             multi, typed = any(len(v[1]) > 1 for v in vts), any(v[2] + 12 in v[1] for v in vts)
             for level in range(5):
                 if stage < 2:
@@ -342,7 +342,7 @@ def main():
                 else: opts = [dict(fields=level, second=v, types=k) for k in range(1, 1 << level) for v in range(level + 1)] if typed else []
                 for q in opts:
                     try: texts[(a, level, *sorted(q.items()))] = source(o, ev, level, q)
-                    except Fail as e: why[a] = str(e)
+                    except (Fail, TypeError, KeyError) as e: why[a] = str(e)
         res = compile_texts(texts, FLAGS.split())
         for k, r in res.items():
             a = k[0]
