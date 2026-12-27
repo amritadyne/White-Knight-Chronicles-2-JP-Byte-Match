@@ -46,3 +46,11 @@ compilation unit, each in its own namespace.
   `$S/keep/hj_ADDR.json` (delete it after changing the forms) and checks a match
   with `try.py`, with padding when needed. `hk1.py` holds the Havok prelude
   `HKV` and its options `O1` (pass both).
+
+## Havok helpers
+
+`base.body` holds the shared source pieces (vector class, timers, chunk
+allocator, statistics, virtual fillers) that the Havok batches start with;
+`gg.py` takes the last version of a function's line out of earlier `m*.body`
+files, replaces text in it and adds options. A batch is `cat base.body
+new_lines > mN.body`, turned into a script for `hj.py`.
