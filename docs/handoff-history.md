@@ -841,6 +841,32 @@ Add a finished session's notes at the top of "Sessions".
     rebuild stopped lifting it (12 matches after the `pool_*.cpp` landing).
     `lift.py` now skips preprocessor lines, and 0002b48c, mapped as `K::K(int)`
     without a definition, has one (`fn_0002b48c.cpp`).
+  - **FIOS, ninth batch (18)**: drafted as named alternatives and sampled
+    together (`rj.go`), one minute per run. What decided them:
+    - *Member types are alias classes*: pointer, int and 64-bit members may
+      pass each other in the scheduler, equal classes may not. The 20-byte V
+      block is `{void* a; void* b; void* c; s64 d; void* e;}` (00ad30cc,
+      00ad3c88, 00ad3880). A pointer member tested against 0 is also predicted
+      non-null, which moves the early return out of line (00ae4970).
+    - `unlikely(unlikely(p == 0) || unlikely(*p == 0))` gives `addic. r9,r0,-1;
+      blt-` (00ad3c88); a `strlen` declared pure keeps the length in its
+      register across the next call (00ace5c0, 00ae4680).
+    - *Separate statics share one TOC base*: `static u8 pool[0x13020]; static
+      T* lock;` addresses the lock from the pool's base, with other registers
+      than one struct (00adabf8, 00adae74: the ps3media constructor twins).
+    - A long log message whose `if` is laid out of line needed `if
+      (a != X) {log} else if (b != Y) {log} else {...}`, with both values read
+      into locals first (00ac7b74, FIOSInit). A printed condition kept in a
+      `bool` and tested twice gives the unfolded `li 1; blt; li 0`
+      (00ae2e00, the Edge zlib queue).
+    - A call that alone zero-extends its pointer takes it as another type
+      (`(const Sx*)this`, 00ae6978: an inlined Dinkumware `assign`). Merged
+      zero blocks: `bool v = false; if (..) {if (f()) v = true;} else {..}
+      return !v;` (00ae0320, 00ae0590).
+    - `R r = {0};` with constructor members clears with `stvx`, then runs the
+      member constructors: the sub-operation record of 00ab8688 (8 off),
+      00acc974 (10) and 00ad0b98 (loop layout still open).
+    - Also matched: 00ad4280, 00ad90a8, 00ae00d0, 00ae251c, 00ae4078.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
