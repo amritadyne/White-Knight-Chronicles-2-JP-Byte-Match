@@ -20,7 +20,11 @@ FLAGS = (
     '-fno-strength-reduce|-fno-loop-optimize|-fno-ivopts|-fno-tree-loop-optimize|-fno-gcse'
     '|-fno-schedule-insns|-fno-schedule-insns2|-fno-tree-pre|-fno-if-conversion'
     '|-fno-tree-copyrename|-fno-tree-sink|-fno-regmove|-fno-tree-ter|-fno-reorder-blocks'
-    '|-fno-crossjumping|-fno-strict-aliasing|-fno-tree-dominator-opts|-fno-cse-follow-jumps')
+    '|-fno-crossjumping|-fno-strict-aliasing|-fno-tree-dominator-opts|-fno-cse-follow-jumps'
+    '|-fno-tree-dce|-fno-tree-sra|-fno-tree-ccp|-fno-tree-copy-prop|-fno-guess-branch-probability'
+    '|-fforce-addr|-fno-rerun-loop-opt|-fno-sched-interblock|-fno-optimize-sibling-calls'
+    '|-fno-tree-fre|-fno-tree-ch|-fno-tree-lrs|-fno-section-anchors|-fno-branch-count-reg'
+    '|-fno-cse-skip-blocks')
 
 
 def best(src, addr, flags):
