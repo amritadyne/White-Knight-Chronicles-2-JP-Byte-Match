@@ -3572,3 +3572,8 @@ src/game/pair_008f8534.cpp -O2 -fno-tree-dominator-opts
 src/game/pair_0015d82c.cpp -O2 -fno-tree-dominator-opts
 src/game/pair_0015f8d4.cpp -O2 -fno-tree-copy-prop
 src/game/pair_003a1dbc.cpp -O2 -fno-loop-optimize
+src/game/pair_00378018.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_00378104.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_00392ed8.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_003a2534.cpp -O2 -fno-tree-sink
+src/game/pair_007988b0.cpp -O2 -fno-gcse
