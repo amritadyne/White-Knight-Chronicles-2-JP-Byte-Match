@@ -13,10 +13,11 @@ build/tplrand/log.txt, and are skipped there the next time unless changed.
 """
 import argparse, hashlib, random, re, struct, sys, time
 from pathlib import Path
-sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).parents[1])]
+ROOT_ = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT_ / 'research'), str(ROOT_)]
 import tpl
 from tpl import *
-from randperm import score as fine
+from randperm import score as fine, MUTATIONS as LIFTED
 
 OUT = Path('build/tplrand')
 CHECK = Path('build/check.log')
@@ -213,7 +214,16 @@ def m_num(t, r):
     return t[:m.start()] + str(q if q >= 0 or r.random() < .5 else q & 0xffff) + t[m.end():]
 
 
-MUT = [(m_num, 5), (m_move, 6), (m_flip, 4), (m_type, 5), (m_temp, 5), (m_inline, 3), (m_split, 2), (m_subs, 5), (m_guard, 1), (m_else, 1)]
+def m_lifted(t, r):
+    """randperm.py's mutations and permute.py's forms, for sources in the lifter's layout."""
+    m = re.search(r'^(?!extern|struct|template|static|typedef)\w[^\n;]*\bfn_[0-9a-f]{8}\([^\n]*\{\n.*?\n\}', t, re.M | re.S)
+    if not m: return
+    f, w = zip(*LIFTED)
+    v = r.choices(f, w)[0](m.group(0), r)
+    return v and t[:m.start()] + v + t[m.end():]
+
+
+MUT = [(m_lifted, 12), (m_num, 5), (m_move, 6), (m_flip, 4), (m_type, 5), (m_temp, 5), (m_inline, 3), (m_split, 2), (m_subs, 5), (m_guard, 1), (m_else, 1)]
 
 
 def mutate(t, r):

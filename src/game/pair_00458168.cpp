@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct R { u32 b, key, c; };
+extern "C" int fn_00458168(void* s, R* a, int n) { int lo = 0; int hi = n - 1; u8 sw; do { sw = false; { R* p = &a[lo]; R* q = p + 1; for (int i = lo + 1; i <= hi; i++) { if (p->key >= q->key) { R t; __builtin_memcpy(&t, p, 12); __builtin_memcpy(p, q, 12); __builtin_memcpy(q, &t, 12); sw = true; } p = q; q++; } } if (!sw) break; hi--; sw = false; { R* p = &a[hi]; R* q = p - 1; for (int j = hi - 1; j >= lo; j--) { if (q->key >= p->key) { R t; __builtin_memcpy(&t, q, 12); __builtin_memcpy(q, p, 12); __builtin_memcpy(p, &t, 12); sw = true; } p = q; q--; } } lo++; } while (sw); return 1;}
