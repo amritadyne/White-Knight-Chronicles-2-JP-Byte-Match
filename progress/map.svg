@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 29.003% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">39,804 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 29.007% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">39,805 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 17.51% matched, 17.51% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="69.84" width="3.90" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
@@ -7035,10 +7035,9 @@
 <rect x="359.74" y="437.94" width="6.16" height="16.02" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="359.74" y="449.54" width="6.16" height="4.41" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMenu_GeoNet_GuildMake_3: 11.34% matched, 11.34% fuzzy, 14,396 bytes</title>
+<g><title>CMenu_GeoNet_GuildMake_3: 15.56% matched, 15.56% fuzzy, 14,396 bytes</title>
 <rect x="365.90" y="437.94" width="24.14" height="16.02" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="365.90" y="452.14" width="24.14" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="365.90" y="452.14" width="24.14" height="1.82" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="365.90" y="451.46" width="24.14" height="2.49" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMenu_GeoNet_GuildMember: 60.31% matched, 60.31% fuzzy, 776 bytes</title>
 <rect x="390.04" y="422.26" width="2.53" height="8.23" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
