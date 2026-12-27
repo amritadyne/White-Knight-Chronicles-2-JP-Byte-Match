@@ -1,0 +1,8 @@
+#include "wkc2.h"
+typedef unsigned long long u64; struct Rq { u64 a, b; char* m_16; char* m_20; int m_24, m_28; int m_32; u8 m_36, m_37; }; static inline void zr(u64* p) { p[2] = 0; p[4] = 0; p[0] = 0; p[1] = 0; p[3] = 0; }
+extern "C" { u32 fn_00aaa6c8(); }
+static int __attribute__((noinline)) stub_00ab18e4(void*, int*, int*, char*) { int r; __asm__ volatile ("" : "=r"(r) : : "memory"); return r; }
+extern "C" int fn_00ab0ecc(int, int, int, int, Rq*);
+static inline int op(void* p, int* a, int* h, char* b) { *b = 0; return stub_00ab18e4(p, a, h, b); }
+int f(void* p, char* o) { int a, h; Rq t; char b[512]; int r = op(p, &a, &h, b); if (r >= 0) { Rq* q = &t; zr((u64*)q); t.m_16 = b; t.m_20 = o; t.m_32 = 544; t.m_36 = !(fn_00aaa6c8() & 0x20000); t.m_37 = 0; r = fn_00ab0ecc(h, a, 1, 8, q); } return r; }
+// as ._Z1fPvPc 00ab1c5c

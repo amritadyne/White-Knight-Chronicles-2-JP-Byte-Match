@@ -1,0 +1,17 @@
+exec(open(__import__('os').environ['S']+'/u2/base6.py').read())
+T5=open(S+'/u2/t5.py').read()
+i=T5.index("H='typedef unsigned long long u64; struct Rq"); j=T5.index("E('00ab2ea0'"); exec(T5[i:j]); H0=H
+O=[]
+for p in itertools.permutations(range(5)):
+  H=H0.replace('p[0] = 0; p[1] = 0; p[2] = 0; p[3] = 0; p[4] = 0;',' '.join('p[%d] = 0;'%k for k in p))
+  O.append(H+'void f(void* p, char* o, int n) { int a, h; Rq q; char b[512]; o[0] = 0; if (fn_00ab18e4(p, &a, &h, b) >= 0) { zr((u64*)&q); q.m_16 = b; q.m_20 = o; q.m_32 = n; fn_00aabf70(h, 2, &q); } }\n// as ._Z1fPvPci 00ab2ea0\n')
+go('00ab2ea0',O)
+H='struct Rg { int a, b, n, c; }; struct Gt { char z[12]; Rg m_12[8]; Rg m_140[8][32]; }; extern Gt g_01539b38_;\n'
+A='g->m_12[ch].c = a; g->m_12[ch].n = e - a + 1; g->m_12[ch].b = e; g->m_12[ch].a = a; for (int i = 0; i < 32; i++) { g->m_140[ch][i].c = a; g->m_140[ch][i].n = e - a + 1; g->m_140[ch][i].b = e; g->m_140[ch][i].a = a; }'
+E('00aa747c','u32 ch, int a, int n','jii',['int e = a + n - 1; Gt* g = &g_01539b38_; if (ch <= 7 && a <= e) { %s return n; } return 0;'%A,'if (ch > 7) return 0; int e = a + n - 1; if (a > e) return 0; Gt* g = &g_01539b38_; %s return n;'%A,'if (ch <= 7) { int e = a + n - 1; if (a <= e) { Gt* g = &g_01539b38_; %s return n; } } return 0;'%A],'int')
+H='typedef long long s64; extern "C" { void fn_00a92520(); void fn_00a91634(); }\nstruct Mk { u16 v[3]; }; static inline s64 gm(u16* a, u16* b, u16* c) { return ((s64)*c << 32) | (*b << 16) | *a; } static inline void pm(u16* a, u16* b, u16* c, s64 m) { *a = m; *b = m >> 16; *c = m >> 32; }\nstatic inline s64 gt(u16* p) { return ((s64)p[2] << 32) | (p[1] << 16) | p[0]; } static inline void st(u16* p, s64 m) { p[0] = m; p[1] = m >> 16; p[2] = m >> 32; }\n'.replace('u16','unsigned short')
+E('00aa6dcc','unsigned short* p, int b','Pti',['if ((u32)(b - 6) <= 31) { fn_00a92520(); %s fn_00a91634(); }'%q for q in ('s64 m = ((s64)p[2] << 32) | (p[1] << 16) | p[0]; m |= 1LL << b; p[0] = m; p[1] = m >> 16; p[2] = m >> 32;','unsigned short* q = p + 1; unsigned short* r = p + 2; s64 m = ((s64)*r << 32) | (*q << 16) | *p | (1LL << b); *p = m; *q = m >> 16; *r = m >> 32;','unsigned short* q = p + 1; unsigned short* r = p + 2; pm(p, q, r, gm(p, q, r) | (1LL << b));','pm(p, p + 1, p + 2, gm(p, p + 1, p + 2) | (1LL << b));','s64 m = gt(p); m |= 1LL << b; st(p, m);','s64 k = 1LL << b; st(p, gt(p) | k);','s64 m = gt(p) | (1LL << b); st(p, m);')])
+H='extern int g_0141c3d0_[]; struct Er { char z[16]; const char* m_16; u32 m_20; int y[2]; int m_32; }; extern "C" { void fn_00aacdf8(const char*, Er*); void fn_00aad798(u32, const char*, char*, int); void fn_00aad7d4(const char*, long long); }\n'
+for sg,cl in (('char*, u32, int','b, e->m_20, e->m_32'),('char*, const char*, long long','b, (const char*)e->m_20, e->m_32'),('char*, long long, long long','b, e->m_20, e->m_32')):
+  H1=H; H=H+stub('int','stub_00aad9d4',sg)
+  E('00aadeb8','u32 a, int, Er* e','jiP2Er',['char b[512]; if (g_0141c3d0_[0] & 8) fn_00aacdf8("Host enument", e); fn_00aad798(a, e->m_16, b, 512); int r = stub_00aad9d4(%s); if (r < 0) { if (g_0141c3d0_[0] & 8) fn_00aad7d4("Host enument (%%X)\\n", r); return -1; } return r;'%cl,'char b[512]; if (g_0141c3d0_[0] & 8) fn_00aacdf8("Host enument", e); fn_00aad798(a, e->m_16, b, 512); int n = e->m_32; int r = stub_00aad9d4(%s); if (r < 0) { if (g_0141c3d0_[0] & 8) fn_00aad7d4("Host enument (%%X)\\n", r); return -1; } return r;'%cl.replace('e->m_32','n')],'long long'); H=H1

@@ -1,37 +1,54 @@
-import os,bat,itertools,re
-exec(open(os.environ['S']+'/u2/r.py').read().split("# roundf")[0])
-D0=D
-for t in ('u16','s16','int','bool','u32'):
-    D0+='static inline %s ga_%s(float x) { Fv v; v.f = x; return v.w[0] & 0x8000; }\nstatic inline %s gb_%s(const float& x) { return ((const u16*)&x)[0] & 0x8000; }\nstatic inline %s gc_%s(const float* x) { return ((const Fv*)x)->w[0] & 0x8000; }\n'%((t,)*6)
-D=D0
+exec(open(__import__('os').environ['S']+'/u2/base6.py').read())
+t=open(S+'/u2/t1.py').read(); T1x=t
+def seg(a,b): return T1x[T1x.index(a):T1x.index(b)]
+exec(seg("H=E0+LE+'struct Wv","O=[]\nfor A,B"))
+GI='static inline %s gw(Rr* s, int k, int** o) { %s }\n'
 O=[]
-T=[a+b for a in ('ga_','gc_') for b in ('u16','s16','int','bool','u32')]
-def c(g,v): return '%s(%s%s)'%(g,'&' if g[:3]=='gc_' else '',v)
-for s,ot,op,it in itertools.product(T,['z = ex == ey ? 1.0f : 0.0f;'],['i = S1 ? 8 : 0; if (S2) i ^= 6;','i = S1 ? 8 : 0; if (S2) i |= 6;','i = S1 ? 8 : 0; i |= S2 ? 6 : 0;'],['u32','u16']):
-    O.append(it+' i; float z; short ex = fn_00a791d4(&x); short ey = fn_00a791d4(&y); if (ex <= 0 && ey <= 0) { i = 0; if (S1) { y = -y; i = 8; } if (S2) { x = -x; i ^= 6; } if (x < y) { i ^= 2; z = x / y; } else z = ex == 0 ? 0.0f : y / x; } else if (ey == 2) return y; else if (ex == 2) return x; else { '.replace('S1','ga_int(y)').replace('S2','ga_int(x)')+ot+' '+op.replace('S1',c(s,'y')).replace('S2',c(s,'x'))+' if (ey == 1) i ^= 2; } return fn_00a79020(z, i);')
-G('00a778a0',D,'float f(float y, float x)','_Z1fff',O)
-# atanf-like acos: x itself reused
+bod=['if (!s) return 0; u32 n = k + 1000; if (o) *o = &s->m_140; if (n <= 64) { g_0141b654_.m_16 = le(n); return &g_0141b654_; } if (!s->m_36 || k < 0 || k > s->m_48 - 1) return 0; return (Wv*)(s->m_36 + 8) + k;','if (s) { u32 n = k + 1000; if (o) *o = &s->m_140; if (n <= 64) { g_0141b654_.m_16 = le(n); return &g_0141b654_; } if (s->m_36 && k >= 0 && k <= s->m_48 - 1) return (Wv*)(s->m_36 + 8) + k; } return 0;']
+H1=H
+for b in bod:
+  H=H1+GI%('void*',b)
+  E('00a95398','int id, int k, int** o','iiPPi',['return (Wv*)gw(stub_00a93b0c(id, "FindWave"), k, o);','Rr* s = stub_00a93b0c(id, "FindWave"); return (Wv*)gw(s, k, o);'],'Wv*')
+H=VA+stub('void','stub_00a9fc54','char*, int, float')+stub('int','stub_00a9c3ac','int')
+FM='va_list v; __builtin_va_start(v, c); char b[1024]; vsprintf(b, s, v); '
+E('00a9fd40','const char* s, float a, float c, ...','PKcffz',[FM+q for q in ('int q = 4096; if (a < 1.0f) { q = -4096; if (!(a < -1.0f)) q = (int)(a * 4096.0f); } stub_00a9fc54(b, q, c);','int q; if (!(a < 1.0f)) q = 4096; else if (a < -1.0f) q = -4096; else q = (int)(a * 4096.0f); stub_00a9fc54(b, q, c);')])
+E('00a9fdf8','const char* s, int a, float c, ...','PKcifz',[FM+'int q = -128; if (a > -129) { q = a; if (a > 128) q = 128; } stub_00a9fc54(b, stub_00a9c3ac(q), c);'])
+exec(seg("H='typedef unsigned long size_t;","O=[]\nfor i in ('N.m_0"))
 O=[]
-D=D0+'static inline float rt(float x) { float r; __asm__ ("fsqrts %0,%1" : "=f"(r) : "f"(x)); return r; }\n'
-for ty,l,p in itertools.product(['u32','int','u16'],['1.0f + x','x + 1.0f'],['(1.0f - x) * x + (1.0f - x)','(1.0f - x) + x * (1.0f - x)']):
-    O.append(D+'float f(float x) { '+re.sub(r'\bRT\b',fl('3f3504f3'),'TY i; if (x != x) return x; if (x < 0.0f) { x = -x; i = 4; } else i = 2; if (x <= RT) x = fn_00a79020(x / rt((1.0f - x) * (LL)), i & 6); else if (x <= 1.0f) x = fn_00a79020(rt(PP) / x, (i ^ 2) & 6); else { fn_00a79240(0x20000000); x = nan_.f; } return x;'.replace('LL',l).replace('PP',p).replace('TY',ty))+' }\n// as ._Z1ff 00a77688\n')
-go('00a77688',O)
-# fmod
-for a,ty,t,un,ld,m,nn in (('00a77e0c','double','fn_00a78f80','fn_00bcdce0','fn_00bcdcf0','_Z1fdd','nand_'),('00a78040','float','fn_00a791d4','fn_00bcdd00','fn_00bcdd10','_Z1fff','nanf_')):
-    D=D0+'extern "C" { short fn_00bcdce0(short*, double*); void fn_00bcdcf0(double*, int); } extern const double nand_; extern const float nanf_;\n'
-    O=[]
-    F='f' if ty=='float' else ''
-    for n,nt in itertools.product(['n >= 0 && LL','LL'],['short','int']):
-      for lt in ('short xc, yc;','short yc, xc;'):
-       for w in ('for (n = xc - yc; n >= 0; --n)',):
-        O.append('short ex = T(&x); short ey = T(&y); if (ex < 0 && ey < 0) { short neg; if (y < 0.0) y = -y; if (x < 0.0) { x = -x; neg = 1; } else neg = 0; { TY w; CHARS w = y; UN(&yc, &w); for (;;) { w = x; if (UN(&xc, &w) == 0) break; short n = xc - yc; if (n < 0) break; NT i = 0; for (; ; ) { w = y; LD(&w, xn - i); if (w <= x) { x -= w; break; } i++; if (--n == -1) break; } if (n <= 0) break; } } return neg ? -x : x; } else if (ex == 2) return x; else if (ey == 2) return y; else if (ex == 1 || ey == 0) { fn_00a79240(0x20000000); return NAN; } else return x;'
-         .replace('short n = xc - yc;','short n = xc - yc; const short xn = n;').replace('CHARS',lt).replace('NT i',nt+' i').replace('T(&','%s(&'%t).replace('TY',ty).replace('UN',un).replace('LD',ld).replace('NAN',nn).replace('0.0)','0.0'+F+')'))
-    G(a,D,'%s f(%s x, %s y)'%(ty,ty,ty),m,O)
-# _FDint
+H0=H; TT='static inline void ini(Nd* s) { %s }\n'
+for i in ('s->m_0 = s; s->m_4 = s; s->m_12 = 0; s->m_8 = -1;','s->m_4 = s; s->m_0 = s; s->m_8 = -1; s->m_12 = 0;','s->m_0 = s->m_4 = s; s->m_8 = -1; s->m_12 = 0;','s->m_0 = s->m_4 = s; s->m_12 = 0; s->m_8 = -1;'):
+ for ex in (0,1):
+  H=H0+TT%i
+  if ex: H=H.replace('extern Gr g_','Gr g_')
+  E('00a97090','const char* c','PKc',['memset(&g_01538a80_, 0, 76); fn_00aa5bb0(c, "sgx-res-nslot", &g_01538a80_.m_8, 64); g_01538a80_.m_4 = (Rs*)fn_00aa6780(g_01538a80_.m_8 * 424, 1); '+q for q in ('if (!g_01538a80_.m_4) return 0; ini(&g_01538a80_.m_12); ini(&g_01538a80_.m_28); fn_00aa4abc(&g_01538a80_.m_28, g_01538a80_.m_4, g_01538a80_.m_8, 424); g_01538a80_.m_0 = 1; return 1;','if (!g_01538a80_.m_4) return 0; ini(&g_01538a80_.m_28); ini(&g_01538a80_.m_12); fn_00aa4abc(&g_01538a80_.m_28, g_01538a80_.m_4, g_01538a80_.m_8, 424); g_01538a80_.m_0 = 1; return 1;')],'int')
+exec(seg("H='struct Cb {","E('00a89528'")); H=H.replace('int fn_00a88514','void fn_00a88514')
+E('00a89528','int a, int b, int n','iii',['Cb* c = g_01534ce0_.m_48.m_8[g_01534ce0_.m_64]; if (c->m_4 <= n + (c->m_8 + 8)) stub_00a89420(); fn_00a88514(g_01534ce0_.m_48.m_8[g_01534ce0_.m_64], a, b, n);'])
+exec(seg("H=E0+'typedef long long s64; struct Gv { char z[284]","E('00a89738'"))
+E('00a89738','void*','Pv',['s64 n = fn_00a9013c(); while (!g_01534ce0_.m_8728) { s64 t = n; n = fn_00a9013c(); fn_00aa5484(fn_00a93508(n, t)); fn_00a935d8(g_01534ce0_.m_8732); } return 0;','s64 t, n; t = fn_00a9013c(); while (!g_01534ce0_.m_8728) { n = fn_00a9013c(); fn_00aa5484(fn_00a93508(n, t)); t = n; fn_00a935d8(g_01534ce0_.m_8732); } return 0;','Gv* g = &g_01534ce0_; s64 t = fn_00a9013c(); while (!g->m_8728) { s64 n = fn_00a9013c(); fn_00aa5484(fn_00a93508(n, t)); t = n; fn_00a935d8(g->m_8732); } return 0;','Gv* g = &g_01534ce0_; s64 n = fn_00a9013c(); while (!g->m_8728) { s64 t = n; n = fn_00a9013c(); fn_00aa5484(fn_00a93508(n, t)); fn_00a935d8(g->m_8732); } return 0;'],'int')
+H='struct Nd { Nd* m_0; Nd* m_4; int m_8; int m_12; };\nstatic inline Nd* nx(Nd* s) { Nd* n = s->m_4; if (n->m_8 < 0) n = 0; return n; }\nstatic inline Nd* nz(Nd* s) { Nd* n = s->m_4; if (n->m_8 < 0) return 0; return n; }\ntemplate<class T> static inline T* nxt(Nd* s) { Nd* n = s->m_4; if (n->m_8 < 0) return 0; return (T*)n; }\nstruct Dd : Nd { int z; };\n'
+E('00aa4b14','Nd* h, int* o','P2NdPi',['int n = 0; for (%s* s = %s(h); s; s = %s(s)) { %s n++; } return n;'%(T,N,N,b) for T,N in (('Nd','nx'),('Nd','nz'),('Dd','nxt<Dd>')) for b in ('if (o) *o = s->m_8; o++;','if (o) o[n] = s->m_8;')],'int')
+ORD="lwz"
+H=(BQ%'').replace('Gq g_01538acc_;','')
+i=H.index('extern "C" { void fn_00a7a920'); H=H[:i]+'struct Pq { char z[96]; }; struct Pt : Nd { int m_16, m_20; Nd m_24; Nd m_40; Pq m_56; char y[8]; int m_160, m_164; s64 m_168; float m_176, m_180, m_184; }; struct Gp { int z0; Nd m_4; Nd m_20; char z36[56]; Pq m_92; }; Gp g_01534c14_; extern "C" void* memcpy(void*, const void*, unsigned long);\n'
 O=[]
-D=D0+'extern const u16 mk_[16]; extern const struct { u16 m[16]; int sub[2]; } tb_;\n'
-for tb in ('tb_.m[xchar & 15]','mk_[xchar & 15]'):
-  sb='tb_.sub[xchar >> 4]' if tb[0]=='t' else '((const int*)(mk_ + 16))[xchar >> 4]'
-  for v in range(3):
-    O.append('short xchar = (p[0] & 0x7f80) >> 7; if (xchar == 255) return (p[0] & 0x7f) != 0 || p[1] != 0 ? 2 : 1; else if ((p[0] & ~0x8000) == 0 && p[1] == 0) return 0; '+['','xchar = 150 - xchar - n;','xchar = 0x96 - (xchar + n);'][v]+['xchar = -xchar - n + 150;','',''][v]+' if (xchar <= 0) return 0; else if (23 < xchar) { p[0] &= 0x8000; p[1] = 0; return -1; } else { u16 frac = TB; p[SB] &= frac; '.replace('p[SB] &= frac;','u16* q = &p[SB]; frac &= *q; *q ^= frac;').replace('TB',tb).replace('SB',sb)+' switch (xchar >> 4) { case 1: frac |= p[1]; p[1] = 0; } return frac != 0 ? -1 : 0; }')
-G('00a790c0',D,'short f(u16* p, int n)','_Z1fPti',O)
+B='Nd* s0 = g_01534c14_.m_20.m_4; Pt* s; if (s0->m_8 >= 0) s = (Pt*)s0; else s = 0; if (!s) { %s return -1; } '%LG2('sgxport.c',608,'empty port slot\\n')
+for i in ('ini(&s->m_24); ini(&s->m_40); s->m_12 = 1; s->m_16 = x; s->m_20 = k;','s->m_12 = 1; s->m_16 = x; s->m_20 = k; ini(&s->m_24); ini(&s->m_40);'):
+  for m in ('s->m_56 = g_01534c14_.m_92;','memcpy(&s->m_56, &g_01534c14_.m_92, 96);'):
+    for z in ('s->m_160 = 0; s->m_164 = -1; s->m_168 = 0; s->m_184 = 0; s->m_176 = 0; s->m_180 = 0;','s->m_160 = 0; s->m_164 = -1; s->m_168 = 0; s->m_176 = 0; s->m_180 = 0; s->m_184 = 0;'):
+      O.append(H+UL+INS+'int f(int k, int x) { '+B+i+' if (k == 1) '+m+' '+z+' unl(s); ins(s, &g_01534c14_.m_4); return s->m_8; }\n// as ._Z1fii 00a86f7c\n')
+go('00a86f7c',O)
+H=ND4+'template<class T> static inline T* nxt(Nd* s) { Nd* n = s->m_4; if (n->m_8 < 0) return 0; return (T*)n; }\nstruct Vn : Nd { char z[38]; signed char m_54; char y; short m_56[8]; }; struct Sn2 { char z[18]; short m_18; }; struct Pt { char z[16]; Sn2* m_16; int y; Nd m_24; }; struct Mg { int a, m_4, m_8; }; extern "C" { int fn_00a94c78(int); u32 fn_00a950f4(int, int); void fn_00a94c20(int); void fn_00a8e368(int, int, int, int); }\n'
+H='typedef unsigned int u32;\n'+H.replace('typedef unsigned int u32;','')
+E('00a8655c','Pt* p, Mg* q','P2PtP2Mg',['int h = p->m_16->m_18; int a = q->m_4; int b = q->m_8; if (!fn_00a94c78(h)) return; u32 v = fn_00a950f4(p->m_16->m_18, b); for (Vn* s = nxt<Vn>(&p->m_24); s; s = nxt<Vn>(s)) { if (s->m_8 == a) { for (int i = 0; i < s->m_54; i++) if (s->m_56[i] >= 0) fn_00a8e368(s->m_56[i], 7, v >> 16, v & 0xffff); } } fn_00a94c20(h);','int h = p->m_16->m_18; int a = q->m_4; int b = q->m_8; if (!fn_00a94c78(h)) return; u32 v = fn_00a950f4(p->m_16->m_18, b); int hi = v >> 16, lo = v & 0xffff; for (Vn* s = nxt<Vn>(&p->m_24); s; s = nxt<Vn>(s)) { if (s->m_8 == a) { for (int i = 0; i < s->m_54; i++) { int c = s->m_56[i]; if (c >= 0) fn_00a8e368(c, 7, hi, lo); } } } fn_00a94c20(h);'])
+H='typedef unsigned int u32; struct Pz { short a, m_2; int b[2]; %s m_12; int c[2]; %s m_24; int d[2]; int m_36; };\n'
+H0=H
+for ty in (('u32*','int*'),('int','int'),('u32','u32')):
+  H=H0%ty+stub('void','stub_00a888d4','u32, int, int, int')+stub('void','stub_00a8889c','u32, int, int, int, int')
+  E('00a88908','u32 v, Pz* p, int n','jP2Pzi',['u32* m = (u32*)p->m_12; int* w = (int*)p->m_24; if (p->m_36 > 3) { stub_00a8889c(v, n ? 8708 : 8711, (int)w, (int)m, p->m_2); } else { for (int i = 0; i < p->m_2; i++) if (m[i >> 5] & (1 << (i & 31))) stub_00a888d4(v, n ? 8706 : 8709, i, w[i]); }','u32* m = (u32*)p->m_12; int* w = (int*)p->m_24; if (p->m_36 <= 3) { int c = n ? 8706 : 8709; for (int i = 0; i < p->m_2; i++) if ((1 << (i & 31)) & m[i >> 5]) stub_00a888d4(v, c, i, w[i]); return; } stub_00a8889c(v, n ? 8708 : 8711, (int)w, (int)m, p->m_2);'])
+H=E0+'struct Cb { int a, m_4, m_8; }; struct Bk { int a, b; Cb* m_8[2]; }; struct Gv { int z, m_4; char y[40]; Bk m_48; int m_64, m_68; }; extern Gv g_01534ce0_; extern "C" void fn_00a935d8(float);\n'
+import subprocess
+fmt=re.search(r'voice command[^"]*',subprocess.run(['python3',S+'/hd.py','00a89420'],capture_output=True,text=True).stdout).group(0).replace('\n','\\n')
+L=LG2('sgxps3.c',4273,fmt,'g_01534ce0_.m_4','g_01534ce0_.m_68','g_01534ce0_.m_64')
+E('00a89420','','v',['while (g_01534ce0_.m_68 >= 0) { %s fn_00a935d8(0.0001f); } g_01534ce0_.m_68 = g_01534ce0_.m_64; g_01534ce0_.m_64 = %s; g_01534ce0_.m_48.m_8[g_01534ce0_.m_64]->m_8 = 0;'%(L,q) for q in ('g_01534ce0_.m_64 == 0','!g_01534ce0_.m_64','g_01534ce0_.m_64 ? 0 : 1')])
+exec(seg("H='struct Cq { int op","E('00a8833c'"))
+O2=O[4:5]; r,D=bat.score('00a8833c',[H+'int f(Vc* v, int op, int a, int b) { %s }\n// as ._Z1fP2Vciii 00a8833c\n'%O[4]]); print('833c',r); bat.show('00a8833c',D[0],1500)
