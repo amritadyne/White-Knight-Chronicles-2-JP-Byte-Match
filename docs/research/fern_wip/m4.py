@@ -1,8 +1,47 @@
-import j3; from j3 import *
-from pure import pure
-x='00b5a87c'
-V=dict(F.get(x) or j3.o2.get(x) or [])
-print(list(V)[:40])
-L=[(l,s) for l,s in V.items() if 'L' in l]
-F.clear(); F[x]=L+[(l+'P',pure(s)) for l,s in L]
-if __name__=='__main__': main()
+from hj import *
+from hk1 import HKV,O1
+import threading
+T=float(sys.argv[1]); W=sys.argv[2:]
+VF=lambda p,n: ' '.join('virtual void %s%d();'%(p,i) for i in range(n))
+HV='''struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
+'''
+B22='''struct B22 : hkBaseObject { u16 m_mem, m_ref; B22() { m_ref = 1; } virtual ~B22() {} void* operator new(__SIZE_TYPE__ n) { B22* b = static_cast<B22*>(TM->allocateChunk(n, 22)); b->m_mem = (u16)n; return b; } void operator delete(void* p) { TM->deallocateChunk(p, static_cast<B22*>(p)->m_mem, 22); } };
+'''
+D=[]
+def F(a_,sym,body,more=(),**o): D.append((a_,sym,body,list(more),o))
+
+for a,n,k in (('00c8df28',3,3),('00c8e20c',4,4)):
+    F(a,'._ZNK1V5isOk%dEv'%n,'struct V { float f[4]; hkBool isOk%d() const; }; static inline @{nt} nf(const float& f) { return ((*(const @{t}*)&f) & 0x7f800000) == 0x7f800000; } static inline @{rt} fi(const float& f) { return @{ng}; }\nhkBool V::isOk%d() const { return %s; }'%(n,n,' && '.join('fi(f[%d])'%x for x in range(n))),t=['int','u32'],nt=['bool','hkBool','int','char'],rt=['bool','hkBool','int'],ng=['1 - nf(f)','nf(f) ^ 1','(int)nf(f) ^ 1','bool((char)nf(f) == 0)'])
+F('00d7ce14','._Z1fPvP2EnS_S_S_','struct En; struct O { '+VF('o',11)+' virtual void x(@{ty} a, void* b, void* c); }; struct En { O* o; }; \nvoid f(void*, En* e, void* b, void*, void* c) { @{b} }',ty=['const En&','const En*','void*'],b=['e->o->x(@{rr}, b, c);','const En& r = *e; r.o->x(@{rr}, b, c);','O* o = e->o; o->x(@{rr}, b, c);'],rr=['*e','e'])
+F('00d8a7e4','._ZN2BS1sERK3hkV',HV+'static inline float mn(@{ar} a, @{ar} b) { return @{m}; }\nstruct BS { u32 z[8]; hkV m_32; void s(const hkV& h); };\nvoid BS::s(const hkV& h) { float& w = m_32(3); hkV& v = m_32; v = h; w = @{b}; w = @{c}; }',ar=['float','const float&'],b=['mn(v(0), v(1))','mn(v(1), v(0))'],c=['mn(w, v(2))','mn(v(2), w)'],m=['a < b ? a : b','b < a ? b : a','a > b ? b : a','b > a ? a : b'])
+U='union UU { V4 q; u32 i[4]; }; '
+F('00d8ad88','._ZNK2BX1gEPKtiP3hkV',HV+U+'extern @{g}; struct BX { u32 z[8]; hkV m_32; void g(const u16* d, int n, hkV* o) const; };\nvoid BX::g(const u16* d, int n, hkV* o) const { @{pp} for (int i = n - 1; i >= 0; i--) { const V4 z = {0,0,0,0}; @{kt} k = *d++; UU t; t.q = vec_madd(m_32.q, @{x}, z); t.i[3] = k | 0x3f000000; o->q = t.q; o++; } }',kt=['int','u32','u16'],pp=['','const char* gp = (const char*)g_012171e0;','const hkV* gq = (const hkV*)g_012171e0;'],g=['const float g_012171e0[32]','const hkV g_012171e0[8]'],x=['((const hkV*)(gp + k * 8))->q','((const hkV*)((const char*)gq + (k << 3)))->q','((const hkV*)((const char*)&g_012171e0[0] + k * 8))->q','((const hkV*)((u32)g_012171e0 + (u32)(k * 8)))->q','((const hkV*)&((const char*)g_012171e0)[k * 8])->q'])
+F('00dfdc04','._ZNK2BM1gER2M3',HV+'struct M3 { hkV c[3]; hkV& gc(int i) { return c[i]; } }; struct BM { u32 z[48]; hkV m_192; void g(M3& m) const; };\nvoid BM::g(M3& m) const { @{s} @{a} hkV& x = m.gc(0); @{h} x.zero(); y.zero(); w.zero(); x(0) = a; y(1) = b; w(2) = d; }',s=['const hkV& s = m_192;','const hkV* const sp = &m_192; const hkV& s = *sp;'],v=['s','m_192'],h=['hkV& y = m.gc(1); hkV& w = m.gc(2);','hkV& w = m.gc(2); hkV& y = m.gc(1);'],a=Perm(['float a = @{v}(0);','float b = @{v}(1);','float d = @{v}(2);']))
+F('00e22c80','._ZN2SM1tEv','struct SM : hkReferencedObject { u32 z[4]; float m_24, m_28, m_32, m_36; float t(); };\nstatic inline float mn(float a, float b) { return @{m}; }\nfloat SM::t() { @{b} }',b=['if (m_32 == -1.0f) return m_24; if (@{c}) m_32 = m_24; if (m_32 == -1.0f) return m_24; return mn(@{ar});','if (m_32 != -1.0f && @{c}) m_32 = m_24; return m_32 == -1.0f ? m_24 : mn(@{ar});','if (m_32 != -1.0f) { if (@{c}) m_32 = m_24; } if (m_32 == -1.0f) return m_24; return mn(@{ar});','if (m_32 != -1.0f && @{c}) { m_32 = m_24; } if (m_32 != -1.0f) { return mn(@{ar}); } return m_24;','if (m_32 == -1.0f) { return m_24; } if (@{c}) { m_32 = m_24; } float r = m_24; if (m_32 != -1.0f) r = mn(@{ar}); return r;'],c=['__builtin_fabsf(m_32 - m_24) < m_36','m_36 > __builtin_fabsf(m_32 - m_24)'],ar=['m_24, m_32','m_32, m_24'],m=['(float)__fsel(a - b, b, a)','(float)__fsel(b - a, a, b)'])
+F('00e3b220','._ZNK2AT1lEv','struct En { u16 t; u16 a; u32 b[4]; En* n; int ty() const { return t; } }; struct AT { u32 z[4]; En* m_16; En* m_20; En* l() const; };\nEn* AT::l() const { @{b} }',b=['En* e = m_16; if (!e) return e; for (En* n = m_20; n->ty() > 22; n = n->n) e = n; return e;','En* e = m_16; if (!e) return e; En* n = m_20; while (n->ty() > 22) { e = n; n = e->n; } return e;','En* e = m_16; if (!e) return e; En* n = m_20; while (true) { if (n->ty() <= 22) return e; e = n; n = n->n; }','En* e = m_16; if (e) { En* n = m_20; while (n->ty() > 22) { e = n; n = n->n; } } return e;'])
+F('00e52ae0','._ZN2CM1rEi','struct CI { u8 z[4]; u16 m_4; u16 a, b, c; u16 m_12; }; struct CM { u32 z[4]; u16 m_16; u8 y[42]; CI* m_60; enum R { A, B }; R r(int n); };\nCM::R CM::r(int n) { @{b} }',b=['u8 s = m_16 + n; int t = m_60->m_4 + m_16 + n; if (t > m_60->m_12 - 2) return B; m_16 = s; return A;'])
+IN='struct In { int a, b, c, d; void* e; int f; void clr() { @{z} } void add(int x, int y, int w) { b += x; c += y; d += w; } }; static inline int bo(@{pt} a, @{pt} b) { return @{bx}; } struct IC { u32 z[3]; struct At { u32 x[3]; } m_12; int m_24; int m_28; int m_32; int m_36; void g(In& i); };\nvoid IC::g(In& i) { @{ee} '
+Z=['a = 0; b = 0; c = 0; d = 0;','d = 0; a = 0; b = 0; c = 0;','d = 0; c = 0; b = 0; a = 0;','d = 0; b = 0; c = 0; a = 0;']
+OO=dict(z=Z,pt=['const void*','void*'],bx=['int((const char*)b - (const char*)a)','(int)b - (int)a','int((unsigned long)b - (unsigned long)a)'],ee=['i.e = &m_12; i.f = bo(&m_12, &m_24);','void* a = &m_12; i.e = a; i.f = bo(a, &m_24);','int n0 = bo(&m_12, &m_24); i.e = &m_12; i.f = n0;'])
+Z2=['a = 0; b = 16; c = 0; d = 0;','d = 0; b = 16; c = 0; a = 0;','d = 0; c = 0; b = 16; a = 0;']
+F('00e595a0','._ZN2IC1gER2In',IN+'i.c = 7; i.d = 8; i.a = 0; i.b = 384; }',**OO)
+F('00e61e74','._ZN2IC1gER2In',IN+'i.clr(); i.a += m_24; i.b += m_28; i.c += m_32; i.d += m_36; }',**OO)
+F('00e61284','._ZN2IC1gER2In',IN+'i.clr(); int n = m_28; @{q} }',q=['i.d = n; i.c = n; i.b = 64 + (n * 64 + n * 16);','i.d += n; i.c += n; i.b += n * 80 + 48;','i.b = 16 + n * 80 + 48; i.c = n; i.d = n;'],**dict(OO,z=Z2))
+F('00e5f280','._ZN2IC1gER2In',IN+'i.clr(); int n = m_28; @{q} }',q=['i.d = 6 * n; i.c = 6 * n; i.b = 16 + ((n * 36 + n * 1296 + 83) & ~15);','i.d += 6 * n; i.c += 6 * n; i.b += (n * 32 + n * 4 + n * 1296 + 83) & ~15;','i.b += (n * 36 + n * 1296 + 83) & ~15; i.c += 6 * n; i.d += 6 * n;'],**dict(OO,z=Z2))
+F('00e5dfdc','._ZN2IC1gER2In',IN+'i.clr(); int n = m_28; @{q} }',q=['i.d = 3 * n; i.c = 3 * n; i.b = 16 + ((2 * (n * 144) + n * 20 + 51) & ~15);','i.d += 3 * n; i.c += 3 * n; i.b += (2 * (n * 16 + n * 128) + (n * 16 + n * 4) + 51) & ~15;','i.b += (n * 288 + n * 20 + 51) & ~15; i.c += 3 * n; i.d += 3 * n;'],**dict(OO,z=Z2))
+F('00e661b4','._Z1fR2Rt','struct Rt { u32 z[28]; float m_112, m_116; };\nhkBool f(Rt& r) { @{b} }',b=['return r.m_112 > 0.0f && r.m_116 > 0.0f;'])
+F('00e702c8','._ZN2SA3addERKS_','struct Sz { int m_8, m_12, m_16, m_20; void add(const Sz& o) { @{b} } }; struct SA { u32 z[2]; Sz s; void add(const SA& o); };\nstatic inline int mx(int a, int b) { return @{m}; }\nvoid SA::add(const SA& o) { @{c} }',c=['s.add(o.s);','Sz& t = s; const Sz& u = o.s; t.add(u);'],m=['a > b ? a : b','a < b ? b : a','b > a ? b : a'],b=['m_8 = mx(m_8, o.m_8); m_12 += o.m_12; m_16 += o.m_16; m_20 += o.m_20;','m_12 += o.m_12; m_16 += o.m_16; m_20 += o.m_20; m_8 = mx(m_8, o.m_8);','m_20 += o.m_20; m_8 = mx(m_8, o.m_8); m_12 += o.m_12; m_16 += o.m_16;'])
+D[-1]=(D[-1][0],D[-1][1],D[-1][2].replace('static inline int mx(int a, int b) { return @{m}; }\n','').replace('struct Sz','static inline int mx(int a, int b) { return @{m}; }\nstruct Sz',1),D[-1][3],D[-1][4])
+F('00e79290','._Z1fP2EnS0_PvS1_S1_'.replace('S1_S1_','S1_S1_'),'extern "C" void fn_00e7b0b0(void* e, void* b, void* c, void* d); struct En { u8 z[11]; u8 m_11; u32 y; u32 m_16; };\nvoid f(En* x, En* e, void* b, void* c, void* d) { @{b} }',b=['if (!(e->m_11 & 32)) fn_00e7b0b0(&e->m_16, e, b, d);','if (!(e->m_11 & 32)) ((void (*)(void*, void*, void*, void*))fn_00e7b0b0)(&e->m_16, e, b, d);'])
+F('00e65574','._Z1fP2Ct','struct O { '+VF('o',8)+' virtual hkBool x(); }; struct Ct { u32 z[3]; O* m_12; };\nhkBool f(Ct* c) { @{b} }',b=['return c->m_12->x();','hkBool b = c->m_12->x(); return b;','return (bool)c->m_12->x();'])
+for a,fs in (('00e73f0c','00e7a0f0 00e7a0c4 00e74868 00e740a8 00e74008 00e73fdc 00e73fb0'),('00e75368','00e7a0f0 00e7a0c4 00e765a0 00e754bc 00e7541c 00e753f0 00e753c4'),('00e79f70','00e7a0f0 00e7a0c4 00e7a1f8 00e7a144 00e7a024 00e79ff8 00e79fcc')):
+    f=['(void*)fn_'+x for x in fs.split()]
+    F(a,'._Z1fP2FT','extern "C" { '+' '.join('void fn_%s();'%x for x in fs.split())+' } struct FT { void* f[12]; hkBool m_48; };\nvoid f(FT* t) { t->f[0] = %s; t->m_48 = true; t->f[11] = %s; @{b} }'%(f[0],f[2]),b=['@{z1} t->f[6] = %s; t->f[7] = %s; t->f[8] = %s; t->f[9] = %s; t->f[1] = %s; @{z2}'%(f[3],f[4],f[5],f[6],f[1])],z1=['t->f[5] = 0;',''],z2=['t->f[10] = 0; t->f[2] = 0; t->f[3] = 0; t->f[4] = 0;','t->f[2] = 0; t->f[3] = 0; t->f[4] = 0; t->f[5] = 0; t->f[10] = 0;','t->f[4] = 0; t->f[10] = 0; t->f[2] = 0; t->f[3] = 0;','t->f[4] = 0; t->f[5] = 0; t->f[10] = 0; t->f[2] = 0; t->f[3] = 0;','t->f[10] = 0; t->f[2] = 0; t->f[3] = 0; t->f[4] = 0; t->f[5] = 0;'])
+F('00eb771c','._ZN2EB3addERK2Tr',HV+'struct Tr { hkV a, b, c; }; struct EB { u32 z[36]; hkV* m_144; u32 y[3]; hkV* m_160; u32 x[3]; hkV* m_176; u32 w[3]; int m_192; void add(const Tr& t); };\nvoid EB::add(const Tr& t) { int& n = m_192; @{b} }',b=['int i = n; m_176[i] = t.a; m_144[i] = t.b; m_160[i] = t.c; n = i + 1;','const int i = n; m_176[i] = t.a; m_144[i] = t.b; m_160[i] = t.c; n = i + 1;','int i = n; int j = i + 1; m_176[i] = t.a; m_144[i] = t.b; m_160[i] = t.c; n = j;'])
+F('00f06330','._ZN1M1nEv',HV+'struct M { hkV c[3]; void n(); }; static inline float mn(@{ar} a, @{ar} b) { return @{m}; }\nvoid M::n() { float& a = c[0](0); hkV& x = c[1]; hkV& y = c[2]; float& b = c[1](1); float& d = c[2](2); float m = @{e}; c[0].zero(); x.zero(); y.zero(); a = m; b = m; d = m; }',ar=['float','const float&'],e=['mn(mn(a, b), d)','mn(a, mn(b, d))'],m=['(float)__fsel(a - b, b, a)','(float)__fsel(b - a, a, b)'])
+if __name__=='__main__':
+    for a,sym,body,more,o in D:
+        if W and a not in W: continue
+        if os.path.exists(S+'/hkok/%s.cpp'%a): continue
+        try: go(a,sym,body,dict(O1,**o),T,more,hk=HKV)
+        except Exception as e: print(a,'ERR',repr(e)[:200])

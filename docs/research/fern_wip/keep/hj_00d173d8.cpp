@@ -5,12 +5,12 @@ struct hkFinishLoadedObjectFlag { int m_finishing; };
 struct hkThreadMemory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); void freeStack(void* p) __asm__("fn_00c90708"); };
 extern __thread hkThreadMemory* hkThreadMemory__s_threadMemoryInstance;
 #define TM hkThreadMemory__s_threadMemoryInstance
-struct hkBaseObject {  virtual ~hkBaseObject() ; virtual void __first_virtual(); };
+struct hkBaseObject { hkBaseObject() { }  hkBaseObject(int) {} virtual ~hkBaseObject() ; virtual void __first_virtual(); };
 struct hkReferencedObject : hkBaseObject {
     s16 m_memSizeAndFlags; s16 m_referenceCount;
-    hkReferencedObject() { m_referenceCount = 1; } hkReferencedObject(const hkReferencedObject&) { m_referenceCount = 1; }
+    hkReferencedObject() : m_referenceCount(1) {} 
     hkReferencedObject(hkFinishLoadedObjectFlag) {}
-    virtual ~hkReferencedObject() ;
+    virtual ~hkReferencedObject() { m_referenceCount = 0; }
     virtual void calcContentStatistics(void* collector, const void* cls) const;
     void* operator new(__SIZE_TYPE__ n) { hkReferencedObject* b = static_cast<hkReferencedObject*>(TM->allocateChunk(n, 27)); b->m_memSizeAndFlags = (u16)n; return b; }
     void* operator new(__SIZE_TYPE__, void* p) { return p; }
@@ -27,7 +27,7 @@ template <class T> struct hkArray { T* m_data; int m_size; int m_capacityAndFlag
   void pushBack(const T& t) { if (m_size == (m_capacityAndFlags & 0x3fffffff)) fn_00c86620(this, sizeof(T)); m_data[m_size] = t; m_size++; }
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
-struct BE { const char* a; const char* b; }; struct CR; struct PP { const BE* p; }; struct Mp { u32 z[4]; void ct(const BE* p) __asm__("fn_01056a94"); Mp(const BE* l) { ct(l); } void ins(const char* k, const char* v) __asm__("fn_01056a84"); };
-struct CC : hkReferencedObject { u32 z[6]; CC(const CR* n) __asm__("fn_00cee8ac"); virtual void c0(); }; struct BR : CC { hkArray<void*> m_32; Mp m_44, m_60; BR(const BE* l, const CR* n); virtual void r0(); };
-BR::BR(const BE* l, const CR* n) : CC(n), m_44(l), m_60(l) { if (l) { for (int i = 0; l[i].a != 0; i++) { m_44.ins(l[i].a, l[i].b); m_60.ins(l[i].b, l[i].a); } } }
+struct BE { const char* a; const char* b; }; struct CR; struct PP { const BE* p; PP() {} PP(const BE* l) : p(l) {} }; struct Mp { u32 z[3]; void ct(PP p) __asm__("fn_01056a94"); Mp(const PP& l) { ct(l); } void ins(const char* k, const char* v) __asm__("fn_01056a84"); };
+struct CC : hkReferencedObject { u32 z[6]; CC(const CR* n) __asm__("fn_00cee8ac"); virtual void c0(); }; struct BR : CC { hkArray<void*> m_32; Mp m_44; u32 pd; Mp m_60; BR(const BE* l, const CR* n); virtual void r0(); };
+BR::BR(const BE* l, const CR* n) : CC(n), m_44(l), m_60(l) { if (l != 0) for (int i = 0; l[i].a; i++) { const BE* p = &l[i]; m_44.ins(p->a, p->b); m_60.ins(p->b, p->a); } }
 // as ._ZN2BRC1EPK2BEPK2CR 00d173d8

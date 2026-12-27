@@ -41,6 +41,7 @@ for p in sorted(glob.glob(S+'/dtok/*.cpp')+glob.glob(S+'/hkok/*.cpp')):
         if sy.endswith('D2Ev') and sy[:-4]+'D1Ev' not in nm: sy=sy[:-4]+'D1Ev'
         z=fix(sy).replace('._Z1f','._Z10f_'+a,1); t+=f'// as {z} {ad}\n'; done.add(ad)
         if not re.match(r'\.(fn_|stub_)',z): SY.append(f'{ad} {z}')
+        if 'C2E' in z and sy.replace('C2E','C1E',1) not in nm: SY.append(f'{ad} '+z.replace('C2E','C1E',1))
     open(f'{S}/hand/'+('dtor_' if 'hkok' not in p or a<'00100000' else 'u1_' if '00ac7000'<=a<'00ae0000' else 'u2_' if '00ae0000'<=a<'00ae8300' else 'o3_' if a<'00b8b000' else 'o3_' if '00c5f000'<=a<'00c86000' else 'hk3_' if open(p).readline().startswith('// flags: -O3 -fno-strict') else 'hklock_')+f'{a}.cpp','w').write(t); n+=1
 print(n,len(done))
 open(S+'/hand_syms.txt','w').write('\n'.join(SY)+'\n')

@@ -43,8 +43,23 @@ H='''  - **Havok, first batch (27 December): %s functions**, `src/game/hk3_*.cpp
       buffer swap r22-r24), 00f6c15c 5, 00d173d8 35, 00e7281c 28, 00e7348c 20,
       00f47328 26, 00f9dba0 31, 00e5c8e4 135, 00ca48ec 25, 00cd8284 18,
       00e5f7e8 22, 00df6978 00df6b2c 00df7554 00df762c 15. Not written:
-      00d83480, 00cb6650, 00cb6928, 00d97754, 00e70b50,
-      00fd5730, 00fd6de0, 00ca9ea0, 00d83d40.
+      00cb6650, 00e70b50, 00fd5730, 00fd6de0.
+    - **Then the small singles** (list the open functions by size, read 30 at a
+      time with `hd.py`, write one table of 40-60 templates, run each for two
+      seconds): 65 functions up to 132 bytes in 20 minutes, the best rate of the
+      session. What closed the second round: `const int h = m_h;` as a local
+      first turns `cmpw i,h; ble` into `cmpw h,i; bge` (tree operands are
+      ordered by age, 00cb7ef0); a loop over `getSize()` that does not reload
+      it = the count in a local; `(x & ~m)` operand order follows which operand
+      is a named local (00d86684); `(float)__fsel(a - b, b, a)` is Havok's
+      hkMath::min2 (00e22c80, 00f98380); an enum of two values returns through
+      `clrldi 63`, of four through `clrldi 62`; a double dead vtable store
+      names every class between, so 00dbce4c has one more base than 00dbe2a8.
+      Near: 00c8df28 00c8e20c 8, 00caa71c 10, 00d75c60 8, 00d7ce14 3, 00dfdc04
+      7, 00dfd5e4 6, 00e73f0c 00e75368 00e79f70 00e79290 2, 00f5cc38 00f5cc88
+      3, 00f770b0 2, 00f983d0 4.
+    - Rate: 190 functions in 1 h 45 min of Havok against 10-12 in 75 minutes at
+      the end of FIOS.
     - FIOS stopped at: 00ae1b24 6, 00ab8688 8, 00acc974 10, 00ae37a0 8, 00ad0b98
       52, 00ad45fc 61, 00ae67fc (one pair and an order); not written 00ae8258,
       00ada7a4, 00acbf3c.
@@ -54,9 +69,8 @@ s=open(R+'config/jobs.txt').read(); a='[ ] Havok, 0xc80000-0x1000000 (Fern, once
 open(R+'config/jobs.txt','w').write(s.replace(a,'[~] Havok, 0xc80000-0x1000000 (taken by Fern, 2026-12-27; once'))
 put('HANDOFF.md','''- **FIOS (0xac7650-0xae8258)** pays best: plain C++, `-O2`, about 130 open under
   1 KB. Write them with `tools/research/fast/` (README; grep "FIOS" in history).
-''','''- **Havok pairs** (Fern, 27 December) pay best now: `copies.py` pairs with
-  `tools/research/fast/hj.py`; statement orders from fnv_decomp (credit it).
-  FIOS (0xac7650-0xae8258) is down to hard ones; both lists: grep "first batch".
+''','''- **Havok** (Fern) pays best: `copies.py` pairs and small singles with `hj.py` in
+  `tools/research/fast/`; FIOS is down to hard ones. Grep "Havok, first batch".
 ''')
 for f in 'hd.py hj.py hk0.py hk1.py'.split(): shutil.copy(S+'/'+f,R+'tools/research/fast/'+f)
 open(R+'tools/research/fast/README.md','a').write('''- `hd.py ADDR...`: the target on one line with the names of vtables, strings and
