@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" { static void __attribute__((noinline)) stub_00086b74(void* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); } } extern "C" { static void __attribute__((noinline)) stub_00086b30(void* p0, float x) { __asm__ volatile ("" : : "f"(x), "r"(p0)); } }  extern "C" void fn_00086bd8(void* s, int k, float x) { switch (k) { case 0: stub_00086b74(s, (int)x); break; case 1: stub_00086b30(s, x); break; default: stub_00086b74(s, 0); } }
