@@ -1,28 +1,18 @@
-import os,re,itertools
-S=os.environ['S']
-t=open(S+'/u2/n3.py').read(); T0=t; exec(t[:t.index("H='struct Wv")]); t=T0
-LE='static inline u32 le(u32 x) { return (x << 24) | ((x << 8) & 0xff0000) | ((x >> 8) & 0xff00) | (x >> 24); }\n'
-i=t.index("struct Tb {"); j=t.index("'+stub('Rs*'")
-H=LE+t[i:j].replace('\\n','\n').replace("struct E5 { u32 m_0, m_4, m_8; }; struct T5 { u32 a[4]; E5 v[1]; };","struct E5 { u32 m_0, m_4, m_8; }; struct T5 { u32 a[2]; E5 v[1]; };")+'struct E8 { u32 m_0, m_4; }; struct TE { u32 a[2]; E8 v[1]; }; struct S1 { u32 a, m_4; u32 m_8[1]; };\n'+stub('Rs*','stub_00a93b0c','int, const char*')
-H=H.replace('T2* m_60','struct TE* m_60')
-H0=H; H+='extern u8 g_012043a0_[];\n'
-H=H0
-B='if ((bit >> ((e->m_0 >> 4) & 15)) & 1) { if (o) o[c] = r->m_20 + le(e->m_4); c++; } '
-E('00a949cc','int id, char** o, int bit, const char* n','iPPciPKc',['Rs* r = stub_00a93b0c(id, n); if (!r) return 0; if (!r->m_60) return 0; int c = 0; E8* e = r->m_60->v; for (int i = 0; i < r->m_64; i++, e++) { '+B+'} return c;','Rs* r = stub_00a93b0c(id, n); if (!r) return 0; E8* e; if (!r->m_60) return 0; int n1 = r->m_64; int c = 0; e = r->m_60->v; for (int i = 0; i < n1; i++, e++) { '+B+'} return c;','Rs* r = stub_00a93b0c(id, n); if (!r) return 0; if (!r->m_60) return 0; int c = 0; int i = 0; for (E8* e = r->m_60->v; i < r->m_64; i++, e++) { '+B+'} return c;'],'int')
-H=H0+'struct Sm { signed char m_0, m_1; short m_2; short m_4, m_6; }; struct So { int m_0, m_4, m_8; float m_12; int m_16; };\nstatic inline short lh(unsigned short x) { return (x << 8) | (x >> 8); }\n'
+exec(open(__import__('os').environ['S']+'/u2/f1.py').read())
+h='struct Sx; struct Ev { Sx* s; u32 a; }; struct E2 { Sx* s; int m_4, m_8, m_12, m_16; }; struct Sx { char z[1072]; int m_1072; char y[116]; void (*m_1192)(E2*); int m_1196; char x[72]; void (*m_1272[4])(Ev*); u32 m_1288[4]; u32 m_1304; };\n'
+SW='switch (t) { case 0: k = 0; break; case 1: k = 1; break; case 2: k = 10; break; case 3: k = 11; break; case 4: k = 12; break; case 5: k = 13; break; case 6: k = 14; break; case 7: k = 15; break; default: return; }'
 O=[]
-for K in ('* (1.0f / 4096)','/ 4096.0f'):
-  for q in ('E8* e = &((TE*)r->m_44)->v[k]; if (j >= 0 && j <= (int)le(e->m_0) - 1) { u32 b = le(e->m_4); z = 1; if (o) { Sm* s = (Sm*)(r->m_20 + b) + j; BODY } }','E8* e = &((TE*)r->m_44)->v[k]; if (j >= 0 && j <= (int)le(e->m_0) - 1) { Sm* s = (Sm*)(r->m_20 + le(e->m_4)) + j; if (o) { BODY } z = 1; }','if (j >= 0 && j <= (int)le(r->m_44->v[k][0]) - 1) { Sm* s = (Sm*)(r->m_20 + le(r->m_44->v[k][1])) + j; if (o) { BODY } z = 1; }','if (j >= 0 && j <= (int)le(r->m_44->v[k][0]) - 1) { Sm* s = (Sm*)(r->m_20 + le(r->m_44->v[k][1])) + j; z = 1; if (o) { BODY } }'):
-    for bd in ('o->m_0 = s->m_0; o->m_4 = s->m_1; o->m_8 = lh(s->m_2); o->m_12 = lh(s->m_4) KK; o->m_16 = lh(s->m_6) >> 5;',):
-        O.append('Rs* r = stub_00a93b0c(id, "GetWaveSurroundInfo"); int z = 0; if (r && r->m_44 && k >= 0 && k <= r->m_48 - 1) { '+q.replace('BODY',bd).replace('KK',K)+' } return z;')
-E('00a9415c','int id, int k, int j, So* o','iiiP2So',O,'int')
-H=LE+'struct Ix { u32 m_0; int m_4, m_8; u32* m_12; void* m_16; }; extern "C" int fn_00bc97a0(const char*, const char*);\n'
+for z in ('s->m_1072 = 4; v.m_8 = k; v.m_12 = 0; v.m_16 = s->m_1196; v.m_4 = 4; v.s = s; s->m_1192(&v);','s->m_1072 = 4; v.s = s; v.m_4 = 4; v.m_16 = s->m_1196; v.m_12 = 0; v.m_8 = k; s->m_1192(&v);','v.s = s; v.m_4 = 4; v.m_8 = k; v.m_12 = 0; v.m_16 = s->m_1196; s->m_1072 = 4; s->m_1192(&v);'):
+ for dc in ('Ev e;','E2 v; Ev e;','Ev e; E2 v;'):
+  O.append((h,'%s e.s = s; for (u32 i = 0; i < s->m_1304; i++) { e.a = s->m_1288[i]; s->m_1272[i](&e); } int k; %s if (s->m_1192) { %s __builtin_memset(&v, 0, 20); %s }'%(dc,SW,'E2 v;' if dc=='Ev e;' else '',z)))
+go('00a30af4','Sx* s, u32 t','P2Sxj',O,'void',900)
+# 343e4
+h=U('00a2e6f8','u32')+U('00a423b0','void*, void*, void*, void*, void*, void (*)(), void*')
+h='struct Ow { char z[1092]; int m_1092; }; struct B16 { int v[4]; }; struct B12 { int v[3]; }; struct Rq { Ow* m_0; u8 m_4; int m_8; B16 m_12; B16 m_28; B12 m_44; u32 m_56; int y[2]; int m_68, m_72; }; struct St { u32 m_0; B16 m_4, m_20; B12 m_36; }; struct Ar { u8 a; Ow* b; St* c; };\n'+U('00a2e6f8','u32')+U('00a423b0','void*, int, int, u32, int, void (*)(), Ar*')+X('void','00a316d8','')
+C='u32 e = stub_00a423b0(x, q->m_8, q->m_72, q->m_56, q->m_68, fn_00a316d8, &a);'
 O=[]
-for z in ('u32 v = a[m]; u32 q = le(v); const char* s; if (v == 0) s = ""; else s = (const char*)(q + b); int c = fn_00bc97a0(s, n);','const char* s = at(b, a[m]); int c = fn_00bc97a0(s, n);'):
-  for br in ('if (c > 0) hi = m - 1; else if (c < 0) lo = m + 1; else { *o = m; return x->m_16; }','if (c <= 0) { lo = m + 1; if (c >= 0) { *o = m; return x->m_16; } } else hi = m - 1;'):
-    for dc in ('u32 b = x->m_0; if (b == 0) return 0; int hi = x->m_8 - 1; int lo = 0; u32* a = x->m_12; ','u32 b = x->m_0; if (b == 0) return 0; u32* a = x->m_12; int lo = 0; int hi = x->m_8 - 1; '):
-      for md in ('((hi - lo) >> 1) + lo','lo + ((hi - lo) >> 1)'):
-        for en in ('int w = x->m_4; if (w >= 0 && *d < 0) *d = w; return 0;','if (x->m_4 >= 0 && *d < 0) *d = x->m_4; return 0;'):
-            O.append(dc+'while (lo <= hi) { int m = '+md+'; '+z+' '+br+' } '+en)
-H+='extern u8 g_012043a0_[];\nstatic inline const char* at(u32 b, u32 v) { u32 o = le(v); if (v == 0) return (char*)g_012043a0_; return (const char*)(o + b); }\n'
-E('00a93978','Ix* x, const char* n, int* o, int* d','P2IxPKcPiS3_',O,'void*')
+for af in ('a.a = q->m_4 | 80; a.b = w; a.c = s;','a.b = w; a.a = q->m_4 | 80; a.c = s;'):
+ for cp in ('s->m_4 = q->m_12; s->m_20 = q->m_28; s->m_36 = q->m_44;',):
+  O.append((h,'Ow* w = q->m_0; if (!w) return 3; if (w->m_1092 == 4) return 14; %s Ar a; u32 e; if (q->m_56 > 1398) { %s %s } else { %s %s } if (e) { if (s->m_0) return s->m_0; s->m_0 = stub_00a2e6f8(e); } return s->m_0;'%(cp,af,C[4:],af.replace(' | 80',''),C[4:])))
+  O.append((h,'Ow* w = q->m_0; if (!w) return 3; if (w->m_1092 == 4) return 14; %s Ar a; u32 e; if (q->m_56 > 1398) { %s %s } else { %s %s } if (e) { if (s->m_0 == 0) s->m_0 = stub_00a2e6f8(e); } return s->m_0;'%(cp,af,C[4:],af.replace(' | 80',''),C[4:])))
+go('00a343e4','Rq* q, St* s, void* x','P2RqP2StPv',O,'u32',1300)

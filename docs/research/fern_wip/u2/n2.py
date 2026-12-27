@@ -1,17 +1,32 @@
-import os,re,itertools
-S=os.environ['S']
-t=open(S+'/u2/h6.py').read(); exec(t[:t.index("H='''typedef long")])
-LE='static inline u32 le(u32 x) { return (x << 24) | ((x << 8) & 0xff0000) | (x >> 24) | ((x >> 8) & 0xff00); }\n'
-H='struct Wv { char z[8]; u32 m_8; u32 m_12; };\n'+LE+stub('Wv*','stub_00a9360c','void*')
-E('00a93794','void* p','Pv',['Wv* w = stub_00a9360c(p); int r; if (w != 0) r = le(w->m_8); else r = -1; return r;','Wv* w = stub_00a9360c(p); return w ? (int)le(w->m_8) : -1;'],'int')
-E('00a937e4','void* p','Pv',['Wv* w = stub_00a9360c(p); int r; if (w != 0) r = le(w->m_12) & 0x7fffffff; else r = -1; return r;','Wv* w = stub_00a9360c(p); return w ? (int)(le(w->m_12) & 0x7fffffff) : -1;'],'int')
-H=LE+'struct Tb { u32 a[2]; u32 v[1]; }; struct T2 { u32 a[2]; u32 v[1][2]; }; struct T5 { u32 a[4]; u32 v[1][3]; }; struct Rs { u32 z0[5]; char* m_20; u32 z24; T2* m_28; int m_32; Tb* m_36; T2* m_40; T2* m_44; int m_48; Tb* m_52; int m_56; T2* m_60; int m_64; u32 z68[3]; Tb* m_80; int m_84; u32 z88[2]; T5* m_96; int m_100; T5* m_104; int m_108; u32 z112[29]; int m_x; u32 q[50]; };\n'+stub('Rs*','stub_00a93b0c','int, const char*')
-E('00a950f4','int id, int k','ii',['Rs* r = stub_00a93b0c(id, "FindAdsr"); if (r && r->m_80 && k >= 0 && k <= r->m_84 - 1) return (void*)le(r->m_80->v[k]); return 0;','Rs* r = stub_00a93b0c(id, "FindAdsr"); u32 o = 0; if (r && r->m_80 && k >= 0 && k <= r->m_84 - 1) o = le(r->m_80->v[k]); return (void*)o;','Rs* r = stub_00a93b0c(id, "FindAdsr"); u32 o; if (r && r->m_80 && k >= 0 && k <= r->m_84 - 1) o = le(r->m_80->v[k]); else o = 0; return (void*)o;'],'void*')
-E('00a942e4','int id, int k','ii',['Rs* r = stub_00a93b0c(id, "GetWaveSurroundCount"); if (r && r->m_44 && k >= 0 && k <= r->m_48 - 1) return le(r->m_44->v[k][0]); return 0;','Rs* r = stub_00a93b0c(id, "GetWaveSurroundCount"); u32 o; if (r && r->m_44 && k >= 0 && k <= r->m_48 - 1) o = le(r->m_44->v[k][0]); else o = 0; return o;'],'int')
-for a,n,m,c in (('00a93fa0','GetWaveSurroundTop','m_44','m_48'),('00a93cac','GetWaveMarkerTop','m_40','m_48')):
-    E(a,'int id, int k, int* n','iiPi',['Rs* r = stub_00a93b0c(id, "%s"); if (r && r->M && k >= 0 && k <= r->C - 1) { *n = le(r->M->v[k][0]); return r->m_20 + le(r->M->v[k][1]); } return 0;'.replace('M',m).replace('C)','x').replace('r->C',"r->"+c)%n,'Rs* r = stub_00a93b0c(id, "%s"); if (!r) return 0; if (!r->M || k < 0 || k > r->C - 1) return 0; *n = le(r->M->v[k][0]); return r->m_20 + le(r->M->v[k][1]);'.replace('M',m).replace('r->C','r->'+c)%n],'char*')
-for a,n,m,c in (('00a96f20','FindConf','m_104','m_108'),('00a96fd8','FindBusParam','m_96','m_100')):
-    H2=H; H+='extern u8 g_012043a0_[];\n'
-    E(a,'int id, int k','ii',['Rs* r = stub_00a93b0c(id, "%s"); if (!r) return 0; if (!r->M || k < 0 || k > r->C - 1) return 0; if (r->M->v[k][0] == 0) return (char*)g_012043a0_; return r->m_20 + le(r->M->v[k][0]);'.replace('M',m).replace('r->C','r->'+c)%n,'Rs* r = stub_00a93b0c(id, "%s"); if (r && r->M && k >= 0 && k <= r->C - 1) { if (r->M->v[k][0]) return r->m_20 + le(r->M->v[k][0]); return ""; } return 0;'.replace('M',m).replace('r->C','r->'+c)%n],'const char*')
-    H=H2
-E('00a952ac','int id, int k, int* n','iiPi',['Rs* r = stub_00a93b0c(id, "FindRgn"); if (r && r->m_28 && k >= 0 && k <= r->m_32 - 1) { *n = le(r->m_28->v[k][0]); if (*n > 0) return r->m_20 + le(r->m_28->v[k][1]); } return 0;'],'char*')
+zz=open(__import__('os').environ['S']+'/u2/n1.py').read()
+exec(open(__import__('os').environ['S']+'/u2/f1.py').read())
+s=zz[zz.index("\nh=U('00a2e6f8','u32')"):zz.index("\nh='struct Nd")].replace('(*m_76)(int,','(*m_76)(u32,').replace('(*m_28)(int,','(*m_28)(u32,').replace('int m_1096; int m_1100','u32 m_1096; u32 m_1100')
+exec(s)
+O=[]
+h0='struct Cx { char z[1028]; int m_1028; char y[60]; int m_1092; };\n'
+for pt in ('u32','Cx*'):
+ h=h0+'struct Nd { char z[12]; int m_12, m_16; char y[48]; TT* m_68; }; struct Gv { char z[36]; Nd* (*m_36)(int); char y[180]; void (*m_220)(PT, int); char x[24]; u32 m_248; char w[32]; int m_284; }; extern "C" { extern Gv* g_01531660_; }\n'.replace('PT',pt)
+ for tt in ('Gv*',):
+  for l in ('for (u32 i = 0; i < G->m_248; i++) { Nd* n = G->m_36(i); if (n && (n->m_16 == c->m_1028 || n->m_12 == c->m_1028)) n->m_68[id] = 0; }','for (u32 i = 0; i < G->m_248; i++) { Nd* n = G->m_36(i); if (n) { int k = c->m_1028; if (n->m_16 == k || n->m_12 == k) n->m_68[id] = 0; } }','for (u32 i = 0; i < G->m_248; ++i) { Nd* n = G->m_36(i); if (!n) continue; if (n->m_16 != c->m_1028 && n->m_12 != c->m_1028) continue; n->m_68[id] = 0; }'):
+   O.append((h.replace('TT',tt),('if (c->m_1092 != 2) return; Gv* g = G; if (!g || !on || !g->m_284) return; g->m_220(%s, id); '%('(u32)c' if pt=='u32' else 'c')+l).replace('G->','g_01531660_->').replace('= G;','= g_01531660_;')))
+go('00a2ffc4','u16 id, int on, Cx* c','tiP2Cx',O,'void',900)
+h='struct Sx; struct Ev { Sx* s; u32 a; }; struct E2 { Sx* s; int m_4, m_8, m_12, m_16; }; struct Sx { char z[1072]; int m_1072; char y[116]; void (*m_1192)(E2*); int m_1196; char x[72]; void (*m_1272[4])(Ev*); u32 m_1288[4]; u32 m_1304; };\n'
+O=[]
+for l in ('e.a = s->m_1288[i]; s->m_1272[i](&e);','int* q = 0; e.a = s->m_1288[i]; s->m_1272[i](&e);'):
+ for dc in ('Ev e; E2 v;','E2 v; Ev e;'):
+  for ini in ('memset(&v, 0, 20);',):
+   for st in ('s->m_1072 = 4; v.m_8 = k; v.m_16 = s->m_1196; v.m_4 = 4; v.s = s;','v.s = s; s->m_1072 = 4; v.m_4 = 4; v.m_8 = k; v.m_12 = 0; v.m_16 = s->m_1196;'):
+    for sw in ('case 0: k = 0; break; case 1: k = 1; break; case 2: k = 10; break; case 3: k = 11; break; case 4: k = 12; break; case 5: k = 13; break; case 6: k = 14; break; case 7: k = 15; break; default: return;','case 7: k = 15; break; case 6: k = 14; break; case 5: k = 13; break; case 4: k = 12; break; case 3: k = 11; break; case 2: k = 10; break; case 1: k = 1; break; case 0: k = 0; break; default: return;'):
+     O.append(('extern "C" void* memset(void*, int, unsigned int);\n'+h,'%s e.s = s; for (u32 i = 0; i < s->m_1304; i++) { %s } int k; switch (t) { %s } if (s->m_1192) { %s %s s->m_1192(&v); }'%(dc,l,sw,ini,st)))
+go('00a30af4','Sx* s, u32 t','P2Sxj',O,'void',900)
+h=U('00a2e4f8','int*, Cx*')+U('00a2e57c','int*, Cx*')+'struct Gw { char z[88]; void (*m_88)(int, int*); }; extern "C" { extern Gw* g_01531664_; } struct Cx { char z[1080]; int m_1080; char y[8]; int m_1092; int m_1096; int m_1100; };\n'
+O=[(h,'u32 r = 3; if (o && c) { o[2] = 0; o[0] = 0; o[1] = 0; r = stub_00a2e4f8(o, c); if (r) return r; r = stub_00a2e57c(o + 1, c); if (r) return r; if (c->m_1092 == 2) { int t = 0; g_01531664_->m_88(c->m_1100, &t); o[2] = o[1] + t; } else o[2] = o[1] + c->m_1080; } return r;'),(h,'if (!o) return 3; if (!c) return 3; o[2] = 0; o[0] = 0; o[1] = 0; u32 r = stub_00a2e4f8(o, c); if (r == 0) { u32 e = stub_00a2e57c(o + 1, c); if (e) return e; if (c->m_1092 == 2) { int t = 0; g_01531664_->m_88(c->m_1100, &t); o[2] = o[1] + t; } else o[2] = o[1] + c->m_1080; } return r;')]
+go('00a3103c','int* o, Cx* c','PiP2Cx',O,'u32',900)
+h=U('00a2e6f8','u32')+U('00a3def8','int')+X('void','00a3cf08','void*, u64')+'struct En { u8 m_0; int m_4, m_8; char y[16]; void (*m_28)(int, void*, int); }; struct Gx { char z[1932]; En m_1932[256]; int m_10124; }; extern "C" { extern Gx g_01531688_; void* memset(void*, int, unsigned int); }\n'
+O=[]
+for l in ('En* e = &g_01531688_.m_1932[i]; ','En& ee = g_01531688_.m_1932[i]; En* e = &ee; '):
+ for c in ('if (e->m_0 == 1 || e->m_0 == 2) e->m_0 = 4; else if (e->m_0 != 4) continue;','u8 s = e->m_0; if (s == 1 || s == 2) { e->m_0 = 4; } else if (s != 4) continue;','switch (e->m_0) { case 1: case 2: e->m_0 = 4; case 4: break; default: continue; }'):
+  for n in ('int i = 0; i < 255','u32 i = 0; i < 255'):
+   O.append((h,'char b[16]; for (%s; i++) { %s %s fn_00a3cf08(b, ((u64)(u32)e->m_4 << 32) | (u32)e->m_8); if (e->m_28) { e->m_28(13, b, 0); e->m_28 = 0; } e->m_0 = 0; } if (g_01531688_.m_10124) { u32 r = stub_00a2e6f8(stub_00a3def8(0)); if (r) return r; g_01531688_.m_10124 = 0; } memset(g_01531688_.m_1932, 0, 8192); return 0;'.replace('stub_00a3def8(0)','stub_00a3def8()')%(n,l,c)))
+O=[(a.replace("stub_00a3def8(int)","stub_00a3def8()"),b) for a,b in O]
+go('00a32acc','','v',O,'u32',900)

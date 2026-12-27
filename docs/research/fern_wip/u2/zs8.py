@@ -1,0 +1,13 @@
+import os
+s1=open(os.environ['S']+'/u2/zq1.py').read(); exec(s1[:s1.index("# 332d8")])
+exec(s1[s1.index("h='struct Cx { char z[1092]"):s1.index("O=[]\nfor ct in")])
+F='struct Pp { int a, b; }; typedef u64 __attribute__((may_alias)) ua; static inline u64 F2(const Pp& p) { return *(const u64*)&p; }\nstatic inline u64 F5(const Pp& p) { return *(const ua*)&p; }\n'
+O=[]
+for ag in ('u32','u8'):
+ for rt in ('void','int','void*'):
+  for pre in ('int p = 0; if (!c0) return -1; Cx* c = (Cx*)c0;','Cx* c = (Cx*)c0; int p = 0; if (!c0) return -1;','int p = 0; if (!c0) return -1; const Cx* c = c0;'):
+   for e in ('u32 q = g_014313c0_->m_20; if (!q) q = p; stub_00a37828(c0, m->m_1, F2(i), q); return 76;','stub_00a37828(c0, m->m_1, F2(i), g_014313c0_->m_20 ? g_014313c0_->m_20 : p); return 76;'):
+    h2=F+h.replace('int m_216','u32 m_216').replace('int m_20;','u32 m_20;')+stub(rt,'stub_00a37828','void*, %s, u64, %s'%(ag,'u32'))
+    pp=pre if 'const Cx' in pre else pre
+    O.append((h2,'%s Pp i; __builtin_memcpy(&i, &m->m_4, 8); if (g_01531668_) p = g_01531668_->m_216; if (c->m_1092 != 2 && g_01534420_) g_01534420_->m_24(c->m_1096 & 0x3fffffff, m->m_1, 1536, m->m_12); %s'%(pp,e)))
+A('00a38cd0','Cx* c0, int, int, const Mg* m','P2CxiiPK2Mg',O,'int',1100)

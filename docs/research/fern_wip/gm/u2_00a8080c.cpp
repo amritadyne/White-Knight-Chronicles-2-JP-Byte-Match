@@ -1,0 +1,8 @@
+#include "wkc2.h"
+struct Ls { Ls *n, *p; }; struct Hd { Ls l; int m_8; int m_12; };
+extern "C" { void* fn_00bc80a0(void*, int, u32); int fn_00aa5bb0(void*, const char*, int*, int); char* fn_00aa6780(int, int); void fn_00aa4abc(Hd*, char*, int, int); void fn_00aa47f0(void*); void fn_00a80500(); }
+static inline void in(Hd* h) { h->l.p = h->l.n = &h->l; h->m_8 = -1; h->m_12 = 0; }
+struct Fb { Fb* n; char z[12]; }; struct Gf { int m_0; Fb* m_4; int m_8, m_12; Fb* m_16; char* m_20; int m_24; Hd m_28; Hd m_44; char* m_60; int m_64; Hd m_68; Hd m_84; }; Gf g_01534b84_ = {1};
+static void __attribute__((noinline)) stub_00a80500() { __asm__ volatile ("" : : : "memory"); }
+int f(int c) { if (g_01534b84_.m_0) return 1; fn_00bc80a0(&g_01534b84_, 0, 100); fn_00aa5bb0((void*)c, "sgx-filestr-nslot", &g_01534b84_.m_64, 64); fn_00aa5bb0((void*)c, "sgx-filestr-nbranch", &g_01534b84_.m_8, g_01534b84_.m_64); fn_00aa5bb0((void*)c, "sgx-filestr-nmem", &g_01534b84_.m_24, g_01534b84_.m_64); g_01534b84_.m_0 = 1; g_01534b84_.m_4 = (Fb*)fn_00aa6780(g_01534b84_.m_8 * 16, 1); if (g_01534b84_.m_4) { for (int i = 0; i < g_01534b84_.m_8; i++) { Fb* b = &g_01534b84_.m_4[i]; b->n = g_01534b84_.m_16; g_01534b84_.m_16 = b; } g_01534b84_.m_12 = g_01534b84_.m_8; g_01534b84_.m_20 = fn_00aa6780(g_01534b84_.m_24 * 36, 1); if (g_01534b84_.m_20) { in(&g_01534b84_.m_28); in(&g_01534b84_.m_44); fn_00aa4abc(&g_01534b84_.m_44, g_01534b84_.m_20, g_01534b84_.m_24, 36); g_01534b84_.m_60 = fn_00aa6780(g_01534b84_.m_64 * 32, 1); if (g_01534b84_.m_60) { in(&g_01534b84_.m_68); in(&g_01534b84_.m_84); fn_00aa4abc(&g_01534b84_.m_84, g_01534b84_.m_60, g_01534b84_.m_64, 32); return 1; } } } stub_00a80500(); return 0; }
+// as ._Z1fi 00a8080c

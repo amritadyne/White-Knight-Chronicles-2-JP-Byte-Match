@@ -15,3 +15,7 @@ R8=X('void','00a401d8','const u8*, u16*')+X('void','00a402dc','const u8*, u32*')
 IN5=stub('int','stub_00a5265c','Tt*')
 AD='struct Ad { u32 a, b; }; '
 R8,R8b=R8b,R8
+def A(*a):
+ try: go(*a)
+ except Exception as e: print(a[0],'EXC',repr(e)[:200])
+gb='struct Bk { void (*m_0)(int, u32); int m_4; u8 m_8; void* m_12; int* m_16; u32 m_20, m_24; void* m_28; Fd* m_32; int m_36; void* m_40; u32 m_44; u8 m_48; int y[5]; void* m_72; };'
