@@ -16,7 +16,7 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Heron, copied pairs, second round (2026-12-27): 92 functions**
+- **Heron, copied pairs, second round (2026-12-27): 106 functions**
   (`src/game/pair_*.cpp`), same method as the entry below. Idioms:
   - **A block of members cleared last word first** (`stw 60; stw 0; stw 4 ...`,
     `sth 30; sth 0 ...`, `stb 15; stb 0 ...`) = an inlined
@@ -51,6 +51,17 @@ Add a finished session's notes at the top of "Sessions".
     push (004eadec).
   - A 12-byte struct passed by value goes in r3 and the top half of r4
     (`ld r3; rldimi r4,r9,32,0`), 000dd1bc.
+  - **A call of memcpy (fn_00bc2ee0) whose pointers go unextended** (`mr r3,r27;
+    mr r4,r28`, no `clrldi`) is a struct assignment `*c = *b;` GCC turned into
+    a call (0059b248, 0059b348).
+  - A lookup in a std::map followed by `mr r11,r0` for each child: the accessors
+    return references (`Nd*& R_(Nd* p)`), as in Dinkumware's tree; then
+    `if (t->end() == it || k < key) return; erase(it);` (000f27e8).
+  - `rlwinm r6,r6,0,0,29` of `n * 60`: `s & ~3` (0084d7a4, a destructor whose
+    pad stores the base vtable: `~D()` with `virtual ~Cb() {}`).
+  - Three zero registers in one constructor (bool, s16, int) after a `nothrow`
+    call that sets the name: every member is assigned in the body (009038e8,
+    00921be0, solved now).
   - A loop entered by a jump to its test at the bottom (0046bbc8, 00078478) or
     with `i * 8`, `i * 128` recomputed each round (003f49c8): not reproduced.
   - Not matched, best score: 004f1edc 96%, 005c0e44 98%, 0067a414 96% (order of
