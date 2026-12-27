@@ -16,7 +16,7 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Heron, copied pairs, second round (2026-12-27): 106 functions**
+- **Heron, copied pairs, second round (2026-12-27): 112 functions**
   (`src/game/pair_*.cpp`), same method as the entry below. Idioms:
   - **A block of members cleared last word first** (`stw 60; stw 0; stw 4 ...`,
     `sth 30; sth 0 ...`, `stb 15; stb 0 ...`) = an inlined
@@ -62,6 +62,14 @@ Add a finished session's notes at the top of "Sessions".
   - Three zero registers in one constructor (bool, s16, int) after a `nothrow`
     call that sets the name: every member is assigned in the body (009038e8,
     00921be0, solved now).
+  - **Script commands reading their arguments in a row**: `mr r9,r3; addi
+    r31,r9,8` with the first call on the unmoved pointer = `get(a++)` on a
+    `struct Vl { int t; int v; }` (009a0268, 00996010). A `float` first
+    parameter uses up r3: `li r4,1` alone before a call is `fn(f, 1)`.
+  - Vectors built from floats through an extended address (`addi r9,r1,112;
+    ext r9`) = `float* p = (float*)this;` in the vector's constructor.
+  - Separate returns after the last store: two `return`s in an inline member
+    (001988cc).
   - A loop entered by a jump to its test at the bottom (0046bbc8, 00078478) or
     with `i * 8`, `i * 128` recomputed each round (003f49c8): not reproduced.
   - Not matched, best score: 004f1edc 96%, 005c0e44 98%, 0067a414 96% (order of
