@@ -4419,5 +4419,9 @@ src/game/pair_00841374.cpp -O2 -fno-gcse
 src/game/pair_008ede54.cpp -O2 -fno-strict-aliasing
 src/game/pair_002f5a80.cpp -O2 -fno-tree-dce
 src/game/pair_004a3fec.cpp -O2 -fno-schedule-insns
+src/game/pair_001658b0.cpp -O2 -fno-gcse
+src/game/pair_0039ed20.cpp -O2 -fno-tree-loop-optimize -fno-tree-pre
+src/game/pair_0076e8d4.cpp -O2 -fno-tree-loop-optimize
+src/game/pair_00925718.cpp -O2 -fno-tree-ter
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing
