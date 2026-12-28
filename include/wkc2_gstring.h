@@ -3,6 +3,9 @@
 #ifndef GS_GROW
 #define GS_GROW growi
 #endif
+#ifndef GS_AS
+#define GS_AS
+#endif
 #ifndef GS_AI
 #define GS_AI
 #endif
@@ -10,26 +13,41 @@
    library's exceptions, as the code at 0xbd0000-0xc12000 uses them ("// flags: -O2").
    GS_GROW: growi (growth inlined) or grow (call of fn_00bdf238) in assign.
    GS_TIDY_CALL: constructors and the destructor call _Tidy (fn_00c2eef4).
+   GS_TIDY_DTOR: only the destructor calls it.
    GS_AI: __attribute__((always_inline)) where a large function inlines everything. */
 #include "wkc2.h"
+/* GS_LIB: the C++ library's own copy (0xb90000-0xbc8000), whose strlen is no builtin. */
+#ifdef GS_LIB
+#define GS_FN(game, lib) __asm__(lib)
+#define GS_ALLOC fn_00bb3384
+#define GS_LEN fn_00b93984
+extern "C" __SIZE_TYPE__ fn_00b93984(const char*) throw();
+#else
+#define GS_FN(game, lib) __asm__(game)
+#define GS_ALLOC fn_00bc3620
+#define GS_LEN strlen
+#endif
 typedef __SIZE_TYPE__ sz;
-extern "C" { sz strlen(const char*) __asm__("fn_00bc2f00"); void* memcpy(void*, const void*, sz) __asm__("fn_00bc2ee0"); void* memmove(void*, const void*, sz) __asm__("fn_00bc2ef0"); void* fn_00bc3620(sz, sz); }
-void operator delete(void* p) throw() __asm__("fn_01056574");
-struct Xb { void xlen() __asm__("fn_01056614"); void xran() __asm__("fn_01056604"); };
+#ifdef GS_LIB
+extern "C" void* gs_mov(void*, const void*, sz) throw() GS_FN("fn_00bc2ef0", "fn_00b9148c");  /* memmove as a plain function, not the compiler's builtin */
+#endif
+extern "C" { sz strlen(const char*) GS_FN("fn_00bc2f00", "fn_00b93984"); void* memcpy(void*, const void*, sz) GS_FN("fn_00bc2ee0", "fn_00b90ec8"); void* memmove(void*, const void*, sz) GS_FN("fn_00bc2ef0", "fn_00b9148c"); void* GS_ALLOC(sz, sz); }
+void operator delete(void* p) throw() GS_FN("fn_01056574", "fn_00bada68");
+struct Xb { void xlen() GS_FN("fn_01056614", "fn_00bb34e4"); void xran() GS_FN("fn_01056604", "fn_00bb392c"); };
 template <class E> struct Bs;
 template <class E> struct Tr;
 template <> struct Tr<char> {
   enum { BUF = 16 };
-  static u32 len(const char* s) { return strlen(s); }
+  static u32 len(const char* s) { return GS_LEN(s); }
   static char* cpy(char* d, const char* s, u32 n) { return (char*)memcpy(d, s, n); }
   static char* mov(char* d, const char* s, u32 n) { return (char*)memmove(d, s, n); }
   static char* set(char* d, u32 n, char c) ;
-  static void tidy(Bs<char>* t, bool built, u32 n) throw() __asm__("fn_00c2eef4");
-  static bool grow(Bs<char>* t, u32 n, bool trim) __asm__("fn_00bdf238");
+  static void tidy(Bs<char>* t, bool built, u32 n) throw() GS_FN("fn_00c2eef4", "fn_010579a4");
+  static bool grow(Bs<char>* t, u32 n, bool trim) GS_FN("fn_00bdf238", "fn_00bce340");
   static Bs<char>& append(Bs<char>* t, u32 n, char c);
-  static Bs<char>& assign(Bs<char>* t, const Bs<char>& s, u32 o, u32 n) __asm__("fn_00bd78d8");
+  static Bs<char>& assign(Bs<char>* t, const Bs<char>& s, u32 o, u32 n) GS_FN("fn_00bd78d8", "fn_00bce330");
 };
-template <class E> struct Al { char al; E* allocate(u32 n) { return (E*)fn_00bc3620(n * sizeof(E), sizeof(E)); } void deallocate(E* p, u32) { ::operator delete(p); } };
+template <class E> struct Al { char al; E* allocate(u32 n) { return (E*)GS_ALLOC(n * sizeof(E), sizeof(E)); } void deallocate(E* p, u32) { ::operator delete(p); } };
 template <class E> struct Bv { Al<E> al; };
 template <class E> struct Bs : Bv<E> {
   typedef Tr<E> T;
@@ -115,6 +133,11 @@ template <class E> struct Bs : Bv<E> {
     return *this;
   }
   GS_AI Bs& assign(const E* q) { return assign(q, T::len(q)); }
+  GS_AI Bs& asni(const E* q) { u32 n = T::len(q); if (inside(q)) return assign(*this, q - my(), n); if (growi(n)) { T::cpy(my(), q, n); eos(n); } return *this; }
+#ifdef GS_LIB
+  Bs& asngg(const E* q) { u32 n = T::len(q); if (inside(q)) return assigng(*this, q - my(), n); if (grow(n)) { T::cpy(my(), q, n); eos(n); } return *this; }
+#endif
+  GS_AI Bs& asng(const E* q) { u32 n = T::len(q); if (inside(q)) return assign(*this, q - my(), n); if (grow(n)) { T::cpy(my(), q, n); eos(n); } return *this; }
   Bs& replace(u32 o, u32 n0, const Bs& s, u32 ro, u32 n) {
     if (m_n < o || s.m_n < ro) ((Xb*)this)->xran();
     if (m_n - o < n0) n0 = m_n - o;
@@ -170,10 +193,40 @@ template <class E> struct Bs : Bv<E> {
   ~Bs() { tidyo(true, 0); }
 #else
   Bs(const Bs& s, Inl) { tidy(); assigni(s, 0, (u32)-1); }
+  struct Cpy {}; struct Asn {};
+  GS_AS Bs(const Bs& s, Asn) { tidy(); assign(s, 0, (u32)-1); }
+#ifdef GS_LIB
+  struct Tdy {}; Bs(const Bs& s, Tdy) { T::tidy(this, false, 0); assign(s, 0, (u32)-1); }  /* tidy called, as where GCC had reached its size limit */
+  struct Tdi {}; Bs(const Bs& s, Tdi) { T::tidy(this, false, 0); assigng(s, 0, (u32)-1); }  /* and assign inlined, grow called */
+  Bs& erasg(u32 off = 0, u32 n = (u32)-1) {
+    if (m_n < off) ((Xb*)this)->xran();
+    u32 k = m_n - off;
+    if (k < n) n = k;
+    if (0 < n) { E* a = my() + off; const E* b = my() + off; const E* c = b; c += n; gs_mov(a, c, m_n - off - n); eos(m_n - n); }
+    return *this;
+  }
+  Bs& assigng(const Bs& s, u32 o, u32 n) {
+    if (s.size() < o) ((Xb*)this)->xran();
+    u32 k = s.size() - o;
+    if (n < k) k = n;
+    if (this == &s) erasg((u32)(o + k)), erasg(0, o);
+    else if (grow(k)) { T::cpy(my(), s.my() + o, k); eos(k); }
+    return *this;
+  }
+#endif
+  Bs(const Bs& s, Cpy) { tidy(); u32 k = s.size(); if (this != &s && grow(k)) { T::cpy(my(), s.my(), k); eos(k); } }
   GS_AI Bs(const E* q) { tidy(); assign(q); }
+#ifdef GS_LIB
+  struct Gri {};   /* the one use whose growth GCC still inlined before it hit its size limit */
+  GS_AI Bs(const E* q, Gri) { tidy(); asni(q); }
+#endif
   Bs(const Bs& s) { tidy(); assign(s, 0, (u32)-1); }
   Bs() { tidy(); }
+#ifdef GS_TIDY_DTOR
+  ~Bs() { T::tidy(this, true, 0); }
+#else
   ~Bs() { tidy(true); }
+#endif
 #endif
 };
 typedef Bs<char> Ss;
@@ -181,6 +234,7 @@ typedef Bs<char> Ss;
 namespace std {
 struct exception { exception() throw() {} exception(const exception&) throw() {} virtual ~exception() throw(); virtual const char* what() const throw(); };
 struct logic_error : exception { Ss _Str; explicit logic_error(const Ss& m) : _Str(m) {} virtual ~logic_error() throw(); virtual const char* what() const throw(); };
+struct runtime_error : exception { Ss _Str; explicit runtime_error(const Ss& m) : _Str(m) {} virtual ~runtime_error() throw(); virtual const char* what() const throw(); };
 struct length_error : logic_error { explicit length_error(const Ss& m) : logic_error(m) {} virtual ~length_error() throw(); virtual const char* what() const throw(); };
 struct out_of_range : logic_error { explicit out_of_range(const Ss& m) : logic_error(m) {} virtual ~out_of_range() throw(); virtual const char* what() const throw(); };
 }

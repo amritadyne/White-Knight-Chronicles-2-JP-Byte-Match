@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct X { char p[404]; void* y; }; struct A5 { u32 v[5]; }; struct T { u32 z[3]; A5 a; }; extern "C" { extern const T g_0085361c_0; void fn_00bc8110(X*, void*, int, int, u8); void fn_00bc8160(X*, void*, void*, float); void fn_00bc8e30(X*, void*, void*, float); void fn_0085361c(void*, X* x, u8 f) { void* y = x->y; fn_00bc8110(x, y, 634, 1, f); A5 a = g_0085361c_0.a; for (u32* p = a.v; *p; p++) if (!f) fn_00bc8160(x, y, (void*)*p, 1.0f); else fn_00bc8e30(x, y, (void*)*p, 1.0f); } }

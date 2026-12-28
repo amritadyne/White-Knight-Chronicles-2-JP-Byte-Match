@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" { static inline float nr(float a) { if (a > 3.14159274f) a -= 6.28318548f; if (a <= -3.14159274f) a += 6.28318548f; return a; } float fn_0006e708(float a, float b, float s, int m) { float d = b - a; if (d > 3.14159274f) d -= 6.28318548f; if (d <= -3.14159274f) d += 6.28318548f; float v = 0; if (m == 0) { if (__builtin_fabsf(d) < s) return b; if (d < 0) { if (d > s) return b; v -= s; } if (d >= 0) { if (d < s) return b; v += s; } } else if (m == 1) v = d / s; a = v + a; return nr(a); } }

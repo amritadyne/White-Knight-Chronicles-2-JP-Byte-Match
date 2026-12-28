@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct A { char p[320]; void* m; }; struct B { u32 z[2]; A* a; }; struct G { char p[108]; B* o; }; struct T { char p[1864]; s64 j; char r[4]; int id; char q[16]; }; extern "C" { extern G* g_014a54b8; int fn_00bc94b0(void*); }extern "C" static u8 __attribute__((noinline)) stub_009b288c(void* p0, void* p1) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } extern "C" { int fn_009b4668(void* s) { T t; if (stub_009b288c(s, &t)) { int k = fn_00bc94b0(g_014a54b8->o->a->m); if (t.id == k) return t.j == 0; } return 1; } }

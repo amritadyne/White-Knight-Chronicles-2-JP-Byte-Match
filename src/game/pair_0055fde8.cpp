@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct E { u32 h; char k[12]; }; struct S { E e[40]; int n; }; extern "C" { u16 fn_00559934(void*); u16 fn_0059a250(void*); int fn_0059a0f4(u32); s16 fn_0059ad84(void*); void fn_0059b9a4(u32, s16); void fn_0055fde8(S* s, void* o) { int n = s->n; for (int i = 0; i != n; i++) { E* e = &s->e[i]; if (fn_00559934(e->k) == fn_0059a250(o) && fn_0059a0f4(e->h) == fn_0059a0f4((u32)o)) { fn_0059b9a4(e->h, -fn_0059ad84(o)); return; } } } }

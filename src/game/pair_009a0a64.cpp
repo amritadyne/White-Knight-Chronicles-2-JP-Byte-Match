@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct P { u32 k; u8 v; char z[3]; }; extern "C" { extern char g_009a0a64_0[]; extern char g_009a0a64_1[]; extern char g_009a0a64_2[]; u32 fn_00bc86f0(void*, const char*, int, int, int, int); int fn_009a0a64(void* s, const char* n) { P t[3] = {{0, 1}}; t[0].k = fn_00bc86f0(g_009a0a64_0, g_009a0a64_1, 0, -1, 0, 0); t[1].k = fn_00bc86f0(g_009a0a64_0, g_009a0a64_2, 0, -1, 0, 0); u32 h = fn_00bc86f0(g_009a0a64_0, n, 0, -1, 0, 0); for (P* e = t; e->k; e++) if (e->k == h) return e->v; return 0; } }

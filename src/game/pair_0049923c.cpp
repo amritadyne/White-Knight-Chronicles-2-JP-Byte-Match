@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct P2 { u32 a, b; }; struct E { u32 y[6]; int n; P2 t[8]; }; struct G { u32 on; char p[28]; E* e; u32 n; int i; }; struct AR { u32 t, v; }; extern "C" { extern G* g_0049923c_0; u32 fn_00041b4c(AR*); } extern "C" { int fn_0049923c(AR* a) { G* g = g_0049923c_0; if (!g->on || !g->e || !g->n) return 0; E* e = (E*)(g->i * 92 + (u32)g->e); u32 x = fn_00041b4c(a); u32 y = fn_00041b4c(a + 1); e->t[e->n].a = x; e->t[e->n].b = y; e->n++; return 1; } } 

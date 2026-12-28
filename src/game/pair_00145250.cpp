@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct R { char c[20932]; volatile u32 k; }; struct Q { char p[21216]; R q; }; struct G { char p[856012]; Q* r; }; struct GG { char p[128]; G* g; }; extern "C" { extern GG* g_00145250_0; u8 fn_000fde80(G*, int, int, u32, void*, int, u16); } static inline R* get(G* g) { Q* r = g->r; return r ? &r->q : 0; } extern "C" { int fn_00145250(void* s, int n, int f) { G* g = g_00145250_0->g; if (f) { u32 k = get(g)->k; return fn_000fde80(g, 0, 4356, (u32)(n * 24), s, 2, (u16)k); } return fn_000fde80(g, 0, 4356, (u32)(n * 24), s, 1, 0); } }

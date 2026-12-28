@@ -1,6 +1,6 @@
 # cto.py OUTDIR FILE...: hill climb over constructors written as real classes (`// as ._ZN..C1Ev @A`): the order of the statements of every
 # constructor body (plain initialisers become statements first), int/float/s16 types of the zeroed members, separate declarations
-import sys,re,os,random; sys.path.insert(0,'build/heron'); import vary
+import sys,re,os,random; sys.path.insert(0,'tools/research/menu'); import vary
 from concurrent.futures import ThreadPoolExecutor
 MAXN=int(os.environ.get('MAXN','1500')); ID=r'[A-Za-z]\w*(?:@A)?'
 def close(s,i):

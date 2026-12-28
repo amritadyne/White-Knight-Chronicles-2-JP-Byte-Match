@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct T { char p[16]; char s[4]; }; extern "C" { T g_0052eb70_0; char* fn_00bc31f0(char*, const char*); u32 fn_00bc2f00(const char*); char* fn_00bc3200(char*, const char*); } extern "C" { char* fn_0052eb70(char* d, const signed char* s) { if (!d) return d; if (!s) return 0; fn_00bc31f0(d, (&g_0052eb70_0)->s); char* e = d + fn_00bc2f00(d); if (e[-1] != 47) { e[0] = 47; e[1] = 0; } if (*s == 47) s++; fn_00bc3200(d, (const char*)s); return d; } }

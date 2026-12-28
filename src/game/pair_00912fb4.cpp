@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct W { char p[404]; u32 h; }; struct S { char p[268]; int st; char q[28]; int k; char r[16]; u16 x, y; }; extern "C" { void fn_00bc8cc0(W*, u32, u32, int, void*, void*); int fn_00bc8c70(W*, int, u32); } extern "C" { void fn_00912fb4(S* s, W* w, short n) { u32 h = w->h; u32 id; if (s->st == 0) id = fn_00bc8c70(w, 152, (u32)(s->k)) + n; else if (s->st == 2) id = fn_00bc8c70(w, 198, (u32)(s->k)) + n; else if (s->st == 1) id = fn_00bc8c70(w, 185, (u32)(s->k)) + n; else id = 0; fn_00bc8cc0(w, h, id, 0, &s->x, &s->y); s->x -= 40; s->y -= 24; } } 

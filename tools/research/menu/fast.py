@@ -24,7 +24,7 @@ def _run(s,diff):
     p='%s/t.cpp'%T.D_; open(p,'w').write(s); f=io.StringIO()
     with contextlib.redirect_stdout(f):
         try:
-            if diff:
+            if diff and diff!='h':
                 P=T.Path
                 T.one(p,[p])
                 t=f.getvalue()
@@ -36,6 +36,9 @@ def _run(s,diff):
                         q=T.D_+'/d.o'; open(q,'wb').write(o); T.show(q,T.score(T.Object(o),a,T.aliases(x))[6],a)
             else: T.one(p,[p])
         except Exception as e: print(' error',repr(e)[:200])
+    if diff=='h':
+        import hashlib; q=T.D_+'/a.o'
+        return f.getvalue()+'\nHASH '+(hashlib.md5(open(q,'rb').read()).hexdigest() if os.path.exists(q) else 'none')
     return f.getvalue()
 import json,queue,atexit
 class W:

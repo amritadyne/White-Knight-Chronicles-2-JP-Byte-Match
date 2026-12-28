@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" static u8 __attribute__((noinline)) stub_0043ecf8(void* p0, void* p1) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } struct E { u32 a, k, c, d; }; struct S { u32 z[2]; u32 n; E* e; }; extern "C" { int fn_0043ed34(S* s, u32 k) { E* e = s->e; int c = 0; if (e && s->n) { for (u32 i = 0; i < s->n; i++, e++) { if (stub_0043ecf8(s, e) && e->k == k) return (u16)c; if (stub_0043ecf8(s, e)) c++; } } return 0; } }

@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct Q { char p[4284]; int w; char q[24]; int m; u32 z; float d; }; struct S { char p[36]; Q* q; char r[144]; int st; char t[20]; float f; }; struct X { char p[404]; void* y; }; extern "C" { void fn_00bc8680(X*, void*, int, float); int fn_008369ac(S* s, int, X* x) { if (!x) return 1; void* y = x->y; bool e = false; if (s->st == 0) { s->f = 1.0f; fn_00bc8680(x, y, 2, 1.0f); s->st = 3; } else { if (s->q->m == 1) { fn_00bc8680(x, y, 2, s->f); s->f -= s->q->d; } e = s->f <= 0.0f; } if (s->q->m == 1) s->q->w = 3; return e ? 5 : 4; } }

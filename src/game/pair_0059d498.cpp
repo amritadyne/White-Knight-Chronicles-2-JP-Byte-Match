@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct D { u8 k; char p[21]; short a, b, c; }; struct S { D* d; }; extern "C" float fn_005a2b20(float); extern "C" static u32 __attribute__((noinline)) stub_0059a0f4(S* p0) { u32 r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } extern "C" { int fn_0059d498(S* s, int x) { u32 t = stub_0059a0f4(s); D* d = s->d; if (d->k) return 0; switch (t) { case 2538516185u: return (int)((float)x * fn_005a2b20(d->a)) + d->b; case 3762921039u: return (int)((float)x * fn_005a2b20(d->a)) + d->c; } return 0; } }

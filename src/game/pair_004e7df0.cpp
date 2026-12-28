@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" inline bool Bx(int v) { return v; } struct F { u32 a:9; bool b:1; u32 c:2, d:1, e:19; }; struct T { u32 z; F f; }; struct G { u32 z[2]; T* t; }; struct H { char p[120]; void* m; }; extern "C" { extern G g_004e7df0_0; extern H* g_004e7df0_1; void fn_0002710c(void*, int); int fn_004e7df0(void*) { T* t = g_004e7df0_0.t; if (!Bx(t->f.b)) { t->f.d = 1; return 1; } t->f.d = 0; fn_0002710c(g_004e7df0_1->m, 1); return 1; } }

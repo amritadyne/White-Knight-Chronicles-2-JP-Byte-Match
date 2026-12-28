@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" int fn_00035700(u32); struct E { char p[24]; int id; bool act() { return id != -1 && fn_00035700(id) != 6; } }; struct S { char p[14296]; E e[3]; char q[812]; u8 a, b; }; extern "C" { int fn_006ca384(S* s) { E* e = s->e; for (int i = 0; i < 3; i++, e++) if (({ bool c_ = e->id != -1; c_; }) && fn_00035700(e->id) != 6) { fn_00035700(e->id); s->a = 0; return 1; } s->a = 1; s->b = 1; return 1; } } 

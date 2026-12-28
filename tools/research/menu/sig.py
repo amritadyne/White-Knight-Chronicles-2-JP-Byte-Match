@@ -1,6 +1,6 @@
 # sig.py OUTDIR LIST LIM: signatures of the called functions: return type (void/int/u32/bool/... - a callee that returns a value gets its first argument
 # moved last), parameter types, one argument more or less; greedy, up to 3 rounds
-import sys,re,os; sys.path.insert(0,'build/heron'); import vary
+import sys,re,os; sys.path.insert(0,'tools/research/menu'); import vary
 from concurrent.futures import ThreadPoolExecutor
 NM=r'(?:fn|stub)_[0-9a-f]{8}'
 PR=re.compile(r'(?<![\w*])((?:const )?(?:unsigned |signed |struct )?\w+(?: ?\*+)?) ?\b(%s)\(([^()]*)\);'%NM)

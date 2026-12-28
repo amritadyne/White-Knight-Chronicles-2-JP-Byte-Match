@@ -16,6 +16,106 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, the C++ library's locale facets (2026-12-28, 12:00 landing): since 41,158**
+  - **Solved families** (all `-O2`, `include/wkc2_xstring.h`, options guarded): numpunct/moneypunct `_Init` 01042f04 01032698 0104a720 01031c64;
+    `_Maklocstr`/time_get init 0103235c; collate do_compare, string `replace` 0104b044 0102cd04; time_put::do_put 0105618c 01032ea0;
+    time_get::do_get_time 0104e08c 0102f0a0, do_get_monthname 0104b6ac; money_put::do_put 01054970 01055770 01042770 0103fdec;
+    money_get::do_get 01053d58 01037248 01054074 01037570; num_put::do_put(double) 01041e90 01042300; `_Getint` 0104beb8 0102dda8;
+    collate do_compare (wide) 01031774; do_get_weekday 0104e458; num_put<u16>: do_put(bool) 0103b7fc, `_Iput` 0103c018;
+    num_get: do_get(bool) 0103f628, `_Getifld` 0103d110 01045e98; time_get::do_get_date 0104cc04 01030220.
+  - **The C library is declared `throw()`** there: strlen, localeconv, memmove, memcpy, wmemcpy, vsnprintf, sprintf, memset. It changes the
+    schedule and, inside a clean-up region, the block layout.
+  - **The limit on inlining into one function** (large-function-insns): near it some copies of a destructor's `_Tidy` are inlined and others
+    called. An always_inline `pad_()` of dead arithmetic reproduces it (only its size counts, 550-800 statements); which copy is left out
+    depends on the destructor (`XS_DTK`, `XS_DTD`, `XS_DTJ`) and on which members are always_inline (`XS_AI`, `XS_AIE`, `XS_AIG`).
+    `padt.py` and `aisr.py` in the branch's `docs/research/fern_wip` sweep both.
+  - **Dead statements shift GCC's value numbering**, and with it operand and comparison order: `{ int k_ = a + b; k_++; }`, or `if (0) ;`
+    before an `else if`. `deadst.py`/`dsq.py` (same folder) try every statement boundary: 00ab5204, 0104b6ac, 0104e458.
+  - **Naming one or both sides** of a comparison or a sum closes many near-misses whose only difference is an operand order: `nmb.py` (same
+    folder) tries every one of them: 00a43938 (`u32 a = m, b = (u32)s;`), 00a93978 (`const int& z = 0; if (c < z)`), 00a7a434.
+  - **`cmpw a,b` against `cmpw b,a` when one side is kept across a call**: GCC puts a variable before an expression. Give both sides a name,
+    `(a_ = *f, b_ = mk(c), a_ == b_)`, and the order of the source stays (0102dda8).
+  - **istreambuf_iterator**: `_Peek` must work through one `Ii* t = (Ii*)this;` and return through `to_char_type(int)`: `extsb`/`clrlwi` before the
+    store and a second, extended copy of the pointer (0104beb8).
+  - **`_Tidy` inlined in three clean-ups and called in the fourth** (0103d110): dead arithmetic inside `tidy` (`XS_TDW`) makes it the first to be
+    dropped at the inlining limit, and which copy goes first depends on whether a constructor also uses it (`XS_FILLG 3`).
+  - In num_put::do_put(bool) `_Lockit`'s unlock is not `throw()`, and the bool overload comes before the long one in the vtable (0103b7fc).
+  - **time_get's `iostate` is an enum**: `st |= getint(...)` through an enum `operator|=` gives the `or r0,r0,r3` and lets GCC move the load of
+    `t->mo` above the store. The iterator derives from an **empty base** (std::iterator): its assignment then copies the block whole (0104cc04).
+    Two increments are calls in the wide copy (`incx`, 0102b48c).
+  - 010579a4 is a linker stub to 00c2eef4 (string `_Tidy`); the wide one is 0102b77c. Copies a file emits are mapped to these.
+  - `*st |= g()` loads `*st` first; `union { int i; u32 u; } o; o.i = g(); *st |= o.u;` gives `or r0,r0,r3` after the call (time_get).
+  - `Z <= c` with a variable Z becomes `c >= Z`; `const E& Z` keeps it. Testing two spellings of one value (`Z <= *q && p[n] <= Q`) avoids the
+    range test. `(E)0` index loops: `int o` in one of two loops moves the compare (0104b6ac).
+  - **Open there**: 0102fb0c (4), 0104ebb4 0102f4b8 (85-94), 010564d0
+    0105652c (tail call without `nop`), then `_Getmfld` 01051358 01034b60, `_Putmfld` 0104f854 01037b64, `_Fput` 01040308, num_get
+    `_Getffld` 01043160 0103933c.
+  - **Dead end**: the order of equal stack slots does not come from an unstable `qsort` in Sony's cc1plus (all 1021 periods tried).
+- **Fern, C++ library streams and Havok's small maths (2026-12-28, 10:00 landing): since 40,940**
+  - **Streams, files, facets** (`include/wkc2_xstring.h`, options are guarded): `_Endwrite` 010264c0 01029e3c needs `memset` declared `throw()`;
+    `eq_int_type`/`not_eof` take their arguments by reference (overflow 01025f88 01029930); the wide filebuf calls the string's `_Tidy`
+    (010579a4) where the narrow one inlines it (`XS_FILLT`); facet constructors build `_Locinfo i("C")` inside, `_Locinfo` is 36 words.
+    seekoff 01026e74 0102a7f0: the block that decrements the offset sits before its test (`goto`). seekpos 01026c7c 0102a5f8: `fpos_t` with
+    `operator int() { return off + fp.a; }`, Dinkumware's `_FPOSOFF`.
+  - **Static-init functions** match from real static objects: `_GLOBAL__D_` (r3=0, lower address) then `_GLOBAL__I_`; ios init, 0xbad-0xbba.
+  - An empty loop in the destructor of the temporary string, C1/C2 clones that differ by the inline budget, and dead stores of the base's
+    fields explain most of the string and stream constructors in 0xbae000-0xbbb000. Open: 00baf4d4 00bafa54 00bb41b4 00bb46bc (8, order of clean-up blocks).
+  - **`bl` without a `nop` after it = the callee is in the same original file**: define it, or a `static noinline` function named `stub_ADDR`.
+  - **hkMatrix6 and the 6-vector** 010212d0 010213c0 01021a20 01021b84 01021d70 01021ed8: `M6 t(in)` as a copy constructor; a braced block around
+    the scale step swaps stack slots.
+  - **k-d tree box query** 01022dc8 (recursive) and 01023df0 (its first level inlined): the leaf loop walks a `const u16*` to the key and reads the
+    vector at `z - 3`. The mask table is one `extern const struct`, which lets GCC hoist the load. A **union type** keeps a value where it was
+    computed (tree-ssa-sink skips it) and a local struct in memory. **Stack slots**: equal-sized locals are placed smallest first, then
+    compiler temporaries (newest first), then named variables from the outer block inwards; so `const Nu& n = get(p);` and passing `V4(expr)`
+    straight to the call move them.
+    Open: 01023548 (94, `v5*.py` in the branch's `fern_wip`: the pointer of the leaf loop is set up after the `if (out)` test), then
+    010230d8 01023918 01022538, and 01021080 (41).
+- **Fern, neighbours of matched functions (2026-12-28, morning): since 40,810**
+  - **Best source of quick matches**: for every open function, the *nearest matched function* by instruction text with registers and branch
+    targets hidden (`docs/research/fern_wip/nnd.py` on the branch `claude/gallant-ramanujan-mn3yum`, list sorted by differing lines). Copy its
+    source, change offsets and callees: about 60 functions. The scorer hides call targets, so check the callee names.
+  - **A 4-byte struct or union passed by value** (`struct W { void* p; W(void*); }`) goes into its register with a plain `mr`; a pointer or
+    `u32` parameter gets `clrldi`, an `int` `extsw`. `fn_01056a94` (string map constructor) takes such a handle: 00cf3c40.
+  - **Builtin memory functions in the string class** (`XS_SYS` in `include/wkc2_xstring.h`): with strlen/memcpy/memmove declared as
+    builtins under `__asm__` names, a move of zero bytes disappears. Three 836-byte string copies in 0xc6xxxx (00c65148 00c6a078
+    00c6ab68); other users there are still open.
+  - **Deleting destructors of a matched destructor** come from the same class once it has its own `operator delete` (00c98920 from
+    00c98cc0: size field read as u16, class 13).
+  - A pointer copied into a `u32` local and cast back at each use gives it its own register order (00c8f930 needed a `void*` array,
+    010143c8 the `u32` copy).
+  - `*(V*)((char*)b + i * 16)` keeps the loop's counter alive after an `alloca` copy where `b[i]` is folded (00a81994).
+  - Two operand orders of a commutative instruction can depend only on how many declarations precede the function (period 1021):
+    sweep 0-1020 dummy declarations when one `or`/`add` is all that is left (00f2cb08 best 4).
+  - **`strlen` declared `throw()` but not builtin** in the C++ library's own string code: otherwise the copy of `this` lands after the
+    stores (00bb1704, `locale::_Locimp`'s constructor, 960 bytes).
+  - **The C++ library's locale code** (0xbb0000-0xbbc000) falls in series once the classes are right: `GS_LIB` in
+    `include/wkc2_gstring.h` is the library's own string (strlen, memcmp and the C calls `throw()`, everything inlined), plus the lock,
+    facet (`dec()` returns itself at zero) and implementation classes in `src/game/sg_00bb6d64.cpp` and `sg_00bb1704.cpp`. Functions
+    of one original file call each other without a `nop` after the `bl`, so they must share a file here too (`python` one-liner: list the
+    `bl` not followed by 60000000 or ld r2). Open: 00bb204c (null path of `new` must not become 0), 00bb8614 00bb8a9c 00bb95bc 00bb9b8c
+    (all four differ only in the inlined runtime_error constructor: the original keeps raw copies of `this`), 00bb81c0.
+  - **Sweep the number of unused `extern int` declarations** (1-60) once the diff is only one extra or missing `mr`: it moved 00bb75f4
+    (2,356 bytes) from 23 to exact at 8 and 53-59 declarations (`docs/research/fern_wip/swp.py`).
+  - **Local-exec TLS**: a thread-local *defined in the same original file* is `extern __thread T* v __attribute__((tls_model("local-exec")))`:
+    `addis rN,r13,0` is recomputed after calls instead of kept in a saved register (00c8e940 00cc2e68).
+  - **Statics of one file share one TOC slot plus an offset**: define them (`static void* a[10]; static s8 b[10];`) and use both in the helper:
+    Dinkumware's `ios_base::~ios_base` 00badf98 00bae268 00bae118. Its locale code: `_Fac_tidy` 00bb0c8c, `_Facet_Register` 00bb0aa8, static
+    initializer 00bb0db8 with 00bb0ee0 and 00bb0ef0.
+  - **64-bit handle in an inline member destructor** (`unsigned long long h = (u32)this`): 00bde430 00c7b228 00c7c184. Plain integer handles
+    (`u32 h = (u32)p; ((T*)h)->m`) closed many of the sorted-cache helpers (00bcea94-00bcff14) and 00a3103c.
+  - **A second base instead of a member** gives `addi r3,16` with the vptr read at `16(r11)`: 00ddbe74. A struct that groups several members
+    gives one combined base address in the destructor: 00cf2968.
+  - **A parameter copied into a local** (`void r(int n0) { int n = n0; ...`) turns the operand order around (`add r0,r31,r0`): 00fd4578
+    00fd54ac. GCC orders operands by SSA version only when a statement is folded again after copy propagation. Comparing with an expression or
+    a cast (`(int)y == c.k`) fixes the order of a `cmpw`: 00df2bd8 00e80fb4.
+  - `bool q = call(); return !q;` in a function returning `u32` gives `cntlzw; rlwinm; clrldi 63`: 00cda9b8.
+  - **Only the D0 destructor is in the original**: GCC still emits D2 before it, which shifts the 8-byte padding at the end of a loop. The file
+    then needs `-falign-functions=8` in `config/flags.txt`: 00f40450.
+  - Cocktail sorts with other record sizes 00c23a2c 00c23fe4 00c238b0 (the last one needs a certain number of declarations before it).
+    Sorted cache: 00c0463c (a direct member instead of the accessor). Copy constructors of vectors with the loop in an inline helper 00c36454 00c37664 00c326ec.
+  - Open: 00d173d8 and 00d174d8 (string map pair, handle by value, the loop pointer must share the parameter's register), 00a544d0 (2),
+    00b33ab4 (3), 00e02e80 (2), 01013e88 (24), 00b26b44 (4), 00c87c1c 00a5dabc (2), 00a41f6c (3).
+
 - **Fern, block handles, cocktail sorts and shared buffers (2026-12-28): since 40,429**
   - **Allocator handle passed by value** (`fn_0002b48c` makes it, `fn_0002b8ec` frees with it): `struct K { void* a; u32 b, c; K(int); }`. Its
     first word must be a *pointer*: the alias sets of the three words decide the order in which they are stored. Solved the sorted
@@ -255,6 +355,59 @@ Add a finished session's notes at the top of "Sessions".
     - an extra `mr r4,rN`/`li r4,1` before a call = the callee takes another argument (00338f1c, 003446ac); an extra `mr r3` in ours = it takes none (002f6ac0);
     - `extsw r3,r3` in ours after a call = the callee returns `s64` (001321cc); `lwz` of a member before the test above it = initialised earlier (001bde60);
     - `or rA,rB,rA` against `or rA,rA,rB` in a loop: the type of the variable, `u8 r` instead of `u32 r` (0055a234); `V v; memset(&v, 0, 8)` instead of `V v = {0}` (007ed35c).
+    - **`li r4,0; extsw r4,r4; bl f` repeated at the end of several branches = one call after the branches** with a result variable
+      (`int r = 1; if (...) r = 0; f(s, r); return 1;`), GCC copied the small tail (004e45f0, 00374ca0, 00341e94);
+    - `add rA,rI,rB` in a loop (index first) against ours (base first): a separate byte offset kept beside the counter, `int o = 0; for (...; i++, o += 160)`
+      with `s[o + 128]` or `(char*)h + k + 20` (000f93d0, 005789e4); outside a loop `(E*)(i * 92 + (u32)base)` (0049923c, 0049b050);
+    - six `ld`/`std` in odd order = one struct assignment, `*(U6*)&s->a = *(U6*)p;` (00023474); four `stvx` in odd order = the vectors cleared in source order (006b0168);
+    - `mr r9,r4` at the start of a function = the parameter is copied into another type, `char c0 ... int c = c0` (0007cac0);
+    - `cmpdi r3` without `clrldi` later = the parameter is a pointer after all, not a `long` (0007cd68); `cmpwi` of `x + 304 == 0` kept as `addi; cmpwi` = a local for the address (003f261c).
+    - **A branch laid out the wrong way** (`beq` against `bne`, a copied epilogue in the other place) is GCC's branch prediction, not the source order.
+      `tools/research/menu/hint.py OUT LIST LIMIT` tries the forms that change it on every condition (about 25 exact and 90 closer out of 900 in ten minutes):
+      a `bool` between test and `if`, as from an inline function (`({ bool c_ = a == 0; c_; })`: 0052764c, 0088d804, 0023a83c), `__builtin_expect` when the original has
+      `beq-`/`bne+` or the climb needs it (0013dde0, 00198640, 003ea758), and the tested value as a **pointer** instead of `u32`:
+      `const char* f() { return *p ? *p : ""; }` (0042fc28, 0083f870), since GCC predicts pointers non-null;
+    - `rldicl r0,r0,57,7; cmpdi` = an eight-bit flag byte through `inline bool Bx(u8 v) { return v; }` with a `u64 f : 1` field (008b2724, 009286e8, 0092c7b0);
+    - small functions given up long ago are worth a fresh grid of natural forms with `-fno-tree-ter`,
+      `-fno-schedule-insns` and both together: a parameter taken as `u32` moves `mr r9,r3` after the null test
+      (005da578); four bytes joined as `v = a << 24 | b << 16 | c << 8; v |= d;` (0003de54, 0003deb4);
+      `*(Q*)((char*)s + 23592) = *q` gives `stdu` (0001cf80); a dead `= 0` store kept before the real value when the
+      two go through different struct types (0002dae0); `((float*)&v)[1]` on a vector keeps `addi r9,r1,112` (00936f8c);
+    - destructor of a file-static object (`stw r0,384(r31)`, no `clrldi`): a plain static struct plus a local whose
+      destructor does the `memset`, with -fno-schedule-insns; a real class there adds an unwanted _GLOBAL__I (0019a15c);
+    - `beq-`/`bne-` in ours only: an expect too many; `s->f |= 1; s->a = r; s->f |= 0x40000000;` stays one register
+      (00980808); an int loop counter as `s16` with `return (u16)i` (003f49c8).
+    - `rlwinm r0,r0,26,1,31; rotlwi r0,r0,6; cmpwi 1` = `x & ~0x20` compared, not `x >> 6` (00826e84); the same pair with 27/5 and `addi` = two constants that differ in one bit (00827018);
+    - `li r0,112; li r9,128` swapped before two zeroed vectors: clear the one at the lower address first (001228cc);
+    - `extsb`/`extsw` around a small callee result: `int k = f()` instead of `signed char k` (0055e074); `extsh; extsh; mullw` = `(short)a * (short)b` (009625a8);
+    - `rlwinm r0,r3,28; xori 15` = `(i & 15) ^ 15`, not `15 - (i & 15)` (003bf124); struct zeroed with `stvx` instead of `std` = its alignment (001d3a3c);
+    - a local for a member read before the null test (005daf1c, 008cd258), the size argument read first (001ac1dc), stores of the same fields in another order (00912fb4, 006a0a08, 00882de8);
+    - `tools/research/menu/asmfind.py --build`, then `asmfind.py REGEX ...` lists the matched functions that contain a sequence of instructions, with their source: the quickest answer to
+      "which source gives this odd instruction".
+      - Pools 108 and 109 (21 functions by hand), what was new:
+        - a `u64` parameter used as `(S*)(u32)s` gives `clrldi rN,r3,32` at entry (0001840c);
+        - lv2 system calls inline: `register u64 a __asm__("3")`, `n __asm__("11") = NUMBER`, `"sc" : "+r"(a), "+r"(n)` with the full clobber list (r0, r4-r10, r12, lr, ctr, xer, cr0, cr1, cr5-cr7, memory) (0006a054, 00149948, 0006d034, 000e9858, 000e9958, 000e9f08);
+        - an address argument reached as `lwz r4,TOC; addi r4,r4,N` without `clrldi` is a `u64` parameter given `(u64)g_x + N` (000e9858 family);
+        - `cmpdi r4,-1 / _Unwind_Resume / unexpected` at the tail is a `throw()` specification under -fexceptions (001c34f0); a class with a test in constructor and destructor gives the twice-tested cleanup (0082c5dc);
+        - a 12-byte handle returned by value and passed on at once, `f(g(k), n)`, stays in one temporary; named first, it is copied (00818c34);
+        - `clrldi r3,r3,63` on a result is a two-valued enum return (0002d8c8);
+        - **a one-bit field tested as `rldicl rA,rS,1,63; cmpdi rA,0`** is `(s64)(u32)(x >> 63)` through an inline (009872c0); the bitfield itself gives `cmpdi rS,0; blt`;
+        - angle normalisation written as an inline used once at the end, the first copy by hand (0006e708).
+        - **Pools 110 to 112** (near misses that differ by one or two instructions, by hand and with `cmpf.py`):
+          - **operand order of cmpw/cmplw**: copy one side into an `int`/`u32` temporary first (`int y = x; if (y == c)`), also `int k2 = k` for a parameter; `tools/research/menu/cmpf.py` tries it on every comparison (006aea08, 0007ca44, 0046bcb0, 005772ec, 00669674, 0059af04, 003f4944, 00964bb4);
+          - a pointer parameter compared with `cmpdi rN,0` and used later through `clrldi`: a `const Q* q` parameter and `Q* r = (Q*)q` for the later use (005b39e0);
+          - a loop bound compared the other way round: `n != i`, `i != n`, a `u16` counter (001cf884);
+          - three one-bit fields tested by `rldicl; cmpwi` each need an `int` local, the last one inside the condition: `b || (c && ({ int d = s->d; d; }))` (0023bd9c);
+          - `if (a != 0)` around the store before a tail call, and the last call inside the `if`: an empty instruction diff with a score above 0 is a branch to another place, see `tools/try.py -d` (004bdadc, 0056d834);
+          - stubs that return a pointer kept in r0 and returned with `clrldi`: `u32 r = (u32)f(); if (r) return (void*)r;` in its own block each time (003fd1f0);
+          - a member read into a temporary before the store in front of its test (00218964); a 16-bit argument read with `lwz; clrldi 48`: a `volatile u32` member cast to `u16` (00145250);
+          - missing or extra arguments of the last kind (`li r8,5` against `li r8,0`, no `li`) show up as one-line differences: look at these first (003058ec, 000ebed8);
+          - **searches whose loop starts with `b` past a test (`b -> 17 | 16 beq cr6 | 17 ...`)**, 280 open functions, have a source form each: a table *defined* in the file (`extern "C" { T g[8]; }`, not `extern`) when the address stays in one register (`lwz r9,TOC; lwz r0,0(r9) ... mr r11,r9`: 00660cac, 0002ccc0, 00078b9c, 0052eb70; `menu/defg.py` tries it); an extern table through `const E* e = &g[0]` (not `= g`) with `-fno-gcse` when the TOC slot is loaded again in the loop and after it (00140788, 003648e8; `menu/adr.py`); a stop flag for lists, `bool go = true; while (go && e) { n = e->nx; if (e->k == k) { ...; go = false; } e = n; }` (00986c6c); a counter with the exit test inside, `for (i = 0; i != n; i++, p++) { if (i == 32) return 0; f(*p); } return 1;`, `p` a copy of a `T* const` parameter (004a51e4, 0049f824);
+          - why: GCC rotates such a loop only when it expects more than four rounds, then puts the test with the more frequent exit last (`-fdump-rtl-bbro-details` prints "Rotating loop", `-fdump-tree-profile-details` the probabilities);
+          - **a branch without the `-`/`+` hint, or a block placed as unlikely, often comes from the type**: GCC takes `p != 0` as likely when `p` is a pointer. Declare the tested member as a pointer (a cast is folded away and changes nothing), then no `__builtin_expect` is needed (00686944); `tools/research/menu/ptrf.py` tries it on every zero test;
+          - a function result tested for null and then called through a virtual keeps `lwz r9,0(r3)` with `const T* t = f(); if (t) ((T*)t)->v();` (00312928);
+          - a loop over the second part of a table (`start 16, +4, lwz 12(r9)`): index `t[i + 4]` of the same array as the next loop, not an own array (004029d8, 00402b64);
+          - end pointer first in the loop test, `cmplw end,e`: named end pointers and `while (e < n)` (003d1d88)
   - **Real C++ constructors** (162 pairs of adjacent identical functions below 0xa1ff20 are the C1/C2 copies of a constructor or the D1/D2 copies of a destructor;
     597 open functions stored a vtable). Write a real class and add `// as ._ZN<class>C1Ev ADDR` to the template (0009b1b8, 00727370, 0078de7c, 007196e8, 00745b64, 0051aa1c, 001c500c):
     - the order of the member initialisers matters little, the statement order in the body matters: `tools/research/menu/cto.py OUT FILE` climbs over it (statements of every
@@ -6695,6 +6848,14 @@ Add a finished session's notes at the top of "Sessions".
     - bdz loops (`for (i = 0; i < N; i++) { ...; if (!c) break; }`, GCC:
       `mtctr; b body; top: bdz exit; body...; bc top`) and loops entered
       by a jump into their body: `rotated_loops()` rewrites the words
+    - More of the same family (pool116): the operand order of the key compare (`cmpw k,loaded` against `cmpw loaded,k`) goes with `-fno-tree-ter` (0044bb30, 009bb994, 004262ac), or `-fno-tree-dce` with the key as a `const int&` of an inline (00147dec). A table walk with a counter in the for header, `for (int c = 0; c >= 0; c = *p) { if (c == k) return i; i++; p++; }`, needs `-fno-tree-dominator-opts` (005e8b9c). Two exits written as one condition or as `if (c > n) break;` inside are different code: try both with `-fno-gcse` (00553788, 0081f670, 000bf2dc).
+    - **Local lookup table** (`addi r11,r1,112` ... `add; subf; addi -8`): a copied or zeroed local array walked with a pointer, `P t[4] = {{0}}; t[0].v = 1; ... t[0].k = hash(...); for (P* e = t; e->k; e++) if (e->k == h) return e->v;` at plain `-O2` (00980688, 009a0a64, 009a16c8, 009a2dd4, 009a2c14). The array has one spare zero entry; the frame size tells the length.
+    - **The type of a tested value moves code.** `if (p)` on a pointer is predicted taken (81%), on an integer it is even: the same function with `u32 a9` instead of `void* a9` puts the other arm of its if/else first (003a3574, 004acc4c). `menu/zt.py OUTDIR LIST` tries both readings at every zero test of a near miss. For a member function `bool ok() const { return d != 0; }` the prediction is even as well (0007e550).
+    - **strcmp, strlen and memcmp are `pure`** (`fn_00bc2fc0`, `fn_00bc2f00`, `fn_00bc2fd0`, `fn_00bc8710`): only then is `s->n` in the loop condition hoisted out of the loop, and `cmpw i,n` keeps its operands in that order (0075c328, 0001a374, 006accc4). A bound that is converted in the condition (`u16 n; j != n`) does the same (00216eac). `menu/pur.py OUTDIR LIST` tries both.
+    - **`menu/ty.py OUTDIR LIST` tries other types at every declaration and cast** (return type, parameters, locals, members, callee prototypes), one at a time, and keeps what helps: 8 exact in the first minute over 603 near misses. Run it before spending time by hand on a near miss. MX is the highest score to try, LIM the seconds per function.
+    - Small ones since: the return type decides a last `extsw` (`int`, not `s64`: 0002c998); a copy `u32 c = n;` of a count whose address was taken fixes the outer loop's compare (0054c680); `for (...; i++, b++) f(b)` is not `f(b++)` (00522f18); a literal copied with `__builtin_memcpy(b, "/app_home/", 11)` gives all byte loads, then the stores (001bc998); a float compared after `if (m && t > 0 && t >= m)` with `t` computed before the test is sunk into the arm by GCC itself (00412bd0); a table copied to the stack from inside a larger constant object is `A t = g.a;` with `g` a struct holding it (0085361c, 009600a8); a flag passed as `!e->d` is `bool f = !e->d;` (002ccb8c). `menu/auto.sh ADDR...` runs ty, zt, pur, addf and the greedy search on a near miss one after the other: 2 to 4 of 10 first drafts are exact, it adds 1 or 2.
+    - Counter with its exit test after the call (`cmpwi cr6,rI,19; cmpwi cr7,r3,0; addi rI,rI,1`) next to a moving pointer: `for (int i = 0; i != 20; i++, e++)` with `-fno-tree-loop-optimize` (003a3574, 003a14d8, 003a33e8 near).
+    - `std r0,N(r1)` or the first load of the body scheduled in another place in the prologue: `-fno-strict-aliasing` (0007e550, 0007e3dc: binary search in a sorted map, with `-fno-tree-dominator-opts`).
       (blocks reordered, branches retargeted, calls kept absolute) so the
       body comes first and the latch is a conditional branch, and
       `_bdz_latches()` turns `bdz X; addi...; b H` into `addi...; bdnz H;
@@ -6910,6 +7071,67 @@ Add a finished session's notes at the top of "Sessions".
     (an inlined helper's copy, fn_00c4cf6c). "branch out of a loop body"
     (1,137): letting loop exits into shared return tails lift gave 58
     lifts and no match (the tails need joins, fn_0096176c).
+- **Small ones since pool 120** (Heron): a float parameter before later integer ones skips a GPR, so an
+  unloaded r4 can be the float's slot (005650e8, 006939e8); `addi r3,r1,N; li r4,K; bl` without a
+  `clrldi` on r3 is a constructor `K(int)` or a struct returned by value, and a 12-byte struct passed by
+  value is an `ld` pair (0069f914, 0092c4a0, 008a2520); `rldicl ..,63; cmpwi` is `bool f : 1`, also in a
+  u32 or u64 unit (002f5fac, 00886d60, 00611dc8, 006959f8), `rlwinm r0,r0,0,29,29` is `u32 f : 1`;
+  quicksort (00660ec8, 0041f424, 00889664): swap the middle to `l`, `if (less(a[l], a[i])) swap(++m, i)`,
+  swap back, two self calls; `R r = { 0 };` keeps the dead zero store of a member written later
+  (0016b538); `memset(p, 0, 64)` and `(p, 0, 36)` store the tail word first (004996e0, 0064d1a4);
+  `int r = 1; if (x) { ... r = 4; ... }` gives `li r9,K` and one `extsw` return (00886d60, 0063703c);
+  a loop count read once into r27 is `int n = s->n;` before the loop (0075c328);
+  `E* r = 0; if (n) {... r = e;} return r;` gives `li r0,0; b` to a single exit (0031c248);
+  `cmpdi` on a pointer parameter is `T* const p`; two-value enum returns are `clrldi r3,r3,63` (005e19e0).
+  `K(int)` of a library import (00bc8a30) has to be named `stub_K`: an import isn't a function start. A
+  global that is defined in the same file, not `extern`, is reached as one TOC
+  slot plus an offset instead of a slot for symbol+16 (0052e858).
+  `__builtin_memset(&c, 0, 8)` on an 8-byte struct keeps it in memory and
+  copies it by halfwords (0097642c). Format strings written as literals avoid
+  a `clrldi r4` that `extern` arrays give (00086e74). A tag table for the text
+  formatter (00847400, 00847ed4) is filled field by field; an aggregate
+  initializer clears it with `stvx` first. `rldicl rX,rX,42,63` on a 32-bit
+  load is `bool f : 1` inside `u32` neighbours (00214aa0). Constructor
+  with a smart pointer pair and unwinding (00950338/009504ac): members with
+  their own inline constructors, bit fields set in the initializer list (not in
+  the body) so that they come between the member constructors, destructors
+  only on the members that have cleanup code.
+- **Small ones since pool 125** (Heron): a call with a 9th argument puts the locals at r1+128 (0087995c,
+  005f328c). A function returning a struct by hidden pointer that ends in `mr r3,r30` is
+  `RR fn(..) { return g(..); }`, with `u16`/`u8` parameter types where the original has them (0054ddc0); a
+  4-byte struct returned in memory gets its slot after all other locals (005c17f0). `bool c = e->a != 0;
+  u32 b = e->fb;` tested together give `cmpwi cr6` + `rldicl ..,63` (00258960), and the implicit
+  `operator=` of a class with a destructor gives the member-by-member copy order (00258960). The script
+  lock and handle classes: `LK(R* q) { p = 0; if (q) { p = q; lock(p->h); } }` and `R0::b(i)` (00231ae0,
+  002321b8). A temporary with a copy constructor passed by value gives a raw `addi r7,r1,N` (004e8994).
+  A struct whose copy goes field by field (byte, halfword, word in turn) has a user-written
+  `operator=` called from its copy constructor, and a plain first part in a base struct (`struct H : T4`)
+  keeps the plain load order for that part (00562b3c). `if (s->n == 0) s->n = 1; h.d = s->n; s->n = h.d + 1;`
+  is a wrapping counter (00562b3c). `tools/research/menu/prm.py FILE SECONDS` hill-climbs the order of the
+  simple statements between `/*<*/` and `/*>*/` (000e3850 .035, 00774e18 .223 -> .116).
+- **Small ones since pool 126** (Heron): the scheduler pulls the last store of a block up first, so the
+  store that comes early or first in the target is the LAST one in the source, the rest keep source order
+  (0002a060, 008c3844, 006a8a2c, 0092ce00). `aprm.py SECONDS FILES` marks every run of simple assignments
+  and runs prm.py on it: 007da644, 00272024, 005cf2f4, 0034495c, 009a8c48, 00775d9c. `pp.py FILE "a; b; c;"`
+  tries every order of one span. An inline difference `off(a, b)` keeps an address difference unfolded in
+  upload loops; an `s64` index gives `cmpdi rN,K; bne`. Two `u8` flags next to each other tested in one
+  `if` are merged into one word load: write two `if`s (00807118). A small struct on the stack whose stores
+  are reversed is declared and assigned in reverse (003be2a0). A table of functions that takes only the
+  object (`vt->del(p)`) is not a virtual (00567444). Three `bool f : 1` and a `u64 : 61` in one 8-byte word
+  give the single-bit tests on `ld` (001513c0). `operator new`/`delete` defined inline over same-file
+  stubs give the unwinding call with the size (00311788). A named constant `extern const float g_..`, or
+  `g + g`, instead of a literal (0084e2d8, 006620b4). A null-terminated `void* v[8] = {a, a + 1, 0}` is a
+  local initialiser (00404b6c). Four equal zeroed locals: the declaration order fixes the slots and the
+  assignment order the stores, so separate the two (0092ce00). A clamp on an `s16` is two `if`s and the
+  sum used as an index is another `s16` (003b9c84). GCC 4.1 bug: after `wkc2.h` the first local of a method
+  defined in a class is taken as `extern`; put any prototype before the class (003d0d48 .34).
+  Destructors that only unwind through some members: declare the library destructors that get no landing pad
+  of their own `throw()` (0050bf68, 0050c1d0, nine 32-byte members of fn_00c2c508); the same for an
+  `operator new` that would otherwise add a `cmpdi r4,-1` filter (00401384 .039). 73 functions without source
+  have `_Unwind_Resume` and at most one branch, most of them constructor/destructor pairs.
+  A callee declared `int` where it was `void` changes the order around every call (008fa4a8 .176 to 0, eighteen calls
+  in a row whose `mr r4` and `lwz r3` were swapped). A `struct H` passed by value twice: copy it field by field
+  in the order `b, a, c` (008c5564, as in 008796bc).
 - Cloud session, 2026-12-13 (evening): the batch measured in
   `tools/research/lift_next.py` is merged into tools/lift.py (member-object
   virtual calls, per-load vtable guess `vtable_loads()` on a retry,

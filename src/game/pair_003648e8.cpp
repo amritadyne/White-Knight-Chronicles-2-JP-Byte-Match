@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct T { char p[276]; u16 k; }; struct G { T* t; }; struct E { int k; void* (*f)(void*, void*); }; static inline bool eq(const int& a, const int& b) { return a == b; } extern "C" { extern G* g_003648e8_0; extern E g_003648e8_1[]; } extern "C" { void* fn_003648e8(void* a, void* b) { u16 k = 0; if (g_003648e8_0->t) k = g_003648e8_0->t->k; const E* e = &g_003648e8_1[0]; for (; e->k; e++) if (k == e->k) { if (!e->f) return 0; return e->f(a, b); } return 0; } }

@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct S { u32 z; u32* h; }; static inline const u32& mn(const u32& a, const u32& b) { return b < a ? b : a; } static inline const u32& mx(const u32& a, const u32& b) { return a < b ? b : a; } struct Q { char p[84]; u32 a[5]; u32 b[5]; }; extern "C" { int fn_00198c88(S* s) { Q* q = (Q*)s->h; q->b[0] = mx(q->b[0], q->a[0]); q->b[1] = mx(q->b[1], q->a[1]); q->b[2] = mx(q->b[2], mx(q->a[2], 4u)); q->b[3] = mx(q->b[3], q->a[3]); q->b[4] = mx(q->b[4], q->a[4]); q->a[0] = 0; q->a[1] = 0; q->a[2] = 0; q->a[3] = 0; q->a[4] = 0; return 1; } }
