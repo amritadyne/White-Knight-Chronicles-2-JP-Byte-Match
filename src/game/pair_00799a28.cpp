@@ -1,0 +1,15 @@
+#include "wkc2.h"
+struct F { u32 v; void off(u32 m) { v &= ~m; } void on(u32 m) { v |= m; } bool is(u32 m) const { return (v & m) != 0; } }; struct D { char p[404]; u32 w; }; struct D1 : D { }; struct X { u32 z; void* v; }; struct V2 { s16 a, b; }; struct M { char p[14724]; int k; }; struct W1; struct O2 { char p[160]; bool b160; }; struct S { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7(); virtual void w8(); virtual void w9(); virtual void w10(); virtual void w11(); virtual void w12(); virtual void w13(); virtual void w14(); virtual V2* v60();  char p[32]; M* m; W1* ww; O2* o; char q[156]; u32 id; char q1[12]; u16 a, b; char q2[4]; u16 c; char q3[6]; F f; char q4[4]; bool on; char q5[143]; char s388[64]; char s452[128]; char s580[49]; char s629[1513]; bool k; }; extern "C" { void fn_006bc190(M*); int fn_006ab6b0(M*); int fn_006b0ec8(M*, int, void*, int); void fn_007963e8(W1*, D*, int); int fn_006aff80(M*, int); u8 fn_006af06c(M*, int); void fn_0004dfc8(D*, u32, u32, int, int); void fn_006b0f14(M*, int, char*, char*, char*, char*, X*); void fn_006ac760(M*, D*, u32, u32); void fn_006aee2c(M*, D*, u32, u32, u16*, u16*, u16*, float); }
+extern "C" static void __attribute__((noinline)) stub_00798fe0(S* p0, D1* p1, X* p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+extern "C" static void __attribute__((noinline)) stub_00797f4c(S* p0, D1* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+extern "C" static void __attribute__((noinline)) stub_00798068(S* p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" static void __attribute__((noinline)) stub_00797db0(S* p0, D1* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+extern "C" static void __attribute__((noinline)) stub_00797e64(S* p0, D1* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+extern "C" static void __attribute__((noinline)) stub_007989b4(S* p0, D1* p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+extern "C" int fn_00799a28(S* s, void*, D1* d, X* x) { u32 w = d->w; V2* v = s->v60(); stub_00798fe0(s, d, x); stub_00797f4c(s, d); stub_00798068(s);
+if (s->k) { s->k = 0; s->f.v |= 16; return 4; } D* e = d; fn_006bc190(s->m);
+if (s->f.v & 4) { s->f.off(4); if (v->b == 0) { if ((s16)(fn_006ab6b0(s->m)) == 0) { s->f.v |= 8; return 4; } if ((s16)(fn_006ab6b0(s->m)) == 1 && fn_006af06c(s->m, 21)) { fn_0004dfc8(d, w, s->id, 1, 0); fn_006b0f14(s->m, 46, s->s452, s->s388, s->s629, s->s580, x); return 1; } }
+else if (v->b == 3) { s16 i = fn_006ab6b0(s->m); if (!i) { fn_006b0ec8(s->m, 48, x->v, 0); fn_007963e8(s->ww, d, 48); s->m->k = 48; fn_006aff80(s->m, 46); s->o->b160 = i; return 4; } }
+fn_006ac760(s->m, e, w, 2312); fn_006ac760(s->m, e, w, 2301); }
+if (s->on) { s->on = 0; stub_007989b4(s, d, 0); u32 a[4] = { 2312, 2295, 2284, 2301 }; for (int i = 0; i < 4; i++) fn_006ac760(s->m, e, w, a[i]); }
+stub_00797db0(s, d); fn_0004dfc8(e, w, s->id, 1, 1); fn_006aee2c(s->m, e, w, s->id, &s->c, &s->a, &s->b, 1.0f); stub_00797e64(s, d); return 3; }

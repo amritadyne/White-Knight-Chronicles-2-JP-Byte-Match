@@ -1,0 +1,7 @@
+#include "wkc2.h"
+#include "wkc2_vmath.h"
+#include "wkc2_ppu.h"
+static inline vf4 dt(vf4 a, vf4 b) { vf4 r = vec_madd(a, b, VF4(0.0f)); r = vec_madd(vec_sld(a, a, 4), vec_sld(b, b, 4), r); return vec_madd(vec_sld(a, a, 8), vec_sld(b, b, 8), r); } static inline float x0(vf4 v) { return vec_extract(vec_splat(v, 0), 0); } static inline vf4 nrm(vf4 a) { return vec_madd(a, rsqrtf4(vec_splat(dt(a, a), 0)), VF4(0.0f)); } static inline vf4 len(vf4 a) { return sqrtf4(dt(a, a)); } static inline vf4 xyz0(vf4 v) { v = vec_sld(v, v, 4); v = vec_sld(v, VF4(0.0f), 4); return vec_sld(v, v, 8); } union U4 { vf4 v; float f[4]; struct { float x, y, z, w; }; }; struct RV { vf4 v; }; 
+static inline vf4 vset(vf4 v, float f, int n) { return (vf4)__builtin_vec_set_v4sf(v, f, n); }
+#define VS(v, f, n) ((vf4)__builtin_vec_set_v4sf(v, f, n))
+struct Vm { vf4 v; Vm() {} Vm(float x, float y, float z) { float* w = (float*)&v; w[2] = z; w[1] = y; w[0] = x; } float& at(int i) { return ((float*)&v)[i]; } }; struct Pt { vf4 v; void add(vf4 a) { v = vec_add(v, a); } }; struct T { char p[10256]; Pt v; float a72, a76, a80, a84; }; extern "C" { float fn_00a7965c(float, int); void fn_008fd2bc(T* s) { s->a80 += 0.120830491f; if (s->a80 >= 3.14159274f) s->a80 = 0; float k = fn_00a7965c(s->a80, 0); float x = fn_00a7965c(s->a72, 0); Vm d(x, 0, fn_00a7965c(s->a72, 1)); k *= 3.0f; s->v.add( vec_madd(d.v, ((vf4){k, k, k, k}), VF4(0.0f))); s->a84 += 0.120830491f; if (s->a84 >= 3.14159274f) s->a84 = 0; s->a76 = 1.0f - fn_00a7965c(s->a80, 0) * 0.5f; } }

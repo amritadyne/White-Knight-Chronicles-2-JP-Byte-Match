@@ -1,0 +1,2 @@
+#include "wkc2.h"
+typedef vector float vf4_; union V { vf4_ v; float f[4]; }; struct O { char p[32]; V v; }; struct GG { u32 a, b; O* o; }; struct C2 { u32 a, b; }; extern "C" { extern GG g_0152ddd8; float fn_00bcd260(C2*); int fn_009a0138(C2* s, int n) { O* o = g_0152ddd8.o; if (!o) return 0; float a = n > 0 ? fn_00bcd260(s++) : 1.0f; float b = n > 1 ? fn_00bcd260(s++) : 1.0f; float c = n > 2 ? fn_00bcd260(s++) : 1.0f; float d = n > 3 ? fn_00bcd260(s++) : 1.0f; V v; float* q = (float*)&v; q[0] = a; q[1] = b; q[2] = c; q[3] = d; o->v.v = v.v; return 1; } }

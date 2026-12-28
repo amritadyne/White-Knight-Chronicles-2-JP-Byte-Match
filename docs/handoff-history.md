@@ -448,6 +448,102 @@ Add a finished session's notes at the top of "Sessions".
     - `mr r29,r3; mr r31,r4` around a call with no argument set up = the callee takes no arguments (00996604);
     - a script value clamped to 0..60000: `cv(float f) { if (f > 600.0f) return 60000; if (f < 0.0f) return 0; return (u16)(f * 100.0f); }` (0042dd1c);
     - vectors taken apart with `stvewx`/`lfsx`: `vec_extract` from `wkc2_ppu.h` (00064188).
+  - Return types of dropped results, flag words, tab menus (28 Dec, eleventh
+    part, evening): **a callee whose result is dropped still changes the
+    code**: `int f(..)` instead of `void f(..)` moves the load or `mr` of r3
+    one or two places later. When only that place is off, change the
+    declaration; `tools/research/menu/rv.py` tries every void callee (ten
+    near misses exact in one pass of a minute, e.g. 003da774, 006c9e84,
+    00849ea4). `memset` returns `void*`: with it `li r5; li r4; addi r3`.
+    An argument `x->v` loaded before `s->m` is a pointer (`void* v`), not u32.
+    `mr r9,r31; lwzu r0,K(r9); rlwinm; stw r0,0(r9)`: a flag-word class,
+    `struct F { u32 v; void off(u32 m) { v &= ~m; } }`, tested as `f.v & 4`
+    and set as `f.v |= 4` (0073eb10, 00904530, 00796fb4; `fo.py` rewrites
+    bit-field drafts, more than 100 open functions have the sign). `memcpy` of
+    774 bytes for a 776-byte struct: a class with a constructor (copies its
+    size without tail padding); an extra argument after a big struct by value
+    is stored as `std r0,848(r1)` (0090bad0, 00918fa4). `cmpwi rldicl 1,63`
+    of `x - 1` is `x == 0`. A second copy of a parameter used for some calls
+    only: parameter of a derived type and `D* e = d;` (0073eb10).
+  - Menu-screen functions of 1-3 KB (28 Dec, twelfth part, night): written
+    whole with shared preambles they come out at .04-.16 at the first draft
+    and exact after 2-4 tries (00741464, 007c488c, 00799a28, 00909170,
+    00790e90); the best bytes per hour now. What closed them: `clrldi 63` on
+    a constant return is an `enum { NO, YES }` (005da294); a missing
+    `extsw r6` means a u32 parameter or array; `cror eq,lt,eq; beq` is
+    `if (t <= 0.0f)`; two s16 fields loaded before two stores are an inline
+    setter `st(s->px, s->py)` (007bb0e0). A default loaded first is
+    `u32 k = g.m108; if (kd != 2) k = g.m112;`. `ld; oris; std` on a u64
+    flag can be a 1-bit field assignment, not `|=` (00909170: only the bit
+    field orders the reload right). Deleting through an ordinary virtual call
+    `p->del()` instead of `delete p` gives the out-of-line shared-pointer
+    release (00067394/00067768). `bl fn_01056694(this)` at the end of a
+    destructor is an extern base destructor (`virtual ~B() __asm__("fn_..")`).
+    A 780-byte dialog struct by value to fn_006be530: `struct H { int a; s16
+    b,c,d,e; char n[512]; char o[2][128]; H(); }`; the `li r0,0` stored next
+    to it is one more int argument. Structs copied by value: 64/64/49-byte
+    arrays at 16-byte offsets become 11 lvx/stvx plus a byte, a 16-byte class
+    with its own copy constructor an ld/std pair. Open: 0075172c, 007859fc,
+    007a45a4 (two copies of the parameter d), 007c9b40 (.026, only the place
+    of `return 3` blocks). `tools/research/menu/hd.py`: destructor preamble,
+    `fu.py`: variants of whole functions.
+  - Loops over struct arrays, list insertion, bit-field clears (28 Dec, tenth
+    part, evening): `T* e = s->arr + i` (pointer from `arr + i`, or the pointer
+    handed to an inline helper) keeps the `i*size` multiplication inside the
+    loop; `s->arr[i]` and `&s->arr[i]` are strength-reduced (005dc36c). A small
+    counted loop stays rolled as `int* p = s->x; for (...) *p++ = -1;`. In a
+    loop float zeros and integer zeros use two `li` registers. Sorted-list
+    insertion: test `l->e[i].id == 0` by index, then take `E* e = &l->e[i]`
+    (003cc070). Neighbouring single-bit clears (`a.f51 = 0; a.f50 = 0;
+    a.f49 = 0;`) merge into one `rldicl`; a 3-bit field cleared next to another
+    bit becomes a loaded mask instead (003597a4). A search that returns its
+    index through an inline function gives the constant for "not found"
+    (001bf2b0 .011). A string printed as `addi rN,TOC,40`: the string table is
+    defined in the same file (000e2c40 .07). -O0 functions allocate locals in
+    reverse order of declaration (00a1fc20). Script argument that is a number
+    or a name: 0035bd68. Float volume to u8 with a cap: 002fb39c.
+  - Derived-to-base pointer copies and solved store order (28 Dec, ninth part, evening):
+    - An unexplained second copy of a pointer (`mr r31,r30` with a second `clrldi`, one more saved register, a frame 16 bytes
+      larger) is a conversion from a derived class to its base: `struct D : D0 {}` and callees or inline helpers that take `D0*`.
+      A plain `D* e = d;` is propagated away, the conversion isn't. 006184cc, 00658734, 0018b5f4, 00674c2c, 000ec598, 001a9458,
+      00697ce0 and 00759d84 needed it. `tools/research/menu/db.py MAX [ADDR...]` tries it on every pointer of a draft.
+    - Order of a run of plain stores: solve it, don't search it. `tools/research/menu/inv.py MAX [ADDR...]` finds the store of
+      each statement, then puts the statement whose store the target prints at a place into the slot that prints there; one
+      or two rounds are enough even for 83 stores (00a0b800, 0028a06c, 009a0138, 00523724).
+    - The heap tag of fn_0002b48c is a class with a constructor `K(int)`: `K k(5); K j = k; fn(j, ...)` (00818234, 00145830).
+    - A two-operand sum with a call (`s->k + fn(...)`): `add r5,r3,r29` came with `int kk = s->k; fn(...) + kk` and the callee
+      returning `u32`, not `int` (00661828).
+    - The return type of a callee whose result is dropped (`int` or `void`) moves `mr r3` among the argument moves (003a2684,
+      fn_0004ee0c).
+    - `__builtin_memset(&d, 0, sizeof(d))` and `= {0}` store in different orders (004d0a20); offsets of an MPI-like type map are
+      `(char*)&b.e[i].f - (char*)&b` with `b` on the stack (00547d54, 00546818, 00548d20).
+  - Alias sets, pointer tests and globals of the same file (28 Dec, eighth part, evening):
+    - **a load of `u8` never moves above a store**, because `unsigned char` may
+      alias anything. If the target has `lbz` before the prologue's register
+      saves (or before an unrelated store), the member is `bool` or a packed
+      1-byte enum. Sweep: `tools/research/menu/em.py MAX [ADDR...]`
+      (002e09fc, 002e1044);
+    - **`if (x)` with the block moved to the end of the function** means that `x`
+      is an integer; a pointer keeps the block inline. Wrong `beq`/`bne` with the
+      same code in another order: change the member's type (00157450);
+    - **a global defined in the same file** (`U3 g_011b8638[7];`, not `extern`)
+      gives one TOC slot plus `addi rN,rM,off` for all its members; `extern`
+      gives a TOC slot per member (007dec28, 007deaa8, 000866cc);
+    - a record of 250 bytes filled and returned by value (id, name from
+      `->o + 15050`, a 76-byte copy): 0074c46c, 007818e4, 007a1fe0, 006d57dc;
+      sources in `src/game/pair_00774e18.cpp`;
+    - `rlwinm r3,r9,0,30,30` before the return is `return r & 2` with `r` 2 or 0;
+      `clrldi r3,r3,60` is an enum with values 0 to 15 (00a0baa4);
+    - triangle tests: name the differences and the cross product, then
+      `(x >= 0 && z >= 0 && y >= 0) || (x <= 0 && ...)` (009326e4, 001a2bb8);
+    - a byte swap needs its four parts bracketed in pairs:
+      `((x << 24) | ((x & 0xff00) << 8)) | (((x >> 8) & 0xff00) | (x >> 24))`
+      (00594434);
+    - three words that must be zeroed next to each other are one struct
+      `struct { u32 z, a, b; } m; m.z = 0; ...` (007eb168);
+    - a fixed pool with `first, last, n` and `id, prev, next` in each element
+      (009b245c, 009b0804, 005ba400, 005bc710, 0056398c, 00579068, 0056e63c) is
+      one template; the erase is 0.18 away, only registers differ.
   - Pure callees, vectors and arguments read before a store (28 Dec, eighth part):
     - **a function of the same file can be known to be pure or const.** GCC works
       that out when it has the body, and then moves loads and constants across

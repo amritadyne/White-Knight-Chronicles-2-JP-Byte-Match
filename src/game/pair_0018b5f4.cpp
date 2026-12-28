@@ -1,0 +1,2 @@
+#include "wkc2.h" struct T_0; 
+struct R { u32 v; u32 a, b, c; void fix(char* b) { if (v != 0xffffffff) v = v + (u32)b; else v = 0; } }; struct T_0 { char p[40]; R r[6]; }; struct T : T_0 { }; extern "C" { char* fn_00082624(T_0*); void fn_00081f38(T_0*); void fn_0018b5f4(T* s) { char* b = fn_00082624(s); s->r[5].fix(b); s->r[4].fix(b); s->r[3].fix(b); s->r[2].fix(b); s->r[1].fix(b); s->r[0].fix(b); fn_00081f38(s); } }

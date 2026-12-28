@@ -1,0 +1,2 @@
+#include "wkc2.h"
+struct A { u32 a, b, c; u16 d, e; u32 f, g, h; }; static inline u32 sw(u32 x) { return ((x << 24) | ((x & 0xff00) << 8)) | (((x >> 8) & 0xff00) | (x >> 24)); } static inline u16 sh(u16 x) { return (x << 8) | (x >> 8); } extern "C" { void fn_00594434(A* d, const A* s) { d->a = sw(s->a); d->b = sw(s->b); d->c = sw(s->c); d->d = sh(s->d); d->e = sh(s->e); d->f = sw(s->f); d->g = sw(s->g); d->h = sw(s->h); } }

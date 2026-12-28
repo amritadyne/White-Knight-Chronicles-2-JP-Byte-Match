@@ -1,0 +1,2 @@
+#include "wkc2.h"
+struct R { u32 h[16]; }; struct S { union { struct { u32 a[8]; u32 n; }; struct { u32 b0, b1; u8 b[4][256]; }; }; }; extern "C" { u32 fn_00a1fc20(S* s, R* r) { if (r) { __builtin_memset(r, 0, 64); if (s && s->n == 64) { u32 i; u32 v; u32* p = (u32*)r; for (i = 0; i <= 63; i += 4) { v = s->b[1][255 - i]; v |= (u32) s->b[1][254 - i] << 8; v |= (u32) s->b[1][253 - i] << 16; v |= (u32) s->b[1][252 - i] << 24; *p = v; p++; } return i; } } return 0; } }

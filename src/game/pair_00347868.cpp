@@ -1,0 +1,7 @@
+#include "wkc2.h"
+#include "wkc2_vmath.h"
+#include "wkc2_ppu.h"
+static inline vf4 dt(vf4 a, vf4 b) { vf4 r = vec_madd(a, b, VF4(0.0f)); r = vec_madd(vec_sld(a, a, 4), vec_sld(b, b, 4), r); return vec_madd(vec_sld(a, a, 8), vec_sld(b, b, 8), r); } static inline float x0(vf4 v) { return vec_extract(vec_splat(v, 0), 0); } static inline vf4 nrm(vf4 a) { return vec_madd(a, rsqrtf4(vec_splat(dt(a, a), 0)), VF4(0.0f)); } static inline vf4 len(vf4 a) { return sqrtf4(dt(a, a)); } static inline vf4 xyz0(vf4 v) { v = vec_sld(v, v, 4); v = vec_sld(v, VF4(0.0f), 4); return vec_sld(v, v, 8); } union U4 { vf4 v; float f[4]; struct { float x, y, z, w; }; }; struct RV { vf4 v; }; 
+static inline vf4 vset(vf4 v, float f, int n) { return (vf4)__builtin_vec_set_v4sf(v, f, n); }
+#define VS(v, f, n) ((vf4)__builtin_vec_set_v4sf(v, f, n))
+struct Vm { vf4 v; }; class Dd { public: u32 a, b, c; Dd() __asm__("fn_00556538"); ~Dd() __asm__("fn_00556554"); }; extern "C" { u32 fn_0003f9e4(void*); u16 fn_00189f14(u32); char* fn_0054bb50(); bool fn_00563c90(char*, Dd*, u16); Vm fn_00559258(Dd*); float fn_00558eb4(Dd*); void fn_00558da8(Dd*, const Vm*); void fn_00558d40(Dd*, float); void fn_00558e18(Dd*, float); void fn_00558cd0(Dd*, int); bool fn_00347868(void* s) { u16 id = fn_00189f14(fn_0003f9e4(s)); char* t = fn_0054bb50(); if (!t || !(u16)id) return 0; Dd q; fn_00563c90(t, &q, id); Vm v = fn_00559258(&q); float f = fn_00558eb4(&q); fn_00558da8(&q, &v); fn_00558d40(&q, f); fn_00558e18(&q, 1.0f); fn_00558cd0(&q, 0); return 1; } }
