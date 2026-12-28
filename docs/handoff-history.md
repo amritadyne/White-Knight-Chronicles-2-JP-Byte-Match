@@ -259,6 +259,15 @@ Add a finished session's notes at the top of "Sessions".
         - `clrldi r3,r3,63` on a result is a two-valued enum return (0002d8c8);
         - **a one-bit field tested as `rldicl rA,rS,1,63; cmpdi rA,0`** is `(s64)(u32)(x >> 63)` through an inline (009872c0); the bitfield itself gives `cmpdi rS,0; blt`;
         - angle normalisation written as an inline used once at the end, the first copy by hand (0006e708).
+        - **Pools 110 to 112** (near misses that differ by one or two instructions, by hand and with `cmpf.py`):
+          - **operand order of cmpw/cmplw**: copy one side into an `int`/`u32` temporary first (`int y = x; if (y == c)`), also `int k2 = k` for a parameter; `tools/research/menu/cmpf.py` tries it on every comparison (006aea08, 0007ca44, 0046bcb0, 005772ec, 00669674, 0059af04, 003f4944, 00964bb4);
+          - a pointer parameter compared with `cmpdi rN,0` and used later through `clrldi`: a `const Q* q` parameter and `Q* r = (Q*)q` for the later use (005b39e0);
+          - a loop bound compared the other way round: `n != i`, `i != n`, a `u16` counter (001cf884);
+          - three one-bit fields tested by `rldicl; cmpwi` each need an `int` local, the last one inside the condition: `b || (c && ({ int d = s->d; d; }))` (0023bd9c);
+          - `if (a != 0)` around the store before a tail call, and the last call inside the `if`: an empty instruction diff with a score above 0 is a branch to another place, see `tools/try.py -d` (004bdadc, 0056d834);
+          - stubs that return a pointer kept in r0 and returned with `clrldi`: `u32 r = (u32)f(); if (r) return (void*)r;` in its own block each time (003fd1f0);
+          - a member read into a temporary before the store in front of its test (00218964); a 16-bit argument read with `lwz; clrldi 48`: a `volatile u32` member cast to `u16` (00145250);
+          - missing or extra arguments of the last kind (`li r8,5` against `li r8,0`, no `li`) show up as one-line differences: look at these first (003058ec, 000ebed8);
   - **Real C++ constructors** (162 pairs of adjacent identical functions below 0xa1ff20 are the C1/C2 copies of a constructor or the D1/D2 copies of a destructor;
     597 open functions stored a vtable). Write a real class and add `// as ._ZN<class>C1Ev ADDR` to the template (0009b1b8, 00727370, 0078de7c, 007196e8, 00745b64, 0051aa1c, 001c500c):
     - the order of the member initialisers matters little, the statement order in the body matters: `tools/research/menu/cto.py OUT FILE` climbs over it (statements of every
