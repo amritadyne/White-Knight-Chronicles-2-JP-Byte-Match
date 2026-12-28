@@ -1,0 +1,1 @@
+cd $S/dmp; R=/home/user/White-Knight-Chronicles-2-JP-Byte-Match; cp $2 e.cpp; rm -f e.cpp.*; $R/tools/ppu-gcc/bin/ppu-lv2-g++ -O3 -fno-strict-aliasing -fno-exceptions -I$R/include -da -fsched-verbose=5 -dp -S e.cpp -o e.s

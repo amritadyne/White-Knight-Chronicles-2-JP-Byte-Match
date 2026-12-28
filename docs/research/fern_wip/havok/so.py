@@ -25,6 +25,13 @@ def solve(a,sym,src,T_=None,**L):
   for k in ks: tot*=len(L[k])
   import itertools; n=int(os.environ.get('N','150'))
   X=list(itertools.product(*[range(len(L[k])) for k in ks])) if tot<=n else [tuple(random.randrange(len(L[k])) for k in ks) for _ in range(n)]
+  if os.environ.get('SIGF'):
+    g={}; exec(open(os.environ['SIGF']).read(),g)
+    for x in X:
+      if time.time()-t0>T: break
+      try: print(g['sig'](gmk.comp(sym,mk(x),gmk.FL)),{k:i for k,i in zip(ks,x) if len(L[k])>1},flush=True)
+      except Exception as e: print('ERR',str(e)[:40],flush=True)
+    return
   so=sys.stdout; sys.stdout=open(os.devnull,'w'); R=ev([(mk(x),x) for x in X],out='hp/so_%s_t%s'%(a,os.environ.get('SEED','1')+'_%d'%os.getpid()),top=0); b=min(range(len(X)),key=lambda i:sc(R[i])); cur,cs=X[b],R[b]
   if os.environ.get('GRID'):
     sys.stdout=so

@@ -1,0 +1,65 @@
+dc 00fd1ff8 D | %f%c%f%c%f%c%f | hkVector4Util::toString4 blk_00d80000_o2.cpp 1.00
+164 00fe29ec - | TtCpuKdTreeBuildSetup ; Et | hkCpuKdTreeBuildSetupJob blk_00de0000_o2.cpp 1.00
+188 00e36a28 D | LtIntegrate ; StSolve ; lt | hkCpuSolveApplyGravityJob blk_00d80000_o2.cpp 0.25 ; hkCpuIntegrateMotionJob hkpcpuintegratemotionjob.cpp 0.25
+1e4 00e51ef4 D | Et ; TtSetSoftContact | hkpResponseModifier::setImpulseScalingForContact blk_00cc0000_o2.cpp 1.00
+214 00edf3e0 D | TtNarrowPhaseTOI ; Et | hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_toiOnly hkpcontinuoussimulation_ehsc_noehsc_variant.cpp 1.00
+21c 00cda390 D | <?xml ; <hkpackfile ; <hksection | ? hkserializeutil_gs_ehsc_nogs_noehsc_variant.cpp 1.00
+230 00fdf988 D | TtCollQueryMoppAabbQuery ; Et | hkCpuMoppAabbQueryJob hkpcpumoppaabbjob.cpp 1.00
+250 00f266fc D | TtDashpot ; Et | hkpDashpotAction::applyAction hkpdashpotaction_rtm_variant.cpp 1.00
+258 00e364e0 D | LtIntegrate ; StSolve ; StSolverExport ; lt | hkCpuSolveApplyGravityJob blk_00d80000_o2.cpp 0.25 ; hkCpuIntegrateMotionJob hkpcpuintegratemotionjob.cpp 0.25
+280 00e0a100 D | Et ; TtWatchDog:FreeMem | hkpWorldMemoryUtil::watchHeapMemory hkpworldmemoryutil.cpp 1.00
+284 00d14500 D | Cannot parent ' ; ' to ' ; ' as this would create a ; ResourceDatabase/hkResou | hkMemoryResourceContainer::parentTo hkresourcehandle_gs_ehsc_nogs_noehsc_variant.cpp 3.00
+28c 00cdd4c4 D | Havok-3.1.0 ; Havok-3.0.0 | ? hkserializeutil_gs_ehsc_nogs_noehsc_variant.cpp 2.00
+28c 00de91d8 - | LtGskAgent ; StTim ; lt ; StGsk | hkpGskfAgent::processCollision hkpgskfagent_rtm_variant.cpp 1.50 ; hkConvexListAgent3::process hkpconvexlistagent3.cpp 0.50
+2ac 00d40198 - | No index available ( ; GeometryProcessing/Conve | hkgpConvexHull::getPlaneIndex hkgpconvexhull.cpp 0.20 ; hkgpConvexHullImpl::isPointInside hkgpconvexhull_decl_variant_gs_nogs_variant.cpp 0.20
+30c 00d86af8 - | TtrcList ; Et | hkpListShape::castRayWithCollectorImpl hkplistshape.cpp 1.00
+31c 00dc0448 - | LtCvxList ; StcheckHull ; lt ; Stchildren | hkpConvexListAgent::staticGetClosestPoints hkpconvexlistagent.cpp 0.75 ; hkpConvexListAgent::staticGetPenetrations hkpconvexlistagent.cpp 0.75
+320 00dbef98 - | LtCvxList ; StcheckHull ; lt ; Stchildren | hkpConvexListAgent::staticGetClosestPoints hkpconvexlistagent.cpp 0.75 ; hkpConvexListAgent::staticGetPenetrations hkpconvexlistagent.cpp 0.75
+338 00d3ad00 - | No mass properties avail ; GeometryProcessing/Conve | hkgpConvexHull::getLocalInertia hkgpconvexhull.cpp 0.50 ; hkgpConvexHull::getSurfaceArea hkgpconvexhull.cpp 0.50
+338 00e337b8 - | LtIntegrate ; StBuildJacobians ; lt | hkCpuSolveApplyGravityJob blk_00d80000_o2.cpp 0.25 ; hkCpuIntegrateMotionJob hkpcpuintegratemotionjob.cpp 0.25
+344 00d14788 - | Class mismatch, cannot r ;  !=  ; ResourceDatabase/hkResou | hkMemoryResourceContainer::findResourceByName hkresourcehandle_gs_ehsc_nogs_noehsc_variant.cpp 2.00
+35c 00d3b720 - | No index available ( ; GeometryProcessing/Conve | hkgpConvexHull::getPlaneIndex hkgpconvexhull.cpp 0.20 ; hkgpConvexHullImpl::isPointInside hkgpconvexhull_decl_variant_gs_nogs_variant.cpp 0.20
+368 00c9cf20 - | true ; false | BSFaceGenNiNode::GetViewerStrings bsfacegenninode.cpp 0.78 ; PathingRequest::PrintDebugText pathingrequest.cpp 0.49
+368 00d86fa8 - | TtrcList ; Et | hkpListShape::castRayWithCollectorImpl hkplistshape.cpp 1.00
+374 00f6f590 - | None of the bones in ske ; Mapper/hkaSkeletonMapper ; Bones A: ;  and B: | 0x00ce2ae0 hkaskeletonmapper.cpp 4.00
+388 00c951a8 - | enum  ; flags  ; hkArray< ; hkSimpleArray< | hkClassMember::getTypeOf blk_00d80000_o2.cpp 6.00
+39c 00dbae60 - | TtSphereTri ; Et | hkpSphereTriangleAgent::getPenetrations hkpspheretriangleagent.cpp 0.50 ; hkpSphereTriangleAgent::getClosestPoints hkpspheretriangleagent_rtm_variant.cpp 0.25
+3a0 00dfc2c8 - | TtentRemCb ; Et | hkpEntityCallbackUtil::fireEntityRemoved hkpentitycallbackutil.cpp 1.00
+3a4 00f54800 - | TtDoVehiclesSynchronousl ; Et | hkpVehicleCastBatchingManager::stepVehiclesSynchronously blk_00e40000_o2.cpp 1.00
+3bc 00d17a58 - | declaredEnums ; declaredMembers ; defaults ; name | _findObjectName hkstatisticscollectorutil.cpp 0.50 ; hkStatisticsCollectorUtil::addClassContents hkstatisticscollectorutil.cpp 0.50
+3bc 00e24fc8 - | TtPhysics ; Et ; TtPostCollideCB | hkpMultiThreadedSimulation::finishMtStep hkpmultithreadedsimulation.cpp 1.20 ; hkJobQueue::processAllJobs hkjobqueue.cpp 0.40
+3bc 00ee5b08 - | Toi event queue full, co ; Dynamics/World/Simulatio | hkpContinuousSimulation::addToiEvent hkpcontinuoussimulation.cpp 0.50 ; hkpMultiThreadedSimulation::addToiEventWithCriticalSectionLock hkpmultithreadedsimulation.cpp 0.50
+3dc 00d14dec - | ResourceDatabase/hkResou ; Cannot find member :  ; Member is not of type st | hkMemoryResourceHandle::getExternalLinks hkresourcehandle_gs_ehsc_nogs_noehsc_variant.cpp 1.00 ; hkMemoryResourceHandle::clearExternalLinks hkresourcehandle_gs_ehsc_nogs_noehsc_variant.cpp 1.00
+3dc 00d8a9a8 - | TtrcBox ; Et | hkpBoxShape::castRayImpl hkpboxshape.cpp 1.00
+3dc 00f55ff8 - | TtBuildAndAddRaycastJobs ; TtBuildCommands ; Et | hkpVehicleRayCastBatchingManager::buildAndAddCastJobs hkpvehicleraycastbatchingmanager.cpp 1.50 ; hkpVehicleLinearCastBatchingManager::buildAndAddCastJobs hkpvehiclelinearcastbatchingmanager_ctx_variant.cpp 0.50
+3e8 00f7d8a8 - | Binding is not initiiali ; Rig/hkaSkeletonUtils.cpp ; No track names present i ; No bone name for bone  | hkaSkeletonUtils::bindByName hkaskeletonutils.cpp 4.00
+3f8 00f27860 - | hkpMouseSpringAction | hkpMouseSpringAction::hkpMouseSpringAction hkpmousespringaction.cpp 1.00
+3f8 00f27e88 - | hkpMouseSpringAction | hkpMouseSpringAction::hkpMouseSpringAction hkpmousespringaction.cpp 1.00
+404 00f03758 - | Unsupported type of cons ; Constraint/Bilateral/hkp ; Pivot of child rigid bod | hkpConstraintUtils::getConstraintPivots hkpconstraintutils.cpp 1.00 ; hkpConstraintUtils::checkAndFixConstraint hkpconstraintutils_gs_ehsc_nogs_noehsc_variant.cpp 1.00
+428 00dd1798 - | TtTransform ; Et | hkpTransformAgent::processCollision hkptransformagent.cpp 1.00
+43c 00d3fd58 - | No index available ( ; GeometryProcessing/Conve | hkgpConvexHull::getPlaneIndex hkgpconvexhull.cpp 0.20 ; hkgpConvexHullImpl::isPointInside hkgpconvexhull_decl_variant_gs_nogs_variant.cpp 0.20
+44c 00f563d8 - | TtDoVehicles ; Et | hkpVehicleLinearCastBatchingManager::stepVehiclesUsingCastResults hkpvehiclelinearcastbatchingmanager.cpp 0.50 ; hkpVehicleRayCastBatchingManager::stepVehiclesUsingCastResults hkpvehicleraycastbatchingmanager.cpp 0.50
+464 00f55ae0 - | TtBuildAndAddLinearCastJ ; TtBuildCommands ; Et | hkpVehicleLinearCastBatchingManager::buildAndAddCastJobs hkpvehiclelinearcastbatchingmanager_ctx_variant.cpp 1.50 ; hkpVehicleRayCastBatchingManager::buildAndAddCastJobs hkpvehicleraycastbatchingmanager.cpp 0.50
+470 00dcee20 - | LthkpBvAgent ; StcheckBvShape ; lt ; Stchild | hkpBvAgent::staticGetPenetrations hkpbvagent.cpp 0.75 ; hkpBvAgent::getClosestPoints hkpbvagent.cpp 0.75
+478 00ccf610 - | Timer Name ; Thread %d ; Spu %d ; Average Cpu | hkMonitorStreamAnalyzer::showCombinedThreadSummaryForSingleFrame hkmonitorstreamanalyzer_ehsc_noehsc_full_variant.cpp 2.50 ; hkMonitorStreamAnalyzer::showCombinedThreadSummaryForSingleFrame hkmonitorstreamanalyzer.cpp 2.50
+484 00f71ec0 - | Invalid mapping - cannot ; Mapper/hkaSkeletonMapper ; lockTranslationsAutomati ; Locking translations in  | hkaSkeletonMapperUtils::lockTranslationsAutomatically hkaskeletonmapperutils_gs_ehsc_nogs_noehsc_variant.cpp 5.00
+490 00d3ba7c - | No index available ( ; GeometryProcessing/Conve | hkgpConvexHull::getPlaneIndex hkgpconvexhull.cpp 0.20 ; hkgpConvexHullImpl::isPointInside hkgpconvexhull_decl_variant_gs_nogs_variant.cpp 0.20
+4ac 00f55630 - | TtDoVehicles ; Et | hkpVehicleLinearCastBatchingManager::stepVehiclesUsingCastResults hkpvehiclelinearcastbatchingmanager.cpp 0.50 ; hkpVehicleRayCastBatchingManager::stepVehiclesUsingCastResults hkpvehicleraycastbatchingmanager.cpp 0.50
+4b0 00d933c0 - | TtrcSphereBundle ; Et | hkpSphereShape::castRayBundleImpl hkpsphereshape.cpp 1.00
+4b0 00f843c8 - | Quantization may be limi ; Animation/SplineCompress ; Quantization may be limi ; Quantization may be limi | hkaSplineCompressedAnimation::TrackCompressionParams::isOk hkasplinecompressedanimation_gs_ehsc_nogs_noehsc_variant.cpp 4.00
+4bc 00dba4f0 - | TtSphereTri ; Et | hkpSphereTriangleAgent::getPenetrations hkpspheretriangleagent.cpp 0.50 ; hkpSphereTriangleAgent::getClosestPoints hkpspheretriangleagent_rtm_variant.cpp 0.25
+4c0 00cdb808 - | hkClass ; hkxSparselyAnimatedEnum ; type ; hctAttributeDescription | hkPackfileWriter::notDuplicateMetaData hkpackfilewriter.cpp 1.00 ; hkStatisticsCollectorUtil::addClassContentsAll hkstatisticscollectorutil.cpp 1.00
+4c4 00fe06b8 - | TtCollQueryPairLinearCas ; Et | hkCpuPairLinearCastJob blk_00de0000_o2.cpp 1.00
+4e0 00d1c410 D | declaredMembers ; declaredEnums ; defaults ; name | _findObjectName hkstatisticscollectorutil.cpp 0.50 ; hkStatisticsCollectorUtil::addClassContents hkstatisticscollectorutil.cpp 0.50
+4e8 00cf9990 - | true ; %u ; {%ff, %ff, %ff, %ff, %ff ; %ff | BSFaceGenNiNode::GetViewerStrings bsfacegenninode.cpp 0.78 ; PathingRequest::PrintDebugText pathingrequest.cpp 0.49
+4fc 00d51db0 - | TtVertexEnumeration ; Et | 0x00d77840 hkgpconvexhull_gs_ehsc_nogs_noehsc_variant.cpp 0.50 ; 0x00d774a0 hkgpconvexhull_gs_ehsc_nogs_noehsc_variant.cpp 0.50
+4fc 00ee1110 - | St3AxisSweep ; StRemoveDup ; lt ; LtBroadPhase | ? hkpcontinuoussimulation_rtm_variant.cpp 1.33 ; hkLs_doSimpleCollisionResponse hkpcontinuoussimulation.cpp 1.33
+500 00f822a0 - | TtsamplePose ; Et | hkaInterleavedUncompressedAnimation::samplePartialTracks hkainterleaveduncompressedanimation.cpp 1.00
+510 00d1cdd0 - | name ; declaredEnums ; declaredMembers ; defaults | _findObjectName hkstatisticscollectorutil.cpp 0.50 ; hkStatisticsCollectorUtil::addClassContents hkstatisticscollectorutil.cpp 0.50
+514 00f84878 - | Quantization may be limi ; Animation/SplineCompress ; Quantization may be limi ; Quantization may be limi | hkaSplineCompressedAnimation::TrackCompressionParams::isOk hkasplinecompressedanimation_gs_ehsc_nogs_noehsc_variant.cpp 4.00
+51c 00cc43a0 - | %s (%i)  ; %-6.3f (%i) | hkMonitorStreamAnalyzer::showCombinedThreadSummaryRec hkmonitorstreamanalyzer.cpp 0.67 ; hkMonitorStreamAnalyzer::showCombinedThreadSummaryRec hkmonitorstreamanalyzer_ehsc_noehsc_full_variant.cpp 0.67
+520 00c95820 - | struct %s ; unknown ; %s[%i] ; hkSimpleArray | hkClassMember::getTypeOf blk_00d80000_o2.cpp 1.00 ; hkClassMember::getTypeName blk_00d80000_o2_rtm_variant.cpp 0.67
+524 00dcf290 - | Stchild ; lt ; LthkpBvAgent ; StcheckBvShape | hkpBvAgent::getClosestPoints hkpbvagent.cpp 0.75 ; hkpBvAgent::linearCast hkpbvagent.cpp 0.75
+52c 00e70620 - | EntityPtrs ; Entity ; Constraints ; ConMstPtr | hkpSimulationIsland::calcContentStatistics hkpsimulationisland.cpp 7.67 ; hkpPhysicsContext::constraintAddedCallback hkpphysicscontext.cpp 0.33
+530 00ee2b88 - | TtSimpleTOI ; Et | hkpContinuousSimulation::handleSimpleToi hkpcontinuoussimulation.cpp 1.00
+544 00d3d478 - | No index available ( ; GeometryProcessing/Conve | hkgpConvexHull::getPlaneIndex hkgpconvexhull.cpp 0.20 ; hkgpConvexHullImpl::isPointInside hkgpconvexhull_decl_variant_gs_nogs_variant.cpp 0.20

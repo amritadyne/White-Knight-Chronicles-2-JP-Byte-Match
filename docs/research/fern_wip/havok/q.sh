@@ -1,0 +1,1 @@
+F="-O3 -fno-strict-aliasing -fno-exceptions"; for a in "$@"; do sh $S/qadd.sh $a $S/hp/so_$a.cpp hk3 "$F" 2>&1 | tail -1; grep -q fnv_decomp $S/qout/hk3_$a.cpp || echo NOCREDIT; python3 $S/cvk.py $S/qout/hk3_$a.cpp | tail -3; done

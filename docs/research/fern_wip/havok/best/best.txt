@@ -1,0 +1,823 @@
+00d512d0 999  
+00d7f3c0 999  
+00a586d4 0 hj_00a586d4.cpp -O2
+00ac9418 0 hj_00ac9418.cpp -O2
+00cca938 0 hj_00cca938.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a5e114 1 hj_00a5e114.cpp -O2
+00a73d20 1 hj_00a73d20.cpp -O2
+00a73f04 1 hj_00a73f04.cpp -O2
+00a76094 1 hj_00a76094.cpp -O2
+00b0be08 1 bat_00b0be08.cpp -O2
+00b2e4dc 1 bat_00b2e4dc.cpp -O2
+00ca38bc 1 hj_00ca38bc.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ddb4b0 1 hj_00ddb4b0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e644c0 1 hj_00e644c0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e64ac0 1 hj_00e64ac0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e79290 1 hj_00e79290.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a2ffc4 2 hj_00a2ffc4.cpp -O2
+00a3103c 2 hj_00a3103c.cpp -O2
+00a33aa8 2 near_00a33aa8.cpp -O2
+00a385dc 2 hj_00a385dc.cpp -O2
+00a38cd0 2 hj_00a38cd0.cpp -O2
+00a3ddc8 2 hz_00a3ddc8.cpp -O2
+00a3dfa0 2 near_00a3dfa0.cpp -O2
+00a43938 2 hz_00a43938.cpp -O2
+00a4ac80 2 near_00a4ac80.cpp -O2
+00a544d0 2 hj_00a544d0.cpp -O2
+00a58744 2 hj_00a58744.cpp -O2
+00a5dabc 2 hj_00a5dabc.cpp -O2
+00a5e978 2 hj_00a5e978.cpp -O2
+00a5ea68 2 hj_00a5ea68.cpp -O2
+00a61604 2 hj_00a61604.cpp -O2
+00a61ec4 2 hz_00a61ec4.cpp -O2
+00a6c53c 2 hj_00a6c53c.cpp -O2
+00a8030c 2 hj_00a8030c.cpp -O2
+00a8a16c 2 hj_00a8a16c.cpp -O2
+00a93794 2 hj_00a93794.cpp -O2
+00a937e4 2 hj_00a937e4.cpp -O2
+00a93978 2 hj_00a93978.cpp -O2
+00a949cc 2 hj_00a949cc.cpp -O2
+00a964e4 2 hj_00a964e4.cpp -O2
+00a9f4dc 2 hj_00a9f4dc.cpp -O2
+00a9f65c 2 hj_00a9f65c.cpp -O2
+00aa0cf8 2 hj_00aa0cf8.cpp -O2
+00aa50d4 2 hj_00aa50d4.cpp -O2
+00aadeb8 2 hj_00aadeb8.cpp -O2
+00ab1fd0 2 hj_00ab1fd0.cpp -O2
+00ab2c48 2 hz_00ab2c48.cpp -O2
+00ab8cd4 2 hz_00ab8cd4.cpp -O2
+00abedc8 2 hj_00abedc8.cpp -O2
+00b07488 2 bat_00b07488.cpp -O2
+00b07cb4 2 bat_00b07cb4.cpp -O2
+00b1bdb4 2 hw_00b1bdb4.cpp -O2
+00b24f4c 2 bat_00b24f4c.cpp -O2
+00b25138 2 bat_00b25138.cpp -O2
+00b2ee00 2 bat_00b2ee00.cpp -O2
+00b5c5f8 2 hj_00b5c5f8.cpp -O2
+00b5c6a8 2 hj_00b5c6a8.cpp -O2
+00b5eb54 2 hj_00b5eb54.cpp -O2
+00b5ed70 2 hj_00b5ed70.cpp -O2
+00b6a984 2 hj_00b6a984.cpp -O2
+00b6c620 2 bat_00b6c620.cpp -O2
+00c86b80 2 near_00c86b80.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c87c1c 2 hj_00c87c1c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c8c034 2 hj_00c8c034.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c93958 2 hj_00c93958.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cb92e4 2 hj_00cb92e4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cb97f4 2 hj_00cb97f4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d522b0 2 hj_00d522b0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00dd5068 2 hj_00dd5068.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ddd1d8 2 hj_00ddd1d8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00decb28 2 hj_00decb28.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00decd68 2 hj_00decd68.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e02e80 2 hj_00e02e80.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e0a100 2 hj_00e0a100.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e0acc0 2 hj_00e0acc0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e23358 2 hj_00e23358.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e427ac 2 hj_00e427ac.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e520d8 2 hj_00e520d8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e53208 2 hj_00e53208.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e60814 2 hj_00e60814.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ef6988 2 hj_00ef6988.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f026c8 2 hj_00f026c8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f295c0 2 hj_00f295c0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd4644 2 hj_00fd4644.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a933f0 3 hj_00a933f0.cpp -O2
+00b33ab4 3 hj_00b33ab4.cpp -O2
+00d36e70 3 hj_00d36e70.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d36fe8 3 hj_00d36fe8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d7ce14 3 hj_00d7ce14.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00dbcac4 3 hj_00dbcac4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a332d8 4 hj_00a332d8.cpp -O2
+00a3e0ac 4 hj_00a3e0ac.cpp -O2
+00a3fa6c 4 hz_00a3fa6c.cpp -O2
+00a40e04 4 hj_00a40e04.cpp -O2
+00a41c68 4 hj_00a41c68.cpp -O2
+00a41d8c 4 hj_00a41d8c.cpp -O2
+00a463cc 4 hj_00a463cc.cpp -O2
+00a4d6a4 4 near_00a4d6a4.cpp -O2
+00a53d40 4 hj_00a53d40.cpp -O2
+00a540fc 4 hj_00a540fc.cpp -O2
+00a5bacc 2 x.cpp -O2
+00a64d6c 4 hj_00a64d6c.cpp -O2
+00a7a138 4 hj_00a7a138.cpp -O2
+00a7a434 4 hj_00a7a434.cpp -O2
+00a7fe54 1 x.cpp -O2
+00a85e98 4 hj_00a85e98.cpp -O2
+00a886b4 4 hj_00a886b4.cpp -O2
+00aa5d44 4 hj_00aa5d44.cpp -O2
+00aae648 4 hj_00aae648.cpp -O2
+00ab1768 4 hz_00ab1768.cpp -O2
+00ab20b0 4 hj_00ab20b0.cpp -O2
+00ab5c10 4 hj_00ab5c10.cpp -O2
+00ac7994 4 hj_00ac7994.cpp -O2
+00b5c894 4 bat_00b5c894.cpp -O2
+00b5dc0c 4 bat_00b5dc0c.cpp -O2
+00b5eab8 4 bat_00b5eab8.cpp -O2
+00b6bb54 4 bat_00b6bb54.cpp -O2
+00c87dd8 4 hj_00c87dd8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c8b000 4 hj_00c8b000.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cc33a0 4 hj_00cc33a0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cf31c0 4 hj_00cf31c0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d164bc 4 hj_00d164bc.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d8b0b4 4 hj_00d8b0b4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00da0088 4 hj_00da0088.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00dfee58 4 hj_00dfee58.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e55c90 4 hj_00e55c90.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e89660 3 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f59718 4 hj_00f59718.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f7ec30 4 hj_00f7ec30.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f93080 4 hj_00f93080.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f963d8 4 hj_00f963d8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9d91c 4 hj_00f9d91c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fcd760 2 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd4578 4 hj_00fd4578.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd5730 4 hj_00fd5730.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd5ac4 4 hj_00fd5ac4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ab2db0 5 hj_00ab2db0.cpp -O2
+00cdadfc 5 hj_00cdadfc.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00dfd5e4 5 hj_00dfd5e4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e5ba2c 5 hj_00e5ba2c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f6c15c 5 hj_00f6c15c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fcb048 5 hj_00fcb048.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a3232c 6 hj_00a3232c.cpp -O2
+00a4516c 6 near_00a4516c.cpp -O2
+00a48af8 6 hj_00a48af8.cpp -O2
+00a53934 6 hj_00a53934.cpp -O2
+00a6b6dc 6 hj_00a6b6dc.cpp -O2
+00a6bd20 6 hj_00a6bd20.cpp -O2
+00a89420 6 hj_00a89420.cpp -O2
+00a90388 6 hj_00a90388.cpp -O2
+00ac0b88 6 hj_00ac0b88.cpp -O2
+00b2b1b0 6 bat_00b2b1b0.cpp -O2
+00b31514 6 bat_00b31514.cpp -O3
+00b45b80 6 hj_00b45b80.cpp -O2
+00b45f44 6 bat_00b45f44.cpp -O2
+00c95134 6 hj_00c95134.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c9b110 6 hj_00c9b110.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ced9a8 6 hj_00ced9a8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cedb60 6 hj_00cedb60.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d15d30 6 hj_00d15d30.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d15fa0 6 hj_00d15fa0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00da0188 6 hj_00da0188.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00dccc64 6 hj_00dccc64.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00dec434 6 hj_00dec434.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df6770 6 hj_00df6770.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e36bb0 6 hj_00e36bb0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e3f708 6 hj_00e3f708.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e6e720 6 hj_00e6e720.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e6e998 6 hj_00e6e998.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e6ec00 6 hj_00e6ec00.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e75568 6 hj_00e75568.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00edeea8 6 hj_00edeea8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f5c6a8 6 hj_00f5c6a8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f829c0 6 hj_00f829c0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a5a53c 7 hj_00a5a53c.cpp -O2
+00a7b020 7 hj_00a7b020.cpp -O2
+00aabe78 7 near_00aabe78.cpp -O2
+00b20f0c 7 bat_00b20f0c.cpp -O3
+00b212f8 7 bat_00b212f8.cpp -O3
+00b332a4 7 bat_00b332a4.cpp -O2
+00d16af8 7 hj_00d16af8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df71d0 7 hj_00df71d0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00dfdc04 7 hj_00dfdc04.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f57128 7 hj_00f57128.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f586f8 7 hj_00f586f8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a2dd4c 8 hj_00a2dd4c.cpp -O2
+00a41f6c 8 hj_00a41f6c.cpp -O2
+00a46194 8 hj_00a46194.cpp -O2
+00a5cdd4 7 x.cpp -O2
+00a77e0c 8 hj_00a77e0c.cpp -O2
+00a78040 8 hj_00a78040.cpp -O2
+00a7a204 8 hj_00a7a204.cpp -O2
+00a7b280 8 hj_00a7b280.cpp -O2
+00a7ee80 8 hj_00a7ee80.cpp -O2
+00a93654 8 hj_00a93654.cpp -O2
+00ab2160 8 hz_00ab2160.cpp -O2
+00ab776c 8 hj_00ab776c.cpp -O2
+00ac0614 8 hj_00ac0614.cpp -O2
+00b2f3c0 8 bat_00b2f3c0.cpp -O2
+00b329e8 8 hj_00b329e8.cpp -O2
+00b49c4c 8 bat_00b49c4c.cpp -O2
+00b5b528 8 bat_00b5b528.cpp -O2
+00b661f8 8 bat_00b661f8.cpp -O2
+00b84c0c 8 bat_00b84c0c.cpp -O2
+00c8df28 8 hj_00c8df28.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c8e20c 8 hj_00c8e20c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c8f930 8 hj_00c8f930.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cdd4c4 8 hj_00cdd4c4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d75c60 8 hj_00d75c60.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d89748 8 hj_00d89748.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d958c8 8 hj_00d958c8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e29a98 8 hj_00e29a98.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e36a28 8 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00eef7f4 0 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f59a08 8 hj_00f59a08.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd9ca8 8 hj_00fd9ca8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a8833c 9 hj_00a8833c.cpp -O2
+00a8dbe8 9 near_00a8dbe8.cpp -O2
+00aa4904 9 hj_00aa4904.cpp -O2
+00affbfc 5 x.cpp -O2
+00b2307c 7 x.cpp -O2
+00b63984 9 bat_00b63984.cpp -O2
+00b6b5d0 9 hj_00b6b5d0.cpp -O2
+00dd4f08 9 hj_00dd4f08.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fe58fc 9 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a338e0 10 hj_00a338e0.cpp -O2
+00a92888 7 x.cpp -O2
+00ab5204 10 hz_00ab5204.cpp -O2
+00ae9428 10 bat_00ae9428.cpp -O2
+00ae948c 10 bat_00ae948c.cpp -O2
+00b26e04 10 bat_00b26e04.cpp -O2
+00b28360 6 x.cpp -O2
+00b33998 10 hj_00b33998.cpp -O2
+00b69ab8 10 bat_00b69ab8.cpp -O2
+00c8af54 10 hj_00c8af54.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ca57b4 10 hj_00ca57b4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00caa71c 4 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cf4500 10 near_00cf4500.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e53738 10 hj_00e53738.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e6c9c0 6 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fcccf8 10 hj_00fcccf8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fcedb0 10 hj_00fcedb0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a30804 11 near_00a30804.cpp -O2
+00a52c10 11 hj_00a52c10.cpp -O2
+00dfd564 11 hj_00dfd564.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e8e6c0 11 hj_00e8e6c0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ef2940 11 hj_00ef2940.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9bbb8 12 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9df88 7 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a3d21c 12 hz_00a3d21c.cpp -O2
+00a462b4 12 near_00a462b4.cpp -O2
+00a92270 12 hj_00a92270.cpp -O2
+00aa5934 12 near_00aa5934.cpp -O2
+00ab57b0 12 near_00ab57b0.cpp -O2
+00b02e4c 12 hz_00b02e4c.cpp -O2
+00b45c4c 12 hj_00b45c4c.cpp -O2
+00c648d8 12 bat_00c648d8.cpp -O2
+00c99864 12 hj_00c99864.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00da0348 12 hj_00da0348.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e03348 12 hj_00e03348.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e29970 12 hj_00e29970.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e512d0 12 hj_00e512d0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e88968 12 hj_00e88968.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f53560 12 hj_00f53560.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fc66b0 12 hj_00fc66b0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd9c4c 0 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fe57f8 12 hj_00fe57f8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a47fa4 13 hj_00a47fa4.cpp -O2
+00a6beac 13 hj_00a6beac.cpp -O2
+00b2e754 13 bat_00b2e754.cpp -O2
+00b5ac68 13 bat_00b5ac68.cpp -O2
+00cc3f28 6 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00dba9b0 13 near_00dba9b0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00dea1a8 13 hj_00dea1a8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e61e74 13 hj_00e61e74.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f57634 13 hj_00f57634.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9dde8 13 hj_00f9dde8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a43998 14 hj_00a43998.cpp -O2
+00a45044 14 hj_00a45044.cpp -O2
+00a4a29c 6 x.cpp -O2
+00a5f064 14 hj_00a5f064.cpp -O2
+00ab8b9c 14 hz_00ab8b9c.cpp -O2
+00b0055c 14 hj_00b0055c.cpp -O2
+00b0af38 14 x.cpp -O2
+00b0d5a0 14 hx_00b0d5a0_2.cpp -O2
+00b25fc0 14 near_00b25fc0.cpp -O2
+00b4aecc 14 bat_00b4aecc.cpp -O2
+00b4b034 14 bat_00b4b034.cpp -O2
+00ca48ec 14 hj_00ca48ec.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00caa088 14 hj_00caa088.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d7f4cc 14 hj_00d7f4cc.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e2df98 14 hj_00e2df98.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e3b268 14 hj_00e3b268.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e61da4 14 hj_00e61da4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e62020 14 hj_00e62020.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f818f0 14 hj_00f818f0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a41a38 15 hj_00a41a38.cpp -O2
+00a42010 15 hj_00a42010.cpp -O2
+00a5c778 15 hj_00a5c778.cpp -O2
+00aa59b8 15 hj_00aa59b8.cpp -O2
+00ab5ce4 15 hj_00ab5ce4.cpp -O2
+00c867d0 13 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cc2fe8 15 hj_00cc2fe8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d78c20 15 hj_00d78c20.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df762c 15 hj_00df762c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e715e4 15 hj_00e715e4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a5e604 16 hj_00a5e604.cpp -O2
+00ab8848 16 hz_00ab8848.cpp -O2
+00ae2704 15 x.cpp -O2
+00b5d114 5 x.cpp -O2
+00b7bf50 16 bat_00b7bf50.cpp -O2
+00cc41f8 16 hj_00cc41f8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d9763c 10 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e51c50 16 hj_00e51c50.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e67bb0 16 hj_00e67bb0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9b6e4 16 hj_00f9b6e4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a6c004 16 x.cpp -O2
+00aa85ec 17 hj_00aa85ec.cpp -O2
+00ac8030 17 hj_00ac8030.cpp -O2
+00aff8e4 17 bat_00aff8e4.cpp -O2
+00ca9c70 17 hj_00ca9c70.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cda9b8 17 hj_00cda9b8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cf2968 17 hj_00cf2968.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00de4f68 17 hj_00de4f68.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df6b2c 17 hj_00df6b2c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df7554 17 hj_00df7554.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e595a0 13 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f3a630 17 hj_00f3a630.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f5d1c0 12 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9bb70 17 hj_00f9bb70.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd54ac 17 hj_00fd54ac.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fe5430 17 hj_00fe5430.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a3d470 18 hj_00a3d470.cpp -O2
+00a61398 18 hz_00a61398.cpp -O2
+00a61d1c 18 hj_00a61d1c.cpp -O2
+00a83318 18 hj_00a83318.cpp -O2
+00b2ea18 18 bat_00b2ea18.cpp -O2
+00b7a4e0 18 bat_00b7a4e0.cpp -O2
+00c87920 18 hj_00c87920.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cb9020 4 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cb9530 4 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cc0188 18 hj_00cc0188.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ddbe74 18 hj_00ddbe74.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e55770 18 hj_00e55770.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e61284 12 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e655ec 18 hj_00e655ec.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e80de0 18 hj_00e80de0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f56bf8 18 hj_00f56bf8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f5b724 18 hj_00f5b724.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f7eb40 18 hj_00f7eb40.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a614b8 19 hj_00a614b8.cpp -O2
+00e80bc0 19 hj_00e80bc0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fdeae8 14 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a5c9c4 18 x.cpp -O2
+00a7c82c 20 hj_00a7c82c.cpp -O2
+00aa1e24 20 hj_00aa1e24.cpp -O2
+00b309f0 20 hj_00b309f0.cpp -O2
+00b34598 20 hj_00b34598.cpp -O2
+00b426f8 20 hj_00b426f8.cpp -O2
+00b42744 20 hj_00b42744.cpp -O2
+00de3e28 20 hj_00de3e28.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00de9dd8 20 hj_00de9dd8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f575b0 20 hj_00f575b0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9d894 18 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a48ba4 17 x.cpp -O2
+00a98998 21 hj_00a98998.cpp -O2
+00abec00 21 hj_00abec00.cpp -O2
+00ca49cc 21 hj_00ca49cc.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df6978 21 hj_00df6978.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a3c544 22 hj_00a3c544.cpp -O2
+00a5ba40 22 hj_00a5ba40.cpp -O2
+00a5c38c 22 hj_00a5c38c.cpp -O2
+00a6b7bc 22 hj_00a6b7bc.cpp -O2
+00aca384 22 hj_00aca384.cpp -O2
+00aca484 22 hj_00aca484.cpp -O2
+00b2a0f8 22 hj_00b2a0f8.cpp -O2
+00c64960 22 bat_00c64960.cpp -O2
+00ca0ad0 22 hj_00ca0ad0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ca0d50 22 hj_00ca0d50.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ca1db8 22 hj_00ca1db8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cc2f50 22 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cd8284 11 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00db5e84 22 hj_00db5e84.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00de1d58 22 hj_00de1d58.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df3c54 22 hj_00df3c54.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df7a60 22 hj_00df7a60.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e2ace0 22 hj_00e2ace0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e70b50 22 hj_00e70b50.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e70d0c 22 hj_00e70d0c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9d588 22 hj_00f9d588.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9d848 18 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a882c0 23 hj_00a882c0.cpp -O2
+00ab6a40 15 x.cpp -O2
+00b007cc 23 bat_00b007cc.cpp -O2
+00b24eac 23 hw_00b24eac.cpp -O2
+00b2aba4 23 hj_00b2aba4.cpp -O2
+00cf3c40 23 hj_00cf3c40.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e07580 23 hj_00e07580.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a59228 18 x.cpp -O2
+00aa509c 14 x.cpp -O2
+00aaecdc 12 x.cpp -O2
+00d31b98 24 hj_00d31b98.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d87470 16 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df8c48 24 hj_00df8c48.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df8e50 24 hj_00df8e50.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df9058 24 hj_00df9058.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e2b6bc 24 hj_00e2b6bc.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e3b2f0 23 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e87250 24 hj_00e87250.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f40450 24 hj_00f40450.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f53648 24 hj_00f53648.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9d9c4 24 hj_00f9d9c4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fcdc58 24 hj_00fcdc58.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a388ac 25 hj_00a388ac.cpp -O2
+00a654c8 25 hj_00a654c8.cpp -O2
+00a98f24 10 x.cpp -O2
+00ac0178 25 hj_00ac0178.cpp -O2
+00af37ec 25 bat_00af37ec.cpp -O2
+00b26048 25 hj_00b26048.cpp -O2
+00df6a50 25 hj_00df6a50.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e07700 25 hj_00e07700.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e80b20 25 hj_00e80b20.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f01d68 4 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f584bc 25 hj_00f584bc.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f93780 25 hj_00f93780.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00feb738 25 hj_00feb738.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a5b6e8 26 hj_00a5b6e8.cpp -O2
+00a5d7f8 26 hj_00a5d7f8.cpp -O2
+00a6bc48 14 x.cpp -O2
+00ab1d34 25 x.cpp -O2
+00b33f08 26 near_00b33f08.cpp -O2
+00b8a050 26 ga_00b8a050.cpp -O3
+00cf19a0 26 hj_00cf19a0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d21e54 26 hj_00d21e54.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d83a18 0 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d89e10 26 hj_00d89e10.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e03ef8 26 hj_00e03ef8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f06b5c 27 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f47328 26 hj_00f47328.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f7ca78 26 hj_00f7ca78.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9d3d0 26 hj_00f9d3d0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd1ff8 26 hj_00fd1ff8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a4bd8c 27 hj_00a4bd8c.cpp -O2
+00ab7e18 21 x.cpp -O2
+00cd9d38 27 hj_00cd9d38.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e3b220 17 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e55248 27 hj_00e55248.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f06aa8 27 hj_00f06aa8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9a4e0 27 hj_00f9a4e0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9ba30 27 hj_00f9ba30.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00af875c 26 x.cpp -O2
+00d173d8 28 hj_00d173d8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d174d8 28 hj_00d174d8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e02f50 23 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e51ef4 28 hj_00e51ef4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e5be64 28 hj_00e5be64.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e5dfdc 28 hj_00e5dfdc.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e794bc 0 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f06a20 28 hj_00f06a20.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f2dde8 28 hj_00f2dde8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9c8c0 28 hj_00f9c8c0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fe94dc 17 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a30af4 18 x.cpp -O2
+00cd8324 17 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d801c8 29 hj_00d801c8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df3ac8 29 hj_00df3ac8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e5a088 16 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e5f280 29 hj_00e5f280.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a30948 30 hj_00a30948.cpp -O2
+00a3f318 4 x.cpp -O2
+00a419b0 30 hj_00a419b0.cpp -O2
+00a5470c 16 x.cpp -O2
+00a5b554 30 near_00a5b554.cpp -O2
+00aa5e18 30 hj_00aa5e18.cpp -O2
+00acafd0 30 hj_00acafd0.cpp -O2
+00c9fa44 30 hj_00c9fa44.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cc2e68 30 hj_00cc2e68.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d8bec8 30 hj_00d8bec8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df6570 24 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e61bec 30 hj_00e61bec.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ac0c04 31 hj_00ac0c04.cpp -O2
+00ca6bf0 31 hj_00ca6bf0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cc09dc 31 hj_00cc09dc.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cc3194 31 hj_00cc3194.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00edf9c0 31 hj_00edf9c0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f06330 31 hj_00f06330.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f7cc68 31 hj_00f7cc68.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00b34634 20 x.cpp -O2
+00c944d0 32 hj_00c944d0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ca59ec 32 near_00ca59ec.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d7fcc0 32 hj_00d7fcc0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e5223c 32 hj_00e5223c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e55d80 32 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e57e78 32 hj_00e57e78.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e73644 32 hj_00e73644.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e7a508 32 hj_00e7a508.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f000d4 32 hj_00f000d4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f579c0 32 hj_00f579c0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f7c1a4 32 hj_00f7c1a4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd1d68 32 hj_00fd1d68.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a64be8 33 hj_00a64be8.cpp -O2
+00a7b3ac 33 hj_00a7b3ac.cpp -O2
+00a95398 32 x.cpp -O2
+00df3e60 33 hj_00df3e60.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df3ff4 33 hj_00df3ff4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e0a8f8 33 hj_00e0a8f8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e2004c 33 hj_00e2004c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e67044 33 hj_00e67044.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd0cf8 33 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ac78c0 18 x.cpp -O2
+00ac8cf4 34 hj_00ac8cf4.cpp -O2
+00ad3ea4 34 ga_00ad3ea4.cpp -O2
+00c93b20 34 hj_00c93b20.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cee2c8 34 hj_00cee2c8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00dd2028 34 hj_00dd2028.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ddb1d8 34 hj_00ddb1d8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e0c9f0 34 hj_00e0c9f0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e57f40 34 hj_00e57f40.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e729c8 34 hj_00e729c8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ee0178 34 hj_00ee0178.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d83b70 35 hj_00d83b70.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df9d50 35 hj_00df9d50.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e58728 35 hj_00e58728.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fe1d00 35 hj_00fe1d00.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a7a020 12 x.cpp -O2
+00afffd0 23 x.cpp -O2
+00df8a40 36 hj_00df8a40.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e80fb4 36 hj_00e80fb4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f01894 36 hj_00f01894.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f5c728 36 hj_00f5c728.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd5418 36 hj_00fd5418.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fdd984 36 hj_00fdd984.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a9b758 21 x.cpp -O2
+00df2c50 37 hj_00df2c50.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a7b49c 38 hj_00a7b49c.cpp -O2
+00e36c38 38 hj_00e36c38.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f3f534 38 hj_00f3f534.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f81ba0 38 hj_00f81ba0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd1e38 41 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00aa4d84 39 hj_00aa4d84.cpp -O2
+00d82358 39 hj_00d82358.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ddb038 39 hj_00ddb038.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e4223c 39 hj_00e4223c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e51390 39 hj_00e51390.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f00010 35 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fce734 39 hj_00fce734.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fcec58 39 hj_00fcec58.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd1f48 39 hj_00fd1f48.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cf1b38 40 hj_00cf1b38.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d8e1e4 40 hj_00d8e1e4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a3224c 41 hj_00a3224c.cpp -O2
+00aa9c3c 41 hj_00aa9c3c.cpp -O2
+00b86724 41 ga_00b86724.cpp -O2
+00dccf04 31 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e1fdfc 41 hj_00e1fdfc.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e20258 41 hj_00e20258.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ef2a00 41 hj_00ef2a00.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00aa9d34 36 x.cpp -O2
+00c9f69c 42 hj_00c9f69c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00de2964 42 hj_00de2964.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e36d70 42 hj_00e36d70.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e6cd98 42 hj_00e6cd98.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fdf7b0 42 hj_00fdf7b0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a81994 43 hj_00a81994.cpp -O2
+00c95530 43 hj_00c95530.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00caa658 43 hj_00caa658.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00dea528 43 hj_00dea528.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f40da0 43 hj_00f40da0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a4087c 39 x.cpp -O2
+00a931a4 15 x.cpp -O2
+00f93684 44 hj_00f93684.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a7a744 45 hj_00a7a744.cpp -O2
+00acc3c0 43 x.cpp -O2
+00d8a638 45 hj_00d8a638.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df6c78 45 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e0bcd0 45 hj_00e0bcd0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f05260 45 hj_00f05260.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f590f0 45 hj_00f590f0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fce688 39 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00aa0630 46 hj_00aa0630.cpp -O2
+00b33dfc 46 near_00b33dfc.cpp -O2
+00c8a40c 46 hj_00c8a40c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c8aa18 46 hj_00c8aa18.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d11148 46 hj_00d11148.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d81e54 46 hj_00d81e54.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e012f4 46 hj_00e012f4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e36e28 46 hj_00e36e28.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd0d94 46 hj_00fd0d94.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a6646c 47 hj_00a6646c.cpp -O2
+00a7a634 47 hj_00a7a634.cpp -O2
+00b076a4 47 hj_00b076a4.cpp -O2
+00d16f78 47 hj_00d16f78.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d8dfa8 55 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d8e9e8 47 hj_00d8e9e8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d92a68 47 hj_00d92a68.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e89168 47 hj_00e89168.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c87e9c 48 hj_00c87e9c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c956a8 48 hj_00c956a8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d81c40 48 hj_00d81c40.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00de1270 48 hj_00de1270.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f05340 41 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a7a824 49 hj_00a7a824.cpp -O2
+00ae30c0 0 x.cpp -O2
+00dfd664 49 hj_00dfd664.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e392c0 49 hj_00e392c0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e5d8c8 49 hj_00e5d8c8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a30ed8 50 near_00a30ed8.cpp -O2
+00a9eb50 50 hj_00a9eb50.cpp -O2
+00b60c94 27 x.cpp -O2
+00b60d44 50 hj_00b60d44.cpp -O2
+00e4f354 50 hj_00e4f354.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e5bd8c 50 hj_00e5bd8c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a331e0 51 hj_00a331e0.cpp -O2
+00f83168 37 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fce338 51 hj_00fce338.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00feb7e0 51 hj_00feb7e0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ab3594 52 hj_00ab3594.cpp -O2
+00f9e138 52 hj_00f9e138.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ad404c 53 ga_00ad404c.cpp -O2
+00f06068 53 hj_00f06068.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fce9b4 53 hj_00fce9b4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fcea50 53 hj_00fcea50.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fe5a68 53 hj_00fe5a68.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ab1e44 30 x.cpp -O2
+00b2a000 49 x.cpp -O2
+00c87f80 54 hj_00c87f80.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c994e0 54 hj_00c994e0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d802f0 54 hj_00d802f0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d8b22c 54 hj_00d8b22c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d93d78 54 hj_00d93d78.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e3fc20 54 hj_00e3fc20.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00da05d0 55 hj_00da05d0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a61e00 56 hj_00a61e00.cpp -O2
+00ab79b8 47 x.cpp -O2
+00ddbcf0 56 hj_00ddbcf0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df54b0 56 hj_00df54b0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ef7700 56 hj_00ef7700.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f5b0d0 56 hj_00f5b0d0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a5a8ac 57 hj_00a5a8ac.cpp -O2
+00a7bd40 57 hj_00a7bd40.cpp -O2
+00abeb38 53 x.cpp -O2
+00cbb5a8 57 hj_00cbb5a8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00dae410 57 hj_00dae410.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00daf888 57 hj_00daf888.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f284f0 57 hj_00f284f0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f7c428 34 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd3e78 57 hj_00fd3e78.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00aa81d8 55 x.cpp -O2
+00ac0a48 58 hj_00ac0a48.cpp -O2
+00d89030 47 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e23170 58 hj_00e23170.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e5cd70 58 hj_00e5cd70.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a91ba8 59 hj_00a91ba8.cpp -O2
+00cbb388 59 hj_00cbb388.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cc0904 59 hj_00cc0904.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00aed2ac 60 hz_00aed2ac.cpp -O2
+00af7d1c 48 x.cpp -O2
+00d86e08 60 hj_00d86e08.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ab1400 61 hj_00ab1400.cpp -O2
+00cc0244 61 hj_00cc0244.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cc0df0 61 hj_00cc0df0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d81f48 61 hj_00d81f48.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00de5b18 61 hj_00de5b18.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d12e70 62 hj_00d12e70.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d169d8 62 hj_00d169d8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00de9078 62 hj_00de9078.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df3980 62 hj_00df3980.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a341d0 63 hj_00a341d0.cpp -O2
+00ca74d8 63 hj_00ca74d8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cbb118 63 hj_00cbb118.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cda390 63 hj_00cda390.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a41ac4 64 hj_00a41ac4.cpp -O2
+00d93c40 64 hj_00d93c40.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00db9340 64 hj_00db9340.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df73b8 64 hj_00df73b8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ff1d68 65 hj_00ff1d68.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a5c228 66 hj_00a5c228.cpp -O2
+00aac920 66 hj_00aac920.cpp -O2
+00e2be28 66 hj_00e2be28.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a76bd8 68 hj_00a76bd8.cpp -O2
+00e558c8 68 hj_00e558c8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e55b20 68 hj_00e55b20.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e58398 68 hj_00e58398.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f5ad90 68 hj_00f5ad90.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f7ef28 68 hj_00f7ef28.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fdf988 68 hj_00fdf988.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a61ba4 69 hj_00a61ba4.cpp -O2
+00e514f8 71 hj_00e514f8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a3f21c 72 hj_00a3f21c.cpp -O2
+00ad8024 72 ga_00ad8024.cpp -O2
+00de6758 72 hj_00de6758.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a437ac 73 near_00a437ac.cpp -O2
+00dd5264 73 hj_00dd5264.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d14500 74 hj_00d14500.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df6e28 75 hj_00df6e28.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd3cf0 75 hj_00fd3cf0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c8ae3c 76 hj_00c8ae3c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c889d8 77 hj_00c889d8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00abefd0 78 hj_00abefd0.cpp -O2
+00ef7c78 78 hj_00ef7c78.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd0ac4 78 hj_00fd0ac4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00b21564 79 hj_00b21564.cpp -O3
+00e61cb4 79 hj_00e61cb4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e61f30 79 hj_00e61f30.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e7c0b8 79 hj_00e7c0b8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f02328 79 hj_00f02328.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd10b0 79 hj_00fd10b0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a3fe60 80 hj_00a3fe60.cpp -O2
+00e375e8 81 hj_00e375e8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ac8bac 82 hj_00ac8bac.cpp -O2
+00f266fc 82 hj_00f266fc.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d82918 83 hj_00d82918.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d82d90 83 hj_00d82d90.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a81860 84 hj_00a81860.cpp -O2
+00de4008 85 near_00de4008.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd11b8 85 hj_00fd11b8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a656a0 86 hj_00a656a0.cpp -O2
+00d8cb80 86 hj_00d8cb80.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f0599c 86 hj_00f0599c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a4a478 89 hj_00a4a478.cpp -O2
+00e5533c 89 hj_00e5533c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cc0700 90 hj_00cc0700.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f9bfb0 90 hj_00f9bfb0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c87aa0 91 hj_00c87aa0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f26e94 91 hj_00f26e94.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00db33a0 92 hj_00db33a0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fe166c 92 hj_00fe166c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f82868 94 hj_00f82868.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd1408 94 hj_00fd1408.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fdef38 94 hj_00fdef38.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a2d648 95 hj_00a2d648.cpp -O2
+00d8a8b4 95 hj_00d8a8b4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ded3d8 95 hj_00ded3d8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d17648 96 hj_00d17648.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00edead0 96 hj_00edead0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00de5808 97 hj_00de5808.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f2b518 97 hj_00f2b518.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cde9a0 98 hj_00cde9a0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e716a0 98 hj_00e716a0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c86da8 99 hj_00c86da8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f77a38 99 hj_00f77a38.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a89014 102 hj_00a89014.cpp -O2
+00a88e18 103 hj_00a88e18.cpp -O2
+00e41650 103 hj_00e41650.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00b759a4 107 ga_00b759a4.cpp -O2
+00df1760 107 hj_00df1760.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ddd020 109 hj_00ddd020.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e7b0b0 110 hj_00e7b0b0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fdc3f4 110 hj_00fdc3f4.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f77f78 111 hj_00f77f78.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a32acc 113 hj_00a32acc.cpp -O2
+00a343e4 114 hj_00a343e4.cpp -O2
+00ca6398 117 hj_00ca6398.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e8e558 121 hj_00e8e558.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f2b768 123 hj_00f2b768.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a959b4 125 hj_00a959b4.cpp -O2
+00f5950c 125 hj_00f5950c.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a7a920 127 hj_00a7a920.cpp -O2
+00c89f38 127 hj_00c89f38.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00b7c0f4 129 ga_00b7c0f4.cpp -O2
+00f5d560 136 hj_00f5d560.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df2830 137 hj_00df2830.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd2448 137 hj_00fd2448.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00edf3e0 138 hj_00edf3e0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a5b87c 140 hj_00a5b87c.cpp -O2
+00feb578 142 hj_00feb578.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a9614c 144 hj_00a9614c.cpp -O2
+00a6c614 146 hj_00a6c614.cpp -O2
+00fe5134 147 hj_00fe5134.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fcf3c8 152 hj_00fcf3c8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d92cb0 158 hj_00d92cb0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d77ec8 159 hj_00d77ec8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f2b2a0 162 hj_00f2b2a0.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a6c860 165 hj_00a6c860.cpp -O2
+00cbae38 171 hj_00cbae38.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fea734 171 hj_00fea734.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00b8a4b4 172 ga_00b8a4b4.cpp -O2
+00ef9538 180 hj_00ef9538.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ee30b8 191 hj_00ee30b8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00ddaca8 200 hj_00ddaca8.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00a2dff4 4 hj_00a2dff4.cpp -O2
+00a4c2dc 22 hj_00a4c2dc.cpp -O2
+00de1b38 4 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00de6108 12 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f6ed18 16 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cdb170 88 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d8ff90 20 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d11bc0 2 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d191a0 36 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00dc2200 8 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d1c410 8 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e7ca30 10 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fc5e80 99 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d11f88 2 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e030f8 0 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df32f0 2 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e7281c 13 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c8bfa4 12 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c8bee4 34 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c8be54 36 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d93b88 14 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c93590 15 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d8b37c 30 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fd0bd4 63 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f03e80 7 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00e89540 76 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d738a8 48 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c8a870 16 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d8e31c 14 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f7f010 38 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00df2d68 26 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fc5218 14 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00fc50d0 14 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c894f0 12 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d9fc18 58 x.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d802f0 10 kx.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00cc0700 6 kx.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d8bec8 24 kx.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d738a8 4 kx.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00c894f0 8 kx.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f03e80 3 kx.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d92a68 14 00d92a68.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f7ca78 2 00f7ca78.cpp -O3 -fno-strict-aliasing -fno-exceptions
