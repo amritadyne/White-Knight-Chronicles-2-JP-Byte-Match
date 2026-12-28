@@ -4367,3 +4367,4 @@ src/game/pair_005b39e0.cpp -O2 -fno-tree-dce
 src/game/pair_0007cfa4.cpp -O2 -fno-loop-optimize -fno-tree-pre
 src/game/pair_004029d8.cpp -O2 -fno-tree-loop-optimize
 src/game/pair_00402b64.cpp -O2 -fno-tree-loop-optimize
+src/game/pair_00971998.cpp -O2 -fno-tree-dce
