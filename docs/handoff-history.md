@@ -234,6 +234,15 @@ Add a finished session's notes at the top of "Sessions".
       `beq-`/`bne+` or the climb needs it (0013dde0, 00198640, 003ea758), and the tested value as a **pointer** instead of `u32`:
       `const char* f() { return *p ? *p : ""; }` (0042fc28, 0083f870), since GCC predicts pointers non-null;
     - `rldicl r0,r0,57,7; cmpdi` = an eight-bit flag byte through `inline bool Bx(u8 v) { return v; }` with a `u64 f : 1` field (008b2724, 009286e8, 0092c7b0);
+    - small functions given up long ago are worth a fresh grid of natural forms with `-fno-tree-ter`,
+      `-fno-schedule-insns` and both together: a parameter taken as `u32` moves `mr r9,r3` after the null test
+      (005da578); four bytes joined as `v = a << 24 | b << 16 | c << 8; v |= d;` (0003de54, 0003deb4);
+      `*(Q*)((char*)s + 23592) = *q` gives `stdu` (0001cf80); a dead `= 0` store kept before the real value when the
+      two go through different struct types (0002dae0); `((float*)&v)[1]` on a vector keeps `addi r9,r1,112` (00936f8c);
+    - destructor of a file-static object (`stw r0,384(r31)`, no `clrldi`): a plain static struct plus a local whose
+      destructor does the `memset`, with -fno-schedule-insns; a real class there adds an unwanted _GLOBAL__I (0019a15c);
+    - `beq-`/`bne-` in ours only: an expect too many; `s->f |= 1; s->a = r; s->f |= 0x40000000;` stays one register
+      (00980808); an int loop counter as `s16` with `return (u16)i` (003f49c8).
     - `rlwinm r0,r0,26,1,31; rotlwi r0,r0,6; cmpwi 1` = `x & ~0x20` compared, not `x >> 6` (00826e84); the same pair with 27/5 and `addi` = two constants that differ in one bit (00827018);
     - `li r0,112; li r9,128` swapped before two zeroed vectors: clear the one at the lower address first (001228cc);
     - `extsb`/`extsw` around a small callee result: `int k = f()` instead of `signed char k` (0055e074); `extsh; extsh; mullw` = `(short)a * (short)b` (009625a8);

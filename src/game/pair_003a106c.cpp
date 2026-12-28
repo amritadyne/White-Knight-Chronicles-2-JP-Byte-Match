@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct E { virtual void a(); virtual void b(); virtual void c(); virtual void d(); virtual void e(); virtual void f(); virtual void g(); virtual int h(int); char p[248]; }; struct M { char p[150672]; E e[8]; }; struct S { u32 z[2]; M* m; }; inline int ab(int v) { return v < 0 ? -v : v; } extern "C" { u8 fn_003a106c(S* s) { u8 n = 0; E* e = s->m->e; for (int i = 0; i < 8; i++, e++) if (e->h(3)) n++; return n; } }
