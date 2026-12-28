@@ -26,6 +26,9 @@ Add a finished session's notes at the top of "Sessions".
   - `bool` last parameter of `fn_0004dfc8`: `rldicl r7,r7,33,63` for `i == j` (006e0e30). File handles take `u32`, with `idle()`/`done()`/`close()` inline (006cf084, 006d05dc).
   - Two adjacent message buffers: `a.ms(); b.ms(); a.st(); b.st();` (006ee2c4, 00795294). A heap tag passed by value with an inline constructor (0073264c). A table filled by eight calls
     is an aggregate initialiser (00903a2c).
+  - **`tools/research/tocvals.py` now reads `config/flags.txt`, takes functions without an `// as` line and skips a load whose instruction differs**, so it works on every file in
+    `src/game`. Over the 5,300 files below 0xa1ff20 it found 36 with wrong floats, strings or addresses; all corrected and still 100 % (0.05 for 0.2, 30 for pi/180, placeholder strings such as "a").
+    What it still lists there are integer tables left as placeholders on purpose.
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 

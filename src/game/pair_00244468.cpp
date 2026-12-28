@@ -4,4 +4,4 @@ extern "C" void fn_00244468(int a, int b) { if (!(a != 1)) { if (b != 65535) ret
 g_014dcb38.b = 0.17453292f;
 g_014dcb38.d = 0.17453292f;
 g_014dcb38.c = 0.52359879f;
- g_014dcb38.k = fn_000769b4(g_011aff30, "", 0, -1, 0, 0); g_014dcb38.k2 = fn_000769b4(g_011aff30, "CUSTOM_EFFECT_IN", 0, -1, 0, 0); return; } else { if (a == 0) { if (b != 65535) return; fn_00bc2ec0(&g_014dcb38.y); fn_00bc2ed0(&g_014dcb38.x); return; } return; } }
+ g_014dcb38.k = fn_000769b4(g_011aff30, "CUSTOM_EFFECT_IN", 0, -1, 0, 0); g_014dcb38.k2 = fn_000769b4(g_011aff30, "CUSTOM_EFFECT_OUT", 0, -1, 0, 0); return; } else { if (a == 0) { if (b != 65535) return; fn_00bc2ec0(&g_014dcb38.y); fn_00bc2ed0(&g_014dcb38.x); return; } return; } }

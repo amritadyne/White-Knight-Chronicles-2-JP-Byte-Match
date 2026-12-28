@@ -123,7 +123,7 @@ extern "C" int fn_0050794c(script_value* v, int n) {
     named_object* o = g_resources->a.get(hash(s));
     if (o != 0) {
         float x = 0.0f;
-        if (n > 2) { v++; float a = fn_0003fa18(v) / g_frame->f_0; v++; x = fn_0003fa18(v) * 30.0f / a; }
+        if (n > 2) { v++; float a = fn_0003fa18(v) / g_frame->f_0; v++; x = fn_0003fa18(v) * 0.0174532925f / a; }
         o->f_d0 = x;
     }
     return 1;

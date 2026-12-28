@@ -143,6 +143,6 @@ extern "C" int fn_004f5b44(script_value* v, int n) {
             if (p != 0) { body* b = p->b; if (b != 0) { count++; sum += b->f_ac; } }
         }
     }
-    float x = 0.0f; if (count != 0) x = sum / (float)count - 1.0f; e->f_19c = x;
+    float x = 0.0f; if (count != 0) x = sum / (float)count - 17.5f; e->f_19c = x;
     return 1;
 }

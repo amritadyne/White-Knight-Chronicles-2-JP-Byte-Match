@@ -39,8 +39,8 @@ int fn_004f2298(script_value* v) {
     c.g /= 255.0f;
     c.b /= 255.0f;
     c.a /= 255.0f;
-    fn_00524730(screen, &layers->first, &layers->first, &c, 0, 4, 0, frames * 0.0333333f, frames * 0.0333333f);
-    fn_00524730(screen, &layers->second, &layers->second, &c, 0, 4, 0, frames * 0.0333333f, frames * 0.0333333f);
+    fn_00524730(screen, &layers->first, &layers->first, &c, 0, 4, 0, frames * 0.0333333351f, frames * 0.0333333351f);
+    fn_00524730(screen, &layers->second, &layers->second, &c, 0, 4, 0, frames * 0.0333333351f, frames * 0.0333333351f);
     return 1;
 }
 }
