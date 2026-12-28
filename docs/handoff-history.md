@@ -429,7 +429,24 @@ Add a finished session's notes at the top of "Sessions".
     - `fmr`-free float index: `o->f[736 + k * 4 + j]` (0033ddcc);
     - `(f & 0xc) = 0` in one `rlwinm rN,rN,28,2,31` is one field `u32 g:2`,
       tested with `g & 1` (00833470); a 16-bit flag word tested with `lhz` and
-      `rldicl` is `(w >> n) & 1` returned as bool, not a bit-field (00214960).
+      `rldicl` is `(w >> n) & 1` returned as bool, not a bit-field (00214960;
+    - **a float read from a computed vector is `vec_extract(vec_splat(v, 0), 0)`.**
+      Sign: only the register differs (`vsel v1; stvewx v1` against our
+      `vsel v0; stvewx v0`). The splat folds away and leaves the value in its
+      own register; `tools/research/menu/vs.py MAX` tries it (0053d610,
+      00288918 and 0021d074 exact, 13 closer);
+    - a result pointer kept zero-extended (`clrldi r31,rN,32` in a loop, plain
+      `mr r3,r31` at the return) means the search is an inline function whose
+      result the caller returns (00862e78);
+    - returned and handled pointers must be typed as pointers, not `u32`: that
+      turns the blocks round (002a9ac4);
+    - `lwzx rN,ext(base),extsw(i*4)`: the array is a member of a struct;
+      `lhzx` with an odd offset: elements with a `u16 w[38]` array (006fa36c);
+    - `clrldi r3,rN,63` at the return: the function returns a two-value enum;
+      `er.py` tries enum results of each width (005dc03c, 0006b07c);
+    - an object walked in a loop whose constructor and destructor get
+      `clrldi` of its address, and the landing pad does not: `X() { fn(this); }`
+      inline, with an early `continue` (00958294).
   - Enums, bools and stores written twice (28 Dec, seventh part):
     - **an integer member is often an enum.** An enum has its own alias set in
       GCC, so its loads and stores move past those of ints, bools and pointers.
