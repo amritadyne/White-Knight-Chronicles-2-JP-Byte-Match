@@ -6983,7 +6983,15 @@ Add a finished session's notes at the top of "Sessions".
   a loop count read once into r27 is `int n = s->n;` before the loop (0075c328);
   `E* r = 0; if (n) {... r = e;} return r;` gives `li r0,0; b` to a single exit (0031c248);
   `cmpdi` on a pointer parameter is `T* const p`; two-value enum returns are `clrldi r3,r3,63` (005e19e0).
-  `K(int)` of a library import (00bc8a30) has to be named `stub_K`: an import isn't a function start.
+  `K(int)` of a library import (00bc8a30) has to be named `stub_K`: an import isn't a function start. A
+  global that is defined in the same file, not `extern`, is reached as one TOC
+  slot plus an offset instead of a slot for symbol+16 (0052e858).
+  `__builtin_memset(&c, 0, 8)` on an 8-byte struct keeps it in memory and
+  copies it by halfwords (0097642c). Format strings written as literals avoid
+  a `clrldi r4` that `extern` arrays give (00086e74). A tag table for the text
+  formatter (00847400, 00847ed4) is filled field by field; an aggregate
+  initializer clears it with `stvx` first. `rldicl rX,rX,42,63` on a 32-bit
+  load is `bool f : 1` inside `u32` neighbours (00214aa0).
 - Cloud session, 2026-12-13 (evening): the batch measured in
   `tools/research/lift_next.py` is merged into tools/lift.py (member-object
   virtual calls, per-load vtable guess `vtable_loads()` on a retry,
