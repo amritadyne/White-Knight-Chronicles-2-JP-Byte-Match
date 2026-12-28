@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**40,429 of 51,929 functions match** (30.64% of the code, 1,954 units
+**40,614 of 51,929 functions match** (30.95% of the code, 1,975 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -78,7 +78,7 @@ Grep the history for an address before you start on it.
   (all in `tools/research/`). Rules: grep the history for "Heron". Handles:
   `include/wkc2_ref.h`; a callee in the same file: a noinline stub. About 330 use the
   allocator's handle, `K(tag)`: `src/game/pool_*.cpp`. 12 static initializers left (`tools/staticinit.py`).
-- **Menu setup functions** (about 760 open, 1.3 MB): `tools/research/menu/README.md` (converter, then search, then `tplrand.py`).
+- **Near misses below 0xa1ff20** (250 within 5%): `tools/research/menu/sig.py` and `flall.py`, then by hand (history: "Finish the near misses"). **Menu setup functions**: `tools/research/menu/README.md`.
 - `member_arrays_at`: 326 have the shape, 13 matched. Close: fn_0068b4c4, fn_003fa8b8.
 - **Inlined vector maths** (1,400 functions, Sony vectormath and Havok): solve
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in
@@ -117,12 +117,12 @@ Grep the history for an address before you start on it.
   wide numpunct init 1032698, money code 104b6ac/104e458, 1054970.
   Close: moneypunct init 104a720 (98.5%, two saves swapped), its wide
   _Getcat 1033270 (93%), collate do_compare 1031774/104f17c (84%).
-- **Unsolved templates are in `docs/research/hk_leads/`** (37 files; the first
+- **Unsolved templates are in `docs/research/hk_leads/`** (35 files; the first
   lines name the addresses, most have copies). Copy one to `build/try/hk/`
   and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
 - **Vtable pointer in the wrong register?** r0 is one class level, r9 two, r11
   three, then r10, r8: add empty bases (`lvl.py`, grep "counts the class levels").
-- **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch". **Sorted caches 0xbe0000-0xc0c000** (Fern): 15 members left, grep "sorted cache". **std::string/map**: `wkc2_gstring.h`, `wkc2_gtree.h`, grep "std::map, the string class". **Lists, small vectors, pools 0xbd0000-0xc3a000**: `wkc2_olist.h`, `wkc2_gvector.h`; open 00bd3268 00c38a88 00c30f04 00c39560 (near), 00c34560.
+- **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch". **Sorted caches 0xbe0000-0xc0c000** (Fern): 14 members left, grep "sorted cache". **std::string/map**: `wkc2_gstring.h`, `wkc2_gtree.h`, grep "std::map, the string class". **Lists, small vectors, pools 0xbd0000-0xc3a000**: `wkc2_olist.h`, `wkc2_gvector.h`; open 00bd3268 00c38a88 00c30f04 00c39560 00bde430 00c238b0 (near), 00c34560. Handles, sorts, shared buffers: grep "block handles".
 - **SGX sound code 0xa2a31c-0xac0000 (`-O2`) by hand pays best**: `un.py`, `fixnop.py`, grep "Sixth round", "Seventh round", "Tenth round". Near miss: `rt2.py`, `mix.py`, `conv.py`; big ones: `decls.py`.
 - **The middleware (0xa1ff20-0xa2a31c, 0xae88ac-0xb8b000, 0xc5f000-0x1016000)
   is built at `-O3`** (`config/flags.txt`). Lead: 0xae88ac-0xb8b000 by hand; near

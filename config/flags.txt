@@ -4291,3 +4291,36 @@ src/game/pair_00296404.cpp -O2 -fno-tree-pre
 src/game/pair_0033e654.cpp -O2 -fno-tree-dominator-opts
 src/game/pair_0035c998.cpp -O2 -fno-strict-aliasing
 src/game/pair_004cf684.cpp -O2 -fno-strict-aliasing
+src/game/pair_0004a4cc.cpp -O2 -fno-strict-aliasing
+src/game/pair_001272c8.cpp -O2 -fno-loop-optimize
+src/game/pair_001981ac.cpp -O2 -fno-strict-aliasing -fno-schedule-insns
+src/game/pair_001a745c.cpp -O2 -fno-ivopts
+src/game/pair_003d36b8.cpp -O2 -fno-gcse -fno-tree-loop-optimize -fno-strict-aliasing
+src/game/pair_004455f4.cpp -O2 -fno-strict-aliasing
+src/game/pair_0049c4b0.cpp -O2 -fno-strict-aliasing
+src/game/pair_00558954.cpp -O2 -fno-tree-dce
+src/game/pair_00576f28.cpp -O2 -fno-strict-aliasing
+src/game/pair_00576f6c.cpp -O2 -fno-tree-ch
+src/game/pair_007b31b4.cpp -O2 -fno-tree-dce
+src/game/pair_0080dee4.cpp -O2 -fno-tree-pre
+src/game/pair_0083705c.cpp -O2 -fno-ivopts
+src/game/pair_008dc2ec.cpp -O2 -fno-if-conversion
+src/game/pair_00578bcc.cpp -O2 -fno-tree-dce
+src/game/pair_0093aa18.cpp -O2 -fno-strict-aliasing
+src/game/pair_001c500c.cpp -O2 -fno-sched-interblock
+src/game/pair_001c6394.cpp -O2 -fno-sched-interblock
+src/game/pair_0040ffe8.cpp -O2 -fno-tree-dce
+src/game/pair_0041007c.cpp -O2 -fno-tree-dce
+src/game/pair_00410110.cpp -O2 -fno-tree-dce
+src/game/pair_004101a4.cpp -O2 -fno-tree-dce
+src/game/pair_0051aa1c.cpp -O2 -fno-strict-aliasing
+src/game/pair_0051adb8.cpp -O2 -fno-strict-aliasing
+src/game/pair_0094fbb4.cpp -O2 -fno-strict-aliasing
+src/game/pair_009532fc.cpp -O2 -fno-strict-aliasing
+src/game/pair_0099185c.cpp -O2 -fno-loop-optimize
+src/game/pair_000ff054.cpp -O2 -fno-tree-dce
+src/game/pair_0018d0d4.cpp -O2 -fno-sched-interblock
+src/game/pair_001aef1c.cpp -O2 -fno-strict-aliasing
+src/game/pair_00364634.cpp -O2 -fno-cse-skip-blocks
+src/game/pair_0046bc3c.cpp -O2 -fno-tree-ch -fno-strict-aliasing
+src/game/pair_0049323c.cpp -O2 -fno-reorder-blocks -fno-guess-branch-probability

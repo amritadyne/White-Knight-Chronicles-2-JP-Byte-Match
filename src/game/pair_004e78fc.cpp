@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct E { u32 z; u32 a4; char p[248]; char n[64]; u32 a320; }; struct F { char p[1480]; u64 z : 37; u64 a : 1; u64 y : 1; u64 b : 1; u64 w : 24; }; struct R { char p[44]; F* f; char q[64]; void* m; }; struct Lk { char a; char p[31]; float f; char b, c; }; extern "C" { extern R* g_004e78fc_0; extern E* g_004e78fc_1; extern void* g_004e78fc_4; extern const char g_004e78fc_2[], g_004e78fc_3[]; int fn_0003f9e4(void*); u32 fn_00036144(const char*, u32); void fn_005170e0(char*, const char*); void fn_002134b0(void*); void fn_0022696c(void*, int); void fn_00218964(void*, Lk*); }
+extern "C" {
+extern "C" int fn_004e78fc(void* s) { if (!fn_0003f9e4(s)) { F* f = g_004e78fc_0->f; f->a = 0; f->b = 0; return 1; } u32 h = fn_00036144(g_004e78fc_2, g_004e78fc_1->a4); g_004e78fc_1->a320 = h; fn_005170e0(g_004e78fc_1->n, g_004e78fc_3); F* f = g_004e78fc_0->f; f->a = 1; f->b = 1; void* m = g_004e78fc_0->m; fn_002134b0(m); fn_0022696c(g_004e78fc_4, 1); Lk l; l.c = 0; l.a = 0; l.f = 500.0f; l.b = 0; fn_00218964(m, &l); return 1; }
+}

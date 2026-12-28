@@ -16,6 +16,40 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, block handles, cocktail sorts and shared buffers (2026-12-28): since 40,429**
+  - **Allocator handle passed by value** (`fn_0002b48c` makes it, `fn_0002b8ec` frees with it): `struct K { void* a; u32 b, c; K(int); }`. Its
+    first word must be a *pointer*: the alias sets of the three words decide the order in which they are stored. Solved the sorted
+    cache's 00c030bc and the template "destroy, then free the block" (`p->~T(); fn_0002b8ec(k, q, 0)`, a free function with `throw()`): 00be792c
+    00be7b04 00be7824 00be79f4 00c245b4 00c2cee8 00bda418 00bda1dc 00c26de0.
+  - **Pools with parallel arrays**: set-up 00bdd8e8, tear-down 00bddfa8 (seven frees) and 00bde220. Which frees are written out and which go
+    through a member helper decides the stack slots of the handles; list the slots (`addi r3,r1,N`) before looking at anything else.
+    - Open: 00bde430 (18): `while (free() && Pb::init(c)) { allocate..; return 1; } return 0;` gives every slot. The call to `init` must come
+      *after* the body in the source, so it sits in a loop condition. Left: `clrldi r28,r3,32` at entry instead of before the last test.
+      00bde764 is the same class with a counted object.
+  - **Cocktail sorts** 00c236ac 00c23e30 00c24268 (6, 16 and 24-byte records). The swap uses `memcpy` for all three copies: a builtin call
+    makes GCC predict the branch as not taken and moves the swap behind the function. A swap out of line and a temporary
+    kept in memory are the sign. Pointers from `&a[i]`, two separate `bool`s for the two passes. Open: 00c238b0 (21, 8-byte records).
+  - **Shared buffers** (`include/wkc2_ref.h`): 00be0fa0 00be2538 return the handle by value. Assigning in a `set()` member keeps the
+    pointer in a register over the volatile count. 00c2cab8 (destructor).
+  - Several owned buffers in one destructor need *different pointer types*, or their `p = 0` come in the wrong order: 00bdb3ac 00bdb4d0 00c1691c.
+  - An extra class layer with its own virtual destructor turned r11 into r10: 00bd4a28 00bd48d4. Destructor with four Havok arrays: 00bdd2c4.
+  - A 16-bit and a 32-bit zero share a register only if the 32-bit store is written first. "Store, then load it back" is
+    `return ++*p` on a `volatile int*`: 00c18864 00c18b50. Also 00c16388 00c334fc 00c2badc.
+  - Automatic walk over the kept near-misses (types of members, parameters and locals, operand order, neighbouring statements,
+    reference or value, accepting equal scores): 30 of about 400 came closer and one closed (00bdd8e8). Its compile must not use
+    `-fpermissive`.
+  - **Havok's number parsers** 00c9d710 00c9dd10 00c9e108 00c9ecd8 00c9e8e0 00c9e500 (int, short, u16, u32, s64, u64; 244 instructions, were in
+    `hk_leads`). What decided: the text buffer goes to the helpers as an *array reference* (`const char (&b)[256]`), which gives `extsw` plus a
+    frame address; the sign is tested outside `if (n)`; `setMark` returns a value (`li r4,64` before `mr r3,r31` at an ignored call);
+    `__builtin_expect(neg, 1)` (a `beq-` on a flag test) keeps the early zero in its register; an *unused* `const char* p = b + i;` before the
+    loop makes ivopts keep a pointer next to the index. In the 64-bit version all casts vanish, so its loop has one accumulator less. The operand
+    order of `d >= base` changes with the position in the file: one function per file.
+  - **Rigid body setters** 00df8a40 00df8c48 00df8e50 00df9058 (were in `hk_leads`): the original loads members through the zero-extended copy of
+    a parameter (`clrldi r29,r30,32; lwz r3,8(r29)`) although the parameter itself would do. That happens when the variable is *not a
+    pointer* (`u32 h = (u32)r; ((E*)h)->world`): GCC knows pointer registers are already extended. A second plain pointer serves the other uses.
+  - Didn't work: destructors that clear six array views twice, 00bea0d8 00bea250 00bea3b0 00bea57c (the second clearing goes through a
+    second pointer; the order of the four stores is off); slot tables 00c2c508 00c2be40 (69); intrusive lists 00bdac94 (60) 00bdafd8 (80);
+    vector copies 00c36454 (12) 00c36200 (46); record copy 00bdd734 (49); 00c2c404 (2).
 - **Fern, counted lists, small vectors and index pools (2026-12-28): since 40,337**
   - **The counted list of 0xbd0000-0xbdf000 is solved** (`include/wkc2_olist.h`; items know their owner, a power-of-two capacity is
     recomputed on every change): add 00bd0c80 and seven copies, insert before/after 00bd1a2c 00bd041c and nine copies, clear in the
@@ -214,6 +248,31 @@ Add a finished session's notes at the top of "Sessions".
     - `mr r29,r3; mr r31,r4` around a call with no argument set up = the callee takes no arguments (00996604);
     - a script value clamped to 0..60000: `cv(float f) { if (f > 600.0f) return 60000; if (f < 0.0f) return 0; return (u16)(f * 100.0f); }` (0042dd1c);
     - vectors taken apart with `stvewx`/`lfsx`: `vec_extract` from `wkc2_ppu.h` (00064188).
+  - **Finish the near misses** (the best yield per minute so far: 250 open functions were within 5% of exact, 625 within 10%). Two searches over all of them, then by hand:
+    - `tools/research/menu/sig.py OUT LIST LIMIT`: the signatures of the called functions. **A callee declared to return a value (`int` instead of `void`) gets its first
+      argument moved last** (`li r5; mr r4; mr r3` instead of `mr r3; mr r4; li r5`): 00656504, 00965b60 (virtual), 0055f034, 006ff084; also parameter types and one argument more or less;
+    - `flall.py LIST LIMIT`: one or two compiler flags added or removed (00364634 `-fno-cse-skip-blocks`, 0046bc3c, 001c500c `-fno-sched-interblock`);
+    - an extra `mr r4,rN`/`li r4,1` before a call = the callee takes another argument (00338f1c, 003446ac); an extra `mr r3` in ours = it takes none (002f6ac0);
+    - `extsw r3,r3` in ours after a call = the callee returns `s64` (001321cc); `lwz` of a member before the test above it = initialised earlier (001bde60);
+    - `or rA,rB,rA` against `or rA,rA,rB` in a loop: the type of the variable, `u8 r` instead of `u32 r` (0055a234); `V v; memset(&v, 0, 8)` instead of `V v = {0}` (007ed35c).
+  - **Real C++ constructors** (162 pairs of adjacent identical functions below 0xa1ff20 are the C1/C2 copies of a constructor or the D1/D2 copies of a destructor;
+    597 open functions stored a vtable). Write a real class and add `// as ._ZN<class>C1Ev ADDR` to the template (0009b1b8, 00727370, 0078de7c, 007196e8, 00745b64, 0051aa1c, 001c500c):
+    - the order of the member initialisers matters little, the statement order in the body matters: `tools/research/menu/cto.py OUT FILE` climbs over it (statements of every
+      constructor body, zeroed members as `u32`/`float`/`bool`/`u8`, base class split off);
+    - menus: `struct Cm { char n[31]; u8 z; Cm() {} virtual ~Cm() {} void nm(const char*) { strncpy(n, s, 32); z = 0; } }`; a zero byte stored from the register of `z` = that member is `bool`;
+    - second vtable at `first + K` = second base class with virtuals; K gives the number of virtual functions of the first (K = 32: six slots);
+    - pad with only `bl _Unwind_Resume` = a member or base with an empty **non-virtual** destructor; with a vtable store before it = base with an empty virtual destructor;
+    - external base or member constructors and destructors: `Bs() __asm__("fn_X"); ~Bs() __asm__("fn_Y");` on the class;
+    - several three-float members cleared with one `mr rN,r3; stfsu` each = members with a zeroing constructor; plain floats at the front are stored directly;
+    - block of `sth` 4, 0, 2 after words of the same object: `V3 { u16 x, y, z; V3() {} void s(int a, int b, int c) }`, called `b.s(0,0,0); a.s(0,0,0);` at the end of the
+      owner's constructor (`int` parameters make `sth` and `stw` share the zero register);
+    - reference-counted handles copied with `++p->n` on a `volatile int`: `-O2 -fno-sched-interblock` (001c500c, 001c6394).
+  - `if (x) n++` on a `u16`/`u8` counter gives `srawi; xor; subf; neg; rlwinm 1,31,31` (003fa330), `n += x != 0` on an int the combined form (009a5830).
+    An enum as return type gives `clrldi r3,r3,61`/`63` (00991cd0). A member array at an offset that isn't a multiple of 16 behind a nested struct gives
+    `addi r9,idx,K; extsw; add; stb N(r9)`. `V* p = &v; *p = vec_sld(*p, *p, 0)` with `-fno-tree-dce` keeps a vector parameter in memory (0040ffe8 and three more).
+  - Pool lists: `E* first() { if (h < 0 || !n) return 0; return &e[h]; }`, `E* nx(E* p) { if (p->nx < 0) return 0; return &e[p->nx]; }` and
+    `while (true) { if (!p) return i; ...; p = l->nx(p); }` (009b1a94, 005c52e0; about 30 more near misses between 0055e and 005c8).
+  - Store order and statement order: `tools/research/menu/sto.py` and `mov.py OUT FILE...` (hill climbs; pay on near misses below 0.15 whose difference is only order).
   - **Static initializers by hand** (0052fa4c, 002b7d50, 0082c69c, 0004675c, 000d2480; `tools/staticinit.py FILE` installs an exact one):
     the file's globals in source order; the constants' first use gives that order; a class with a virtual destructor, a holder
     `P { p; ~P() { if (p) { f(p); p = 0; } } }`, a colour class `C { u32 v; C(u32) }`. Open below 0xa1ff20: 00814af4 86%, 0081d714 97%, 003f2cec 63%,

@@ -1,0 +1,5 @@
+#include "wkc2.h"
+static char pad_007ed35c[256]; extern "C" void* stub_pad_007ed35c() { return pad_007ed35c; } extern "C" { u32 fn_000769b4(const char*, const char*, int, int, int, int); u32 fn_00bc86f0(const char*, const char*, int, int, int, int); extern char g_007ed35c_9[]; } struct R { char p[34]; u16 n; }; struct V { short t, z; u32 id; }; struct S2 { char p[4320]; void* h; }; struct G { u32 z; void* h; }; extern "C" { extern G* g_007ed35c_0; R* fn_0016820c(void*, u32); int fn_001d1bb8(void*); void fn_001d1460(void*, V*, int); void fn_001d2870(void*, int); }
+extern "C" {
+extern "C" int fn_007ed35c(S2* s, short w) { static u32 t[2][2] = {{fn_000769b4(g_007ed35c_9, "p1025_20", 0, -1, 0, 0), fn_000769b4(g_007ed35c_9, "p1025a_20", 0, -1, 0, 0)}, {fn_000769b4(g_007ed35c_9, "p3001_20", 0, -1, 0, 0), fn_000769b4(g_007ed35c_9, "p3002_20", 0, -1, 0, 0)}}; void* h = g_007ed35c_0->h; R* r = fn_0016820c(h, 10000); if (!r || r->n) return 0; r = fn_0016820c(h, 12000); if (!r || r->n) return 0; V v; __builtin_memset(&v, 0, 8); int i = fn_001d1bb8(s->h); v.t = 12; v.id = t[w][i]; fn_001d1460(s->h, &v, 1); fn_001d2870(s->h, 0); return 1; }
+}
