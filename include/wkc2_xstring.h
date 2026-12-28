@@ -11,7 +11,7 @@ extern "C" u16* fn_00bbfff0(u16* d, const u16* s, u32 n);        /* wmemmove */
 extern "C" u32 fn_00b93984(const char* s);                       /* strlen */
 extern "C" char* fn_00b90ec8(char* d, const char* s, u32 n);     /* memcpy */
 extern "C" char* fn_00b9148c(char* d, const char* s, u32 n);     /* memmove */
-extern "C" char* fn_00b9c180(char* d, int c, u32 n);             /* memset */
+extern "C" char* fn_00b9c180(char* d, int c, u32 n) throw();            /* memset */
 extern "C" void* fn_00bb3384(u32 n, int al);                     /* allocate */
 extern "C" void fn_00bada68(void* p) throw();                            /* operator delete */
 #ifdef XS_SYS
@@ -51,6 +51,9 @@ template <> struct Tr<char> {
   static char* cpy(char* d, const char* s, u32 n) { return fn_00b90ec8(d, s, n); }
   static char* mov(char* d, const char* s, u32 n) { return fn_00b9148c(d, s, n); }
   static bool grow(Bs<char>* t, u32 n, bool trim) __asm__("fn_00bce340");
+#endif
+#ifdef XS_FILLT
+  static void tidyc(Bs<char>* t, bool built, u32 n) throw() __asm__("fn_010579a4");
 #endif
   static char* set(char* d, u32 n, char c) { return fn_00b9c180(d, c, n); }
 #ifdef XS_TIDY_CALL
@@ -112,6 +115,31 @@ template <class E> struct Bs : Bv<E> {
     else if (n == 0) eos(0);
     return 0 < n;
   }
+#ifdef XS_FILLT  /* growth with _Tidy called */
+  void copyt(u32 n, u32 old) {
+    u32 r = n | MASK;
+    if (max_size() < r) r = n;
+    else if (r / 3 < m_r / 2 && m_r <= max_size() - m_r / 2) r = m_r + m_r / 2;
+    E* p;
+    try { p = this->al.allocate(r + 1); }
+    catch (...) {
+      r = n;
+      try { p = this->al.allocate(r + 1); }
+      catch (...) { T::tidyc(this, true, 0); throw; }
+    }
+    if (0 < old) T::cpy(p, my(), old);
+    T::tidyc(this, true, 0);
+    u.p = p; m_r = r;
+    eos(old);
+  }
+  bool growt(u32 n, bool trim = false) {
+    if (max_size() < n) ((Xb*)this)->xlen();
+    if (m_r < n) copyt(n, m_n);
+    else if (trim && n < BUF) tidy(true, n < m_n ? n : m_n);
+    else if (n == 0) eos(0);
+    return 0 < n;
+  }
+#endif
   bool grow(u32 n, bool trim = false) { return T::grow(this, n, trim); }
   bool growd(u32 n, bool trim);
   void chassign(u32 off, u32 n, E c) { if (n == 1) as(*(my() + off), c); else T::set(my() + off, n, c); }
@@ -213,6 +241,14 @@ template <class E> struct Bs : Bv<E> {
   Bs(const E* q) { tidy(); assign(q); }
   Bs(const Bs& s) { tidy(); assign(s, 0, (u32)-1); }
   Bs() { tidy(); }
+#ifdef XS_FILL
+  Bs(u32 n, E c) { tidy(); assign(n, c); }
+  Bs& assign(u32 n, E c) { if (growi(n)) { chassign(0, n, c); eos(n); } return *this; }
+  Bs& appendx(u32 n, E c) { if ((u32)-1 - m_n <= n) ((Xb*)this)->xlen(); u32 k; if (0 < n && growi(k = m_n + n)) { chassign(m_n, n, c); eos(k); } return *this; }
+#ifdef XS_FILLT
+  Bs& appendy(u32 n, E c) { if ((u32)-1 - m_n <= n) ((Xb*)this)->xlen(); u32 k; if (0 < n && growt(k = m_n + n)) { chassign(m_n, n, c); eos(k); } return *this; }
+#endif
+#endif
 #ifdef XS_TIDY_CALL
   ~Bs() { T::tidy(this, true, 0); }
 #else
