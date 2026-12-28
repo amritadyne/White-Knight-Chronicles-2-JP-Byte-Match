@@ -40,6 +40,10 @@ Add a finished session's notes at the top of "Sessions".
     original is a same-file callee.
   - **`tools/research/menu/cd.py`: a downcast copy of a parameter.** `D2* e = (D2*)d;` (D2 derived from D) gives a raw register copy (`mr r21,r29`) that is extended again at every call; 007b5784, 0092024c, 00687d9c.
   - Menu event handlers, more forms: `st() == 1 || st() == 2` through an inline getter isn't folded into a range test, `f8() || f9()` keeps two bit tests; `if (x->b & 2) {..}` blocks with identical bodies stay separate when written out (0090e39c); `(char*)&g + 8` in a pointer variable gives `lwz base; addi 8`; an early block laid out after the function's end means the source has the other branch first (00638edc, 00664f7c); a float argument may be the last parameter of a callee whose register order doesn't show it (fn_0004517c: 00687d9c).
+  - A walk over a pointer array where the increment sits before the load at the loop head (`b L2; L1: addi rN,rN,4; L2: lwz`) is `P** e = s->a; int n = s->n; for (int i = 0; i != n; i++, e++) { P* p = *e; ...`; `s->a[i]` never gives it (0030cb40, 0030da74, 0030cfe4).
+  - Three-float `clr()` through a widened address (`u64 p = (u32)this; ((V3*)p)->x = 0; ...`) gives `addi; clrldi` for each vector before the stores (0030cfe4, 0030415c; both 2 to 4 lines away in the order of `stw 4` only).
+  - Arrays of small objects whose constructor calls `clr()` and whose destructor clears inline give the original's array loops (00924b10); flags cleared by a method on the flag word give `mr; lwzu`; a value fetched before such an array is declared must be a variable before it.
+  - Text pointers handled as `u32` (`(u32)*r : (u32)g_...`) avoid an early `clrldi` (003f2990). A byte-wise 32-byte copy with a null test is placement new with a `throw()` operator (00966a3c); without the test it is plain assignment (00966644).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 
