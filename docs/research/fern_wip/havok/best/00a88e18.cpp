@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct Rc { char m_0[4]; s8 m_4; char z[67]; }; struct Pr { s16 a[8]; u16 m_16, m_18; s16 m_20, m_22, m_24; }; struct Gv { int z0[2]; int m_8; int m_12; char z1[440]; int m_456; }; extern "C" { extern Gv g_01534ce0_; } struct Ot { int m_0; float m_4[8]; float m_36, m_40, m_44, m_48, m_52; }; static inline Rc* rc(int i) { return &((Rc*)g_01534ce0_.m_8)[i]; } static inline Pr* pr(int i) { return &((Pr*)g_01534ce0_.m_456)[i]; }
+static inline int mn(int a, int b) { return a > b ? b : a; }
+int f(int a, int b, Ot* q) { if (a < 0) a = 0; int e = g_01534ce0_.m_12 - 1; if (e > b) e = b; int n = 0; if (a <= e) { n = e - a + 1; for (int i = 0; i < n; i++) { const Rc* r = rc(a + i); const Pr* p = pr(a + i); Ot* o = &q[i]; o->m_0 = r->m_4; if (o->m_0 & 2) { for (int j = 0; j < 8; j++) o->m_4[j] = p->a[j] / 4096.0f; o->m_36 = p->m_18 / 32768.0f; o->m_40 = p->m_16 / 32768.0f; } else { for (int j = 0; j < 8; j++) o->m_4[j] = 0; o->m_36 = 0; o->m_40 = 0; } o->m_44 = p->m_20 / 4096.0f; o->m_48 = p->m_22 / 4096.0f; o->m_52 = p->m_24 / 4096.0f; } } return n; }
+// as ._Z1fiiP2Ot 00a88e18

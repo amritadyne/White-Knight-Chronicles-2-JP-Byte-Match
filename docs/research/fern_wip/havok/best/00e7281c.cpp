@@ -1,4 +1,5 @@
 #include "wkc2.h"
+template <class T_> struct Vw_ : T_ {}; template <class T_> static inline Vw_<T_>* vw_(T_* p) { return (Vw_<T_>*)p; }
 #include <altivec.h>
 typedef vector float V4;
 struct hkBool { char m_bool; hkBool() {} hkBool(bool b) { m_bool = b; } operator bool() const { return m_bool != 0; } };
@@ -24,8 +25,8 @@ template <class T> struct Ar : AB { T* d; int n; int c;
 };
 struct hkV { V4 q; void zero() { const V4 z = {0,0,0,0}; q = z; } };
 
-struct Hv { union { V4 q; float f[4]; struct { float x, y, z, w; }; }; Hv() {} Hv(const Hv& o) : q(o.q) {} Hv(V4 v) : q(v) {} void operator=(const Hv& o) { q = o.q; } void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } Hv(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } Hv(float a, float b, float c) { x = a; y = b; z = c; w = 0.0f; } };
-struct Sc { int a0, m_4, m_8, m_12; Ar<Hv> m_16; Ar<int> m_28; void st(int a, int b, int c) { m_4 += a; m_8 += b; m_12 += c; } };
-struct CK { u32 a; Sc* m_s; int f(u8 id, float w); void o(int k) { m_s->m_28.pb(k); } int v(const Hv& q) { const int i = m_s->m_16.n; m_s->m_16.pb(q); return i; } int v2(Hv q) { const int i = m_s->m_16.n; m_s->m_16.pb(q); return i; } int v3(const Hv& q) { Ar<Hv>& a = m_s->m_16; const int i = a.n; a.pb(q); return i; } int v4(const Hv& q) { const int i = m_s->m_16.n; V4 l = q.q; m_s->m_16.pb(l); return i; } void st(int a, int b, int c) { m_s->st(a, b, c); } int gn() const { return m_s->m_16.n; } int gn2() { return m_s->m_16.size(); } void pv(Hv q) { m_s->m_16.pb(q); } void pw(const Hv& q) { m_s->m_16.pb(q); } int v5(Hv q) { Sc* const s = m_s; const int i = s->m_16.n; s->m_16.pb(q); return i; } int v6(Hv q) { Ar<Hv>& a = m_s->m_16; const int i = a.n; a.pb(q); return i; } int v7(Hv q) { m_s->m_16.pb(q); return m_s->m_16.n - 1; } int v8(Hv q) { const int i = gv(m_s); m_s->m_16.pb(q); return i; } static int gv(const Sc* s) { return s->m_16.n; } };
-int CK::f(u8 id, float w) { o(21); o(id); Hv r; r.set(w, 0.0f, 0.0f, 0.0f); const int ix = gn(); pv(r); st(64, 1, 2); return ix; }
+struct Hv { V4 q; Hv() {} Hv(const Hv& o) : q(o.q) {} Hv(V4 v) : q(v) {} void operator=(const Hv& o) { q = o.q; } float& operator()(int i) { return ((float*)&q)[i]; } void set(float a, float b, float c, float d) { union { V4 v; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.v; } };
+struct Sc { int a0, m_4, m_8, m_12; Ar<Hv> m_16; Ar<int> m_28; int av(Hv q) { const int i = m_16.n; m_16.pb(q); return i; } void oi(int k) { m_28.pb(k); } };
+struct CK { u32 a; Sc* m_s; int f(u8 id, float w); int o(int k) { const int i = m_s->m_28.n; vw_(this)->m_s->m_28.pb(k); return i; } int v(Hv q) { const int i = m_s->m_16.n; m_s->m_16.pb(q); return i; } void st(int a, int b, int c) { Sc* const s = m_s; s->m_4 += a; s->m_8 += b; s->m_12 += c; } };
+int CK::f(u8 id, float w) { o(21); o(id); union { V4 v; float r[4]; } t; t.r[0] = w; t.r[3] = 0.0f; t.r[2] = 0.0f; t.r[1] = 0.0f; t.r[1] = 0.0f; t.r[2] = 0.0f; const int ix = m_s->m_16.n; t.r[3] = 0.0f; m_s->m_16.pb(Hv(t.v)); st(64, 1, 2); return ix; }
 // as ._ZN2CK1fEhf 00e7281c

@@ -1,0 +1,6 @@
+#include "wkc2.h"
+struct Gg { int m_0; void* m_4; void* m_8; int m_12, m_16; int* m_20; int m_24; int m_28; int m_32; int z[11]; int m_80; int y[11]; int m_128; int x[13]; int* m_184; int m_188; int w[5]; }; Gg g_01534ab0_ = {0}; extern "C" { void* fn_00bc80a0(void*, int, u32); int fn_00aa5bb0(void*, const char*, int*, int); int* fn_00aa6780(int, int); void fn_00a7c82c(); }
+static int __attribute__((noinline)) stub_00a7fc2c(const char*, void (*)(), int, int) { int r; __asm__ volatile ("" : "=r"(r) : : "memory"); return r; }
+static void __attribute__((noinline)) stub_00a7d0ec() { __asm__ volatile ("" : : : "memory"); }
+int f(void* k) { if (g_01534ab0_.m_0) return 0; int v; fn_00bc80a0(&g_01534ab0_, 0, sizeof(g_01534ab0_)); fn_00aa5bb0(k, "sgx-bus-nmod", &g_01534ab0_.m_24, 32); fn_00aa5bb0(k, "sgx-bus-show-copy", &g_01534ab0_.m_188, 0); fn_00aa5bb0(k, "sgx-bus-temp-size", &v, 16384); g_01534ab0_.m_80 = -1; g_01534ab0_.m_128 = -1; g_01534ab0_.m_4 = &g_01534ab0_.m_4; g_01534ab0_.m_8 = &g_01534ab0_.m_4; g_01534ab0_.m_16 = 0; g_01534ab0_.m_0 = 1; g_01534ab0_.m_32 = -1; if ((g_01534ab0_.m_184 = fn_00aa6780(v, 0)) && (g_01534ab0_.m_20 = fn_00aa6780(g_01534ab0_.m_24 * 4, 1))) { g_01534ab0_.m_28 = stub_00a7fc2c("user", fn_00a7c82c, 0, 0); return 1; } stub_00a7d0ec(); return 0; g_01534ab0_.m_12 = -1; }
+// as ._Z1fPv 00a7fe54
