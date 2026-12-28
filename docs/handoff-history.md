@@ -459,6 +459,22 @@ Add a finished session's notes at the top of "Sessions".
     (e) A maximum with a constant is `t = t > 422 ? t : 422;`, not `if`.
     (f) `if (x == 0) { long } else { short }` puts the long arm first where
     `!= 0` first does not.
+    (g) *16-byte classes are arrays.* `struct R16 { u64 a[2]; R16(const R16&
+    o) { a[0] = o.a[0]; a[1] = o.a[1]; } operator= likewise }` (aligned 16)
+    gives the order `ld, std, ld, std`; two named members let GCC pair the
+    loads (007cc38c, 0075a418, 006a8eac). About 120 open functions below
+    0xa1ff20 copy 16 bytes this way.
+    (h) A byte loop `bdnz; lbzx; stbx` before a call is GCC pushing a large
+    struct passed by value: write the call normally. The copied size is one
+    or two bytes short of the pushed size when the class isn't a POD and ends
+    in a char or short (008f8ad0: 1563 of 1564 bytes; 006be530, the dialog
+    opener itself).
+    (i) `(s->f & 1) == 0 && (s->f & 2) == 0` keeps separate tests only behind
+    an inline `bool is(u32 n) const` (007171a8). A one-bit u64 field tested
+    with `rldicl; cmpwi` is `bool b : 1` or `(v >> n) & 1`, one tested with
+    `rlwinm; cmpdi` is `u64 b : 1`.
+    (j) Vector fields read as floats after `addi rN,rN,off; lvx v0,0,rN`:
+    `vec_ld(0, (const float*)&s->v)` and then vec_extract (006a5db0).
     `hc.py ADDR START END ROUNDS` climbs over statement orders between two
     markers, `xs.py` ranks variants by differing lines (finer than the score).
   - Menu-screen functions of 1-3 KB (28 Dec, twelfth part, night): written

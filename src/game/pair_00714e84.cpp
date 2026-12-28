@@ -1,0 +1,7 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; }; struct D1 : D { }; struct X { u32 z; void* v; }; struct M; struct S { char f0[59520]; M* m; char f1[80]; int st; u32 id; u32 k612; char f2[6]; s16 h622, h624; char f3[10]; int k636; bool b640; char f4[15]; int k656; char f5[32]; u32 f; }; extern "C" { void fn_006bbedc(M*, int); void fn_006bc190(M*); void fn_0004dfc8(D*, u32, u32, int, int); void fn_006aee2c(M*, D*, u32, u32, int*, s16*, s16*, float); void fn_006ac2fc(M*, s16*, s16*); void fn_0004e4d4(D*, u32, u32, s16, s16); void fn_000506a0(D*, u32, u32, s16, s16, float, int); void fn_006ad640(M*, D*, u32, int); void fn_006bbf74(M*); u8 fn_0004ff0c(D*, u32, u32); void fn_006aed80(M*, D*, u32, u32, int); u8 fn_006aeafc(M*, D*, u32, u32); }
+extern "C" static void __attribute__((noinline)) stub_007148e0(S* p0, D* p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+extern "C" int fn_00714e84(S* s, void*, D1* d) { u32 w = d->w; if (s->st == 1) { fn_006ad640(s->m, d, w, 388); fn_006ad640(s->m, d, w, 440); fn_006ad640(s->m, d, w, 1049); if (s->k656 == 21) fn_006bbf74(s->m); s->st = 2; return 2; }
+if (s->st == 2) { if (!fn_0004ff0c(d, w, 388)) { for (int i = 0; i < 4; i++) fn_006aed80(s->m, d, w, s->k612 + i, 0); s->st = 3; } return 2; }
+if (s->st == 3) { if (!fn_006aeafc(s->m, d, w, s->k612)) s->st = 4; return 2; }
+if (s->st == 4) { s->st = 1; if (s->k656 == 21) return 3; stub_007148e0(s, d, 0); s->b640 = 1; return 1; } return 2; }

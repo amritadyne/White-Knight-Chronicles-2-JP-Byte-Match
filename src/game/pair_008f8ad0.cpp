@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct P1; struct P2 { char p[1696]; int k; }; struct B { int a; char n[1559]; B(); }; struct S { char f0[328]; P1* p328; P2* p332; char f1[8]; char n344[64]; char f2[8192]; int k8600, k8604; char f3[12]; int k8620, k8624; char f4[1592]; bool b10220;  int xs(int v) { int o = k8620; k8620 = v; k8624 = o; return o; } }; extern "C" { void fn_0090c644(P2*, B); void* fn_00bc8a10(char*, int); }
+extern "C" static u8 __attribute__((noinline)) stub_008f8964(S* p0, void* p1, void* p2, int p3) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+extern "C" u8 fn_008f8ad0(S* s, int k, void* v, B h) { s->p332->k = k; fn_0090c644(s->p332, h); s->k8624 = s->k8620; s->k8620 = 15; void* n = fn_00bc8a10(s->n344, s->k8604); return stub_008f8964(s, n, v, 0); }
