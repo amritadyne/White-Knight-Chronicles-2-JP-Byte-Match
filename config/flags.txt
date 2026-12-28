@@ -4280,3 +4280,9 @@ src/game/pair_0083e5e8.cpp -O2 -fno-tree-dce
 src/game/pair_008b840c.cpp -O2 -fno-tree-ter
 src/game/pair_00984310.cpp -O2 -fno-tree-ter
 src/game/pair_00a1383c.cpp -O2 -fno-tree-ter
+src/game/pair_002f63f0.cpp -O2 -fno-tree-dce
+src/game/pair_0035b680.cpp -O2 -fno-strict-aliasing
+src/game/pair_003ce56c.cpp -O2 -fno-tree-pre
+src/game/pair_003e2d00.cpp -O2 -fno-tree-sink
+src/game/pair_0043d0e8.cpp -O2 -fno-strict-aliasing
+src/game/pair_009836bc.cpp -O2 -fno-tree-dce

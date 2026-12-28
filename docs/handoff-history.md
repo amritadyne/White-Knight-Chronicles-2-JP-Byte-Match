@@ -139,6 +139,10 @@ Add a finished session's notes at the top of "Sessions".
     - `(a == 0) | (b == 0)` gives `srawi; xor; subf; addi -1; or; cmpwi` (00435d84); `1 - x` shapes `4 - !on()` (008b840c);
     - `-fno-tree-ch`: a loop entered by a jump to its test (0046bc3c, close); a `do`-less binary search is `lo + (hi - lo + 1) / 2`;
     - a script command reads its arguments with `f(s++)` (0033dcb8, 001e5848); a pointer result returned after `beq-` is a pointer type (003fd1f0).
+    - `static` tables whose loop reloads the table's address (`lwz r9,TOC` twice): index form `tb[i].k`, not a stepping pointer (00127914, close);
+    - two flags in neighbouring bytes tested one after the other: an inline `bool busy() { if (a) return true; if (b) return true; return false; }`;
+      `||` on the fields merges them into one masked word (0048a8f4);
+    - an enum parameter of values 0 to 3 gives `clrldi r4,r4,62`; a hidden result pointer is extended on entry (0010b844).
   - **Static initializers by hand** (0052fa4c, 002b7d50, 0082c69c, 0004675c, 000d2480; `tools/staticinit.py FILE` installs an exact one):
     the file's globals in source order; the constants' first use gives that order; a class with a virtual destructor, a holder
     `P { p; ~P() { if (p) { f(p); p = 0; } } }`, a colour class `C { u32 v; C(u32) }`. Open below 0xa1ff20: 00814af4 86%, 0081d714 97%, 003f2cec 63%,
