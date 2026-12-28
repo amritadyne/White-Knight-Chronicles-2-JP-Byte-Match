@@ -151,6 +151,11 @@ Add a finished session's notes at the top of "Sessions".
     - `srawi rN,rN,31; and` in a loop = `if (a == b) ok = 0;`, not `ok &= a != b` (00336b80);
     - an object passed by address and also kept in a register: the copy is an inline function's parameter (`u16 id(E* e) { return f(&e); }`, 005885cc);
     - a member read again after `++` with the value unused = a `volatile` counter (000ee2cc); the same field tested six times from memory = `volatile` too (00151cc8).
+    - zero stores of bytes from their own register (`li r11,0; stb`) beside other zeros in `r28`, or a byte 0 that is not shared with a known-zero register:
+      try `bool` members (seen in 0092c6a0, 000fbafc, 008ec384; all still open);
+    - `mr r29,r3; mr r31,r4` around a call with no argument set up = the callee takes no arguments (00996604);
+    - a script value clamped to 0..60000: `cv(float f) { if (f > 600.0f) return 60000; if (f < 0.0f) return 0; return (u16)(f * 100.0f); }` (0042dd1c);
+    - vectors taken apart with `stvewx`/`lfsx`: `vec_extract` from `wkc2_ppu.h` (00064188).
   - **Static initializers by hand** (0052fa4c, 002b7d50, 0082c69c, 0004675c, 000d2480; `tools/staticinit.py FILE` installs an exact one):
     the file's globals in source order; the constants' first use gives that order; a class with a virtual destructor, a holder
     `P { p; ~P() { if (p) { f(p); p = 0; } } }`, a colour class `C { u32 v; C(u32) }`. Open below 0xa1ff20: 00814af4 86%, 0081d714 97%, 003f2cec 63%,

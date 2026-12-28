@@ -4290,3 +4290,4 @@ src/game/pair_00151cc8.cpp -O2 -fno-strict-aliasing
 src/game/pair_00296404.cpp -O2 -fno-tree-pre
 src/game/pair_0033e654.cpp -O2 -fno-tree-dominator-opts
 src/game/pair_0035c998.cpp -O2 -fno-strict-aliasing
+src/game/pair_004cf684.cpp -O2 -fno-strict-aliasing
