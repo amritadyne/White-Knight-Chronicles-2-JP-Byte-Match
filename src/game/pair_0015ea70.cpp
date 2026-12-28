@@ -1,0 +1,11 @@
+#include "wkc2.h"
+extern "C" { void fn_00032e9c(void*); void fn_00032f00(void*); }
+template<class T> struct Pc { T* o; };
+template<class T> struct Rc { Pc<T>* p; Rc() : p(0) {} Rc(const Rc& r) : p(r.p) { if (p) fn_00032e9c(p->o); } ~Rc() { if (p) { fn_00032f00(p->o); p = 0; } } Rc& operator=(const Rc& r) { if (this != &r) { if (p) { fn_00032f00(p->o); p = 0; } p = r.p; if (p) fn_00032e9c(p->o); } return *this; } T* operator->() const { return p->o; } T* get() const { return p->o; } bool ok() const throw() __asm__("fn_00be83ec") __attribute__((pure)); bool ok2() const throw() __asm__("fn_00be8a08"); bool ok3() const throw() __asm__("fn_00be89ec"); bool nul2() const throw() __asm__("fn_00be89cc"); bool nul3() const throw() __asm__("fn_00be89ac"); bool nul4() const throw() __asm__("fn_00be8448"); bool ok4() const throw() __asm__("fn_00be83c4"); bool nul5() const throw() __asm__("fn_00be8428"); bool ok5() const throw() __asm__("fn_00beba10"); bool nul() const throw() __asm__("fn_00be8408"); };
+template<class T> struct Lk { Pc<T>* p; Lk(const Rc<T>& r) : p(0) { if (r.p) { p = r.p; fn_00032e9c(p->o); } } ~Lk() { if (p) { fn_00032f00(p->o); p = 0; } } T* operator->() const { return p->o; } T* get() const { return p->o; } };
+template<class T> struct Rp { u32 a; int* b; T* get() const { return (T*)(*b + a); } };
+template<class T> struct Op { u32 z; Rp<T> r; T* get() const { return z ? r.get() : 0; } };
+template<class T> struct Oq { Op<T>* o; T* get() const { return o ? o->r.get() : 0; } };
+struct Ob { char p[157]; u8 b157; u8 b158; u8 b159; }; typedef Rc<Ob> R;
+struct E { u32 k; char p[40]; }; struct Oc { char p[56]; u16 o56; char q[60]; u16 o118; char r[24]; u8 b144; char t[10]; u8 b155; Rc<Oc>* up() { char* b = (char*)this; return o56 ? (Rc<Oc>*)(b + o56) : 0; } E* e() { char* b = (char*)this; return o118 ? (E*)(b + o118) : 0; } }; struct S;
+extern "C" { extern Rc<Oc> fn_00159954(S*) __asm__("stub_00159954"); Rc<Oc> fn_00159954(S*) { throw 1; } int fn_0015ea70(S* s, u32 k, u32* o) { *o = 0; Rc<Oc> h = fn_00159954(s); for (; h.ok(); h = *h->up()) { u32 n = h->b155; if (n) { *o = n; E* e = h->e(); for (u32 i = 0; i < n; i++, e++) if (e->k == k) return (u8)i; return (u8)n; } if (!h->b144) break; } return (u8)*o; } }
