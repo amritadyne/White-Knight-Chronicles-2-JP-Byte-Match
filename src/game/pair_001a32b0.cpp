@@ -1,0 +1,7 @@
+#include "wkc2.h"
+#include "wkc2_vmath.h"
+#include "wkc2_ppu.h"
+static inline vf4 dt(vf4 a, vf4 b) { vf4 r = vec_madd(a, b, VF4(0.0f)); r = vec_madd(vec_sld(a, a, 4), vec_sld(b, b, 4), r); return vec_madd(vec_sld(a, a, 8), vec_sld(b, b, 8), r); } static inline float x0(vf4 v) { return vec_extract(vec_splat(v, 0), 0); } static inline vf4 nrm(vf4 a) { return vec_madd(a, rsqrtf4(vec_splat(dt(a, a), 0)), VF4(0.0f)); } static inline vf4 len(vf4 a) { return sqrtf4(dt(a, a)); } static inline vf4 xyz0(vf4 v) { v = vec_sld(v, v, 4); v = vec_sld(v, VF4(0.0f), 4); return vec_sld(v, v, 8); } union U4 { vf4 v; float f[4]; struct { float x, y, z, w; }; }; struct RV { vf4 v; }; 
+static inline vf4 vset(vf4 v, float f, int n) { return (vf4)__builtin_vec_set_v4sf(v, f, n); }
+#define VS(v, f, n) ((vf4)__builtin_vec_set_v4sf(v, f, n))
+extern "C" static inline float LQ(vf4 a) { return x0(len(a)); } extern "C" { extern const vector unsigned int g_011c86d0; float fn_001a32b0(const vf4* pa, const vf4* pb, vf4* o) { vf4 a = *pa, b = *pb; vf4 d = vec_sub(b, a); float l = LQ(d); if (l < 9.99999994e-09f) { *o = a; return LQ(*pa); } float t = x0(vec_xor(vec_splat(dt(a, d), 0), VF4(-0.0f))) / l; if (t < 0.0f || t > 1.0f) { float la = LQ(a), lb = LQ(b); if (la < lb) { *o = a; return la; } *o = b; return lb; } vf4 p = vec_add(a, vec_madd(d, ((vf4){t, t, t, t}), VF4(0.0f))); *o = p; return LQ(p); } }

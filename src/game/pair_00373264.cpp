@@ -1,0 +1,8 @@
+#include "wkc2.h"
+#include "wkc2_vmath.h"
+#include "wkc2_ppu.h"
+static inline vf4 dt(vf4 a, vf4 b) { vf4 r = vec_madd(a, b, VF4(0.0f)); r = vec_madd(vec_sld(a, a, 4), vec_sld(b, b, 4), r); return vec_madd(vec_sld(a, a, 8), vec_sld(b, b, 8), r); } static inline float x0(vf4 v) { return vec_extract(vec_splat(v, 0), 0); } static inline vf4 nrm(vf4 a) { return vec_madd(a, rsqrtf4(vec_splat(dt(a, a), 0)), VF4(0.0f)); } static inline vf4 len(vf4 a) { return sqrtf4(dt(a, a)); } static inline vf4 xyz0(vf4 v) { v = vec_sld(v, v, 4); v = vec_sld(v, VF4(0.0f), 4); return vec_sld(v, v, 8); } union U4 { vf4 v; float f[4]; struct { float x, y, z, w; }; }; struct RV { vf4 v; }; 
+struct C2 { u32 a, b; }; struct G { char p[20]; void* m; }; struct V3 { vf4 v; V3(float x, float y, float z) { float* w = (float*)&v; w[0] = x; w[1] = y; w[2] = z; } };
+extern "C" { extern G* g_014fae3c; extern const vf4 g_011d57d0; float fn_00039ec4(u32); int fn_00039e24(u32); void fn_00bc6a60(void*, u8, vf4, float); void fn_00bc6a70(void*, u8, vf4);
+static inline vf4 sw(vf4 v, float f) { return (vf4)__builtin_vec_set_v4sf(v, f, 3); }
+extern "C" void fn_00373264(void*, int n, u32* a) { void* m = g_014fae3c->m; int k = fn_00039e24(a[0]); float x = fn_00039ec4(a[1]); float y = fn_00039ec4(a[2]); float z = fn_00039ec4(a[3]); float w = 1.0f, d = 0.0f; if (n > 4) w = fn_00039ec4(a[4]); if (n > 5) d = fn_00039ec4(a[5]); V3 u(x, y, z); vf4 r = sw(vec_madd(u.v, rsqrtf4(vec_splat(dt(u.v, u.v), 0)), VF4(0.0f)), w); if (d > 0.0f) fn_00bc6a60(m, k, r, d); else fn_00bc6a70(m, k, r); } }
