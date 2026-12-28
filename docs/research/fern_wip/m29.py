@@ -1,50 +1,35 @@
-from hj import *
-from hk1 import HKV,O1
-import threading
-T=float(sys.argv[1]); W=sys.argv[2:]
-VF=lambda p,n: ' '.join('virtual void %s%d();'%(p,i) for i in range(n))
-HV='''struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-'''
-B22='''struct B22 : hkBaseObject { u16 m_mem, m_ref; B22() { m_ref = 1; } virtual ~B22() {} void* operator new(__SIZE_TYPE__ n) { B22* b = static_cast<B22*>(TM->allocateChunk(n, 22)); b->m_mem = (u16)n; return b; } void operator delete(void* p) { TM->deallocateChunk(p, static_cast<B22*>(p)->m_mem, 22); } };
-'''
-D=[]
-def F(a_,sym,body,more=(),**o): D.append((a_,sym,body,list(more),o))
-
-
-
-SPL='static inline V4 spl(float f) { union { V4 q; float r[4]; } u; u.r[0] = f; return vec_splat(u.q, 0); }\n'
-IQ='static inline V4 isq(V4 l) { const V4 z = {0,0,0,0}; V4 r = vec_rsqrte(l); vector bool int m = vec_cmpeq(z, l); V4 rr = vec_madd(r, r, z); V4 h = vec_madd(r, g_0120e230, z); V4 e = vec_madd(vec_nmsub(l, rr, (V4){1.0f,1.0f,1.0f,1.0f}), h, r); return vec_sel(e, z, m); }'
-import random
-FN='struct CF_ { void* m_112; void* m_4; void* m_8; void* m_12; void* m_16; void* m_20; void* m_24; void* m_28; void* m_32; void* m_36; void* m_40; void* m_44; hkBool m_48, m_49, m_50; @{ex} CF_() {} }; struct Ds { void rg(const CF_& f, int a, int b) __asm__("fn_00d7ad00"); };\n'
-def ords(fl,nul,seed,n=260):
-    R=random.Random(seed); out=[]
-    base=dict(fl); 
-    for z in nul: base[z]=None
-    off=lambda m:int(m[2:]) if m!='m_112' else 0
-    for t in range(n):
-        ks=list(base); ks.sort(key=off)
-        mode=t%4
-        if mode==0:
-            for q in range(R.randint(1,4)):
-                i=R.randrange(len(ks)); k=ks.pop(i); ks.insert(R.randrange(len(ks)+1),k)
-        elif mode==1:
-            i=R.randrange(len(ks)); j=R.randint(i,len(ks)); w=R.randint(0,len(ks)); seg=ks[i:j]; ks=ks[:i]+ks[j:]; ks[w:w]=seg
-        else: R.shuffle(ks)
-        b=['s.m_48 = true;','s.m_49 = false;','s.m_50 = false;']
-        if R.random()<.4: R.shuffle(b)
-        s=[ 's.%s = %s;'%(k,'(void*)fn_%s'%base[k] if base[k] else '0') for k in ks]
-        if R.random()<.3: s=b+s
-        else: s=s+b
-        out.append(' '.join(s))
-    return out
-for a,f,k in (('00e741a4',('00e7a0f0','00e7a0c4','00e740a8','00e74008','00e73fdc','00e73fb0','00e74868'),8),('00e7a458',('00e7a0f0','00e7a0c4','00e7a144','00e7a024','00e79ff8','00e79fcc','00e7a1f8'),9)):
-    fl=dict(zip(('m_112','m_4','m_24','m_28','m_32','m_36','m_44'),f))
-    F(a,'._Z1fR2Ds',''.join('extern "C" void fn_%s();'%x for x in f)+FN+'void f(Ds& d) { CF_ s; @{po} d.rg(s, -1, %d); }'%k,ex=['u32 y[3];'],po=ords(fl,['m_8','m_12','m_16','m_20','m_40'],5))
-f=('00e87250','00e87b68','00e87138','00e871c0','00e87050','00e870c8','00e87340','00e875c8')
-F('00e8750c','._Z1fR2Dsii',''.join('extern "C" void fn_%s();'%x for x in f)+FN+'void f(Ds& d, int a, int b) { CF_ s; @{po} d.rg(s, a, b); }',ex=['u32 y[3];'],po=ords(dict(zip(('m_112','m_4','m_8','m_12','m_16','m_20','m_40','m_44'),f)),['m_24','m_28','m_32','m_36'],6))
-if __name__=='__main__':
-    for a,sym,body,more,o in D:
-        if W and a not in W: continue
-        if os.path.exists(S+'/hkok/%s.cpp'%a): continue
-        try: go(a,sym,body,dict(O1,**o),T,more,hk=HKV)
-        except Exception as e: print(a,'ERR',repr(e)[:200])
+import re,os
+S=os.environ['S']
+from k3 import *
+exec(open(S+'/m25.py').read().split("CP=[")[0].split("print('-----')")[1])
+print('-----')
+a='00c36454'
+fs=[];D=[]
+DR={'d0':'*%s.p','d1':'dv(%s)','d2':'dr(%s)','d3':'*gp(%s)','d4':'*gr(%s)'}
+NE={'n0':'%s.p != b.p','n1':'nv(%s, b)','n2':'nr(%s, b)','n3':'!ev(%s, b)','n4':'!er(%s, b)','n5':'gp(%s) != gp(b)','n6':'!ev(b, %s)'}
+IN={'i0':'++%s.p','i1':'ir(%s)','i2':'ia(%s, 1)','i3':'%s = ip(%s, 1)','i4':'io(%s)','i5':'%s.p += 1','i6':'%s.p = gp(%s) + 1','i7':'%s.p = %s.p + 1','i8':'%s = It(%s.p + 1)'}
+HP="""    static const T& dv(It x) { return *x.p; }
+    static const T& dr(const It& x) { return *x.p; }
+    static T* gp(It x) { return x.p; }
+    static T* gr(const It& x) { return x.p; }
+    static bool nv(It x, It y) { return x.p != y.p; }
+    static bool nr(const It& x, const It& y) { return x.p != y.p; }
+    static bool ev(It x, It y) { return x.p == y.p; }
+    static bool er(const It& x, const It& y) { return x.p == y.p; }
+    static It& ir(It& x) { ++x.p; return x; }
+    static It& ia(It& x, int n) { x.p += n; return x; }
+    static It ip(It x, int n) { x.p += n; return x; }
+    static It io(It& x) { It t = x; ++x.p; return t; }
+"""
+INC={'j0':'V.p = gp(V) + 1','j1':'V.p = gr(V) + 1','j2':'T* t = V.p; V.p = t + 1','j3':'V = ip(V, 1)','j4':'V.p = gp(V); ++V.p','j5':'V.u = V.u + sizeof(T)','j6':'V = It(gp(V) + 1)','j7':'V.p = nx(V.p)','j8':'V.p = nx(gp(V))','j9':'V.u += sizeof(T)','k0':'V.p = &V.p[1]','k1':'V.p = gp(V) - -1','k2':'It t = V; V.p = t.p + 1','k3':'It t = V; ++t.p; V = t','k4':'It t(V.p + 1); V = t','k5':'V.p = nx2(V)'}
+HP+="    static T* nx(T* q) { return q + 1; }\n    static T* nx2(It q) { return q.p + 1; }\n"
+LP=['for (; N; ) { T* t0 = V.p; construct(d, R); V.p = t0 + 1; ++d; }','for (; N; ++d) { It t0 = V; construct(d, R); V.p = t0.p + 1; }','for (; N; ++d) { T* t0 = V.p; T* t1 = V.p; construct(d, *t1); V.p = t0 + 1; }','for (; N; ++d) { It t0 = V; construct(d, *t0.p); ++t0.p; V = t0; }','for (; N; ++d) { It t0 = V; ++t0.p; construct(d, R); V = t0; }','for (; N; ++d) { T* t0 = V.p + 1; construct(d, R); V.p = t0; }','for (; N; ++d) { const T& q0 = *V.p; construct(d, q0); V.p++; }','for (; N; ++d) { const T& q0 = R; T* t0 = V.p; construct(d, q0); V.p = t0 + 1; }']
+INC={'j':''}
+for (ik,ii),(nk,nn),(dk,dd),l,c,ps in itertools.product(INC.items(),list(NE.items()),DR.items(),LP,(0,1),('(It a, It b, T* d)',)):
+    if nk in('n3','n4','n6'): continue
+    v='c' if c else 'a'
+    q=lambda t:t.replace('%s',v)
+    f=HP+'    GV_AI static T* z%s { %s%s return d; }\n'%(ps,'It c = a; ' if c else '',l.replace('N',q(nn)).replace('R',q(dd)).replace('I;',ii+';').replace('V',v))
+    h=H.replace('    static T* base(',f+'    static T* base(',1).replace('fn_00c33108','fn_00c3165c').replace(c0,'l = z(It(r.f), It(r.l), f);')
+    fs.append(h+'struct E { u16 a, b; };\nstruct Y { E* a; E* b; E* c; };\nstruct X { Y y; Vec<E> v; };\nextern "C" void fn_%s(X* p, const X& o) { new (p) X(o); }\n'%a); D.append((ik,nk,dk,l,c))
+print(len(fs));r=go(a,fs,D=26,out=S+'/h_%s.cpp'%a); print(D[r[1]])

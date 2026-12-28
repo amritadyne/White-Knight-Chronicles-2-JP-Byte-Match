@@ -1,24 +1,26 @@
-from hj import *
-from hk1 import HKV,O1
-import threading
-T=float(sys.argv[1]); W=sys.argv[2:]
-VF=lambda p,n: ' '.join('virtual void %s%d();'%(p,i) for i in range(n))
-HV='''struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
-'''
-B22='''struct B22 : hkBaseObject { u16 m_mem, m_ref; B22() { m_ref = 1; } virtual ~B22() {} void* operator new(__SIZE_TYPE__ n) { B22* b = static_cast<B22*>(TM->allocateChunk(n, 22)); b->m_mem = (u16)n; return b; } void operator delete(void* p) { TM->deallocateChunk(p, static_cast<B22*>(p)->m_mem, 22); } };
-'''
-D=[]
-def F(a_,sym,body,more=(),**o): D.append((a_,sym,body,list(more),o))
-
-F('00e3c5f8','._Z1fRK2CiS1_','struct Is { u8 z[32]; u16 m_32; }; struct Bd { u32 z[50]; Is* m_200; }; struct Ci { void* v; Bd* a; Bd* b; };\nstatic inline int ix(const Bd* b) { return b->m_200->m_32; }\nhkBool f(const Ci& x, const Ci& y) { @{b} }',b=['@{t} a = x.a->m_200->m_32; @{t} b = y.a->m_200->m_32; if (a < b) return true; if (a == b) return x.b->m_200->m_32 < y.b->m_200->m_32; return false;','@{t} a = x.a->m_200->m_32; @{t} b = y.a->m_200->m_32; if (a < b) return true; if (a == b) { if (x.b->m_200->m_32 < y.b->m_200->m_32) return true; } return false;','@{t} a = x.a->m_200->m_32; @{t} b = y.a->m_200->m_32; return a < b || (a == b && x.b->m_200->m_32 < y.b->m_200->m_32);'],t=['u16','int','u32'])
-D[-1]=(D[-1][0],D[-1][1],D[-1][2].replace('static inline int ix(const Bd* b) { return b->m_200->m_32; }\n',''),D[-1][3],D[-1][4])
-
-F('00c95134','._ZNK2CM1sEv','struct CC { int gs() const __asm__("fn_00c92bb8"); }; struct Tt { u16 z[4]; @{st} sz; u16 y; }; extern const struct TT { Tt t[40]; } g_01557528; struct EB8 { u8 v; operator int() const { return v; } }; struct CM { const char* n; const CC* m_4; u32 z; u8 m_12; EB8 m_13; int s() const; };\nint CM::s() const { @{b} }',st=['short','u16'],b=['if (m_13 == 24 || m_13 == 31) { return -1; } else if (m_13 == 25) { return m_4->gs(); } else { return (short)g_01557528.t[m_13].sz; }'])
-for r in ('hkV& b','hkV* b'):
-    F('00d8d348','._ZNK2CT1gEPvR3hkV' if '&' in r else '._ZNK2CT1gEPvP3hkV',HV+'struct O { '+VF('o',15)+' virtual void x(void* a, hkV@{rt} b); }; struct CT : hkReferencedObject { u32 z[4]; O* m_24; u32 y; hkV m_32; void g(void* a, '+r+') const; };\nvoid CT::g(void* a, '+r+') const { m_24->x(a, @{ps}); @{x} }',rt=['&','*'],ps=['b','*b','&b'],x=['b[0].q = vec_add(b[0].q, m_32.q);','hkV& c = *b; c.q = vec_add(c.q, m_32.q);'] if '*' in r else ['b.q = vec_add(b.q, m_32.q);','hkV& c = b; c.q = vec_add(c.q, m_32.q);'])
-if __name__=='__main__':
-    for a,sym,body,more,o in D:
-        if W and a not in W: continue
-        if os.path.exists(S+'/hkok/%s.cpp'%a): continue
-        try: go(a,sym,body,dict(O1,**o),T,more,hk=HKV)
-        except Exception as e: print(a,'ERR',repr(e)[:200])
+from k3 import *
+print('-----')
+S=os.environ['S'] if 'os' in globals() else __import__('os').environ['S']
+CM='// Array of counted references (pointer to an object with a count at 4).\n'
+def Q(a,fs,**k):
+    r=G(a,fs,**k)
+    if r[0]==0: open(S+'/q3/sg_%s.cpp'%a,'w').write(CM+r[3])
+VI='inline int vinc(%s p) { return ++*p; }\ninline int vdec(%s p) { return --*p; }\n'
+R=[]
+for vt in ('volatile int*','volatile u32*','volatile long*'):
+  t=vt.split()[1][:-1]
+  if t=='long': continue
+  R.append(VI%(vt,vt)+'struct Obj { virtual void first(); virtual void destroy(); %s n; void inc() { vinc(&n); } void dec() { if (vdec(&n) == 0) destroy(); } };\n'%t)
+  R.append(VI%(vt,vt)+'struct Obj { virtual void first(); virtual void destroy(); volatile %s n; int inc() { return vinc(&n); } int dec() { int r = vdec(&n); if (r == 0) destroy(); return r; } };\n'%t)
+  R.append('struct Ct { volatile int n; int operator++() { return ++n; } int operator--() { return --n; } };\nstruct Obj { virtual void first(); virtual void destroy(); Ct n; void inc() { ++n; } void dec() { if (--n == 0) destroy(); } };\n')
+RF=['struct Ref { Obj* p; Ref(const Ref& o) : p(o.p) { if (p) p->inc(); } ~Ref() { if (p) p->dec(); p = 0; } void clear() { if (p) p->dec(); p = 0; } };\n','struct Ref { Obj* p; Ref(const Ref& o) { p = o.p; if (p) p->inc(); } ~Ref() { clear(); } void clear() { if (p) { p->dec(); } p = 0; } };\n','struct Ref { Obj* p; Ref(const Ref& o) { Obj* q = o.p; p = q; if (q) q->inc(); } ~Ref() { clear(); } void clear() { if (p) { p->dec(); p = 0; } } };\n']
+PRE='inline void* operator new(__SIZE_TYPE__, void* p) throw() { return p; }\n'
+B=['if (cap > n) { new (&at(n)) Ref(r); n++; return; } grow(n + 4); if (cap > n) { new (&at(n)) Ref(r); n++; }','if (n < cap) { new (d + n) Ref(r); n++; } else { fn_00c187a4(this, n + 4); if (n < cap) { new (d + n) Ref(r); n++; } }','if (n < cap) { new (d + n) Ref(r); n++; return; } fn_00c187a4(this, n + 4); if (n < cap) { new (d + n) Ref(r); n++; }','if (n >= cap) { fn_00c187a4(this, n + 4); if (n >= cap) return; } new (d + n) Ref(r); n++;','if (cap <= n) { grow(n + 4); add(r); } else { new (d + n) Ref(r); n++; }']
+fs=[]
+for a,b,c,q in itertools.product(R,RF,B,('const Ref&','Ref&')):
+    fs.append(PRE+a+b+'struct Arr;\nextern "C" void fn_00c187a4(Arr*, u32);\nstruct Arr { u32 cap, n; Ref* d; Ref& at(u32 i) { return d[i]; } void grow(u32 k) { fn_00c187a4(this, k); } void add(%s r) { if (n < cap) { new (d + n) Ref(r); n++; } } void push(%s r) { %s } };\nextern "C" void @(Arr* t, %s r) { t->push(r); }\n'%(q,q,c,q))
+Q('00c18864',fs,D=30)
+fs=[]
+for a,b,l,z,k in itertools.product(R,RF,('for (u32 i = 0; i < n; i++) d[i].clear();','for (u32 i = 0; i < n; i++) { Ref& x = d[i]; x.clear(); }','for (u32 i = 0; i < n; ++i) d[i].~Ref();'),('if (!k) { FR; cap = 0; d = 0; } n = 0;','if (!k) { FR; d = 0; cap = 0; } n = 0;','if (k) n = 0; else { FR; cap = 0; d = 0; n = 0; }'),('u8 k','u32 k','bool k')):
+    fs.append(PRE+a+b+'struct Arr;\nextern "C" void fn_000f3500(int, void*, u32);\nstruct Arr { u32 cap, n; Ref* d; void clear(%s) { if (d) { %s %s } } };\nextern "C" void @(Arr* t, u8 k) { t->clear(k); }\n'%(k,l,z.replace('FR','fn_000f3500(1, d, cap * 4)')))
+Q('00c18b50',fs,D=60)

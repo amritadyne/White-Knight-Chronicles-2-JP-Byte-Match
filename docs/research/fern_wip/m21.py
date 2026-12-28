@@ -1,29 +1,90 @@
-from hj import *
-from hk1 import HKV,O1
-import threading
-T=float(sys.argv[1]); W=sys.argv[2:]
-VF=lambda p,n: ' '.join('virtual void %s%d();'%(p,i) for i in range(n))
-HV='''struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
+from k3 import *
+import os,random
+S=os.environ['S']
+print('-----')
+CM='// Intrusive list that counts its nodes (and keeps the count\'s next power of two).\n'
+D=dict(
+ C=['for (No* p = first; p; p = p->next) ;','No* p = first; while (p) p = p->next;','No* p = first; if (p) do p = p->next; while (p);','if (first) { No* p = first; while (p->next) p = p->next; }'],
+ S=['cnt = c; cap = 1; u16 k = 1; if (cnt > 1) { while (cnt > k) k <<= 1; cap = k; }','cnt = c; u16 k = 1; while (k < cnt) k <<= 1; cap = k;','cnt = c; cap = 1; while (cap < cnt) cap <<= 1;','cnt = c; cap = 1; while (cnt > cap) cap = cap * 2;','cnt = c; cap = 1; while (cap < c) cap <<= 1;'],
+ N=['u16','int','u32'],
+ L=['n->list = this; n->next = pos; n->prev = pos->prev;','n->list = this; n->prev = pos->prev; n->next = pos;','n->prev = pos->prev; n->next = pos; n->list = this;'],
+ O=['last = n; cnt = 1; cap = 1;','last = n; setn(1);','cap = 1; last = n; cnt = 1;'],
+ I=['setn(cnt + 1);','cnt++; setn(cnt);'],
+ T=['pos->list != this','this != pos->list','pos->list != (Li*)this'],
+ B=['if (n->prev) n->prev->next = n; pos->prev = n;','No* q = n->prev; if (q) q->next = n; pos->prev = n;','if (n->prev) { n->prev->next = n; pos->prev = n; } else pos->prev = n;','n->link();'],
+ R=['if (%s) return false; ','if (!(%s)) { ','bool r = false; if (!(%s)) { '],
+ FT=['bool','int'],
+ G=['if (first == pos) first = n;','if (pos == first) first = n;','if (first == pos) setf(n);'],
+ M=['if (n && t != n->list) { ','if (!n || t == n->list) return false; ','if (!n) return false; if (t == n->list) return false; ','if (!n) return false; if (n->list == t) return false; ','if (!n || n->list == t) return false; ','if (n && n->list != t) { ','if (n) { if (n->list != t) { ','if (n) if (t != n->list) { ','if (n && !n->in(t)) { '],
+ W=['in','me','me2'],
+ E=['t->check(); return true;','for (No* p = t->first; p; ) { p = p->next; } return true;','return t->ck();'],
+ X=list('abcde'),Y=['','hk','h2'],Z=['n->list = this;','n->list = (Li*)(u32)this;','n->setl(this);'],
+ V=['No* p','No* const p'],
+)
+K=list(D)
+def mk(d,which):
+    lp=d['R']
+    ib={'a':'FT ib(No* pos, No* n) { ','b':'FT ib(No* pos, No* n) { Li* me = this; ','c':'FT ib(No* pos, No* n) { Li* const me = this; ','d':'FT ib(No* pos, No* n) { return ib_(this, pos, n); } FT ib_(Li* me, No* pos, No* n) { ','e':'FT ib(No* pos, No* n) { No* me = (No*)this; '}[d['X']]
+    body=d['L']+' '+d['B']+' '+d['G']+' '+('incn(); check(); ')
+    t=d['T']
+    if d['X']!='a':
+        z='(Li*)me' if d['X']=='e' else 'me'
+        t=t.replace('this',z); body=body.replace('n->list = this','n->list = '+z)
+    if d['Y']=='hk': body='n->hook(pos, %s); '%('this' if d['X']=='a' else 'me' if d['X']!='e' else '(Li*)me')+d['G']+' incn(); check(); '
+    if d['Y']=='h2': body='pos->hk2(n); '+d['G']+' incn(); check(); '
+    if lp.startswith('if (%s'): ib+=lp%t+body+'return true; }'
+    elif lp.startswith('if (!('): ib+=lp%t+body+'return true; } return false; }'
+    else: ib+=lp%t+body+'r = true; } return r; }'
+    x='''struct Li;
+struct No { No* prev; No* next; Li* list; bool in(Li* l) { return list == l; } void setl(Li* l) { list = l; } inline void hook(No* pos, Li* l) { list = l; next = pos; prev = pos->prev; if (prev) prev->next = this; pos->prev = this; } inline void hk2(No* n) { n->list = list; n->next = this; n->prev = prev; if (prev) prev->next = n; prev = n; } void link() { if (prev) prev->next = this; next->prev = this; } };
+extern "C" bool fn_00bd28b8(Li*, No*, No*);
+struct Li {
+  void* z; No* first; No* last; u16 cnt, cap;
+  void setf(No* n) { first = n; }
+  void check() { @C } bool ck() { check(); return true; }
+  void setn(@N c) { @S }
+  void incn() { @I }
+  '''+ib+'''
+  void one(No* n) { '''+d['Z']+''' @O }
+  FT add(No* n); FT add2(No* pos, No* n);
+};
 '''
-B22='''struct B22 : hkBaseObject { u16 m_mem, m_ref; B22() { m_ref = 1; } virtual ~B22() {} void* operator new(__SIZE_TYPE__ n) { B22* b = static_cast<B22*>(TM->allocateChunk(n, 22)); b->m_mem = (u16)n; return b; } void operator delete(void* p) { TM->deallocateChunk(p, static_cast<B22*>(p)->m_mem, 22); } };
-'''
-D=[]
-def F(a_,sym,body,more=(),**o): D.append((a_,sym,body,list(more),o))
-
-
-
-SPL='static inline V4 spl(float f) { union { V4 q; float r[4]; } u; u.r[0] = f; return vec_splat(u.q, 0); }\n'
-IQ='static inline V4 isq(V4 l) { const V4 z = {0,0,0,0}; V4 r = vec_rsqrte(l); vector bool int m = vec_cmpeq(z, l); V4 rr = vec_madd(r, r, z); V4 h = vec_madd(r, g_0120e230, z); V4 e = vec_madd(vec_nmsub(l, rr, (V4){1.0f,1.0f,1.0f,1.0f}), h, r); return vec_sel(e, z, m); }'
-def O_(n): return VF('o',n)
-MB_='struct M3 { hkV a, b, c; }; extern "C" void fn_00cc1854(M3& o, const M3& a); struct BM { u32 z[4]; M3 m_16; u32 y[32]; hkV m_192; void g(M3& o) const; }; static inline void sd(M3& o, float x, float y, float w) { @{s} }\nvoid BM::g(M3& o) const { hkV t; %s sd(o, 1.0f / t(0), 1.0f / t(1), 1.0f / t(2)); %s }'
-SD=['hkV& a = o.a; hkV& c = o.c; hkV& b = o.b; a.zero(); b.zero(); c.zero(); a(0) = x; b(1) = y; c(2) = w;','o.a.zero(); o.b.zero(); o.c.zero(); o.a(0) = x; o.b(1) = y; o.c(2) = w;','hkV& c = o.c; hkV& b = o.b; hkV& a = o.a; a.zero(); b.zero(); c.zero(); a(0) = x; b(1) = y; c(2) = w;','const V4 z = {0,0,0,0}; hkV& c = o.c; hkV& b = o.b; hkV& a = o.a; a.q = z; b.q = z; c.q = z; a(0) = x; b(1) = y; c(2) = w;','const V4 z = {0,0,0,0}; hkV* p = &o.a; p[0].q = z; p[1].q = z; p[2].q = z; p[0](0) = x; p[1](1) = y; p[2](2) = w;']
-F('00dfdb6c','._ZNK2BM1gER2M3',HV+'extern const hkV g_015571b0; '+MB_%('t.q = @{ab};','fn_00cc1854(o, m_16);'),s=SD,ab=['vec_max(m_192.q, g_015571b0.q)','vec_max(g_015571b0.q, m_192.q)'])
-F('00dfd564','._ZNK2BM1gER2M3',HV+SPL+'extern const float g_0141e160[]; '+MB_%('@{ab};',''),s=SD,ab=['t.q = vec_max(spl(g_0141e160[6]), m_192.q)','V4 e = spl(g_0141e160[6]); V4 d = m_192.q; t.q = vec_max(e, d)','V4 d = m_192.q; t.q = vec_max(spl(g_0141e160[6]), d)','hkV e; e.q = spl(g_0141e160[6]); t.q = vec_max(e.q, m_192.q)'])
-F('00e53208','._ZNK2SC1iEv','struct At { u32 z[8]; }; struct Dy { u8 z[48]; At a[1]; }; struct Ed { u32 z[3]; hkArray<u8> m_12; u32 y[4]; Dy* m_40; }; struct SC { u32 z[3]; At* m_12; u32 y[3]; void* m_28; Ed* m_32; int i() const; };\nstatic inline int ix(const hkArray<u8>& a, int k) { @{x} }\nint SC::i() const { if (!m_28) return 0xffff; return (u16)ix(m_32->m_12, m_12 - m_32->m_40->a); }',x=['for (int n = a.getSize(); --n >= 0;) if (a[n] == k) return n; return -1;','int n = a.getSize(); while (--n >= 0) { if (a[n] == k) break; } return n;','int i; for (i = a.getSize() - 1; i >= 0; i--) { if (a[i] == k) break; } return i;','const u8* d = a.m_data; int i = a.m_size - 1; for (; i >= 0; i--) { if (k == d[i]) break; } return i;','int n = a.getSize(); const u8* p = a.m_data + n; for (n--; n >= 0; n--) { if (*--p == k) break; } return n;'])
-F('00dbc134','._ZN2CM1iEPv','struct M0 { hkArray<int> a; void dd(u32 a, void* b) __asm__("fn_00eb4f38"); void cc() __asm__("fn_00e7c0b8"); M0() { cc(); } }; struct M1 : M0 { }; struct Mf : M1 { float m_12; Mf() {} }; struct CM { u32 z[2]; u32 m_8; u8 y[36]; Mf m_48; u8 x[56]; hkBool m_120; u8 w; u16 m_122; void i(void* p); };\nvoid CM::i(void* p) { m_48.dd(m_8, p); m_120 = 0; new (&m_48) Mf; m_122 = 25; m_48.m_12 = 0; }')
+    for k in 'CSNI': x=x.replace('@'+k,d[k])
+    m=d['M']; e=d['E']
+    if which==0:
+        x=x.replace('@O',d['O'])
+        b='if (t->first) { t->ib(t->first, n); t->first = n; E } t->one(n); t->first = n; E'
+        if d['V']!='No* p': b='if (t->first) { t->ib(t->first, n); } else { t->one(n); } t->first = n; E'
+        a='No* n'; ca='n'
+    else:
+        x=x.replace('@O','first = n; '+d['O'])
+        b='if (pos) return t->ib(pos, n); if (t->last) { fn_00bd28b8(t, t->last, n); t->last = n; } else { t->one(n); } E'
+        a='No* pos, No* n'; ca='pos, n'
+    f=m+b+(' } }' if m.count('{')==2 else ' }' if m.count('{') else '')+(' return false;' if m.count('{') else '')
+    f=f.replace('E',e)
+    if d['W']=='in': x+='extern "C" FT @(Li* t, %s) { %s }\n'%(a,f)
+    elif d['W']=='me': x+='inline FT ad(Li* t, %s) { %s }\nextern "C" FT @(Li* t, %s) { return ad(t, %s); }\n'%(a,f,a,ca)
+    else: x+='inline FT Li::add%s(%s) { Li* t = this; %s }\nextern "C" FT @(Li* t, %s) { return t->add%s(%s); }\n'%('2' if which else '',a,f,a,'2' if which else '',ca)
+    return x.replace('FT',d['FT'])
+def climb(w,a,secs,seed,th=2,n=16,start=None):
+    import time
+    random.seed(seed); T=bat.target(a); best=None; t0=time.time(); seen=set()
+    cur={k:random.choice(D[k]) for k in K}; cs=999
+    if start: cur.update(start)
+    while time.time()-t0<secs:
+        ps=[]
+        for _ in range(n):
+            d=dict(cur)
+            for k in random.sample(K,random.choice((1,1,2,3))): d[k]=random.choice(D[k])
+            t=tuple(d[k] for k in K)
+            if t in seen: continue
+            seen.add(t); ps.append(d)
+        if not ps: cur={k:random.choice(D[k]) for k in K}; continue
+        r=go(a,[W+mk(d,w).replace('@','fn_'+a) for d in ps],D=0,th=th,out=S+'/tmp_%s.cpp'%a)
+        if r[0]<cs: cs=r[0]; cur=ps[r[1]]; 
+        if best is None or r[0]<best[0]: best=(r[0],r[3]); open(S+'/h_%s.cpp'%a,'w').write(r[3]); print('**',a,r[0],r[2],cur)
+        if best[0]==0: break
+    return best
 if __name__=='__main__':
-    for a,sym,body,more,o in D:
-        if W and a not in W: continue
-        if os.path.exists(S+'/hkok/%s.cpp'%a): continue
-        try: go(a,sym,body,dict(O1,**o),T,more,hk=HKV)
-        except Exception as e: print(a,'ERR',repr(e)[:200])
+    import sys
+    climb(int(sys.argv[1]),sys.argv[2],float(sys.argv[3]),int(sys.argv[4]))
