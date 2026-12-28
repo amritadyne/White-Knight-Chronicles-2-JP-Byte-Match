@@ -4,7 +4,7 @@ import os,sys,re,random,time
 from hv1 import *; import gmk; from pm import PM,PM2; from pmk import *
 if os.environ.get('FL'): gmk.FL[:]=os.environ['FL'].split()
 def solve(a,sym,src,T_=None,**L):
-  T=T_ or float(os.environ.get('SEC','60')); random.seed(int(os.environ.get('SEED','1'))); t0=time.time()
+  T=T_ or float(os.environ.get('SEC','60')); random.seed(int(os.environ.get('SEED','1')+'_%d'%os.getpid())); t0=time.time()
   L=dict(L); body=src+''.join(''.join(v) for v in L.values()); s=PM2+src+'\n// as .%s %s\n'%(sym,a)
   if re.search(r'half_\(|one_\(|isq\(|inv_\(',body): L['KD_']=KD if 'half_(' in body or 'isq(' in body else KD[:4]
   if 'isq(' in body: L['IQ_']=IQ
@@ -25,14 +25,14 @@ def solve(a,sym,src,T_=None,**L):
   for k in ks: tot*=len(L[k])
   import itertools; n=int(os.environ.get('N','150'))
   X=list(itertools.product(*[range(len(L[k])) for k in ks])) if tot<=n else [tuple(random.randrange(len(L[k])) for k in ks) for _ in range(n)]
-  so=sys.stdout; sys.stdout=open(os.devnull,'w'); R=ev([(mk(x),x) for x in X],out='hp/so_%s_t%s'%(a,os.environ.get('SEED','1')),top=0); b=min(range(len(X)),key=lambda i:sc(R[i])); cur,cs=X[b],R[b]
+  so=sys.stdout; sys.stdout=open(os.devnull,'w'); R=ev([(mk(x),x) for x in X],out='hp/so_%s_t%s'%(a,os.environ.get('SEED','1')+'_%d'%os.getpid()),top=0); b=min(range(len(X)),key=lambda i:sc(R[i])); cur,cs=X[b],R[b]
   if os.environ.get('GRID'):
     sys.stdout=so
     for x,r in sorted(zip(X,R),key=lambda t:sc(t[1]))[:int(os.environ['GRID'])]: print(r[:2],{k:i for k,i in zip(ks,x) if len(L[k])>1})
     sys.stdout=open(os.devnull,'w')
   while tot>n and cs[0]+cs[1] and time.time()-t0<T:
     Nn=[cur[:i]+(v,)+cur[i+1:] for i,k in enumerate(ks) for v in range(len(L[k])) if v!=cur[i]]
-    R=ev([(mk(x),x) for x in Nn],out='hp/so_%s_t%s'%(a,os.environ.get('SEED','1')),top=0); b=min(range(len(Nn)),key=lambda i:sc(R[i]))
+    R=ev([(mk(x),x) for x in Nn],out='hp/so_%s_t%s'%(a,os.environ.get('SEED','1')+'_%d'%os.getpid()),top=0); b=min(range(len(Nn)),key=lambda i:sc(R[i]))
     if sc(R[b])>=sc(cs): break
     cur,cs=Nn[b],R[b]
   sys.stdout=so; sf=S+'/hp/so_%s.sc'%a; old=int(open(sf).read()) if os.path.exists(sf) else 10**9
