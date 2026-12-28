@@ -435,6 +435,18 @@ Add a finished session's notes at the top of "Sessions".
       `vsel v0; stvewx v0`). The splat folds away and leaves the value in its
       own register; `tools/research/menu/vs.py MAX` tries it (0053d610,
       00288918 and 0021d074 exact, 13 closer);
+    - **`vcmpgtfp.`/`vcmpgefp.` on splatted values followed by `bge/blt cr6` is a
+      scalar compare**: `if (vec_extract(v, 0) > 0)`, not `vec_all_gt`. GCC makes
+      the vector compare itself and only then lays the blocks out as the
+      original. `tools/research/menu/vp.py MAX` rewrites a draft (000bdda4,
+      0094595c, 0017e438 exact);
+    - **`stfs; lvewx vT; vperm vD,vS,vT,<mask from the TOC>` writes one float of a
+      vector**: `(vf4)__builtin_vec_set_v4sf(v, f, n)` (or `vec_insert(f, v, n)`).
+      GCC makes the mask; it is not a `vec_perm` in the source. 008ff1d0,
+      00373264, 00352f20 exact. Open functions with it: 00977c80 0057882c 0053d778
+      00997980 00821890 0043e5a4 00530ddc 00541594 004eb004 0034afc0 002df068
+      0021a9c0 005d07c0 009ab574 00997b64 0099822c 0082d9d8 008a8d80 005d4efc
+      00998cd4 005cfab0 0068ef90 009adc00 0099bfa4 005d42d4 007ef128 0096f364;
     - a result pointer kept zero-extended (`clrldi r31,rN,32` in a loop, plain
       `mr r3,r31` at the return) means the search is an inline function whose
       result the caller returns (00862e78);
