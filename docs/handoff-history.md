@@ -7042,6 +7042,19 @@ Add a finished session's notes at the top of "Sessions".
   their own inline constructors, bit fields set in the initializer list (not in
   the body) so that they come between the member constructors, destructors
   only on the members that have cleanup code.
+- **Small ones since pool 125** (Heron): a call with a 9th argument puts the locals at r1+128 (0087995c,
+  005f328c). A function returning a struct by hidden pointer that ends in `mr r3,r30` is
+  `RR fn(..) { return g(..); }`, with `u16`/`u8` parameter types where the original has them (0054ddc0); a
+  4-byte struct returned in memory gets its slot after all other locals (005c17f0). `bool c = e->a != 0;
+  u32 b = e->fb;` tested together give `cmpwi cr6` + `rldicl ..,63` (00258960), and the implicit
+  `operator=` of a class with a destructor gives the member-by-member copy order (00258960). The script
+  lock and handle classes: `LK(R* q) { p = 0; if (q) { p = q; lock(p->h); } }` and `R0::b(i)` (00231ae0,
+  002321b8). A temporary with a copy constructor passed by value gives a raw `addi r7,r1,N` (004e8994).
+  A struct whose copy goes field by field (byte, halfword, word in turn) has a user-written
+  `operator=` called from its copy constructor, and a plain first part in a base struct (`struct H : T4`)
+  keeps the plain load order for that part (00562b3c). `if (s->n == 0) s->n = 1; h.d = s->n; s->n = h.d + 1;`
+  is a wrapping counter (00562b3c). `tools/research/menu/prm.py FILE SECONDS` hill-climbs the order of the
+  simple statements between `/*<*/` and `/*>*/` (000e3850 .035, 00774e18 .223 -> .116).
 - Cloud session, 2026-12-13 (evening): the batch measured in
   `tools/research/lift_next.py` is merged into tools/lift.py (member-object
   virtual calls, per-load vtable guess `vtable_loads()` on a retry,
