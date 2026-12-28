@@ -268,6 +268,10 @@ Add a finished session's notes at the top of "Sessions".
           - stubs that return a pointer kept in r0 and returned with `clrldi`: `u32 r = (u32)f(); if (r) return (void*)r;` in its own block each time (003fd1f0);
           - a member read into a temporary before the store in front of its test (00218964); a 16-bit argument read with `lwz; clrldi 48`: a `volatile u32` member cast to `u16` (00145250);
           - missing or extra arguments of the last kind (`li r8,5` against `li r8,0`, no `li`) show up as one-line differences: look at these first (003058ec, 000ebed8);
+          - **a branch without the `-`/`+` hint, or a block placed as unlikely, often comes from the type**: GCC takes `p != 0` as likely when `p` is a pointer. Declare the tested member as a pointer (a cast is folded away and changes nothing), then no `__builtin_expect` is needed (00686944); `tools/research/menu/ptrf.py` tries it on every zero test;
+          - a function result tested for null and then called through a virtual keeps `lwz r9,0(r3)` with `const T* t = f(); if (t) ((T*)t)->v();` (00312928);
+          - a loop over the second part of a table (`start 16, +4, lwz 12(r9)`): index `t[i + 4]` of the same array as the next loop, not an own array (004029d8, 00402b64);
+          - end pointer first in the loop test, `cmplw end,e`: named end pointers and `while (e < n)` (003d1d88)
   - **Real C++ constructors** (162 pairs of adjacent identical functions below 0xa1ff20 are the C1/C2 copies of a constructor or the D1/D2 copies of a destructor;
     597 open functions stored a vtable). Write a real class and add `// as ._ZN<class>C1Ev ADDR` to the template (0009b1b8, 00727370, 0078de7c, 007196e8, 00745b64, 0051aa1c, 001c500c):
     - the order of the member initialisers matters little, the statement order in the body matters: `tools/research/menu/cto.py OUT FILE` climbs over it (statements of every

@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct A48 { u32 z; u16 k; char p[42]; }; struct B24 { u32 z[4]; u16 k; char p[6]; }; struct TB { u32 n; u32 y[3]; A48 a[128]; u32 m; u32 x; B24 b[1]; }; struct O { u32 z; u16 k; }; struct S { u32 z; TB* t; O* o; }; extern "C" { void fn_003d1d88(S* s) { TB* t = s->t; if (!t) return; O* o = s->o; if (!o) return; u32 m = 1; A48* e = t->a; A48* n = t->a + t->n; while (e < n) { if (m < e->k) m = e->k; e++; } B24* f = t->b; B24* g = t->b + t->m; while (f < g) { if (m < f->k) m = f->k; f++; } o->k = m; } }
