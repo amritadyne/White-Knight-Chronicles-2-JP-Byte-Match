@@ -26,10 +26,10 @@ You need Git, Python 3, Docker and your own copy of the game.
 
 ## Collaborating
 
-1. **Tell us what you'd like to work on before you start**, in the project's
-   chat or in an issue: a range of addresses, a library or a few functions. Our
-   own agents work on the whole executable, so we'll say whether it is free
-   and keep them off it. That goes above all for the tools (`tools/`), where
+1. **Pick a task from [docs/help-wanted.md](docs/help-wanted.md)** and tell us
+   in the project's chat or in an issue which one. Our own agents stay off
+   everything on that page. For anything else, ask before you start: they work
+   on the rest of the executable, so we'll say whether it is free. That goes above all for the tools (`tools/`), where
    one change can lose matches everywhere.
 2. **Use your own game files.** Decrypt your own copy; nobody on the project
    will send you the executable, and please don't post it or ask for it. The
@@ -69,6 +69,11 @@ identical. Compiler quirks that cost the most time are in
 
 ## Working with an AI agent
 
+**Have it write functions by hand; don't leave the searches running.** The
+long permuter runs gain almost nothing now.
+[docs/help-wanted.md](docs/help-wanted.md#how-to-work-write-the-code-dont-leave-a-search-running)
+has the numbers and the method our own cloud agents use.
+
 AI coding agents are welcome. [AGENTS.md](AGENTS.md) tells an agent how to
 work here: the hard rules, the pattern-research loop (`tools/deltas.py`,
 `tools/lift_try.py`) and how to measure a change. Claude Code loads it
@@ -79,7 +84,7 @@ Review what an agent commits like any other contribution.
   then follows the section of that name in AGENTS.md. For example:
 
   > Read AGENTS.md. You work for an outside contributor. Your task is
-  > <the addresses you agreed with the maintainer>. Match five to ten functions,
+  > <a task from docs/help-wanted.md, with its addresses>. Match five to ten functions,
   > then stop and report how many matched and what it cost.
 
 - **Set a spending limit** and look at the cost per match after the first

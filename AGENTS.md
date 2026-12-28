@@ -23,13 +23,18 @@ work for hours without supervision and without breaking things.
    (`gh auth` does not work there, and a plain clone fails with "could not
    read Username" until it is attached), then run `sh tools/cloud_setup.sh`.
    It must print the GCC 4.1.1 version line; on Linux no Docker is needed.
-   (`tools/agent_start.sh`, step 4, runs it for you when it is missing.)
+   (`tools/agent_start.sh`, step 5, runs it for you when it is missing.)
    Never print, copy or commit anything from `orig/` or that repository.
 3. **Check the job queue.** [config/jobs.txt](config/jobs.txt) lists jobs the
    maintainer's coordinating session wants done next. Read it now and again
    (after `git pull`) before choosing each new job; an open job there comes
    before your own choice. Mark it taken, then done, in your commits.
-4. Find the baseline. In a new session run `sh tools/agent_start.sh` once, in
+4. **Leave the help-wanted areas alone.** [docs/help-wanted.md](docs/help-wanted.md)
+   reserves address ranges and single functions for outside contributors. Unless you work for one of
+   them, or the maintainer gives you a task from it, don't hand-match those
+   functions, and leave them out of your sweeps and draft lists. The generators
+   may still match some in passing.
+5. Find the baseline. In a new session run `sh tools/agent_start.sh` once, in
    the background: it leaves the baseline (`build/check.log`), every
    near-miss's score, the near-miss groups and a summary
    (`build/start/summary.txt`). Otherwise `tail -1 build/check.log`, or
@@ -45,7 +50,11 @@ steps in this file:
 
 - `orig/EBOOT.elf` is your human's own copy. If it is missing, ask them. Don't
   try to reach `amritadyne/wkc2-orig` or look for the file online.
-- Do the task your human gives you. Skip `config/jobs.txt`: those jobs are for the maintainer's agents.
+- Do the task your human gives you, from
+  [docs/help-wanted.md](docs/help-wanted.md) if they haven't agreed on
+  another. Skip `config/jobs.txt`: those jobs are for the maintainer's agents.
+- Work as "How to work" in `docs/help-wanted.md` says: families written by hand,
+  many variants scored at once. Don't start `permute_all.sh` or a long `randperm.py` run.
 - Don't run `tools/land.py`, push to main, or edit the totals, HANDOFF.md or
   `docs/handoff-history.md`. Commit to a branch of the fork. What you learned
   goes in the pull request's description; open it only if your human said so.
@@ -95,7 +104,7 @@ For the maintainer's workers. You need no further instruction between jobs:
   open leads in HANDOFF.md, and start. If neither fits, choose the families
   with the most unmatched bytes in your range. Don't stop to ask.
 - **Ranges:** Fern has 0xa1ff20 and above (libraries, Havok), Heron
-  everything below (game code).
+  everything below (game code), both without what `docs/help-wanted.md` reserves.
 - **Announce** before a new family, address range or change to a shared tool:
   one message of 1 to 3 lines with the addresses, naming members on the other
   side of the line. No reply is needed, and don't wait for one.
@@ -188,6 +197,11 @@ or the permuter can match hundreds of functions. The loop:
    `build/check.log`.
 
 ### Overnight: the random permuter (no agent needed)
+
+**Nearly exhausted (28 December 2026): don't start here.** Of the 6,500
+functions matched on 27 and 28 December, only a handful came from the permuters.
+Write functions by hand, by family, and use short searches over your own
+drafts (`tools/research/fast/README.md`).
 
 When `permute.py` has nothing new to try, `tools/randperm.py` grinds the
 near-misses with random mutations (statement swaps and moves, cast and

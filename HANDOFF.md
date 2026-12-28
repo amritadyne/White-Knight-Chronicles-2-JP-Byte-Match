@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**42,009 of 51,929 functions match** (34.92% of the code, 2,087 units
+**42,065 of 51,929 functions match** (35.17% of the code, 2,112 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -66,8 +66,8 @@ Grep the history for an address before you start on it.
   rough configuration already gives 47 exact functions. Its source is GPL
   (with the runtime exception), so **the maintainer has to decide** whether it
   may be in this MIT repository; nothing of it is committed.
-- `dlmalloc`'s `malloc` (00b9e8e8), Havok's quicksorts (about 21 left): operand order, grep "SSA numbering" and "Tenth round".
-- Squirrel's last one: `SQCompiler::Compile` (00c5a19c, 2 words: bb-reorder
+- `dlmalloc`'s `malloc` (00b9e8e8; reserved, `docs/help-wanted.md`), Havok's quicksorts (about 21 left): operand order, grep "SSA numbering" and "Tenth round".
+- Squirrel's last one (reserved, `docs/help-wanted.md`): `SQCompiler::Compile` (00c5a19c, 2 words: bb-reorder
   copies the loop test's load).
 
 **Game code**
@@ -121,10 +121,10 @@ Grep the history for an address before you start on it.
   and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
 - **Vtable pointer in the wrong register?** r0 is one class level, r9 two, r11
   three, then r10, r8: add empty bases (`lvl.py`, grep "counts the class levels").
-- **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch" and "come in two copies" (near misses) and "vector functions as methods" (write vector code in the `pm.py` style with `so.py`'s lists of alternatives, grep "lists of alternatives"; tools in the branch's `docs/research/fern_wip/havok/`). **Sorted caches 0xbe0000-0xc0c000** (Fern): 14 members left, grep "sorted cache". **std::string/map**: `wkc2_gstring.h`, `wkc2_gtree.h`, grep "std::map, the string class". **Lists, small vectors, pools 0xbd0000-0xc3a000**: `wkc2_olist.h`, `wkc2_gvector.h`; open 00bd3268 00c38a88 00c30f04 00c39560 (near), 00c34560. Nearest matched function for each open one: grep "nnd.py". Handles, sorts, shared buffers: grep "block handles". k-d tree queries 1022538-1023918: grep "k-d tree".
-- **SGX sound code 0xa2a31c-0xac0000 (`-O2`) by hand pays best**: `un.py`, `fixnop.py`, grep "Sixth round", "Seventh round", "Tenth round". Near miss: `rt2.py`, `mix.py`, `conv.py`; big ones: `decls.py`.
+- **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch" and "come in two copies" (near misses) and "vector functions as methods" (write vector code in the `pm.py` style with `so.py`'s lists of alternatives, grep "lists of alternatives"; look a function up by its strings in fnv_decomp first, grep "looked up by their strings", about 50 left; tools in the branch's `docs/research/fern_wip/havok/`). **Sorted caches 0xbe0000-0xc0c000** (Fern): 14 members left, grep "sorted cache". **std::string/map**: `wkc2_gstring.h`, `wkc2_gtree.h`, grep "std::map, the string class". **Lists, small vectors, pools 0xbd0000-0xc3a000**: `wkc2_olist.h`, `wkc2_gvector.h`; open 00bd3268 00c38a88 00c30f04 00c39560 (near), 00c34560. Nearest matched function for each open one: grep "nnd.py". Handles, sorts, shared buffers: grep "block handles". k-d tree queries 1022538-1023918: grep "k-d tree".
+- **SGX sound code 0xa2a31c-0xac0000 (`-O2`)**, reserved for contributors (`docs/help-wanted.md`): `un.py`, `fixnop.py`, grep "Sixth round", "Seventh round", "Tenth round". Near miss: `rt2.py`, `mix.py`, `conv.py`; big ones: `decls.py`.
 - **The middleware (0xa1ff20-0xa2a31c, 0xae88ac-0xb8b000, 0xc5f000-0x1016000)
-  is built at `-O3`** (`config/flags.txt`). Lead: 0xae88ac-0xb8b000 by hand; near
+  is built at `-O3`** (`config/flags.txt`). 0xae88ac-0xb8b000 is reserved for contributors (`docs/help-wanted.md`); near
   misses are listed in the history (grep "Closest left"). Try `const T&`, field
   types of stored zeros, start-address padding (Havok not yet retried).
 
