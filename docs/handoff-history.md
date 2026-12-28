@@ -397,6 +397,38 @@ Add a finished session's notes at the top of "Sessions".
     - `mr r29,r3; mr r31,r4` around a call with no argument set up = the callee takes no arguments (00996604);
     - a script value clamped to 0..60000: `cv(float f) { if (f > 600.0f) return 60000; if (f < 0.0f) return 0; return (u16)(f * 100.0f); }` (0042dd1c);
     - vectors taken apart with `stvewx`/`lfsx`: `vec_extract` from `wkc2_ppu.h` (00064188).
+  - Return types of dropped results, flag words, tab menus (28 Dec, eleventh
+    part, evening): **a callee whose result is dropped still changes the
+    code**: `int f(..)` instead of `void f(..)` moves the load or `mr` of r3
+    one or two places later. When only that place is off, change the
+    declaration; `tools/research/menu/rv.py` tries every void callee (ten
+    near misses exact in one pass of a minute, e.g. 003da774, 006c9e84,
+    00849ea4). `memset` returns `void*`: with it `li r5; li r4; addi r3`.
+    An argument `x->v` loaded before `s->m` is a pointer (`void* v`), not u32.
+    `mr r9,r31; lwzu r0,K(r9); rlwinm; stw r0,0(r9)`: a flag-word class,
+    `struct F { u32 v; void off(u32 m) { v &= ~m; } }`, tested as `f.v & 4`
+    and set as `f.v |= 4` (0073eb10, 00904530, 00796fb4; `fo.py` rewrites
+    bit-field drafts, more than 100 open functions have the sign). `memcpy` of
+    774 bytes for a 776-byte struct: a class with a constructor (copies its
+    size without tail padding); an extra argument after a big struct by value
+    is stored as `std r0,848(r1)` (0090bad0, 00918fa4). `cmpwi rldicl 1,63`
+    of `x - 1` is `x == 0`. A second copy of a parameter used for some calls
+    only: parameter of a derived type and `D* e = d;` (0073eb10).
+  - Loops over struct arrays, list insertion, bit-field clears (28 Dec, tenth
+    part, evening): `T* e = s->arr + i` (pointer from `arr + i`, or the pointer
+    handed to an inline helper) keeps the `i*size` multiplication inside the
+    loop; `s->arr[i]` and `&s->arr[i]` are strength-reduced (005dc36c). A small
+    counted loop stays rolled as `int* p = s->x; for (...) *p++ = -1;`. In a
+    loop float zeros and integer zeros use two `li` registers. Sorted-list
+    insertion: test `l->e[i].id == 0` by index, then take `E* e = &l->e[i]`
+    (003cc070). Neighbouring single-bit clears (`a.f51 = 0; a.f50 = 0;
+    a.f49 = 0;`) merge into one `rldicl`; a 3-bit field cleared next to another
+    bit becomes a loaded mask instead (003597a4). A search that returns its
+    index through an inline function gives the constant for "not found"
+    (001bf2b0 .011). A string printed as `addi rN,TOC,40`: the string table is
+    defined in the same file (000e2c40 .07). -O0 functions allocate locals in
+    reverse order of declaration (00a1fc20). Script argument that is a number
+    or a name: 0035bd68. Float volume to u8 with a cap: 002fb39c.
   - Derived-to-base pointer copies and solved store order (28 Dec, ninth part, evening):
     - An unexplained second copy of a pointer (`mr r31,r30` with a second `clrldi`, one more saved register, a frame 16 bytes
       larger) is a conversion from a derived class to its base: `struct D : D0 {}` and callees or inline helpers that take `D0*`.
