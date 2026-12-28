@@ -1,0 +1,23 @@
+import ins8; from ins8 import *
+X.clear()
+def acc(d,e): return rp(b,(c,e),(F,'    '+d+'\n'+F))
+X['u16']=acc('u16 n() const { return used.count; }','n() > pos')
+X['u32']=acc('u32 n() const { return used.count; }','n() > pos')
+X['int']=acc('int n() const { return used.count; }','n() > pos')
+X['u16l']=acc('u16 n() const { return used.count; }','pos < n()')
+X['ref']=acc('const u16& n() const { return used.count; }','n() > pos')
+X['insr']=acc('bool inside(const u32& p) const { return used.count > p; }','inside(pos)')
+X['insi']=acc('bool inside(int p) const { return used.count > (u32)p; }','inside(pos)')
+X['insn']=acc('bool outside(u32 p) const { return p >= used.count; }','!outside(pos)')
+X['at']=acc('cache_entry* at(u32 p) { return p < used.count ? entry(indices()[p]) : 0; }','at(pos) != 0')
+X['ent']=acc('u16 n() const { return used.count; }','(u16)n() > (u32)pos')
+X['lst']=rp(b,(c,'used.n() > pos'),('struct cache_list {','struct cache_list { u16 n() const { return count; }'))
+X['lst2']=rp(b,(c,'used.n() > pos'),('struct cache_list {','struct cache_list { u32 n() const { return count; }'))
+X['cnt']=acc('u16 n() const { return used.count; }','n() > pos').replace('u16 count = used.count; u32 m = count;','u32 m = n();')
+X['cnt2']=acc('u16 n() const { return used.count; }','n() > pos').replace('u16 count = used.count; u32 m = count;','u16 count = n(); u32 m = count;')
+X['cnt3']=X['cnt2'].replace('(m != 0)','(count != 0)')
+X['cnt4']=X['cnt2'].replace('(m != 0)','(n() != 0)')
+X['cnt5']=acc('u16 n() const { return used.count; }','(u16)m > pos').replace('u16 count = used.count; u32 m = count;','u32 m = n();')
+if __name__=='__main__':
+    with ThreadPoolExecutor(4) as ex:
+        for z in ex.map(det,X): print(*z)

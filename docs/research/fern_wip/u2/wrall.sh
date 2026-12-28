@@ -1,0 +1,1 @@
+for x in 00bee708:00bd4e7c 00bf0320:00bd4e7c 002063b8:002063b8 00203b00:00203b00 00204d10:00204d10 001c15a0:001c15a0 00c0463c:00bd4e7c 00bf700c:00bd4e7c 00bfc224:00bd4e7c 00bfce6c:00bd4e7c 00bf5754:00bf5754; do a=${x%:*}; F=$(ls $S/fam_${a}_*.cpp | head -1); python3 $S/u2/wrt.py $a $F ${x#*:} 2>&1 | tail -1 | cut -c1-300; done

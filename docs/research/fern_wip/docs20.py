@@ -21,8 +21,7 @@ H='''    - **Tenth round, the allocator (27 December, 20:00-22:00 UTC): %s
         `decls.py` (new, `tools/research/fast/`) sweeps it. Small functions
         do not move. Before giving up on a big function whose only
         differences are registers and operand order, sweep.
-      - **MALLOC**: 00b9e8e8 (6,896 bytes) is at 47 of 1,724 with 2,046
-        declarations; every line but four is right for some number. Those
+      - **MALLOC**: 00b9e8e8 (6,896 bytes) is at 45 of 1,724; every line but four is right for some number. Those
         four: `cmpw r26,r0` of `m == mparams.gm` (twice; a `volatile` read
         fixes it) and `lwz` before `add` in the loop over segments. Also near:
         00ba0988 (one `clrldi` two places early).
@@ -36,6 +35,10 @@ H='''    - **Tenth round, the allocator (27 December, 20:00-22:00 UTC): %s
         the `stvx` run (near 00a4c2dc 22).
       - `memcpy(p, array, 35)` from an `extern const char a[35]` is a byte
         copy (00a2d238).
+      - `n = x = 0` in one statement shares one zero register; `u32 h =
+        o->m_0` read before an indirect call keeps the original's load order
+        (00a49ecc). Its bigger sibling 00a499a8 (1,316 bytes) is at 170: the
+        pointer parameter and its per-part copies swap r28 and r31.
 ''' % N
 s=s[:j]+H+s[j:]; open(p,'w').write(s)
 D=R+'tools/research/fast/'
@@ -52,7 +55,7 @@ function or turn early returns into a result variable (`MX`: highest score).
 open(p,'w').write(t)
 p=R+'HANDOFF.md'; t=open(p).read()
 a=t.index('- `dlmalloc` 2.8.3 (public domain; libffi ships it)'); b=t.index('- Squirrel\'s last one')
-t=t[:a]+'''- `dlmalloc` (0xb9c4f0-0xba1074) is matched but for `malloc` (00b9e8e8, 47 of
+t=t[:a]+'''- `dlmalloc` (0xb9c4f0-0xba1074) is matched but for `malloc` (00b9e8e8, 45 of
   1,724 lines) and 00ba0988; history, "Tenth round".
 '''+t[b:]
 assert '"Ninth round". Near miss: `rt2.py`, `mix.py`, `conv.py`.' in t

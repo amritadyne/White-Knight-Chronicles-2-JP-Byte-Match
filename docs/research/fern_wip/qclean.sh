@@ -1,0 +1,1 @@
+cd $S; : > qsyms.t; while read a n; do ls qout/*$a* >/dev/null 2>&1 && ! grep -q "$a" /home/user/land/config/symbols.txt && echo "$a $n" >> qsyms.t; done < qsyms.txt; mv qsyms.t qsyms.txt; cat qsyms.txt | cut -c1-60

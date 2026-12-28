@@ -1,13 +1,31 @@
-exec(open(__import__('os').environ['S']+'/u2/base6.py').read())
-V1=open(S+'/u2/v1.py').read(); i=V1.index("# 1fd0/1d34"); j=V1.index("E('00ab1fd0'"); exec(V1[i:j]); H=H.replace(re.search(r'static inline void zr\(u64\* p\) \{[^}]*\}',H).group(0),'@Z').replace(', char*)',', void*)',9); H0=H
-Zs=['static inline void zr(u64* p) { '+' '.join('p[%d] = 0;'%i for i in z)+' }' for z in itertools.permutations(range(5))]
-def ez(a,b): go(a,[H0.replace('@Z',z)+'int f(void* p, char* o) { '+b+' }\n// as ._Z1fPvPc %s\n'%a for z in Zs])
-PZ='t.m_36 = 1; t.m_12 = o; t.m_16 = b; t.m_37 = 0;'
-A0='int h, a; Rq t; char b[512]; char* c = b; __builtin_strcpy(b, ""); char k[544]; int r = stub_00ab18e4(p, &a, &h, c); '
-ez('00ab1fd0',A0+'if (r < 0) return r; if (stub_00ab1c5c(c, k) >= 0) return -201; Rq* q = &t; zr((u64*)q); '+PZ+' return fn_00ab0ecc(h, a, 1, 10, q);')
-Zs=[z for z in Zs if '{ p[4]' in z][:12]
-for z in Zs[:0]: pass
-for b in ('if (r < 0) return r; if (stub_00ab1c5c(c, k) == -2) return -2; Rq* q = &t; zr((u64*)q); '+PZ+' int op; int fl = *(int*)(k + 528); if (fl & 1) op = 11; else if (fl & 2) op = 13; else return -1; return fn_00ab0ecc(h, a, 1, op, q);',
-  'if (r >= 0) { r = -2; if (stub_00ab1c5c(c, k) != -2) { Rq* q = &t; zr((u64*)q); '+PZ+' int op; int fl = *(int*)(k + 528); r = -1; if (fl & 1) r = fn_00ab0ecc(h, a, 1, 11, q); else if (fl & 2) r = fn_00ab0ecc(h, a, 1, 13, q); } } return r;',
-  'if (r < 0) return r; if (stub_00ab1c5c(c, k) == -2) return -2; int fl = *(int*)(k + 528); Rq* q = &t; zr((u64*)q); '+PZ+' if (fl & 1) return fn_00ab0ecc(h, a, 1, 11, q); if (fl & 2) return fn_00ab0ecc(h, a, 1, 13, q); return -1;'):
-  ez('00ab1d34',A0+b)
+import sys; C7=sys.argv[1:]; sys.argv=['x','1']
+import itertools,random; from fz import *; import fv
+a='00bf1610'; F_=[f for f in os.listdir(S) if f.startswith('fam_00bf1610z_008')][0]
+s0=open(S+'/'+F_).read(); i=s0.index('struct resource_ref {'); j=s0.index('};',i)+2; T=bat.target(a); V={}
+names='abcdefgh'; ty=dict(zip(names,['u32','u32','u32','u16','u16','u8','u32','u32']))
+def mk_(order,nest,ct=1,asg=1):  # nest: list of (start,end) groups made sub-structs with user copies
+    pre='';mem=[];ms=[];k=0
+    while k<8:
+        g=[n for n in nest if n[0]==k]
+        if g:
+            sub=names[k:g[0][1]]; nm='s_%s'%sub; c=' '.join('%s = o.%s;'%(x,x) for x in sub)
+            pre+='struct %s { %s %s() {} %s(const %s& o) { %s } %s& operator=(const %s& o) { %s return *this; } };\n'%(nm,' '.join('%s %s;'%(ty[x],x) for x in sub),nm,nm,nm,c,nm,nm,c) if g[0][2]=='u' else 'struct %s { %s };\n'%(nm,' '.join('%s %s;'%(ty[x],x) for x in sub))
+            mem.append(nm+' m'+sub); ms.append('m'+sub); k=g[0][1]
+        else: mem.append(ty[names[k]]+' '+names[k]); ms.append(names[k]); k+=1
+    o=[ms[z] for z in order] if order and len(order)==len(ms) else ms
+    c=' '.join('%s = o.%s;'%(x,x) for x in o)
+    r=pre+'struct resource_ref { '+' '.join(x+';' for x in mem)
+    if ct: r+=' resource_ref() {} resource_ref(const resource_ref& o) { %s }'%c
+    if asg: r+=' resource_ref& operator=(const resource_ref& o) { %s return *this; }'%c
+    return r+' };'
+rnd=random.Random(3)
+for c5 in itertools.product(('u32','void*','EE','fp_'),repeat=5):
+    ty.update(zip('abcgh',c5)); V[c5]='enum EE { EE1 }; typedef void (*fp_)();\n'+mk_(None,[])
+K=list(V); rnd.shuffle(K); V={k:V[k] for k in K[:560]}
+def g(z):
+    n,(k,v)=z; r=compf('00bd4e7c',n,s0[:i]+v+s0[j:],['-O2']); 
+    if isinstance(r,str): return (9999,ERR[-1][-150:])
+    d=bat.sc(T,r[1]); open(S+'/v1_%03d.cpp'%d,'w').write(s0[:i]+v+s0[j:]) if d<8 else 0
+    return (d,len(r[1]),k)
+with ThreadPoolExecutor(4) as ex: R=list(ex.map(g,enumerate(V.items())))
+R.sort(key=lambda r:r[0]); print(a,len(T),len(R),R[:7])

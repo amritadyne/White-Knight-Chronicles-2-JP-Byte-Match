@@ -1,12 +1,8 @@
-exec(open(__import__('os').environ['S']+'/u2/f1.py').read())
-import itertools
-CP='struct Cb { u32 m_0, m_4; u32* p; };\n'
-O=[]
-for ub in ('struct S8 { u16 a, b; };','union S8 { struct { u16 a, b; }; u32 v; };','union S8 { struct { u16 a, b; }; char c[4]; u32 v; };'):
- for cp in ('d->m_52 = *s;','__builtin_memcpy(&d->m_52, s, 4);','*(volatile int*)&d->m_52 = *(int*)s;','*(int* __attribute__((may_alias))*)&d->m_52 = 0;','d->m_52 = *s; __asm__ volatile ("");'):
-  if '= 0' in cp: continue
-  for pp in ('u32* q = c->p; %s c->p = q + 3;','u32* q = c->p; c->p = q + 3; %s'):
-   for cm in ('*(int*)&d->m_52 == *(int*)s','*(u32*)&d->m_52 == *(u32*)s','!__builtin_memcmp(&d->m_52, s, 4)'):
-    for wr in itertools.permutations(('q[0] = 0x80308;','q[1] = s->a | 512;','q[2] = s->b;')):
-     O.append((ub+' struct Rs { char z[52]; S8 m_52; };\n'+CP,'if (%s) return; %s '%(cm,cp)+pp%' '.join(wr)))
-A('00b45b80','Rs* d, Cb* c, S8* s','P2RsP2CbP2S8',O,'void',400)
+from qs import *
+E={'ptr':('struct C { u32 z[5]; u32 m_20; };\ntypedef C* D;\n','D'),'st':('struct C { u32 z[5]; u32 m_20; };\nstruct D { C* p; };\n','D')}
+V=[];N=[]
+for k,(d,T) in E.items():
+    x='.p' if k=='st' else ''
+    for on,o in {'val':'hkBool operator()(%s a, %s b)','ref':'hkBool operator()(const %s& a, const %s& b)','bool':'bool operator()(const %s& a, const %s& b)'}.items():
+        V.append(PRE+d+'struct O { inline '+o%(T,T)+' { return a%s->m_20 < b%s->m_20; } };\n'%(x,x)+BD+inst(T,'O')); N.append((k,on))
+go('00e045b8',V,N)

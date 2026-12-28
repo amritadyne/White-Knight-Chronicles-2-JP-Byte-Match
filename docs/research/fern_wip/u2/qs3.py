@@ -1,24 +1,13 @@
-exec(open(__import__('os').environ['S']+'/u2/f1.py').read())
-import itertools
-CP='struct Cb { u32 m_0, m_4; u32* p; };\n'
-def cur(n): return ['u32* q = c->p; %%s c->p = q + %d;'%n,'u32* q = c->p; c->p = q + %d; %%s'%n]
-O=[]
-for ab in (('','(s->a | 512)','s->b'),('u32 a = s->a | 512; u32 b = s->b; ','a','b'),('u32 a = s->a, b = s->b; ','(a | 512)','b')):
- for pp in cur(3):
-  for wr in itertools.permutations(('q[0] = 0x80308;','q[1] = A;','q[2] = B;')):
-   for u in ('u32','int'):
-    O.append(('union S8 { struct { u16 a, b; }; %s v; }; struct Rs { char z[52]; S8 m_52; };\n'%u+CP,'if (d->m_52.v == s->v) return; d->m_52.v = s->v; '+ab[0]+pp%' '.join(wr).replace('A',ab[1]).replace('B',ab[2])))
-A('00b45b80','Rs* d, Cb* c, S8* s','P2RsP2CbP2S8',O,'void',400)
-O=[]
-for ct in ('s8','u8'):
- h='union Cv { struct { %s r, g, b, a; }; u32 v; }; struct Ex { u32 m_0, m_4; Cv m_8; u32 m_12; }; struct Dx { char z[336]; Ex e[8]; };\n'%ct+CP
- T=['(v->r & 255)','((v->g << 8) & 0xff00)','((v->b << 16) & 0xff0000)','((v->a << 12) & 0xff000)']
- T2=['v->r','v->g << 8','v->b << 16','v->a << 12']
- for TT in (T,T2):
-  for pp in cur(2):
-   for p in itertools.permutations(range(4)):
-    for sh in ('%s | %s | %s | %s','(%s | %s) | (%s | %s)'):
-     x=sh%tuple(TT[i] for i in p)
-     for wr in ('q[1] = X; q[0] = Y;','q[0] = Y; q[1] = X;'):
-      O.append((h,'Ex* e = (Ex*)((char*)((Ex*)d + n) + 336); if (e->m_8.v == v->v) return; e->m_8.v = v->v; '+(pp%wr).replace('X',x).replace('Y','((((n * 32) & 0x1fe0) + 6664) | 0x40000)')))
-A('00b45e64','Dx* d, Cb* c, u32 n, Cv* v','P2DxP2CbjP2Cv',O,'void',500)
+from qs import *
+import sys
+Q='template <class T, class L> static inline void quickSort(T* a, int n, L less) { if (n > 1) quickSortRecursive(a, 0, n - 1, less); }\nvoid ff(D* a, int n) { quickSort(a, n, O()); }\n'
+def sweep(a,srcs,lo,hi,st=1,show=300):
+    # declarations before (pos 0) the template
+    V=[];N=[]
+    for i,(p,q) in enumerate(srcs):
+        for n in range(lo,hi,st): V.append(PRE+p+''.join('extern int d%d;'%k for k in range(n))+'\n'+q); N.append((i,n))
+    return go(a,V,N,show)
+if __name__=='__main__':
+    d='struct C { u32 z[5]; u32 m_20; };\ntypedef C* D;\n'
+    F=[(d+'struct O { inline hkBool operator()(const D& a, const D& b) { return a->m_20 < b->m_20; } };\n',BD+Q),(d+'struct O { inline hkBool operator()(D a, D b) { return a->m_20 < b->m_20; } };\n',BD+Q)]
+    sweep('00e045b8',F,int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]))

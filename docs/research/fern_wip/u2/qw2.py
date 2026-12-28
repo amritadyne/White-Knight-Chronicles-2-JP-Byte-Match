@@ -1,46 +1,72 @@
-exec(open(__import__('os').environ['S']+'/u2/f1.py').read())
-import itertools
-O=[]
-h='extern "C" int fn_00b78d00(void*, u16*, u16*, u16*, u16*, float*, float*, float*, float*); struct Hh { u32 m_0; void* m_4; };\n'
-for p in itertools.permutations(('u16 z;','u16 x;','u16 y;','u16 w;')):
-  O.append((h,' '.join(p)+' float n, m; float v[4]; fn_00b78d00(h->m_4, &x, &y, &z, &w, &n, &m, v, v); *a = x; *b = y; *c = z; *d = w; *e = n; *g = m;'))
-A('00b55a8c','Hh* h, u32* a, u32* b, u32* c, u32* d, float* e, float* g','P2HhPjS1_S1_S1_PfS2_',O,'void',600)
-O=[]
-def sw(val,out,cs,df): return 'switch (%s) { %s default: %s = %d; }'%(val,' '.join('case %d: %s = %d; break;'%(a,out,b) for a,b in cs),out,df)
-for vo in ('','volatile '):
- for ty in ('u32','int'):
-  h='struct Tx { char z[36]; %s%s m_36, m_40, m_44; char y[8]; u32 m_56, m_60, m_64; void ss(u32 a, u32 b, u32 c) { m_36 = a; m_40 = b; m_44 = c; } };\n'%(vo,ty)
-  C=((2,2),(3,3),(4,4),(5,5))
-  for st in ('t->m_36 = a; t->m_40 = b; t->m_44 = c; ','t->ss(a, b, c); '):
-   O.append((h,st+' '.join(sw('t->m_%d'%i,'t->m_%d'%(i+20),C,1) for i in (36,40,44))))
-   O.append((h,st+' '.join('{ u32 r; %s t->m_%d = r; }'%(sw('t->m_%d'%i,'r',C,1),i+20) for i in (36,40,44))))
-   O.append((h,st+' '.join('{ int r = 1; switch (t->m_%d) { case 2: r = 2; break; case 3: r = 3; break; case 4: r = 4; break; case 5: r = 5; break; } t->m_%d = r; }'%(i,i+20) for i in (36,40,44))))
-A('00b48040','Tx* t, u32 a, u32 b, u32 c','P2Txjjj',O,'void',500)
-O=[]
-for mi in ('u32','int'):
- h='''struct De { int m_0, m_4; u32 m_8; u8 m_12; u32 m_16, m_20; u16 m_24, m_26; u8 m_28, m_29; u16 m_30, m_32; };
-struct Sf { u32 m_0, m_4, m_8, m_12; %s m_16, m_20; int m_24; u32 m_28, m_32; u8 m_36, m_37; };
-extern "C" int fn_00b7ff60(De*, u32);
-'''%mi
- for q1 in ('d.m_12','r'):
-  for q2 in ('d.m_0','q'):
-   a=sw('s->m_16',q1,((1,3),(2,4),(0,0)),5); b=sw('s->m_20',q2,((2,5),(4,2),(1,4)),1)
-   if q1=='r': a='u8 r; '+a+' d.m_12 = r;'
-   if q2=='q': b='int q; '+b+' d.m_0 = q;'
-   for o in itertools.permutations(('d.m_29 = s->m_36;','d.m_28 = s->m_37;','d.m_16 = s->m_28;','d.m_20 = s->m_32;')):
-    O.append((h,'De d; %s %s %s d.m_24 = s->m_8; d.m_26 = s->m_12; fn_00b7ff60(&d, 0); s->m_0 = d.m_30; s->m_4 = d.m_32; switch (d.m_4) { case 1: s->m_24 = 1; break; case 2: s->m_24 = 2; break; }'%(' '.join(o),a,b)))
-A('00b47e14','Sf* s','P2Sf',O,'void',700)
-O=[]
-h='struct Tm { char z[16]; u32 m_16; char y[30]; u16 m_50; char x[12]; u32 m_64; u32 m_68; u32 m_72; };\n'
-for st in ('u32* p = (u32*)((char*)t + t->m_64 + t->m_16);','char* c = (char*)t + t->m_64; c += t->m_16; u32* p = (u32*)c;','u32* p = (u32*)el(t, t->m_64);'):
- for f in ('static inline char* el(const Tm* t, int i) { char* c = (char*)t + i; c += t->m_16; return c; }\n',):
-  for nn,mm in (('u16','t->m_50'),('int','t->m_50')):
-   for lp in ('for (u16 i = 0; i != n; i++) if (p[i] == id) return i; return n;','if (n) { u16 i = 0; do { if (p[i] == id) return i; i++; } while (i != n); } return n;','u16 i; for (i = 0; i != n; i++) if (p[i] == id) return i; return i;'):
-    for rr in ('','u16 r0 = n; '): O.append((h+f,'%s n = %s; %s%s %s'%(nn,mm,rr,st,lp if not rr else lp.replace('return n','return r0'))))
-for sg in ('u32 id',): A('00b60a50','Tm* t, u32 id','P2Tmj',O,'int',500)
-O=[]
-for f in ('static inline char* el(const Tm* t, int i) { char* c = (char*)t + i; c += t->m_16; return c; }\n','static inline char* el(const Tm* t, u32 i) { char* c = (char*)t + i; return c + t->m_16; }\n'):
- h2=h+f+'extern "C" void fn_00bc8580(void*, const void*, u32);\nstatic inline u32 mn(u32 a, u32 b) { return a < b ? a : b; }\nstatic inline const u32& mr(const u32& a, const u32& b) { return b < a ? b : a; }\nstatic inline void cp(void* o, const void* s, u32 n) { fn_00bc8580(o, s, n & ~15); }\nstruct R48 { char z[48]; } __attribute__((aligned(16)));\n'
- for nn in ('u32 n = t->m_50; if (n > m) n = m;','u32 n = mn(t->m_50, m);','int n = t->m_50; if ((u32)n > m) n = m;','u32 n = mr(t->m_50, m);'):
-  for q in ('fn_00bc8580(o, el(t, t->m_72), n * 48 & ~15);','cp(o, el(t, t->m_72), n * 48);','cp(o, el(t, t->m_72), n * sizeof(R48));'): O.append((h2,nn+' '+q))
-A('00b60c30','Tm* t, void* o, u32 m','P2TmPvj',O,'void',500)
+# qw2.py SECS SEED ADDR...: quicksort forms with wrapper depth on swap, middle, compare and the outer function
+import sys; XR9=sys.argv[1:]; sys.argv=['x','1']
+import qgo; from qgo import *
+import random,time
+def chain(name,sig,args,ret,d,tp='class T'):
+    r='' ; 
+    for i in range(1,d+1): r+='template <%s> static inline %s %s%d(%s) { %s%s%s(%s); }\n'%(tp,ret,name,i,sig,'' if ret=='void' else 'return ',name,'' if i==1 else str(i-1),args)
+    return r
+WX=dict(sd=range(6),ms=('-','h','s','hs'),lt=range(4),ij=('-','v','k'),q=range(4),nd=('-','a','b','c'))
+def form2(k,x):
+    f=form(k[:6]); sd,ms,lt,ij,q,nd=x; w=k[5]; tl='class T, class L'
+    pre,body=f.split('template <class T, class L> inline void quickSortRecursive',1) if w in 'irp' else ('',f.split('template <class T, class L> inline void quickSortRecursive',1)[1])
+    if sd:
+        if w in 'xd': return None
+        pre+=chain('sw','T& a, T& b' if w=='r' else 'T* a, int i, int j','a, b' if w=='r' else 'a, i, j','void',sd); body=body.replace('sw(','sw%d('%sd)
+    if ms!='-':
+        e={'h':'mid_(d, h)','s':'(d + h) / 2','hs':'mid_(d, h) '}[ms]
+        if 'mid_' in e: pre+='static inline int mid_(int a, int b) { return (a + b) >> 1; }\n'
+        body=body.replace('(d + h) >> 1',e)
+    if lt:
+        pre+='template <class T, class L> static inline bool lt_(L& less, const T& a, const T& b) { return less(a, b); }\n'
+        for i in range(1,lt): pre+='template <class T, class L> static inline bool lt_%d(L& less, const T& a, const T& b) { return lt_%s(less, a, b); }\n'%(i,'' if i==1 else str(i-1))
+        n='lt_%s('%('' if lt==1 else str(lt-1)); body=body.replace('while (less(','while (%sless, '%n)
+    if ij=='v': body=body.replace('j++;','++j;').replace('i--;','--i;')
+    if ij=='k': body=body.replace('(T* a, int d, int h, L less) {','(T* p, int d, int h, L less) { T* a = p;')
+    if nd=='a': body=body.replace('while (','while (true && ')if 0 else body.replace('int i, j;','int i; int j;').replace('int j, i;','int j; int i;')
+    if nd=='b': body=body.replace('quickSortRecursive(a, d, i, less)','quickSortRecursive<T, L>(a, d, i, less)')
+    if nd=='c': body=body.replace('T* a, int d, int h, L less','T* const a, int d, int h, const L less') if 'T* p' not in body else body
+    q_=''
+    r=pre+'template <class T, class L> inline void quickSortRecursive'+body
+    return r,q
+def src2(a,k,n):
+    r=form2(k[:6],k[7:]); 
+    if r is None: return None
+    r,q=r; op=k[6]
+    if a in Z: d,sig=Z[a]; qq=Q.replace('O()','cmpf').replace('void ff',sig+'\nvoid ff')
+    else:
+        d,e=qt.X[a]
+        if op>=10: d=qt.BM+d; op-=10
+        d+='struct O { inline %s { %s } };\n'%(qt.OP[op],e); qq=Q
+    if q:
+        c=''.join('template <class T, class L> static inline void quickSort%d(T* a, int n, L less) { quickSort%s(a, n, less); }\n'%(i,'' if i==1 else str(i-1)) for i in range(1,q+1))
+        i=qq.rindex('\n',0,qq.index('void ff')); h=qq[i:].index('void ff'); cc=qq[i:]; qq=qq[:i]+'\n'+c+cc.replace('quickSort(','quickSort%d('%q)
+    return PRE+d+''.join('extern int d%d;'%z for z in range(n))+'\n'+r+qq
+AXQ=(OD,IN,CO,TL,ED,SW,[x+10*y for x in range(len(qt.OP)) for y in (0,1)])+tuple(list(v) for v in WX.values())
+if __name__=='__main__':
+    rnd=random.Random(int(XR9[1])); t0=time.time(); AA=XR9[2:]; T={a:bat.target(a) for a in AA}; P={a:[] for a in AA}; seen=set()
+    def g(j):
+        q,(a,k,n)=j; s=src2(a,k,n)
+        if s is None: return 9999,a,k,n
+        r=comp(q,s); return (9999 if isinstance(r,str) else bat.sc(T[a],r[1])),a,k,n
+    for a in AA:
+        f=S+'/q2_%s.txt'%a
+        if os.path.exists(f): P[a]=[eval(l) for l in open(f)]
+    with ThreadPoolExecutor(4) as ex:
+        while time.time()-t0<float(XR9[0]):
+            J=[]
+            for a in AA:
+                if P[a] and P[a][0][0]==0: continue
+                for _ in range(max(2,64//len(AA))):
+                    if P[a] and rnd.random()<.85:
+                        b=rnd.choice(P[a][:12]); k=[rnd.choice(list(x)) if rnd.random()<.12 else y for x,y in zip(AXQ,b[2])]; n=b[3] if rnd.random()<.6 else rnd.choice((0,rnd.randrange(1021)))
+                    else: k=[rnd.choice(list(x)) for x in AXQ]; n=rnd.choice((0,rnd.randrange(1021)))
+                    if a in Z: k[6]=0
+                    j=(a,tuple(k),n)
+                    if j not in seen: seen.add(j); J.append(j)
+            if not J: break
+            for r in ex.map(g,enumerate(J)):
+                P[r[1]].append(r)
+                if r[0]==0: open(S+'/qs_%s.cpp'%r[1],'w').write(src2(*r[1:]))
+            for a in AA: rnd.shuffle(P[a]); P[a].sort(key=lambda r:r[0]); P[a]=P[a][:40]
+    for a in AA: open(S+'/q2_%s.txt'%a,'w').write('\n'.join(map(repr,P[a]))); print(*P[a][0])
