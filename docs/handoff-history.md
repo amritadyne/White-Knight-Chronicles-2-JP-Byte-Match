@@ -178,6 +178,13 @@ Add a finished session's notes at the top of "Sessions".
     - `mr r29,r3; mr r31,r4` around a call with no argument set up = the callee takes no arguments (00996604);
     - a script value clamped to 0..60000: `cv(float f) { if (f > 600.0f) return 60000; if (f < 0.0f) return 0; return (u16)(f * 100.0f); }` (0042dd1c);
     - vectors taken apart with `stvewx`/`lfsx`: `vec_extract` from `wkc2_ppu.h` (00064188).
+  - **Finish the near misses** (the best yield per minute so far: 250 open functions were within 5% of exact, 625 within 10%). Two searches over all of them, then by hand:
+    - `tools/research/menu/sig.py OUT LIST LIMIT`: the signatures of the called functions. **A callee declared to return a value (`int` instead of `void`) gets its first
+      argument moved last** (`li r5; mr r4; mr r3` instead of `mr r3; mr r4; li r5`): 00656504, 00965b60 (virtual), 0055f034, 006ff084; also parameter types and one argument more or less;
+    - `flall.py LIST LIMIT`: one or two compiler flags added or removed (00364634 `-fno-cse-skip-blocks`, 0046bc3c, 001c500c `-fno-sched-interblock`);
+    - an extra `mr r4,rN`/`li r4,1` before a call = the callee takes another argument (00338f1c, 003446ac); an extra `mr r3` in ours = it takes none (002f6ac0);
+    - `extsw r3,r3` in ours after a call = the callee returns `s64` (001321cc); `lwz` of a member before the test above it = initialised earlier (001bde60);
+    - `or rA,rB,rA` against `or rA,rA,rB` in a loop: the type of the variable, `u8 r` instead of `u32 r` (0055a234); `V v; memset(&v, 0, 8)` instead of `V v = {0}` (007ed35c).
   - **Real C++ constructors** (162 pairs of adjacent identical functions below 0xa1ff20 are the C1/C2 copies of a constructor or the D1/D2 copies of a destructor;
     597 open functions stored a vtable). Write a real class and add `// as ._ZN<class>C1Ev ADDR` to the template (0009b1b8, 00727370, 0078de7c, 007196e8, 00745b64, 0051aa1c, 001c500c):
     - the order of the member initialisers matters little, the statement order in the body matters: `tools/research/menu/cto.py OUT FILE` climbs over it (statements of every
