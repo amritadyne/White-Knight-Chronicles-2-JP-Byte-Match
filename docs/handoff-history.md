@@ -7094,6 +7094,9 @@ Add a finished session's notes at the top of "Sessions".
   of their own `throw()` (0050bf68, 0050c1d0, nine 32-byte members of fn_00c2c508); the same for an
   `operator new` that would otherwise add a `cmpdi r4,-1` filter (00401384 .039). 73 functions without source
   have `_Unwind_Resume` and at most one branch, most of them constructor/destructor pairs.
+  A callee declared `int` where it was `void` changes the order around every call (008fa4a8 .176 to 0, eighteen calls
+  in a row whose `mr r4` and `lwz r3` were swapped). A `struct H` passed by value twice: copy it field by field
+  in the order `b, a, c` (008c5564, as in 008796bc).
 - Cloud session, 2026-12-13 (evening): the batch measured in
   `tools/research/lift_next.py` is merged into tools/lift.py (member-object
   virtual calls, per-load vtable guess `vtable_loads()` on a retry,
