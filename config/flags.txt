@@ -4349,3 +4349,7 @@ src/game/pair_005782a4.cpp -O2 -fno-strict-aliasing
 src/game/pair_0002dae0.cpp -O2 -fno-schedule-insns
 src/game/pair_0041dda0.cpp -O2 -fno-tree-ter
 src/game/pair_006ab5e8.cpp -O2 -fno-schedule-insns -fno-tree-ter
+src/game/pair_000bc1d8.cpp -O2 -fno-tree-pre
+src/game/pair_0039ee78.cpp -O2 -fno-ivopts
+src/game/pair_0049bb94.cpp -O2 -fno-strict-aliasing
+src/game/pair_0082c5dc.cpp -O2 -fexceptions

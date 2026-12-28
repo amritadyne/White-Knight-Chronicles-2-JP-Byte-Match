@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" static void __attribute__((noinline)) stub_0002d800(void* p0, void* p1, int p2) { __asm__ volatile ("" :  : "r"(p0), "r"(p1), "r"(p2)); } enum YN { NO, YES }; struct E { u32 z[2]; u16 f; char p[6]; }; struct S { u32 z; u32 n; char p[16]; E* e; }; extern "C" { YN fn_0002d8c8(S* s) { E* e = s->e; if (!e) return NO; for (u32 i = 0; i < s->n; i++, e++) if (e->f & 2) stub_0002d800(s, e, 1); return YES; } }
