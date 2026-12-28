@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct V4x { u32 a, b, c, d; }; struct E { V4x a, b; u32 c; u32 f : 1; E() {} }; struct L { char p[9916]; E e[24]; u16 n; }; struct S { char p[8]; L* l; }; extern "C" void fn_003f6450(S* s) { if (!s->l) return; for (u16 i = 0; i < s->l->n; i++) { E* a = &s->l->e[i]; if (a->f) continue; for (u16 j = i + 1; j < s->l->n; j++) { E* b = &s->l->e[j]; if (b->f) { E t = *a; *a = *b; *b = t; break; } } } }

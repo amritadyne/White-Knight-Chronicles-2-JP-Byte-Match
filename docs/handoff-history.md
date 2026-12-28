@@ -7107,6 +7107,20 @@ Add a finished session's notes at the top of "Sessions".
   into a local first when the outer call's global address is loaded after it (00232ba8). Declare parameters as
   pointers, not u32, when the target holds one extended copy per argument (003b5758). A `struct H` passed by value twice: copy it field by field
   in the order `b, a, c` (008c5564, as in 008796bc).
+  **Declarations of data** (`tools/research/menu/vn.py`): `const`, `volatile` or hidden globals and `const volatile` members, tried greedily: 0063acb4, 005f691c, 007e65f8,
+  007e66b4. `vm.py` runs vi, vj, vk together. `permst.py FILE "a; b; c;"` tries every order of a run of statements (009ab388, 000e74f4).
+  **More forms found by hand:**
+  - A null test whose *null* case is laid out first (`bne` to a block far below) is a test of an `int`/`u32` (an offset or handle), not a pointer; a pointer gives `beq` to the null case
+    (000d0354, 0044d218, 00128e84; the other way round 004229b0).
+  - A null test kept after the same pointer was written through: two pointers, `void* pp = alloc(); Pt* p = (Pt*)pp; p->id = n; ... if (pp) free(pp)` (00145654).
+  - A struct copy that moves only the used bytes (37 of 40): the struct has a constructor of its own (003f6450).
+  - `K k(5); return alloc(k.k, n, 0);` in two inline functions shares one stack slot; an unused `K(5);` temporary takes another (00145654).
+  - `rlwinm rX,rX,N,N,31; rotlwi rX,rX,32-N` clears the N bits after the first N, i.e. `u32 z : N; u32 f : N` with `f = 0` (003c50fc, 00217098).
+  - `cmplwi r30,5` on an unmasked parameter before a switch table = `u16` parameter (008c0c18). `beq-` on a null test = pointer-typed parameter (008c9670).
+  - A struct passed by value to a same-file function: `stub(void* a, Q q) { asm("" : : "r"(a), "r"(&q)); }` (00372024).
+  - Reference-counted handles written as a class (copy constructor, destructor, `operator=` with the self test) match whole functions at once (0020e104, 0093e150).
+  - Lua functions: early exits through `if (!x || s.count() <= 1) return s.none();` and the array append as an inline method that returns when full (00287754).
+  - `cmpdi` on a pointer parameter that is also used later: `T* const k` (0008ae24).
 - Cloud session, 2026-12-13 (evening): the batch measured in
   `tools/research/lift_next.py` is merged into tools/lift.py (member-object
   virtual calls, per-load vtable guess `vtable_loads()` on a retry,

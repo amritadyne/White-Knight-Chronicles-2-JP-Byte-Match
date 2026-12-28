@@ -1,0 +1,4 @@
+#include "wkc2.h"
+
+extern "C" { static int __attribute__((noinline)) stub_00431684(int p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } extern "C" static int __attribute__((noinline, pure)) stub_00431834(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" void* fn_004318b0(int a0, void* a1) { int t0; int t1; int t2; int t3; int t4; t0 = stub_00431834((int)(a0)); switch (t0) { case 1223850265: { t3 = stub_00431684((int)(a0), (int)(0)); t4 = stub_00431684((int)(a0), (int)(1)); __typeof__((float)(int)((int)(short)(t3))) hq5_ = (float)(int)((int)(short)(t3)); return (void*)((u32)(((float)(int)((int)(short)(t4)) * 0.10000000149011612f) * (float)(u32)(a1) + hq5_)); } case 2059672475: case 230894349: { t1 = stub_00431684((int)(a0), (int)(0)); t2 = stub_00431684((int)(a0), (int)(1)); return (void*)((u32)((int)(short)(t1)) | (u32)((u32)(t2) << 16)); } default: { return (void*)(0); } } } }

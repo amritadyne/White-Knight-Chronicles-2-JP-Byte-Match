@@ -4409,3 +4409,6 @@ src/game/pair_00126e08.cpp -O2 -fno-strict-aliasing
 src/game/pair_00217098.cpp -O2 -fno-tree-ter
 src/game/pair_0063d050.cpp -O2 -fno-strict-aliasing
 src/game/pair_00969010.cpp -O2 -fno-tree-dominator-opts -fno-gcse
+src/game/pair_0020e104.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_004318b0.cpp -O2 -fno-if-conversion
+src/game/pair_005f691c.cpp -O2 -fno-tree-dominator-opts
