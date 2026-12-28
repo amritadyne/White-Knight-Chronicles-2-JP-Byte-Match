@@ -4445,5 +4445,6 @@ src/game/pair_0006b07c.cpp -O2 -fno-tree-copyrename
 src/game/pair_001a32b0.cpp -O2 -fno-tree-ter -fno-if-conversion
 src/game/pair_00a1c658.cpp -O0
 src/game/pair_00674c2c.cpp -O2 -fno-gcse
+src/game/pair_00a1fc20.cpp -O0
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing
