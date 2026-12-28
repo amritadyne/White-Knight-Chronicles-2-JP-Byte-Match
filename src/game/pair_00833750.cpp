@@ -1,0 +1,5 @@
+#include "wkc2.h"
+inline bool Bx(int v) { return v; } struct F { u32 a:28; u32 b:1; u32 c:3; }; struct S { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void w(void*, void*, void*); virtual void w1(); virtual int x(void*, void*); virtual void y(void*, u32, u32, float); char p[44]; u32 a, b; F f; };
+extern "C" {
+extern "C" int fn_00833750(S* s, float f, void* a, void* b, void* c) {  F he0_ = s->f; if (!Bx(he0_.b)) s->w(a, b, c); s->x(a, c); s->y(a, s->a, s->b, f); return 0;  }
+}
