@@ -4,13 +4,42 @@
    the locale code from 0x101c000 up uses it. Files built with it need
    exceptions: "// flags: -O2". */
 #include "wkc2.h"
+#ifndef XS_AI  /* a file may define it as always_inline: the members that must not count against the inlining limit */
+#define XS_AI
+#endif
+#ifndef XS_AIE  /* the same for erase, inside and _Chassign */
+#define XS_AIE
+#endif
+#ifndef XS_AIG  /* the same for size, _Eos and _Grow */
+#define XS_AIG
+#endif
 extern "C" u32 fn_00bbfd74(const u16* s);                        /* wcslen */
+#ifdef XS_CPYT  /* memcpy is throw() */
+extern "C" u16* fn_00bbffc0(u16* d, const u16* s, u32 n) throw();        /* wmemcpy */
+#else
 extern "C" u16* fn_00bbffc0(u16* d, const u16* s, u32 n);        /* wmemcpy */
+#endif
 extern "C" u16* fn_00bc0070(u16* d, u16 c, u32 n);               /* wmemset */
+#ifdef XS_WMT  /* wmemmove is throw() */
+extern "C" u16* fn_00bbfff0(u16* d, const u16* s, u32 n) throw();
+#else
 extern "C" u16* fn_00bbfff0(u16* d, const u16* s, u32 n);        /* wmemmove */
+#endif
+#ifdef XS_LENT  /* strlen declared throw() */
+extern "C" u32 fn_00b93984(const char* s) throw();
+#else
 extern "C" u32 fn_00b93984(const char* s);                       /* strlen */
+#endif
+#ifdef XS_CPYT  /* memcpy is throw() */
+extern "C" char* fn_00b90ec8(char* d, const char* s, u32 n) throw();     /* memcpy */
+#else
 extern "C" char* fn_00b90ec8(char* d, const char* s, u32 n);     /* memcpy */
+#endif
+#ifdef XS_MY2  /* memmove declared throw(), my() tests m_r < BUF */
+extern "C" char* fn_00b9148c(char* d, const char* s, u32 n) throw();
+#else
 extern "C" char* fn_00b9148c(char* d, const char* s, u32 n);     /* memmove */
+#endif
 extern "C" char* fn_00b9c180(char* d, int c, u32 n) throw();            /* memset */
 extern "C" void* fn_00bb3384(u32 n, int al);                     /* allocate */
 extern "C" void fn_00bada68(void* p) throw();                            /* operator delete */
@@ -73,16 +102,39 @@ template <class E> struct Bs : Bv<E> {
   union { E b[BUF]; E* p; } u;
   u32 m_n, m_r;
   static void as(E& a, const E& b) { a = b; }
+#ifdef XS_MY2
+  E* my() { return m_r < BUF ? u.b : u.p; }
+#else
   E* my() { return BUF <= m_r ? u.p : u.b; }
+#endif
   const E* my() const { return BUF <= m_r ? u.p : u.b; }
 #ifdef XS_TIDY_CALL
   const E* cstr() const { return my(); }
 #endif
-  u32 size() const { return m_n; }
+  XS_AIG u32 size() const { return m_n; }
   u32 max_size() const { u32 n = (u32)-1 / sizeof(E); return n <= 1 ? 1 : n - 1; }
-  void eos(u32 n) { as(my()[m_n = n], E()); }
-  bool inside(const E* q) { if (q < my() || my() + m_n <= q) return false; else return true; }
+  XS_AIG void eos(u32 n) { as(my()[m_n = n], E()); }
+  XS_AIE bool inside(const E* q) { if (q < my() || my() + m_n <= q) return false; else return true; }
+#ifdef XS_DTD  /* _Tidy for the destructor: dead code makes it the last choice for inlining */
+  void tidyd(bool built = false, u32 n = 0) { u32 q_ = n; q_ = q_ * 3 + 1; q_ = q_ * 4 + 1; q_ = q_ * 5 + 1; q_ = q_ * 6 + 1; q_ = q_ * 7 + 1; q_ = q_ * 8 + 1;
+    if (!built) ;
+    else if (BUF <= m_r) {
+      E* p = u.p;
+      if (0 < n) T::cpy(u.b, p, n);
+      this->al.deallocate(p, m_r + 1);
+    }
+    m_r = BUF - 1;
+    eos(n);
+  }
+#endif
   void tidy(bool built = false, u32 n = 0) {
+#ifdef XS_TDW  /* dead code: the last choice for inlining */
+    u32 q_ = n; q_ = q_ * 3 + 1; q_ = q_ * 4 + 1; q_ = q_ * 5 + 1; q_ = q_ * 6 + 1; q_ = q_ * 7 + 1; q_ = q_ * 8 + 1; q_ = q_ * 9 + 1; q_ = q_ * 10 + 1; q_ = q_ * 11 + 1; q_ = q_ * 12 + 1; q_ = q_ * 13 + 1; q_ = q_ * 14 + 1; q_ = q_ * 15 + 1; q_ = q_ * 16 + 1; q_ = q_ * 17 + 1; q_ = q_ * 18 + 1; q_ = q_ * 19 + 1; q_ = q_ * 20 + 1; q_ = q_ * 21 + 1; q_ = q_ * 22 + 1; 
+#if XS_TDW == 3
+    q_ = q_ * 3 + 1; q_ = q_ * 4 + 1; q_ = q_ * 5 + 1; q_ = q_ * 6 + 1; q_ = q_ * 7 + 1; q_ = q_ * 8 + 1; q_ = q_ * 9 + 1; q_ = q_ * 10 + 1; q_ = q_ * 11 + 1; q_ = q_ * 12 + 1; q_ = q_ * 13 + 1; q_ = q_ * 14 + 1; q_ = q_ * 15 + 1; q_ = q_ * 16 + 1; q_ = q_ * 17 + 1; q_ = q_ * 18 + 1; q_ = q_ * 19 + 1; q_ = q_ * 20 + 1; q_ = q_ * 21 + 1; q_ = q_ * 22 + 1; 
+    q_ = q_ * 3 + 1; q_ = q_ * 4 + 1; q_ = q_ * 5 + 1; q_ = q_ * 6 + 1; q_ = q_ * 7 + 1; q_ = q_ * 8 + 1; q_ = q_ * 9 + 1; q_ = q_ * 10 + 1; q_ = q_ * 11 + 1; q_ = q_ * 12 + 1; q_ = q_ * 13 + 1; q_ = q_ * 14 + 1; q_ = q_ * 15 + 1; q_ = q_ * 16 + 1; q_ = q_ * 17 + 1; q_ = q_ * 18 + 1; q_ = q_ * 19 + 1; q_ = q_ * 20 + 1; q_ = q_ * 21 + 1; q_ = q_ * 22 + 1; 
+#endif
+#endif
     if (!built) ;
     else if (BUF <= m_r) {
       E* p = u.p;
@@ -140,18 +192,18 @@ template <class E> struct Bs : Bv<E> {
     return 0 < n;
   }
 #endif
-  bool grow(u32 n, bool trim = false) { return T::grow(this, n, trim); }
+  XS_AIG bool grow(u32 n, bool trim = false) { return T::grow(this, n, trim); }
   bool growd(u32 n, bool trim);
-  void chassign(u32 off, u32 n, E c) { if (n == 1) as(*(my() + off), c); else T::set(my() + off, n, c); }
+  XS_AIE void chassign(u32 off, u32 n, E c) { if (n == 1) as(*(my() + off), c); else T::set(my() + off, n, c); }
   Bs& append(u32 n, E c) { return T::append(this, n, c); }
   Bs& appendd(u32 n, E c);
-  Bs& appendi(u32 n, E c) {
+  XS_AI Bs& appendi(u32 n, E c) {
     if ((u32)-1 - m_n <= n) ((Xb*)this)->xlen();
     u32 k;
     if (0 < n && grow(k = m_n + n)) { chassign(m_n, n, c); eos(k); }
     return *this;
   }
-  Bs& erase(u32 off = 0, u32 n = (u32)-1) {
+  XS_AIE Bs& erase(u32 off = 0, u32 n = (u32)-1) {
     if (m_n < off) ((Xb*)this)->xran();
     u32 k = m_n - off;
     if (k < n) n = k;
@@ -167,7 +219,7 @@ template <class E> struct Bs : Bv<E> {
 #endif
   Bs& assign(const Bs& s, u32 o, u32 n) { return T::assign(this, s, o, n); }
   Bs& assignd(const Bs& s, u32 o, u32 n);
-  Bs& assigni(const Bs& s, u32 o, u32 n) {
+  XS_AI Bs& assigni(const Bs& s, u32 o, u32 n) {
     if (s.size() < o) ((Xb*)this)->xran();
     u32 k = s.size() - o;
     if (n < k) k = n;
@@ -175,6 +227,14 @@ template <class E> struct Bs : Bv<E> {
     else if (grow(k)) { T::cpy(my(), s.my() + o, k); eos(k); }
     return *this;
   }
+#ifdef XS_QN  /* construction from a range, assign inlined */
+  XS_AI Bs& assignz(const E* q, u32 n) {
+    if (inside(q)) return assigni(*this, q - my(), n);
+    if (grow(n)) { T::cpy(my(), q, n); eos(n); }
+    return *this;
+  }
+  XS_AI Bs(const E* q, u32 n) { tidy(); assignz(q, n); }
+#endif
   Bs& assign(const E* q, u32 n) {
     if (inside(q)) return assign(*this, q - my(), n);
     if (grow(n)) { T::cpy(my(), q, n); eos(n); }
@@ -239,8 +299,31 @@ template <class E> struct Bs : Bv<E> {
   struct Inl {};
   Bs(const Bs& s, Inl) { tidy(); assigni(s, 0, (u32)-1); }
   Bs(const E* q) { tidy(); assign(q); }
+#ifdef XS_EQ  /* operator=, reserve and at */
+  XS_AI Bs& operator=(const Bs& s) { if (this != &s) assigni(s, 0, (u32)-1); return *this; }
+  void reserve(u32 n = 0) { if (m_n <= n && m_r != n) { u32 z = m_n; if (grow(n, true)) eos(z); } }
+  E& at(u32 i) { return my()[i]; }
+#endif
+#ifdef XS_CCI  /* copy constructor with assign inlined */
+  XS_AI Bs(const Bs& s) { tidy(); assigni(s, 0, (u32)-1); }
+#else
   Bs(const Bs& s) { tidy(); assign(s, 0, (u32)-1); }
+#endif
   Bs() { tidy(); }
+#ifdef XS_APS  /* operator+= with append inlined */
+  XS_AI Bs& operator+=(const Bs& s) { u32 n = s.size(); if (n == (u32)-1 || (u32)-1 - m_n <= n) ((Xb*)this)->xlen(); u32 k; if (0 < n && grow(k = m_n + n)) { T::cpy(my() + m_n, s.my(), n); eos(k); } return *this; }
+  Bs& operator+=(E c) { return appendi(1, c); }
+#endif
+#ifdef XS_FILLG  /* construction from n characters, _Grow called; XS_FILLG 2 and 3: _Tidy called too */
+#if XS_FILLG == 2
+  Bs(u32 n, E c) { T::tidy(this, false, 0); assigng(n, c); }
+#elif XS_FILLG == 3  /* the same with a dead call to the inline one */
+  Bs(u32 n, E c) { T::tidy(this, false, 0); if (n == (u32)-2) tidy(); assigng(n, c); }
+#else
+  Bs(u32 n, E c) { tidy(); assigng(n, c); }
+#endif
+  Bs& assigng(u32 n, E c) { if (n == (u32)-1) ((Xb*)this)->xlen(); if (grow(n)) { chassign(0, n, c); eos(n); } return *this; }
+#endif
 #ifdef XS_FILL
   Bs(u32 n, E c) { tidy(); assign(n, c); }
   Bs& assign(u32 n, E c) { if (growi(n)) { chassign(0, n, c); eos(n); } return *this; }
@@ -249,10 +332,20 @@ template <class E> struct Bs : Bv<E> {
   Bs& appendy(u32 n, E c) { if ((u32)-1 - m_n <= n) ((Xb*)this)->xlen(); u32 k; if (0 < n && growt(k = m_n + n)) { chassign(m_n, n, c); eos(k); } return *this; }
 #endif
 #endif
-#ifdef XS_TIDY_CALL
+#if defined(XS_TIDY_CALL) && !defined(XS_DTK) && !defined(XS_DTD) && !defined(XS_DTJ)
   ~Bs() { T::tidy(this, true, 0); }
 #else
+#ifdef XS_DTD
+  __attribute__((always_inline)) ~Bs() { tidyd(true); }
+#elif defined(XS_DTJ)  /* the plain one, with XS_TIDY_CALL defined for the rest */
   ~Bs() { tidy(true); }
+#elif defined(XS_DTK)  /* _Tidy inlined or called by the size limit; the dead local stands for the base destructors */
+  ~Bs() { u32 k_ = m_r; k_++; tidy(true); }
+#elif defined(XS_DTIN)  /* destructor always inlined, _Tidy by the size limit */
+  __attribute__((always_inline)) ~Bs() { tidy(true); }
+#else
+  ~Bs() { tidy(true); }
+#endif
 #endif
 };
 inline Bs<char>& Tr<char>::assign(Bs<char>* t, const Bs<char>& s, u32 o, u32 n) { return t->assigni(s, o, n); }

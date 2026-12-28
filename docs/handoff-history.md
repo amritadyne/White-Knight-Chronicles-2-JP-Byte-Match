@@ -16,6 +16,41 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, the C++ library's locale facets (2026-12-28, 12:00 landing): since 41,158**
+  - **Solved families** (all `-O2`, `include/wkc2_xstring.h`, options guarded): numpunct/moneypunct `_Init` 01042f04 01032698 0104a720 01031c64;
+    `_Maklocstr`/time_get init 0103235c; collate do_compare, string `replace` 0104b044 0102cd04; time_put::do_put 0105618c 01032ea0;
+    time_get::do_get_time 0104e08c 0102f0a0, do_get_monthname 0104b6ac; money_put::do_put 01054970 01055770 01042770 0103fdec;
+    money_get::do_get 01053d58 01037248 01054074 01037570; num_put::do_put(double) 01041e90 01042300; `_Getint` 0104beb8 0102dda8;
+    collate do_compare (wide) 01031774; do_get_weekday 0104e458; num_put<u16>: do_put(bool) 0103b7fc, `_Iput` 0103c018;
+    num_get: do_get(bool) 0103f628, `_Getifld` 0103d110 01045e98; time_get::do_get_date 0104cc04 01030220.
+  - **The C library is declared `throw()`** there: strlen, localeconv, memmove, memcpy, wmemcpy, vsnprintf, sprintf, memset. It changes the
+    schedule and, inside a clean-up region, the block layout.
+  - **The limit on inlining into one function** (large-function-insns): near it some copies of a destructor's `_Tidy` are inlined and others
+    called. An always_inline `pad_()` of dead arithmetic reproduces it (only its size counts, 550-800 statements); which copy is left out
+    depends on the destructor (`XS_DTK`, `XS_DTD`, `XS_DTJ`) and on which members are always_inline (`XS_AI`, `XS_AIE`, `XS_AIG`).
+    `padt.py` and `aisr.py` in the branch's `docs/research/fern_wip` sweep both.
+  - **Dead statements shift GCC's value numbering**, and with it operand and comparison order: `{ int k_ = a + b; k_++; }`, or `if (0) ;`
+    before an `else if`. `deadst.py`/`dsq.py` (same folder) try every statement boundary: 00ab5204, 0104b6ac, 0104e458.
+  - **Naming one or both sides** of a comparison or a sum closes many near-misses whose only difference is an operand order: `nmb.py` (same
+    folder) tries every one of them: 00a43938 (`u32 a = m, b = (u32)s;`), 00a93978 (`const int& z = 0; if (c < z)`), 00a7a434.
+  - **`cmpw a,b` against `cmpw b,a` when one side is kept across a call**: GCC puts a variable before an expression. Give both sides a name,
+    `(a_ = *f, b_ = mk(c), a_ == b_)`, and the order of the source stays (0102dda8).
+  - **istreambuf_iterator**: `_Peek` must work through one `Ii* t = (Ii*)this;` and return through `to_char_type(int)`: `extsb`/`clrlwi` before the
+    store and a second, extended copy of the pointer (0104beb8).
+  - **`_Tidy` inlined in three clean-ups and called in the fourth** (0103d110): dead arithmetic inside `tidy` (`XS_TDW`) makes it the first to be
+    dropped at the inlining limit, and which copy goes first depends on whether a constructor also uses it (`XS_FILLG 3`).
+  - In num_put::do_put(bool) `_Lockit`'s unlock is not `throw()`, and the bool overload comes before the long one in the vtable (0103b7fc).
+  - **time_get's `iostate` is an enum**: `st |= getint(...)` through an enum `operator|=` gives the `or r0,r0,r3` and lets GCC move the load of
+    `t->mo` above the store. The iterator derives from an **empty base** (std::iterator): its assignment then copies the block whole (0104cc04).
+    Two increments are calls in the wide copy (`incx`, 0102b48c).
+  - 010579a4 is a linker stub to 00c2eef4 (string `_Tidy`); the wide one is 0102b77c. Copies a file emits are mapped to these.
+  - `*st |= g()` loads `*st` first; `union { int i; u32 u; } o; o.i = g(); *st |= o.u;` gives `or r0,r0,r3` after the call (time_get).
+  - `Z <= c` with a variable Z becomes `c >= Z`; `const E& Z` keeps it. Testing two spellings of one value (`Z <= *q && p[n] <= Q`) avoids the
+    range test. `(E)0` index loops: `int o` in one of two loops moves the compare (0104b6ac).
+  - **Open there**: 0102fb0c (4), 0104ebb4 0102f4b8 (85-94), 010564d0
+    0105652c (tail call without `nop`), then `_Getmfld` 01051358 01034b60, `_Putmfld` 0104f854 01037b64, `_Fput` 01040308, num_get
+    `_Getffld` 01043160 0103933c.
+  - **Dead end**: the order of equal stack slots does not come from an unstable `qsort` in Sony's cc1plus (all 1021 periods tried).
 - **Fern, C++ library streams and Havok's small maths (2026-12-28, 10:00 landing): since 40,940**
   - **Streams, files, facets** (`include/wkc2_xstring.h`, options are guarded): `_Endwrite` 010264c0 01029e3c needs `memset` declared `throw()`;
     `eq_int_type`/`not_eof` take their arguments by reference (overflow 01025f88 01029930); the wide filebuf calls the string's `_Tidy`
