@@ -1,0 +1,10 @@
+#include "wkc2.h"
+extern "C" int fn_00035700(void*); struct FH { char p[24]; void* h; bool ok() { return h != (void*)-1 && fn_00035700(h) && h != (void*)-1; } };  struct DD_ { char p[8596]; }; struct T { u32 z0, z1, z2; const char* n[3]; FH f[3]; DD_ d; }; struct P { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7(); virtual void w8(); virtual void w9(); virtual void w10(); virtual void w11(); virtual void w12(); virtual void w13(); virtual void w14(); virtual T* v60(); virtual void w16(); virtual u32 v68(); }; struct S; extern "C" { void fn_000368d4(FH*, int); int fn_00035700(void*); void* fn_00035e88(const char*, FH*); }
+extern "C" static P* __attribute__((noinline)) stub_002e61e8(S* p0) { P* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" static void __attribute__((noinline)) stub_002e2764(S* p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" static void __attribute__((noinline)) stub_002eefb0(S* p0) { __asm__ volatile ("" : : "r"(p0)); }
+static inline bool ok(FH* f) { return f->h != (void*)-1 && fn_00035700(f->h) && f->h != (void*)-1; } static inline int ok2(FH* f) { if (f->h == (void*)-1) return 0; if (!fn_00035700(f->h)) return 0; return f->h != (void*)-1; }
+static inline int st(FH* f) { if (f->h == (void*)-1) return 0; return fn_00035700(f->h); }
+static inline void op(FH* f, const char* n) { if (st(f) && f->h != (void*)-1) return; f->h = fn_00035e88(n, f); } static inline void op2(FH* f, const char* n) { if (!st(f) || f->h == (void*)-1) f->h = fn_00035e88(n, f); }
+static inline void ld(T* t, int k) { FH* f = &t->f[k]; fn_000368d4(f, 0); const char* n = t->n[k]; if (n && *n) { if (!ok2(f)) f->h = fn_00035e88(n, f); } }
+extern "C" void fn_0030c8dc(S* s) { P* p = stub_002e61e8(s); if (p) { int n = p->v68(); T* t = p->v60(); if (t) { for (int i = 0; i != n; i++, t++) { ld(t, 0); ld(t, 1); ld(t, 2); } } } stub_002e2764(s); stub_002eefb0(s); }
