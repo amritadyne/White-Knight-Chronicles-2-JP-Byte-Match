@@ -1,0 +1,11 @@
+from ia1 import *
+b=open(S+'/hp/ia1.cpp').read()
+RV='void rv(int k) { const int o = cap(); if (o < k) { int c2 = 2 * o; rs(k < c2 ? c2 : k, sizeof(T)); } }'; assert RV in b
+SS='void ss(int k) { rv(k); n = k; }'; assert SS in b
+X='T* xb(int k) { const int o = n; ss(o + k); return d + o; }'
+RVS=[RV,'void rv(int k) { if (cap() < k) { int c2 = 2 * cap(); rs(k < c2 ? c2 : k, sizeof(T)); } }','void rv(int k) { const int o = cap(); if (o < k) { const int c2 = 2 * o; const int z = k < c2 ? c2 : k; rs(z, sizeof(T)); } }','void rv(int k) { const int o = cap(); if (o < k) { const int c2 = 2 * o; if (k < c2) rs(c2, sizeof(T)); else rs(k, sizeof(T)); } }','void rv(int k) { sr(*this, k); } static void sr(Ar& a, int k) { const int o = a.cap(); if (o < k) { const int c2 = 2 * o; a.rs(k < c2 ? c2 : k, sizeof(T)); } }','void rv(int k) { const int o = cap(); if (k > o) { const int c2 = 2 * o; rs(k < c2 ? c2 : k, sizeof(T)); } }','void rv(int k) { const int o = cap(); if (o < k) { const int c2 = 2 * o; rs(k > c2 ? k : c2, sizeof(T)); } }','void rv(int k) { const int o = cap(); if (o >= k) return; const int c2 = 2 * o; rs(k < c2 ? c2 : k, sizeof(T)); }']
+sfx='struct Pt {'
+SSS=[SS,'void ss(int k) { r2(k); n = k; } void r2(int k) { const int o = cap(); if (k > o) { const int c2 = 2 * o; rs(k < c2 ? c2 : k, sizeof(T)); } }','void ss(int k) { r2(k); n = k; } void r2(int k) { const int o = cap(); if (k > o) { const int c2 = 2 * o; if (k < c2) rs(c2, sizeof(T)); else rs(k, sizeof(T)); } }']
+XS=[X,'T* xb(int k) { const int o = n; const int m = o + k; rv(m); n = m; return d + o; }','T* xb(int k) { const int o = n; const int m = n + k; r3(m); n = m; return d + o; } void r3(int k) { const int o = cap(); if (k > o) { const int c2 = 2 * o; rs(k < c2 ? c2 : k, sizeof(T)); } }','T* xb(int k) { const int o = n; const int m = k + o; ss(m); return d + o; }','T* xb(int k) { const int o = n; ss(k + o); return &d[o]; }']
+s=cds('00d74f50',b,[('rv',RV,RVS),('ss',SS,SSS),('x',X,XS),('or','m_20.rv(a); m_32.rv(b); m_8.ss(n);',['m_20.rv(a); m_32.rv(b); { Ar<Pt>& q = m_8; q.ss(n); }','{ Ar<u16>& q = m_20; q.rv(a); } { Ar<u32>& q = m_32; q.rv(b); } m_8.ss(n);','m_20.rv(0 + a); m_32.rv(b + 0); m_8.ss(n);']),('dec','int a = 0, b = 0;',['int b = 0, a = 0;','int a = 0; int b = 0; Ar<u16>& q_ = m_20;'])],secs=90)
+show(s); raw(s,n=0,m=40)

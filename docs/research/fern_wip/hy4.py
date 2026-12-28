@@ -1,28 +1,11 @@
-import hy3; from hy3 import *
-z1=dict(F['00b16bcc'])['i100u0']; F.clear()
-B1='u32 l = z[i]; for (u32 k = 0; k < l; k++) d[k] = s[l - 1 - k]; s += l; d += l;'; assert B1 in z1
-C=['for (u32 k = 0; k < z[i]; k++) d[k] = s[z[i] - 1 - k]; s += z[i]; d += z[i];',
-'const u32 l = z[i]; const u8* e = s; e += l; for (u32 k = 0; k < l; k++) d[k] = *(e - 1 - k); s += l; d += l;',
-'u32 l = z[i]; const u8* e = s; e += l; const u8* g = e - 1; for (u32 k = 0; k < l; k++) d[k] = *g--; s = e; d += l;',
-'u32 l = z[i]; const u8* e = s + l; for (u32 k = 0; k < l; k++) d[k] = *(e - 1 - k); s = e; d += l;',
-'u32 l = z[i]; const u8* e = s + l; for (u32 k = 1; k <= l; k++) *d++ = *(e - k); s = e;',
-'u32 l = z[i]; u32 h = l; for (u32 k = 0; k < l; k++) { h--; d[k] = s[h]; } s += l; d += l;',
-'u32 l = z[i]; for (u32 k = l; k > 0; k--) d[l - k] = s[k - 1]; s += l; d += l;',
-'u32 l = z[i]; for (u32 k = 0; k < l; k++) d[k] = s[(l - 1) - k]; s = (const u8*)((u32)s + l); d += l;',
-'rv(d, s, z[i]); s += z[i]; d += z[i];','u32 l = z[i]; rv(d, s, l); s += l; d += l;','s = rv2(d, s, z[i]); d += z[i];',
-'rw(d, s, z[i]);']
-RV=['static inline void rv(u8* d, const u8* s, u32 l) { for (u32 k = 0; k < l; k++) d[k] = s[l - 1 - k]; }\n',
-'static inline void rv(u8* d, const u8* s, u32 l) { const u8* e = s + l - 1; for (u32 k = 0; k < l; k++) *d++ = *e--; }\n',
-'static inline void rv(void* a, const void* b, u32 l) { u8* d = (u8*)a; const u8* s = (const u8*)b; for (u32 k = 0; k < l; k++) d[k] = s[l - 1 - k]; }\n']
-R2='static inline const u8* rv2(u8* d, const u8* s, u32 l) { for (u32 k = 0; k < l; k++) d[k] = s[l - 1 - k]; return s + l; }\nstatic inline void rw(u8*& d, const u8*& s, u32 l) { for (u32 k = 0; k < l; k++) d[k] = s[l - 1 - k]; s += l; d += l; }\n'
-for c,x in enumerate(C):
-  for r,v in enumerate(RV):
-    if r and 'rv(' not in x: continue
-    for q in range(5):
-      t=z1.replace(B1,x).replace('static inline u8* swn(',v+R2+'static inline u8* swn(')
-      if q==1: t=t.replace('const u8* s = (const u8*)p; u8* d = r;','u8* d = r; const u8* s = (const u8*)p;')
-      if q==2: t=t.replace('const u8*','u8*').replace('= (u8*)p','= (u8*)p').replace('sw2(const','sw2(const')
-      if q==3: t=t.replace('u32 l =','int l =')
-      if q==4: t=t.replace('const u32* z, int c)','u32* z, int c)').replace('const u8* s = (const u8*)p;','const char* s = (const char*)p;')
-      A_('00b16bcc','%x%d%d'%(c,r,q),t)
-if __name__=='__main__': main()
+from hy1 import *
+A='void Ow::st(u32 k, Et* e) {'; i=u.index(A); j=u.index('\n// as',i); BODY=u[i:j]
+fr='int fi(u32 k, const Et* e) const { int i = m_12.get(k, -1); while (i != -1) { if (m_0[i].e == e) break; i = m_0[i].nx; } return i; } int fi2(u32 k, const Et* e) const { for (int i = m_12.get(k, -1); i != -1; i = m_0[i].nx) if (m_0[i].e == e) return i; return -1; } int fi3(u32 k, const Et* e) const { int i = m_12.get(k, -1); while (i != -1 && m_0[i].e != e) i = m_0[i].nx; return i; }\n int al() {'
+w=u.replace('int al() {',fr)
+B=[BODY]+[A+' const u32 o = e->m_0; if (o) { const int i = m_20.%s(o, e); if (i != -1) { if (o == k) return; m_20.rem(i, o); } }\n  if (k) m_20.add(k, e); e->m_0 = k; }'%f for f in ('fi','fi2','fi3')]
+B+=[A+' const u32 o = e->m_0; if (o) { int i = m_20.m_12.get(o, -1); while (i != -1) { if (m_20.m_0[i].e == e) { if (o == k) return; m_20.rem(i, o); break; } i = m_20.m_0[i].nx; } }\n  if (k) m_20.add(k, e); e->m_0 = k; }',
+ A+' MM& t = m_20; const u32 o = e->m_0; if (o) { const int i = t.fi(o, e); if (i != -1) { if (o == k) return; t.rem(i, o); } }\n  if (k) t.add(k, e); e->m_0 = k; }',
+ A+' const u32 o = e->m_0; if (o) { for (int i = m_20.gf(o); i != -1; i = m_20.nx(i)) if (m_20.gv(i) == e) { if (o == k) return; m_20.rem(i, o); break; } }\n  if (k) m_20.add(k, e); e->m_0 = k; }']
+w=w.replace('int fi(u32','int gf(u32 k) const { return m_12.get(k, -1); } int nx(int i) const { return m_0[i].nx; } Et* const& gv(int i) const { return m_0[i].e; } int fi(u32')
+V=[(str(k)+x,(BODY,y),(R0,R1)) for k,y in enumerate(B) for x,(R0,R1) in {'':('int f;','int f;'),'x':('m_0.ex();','m_0.ex2();')}.items()]
+if __name__=='__main__': s=go('00cdb170',w,V,m=0); 

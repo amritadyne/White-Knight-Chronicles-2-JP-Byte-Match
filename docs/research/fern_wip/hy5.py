@@ -1,30 +1,9 @@
-import hy4; from hy4 import *
-F.clear()
-SD='const u8* s = (const u8*)p;'; assert SD in z1
-X={}
-X['0']=(SD,B1)
-X['1']=('u32 s = (u32)p;','u32 l = z[i]; for (u32 k = 0; k < l; k++) d[k] = *(const u8*)(s + l - 1 - k); s += l; d += l;')
-X['2']=('u32 s = (u32)p;','u32 l = z[i]; const u8* e = (const u8*)(s + l); for (u32 k = 0; k < l; k++) d[k] = *--e; s += l; d += l;')
-X['3']=(SD,'u32 l = z[i]; const u8* e = &s[l - 1]; for (u32 k = 0; k < l; k++) d[k] = *e--; s += l; d += l;')
-X['4']=('u32 o = 0; const u8* s = (const u8*)p;','u32 l = z[i]; for (u32 k = 0; k < l; k++) d[k] = s[l - 1 - k]; s += l; d += l;')
-X['5']=('const u8* s = (const u8*)p;','u32 l = z[i]; const u8* e = s; e += l; for (const u8* g = e; g != s; ) *d++ = *--g; s = e;')
-X['6']=(SD,'const u8* e = s + z[i]; for (u32 k = 0; k < z[i]; k++) d[k] = *(e - 1 - k); s = e; d += z[i];')
-X['7']=(SD,'const u8* e = s + z[i] - 1; for (u32 k = 0; k < z[i]; k++) d[k] = *e--; s += z[i]; d += z[i];')
-X['8']=(SD,'u32 l = z[i]; for (u32 k = 0; k < l; k++) { d[k] = *(s + l - 1); --s; } s += l; s += l; d += l;')
-X['9']=(SD,'unsigned long l = z[i]; for (u32 k = 0; k < l; k++) d[k] = s[l - 1 - k]; s += l; d += l;')
-X['a']=(SD,'const u32& l = z[i]; for (u32 k = 0; k < l; k++) d[k] = s[l - 1 - k]; s += l; d += l;')
-X['b']=(SD,'unsigned short l = z[i]; for (u32 k = 0; k < l; k++) d[k] = s[l - 1 - k]; s += l; d += l;')
-X['c']=(SD,'u32 l = z[i]; u32 k = 0; while (k < l) { d[k] = s[l - 1 - k]; k++; } s += l; d += l;')
-X['d']=(SD,'u32 l = z[i]; const u8* e = s + l; e--; for (u32 k = 0; k < l; k++, e--) d[k] = *e; s += l; d += l;')
-X['e']=(SD,'u32 l; l = z[i]; for (u32 k = 0; k < l; k++) d[k] = s[l - 1 - k]; s += l; d += l;')
-X['f']=(SD,'const u8* s0 = s; u32 l = z[i]; for (u32 k = 0; k < l; k++) d[k] = s0[l - 1 - k]; s = s0 + l; d += l;')
-X['g']=(SD,'u32 l = z[i]; u32 a = l - 1; for (u32 k = 0; k < l; k++) d[k] = s[a--]; s += l; d += l;')
-X['h']=(SD,'u32 l = z[i]; for (u32 k = 0; k < l; k++) d[l - 1 - k] = s[k]; s += l; d += l;')
-UN='const u32* z, int c)'
-for k,(sd,b) in X.items():
-  t=z1.replace(SD,sd).replace(B1,b)
-  A_('00b16bcc',k+'0',t)
-  A_('00b16bcc',k+'1',t.replace('u32 l = z[i];','u32 l = *(z + i);'))
-  A_('00b16bcc',k+'2',t.replace(UN,'const u32 z[32], int c)'))
-  A_('00b16bcc',k+'3',t.replace('u32 z[32];','int z[32];').replace(UN,'const int* z, int c)'))
-if __name__=='__main__': main()
+from hy1 import *
+b=rp(('m_0(0), m_4(0) {}','{ m_0 = 0; m_4 = 0; m_44 = true; }'),(' : { m_0',' { m_0'),(' m_8.m_44 = true;',''))(t)
+o='struct V3 { hkV a, b, c; };'
+OA='A1 { u16 a, b; V3 t; };'; OB='B1 { u16 a, b, c, d; V3 t, s; };'
+fa=(OA,'A1 { u16 a, b; V3 t; void operator=(const A1& o) { a = o.a; b = o.b; t = o.t; } };'); fb=(OB,'B1 { u16 a, b, c, d; V3 t, s; void operator=(const B1& o) { a = o.a; b = o.b; c = o.c; d = o.d; t = o.t; s = o.s; } };')
+V=[]
+for n,x in {'arr':'struct V3 { hkV a[3]; };','v4':'struct V3 { V4 a[3]; };','fl':'struct V3 { float a[12]; } __attribute__((aligned(16)));','op':'struct V3 { hkV a[3]; void operator=(const V3& o) { for (int i = 0; i < 3; i++) a[i] = o.a[i]; } };','opv':'struct V3 { struct Z { V4 a[3]; } z; void operator=(const V3& o) { z = o.z; } };'}.items():
+  for m,ps in {'':[], 'a':[fa],'b':[fb],'ab':[fa,fb]}.items(): V.append((n+m,(o,x),*ps))
+if __name__=='__main__': go('00f6ed18',b,V,m=60)
