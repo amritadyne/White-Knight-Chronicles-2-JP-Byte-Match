@@ -35,7 +35,7 @@ extern "C" char* fn_00b90ec8(char* d, const char* s, u32 n) throw();     /* memc
 #else
 extern "C" char* fn_00b90ec8(char* d, const char* s, u32 n);     /* memcpy */
 #endif
-#ifdef XS_MY2  /* memmove declared throw(), my() tests m_r < BUF */
+#ifdef XS_MY2  /* memmove declared throw(), my() tests m_r < BUF (XS_MY2 2: only the throw()) */
 extern "C" char* fn_00b9148c(char* d, const char* s, u32 n) throw();
 #else
 extern "C" char* fn_00b9148c(char* d, const char* s, u32 n);     /* memmove */
@@ -102,7 +102,7 @@ template <class E> struct Bs : Bv<E> {
   union { E b[BUF]; E* p; } u;
   u32 m_n, m_r;
   static void as(E& a, const E& b) { a = b; }
-#ifdef XS_MY2
+#if defined(XS_MY2) && XS_MY2 + 0 != 2
   E* my() { return m_r < BUF ? u.b : u.p; }
 #else
   E* my() { return BUF <= m_r ? u.p : u.b; }
@@ -310,6 +310,30 @@ template <class E> struct Bs : Bv<E> {
   Bs(const Bs& s) { tidy(); assign(s, 0, (u32)-1); }
 #endif
   Bs() { tidy(); }
+#ifdef XS_INS  /* append of a range and insert, inlined */
+  XS_AI Bs& appends(const Bs& s, u32 o, u32 n) {
+    if (s.size() < o) ((Xb*)this)->xran();
+    u32 k = s.size() - o;
+    if (k < n) n = k;
+    if ((u32)-1 - m_n <= n) ((Xb*)this)->xlen();
+    if (0 < n && grow(k = m_n + n)) { T::cpy(my() + m_n, s.my() + o, n); eos(k); }
+    return *this;
+  }
+  XS_AI Bs& appends(const E* q, u32 n) {
+    if (inside(q)) return appends(*this, q - my(), n);
+    if ((u32)-1 - m_n <= n) ((Xb*)this)->xlen();
+    u32 k;
+    if (0 < n && grow(k = m_n + n)) { T::cpy(my() + m_n, q, n); eos(k); }
+    return *this;
+  }
+  XS_AI Bs& insert(u32 o, u32 n, E c) {
+    if (m_n < o) ((Xb*)this)->xran();
+    if ((u32)-1 - m_n <= n) ((Xb*)this)->xlen();
+    u32 k;
+    if (0 < n && grow(k = m_n + n)) { T::mov(my() + o + n, my() + o, m_n - o); chassign(o, n, c); eos(k); }
+    return *this;
+  }
+#endif
 #ifdef XS_APS  /* operator+= with append inlined */
   XS_AI Bs& operator+=(const Bs& s) { u32 n = s.size(); if (n == (u32)-1 || (u32)-1 - m_n <= n) ((Xb*)this)->xlen(); u32 k; if (0 < n && grow(k = m_n + n)) { T::cpy(my() + m_n, s.my(), n); eos(k); } return *this; }
   Bs& operator+=(E c) { return appendi(1, c); }

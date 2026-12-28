@@ -111,9 +111,9 @@ Grep the history for an address before you start on it.
 - Reflection files (`tools/hkrefl.py --dry -v`): 8 left, grep "round two".
 - **C++ library, 0x101c000-0x1058000** (`python3 tools/research/unm.py
   101c000 1058000` lists what is left). It is Dinkumware's source: write the published shape at plain `-O2` with
-  `include/wkc2_xstring.h`. Streams, files and most locale facets are done (grep "locale facets", "Streams, files, facets"). Not tried yet:
-  `_Getmfld` 1051358/1034b60, `_Putmfld` 104f854/1037b64, `_Fput` 1040308, `_Getffld` 1043160/103933c, 1048660
-  (`_Getifld` 0103d110 and `_Iput` 0103c018 are solved: start from their files). Close: 102fb0c (4 lines), collate do_transform 104ebb4/102f4b8.
+  `include/wkc2_xstring.h`. Streams, files and most locale facets are done (grep "locale facets", "Streams, files, facets", "money facets").
+  Close: 102fb0c (4 lines), collate do_transform 104ebb4/102f4b8 (grep
+  "do_transform"). Not solved: 101f608 (6,776 bytes), 1023548 and its three sisters.
 - **Only an operand or compare order differs?** Name a side (`nmb.py`) or add a dead statement (`deadst.py`); both in
   `docs/research/fern_wip` on the branch `claude/gallant-ramanujan-mn3yum`, grep "Naming one or both sides".
 - **Unsolved templates are in `docs/research/hk_leads/`** (35 files; the first
