@@ -1,0 +1,8 @@
+#include "wkc2.h"
+struct WW; struct W { char z[404]; void* v; }; struct S; struct unk_003638d8_gm1800; struct unk_003638d8_gm17f4; struct unk_003638d8_a0_8; struct unk_003638d8_gm17f4_0; struct S { char z0[8]; unk_003638d8_a0_8* a8; };
+struct unk_003638d8_gm1800 { bool f_0; }; struct unk_003638d8_gm17f4 { unk_003638d8_gm17f4_0* f_0; }; struct unk_003638d8_a0_8 { char pad_0[268]; u32 f_10c; u32 f_110; }; struct unk_003638d8_gm17f4_0 { u32 f_0; }; struct unk_003638d8_vc0 { virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void* vf7(int); }; extern unk_003638d8_gm1800 g_003638d8_0; extern char g_003638d8_1[]; extern char g_003638d8_2[]; extern unk_003638d8_gm17f4 g_003638d8_3;
+extern "C" {
+void* fn_003a16b0(u32, u32); void* fn_000769b4(void*, void*, int, int, int, int); int fn_00403abc(u32, u32); int fn_00400034(u32, u32); int fn_003fdc08(u32, u32); int fn_002e8cc0(u32, u32); void fn_003fa97c(u32, int);
+
+extern "C" void fn_003638d8(S* s) { char* t1; char* t2; unk_003638d8_a0_8* v0; u32 v1; u32 v2;  v0 = (unk_003638d8_a0_8*)(s->a8); u32 he0_ = v0->f_10c; g_003638d8_0.f_0 = 0; v1 = (u32)(he0_); v2 = (u32)(v0->f_110); t1 = (char*)(fn_003a16b0((u32)(v1), (u32)(fn_000769b4((void*)(g_003638d8_2), (void*)(g_003638d8_1), 0, -1, 0, 0)))); if (t1 != 0) { t2 = (char*)(((unk_003638d8_vc0*)t1)->vf7(0)); fn_00403abc((u32)(v2), (u32)(t2)); fn_00400034((u32)(v2), (u32)(t2)); fn_003fdc08((u32)(v2), (u32)(t2)); fn_002e8cc0((u32)(((u32(g_003638d8_3.f_0->f_0)))), (u32)(t2)); } fn_003fa97c((u32)(v2), 500); g_003638d8_0.f_0 = 1;  }
+}

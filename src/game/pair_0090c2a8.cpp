@@ -1,0 +1,9 @@
+#include "wkc2.h"
+typedef u8 FLT;
+struct WW; struct W { char z[404]; void* v; }; struct S; struct S3; struct unk_0090c2a8_a0_24; struct unk_0090c2a8_a3; struct S { char z0[36]; unk_0090c2a8_a0_24* a36; char z40[76]; u32 a116; char z120[12]; u32 a132; u32 a136; char z140[1]; FLT a141; }; struct S3 { char z0[4]; void* a4; };
+struct unk_0090c2a8_a0_24 { char pad_0[10208]; u32 f_27e0; char pad_27e4[8]; bool f_27ec; }; struct unk_0090c2a8_a3 { char pad_0[4]; u32 f_4; }; 
+extern "C" {
+void fn_00bc89b0(WW*, void*, int, int, int); void fn_00bc8110(WW*, void*, u32, int, bool); void fn_00bc86d0(WW*, void*, int, int, int); void fn_008ffb78(u32, int); void fn_008fbb68(u32, int, u32); int fn_008fb8d4(u32); void fn_00bc95c0(WW*, void*, int); void fn_00bc8680(WW*, void*, int, float);
+extern "C" static void __attribute__((noinline)) stub_0090b588(S* p0) { __asm__ volatile ("" : : "r"(p0)); } extern "C" static void __attribute__((noinline)) stub_0090b4b4(S* p0) { __asm__ volatile ("" : : "r"(p0)); } extern "C" static int __attribute__((noinline)) stub_0090b480(S* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" int fn_0090c2a8(S* s, int a1, W* w, S3* a3) { int t8; u32 v1; unk_0090c2a8_a0_24* v3; int v5; unk_0090c2a8_a0_24* v7; int v9;  if (w != 0) { void* v = w->v; WW* d = (WW*)w; s->a116 = (u32)(0); stub_0090b588(s); s->a132 = (u32)(0); s->a141 = (u8)(0); fn_00bc89b0(d, v, 122, 101, 103); fn_00bc8110(d, v, 122, 1, 1); fn_00bc86d0(d, v, 13, 0, 1); fn_00bc8110(d, v, 380, 1, 0); fn_008ffb78((u32)(s->a36), 2); stub_0090b4b4(s); s->a36->f_27e0 = -1; fn_008fbb68((u32)(s->a36), 11, (u32)(((u32)(a3->a4)))); t8 = (int)(stub_0090b480(s)); if ((t8 & 0xff) != 0) { fn_00bc95c0(d, v, 12); fn_00bc8680(d, v, 12, 0.0f); } v3 = (unk_0090c2a8_a0_24*)(s->a36); v3->f_27ec = 0; if ((s->a136 & 0x8) != 0) { fn_008fb8d4((u32)(v3)); v5 = (int)(2); } else { v5 = (int)(2); } return v5; } return 0;  }
+}
