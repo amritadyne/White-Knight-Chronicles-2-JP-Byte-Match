@@ -1,0 +1,9 @@
+#include "wkc2.h"
+typedef bool FLT;
+struct WW; struct W { char z[404]; void* v; }; struct S; struct S1; struct S2; struct unk_002f48fc_gm23bc; struct unk_002f48fc_a1_34; struct unk_002f48fc_a1; struct unk_002f48fc_a2; struct unk_002f48fc_gm23bc_0; struct S { char z0[276]; u16 a276; char z278[18]; u16 a296; FLT a298; FLT a299; u16 a300; u16 a302; u32 a304; u32 a308; u32 a312; u32 a316; char z320[10]; u16 a330; char z332[36]; u32 a368; }; struct S1 { char z0[52]; unk_002f48fc_a1_34* a52; u16 a56; char z58[2]; u16 a60; }; struct S2 { char z0[8]; FLT a8; char z9[2]; FLT a11; FLT a12; };
+struct unk_002f48fc_gm23bc { unk_002f48fc_gm23bc_0* f_0; }; struct unk_002f48fc_a1_34 { u32 f_0; u32 f_4; }; struct unk_002f48fc_a1 { char pad_0[52]; unk_002f48fc_a1_34* f_34; u16 f_38; char pad_3a[2]; u16 f_3c; }; struct unk_002f48fc_a2 { char pad_0[8]; u8 f_8; char pad_9[2]; u8 f_b; u8 f_c; }; struct unk_002f48fc_gm23bc_0 { char pad_0[76]; u32 f_4c; }; extern unk_002f48fc_gm23bc g_002f48fc_0;
+extern "C" {
+int fn_00035770(); int fn_00014354(u32, int, int); int fn_00bc4580(u32);
+static int __attribute__((noinline)) stub_002e3494(S* p0, u16 p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+extern "C" void fn_002f48fc(S* s, S1* a1, S2* a2) { int t0; int t2; int t3;  t0 = (bool)(fn_00035770()); if (t0 != 0) { u8 z_ = 0; a2->a8 = 1; a2->a11 = z_; a2->a12 = z_; } else { fn_00014354((u32)(u32(g_002f48fc_0.f_0->f_4c)), 0, 1); s->a276 = (u16)(u16(s->a300)); s->a368 = (u32)(s->a304); s->a330 = (u16)(u16(s->a302)); t2 = (int)(stub_002e3494(s, u16(s->a296), 0)); s->a296 = 0; s->a300 = 0; s->a302 = 0; s->a298 = 0; s->a299 = 0; s->a304 = t0; s->a308 = t0; s->a312 = t0; s->a316 = t0; if (s->a276 != 101) { return; } a1->a56 = 0; t0 = (int)(fn_00bc4580((u32)((char*)a1->a52 + 48))); a1->a60 = 0; a1->a52->f_0 = 2; a1->a52->f_4 = 2; } return;  }
+}

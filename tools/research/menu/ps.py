@@ -4,7 +4,7 @@ from multiprocessing import Pool
 def sc(t):
     try: return vary.score(t)[0]
     except Exception: return 9.0
-ST=r'(?:(?:\*\([^;{}()]*(?:\([^;{}()]*\)[^;{}()]*)*\)|[\w@]+(?:->|\.)[\w.>\-]+(?:\[\w+\])?(?:\.\w+)?) = [^;{}()=]*(?:\([^;{}()]*\))?[^;{}()=]*;\s*|__builtin_memset\([^;{}]*\);\s*)'
+ST=r'(?:(?:\*\([^;{}()]*(?:\([^;{}()]*\)[^;{}()]*)*\)|[\w@]+(?:->|\.)[\w.>\-]+(?:\[\w+\])?(?:\.\w+)?) = (?:[^;{}()=]|\((?:[^;{}()]|\([^;{}()]*\))*\))*;\s*|__builtin_memset\([^;{}]*\);\s*)'
 RUN=re.compile(ST+'{3,}')
 def runs(t):
     i=t.find('extern "C"'); return [m for m in RUN.finditer(t,max(i,0))]
