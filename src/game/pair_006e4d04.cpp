@@ -1,0 +1,7 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; }; struct D1 : D { }; struct M { char p[14724]; int k; }; struct X { u32 z; void* v; }; struct S { char p[36]; M* m; char q[88]; char n128[128]; char n256[64]; char n320[64]; char n384[196]; u32 id580; char q1[29]; bool b613, b614; char q2[1]; u32 id616; char q3[40]; int k660; };
+extern "C" { int fn_006b0ec8(M*, int, void*, int); void fn_006ac540(M*, int); void fn_006b04f4(M*, int, int); int fn_006bebb0(M*); void fn_006ac2c4(M*, int); void fn_006ac580(M*, int); void fn_006acbcc(M*, int, int, int); void fn_006ac258(M*, int); void fn_006ac27c(M*, int); void fn_006ac2a0(M*, int); void fn_006ac514(M*, int); void fn_006acab0(M*, char*, char*, char*, char*); void fn_0004dfc8(D*, u32, u32, int, int); void fn_006bc234(M*); }
+struct LH { D* d; u32 w; };
+extern "C" int fn_006e4d04(S* s, void*, D1* d, X* y) { u32 w = d->w; LH l_; l_.d = d; l_.w = w; if (s->b613) { if (s->b614) fn_006b0ec8(s->m, 38, y->v, 3); else { M* m = s->m; fn_006b0ec8(m, m->k, y->v, 3); } fn_006ac540(s->m, 0); } else { if (s->b614) { fn_006b04f4(s->m, 38, 4); M* m = s->m; fn_006ac2c4(m, fn_006bebb0(m)); fn_006ac580(s->m, 1); } else fn_006ac2c4(s->m, s->k660);
+fn_006acbcc(s->m, 1, 0, 0); fn_006b0ec8(s->m, 24, y->v, 0); fn_006b04f4(s->m, 21, 0); fn_006ac258(s->m, 24); fn_006ac27c(s->m, 24); fn_006ac2a0(s->m, 21); fn_006ac514(s->m, 1); fn_006ac540(s->m, 1); fn_006acab0(s->m, s->n128, s->n256, s->n320, s->n384); }
+fn_0004dfc8(l_.d, l_.w, s->id580, 1, 0); fn_006bc234(s->m); fn_0004dfc8(l_.d, l_.w, s->id616, 1, 0); return 5; }

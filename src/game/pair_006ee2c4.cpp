@@ -1,0 +1,3 @@
+#include "wkc2.h"
+extern "C" void* fn_00bc2f30(void*, int, unsigned long); struct TB { int a; s16 h; char p[2]; u8 b, c, d, e; }; template <int N> struct T : TB { char q[N - 12]; void st() { a = 0; b = 0; c = 0; d = 0; h = 1000; e = 0; } void ms() { fn_00bc2f30(this, 0, N); } void clr() { fn_00bc2f30(this, 0, N); a = 0; b = 0; c = 0; d = 0; h = 1000; e = 0; } }; struct S { char p[36]; T<30516> c; char q[8]; T<656> a; T<656> b; char q1[7848]; char d[192]; char q2; bool z; };
+extern "C" void fn_006ee2c4(S* s) { s->z = 0; s->a.ms(); s->b.ms(); s->c.ms(); s->a.st(); s->b.st(); s->c.st(); fn_00bc2f30(s->d, 0, 192); }

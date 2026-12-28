@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" { int fn_00035700(u32); void fn_00035ad4(u32); } struct FH { char p[24]; int k; bool ok() const { return k == -1 || fn_00035700(k) == 6; } bool nil() const { return k == -1; } bool done() const { if (nil()) return false; return fn_00035700(k) == 5 || fn_00035700(k) == 6; } void close() { if (k != -1) { fn_00035ad4(k); k = -1; } } }; struct S { char p[14352]; FH a, b; }; extern "C" void fn_006cf084(S* s) { if (s->b.done()) s->b.close(); if (s->a.done()) s->a.close(); }
