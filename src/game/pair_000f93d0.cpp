@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct E { char p[128]; u8 f; char q[31]; bool on() const { return f & 1; } bool on2() { return (f & 1) != 0; } }; struct BB { u8 a:7; u8 b:1; }; struct E2 { char p[128]; BB f; char q[31]; }; struct S { E e[16]; }; struct S2 { E2 e[16]; }; struct SA { u8 b[16][160]; }; extern "C" { u16 fn_000f93d0(u8* s) { u16 n = 0; int o = 0; for (int i = 0; i < 16; i++, o += 160) if (s[o + 128] & 1) n++; return n; } }

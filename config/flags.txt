@@ -4324,3 +4324,10 @@ src/game/pair_001aef1c.cpp -O2 -fno-strict-aliasing
 src/game/pair_00364634.cpp -O2 -fno-cse-skip-blocks
 src/game/pair_0046bc3c.cpp -O2 -fno-tree-ch -fno-strict-aliasing
 src/game/pair_0049323c.cpp -O2 -fno-reorder-blocks -fno-guess-branch-probability
+src/game/pair_00079558.cpp -O2 -fno-tree-pre
+src/game/pair_0007cac0.cpp -O2 -fno-cse-skip-blocks
+src/game/pair_000f93d0.cpp -O2 -fno-ivopts
+src/game/pair_003528dc.cpp -O2 -fno-strict-aliasing
+src/game/pair_0049923c.cpp -O2 -fno-tree-dce
+src/game/pair_00578128.cpp -O2 -fno-strict-aliasing
+src/game/pair_00964c60.cpp -O2 -fno-tree-sink -fno-ivopts

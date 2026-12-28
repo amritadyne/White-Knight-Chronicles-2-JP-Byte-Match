@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" inline int lo(char c0) { char c = c0; return c >= 65 && c <= 90 ? c + 32 : c; } extern "C" { char* fn_0007cac0(char* s, char c0) { char c = c0; if (!s || !c) return 0; if (c >= 65 && c <= 90) c += 32; char* q = s; while (true) { char x = *q; if (!x) return 0; if (((u8)x >= 0x81 && (u8)x <= 0x9f || (u8)x >= 0xe0 && (u8)x <= 0xfc) && q[1]) { q += 2; continue; } if (c == lo(x)) return q; q++; } } } 

@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct K { u32 t; u8 i; char z[3]; }; struct E { u32 f; K k[9]; char p[812]; }; struct V { u32 v; char p[588]; }; struct S { char p[14]; u8 n; char z; u8 m; char q[15]; E* e; }; extern "C" { int fn_0001452c(S* s, u32 i, u32 v, u32 f) { int n = s->n; u8 m = s->m; if (!n || !m || i > 8) return 0; bool r = 0; E* e = s->e; for (u32 j = 0; j < n; j++, e++) { K* k = &e->k[i]; if (e->f & f) if (k->i != 255 && (u32)(m - 1) >= k->i) { ((V*)k->t)[k->i].v = v; r = 1; } } return r; } } 

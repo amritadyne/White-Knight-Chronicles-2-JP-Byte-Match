@@ -221,6 +221,13 @@ Add a finished session's notes at the top of "Sessions".
     - an extra `mr r4,rN`/`li r4,1` before a call = the callee takes another argument (00338f1c, 003446ac); an extra `mr r3` in ours = it takes none (002f6ac0);
     - `extsw r3,r3` in ours after a call = the callee returns `s64` (001321cc); `lwz` of a member before the test above it = initialised earlier (001bde60);
     - `or rA,rB,rA` against `or rA,rA,rB` in a loop: the type of the variable, `u8 r` instead of `u32 r` (0055a234); `V v; memset(&v, 0, 8)` instead of `V v = {0}` (007ed35c).
+    - **`li r4,0; extsw r4,r4; bl f` repeated at the end of several branches = one call after the branches** with a result variable
+      (`int r = 1; if (...) r = 0; f(s, r); return 1;`), GCC copied the small tail (004e45f0, 00374ca0, 00341e94);
+    - `add rA,rI,rB` in a loop (index first) against ours (base first): a separate byte offset kept beside the counter, `int o = 0; for (...; i++, o += 160)`
+      with `s[o + 128]` or `(char*)h + k + 20` (000f93d0, 005789e4); outside a loop `(E*)(i * 92 + (u32)base)` (0049923c, 0049b050);
+    - six `ld`/`std` in odd order = one struct assignment, `*(U6*)&s->a = *(U6*)p;` (00023474); four `stvx` in odd order = the vectors cleared in source order (006b0168);
+    - `mr r9,r4` at the start of a function = the parameter is copied into another type, `char c0 ... int c = c0` (0007cac0);
+    - `cmpdi r3` without `clrldi` later = the parameter is a pointer after all, not a `long` (0007cd68); `cmpwi` of `x + 304 == 0` kept as `addi; cmpwi` = a local for the address (003f261c).
   - **Real C++ constructors** (162 pairs of adjacent identical functions below 0xa1ff20 are the C1/C2 copies of a constructor or the D1/D2 copies of a destructor;
     597 open functions stored a vtable). Write a real class and add `// as ._ZN<class>C1Ev ADDR` to the template (0009b1b8, 00727370, 0078de7c, 007196e8, 00745b64, 0051aa1c, 001c500c):
     - the order of the member initialisers matters little, the statement order in the body matters: `tools/research/menu/cto.py OUT FILE` climbs over it (statements of every
