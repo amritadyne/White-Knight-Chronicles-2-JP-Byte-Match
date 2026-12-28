@@ -16,6 +16,31 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, Havok vector functions as methods (2026-12-28, 18:00 landing)**
+  - **Solved** (Havok flags, `src/game/hk3_ADDR.cpp`): 00c8a870 00c8ae3c 00cc0904 00cc09dc 00cc0ca4 00d7cc68 00d802f0 00d86e08 00d87470 00d8a638 00d8b37c 00d8e9e8 00d93b88 00d9fc18 00da05d0 
+    00de2964 00de4f68 00de5b18 00decc38 00ded3d8 00e01db4 00e58398 00e58728 00e61ed8 00e67418 00e70b50 00e896cc 00f77a38 00f77f78 00f7c428 
+    00f819d0 00f9b6e4 00fc50d0 00fc5218 00fd1408 00fd1ee0 00fd20d4 00fd4324 00fd4498 00fe5938 00feb868 00ff1ca0.
+    From 15:30 to 18:00 UTC about 12 matches an hour, 300 bytes each.
+  - **Rewriting an old vector draft in one fixed style beats any search on it**: a struct `W { V4 q; }` whose methods (`sub add mul4 mul crs dot3
+    setf`) read their operands through `const W&`, a matrix with `col(i)` returning a reference (first column read directly), box centre and
+    half extents as methods of the box. `docs/research/fern_wip/havok/pm.py` on the branch has the text. 00d8e9e8 47 -> 0, 00d86e08 60 -> 0,
+    00f77a38/00f77f78 99 -> 0, 00f819d0 86 -> 0, mostly at the first run.
+  - **Kinds of vector constants**: masks and permute patterns are literals returned from an inline function (`static inline B4 pa_() { const B4 z =
+    {4,5,...}; return z; }`), not extern globals. 0.5 and 1.0 differ per file: `extern const V4`, `extern V4`, a float array read through a
+    cast, or a literal; it decides reloads and registers (00ded3d8 144 -> 0, 00d802f0 10 -> 0). `vck.py ADDR FILE` tries every combination.
+  - Cross product: `const V4 X = vec_madd(perm(a,pa), perm(b,pb), 0); q = vec_nmsub(perm(a,pb), perm(b,pa), X);`.
+  - Point transform `r = madd(splat(v,0), c0, c3)`, then c1, c2. Quaternion product, rotation by a quaternion: 00f77a38. Fast normalise of
+    four quaternions at once: 00f7c428. AABB of a box, of a transformed box, of a list: 00d8e9e8 00d86e08 00de5b18.
+  - `x == 0.0f` gives the zero that is stored as an integer and loaded back. 4-bit fields read through `u8` locals give `rldicl ..,60,60`
+    (00f9b6e4). Array push of a float: `int k = n; d[k] = t; n = k + 1;` (00e58398). A stepped pointer `T* p = d; p += i; T& e = *p;` swaps
+    the address registers (00f819d0; `ixp.py` tries it at each subscript).
+  - `fabs` is an inline asm on floats (`__asm__("fabs %0,%1" : "=f"(y) : "f"(x))`): the value is computed where it is written, not
+    sunk into the branches (00e58728 17 -> 2, 00c8ae3c 63 -> 0). Last add operand: `isq(const V4& l)` (`crf.py`).
+  - Only stack slots differ: write one inlined helper out in place (00fd1408 94 -> 0).
+  - An address like `addi r11,r9,4; clrldi; lfs 0(r11)` in straight code means that the reference is used twice (00fd0bd4, 00e89540).
+  - **Open, close**: 00f03e80 (3), 00d738a8 (4), 00cc0700 (6, colours), 00c894f0 (8, `fcmpu` operands), 00d8e31c (14, one more dead register),
+    00d81e54/00de1270 (40, two vector registers swapped), 00d8bec8 (24), 00f000d4 (23), 00fd0bd4 (24), 00e89540 (27).
+    Best sources in the branch's `docs/research/fern_wip/havok/best/`.
 - **Fern, Havok classes that come in two copies (2026-12-28, 16:00 landing): since 41,509**
   - **What**: functions over 300 bytes that exist twice with the same instructions (C1/C2 constructors, D1/D2 destructors, activate/deactivate
     callbacks). Written from the listing on one preamble, then coordinate descent over its slots. Solved: 00e53208 00c86b80 00f57a50 00db4e78
