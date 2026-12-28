@@ -16,6 +16,28 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, std::map, the string class, factories and more caches (2026-12-28): since 39,833**
+  - **The game's `std::string` and `std::map` are solved**: `include/wkc2_gstring.h` (string plus the library's exceptions) and
+    `include/wkc2_gtree.h` (tree insert and erase, `Ref<N>`). Exact: growth 00bdf238, assign 00bd78d8, throwers 00be71bc 00bd8940
+    00c22314, map insert 00be5108 00be68a8, map erase 00be5730 00be3954 00c04eac 00bd7d40 (640-712 instructions). What decided:
+    `memmove`/`memcpy` declared as the builtins with an `__asm__` name (a zero-length one then folds away); `GS_GROW` = `grow` when
+    the target calls 00bdf238, else `growi`; `always_inline` where the target inlined everything; placement new with `throw()`
+    (gives the null check); one more inline layer in the caller (00c04eac), the iterator passed on as a `u32` (00bd7d40).
+    A class member gives another prologue than an `extern "C"` wrapper that inlines it: name the member itself.
+  - **Factories of the counted block** `Ref block* fn(const Arr* s, int k)`: ten copies of 97 instructions (00be1120 00be1474 00be192c 00be1c88
+    00be1fe0 00be233c 00be2694 00be2ad8 00be2cd4 00bdf03c). The destructor must reach the object through a 32-bit address
+    (`u32 q = (u32)this; Arr* a = (Arr*)q; if (a->p) ..`): it keeps the address in a register. Open: the two-element ones 00be0924 00be0d20 (41).
+  - **Tree destructors** 00be33b8 00be2ed0 (`_Erase`), **quicksorts** 00cc1b40 00e2d910 00e00a60 00e3ced0 (shape read in the public
+    fnv_decomp, credited in the files).
+  - **More of the sorted cache:** inserts 00c02670 00c08d30 00bf1610 00bf243c, purges 00c05e94 00c06258 00c06d4c, 15 out-of-line `init`s
+    (00c05afc 00c0661c 00c069b4 00bed1e8 00bf2058 00bed5ec 00beda04 00bf9a5c 00bfbd44 00bffb5c 00c009fc 00c0400c 00c0189c 00bedea8 00bee29c):
+    - *Alias sets change the load order in a struct copy*: with pointers (or enums) for the middle members instead of `u32`, their loads move.
+    - *A value of another type is not coalesced*: `u32 b = (u32)block->base; entry* e = (entry*)b;` keeps two registers.
+    - Mixed packed and plain members (`struct { u32 v; } __attribute__((packed))` beside a `u32`) keep a by-value parameter in memory.
+  - **Didn't work:** inserts 00c0bee0 (41), 00c0463c (4), 00bf700c (8), 00bfc224 (28), 00bf5754 and five copies (10); init 00c030bc
+    (8, operand order in the array destructor); sweeps 00bff4b8 00bfdee4 00c01fcc 00bfed78 (registers only, 113). In progress: `std::vector<std::string>` at 0xc2f000-0xc3a000 (insert 00c38a88,
+    push_back 00c393c0: right instructions, registers differ).
+
 - **Fern, the sorted cache's own functions (2026-12-28): since 39,763**
   - **One class template, about 35 functions of 1.2-3.4 KB** (0xbd4e7c-0xc0c000 and 0x53fbc-0x5199a0): `insert(key, value)` with
     `reserve()` inlined in it, `reserve(n)` with `insert` inlined in it, and callers with both. Exact now: 00bd4e7c 00bd579c 00bd60bc
