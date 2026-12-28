@@ -397,6 +397,21 @@ Add a finished session's notes at the top of "Sessions".
     - `mr r29,r3; mr r31,r4` around a call with no argument set up = the callee takes no arguments (00996604);
     - a script value clamped to 0..60000: `cv(float f) { if (f > 600.0f) return 60000; if (f < 0.0f) return 0; return (u16)(f * 100.0f); }` (0042dd1c);
     - vectors taken apart with `stvewx`/`lfsx`: `vec_extract` from `wkc2_ppu.h` (00064188).
+  - Derived-to-base pointer copies and solved store order (28 Dec, ninth part, evening):
+    - An unexplained second copy of a pointer (`mr r31,r30` with a second `clrldi`, one more saved register, a frame 16 bytes
+      larger) is a conversion from a derived class to its base: `struct D : D0 {}` and callees or inline helpers that take `D0*`.
+      A plain `D* e = d;` is propagated away, the conversion isn't. 006184cc, 00658734, 0018b5f4, 00674c2c, 000ec598, 001a9458,
+      00697ce0 and 00759d84 needed it. `tools/research/menu/db.py MAX [ADDR...]` tries it on every pointer of a draft.
+    - Order of a run of plain stores: solve it, don't search it. `tools/research/menu/inv.py MAX [ADDR...]` finds the store of
+      each statement, then puts the statement whose store the target prints at a place into the slot that prints there; one
+      or two rounds are enough even for 83 stores (00a0b800, 0028a06c, 009a0138, 00523724).
+    - The heap tag of fn_0002b48c is a class with a constructor `K(int)`: `K k(5); K j = k; fn(j, ...)` (00818234, 00145830).
+    - A two-operand sum with a call (`s->k + fn(...)`): `add r5,r3,r29` came with `int kk = s->k; fn(...) + kk` and the callee
+      returning `u32`, not `int` (00661828).
+    - The return type of a callee whose result is dropped (`int` or `void`) moves `mr r3` among the argument moves (003a2684,
+      fn_0004ee0c).
+    - `__builtin_memset(&d, 0, sizeof(d))` and `= {0}` store in different orders (004d0a20); offsets of an MPI-like type map are
+      `(char*)&b.e[i].f - (char*)&b` with `b` on the stack (00547d54, 00546818, 00548d20).
   - Alias sets, pointer tests and globals of the same file (28 Dec, eighth part, evening):
     - **a load of `u8` never moves above a store**, because `unsigned char` may
       alias anything. If the target has `lbz` before the prologue's register
