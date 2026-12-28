@@ -52,6 +52,36 @@ there without Docker, so many small tries are quick, and your computer can be of
 a **private** repository of your own. On Windows everything works too, but the
 compiler runs in Docker, so keep Docker Desktop open.
 
+## Quick start with Claude Code in the cloud
+
+This is how our own agents run. Do the first two steps once, on your computer:
+
+1. Fork this repository, clone the fork, put your decrypted v1.15 executable at
+   `orig/EBOOT.elf` ([orig/README.md](../orig/README.md)), and build the compiler
+   with Docker: `sh tools/build_compiler.sh`. Then pack it, outside the checkout:
+
+   ```sh
+   tar czf ../ppu-gcc.tar.gz -C tools ppu-gcc
+   ```
+
+2. Create a **private** GitHub repository of your own with exactly two files at the
+   top level: `EBOOT.elf` and `ppu-gcc.tar.gz`. Never make it public or share it.
+3. Start a Claude Code cloud session on your fork, give it access to the private
+   repository too, and send this, with your repository's name filled in:
+
+   > Read AGENTS.md and docs/help-wanted.md. You work for an outside
+   > contributor. Attach my private repository YOU/YOUR-PRIVATE-REPO to this session
+   > if it isn't yet, run `sh tools/cloud_setup.sh YOU/YOUR-PRIVATE-REPO`, and check
+   > that the total matches the README. First match five of the near-copies in task 1,
+   > then stop and report, so I can send them as a pull request. After that, your
+   > job is task 2, the sound and network library (0xa2a31c-0xac0000): work by
+   > family, keep going without asking, and commit to a branch of my fork. Prepare
+   > a pull request about once a day, with what you learned and what didn't work.
+   > Never commit or print anything from orig/ or the private repository.
+
+Start with one agent. Once the first pull request is merged, a second one can
+take task 3 in its own session; two use up a plan's limits about twice as fast.
+
 ## 1. First pull request: near-copies of solved functions
 
 Each of these closely resembles a function that already matches. Copy the
