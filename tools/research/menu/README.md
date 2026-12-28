@@ -71,4 +71,4 @@ on each as it arrives. `greedy.py OUTDIR FILE...` tries these rewrites, keeps th
   in a small handle struct. `hc.py`: statement orders between two markers. `xs.py`: variants ranked by differing lines.
 - `db.py` derived-to-base copies, `inv.py` store orders, `rv.py` results dropped by the caller, `fo.py` flag-word class.
 
-`fast.py` keeps scorers loaded (`fast.run(text, diff)`): 0.1 s a template instead of 0.4 s with `tpl.py`.
+`un.py` wraps each scalar member in a union (its accesses then alias everything) and keeps what helps. `fast.py` keeps scorers loaded (`fast.run(text, diff)`): 0.1 s a template instead of 0.4 s with `tpl.py`.

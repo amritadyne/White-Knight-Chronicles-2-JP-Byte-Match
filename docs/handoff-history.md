@@ -475,6 +475,13 @@ Add a finished session's notes at the top of "Sessions".
     `rlwinm; cmpdi` is `u64 b : 1`.
     (j) Vector fields read as floats after `addi rN,rN,off; lvx v0,0,rN`:
     `vec_ld(0, (const float*)&s->v)` and then vec_extract (006a5db0).
+    (k) *A field in a union aliases everything.* `union { u32 k; char
+    k_[4]; }` keeps later loads behind the store (0076a8d0, 000e74f4,
+    00490294, 00802ba0). `un.py MAXSCORE [ADDR...]` tries it for every scalar
+    member: 9 exact and 60 closer in its first run over 1,900 drafts.
+    (l) A leading `if (k == 0) {..; return} if (k == 1) {..; return}` chain
+    lays the blocks out in source order; the same thing as `else if` or
+    `switch` moves them (00743e24, 007c718c, 4 lines left each).
     `hc.py ADDR START END ROUNDS` climbs over statement orders between two
     markers, `xs.py` ranks variants by differing lines (finer than the score).
   - Menu-screen functions of 1-3 KB (28 Dec, twelfth part, night): written
