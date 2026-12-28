@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct H { char p[12]; u32 a:14; u32 n:18; u16 off; }; extern "C" { H* fn_00bded8c(void*); void fn_00bc5a70(void*, void*, u32); } struct B { u32 off; u32* base; u32 get() { return *base + off; } }; struct A { u32 x; B b; }; struct S { char p[8]; char h[220]; A* a; u32 get() { return a ? a->b.get() : 0; } }; extern "C" { void fn_001ac1dc(S* s) { H* h = (H*)fn_00bded8c(s->h); char* q = (char*)h; u32 n = h->a; fn_00bc5a70((void*)s->get(), q + h->off, n); } }
