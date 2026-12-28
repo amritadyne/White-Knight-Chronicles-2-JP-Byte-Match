@@ -16,6 +16,52 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, neighbours of matched functions (2026-12-28, morning): since 40,810**
+  - **Best source of quick matches**: for every open function, the *nearest matched function* by instruction text with registers and branch
+    targets hidden (`docs/research/fern_wip/nnd.py` on the branch `claude/gallant-ramanujan-mn3yum`, list sorted by differing lines). Copy its
+    source, change offsets and callees: about 60 functions. The scorer hides call targets, so check the callee names.
+  - **A 4-byte struct or union passed by value** (`struct W { void* p; W(void*); }`) goes into its register with a plain `mr`; a pointer or
+    `u32` parameter gets `clrldi`, an `int` `extsw`. `fn_01056a94` (string map constructor) takes such a handle: 00cf3c40.
+  - **Builtin memory functions in the string class** (`XS_SYS` in `include/wkc2_xstring.h`): with strlen/memcpy/memmove declared as
+    builtins under `__asm__` names, a move of zero bytes disappears. Three 836-byte string copies in 0xc6xxxx (00c65148 00c6a078
+    00c6ab68); other users there are still open.
+  - **Deleting destructors of a matched destructor** come from the same class once it has its own `operator delete` (00c98920 from
+    00c98cc0: size field read as u16, class 13).
+  - A pointer copied into a `u32` local and cast back at each use gives it its own register order (00c8f930 needed a `void*` array,
+    010143c8 the `u32` copy).
+  - `*(V*)((char*)b + i * 16)` keeps the loop's counter alive after an `alloca` copy where `b[i]` is folded (00a81994).
+  - Two operand orders of a commutative instruction can depend only on how many declarations precede the function (period 1021):
+    sweep 0-1020 dummy declarations when one `or`/`add` is all that is left (00f2cb08 best 4).
+  - **`strlen` declared `throw()` but not builtin** in the C++ library's own string code: otherwise the copy of `this` lands after the
+    stores (00bb1704, `locale::_Locimp`'s constructor, 960 bytes).
+  - **The C++ library's locale code** (0xbb0000-0xbbc000) falls in series once the classes are right: `GS_LIB` in
+    `include/wkc2_gstring.h` is the library's own string (strlen, memcmp and the C calls `throw()`, everything inlined), plus the lock,
+    facet (`dec()` returns itself at zero) and implementation classes in `src/game/sg_00bb6d64.cpp` and `sg_00bb1704.cpp`. Functions
+    of one original file call each other without a `nop` after the `bl`, so they must share a file here too (`python` one-liner: list the
+    `bl` not followed by 60000000 or ld r2). Open: 00bb204c (null path of `new` must not become 0), 00bb8614 00bb8a9c 00bb95bc 00bb9b8c
+    (all four differ only in the inlined runtime_error constructor: the original keeps raw copies of `this`), 00bb81c0.
+  - **Sweep the number of unused `extern int` declarations** (1-60) once the diff is only one extra or missing `mr`: it moved 00bb75f4
+    (2,356 bytes) from 23 to exact at 8 and 53-59 declarations (`docs/research/fern_wip/swp.py`).
+  - **Local-exec TLS**: a thread-local *defined in the same original file* is `extern __thread T* v __attribute__((tls_model("local-exec")))`:
+    `addis rN,r13,0` is recomputed after calls instead of kept in a saved register (00c8e940 00cc2e68).
+  - **Statics of one file share one TOC slot plus an offset**: define them (`static void* a[10]; static s8 b[10];`) and use both in the helper:
+    Dinkumware's `ios_base::~ios_base` 00badf98 00bae268 00bae118. Its locale code: `_Fac_tidy` 00bb0c8c, `_Facet_Register` 00bb0aa8, static
+    initializer 00bb0db8 with 00bb0ee0 and 00bb0ef0.
+  - **64-bit handle in an inline member destructor** (`unsigned long long h = (u32)this`): 00bde430 00c7b228 00c7c184. Plain integer handles
+    (`u32 h = (u32)p; ((T*)h)->m`) closed many of the sorted-cache helpers (00bcea94-00bcff14) and 00a3103c.
+  - **A second base instead of a member** gives `addi r3,16` with the vptr read at `16(r11)`: 00ddbe74. A struct that groups several members
+    gives one combined base address in the destructor: 00cf2968.
+  - **A parameter copied into a local** (`void r(int n0) { int n = n0; ...`) turns the operand order around (`add r0,r31,r0`): 00fd4578
+    00fd54ac. GCC orders operands by SSA version only when a statement is folded again after copy propagation. Comparing with an expression or
+    a cast (`(int)y == c.k`) fixes the order of a `cmpw`: 00df2bd8 00e80fb4.
+  - `bool q = call(); return !q;` in a function returning `u32` gives `cntlzw; rlwinm; clrldi 63`: 00cda9b8.
+  - **Only the D0 destructor is in the original**: GCC still emits D2 before it, which shifts the 8-byte padding at the end of a loop. The file
+    then needs `-falign-functions=8` in `config/flags.txt`: 00f40450.
+  - Cocktail sorts with other record sizes 00c23a2c 00c23fe4 00c238b0 (the last one needs a certain number of declarations before it).
+    Sorted cache: 00c0463c (a direct member instead of the accessor). Copy constructors of vectors with the loop in an inline helper 00c36454 00c37664 00c326ec.
+  - Open: 00d173d8 and 00d174d8 (string map pair, handle by value, the loop pointer must share the parameter's register), 00a544d0 (2),
+    00b33ab4 (3), 00e02e80 (2), 01013e88 (24), 00b26b44 (4), 00c87c1c 00a5dabc (2), 00a41f6c (3).
+
 - **Fern, block handles, cocktail sorts and shared buffers (2026-12-28): since 40,429**
   - **Allocator handle passed by value** (`fn_0002b48c` makes it, `fn_0002b8ec` frees with it): `struct K { void* a; u32 b, c; K(int); }`. Its
     first word must be a *pointer*: the alias sets of the three words decide the order in which they are stored. Solved the sorted

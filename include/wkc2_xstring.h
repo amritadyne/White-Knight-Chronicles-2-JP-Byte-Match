@@ -14,7 +14,13 @@ extern "C" char* fn_00b9148c(char* d, const char* s, u32 n);     /* memmove */
 extern "C" char* fn_00b9c180(char* d, int c, u32 n);             /* memset */
 extern "C" void* fn_00bb3384(u32 n, int al);                     /* allocate */
 extern "C" void fn_00bada68(void* p) throw();                            /* operator delete */
+#ifdef XS_SYS
+/* The middleware at 0xc60000 uses other entry points, and the memory functions as builtins (a move of zero bytes disappears). */
+extern "C" { __SIZE_TYPE__ strlen(const char*) __asm__("fn_00bc8710"); void* memcpy(void*, const void*, __SIZE_TYPE__) __asm__("fn_00bc8580"); void* memmove(void*, const void*, __SIZE_TYPE__) __asm__("fn_00bc96b0"); }
+struct Xb { void xlen() __asm__("fn_00bcde50"); void xran() __asm__("fn_00bcde40"); };
+#else
 struct Xb { void xlen() __asm__("fn_00bb34e4"); void xran() __asm__("fn_00bb392c"); };
+#endif
 template <class E> struct Bs;
 template <class E> struct Tr;
 template <> struct Tr<u16> {
@@ -35,9 +41,17 @@ template <> struct Tr<u16> {
 };
 template <> struct Tr<char> {
   enum { BUF = 16 };
+#ifdef XS_SYS
+  static u32 len(const char* s) { return strlen(s); }
+  static char* cpy(char* d, const char* s, u32 n) { return (char*)memcpy(d, s, n); }
+  static char* mov(char* d, const char* s, u32 n) { return (char*)memmove(d, s, n); }
+  static bool grow(Bs<char>* t, u32 n, bool trim) __asm__("fn_00bcde30");
+#else
   static u32 len(const char* s) { return fn_00b93984(s); }
   static char* cpy(char* d, const char* s, u32 n) { return fn_00b90ec8(d, s, n); }
   static char* mov(char* d, const char* s, u32 n) { return fn_00b9148c(d, s, n); }
+  static bool grow(Bs<char>* t, u32 n, bool trim) __asm__("fn_00bce340");
+#endif
   static char* set(char* d, u32 n, char c) { return fn_00b9c180(d, c, n); }
 #ifdef XS_TIDY_CALL
   static void tidy(Bs<char>* t, bool built, u32 n) throw() __asm__("fn_010579a4");
@@ -45,7 +59,6 @@ template <> struct Tr<char> {
 #ifdef XS_TIDY_CALL
   static Bs<char>& replace(Bs<char>* t, u32 o, u32 n0, const char* q, u32 n) __asm__("fn_0104b044");
 #endif
-  static bool grow(Bs<char>* t, u32 n, bool trim) __asm__("fn_00bce340");
   static Bs<char>& append(Bs<char>* t, u32 n, char c) __asm__("fn_0104aec0");
   static inline Bs<char>& assign(Bs<char>* t, const Bs<char>& s, u32 o, u32 n);
 };

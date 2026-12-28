@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**40,940 of 51,929 functions match** (31.51% of the code, 2,005 units
+**41,113 of 51,929 functions match** (31.83% of the code, 2,017 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -122,7 +122,7 @@ Grep the history for an address before you start on it.
   and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
 - **Vtable pointer in the wrong register?** r0 is one class level, r9 two, r11
   three, then r10, r8: add empty bases (`lvl.py`, grep "counts the class levels").
-- **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch". **Sorted caches 0xbe0000-0xc0c000** (Fern): 14 members left, grep "sorted cache". **std::string/map**: `wkc2_gstring.h`, `wkc2_gtree.h`, grep "std::map, the string class". **Lists, small vectors, pools 0xbd0000-0xc3a000**: `wkc2_olist.h`, `wkc2_gvector.h`; open 00bd3268 00c38a88 00c30f04 00c39560 00bde430 00c238b0 (near), 00c34560. Handles, sorts, shared buffers: grep "block handles".
+- **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch". **Sorted caches 0xbe0000-0xc0c000** (Fern): 14 members left, grep "sorted cache". **std::string/map**: `wkc2_gstring.h`, `wkc2_gtree.h`, grep "std::map, the string class". **Lists, small vectors, pools 0xbd0000-0xc3a000**: `wkc2_olist.h`, `wkc2_gvector.h`; open 00bd3268 00c38a88 00c30f04 00c39560 (near), 00c34560. Nearest matched function for each open one: grep "nnd.py". Handles, sorts, shared buffers: grep "block handles".
 - **SGX sound code 0xa2a31c-0xac0000 (`-O2`) by hand pays best**: `un.py`, `fixnop.py`, grep "Sixth round", "Seventh round", "Tenth round". Near miss: `rt2.py`, `mix.py`, `conv.py`; big ones: `decls.py`.
 - **The middleware (0xa1ff20-0xa2a31c, 0xae88ac-0xb8b000, 0xc5f000-0x1016000)
   is built at `-O3`** (`config/flags.txt`). Lead: 0xae88ac-0xb8b000 by hand; near
