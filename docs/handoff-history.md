@@ -367,6 +367,8 @@ Add a finished session's notes at the top of "Sessions".
           - stubs that return a pointer kept in r0 and returned with `clrldi`: `u32 r = (u32)f(); if (r) return (void*)r;` in its own block each time (003fd1f0);
           - a member read into a temporary before the store in front of its test (00218964); a 16-bit argument read with `lwz; clrldi 48`: a `volatile u32` member cast to `u16` (00145250);
           - missing or extra arguments of the last kind (`li r8,5` against `li r8,0`, no `li`) show up as one-line differences: look at these first (003058ec, 000ebed8);
+          - **searches whose loop starts with `b` past a test (`b -> 17 | 16 beq cr6 | 17 ...`)**, 280 open functions, have a source form each: a table *defined* in the file (`extern "C" { T g[8]; }`, not `extern`) when the address stays in one register (`lwz r9,TOC; lwz r0,0(r9) ... mr r11,r9`: 00660cac, 0002ccc0, 00078b9c, 0052eb70; `menu/defg.py` tries it); an extern table through `const E* e = &g[0]` (not `= g`) with `-fno-gcse` when the TOC slot is loaded again in the loop and after it (00140788, 003648e8; `menu/adr.py`); a stop flag for lists, `bool go = true; while (go && e) { n = e->nx; if (e->k == k) { ...; go = false; } e = n; }` (00986c6c); a counter with the exit test inside, `for (i = 0; i != n; i++, p++) { if (i == 32) return 0; f(*p); } return 1;`, `p` a copy of a `T* const` parameter (004a51e4, 0049f824);
+          - why: GCC rotates such a loop only when it expects more than four rounds, then puts the test with the more frequent exit last (`-fdump-rtl-bbro-details` prints "Rotating loop", `-fdump-tree-profile-details` the probabilities);
           - **a branch without the `-`/`+` hint, or a block placed as unlikely, often comes from the type**: GCC takes `p != 0` as likely when `p` is a pointer. Declare the tested member as a pointer (a cast is folded away and changes nothing), then no `__builtin_expect` is needed (00686944); `tools/research/menu/ptrf.py` tries it on every zero test;
           - a function result tested for null and then called through a virtual keeps `lwz r9,0(r3)` with `const T* t = f(); if (t) ((T*)t)->v();` (00312928);
           - a loop over the second part of a table (`start 16, +4, lwz 12(r9)`): index `t[i + 4]` of the same array as the next loop, not an own array (004029d8, 00402b64);
@@ -6811,6 +6813,14 @@ Add a finished session's notes at the top of "Sessions".
     - bdz loops (`for (i = 0; i < N; i++) { ...; if (!c) break; }`, GCC:
       `mtctr; b body; top: bdz exit; body...; bc top`) and loops entered
       by a jump into their body: `rotated_loops()` rewrites the words
+    - More of the same family (pool116): the operand order of the key compare (`cmpw k,loaded` against `cmpw loaded,k`) goes with `-fno-tree-ter` (0044bb30, 009bb994, 004262ac), or `-fno-tree-dce` with the key as a `const int&` of an inline (00147dec). A table walk with a counter in the for header, `for (int c = 0; c >= 0; c = *p) { if (c == k) return i; i++; p++; }`, needs `-fno-tree-dominator-opts` (005e8b9c). Two exits written as one condition or as `if (c > n) break;` inside are different code: try both with `-fno-gcse` (00553788, 0081f670, 000bf2dc).
+    - **Local lookup table** (`addi r11,r1,112` ... `add; subf; addi -8`): a copied or zeroed local array walked with a pointer, `P t[4] = {{0}}; t[0].v = 1; ... t[0].k = hash(...); for (P* e = t; e->k; e++) if (e->k == h) return e->v;` at plain `-O2` (00980688, 009a0a64, 009a16c8, 009a2dd4, 009a2c14). The array has one spare zero entry; the frame size tells the length.
+    - **The type of a tested value moves code.** `if (p)` on a pointer is predicted taken (81%), on an integer it is even: the same function with `u32 a9` instead of `void* a9` puts the other arm of its if/else first (003a3574, 004acc4c). `menu/zt.py OUTDIR LIST` tries both readings at every zero test of a near miss. For a member function `bool ok() const { return d != 0; }` the prediction is even as well (0007e550).
+    - **strcmp, strlen and memcmp are `pure`** (`fn_00bc2fc0`, `fn_00bc2f00`, `fn_00bc2fd0`, `fn_00bc8710`): only then is `s->n` in the loop condition hoisted out of the loop, and `cmpw i,n` keeps its operands in that order (0075c328, 0001a374, 006accc4). A bound that is converted in the condition (`u16 n; j != n`) does the same (00216eac). `menu/pur.py OUTDIR LIST` tries both.
+    - **`menu/ty.py OUTDIR LIST` tries other types at every declaration and cast** (return type, parameters, locals, members, callee prototypes), one at a time, and keeps what helps: 8 exact in the first minute over 603 near misses. Run it before spending time by hand on a near miss. MX is the highest score to try, LIM the seconds per function.
+    - Small ones since: the return type decides a last `extsw` (`int`, not `s64`: 0002c998); a copy `u32 c = n;` of a count whose address was taken fixes the outer loop's compare (0054c680); `for (...; i++, b++) f(b)` is not `f(b++)` (00522f18); a literal copied with `__builtin_memcpy(b, "/app_home/", 11)` gives all byte loads, then the stores (001bc998); a float compared after `if (m && t > 0 && t >= m)` with `t` computed before the test is sunk into the arm by GCC itself (00412bd0); a table copied to the stack from inside a larger constant object is `A t = g.a;` with `g` a struct holding it (0085361c, 009600a8); a flag passed as `!e->d` is `bool f = !e->d;` (002ccb8c). `menu/auto.sh ADDR...` runs ty, zt, pur, addf and the greedy search on a near miss one after the other: 2 to 4 of 10 first drafts are exact, it adds 1 or 2.
+    - Counter with its exit test after the call (`cmpwi cr6,rI,19; cmpwi cr7,r3,0; addi rI,rI,1`) next to a moving pointer: `for (int i = 0; i != 20; i++, e++)` with `-fno-tree-loop-optimize` (003a3574, 003a14d8, 003a33e8 near).
+    - `std r0,N(r1)` or the first load of the body scheduled in another place in the prologue: `-fno-strict-aliasing` (0007e550, 0007e3dc: binary search in a sorted map, with `-fno-tree-dominator-opts`).
       (blocks reordered, branches retargeted, calls kept absolute) so the
       body comes first and the latch is a conditional branch, and
       `_bdz_latches()` turns `bdz X; addi...; b H` into `addi...; bdnz H;
@@ -7026,6 +7036,31 @@ Add a finished session's notes at the top of "Sessions".
     (an inlined helper's copy, fn_00c4cf6c). "branch out of a loop body"
     (1,137): letting loop exits into shared return tails lift gave 58
     lifts and no match (the tails need joins, fn_0096176c).
+- **Small ones since pool 120** (Heron): a float parameter before later integer ones skips a GPR, so an
+  unloaded r4 can be the float's slot (005650e8, 006939e8); `addi r3,r1,N; li r4,K; bl` without a
+  `clrldi` on r3 is a constructor `K(int)` or a struct returned by value, and a 12-byte struct passed by
+  value is an `ld` pair (0069f914, 0092c4a0, 008a2520); `rldicl ..,63; cmpwi` is `bool f : 1`, also in a
+  u32 or u64 unit (002f5fac, 00886d60, 00611dc8, 006959f8), `rlwinm r0,r0,0,29,29` is `u32 f : 1`;
+  quicksort (00660ec8, 0041f424, 00889664): swap the middle to `l`, `if (less(a[l], a[i])) swap(++m, i)`,
+  swap back, two self calls; `R r = { 0 };` keeps the dead zero store of a member written later
+  (0016b538); `memset(p, 0, 64)` and `(p, 0, 36)` store the tail word first (004996e0, 0064d1a4);
+  `int r = 1; if (x) { ... r = 4; ... }` gives `li r9,K` and one `extsw` return (00886d60, 0063703c);
+  a loop count read once into r27 is `int n = s->n;` before the loop (0075c328);
+  `E* r = 0; if (n) {... r = e;} return r;` gives `li r0,0; b` to a single exit (0031c248);
+  `cmpdi` on a pointer parameter is `T* const p`; two-value enum returns are `clrldi r3,r3,63` (005e19e0).
+  `K(int)` of a library import (00bc8a30) has to be named `stub_K`: an import isn't a function start. A
+  global that is defined in the same file, not `extern`, is reached as one TOC
+  slot plus an offset instead of a slot for symbol+16 (0052e858).
+  `__builtin_memset(&c, 0, 8)` on an 8-byte struct keeps it in memory and
+  copies it by halfwords (0097642c). Format strings written as literals avoid
+  a `clrldi r4` that `extern` arrays give (00086e74). A tag table for the text
+  formatter (00847400, 00847ed4) is filled field by field; an aggregate
+  initializer clears it with `stvx` first. `rldicl rX,rX,42,63` on a 32-bit
+  load is `bool f : 1` inside `u32` neighbours (00214aa0). Constructor
+  with a smart pointer pair and unwinding (00950338/009504ac): members with
+  their own inline constructors, bit fields set in the initializer list (not in
+  the body) so that they come between the member constructors, destructors
+  only on the members that have cleanup code.
 - Cloud session, 2026-12-13 (evening): the batch measured in
   `tools/research/lift_next.py` is merged into tools/lift.py (member-object
   virtual calls, per-load vtable guess `vtable_loads()` on a retry,

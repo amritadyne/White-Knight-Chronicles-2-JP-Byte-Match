@@ -1,0 +1,4 @@
+#include "wkc2.h"
+
+extern "C" { int fn_000f9e80(u32); int fn_000f9ee0(u32); int fn_000f9eec(u32, int); struct unk_0013c370_gm6324; struct unk_0013c370_gm6324_0; struct unk_0013c370_gm6324 { unk_0013c370_gm6324_0* f_0; }; struct unk_0013c370_gm6324_0 { char pad_0[128]; u32 f_80; }; struct unk_0013c370_a1 { bool f_0; }; extern unk_0013c370_gm6324 g_0013c370_0;
+extern "C" void fn_0013c370(int a0, unk_0013c370_a1* a1) { int t0; int t1; int t2; u32 v0; int v1; v0 = (u32)((&g_0013c370_0)->f_0->f_80); t0 = fn_000f9e80((u32)(v0)); if ((int)((u32)(t0) & 0xff) == (int)(0)) { return; } t1 = fn_000f9ee0((u32)(v0)); if ((u32)((u32)(t1 + -5) & 0xff) <= (u32)(1)) {  v1 = (int)(7);  t2 = fn_000f9eec((u32)(v0), (int)(v1)); } else {  v1 = (int)(8);  t2 = fn_000f9eec((u32)(v0), (int)(v1)); } a1->f_0 = (u8)(1); return; } }

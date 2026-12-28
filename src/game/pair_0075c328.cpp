@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct E { char name[336]; u8 v; char p[15]; }; struct K { char n[448]; }; struct S { char h[64]; E a[100]; char q[16]; E b[100]; char r[288]; u16 n; char z[142]; K k[4]; }; extern "C" { int fn_00bc2fc0(const char*, const char*) __attribute__((pure)); int fn_0075c328(S* s, u16 k, int f) { if (f) { for (int i = 0; i < s->n; i++) if (!fn_00bc2fc0(s->k[k].n, s->a[i].name)) return s->a[i].v; } else { for (int i = 0; i < s->n; i++) if (!fn_00bc2fc0(s->k[k].n, s->b[i].name)) return s->b[i].v; } return 0; } }

@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" { int fn_00bc3120(char*, const char*, int); u32 fn_0007d7c8(char* b, const float* v) { char* p = b; if (*v < 0.0f) { __builtin_strcpy(p, "-"); p++; } else { __builtin_strcpy(p, " "); p++; } float f = __builtin_fabsf(*v); int i = (int)f; p += fn_00bc3120(p, "%d", i); f -= i; __builtin_strcpy(p, "."); p++; do { f *= 10.0f; int d = (int)f; f -= d; p += fn_00bc3120(p, "%d", d); } while (p - b < 12); return p - b; } }

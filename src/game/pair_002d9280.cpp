@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" static void __attribute__((noinline)) stub_002d922c(u32* p0, u32* p1, u16* p2, u16* p3) { __asm__ volatile ("" :  : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); } extern "C" { void fn_002d9280(u32* l, u32* r, u16* a, u16* b) { if (r <= l) return; do { u32* i = l; u32* j = r; u16* p = a; u16* q = b; u32 v = l[(u32)(r - l + 1) / 2]; for (;;) { while (*i < v) { i++; p++; } while (*j > v) { j--; q--; } if (i >= j) break; stub_002d922c(i, j, p, q); i++; p++; j--; q--; } fn_002d9280(l, i - 1, a, p - 1); l = i; a = p; } while (r > l); } }

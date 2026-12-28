@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct E { u8 a, b; u16 c; u32 m; char p[36]; u32 t; float f; }; extern "C" static E* __attribute__((noinline)) stub_004129fc(void* p0, int p1) { E* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } extern "C" { void fn_00412bd0(void* s, int i, float f) { E* e = stub_004129fc(s, i); if (e) { e->f += f; if (e->f + (float)e->t >= 36000000.0f) { e->t = 35999999; e->f = 0.0f; } else { int d = (int)e->f; e->t += d; e->f -= (float)d; } float t = (float)e->t + e->f; if (e->m && t > 0.0f && t >= (float)e->m) e->b = 1; } } }

@@ -1,0 +1,8 @@
+#include "wkc2.h"
+struct WW; struct W { char z[404]; void* v; }; struct S { int z; };   
+ 
+extern "C" {
+void fn_0004dfc8(WW*, void*, u32, int, bool);
+extern "C" static void __attribute__((noinline)) stub_006db808(S* p0, W* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); } extern "C" static void __attribute__((noinline)) stub_006d88a0(S* p0, W* p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); } extern "C" static void __attribute__((noinline)) stub_006d825c(S* p0, W* p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); } extern "C" static void __attribute__((noinline)) stub_006d7be4(S* p0, W* p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); } extern "C" static void __attribute__((noinline)) stub_006d75bc(S* p0, W* p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); } extern "C" static void __attribute__((noinline)) stub_006d6f8c(S* p0, W* p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); } extern "C" static void __attribute__((noinline)) stub_006d695c(S* p0, W* p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+extern "C" int fn_006dc660(S* s, int a1, int a2, W* w) { void* v = w->v; WW* d = (WW*)w; FIELD(u8, s, 86640) = 1; if ((FIELD(bool, s, 75816)) != 0) { if ((FIELD(u8, s, 86642)) == 0) { return 1; } stub_006db808(s, w); fn_0004dfc8(d, v, FIELD(u32, s, 75776), 1, 0); stub_006d88a0(s, w, -1); stub_006d825c(s, w, -1); stub_006d7be4(s, w, -1); stub_006d75bc(s, w, -1); stub_006d6f8c(s, w, -1); stub_006d695c(s, w, -1); if ((FIELD(u8, s, 86632)) == 0) { return 1; } if ((FIELD(u32, FIELD(u32, s, 75308), 14716)) == 7) { return 4; } return 1; } return 1; }
+}
