@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; }; struct S { char p[280]; D d; }; struct T14 { u32 k[14]; }; struct T6 { u32 k[6]; }; struct TT { char p[112]; T14 a; T6 b; }; extern const TT g_011ba428; extern "C" { int fn_0004fe94(D*, u32, u32, float); int fn_0004dfc8(D*, u32, u32, int, int); int fn_0004edb8(D*, u32, u32, int, u32); int fn_0004ec18(D*, u32, u32, int, u32); }
+extern "C" void fn_00817e48(S* s) { T14 a = g_011ba428.a; D* d = &s->d; if (d) { u32 w = d->w; fn_0004fe94(d, w, 106, 0.0f); for (u32* p = a.k; *p; p++) fn_0004dfc8(d, w, *p, 1, 0); T6 b = g_011ba428.b; for (u32* p = b.k; *p; p++) fn_0004dfc8(d, w, *p, 2, 1); u32 c[3] = { 75, 76, 0 }; for (u32* p = c; *p; p++) { fn_0004edb8(d, w, *p, 0, 0x10000200); fn_0004ec18(d, w, *p, 0, 0xdcd7d2ff); } } }

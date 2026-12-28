@@ -44,6 +44,18 @@ Add a finished session's notes at the top of "Sessions".
   - Three-float `clr()` through a widened address (`u64 p = (u32)this; ((V3*)p)->x = 0; ...`) gives `addi; clrldi` for each vector before the stores (0030cfe4, 0030415c; both 2 to 4 lines away in the order of `stw 4` only).
   - Arrays of small objects whose constructor calls `clr()` and whose destructor clears inline give the original's array loops (00924b10); flags cleared by a method on the flag word give `mr; lwzu`; a value fetched before such an array is declared must be a variable before it.
   - Text pointers handled as `u32` (`(u32)*r : (u32)g_...`) avoid an early `clrldi` (003f2990). A byte-wise 32-byte copy with a null test is placement new with a `throw()` operator (00966a3c); without the test it is plain assignment (00966644).
+  - `bool b : 1` bit-fields (type `bool`, not `u32`) read through `rldicl r0,r9,N,63; cmpwi` on a 32-bit word (00887cb0,
+    0088afe4); the bit's index from the top is `N - 33`.
+  - An invisible `const` table: when the target starts a loop over a table with the first value as an immediate
+    (`li r5,302`), the table is defined in the same file: declare it `extern const T g_X = { real values }` (00858930,
+    008790d4, 008a2884). Without the definition GCC loads the first element.
+  - A bool's place in a chain: `bool q = f(x);` instead of a pointer gives `cmpwi; bne` with the return first
+    (0082a2c4, `if (!v->m() || !q) return 1;`).
+  - `u8` parameter used both raw and masked: take it as `int p9` and write `u32 p = (u8)p9` (00828164).
+  - Copy s16 outputs into variables before comparing them (`s16 a = px, b = py;`) to get both `lhz` first (008167c0).
+  - `if (e && n) { for (int i = 0; i != n; i++, e++) ... }` without an early return keeps `n`'s compare in cr4 (0081c8bc).
+  - `new (tagfn(16)) T` where `operator new(size_t, TG)` takes the 12-byte tag struct by value (00816d14).
+  - Alias sets decide store order: fields of different types (int, enum, `void*`) let stores pass each other (00303fe4).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 

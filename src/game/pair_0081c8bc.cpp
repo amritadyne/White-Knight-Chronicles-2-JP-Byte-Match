@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct IT { u32 k0, k4; char p[144]; }; struct T1 { char p[40]; void* k40; }; struct T2 { char p[8]; T1* k8; }; struct G { char p[108]; T2* k108; }; extern G* g_014a54b8; struct TG { TG(int) __asm__("fn_0002b48c"); u32 a, b, c; }; extern "C" { int fn_004960ac(void*, int); IT* fn_0049602c(void*); u32 fn_00070124(u32, u32); }
+extern "C" static u8 __attribute__((noinline)) stub_0081c708(void* p0, u32 p1) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+extern "C" u32 fn_0081c8bc(void* s) { void* h = g_014a54b8->k108->k8->k40; int c = 0; int n = fn_004960ac(h, 0); IT* e = fn_0049602c(h); if (e) { for (int i = 0; i != n; i++, e++) { if (stub_0081c708(s, e->k4)) c++; } } int k = 0; if ((u32)c > 1) k = fn_00070124(c - 1, 0); if ((u16)c == 0) return 0; TG t(16); e = fn_0049602c(h); if (e) { int j = 0; for (int i = 0; i != n; i++, e++) { if (stub_0081c708(s, e->k4)) { if (j == k) return e->k4; j++; } } } return 0; }

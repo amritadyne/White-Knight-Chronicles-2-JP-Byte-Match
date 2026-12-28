@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; }; struct M; struct S { char p[48]; M* m; char q[80]; int st; char r[2508]; int k2644; s16 h2648, h2650; u32 k2652; }; extern const float g_011af8e0; extern "C" { u8 fn_0083db28(M*); void fn_0083dc8c(M*); u32 fn_00bc8c70(D*, u32, u32); void fn_00bc8cc0(D*, u32, u32, int, s16*, s16*); void fn_00bc8640(D*, u32, u32, float, float, int); u8 fn_00bc8150(D*, u32, u32); }
+extern "C" static void __attribute__((noinline)) stub_00862a24(S* p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" static void __attribute__((noinline)) stub_008631b4(S* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+extern "C" int fn_008637f4(S* s, void*, D* d) { u32 w = d->w; if (s->st == 1) { stub_008631b4(s, 1); fn_00bc8640(d, w, 109, 1.0f, g_011af8e0 + 0.2f, 1); s->st = 2; } else if (s->st == 2) { if (!fn_00bc8150(d, w, 22) && !fn_00bc8150(d, w, 550)) s->st = 3; s->k2644 = 0; fn_0083dc8c(s->m); } else if (s->st == 3) { stub_00862a24(s); if (!fn_0083db28(s->m)) { s->st = 1; fn_00bc8cc0(d, w, fn_00bc8c70(d, s->k2652, 110), 0, &s->h2648, &s->h2650); return 3; } } return 2; }
