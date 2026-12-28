@@ -64,3 +64,4 @@
 - after a vector draft is down to an add operand or a register, run crf.py: `isq(const V4& l)` closed 00e58728.
 - the original isq (inverse square root) is probably `const V4 z = ZERO(); r = rsqrte(l); rr = madd(r,r,z); h = madd(r,half,z); e = madd(nmsub(l,rr,one),h,r); return sel(e, z, cmpeq(z,l));` with every step named (00d928d8 12 -> 0). isv.py tries the forms.
 - complete unrolling: 3 repeated blocks over cols 0..2 can be `for (i<3)` (−O3 peels small constant loops wholly); first copy has other registers (00fd7ed0 19 -> 0). hkBool = struct{char b; ctor(int)}, `r.b = r.b && t.b`.
+- jacobian builders (00ff17ac 0): results are written with `o.a.q = xa.q` (no W operator= on the member) so the member keeps the base register + index; rt/crs into locals xa/ca, helper takes bodies by reference. r1.py.

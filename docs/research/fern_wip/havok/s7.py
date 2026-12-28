@@ -1,0 +1,46 @@
+from so import *
+import sys,itertools; w=sys.argv[1]
+H4='''static inline V4 h4(V4 d) { const V4 e = vec_add(d, vec_sld(d, d, 8)); return vec_add(e, vec_sld(e, e, 4)); }
+static inline V4 hs(V4 d) { const V4 e = vec_add(d, vec_sld(d, d, 8)); return vec_add(e, vec_sld(d, d, 4)); }
+static inline float dt(const W& a, const W& b) { return fst(hs(vec_madd(a.q, b.q, ZERO()))); }
+static inline float d4(const W& a, const W& b) { return fst(h4(vec_madd(a.q, b.q, ZERO()))); }
+static inline float fa(float x) { float r; __asm__("fabs %0,%1" : "=f"(r) : "f"(x)); return r; }
+static inline W dff(const W& a, const W& b) { W r; r.sub(a, b); return r; }
+struct Gs { u32 z[6]; float m_24; }; extern Gs g __asm__("g_0141e160"); typedef __vector unsigned char VB; typedef __vector signed int VI; typedef __vector unsigned int VU;
+'''
+if w=='1':
+  solve('00da1274','_Z1fPK1WPfS2_',H4+'''extern "C" float at_(float, float) __asm__("._00c8c034"); static inline void nm(W& v) { <NM> }
+float f(const W* p, float* s, float* c) { <B> }''',NM=['v.q = vec_madd(v.q, vec_splat(isq(hs(vec_madd(v.q, v.q, ZERO()))), 0), ZERO());','muls(v, v, vec_splat(isq(hs(vec_madd(v.q, v.q, ZERO()))), 0));'],
+   B=['W <DO> <DD> <CC> <NN> W m; m.crs(d, n1); <SS> <EE>'],DO=['d, e, h, k;','e, d, k, h;','h, k, d, e;'],DD=['d.sub(p[1], p[0]); e.sub(p[2], p[1]); h.sub(p[0], p[1]); k.sub(p[3], p[0]);','h.sub(p[0], p[1]); k.sub(p[3], p[0]); d.sub(p[1], p[0]); e.sub(p[2], p[1]);','d.sub(p[1], p[0]); e.sub(p[2], p[1]); k.sub(p[3], p[0]); h.sub(p[0], p[1]);','k.sub(p[3], p[0]); d.sub(p[1], p[0]); e.sub(p[2], p[1]); h.sub(p[0], p[1]);','e.sub(p[2], p[1]); d.sub(p[1], p[0]); h.sub(p[0], p[1]); k.sub(p[3], p[0]);'],CC=['W n1; n1.crs(d, e); W n2; n2.crs(h, k);','W n1, n2; n2.crs(h, k); n1.crs(d, e);'],
+   NN=[''.join('nm(%s); '%x for x in o) for o in itertools.permutations(['d','n1','n2'])],SS=['const float co = dt(n2, n1), si = dt(n2, m);','const float si = dt(n2, m), co = dt(n2, n1);','const float co = dt(n1, n2), si = dt(m, n2);'],EE=['*s = si; *c = co; return at_(*s, *c);','*s = si; *c = co; return at_(*s, co);'])
+if w=='2':
+  solve('00d9fa50','_Z1fRfS_S_RK1WS2_S2_S2_S2_c',H4+'''struct Hb { char b; Hb() {} Hb(bool x) { b = x; } };
+Hb f(float& t, float& u, float& v, const W& o, const W& d, const W& a, const W& b, const W& c, char cl) { <B> }''',
+   B=['W e1, e2; <E12> W P; P.crs(d, e2); const float det = dt(e1, P); <CK> W T; T.sub(o, a); u = dt(T, P); if (u < 0.0f || u > det) return <F>; W Q; Q.crs(T, e1); v = dt(d, Q); if (v < 0.0f || <VU> > det) return <F>; const float k = 1.0f / det; t = <KT>; <UV> return <T>;'],E12=['e1.sub(b, a); e2.sub(c, a);','e2.sub(c, a); e1.sub(b, a);'],
+   CK=['if (cl) { if (det < 1e-4f) return <F>; } else if (det > -1e-4f && det < 1e-4f) return <F>;','if (cl) { if (det < 1e-4f) { return <F>; } } else { if (det > -1e-4f && det < 1e-4f) { return <F>; } }','if (cl && det < 1e-4f) return <F>; if (!cl && det > -1e-4f && det < 1e-4f) return <F>;'],F=['false','Hb(false)'],T=['true','Hb(true)'],VU=['v + u','u + v'],KT=['dt(e2, Q) * k','k * dt(e2, Q)'],UV=['u *= k; v *= k;','u = k * u; v = k * v;'])
+if w=='3':
+  Sb={'pa':'pa_.sub(p, t->a);','pb':'pb_.sub(p, t->b);','pc':'pc_.sub(p, t->c);','ba':'ba.sub(t->b, t->a);','cb':'cb.sub(t->c, t->b);','ac':'ac.sub(t->a, t->c);'}
+  Cr={'x':'x.crs(pb_, cb);','y':'y.crs(pc_, ac);','z':'z.crs(pa_, ba);','n':'n.crs(cb, ac);'}
+  E=['x.crs(dff(p, t->b), cb); y.crs(dff(p, t->c), ac); z.crs(dff(p, t->a), ba);','z.crs(dff(p, t->a), ba); x.crs(dff(p, t->b), cb); y.crs(dff(p, t->c), ac);']
+  solve('00e9eb2c','_ZN2Tq1fERK1WP2Trb',H4+'''struct Tr { W a, b, c, z, d, e; }; struct Tq { char z0[80]; int m_80; char z1[12]; W m_96; W z2[7]; W m_224; W z3[7]; W m_352; W z4[3]; W m_416; <AT> int f(const W& p, Tr* t, <TY> fl); };
+static inline int ms(const V4& v) { <MS> }
+template <class T> static inline void sw(T& a, T& b) { <SW> }
+int Tq::f(const W& p, Tr* t, <TY> fl) { <B> }''',TY=['bool','int'],AT=['float& at(int i) { return ((float*)&m_416)[i]; }','float& at(int i) { return *((float*)&m_416 + i); }'],SW=['const T x = a; a = b; b = x;','T x = a; a = b; b = x;'],
+   MS=['union { VI q; int i[4]; } u; u.q = vec_sums((VI)vec_and((VI)vec_cmpgt(ZERO(), v), <MK>), vec_splat_s32(0)); return u.i[3] & 14;','union { VI q; int i[4]; } u; u.q = vec_sums((VI)vec_and((VU)vec_cmpgt(ZERO(), v), (VU)<MK>), (VI)ZERO()); return u.i[3] & 14;'],MK=['(VI){8, 4, 2, 0}'],
+   B=['W pa_, pb_, pc_, ba, cb, ac; <PP> W x, y, z, n; <CC1> W r; <RR> m_416 = r; const int k = ms(<KA>); if (fl) { m_352 = n; <CC> } return k;','W ba, cb, ac; <P3> W x, y, z, n; <E1> n.crs(cb, ac); W r; <RR> m_416 = r; const int k = ms(<KA>); if (fl) { m_352 = n; <CC> } return k;','W ba, cb, ac; <P3> W x, y, z, n; n.crs(cb, ac); <E1> W r; <RR> m_416 = r; const int k = ms(<KA>); if (fl) { m_352 = n; <CC> } return k;','<P4> W x, y, z, n; <CC1> W r; <RR> m_416 = r; const int k = ms(<KA>); if (fl) { m_352 = n; <CC> } return k;'],
+   PP=[' '.join(Sb[x] for x in o) for o in itertools.permutations(Sb)],P3=[' '.join(Sb[x] for x in o) for o in itertools.permutations(['ba','cb','ac'])],E1=E,CC1=[' '.join(Cr[x] for x in o) for o in itertools.permutations(Cr)],
+   P4=['const W& a = t->a; const W& b = t->b; const W& c = t->c; W pa_, pb_, pc_, ba, cb, ac; '+' '.join({'pa':'pa_.sub(p, a);','pb':'pb_.sub(p, b);','pc':'pc_.sub(p, c);','ba':'ba.sub(b, a);','cb':'cb.sub(c, b);','ac':'ac.sub(a, c);'}[x] for x in o) for o in itertools.permutations(Sb)],
+   KA=['r.q','m_416.q'],
+   RR=['((float*)&r)[0] = dt(x, n); ((float*)&r)[1] = dt(y, n); ((float*)&r)[2] = dt(z, n); ((int*)&r)[3] = 0;','const float f0 = dt(x, n), f1 = dt(y, n), f2 = dt(z, n); ((float*)&r)[0] = f0; ((float*)&r)[1] = f1; ((float*)&r)[2] = f2; ((int*)&r)[3] = 0;','r.setf(dt(x, n), dt(y, n), dt(z, n), 0.0f);'],
+   CC=['if (k == 14) { W e; e.sub(m_96, m_224); if (vec_any_gt(ZERO(), vec_splat(hs(vec_madd(n.q, e.q, ZERO())), 0))) { m_352.q = vec_sub(ZERO(), n.q); sw(t->a, t->b); sw(t->d, t->e); sw(at(0), at(1)); m_80 = 1; } }'])
+if w=='4':
+  solve('00f26bc4','_ZN2Ac1fERK2St',H4+'''struct St { float z[8]; float dt; }; struct Mo { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void in(M3& o); <VV> virtual void im(float d, const W& v); Tf4 t; W z[9]; W w; };
+struct Bd { char z[224]; Mo m; }; extern "C" { void sm_(W&, const M3&, const W&) __asm__("._00c8e034"); void rr_(W&, const Tf4&, const W&) __asm__("._00c8dff4"); void ac_(Bd*) __asm__("._00df2d68"); }
+typedef __vector unsigned char B4; static inline B4 q1_() { const B4 z = {8,9,10,11,20,21,22,23,12,13,14,15,0,0,0,0}; return z; } static inline B4 q2_() { const B4 z = {0,1,2,3,24,25,26,27,4,5,6,7,0,0,0,0}; return z; }
+static inline void ir(W& o, <TF>& m, const W& v) { <IR> }
+struct Ac { char z[24]; Bd* b; int z2; W ax; float s, g_; bool on; void f(const St& s); };
+void Ac::f(const St& i) { if (on) { <B> } }''',VV=[' '.join('virtual void x%d();'%i for i in range(18))],
+  TF=['const Tf4'],IR=['const V4 a = m.c0.q, b = m.c1.q, c = m.c2.q; const V4 h = vec_mergeh(a, c), l = vec_mergel(a, c); const V4 x = vec_mergeh(h, b), y = vec_perm(h, b, <K1>), z = vec_perm(l, b, <K2>); const V4 q = v.q; const V4 vx = vec_splat(q, 0), vy = vec_splat(q, 1), vz = vec_splat(q, 2); V4 r = vec_madd(vx, x, ZERO()); r = vec_madd(vy, y, r); r = vec_madd(vz, z, r); o.q = r;','const V4 h = vec_mergeh(m.c0.q, m.c2.q), l = vec_mergel(m.c0.q, m.c2.q); const V4 x = vec_mergeh(h, m.c1.q), y = vec_perm(h, m.c1.q, <K1>), z = vec_perm(l, m.c1.q, <K2>); <I2>','const V4 h = vec_mergeh(m.c0.q, m.c2.q), l = vec_mergel(m.c0.q, m.c2.q); const V4 x = vec_mergeh(h, m.c1.q), y = vec_perm(h, m.c1.q, <K1>), z = vec_perm(l, m.c1.q, <K2>); V4 r = vec_madd(vec_splat(v.q, 0), x, ZERO()); r = vec_madd(vec_splat(v.q, 1), y, r); o.q = vec_madd(vec_splat(v.q, 2), z, r);'],
+  I2=['V4 r = vec_madd(vec_splat(v.q, 0), x, ZERO()); r = vec_madd(vec_splat(v.q, 1), y, r); o.q = vec_madd(vec_splat(v.q, 2), z, r);','const V4 a = vec_splat(v.q, 0), b = vec_splat(v.q, 1), c = vec_splat(v.q, 2); o.q = vec_madd(c, z, vec_madd(b, y, vec_madd(a, x, ZERO())));'],K1=['q1_()','(VB){8,9,10,11,20,21,22,23,12,13,14,15,0,0,0,0}'],K2=['q2_()','(VB){0,1,2,3,24,25,26,27,4,5,6,7,0,0,0,0}'],
+  B=['Bd* e = b; <M0> W l; ir(l, <T>, <M>w); const float c = dt(ax, l); <TT> M3 I; <M>in(I); sm_(t, I, t); rr_(t, <T>, t); const float d = i.dt; ac_(e); <M>im(d, t);','Bd* e = b; W l; ir(l, e->m.t, e->m.w); const float c = dt(ax, l); <TT> M3 I; e->m.in(I); sm_(t, I, t); rr_(t, e->m.t, t); <AA>','Bd* e = b; Mo* m = &e->m; W l; ir(l, m->t, m->w); const float c = dt(ax, l); <TT> M3 I; m->in(I); sm_(t, I, t); rr_(t, m->t, t); <A2>','Bd* e = b; const Tf4& T = e->m.t; W l; ir(l, T, e->m.w); const float c = dt(ax, l); <TT> M3 I; e->m.in(I); sm_(t, I, t); rr_(t, T, t); <AA>'],
+  TT=['const float q = (s - c) * g_; W t; muls(t, ax, sp(q));','W t; muls(t, ax, sp((s - c) * g_));','W t; { const float q = (s - c) * g_; t.q = vec_madd(ax.q, sp(q), ZERO()); }'],M0=['','Mo* m = &e->m;','const Tf4& T = e->m.t;','Mo* m = &e->m; const Tf4& T = m->t;','const Tf4& T = e->m.t; Mo* m = &e->m;'],T=['e->m.t','T','m->t'],M=['e->m.','m->'],AA=['const float d = i.dt; ac_(e); e->m.im(d, t);'],A2=['const float d = i.dt; ac_(e); m->im(d, t);'])

@@ -63,5 +63,5 @@ static inline W zv() { W z; z.zero(); return z; }
 struct Hs { W c[4]; W p, x, h; }; extern const U4 wm_ __asm__("lbl_01221340");
 static inline void ne(W& o, const W& a) { o.q = vec_sub(ZERO(), a.q); }
 static inline V4 iv(V4 d) { const V4 i = vec_re(d); return vec_madd(vec_nmsub(i, d, one_()), i, i); }
-void f(const Hs& s, W& a, W& b) { ne(a, s.p); W h; h.q = vec_sel(s.h.q, one_(), wm_); b.q = iv(h.q); muls(b, b, sp(1.0f)); b.add(b, a); }
+void f(const Hs& s, W& a, W& b) { ne(a, s.p); W h; h.q = vec_sel(s.h.q, one_(), wm_); b.q = iv(h.q); muls(b, b, sp(65532.0f)); b.add(b, a); }
 // as ._Z1fRK2HsR1WS3_ 00e89660

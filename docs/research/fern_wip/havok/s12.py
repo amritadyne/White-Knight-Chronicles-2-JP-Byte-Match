@@ -1,0 +1,29 @@
+from so import *
+import sys,itertools,re,os; w=sys.argv[1]
+H='''#define AT_(i) (((const float*)&q)[i])
+#define AU_(i) (*((i) + (const float*)&q))
+static inline float sq_(float x) { float r; __asm__("fsqrts %0,%1" : "=f"(r) : "f"(x)); return r; } extern const V4 mskq __asm__("<MK>"); struct Qv { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } }; struct Qt { Qv v; };
+struct Pk { static void f(const Qt& <QN>, <OT>* o); <GG> };
+'''
+PRE='''<SF> <QL> Qv a; <AB> <ID> <AX>'''
+GG=['static inline float& fr_() { static float fr = <SQ>; return fr; }','static inline void g(const Qt& <QN>, <OT>* o) { <BODY> }','static inline float fr_() { static const float fr = <SQ>; return fr; }','static inline const float& fr_() { static const float fr = <SQ>; return fr; }','static inline void g(const Qv& <QN>, <OT>* o) { <BODY> }','static inline void g(const V4& <QN>, <OT>* o) { <BODY> }']
+FF=['g(<QN>, o);','g(<QN>.v, o);','g(<QN>.v.q, o);','<BODY>']
+O=dict(SF=['static const float fr = <SQ>;','const float fr = fr_();','const float& fr = fr_();'],ID=['<IT> id = a(1) > a(0) ? 1 : 0; id = a(2) > a(id) ? 2 : id; id = a(3) > a(id) ? 3 : id;','<IT> id = a(1) > a(0); if (a(2) > a(id)) id = 2; if (a(3) > a(id)) id = 3;','<IT> i1 = a(1) > a(0) ? 1 : 0; <IT> i2 = a(2) > a(i1) ? 2 : i1; <IT> id = a(3) > a(i2) ? 3 : i2;'],QN=['q'],QL=[''],AB=['a.q = vec_andc(<QX>.q, mskq);'],V=['.v'],QX=['q.v','((const Qv&)q)','AT_','AU_'],IT=['int','short','unsigned short'],
+ AX=['int x = 0, y, z; x += x == id; y = x + 1; y += y == id; z = y + 1; z += z == id;','int x = 0 == id, y = x + 1; y += id == y; int z = y + 1; z += id == z;','int x = 0 == id; int y = x + 1; y += y == id; int z = y + 1; z += z == id;','int x = id == 0 ? 1 : 0; int y = x + 1; y = y == id ? y + 1 : y; int z = y + 1; z = z == id ? z + 1 : z;','int x = id == 0; int y = x + 1; y += id == y; int z = y + 1; z += id == z;'],
+ SQ=['sq_(2.0f) * <C>','<C> * sq_(2.0f)'])
+def I(t,c,vs=('a0','b0','c0')):
+    s=['%s %s = %s((int)(<QX>(%s) * fr) + <H>);'%(t,v,'('+t+')' if t!='int' else '',x) for v,x in zip(vs,'xyz')]
+    return [' '.join(p) for p in itertools.permutations(s)]
+SG=['const int sg_1 = <QX>(id) < 0.0f ? 1 : 0;','int sg_1 = 0; if (<QX>(id) < 0.0f) sg_1 = 1;']
+def go(ad,c,h,mk,ot,**k):
+    src=(H+'void Pk::f(const Qt& <QN>, <OT>* o) { <FF> }').replace('<C>',c).replace('<H>',h).replace('<MK>',mk).replace('<OT>',ot)
+    k['GG']=[x.replace('<BODY>',PRE+' <II> <EE>').replace('<OT>',ot) for x in GG]; k['FF']=[x.replace('<BODY>',PRE+' <II> <EE>') for x in FF]
+    q={a:[x.replace('<C>',c).replace('<H>',h) for x in b] for a,b in dict(O,**k).items()}
+    q['GG']=k['GG']; q['FF']=k['FF']
+    solve(ad,'_ZN2Pk1fERK2QtP'+{'unsigned char':'h','unsigned short':'t','short':'s'}[ot],src,**q)
+if w=='1':
+  go('00f9b7e0','63.0f','63','lbl_01229c00','unsigned char',II=I('int',0)+I('unsigned char',0),SG=SG,EE=['o[0] = a0; o[1] = b0; o[2] = c0; o[0] |= ((id >> 0) & 1) << 7; o[1] |= ((id >> 1) & 1) << 7; <SG> o[2] |= sg_1 << 7;','const int e0 = (id & 1) << 7, e1 = ((id >> 1) & 1) << 7; o[0] = a0; o[1] = b0; o[2] = c0; o[0] |= e0; o[1] |= e1; <SG> o[2] |= sg_1 << 7;','o[0] = a0; o[1] = b0; o[2] = c0; o[0] = o[0] | ((id & 1) << 7); o[1] = o[1] | (((id >> 1) & 1) << 7); <SG> o[2] = o[2] | (sg_1 << 7);','o[0] = a0; o[1] = b0; o[2] = c0; o[0] |= (id & 1) << 7; o[1] |= ((id >> 1) & 1) << 7; <SG> o[2] |= sg_1 << 7;','o[0] = a0; o[1] = b0; o[2] = c0; o[0] |= (id << 7) & 0x80; o[1] |= (id << 6) & 0x80; <SG> o[2] |= sg_1 << 7;'])
+if w=='2':
+  go('00f9c170','16383.0f','16383','lbl_01229c10','unsigned short',II=I('int',0)+I('unsigned short',0),SG=SG,EE=['a0 |= ((id >> 0) & 1) << 15; b0 |= ((id >> 1) & 1) << 15; <SG> c0 |= sg_1 << 15; o[0] = a0; o[1] = b0; o[2] = c0;','b0 |= ((id >> 1) & 1) << 15; a0 |= (id & 1) << 15; o[1] = b0; o[0] = a0; <SG> o[2] = c0 | (sg_1 << 15);','const int e0 = (id & 1) << 15, e1 = ((id >> 1) & 1) << 15; <SG> const int e2 = sg_1 << 15; o[0] = a0 | e0; o[1] = b0 | e1; o[2] = c0 | e2;','o[1] = b0 | (((id >> 1) & 1) << 15); o[0] = a0 | ((id & 1) << 15); <SG> o[2] = c0 | (sg_1 << 15);','o[0] = a0 | ((id & 1) << 15); o[1] = b0 | (((id >> 1) & 1) << 15); <SG> o[2] = c0 | (sg_1 << 15);','o[0] = a0 | ((id << 15) & 0x8000); o[1] = b0 | ((id << 14) & 0x8000); <SG> o[2] = c0 | (sg_1 << 15);','<SG> o[0] = a0 | ((id & 1) << 15); o[1] = b0 | (((id >> 1) & 1) << 15); o[2] = c0 | (sg_1 << 15);'])
+if w=='3':
+  go('00f9c3b0','2047.0f','2047','lbl_01229c20','unsigned char',II=I('int',0)+I('short',0)+I('unsigned short',0),SG=SG,EE=['o[0] = a0; o[1] = (a0 >> 8) | (b0 << 4); o[2] = b0 >> 4; o[3] = c0; <SG> o[4] = (sg_1 << 6) | (id << 4) | (c0 >> 8);','o[0] = a0; o[1] = (a0 >> 8) | (b0 << 4); o[2] = b0 >> 4; o[3] = c0; <SG> o[4] = (sg_1 << 6) | (c0 >> 8) | (id << 4);','o[0] = a0; o[1] = (a0 >> 8) | (b0 << 4); o[2] = b0 >> 4; o[3] = c0; <SG> o[4] = (id << 4) | (sg_1 << 6) | (c0 >> 8);','o[0] = a0; o[1] = (a0 >> 8) | (b0 << 4); o[2] = b0 >> 4; o[3] = c0; <SG> o[4] = (id << 4) | (c0 >> 8) | (sg_1 << 6);','o[0] = a0; o[1] = (a0 >> 8) | (b0 << 4); o[2] = b0 >> 4; o[3] = c0; <SG> o[4] = (c0 >> 8) | (sg_1 << 6) | (id << 4);','o[0] = a0; o[1] = (a0 >> 8) | (b0 << 4); o[2] = b0 >> 4; o[3] = c0; <SG> o[4] = (c0 >> 8) | (id << 4) | (sg_1 << 6);','const int i4 = id << 4; <SG> o[0] = a0; o[1] = (a0 >> 8) | (b0 << 4); o[2] = b0 >> 4; o[3] = c0; o[4] = (sg_1 << 6) | i4 | (c0 >> 8);','o[0] = a0; o[1] = (a0 >> 8) | (b0 << 4); o[2] = b0 >> 4; o[3] = c0; o[4] = (c0 >> 8) | (id << 4); <SG> o[4] |= sg_1 << 6;','o[0] = a0; o[1] = (a0 >> 8) | (b0 << 4); o[2] = b0 >> 4; o[3] = c0; <SG> o[4] = (sg_1 << 6) | (id << 4) | (c0 >> 8);','<SG> o[0] = a0; o[1] = (a0 >> 8) | (b0 << 4); o[2] = b0 >> 4; o[3] = c0; o[4] = (sg_1 << 6) | (id << 4) | (c0 >> 8);','o[0] = a0; o[1] = (a0 >> 8) | (b0 << 4); o[2] = b0 >> 4; o[3] = c0; <SG> o[4] = (c0 >> 8) | (id << 4) | (sg_1 << 6);'])

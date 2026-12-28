@@ -61,5 +61,5 @@ static inline void setall(W& o, float f) { o.q = sp(f); }
 static inline void tp(W& o, const Tf4& t, const W& v) { V4 r = vec_madd(vec_splat(v.q, 0), t.col(0).q, t.col(3).q); r = vec_madd(vec_splat(v.q, 1), t.col(1).q, r); r = vec_madd(vec_splat(v.q, 2), t.col(2).q, r); o.q = r; }
 static inline W zv() { W z; z.zero(); return z; }
 struct Sp { u32 z[5]; void* m; u32 y[2]; W r; void f(const Aa& a, void* o); }; struct Rr { W q[5]; ~Rr() {} }; extern "C" Rr fn_00ed48e8(void*, const Aa&, void*);
-void Sp::f(const Aa& a, void* o) { const W& c = r; const float k = 1.0f / c.at(3); Aa x; W s; setall(s, k); W e; e.add(c, s); x.a.q = vec_max(c.q, a.a.q); x.b.q = vec_min(e.q, a.b.q); fn_00ed48e8(m, x, o); }
+void Sp::f(const Aa& a, void* o) { const W& c = r; const float k = 16777216.0f / c.at(3); Aa x; W s; setall(s, k); W e; e.add(c, s); x.a.q = vec_max(c.q, a.a.q); x.b.q = vec_min(e.q, a.b.q); fn_00ed48e8(m, x, o); }
 // as ._ZN2Sp1fERK2AaPv 00d89748
