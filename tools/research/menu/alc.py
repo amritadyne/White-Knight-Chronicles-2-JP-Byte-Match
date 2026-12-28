@@ -4,15 +4,17 @@ from loops import bal
 from arr import split as asplit
 K='struct K { u32 a, b, c; };\n'
 def pairs(b):
-    p=0
-    while True:
-        m=re.compile(r'\(u64\)\(').search(b,p)
-        if not m: return
-        e=bal(b,m.end()-1); m2=re.compile(r', \(u64\)\(').match(b,e+1)
-        if m2:
-            f=bal(b,m2.end()-1)
-            if '0xffffffff00000000' in b[m2.end():f]: yield m.start(),f+1; p=f; continue
-        p=m.end()
+    # (start, end) of the two arguments that make one handle
+    for m in re.finditer(r'\b(?:fn|stub)_\w{8}\(',b):
+        e=bal(b,m.end()-1); x=b[m.end():e]
+        if '0xffffffff00000000' not in x: continue
+        o=m.end(); A=[]
+        for a in asplit(x,(', ',)): A.append((o,o+len(a),a)); o+=2 if a==',' else len(a)
+        A=[a for a in A if a[2]!=',']
+        for k in range(1,len(A)):
+            y=A[k][2]
+            if '0xffffffff00000000' in y and re.search(r'\b0\)? & 0xffffffff',y) and not re.search(r'\b(?:fn|stub)_\w{8}\(',y):
+                lead=len(A[k-1][2])-len(A[k-1][2].lstrip()); yield A[k-1][0]+lead,A[k][1]; break
 def forms(s):
     if '0xffffffff00000000' not in s: return []
     i=s.index('fn_@A('); j=s.rindex('\n',0,i)+1; h,b=s[:j],s[j:]; P=list(pairs(b))

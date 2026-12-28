@@ -1,0 +1,8 @@
+#include "wkc2.h"
+struct WW; struct W { char z[404]; void* v; }; struct S; struct unk_0012ce18_gm6520; struct unk_0012ce18_gm6520_0; struct unk_0012ce18_gm6520_0_6c; struct unk_0012ce18_gm6520_0_90; struct unk_0012ce18_gm6520_0_6c_8; struct S { char z0[376]; float a376; };
+struct unk_0012ce18_gm6520 { unk_0012ce18_gm6520_0* f_0; }; struct unk_0012ce18_gm6520_0 { char pad_0[108]; unk_0012ce18_gm6520_0_6c* f_6c; char pad_70[16]; u32 f_80; char pad_84[12]; unk_0012ce18_gm6520_0_90* f_90; }; struct unk_0012ce18_gm6520_0_6c { char pad_0[8]; unk_0012ce18_gm6520_0_6c_8* f_8; }; struct unk_0012ce18_gm6520_0_90 { char pad_0[444]; u8 f_1bc; u8 f_1bd; }; struct unk_0012ce18_gm6520_0_6c_8 { char pad_0[328]; u32 f_148; }; extern unk_0012ce18_gm6520 g_0012ce18_0;
+extern "C" {
+int fn_000f92ec(); int fn_00104660(u32); int fn_000f92bc(); int fn_00410aac(u32); void* fn_000f939c();
+static int __attribute__((noinline)) stub_0012cc60(S* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" void fn_0012ce18(S* s, float f0) { int t0; int t1; int t2; int t3; u32 t4; u32 v0; unk_0012ce18_gm6520_0_90* v1; u32 v2; v0 = (u32)(u32(g_0012ce18_0.f_0->f_6c->f_8->f_148)); v1 = (unk_0012ce18_gm6520_0_90*)(g_0012ce18_0.f_0->f_90); v2 = (u32)(u32(g_0012ce18_0.f_0->f_80)); t0 = (int)(fn_000f92ec()); if ((t0 & 0xff) == 0) { if (v1->f_1bc != v1->f_1bd) { return; } t1 = (int)(fn_00104660((u32)(v2))); if ((s8(t1)) == 0) { return; } t2 = (int)(fn_000f92bc()); if ((t2 & 0xff) == 0) { return; } t3 = (int)(fn_00410aac((u32)(v0))); if ((t3 & 0xff) != 0) { return; } t4 = (u32)(fn_000f939c()); if (float(t4) < s->a376) { s->a376 = 0; { (stub_0012cc60(s)); return; } } s->a376 = s->a376 + f0; return; } return; }
+}

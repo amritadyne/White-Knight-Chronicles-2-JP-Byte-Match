@@ -44,6 +44,13 @@ Add a finished session's notes at the top of "Sessions".
     { return i + c; }`, in every loop of the function (00917dc4), once with `-fno-tree-sink` as well (00888040).
   - `(((abs(x ^ K) - 1) >> 30) & 2) + 1` returned from several places: one exit, `return x != K ? 1 : 3;` (007a4f44).
   - The return type of memset matters: `void* fn_00bc2f30(..)` puts `mr r3` in the right place (0066db4c).
+  - Operand order of `fadds`, `fmuls`, `cmpw`, `add` that no rewriting of the expression changes: the operands are sorted by when their
+    values were made. Copy the parameter first (`float g = f;`, 008f7e2c) or drop a needless local (00378c64); in one of several
+    equal calls `(int)f() + i` (0077eff0).
+  - A draft that returns its first argument, or a call's result with an extra `clrldi`/`extsw r3`, is a `void` function (0012ce18, 0029246c).
+  - `beq` over an early return to one store at the end: `switch (x & 7) { case 0: p->v = a; }` (0004f430, 0013388c).
+  - `cmplwi n,1; mtctr; blt` with a constant 1 far away: `for (u32 i = 0; i < p->n; i++)` with the bound read from memory (0045d224).
+  - Stores of 0 through two registers before the epilogue: one of them is a `bool`; then try every order (005eec78, 0047005c).
   - `(char*)F(..) + i` puts r3 first in the `add`, `(int)i + F(..)` second (0066db4c).
   - `FIELD(T, (char*)s + ((i << 2) + 112), 4)` is a member array `s->v[i]` (0072e2f0 .212 to exact, 007d0b3c .421 to .158, 0065dbc0
     .127 to .011). A raw `FIELD(u16, p, 6)` makes GCC hoist `p + 6` out of a loop, a struct member doesn't.

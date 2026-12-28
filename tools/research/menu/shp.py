@@ -109,8 +109,24 @@ def forms(s,d=None):
     # callee types, when the difference is about conversions
     if d is None or re.search(r'(?m)^\*.*\b(clrldi|extsw|extsh|clrlwi|extsb|mr|li) ',d):
         for f in list(dict.fromkeys(re.findall(r'\b((?:fn|stub)_\w{8})\(',b)))[:12]:
-            m=re.search(r'\b(int|u32|void\*|char\*|S\*|void|u64|bool|u16|u8) %s\('%f,h)
-            if not m or h[bal(h,m.end()-1)+1:].lstrip().startswith('{'): continue
+            m=re.search(r'\b(int|u32|void\*|char\*|S\*|void|u64|bool|u16|u8|float)\s*(?:__attribute__\(\(noinline\)\) )?%s\('%f,h)
+            if not m: continue
+            if h[bal(h,m.end()-1)+1:].lstrip().startswith('{'):
+                z=bal(h,m.end()-1); A=[a for a in asplit(h[m.end():z],(', ',)) if a!=',']
+                for k,a in enumerate(A[:5]):
+                    q=re.match(r'\s*(int|u32|void\*|S\*|W\*) (p\d+)$',a)
+                    if not q: continue
+                    for t in ('int','u32','void*'):
+                        if t==q[1]: continue
+                        h2=h[:m.end()]+', '.join(A[:k]+[t+' '+q[2]]+A[k+1:])+h[z:]; y=b; p=0
+                        while True:
+                            w=re.compile(r'\b%s\('%f).search(y,p)
+                            if not w: break
+                            g=bal(y,w.end()-1); G=[u for u in asplit(y[w.end():g],(', ',)) if u!=',']
+                            if len(G)>k: G[k]='(%s)(%s)'%(t,re.sub(r'^\((?:u32|int|void\*)\)(?=\()','',G[k].strip()))
+                            y=y[:w.end()]+', '.join(G)+y[g:]; p=w.end()
+                        R.append(('ps_%s_%d_%s'%(f[-5:],k,t),h2+y))
+                continue
             for t in ('int','u32','void*'):
                 if t!=m[1] and not (m[1].endswith('*') and t=='void*'): R.append(('rt_%s_%s'%(f[-5:],t),h[:m.start()]+t+' '+f+'('+h[m.end():]+b))
             z=bal(h,m.end()-1); A=[a for a in asplit(h[m.end():z],(', ',)) if a!=',']

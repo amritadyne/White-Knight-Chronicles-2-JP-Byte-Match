@@ -1,0 +1,8 @@
+#include "wkc2.h"
+struct WW; typedef int LT; struct W { char z[404]; void* v; }; struct S { int z; }; struct S2; struct unk_00378c64_gm1660; struct unk_00378c64_a2; struct unk_00378c64_gm1660_0; struct unk_00378c64_gm1660_0_6c; struct unk_00378c64_gm1660_0_6c_8; struct S2 { u32 a0; };
+struct unk_00378c64_gm1660 { unk_00378c64_gm1660_0* f_0; }; struct unk_00378c64_a2 { u32 f_0; }; struct unk_00378c64_gm1660_0 { char pad_0[108]; unk_00378c64_gm1660_0_6c* f_6c; }; struct unk_00378c64_gm1660_0_6c { char pad_0[8]; unk_00378c64_gm1660_0_6c_8* f_8; }; struct unk_00378c64_gm1660_0_6c_8 { char pad_0[268]; u32 f_10c; u32 f_110; }; struct unk_00378c64_vc0 { virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual int vf11(void); }; extern unk_00378c64_gm1660 g_00378c64_0;
+extern "C" {
+int fn_00039e24(u32); void* fn_003fccc8(u32, int); void* fn_003a0f70(u32, u32, u32); void fn_0003b008(S*, int);
+
+extern "C" void fn_00378c64(S* s, int a1, S2* a2) { int t0; u32 t1; u32 t2; int t4; u32 v0; u32 v2; LT v12;  int r_;   if (a1 > 0) { t0 = (int)(fn_00039e24((u32)(a2->a0))); v0 = (u32)(u32(g_00378c64_0.f_0->f_6c->f_8->f_10c)); t1 = (u32)(fn_003fccc8((u32)(u32(g_00378c64_0.f_0->f_6c->f_8->f_110)), 0)); v2 = (u32)(t1); v12 = (int)(0); for (;;) { t2 = (u32)(fn_003a0f70((u32)(v0), (u32)(t1), (u32)(v12))); if (t2 == 0) { { r_ = (int)(0); goto out_; } } t4 = (int)(((unk_00378c64_vc0*)t2)->vf11()); v12 = (int)(v12 + 1); if (t0 == t4) { break; } } { r_ = (int)(1); goto out_; } } r_ = (int)(0); out_: fn_0003b008(s, (int)r_);    }
+}

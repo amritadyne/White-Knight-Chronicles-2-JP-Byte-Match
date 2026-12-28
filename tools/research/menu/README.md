@@ -55,5 +55,12 @@ on each as it arrives. `greedy.py OUTDIR FILE...` tries these rewrites, keeps th
 - `sml.py`: results kept in `u8`/`u16`, `bool` stores, neighbouring stores swapped (near misses only).
 - `alc.py`: the allocator handle of `fn_0002b48c` is a 12-byte class passed by value (`f(K(n), size, 0)`).
 - `inl.py`: a local that only holds a loaded value written out at its uses, or the reverse; shifts added up as a product.
+- `ret2.py`: the function's own return type, first of all `void` (a draft that "returns" its first argument or a call result by accident).
+- `ssa.py`: GCC orders the operands of `+ * == &` by the age of the values: a parameter copied to a local first (`float g = f;`), or
+  one operand read into a local before the statement. `ixs.py`: one index sum at a time as `(int)f() + i`; needless copies dropped.
+- `zst.py`: runs of constant stores in every order, with 0/1 bytes as `bool`. `flg.py`: one known flag more or less; one `if` as a
+  one-case `switch`; call results as class pointers. `lpt.py`: loop counter types. `garr.py`: a walked table as an indexed array.
+- `ptr.py`: tested values as pointers (a member and the parameter it goes to together).
+- `beam2.py LOG FILE...`: two forms at a time, for near misses where no single form helps. `hk2.py`: tally of what is left.
 
 `fast.py` keeps scorers loaded (`fast.run(text, diff)`): 0.1 s a template instead of 0.4 s with `tpl.py`.
