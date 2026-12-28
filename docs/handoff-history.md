@@ -6748,6 +6748,8 @@ Add a finished session's notes at the top of "Sessions".
     - bdz loops (`for (i = 0; i < N; i++) { ...; if (!c) break; }`, GCC:
       `mtctr; b body; top: bdz exit; body...; bc top`) and loops entered
       by a jump into their body: `rotated_loops()` rewrites the words
+    - More of the same family (pool116): the operand order of the key compare (`cmpw k,loaded` against `cmpw loaded,k`) goes with `-fno-tree-ter` (0044bb30, 009bb994, 004262ac), or `-fno-tree-dce` with the key as a `const int&` of an inline (00147dec). A table walk with a counter in the for header, `for (int c = 0; c >= 0; c = *p) { if (c == k) return i; i++; p++; }`, needs `-fno-tree-dominator-opts` (005e8b9c). Two exits written as one condition or as `if (c > n) break;` inside are different code: try both with `-fno-gcse` (00553788, 0081f670, 000bf2dc).
+    - **Local lookup table** (`addi r11,r1,112` ... `add; subf; addi -8`): a copied or zeroed local array walked with a pointer, `P t[4] = {{0}}; t[0].v = 1; ... t[0].k = hash(...); for (P* e = t; e->k; e++) if (e->k == h) return e->v;` at plain `-O2` (00980688, 009a0a64, 009a16c8, 009a2dd4, 009a2c14). The array has one spare zero entry; the frame size tells the length.
       (blocks reordered, branches retargeted, calls kept absolute) so the
       body comes first and the latch is a conditional branch, and
       `_bdz_latches()` turns `bdz X; addi...; b H` into `addi...; bdnz H;

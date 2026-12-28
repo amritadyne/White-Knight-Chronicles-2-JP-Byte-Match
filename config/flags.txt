@@ -4370,3 +4370,10 @@ src/game/pair_00402b64.cpp -O2 -fno-tree-loop-optimize
 src/game/pair_00971998.cpp -O2 -fno-tree-dce
 src/game/pair_00140788.cpp -O2 -fno-gcse
 src/game/pair_003648e8.cpp -O2 -fno-gcse
+src/game/pair_00147dec.cpp -O2 -fno-tree-dce
+src/game/pair_004262ac.cpp -O2 -fno-tree-ch -fno-tree-ter
+src/game/pair_0044b9d8.cpp -O2 -fno-tree-ter
+src/game/pair_0044ba84.cpp -O2 -fno-tree-ter
+src/game/pair_0044bb30.cpp -O2 -fno-tree-ter
+src/game/pair_005e8b9c.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_009bb994.cpp -O2 -fno-gcse -fno-tree-ter
