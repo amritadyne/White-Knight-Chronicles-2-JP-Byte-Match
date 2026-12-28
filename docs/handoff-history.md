@@ -29,6 +29,10 @@ Add a finished session's notes at the top of "Sessions".
   - **`tools/research/tocvals.py` now reads `config/flags.txt`, takes functions without an `// as` line and skips a load whose instruction differs**, so it works on every file in
     `src/game`. Over the 5,300 files below 0xa1ff20 it found 38 with wrong floats, strings or addresses; all corrected and still 100 % (0.05 for 0.2, 30 for pi/180, placeholder strings such as "a").
     What it still lists there are integer tables left as placeholders on purpose.
+  - **A local table of `{ name, type, len, V }` where zero fields are never stored** (006bdc74, 006bde78, 006bd280): `V { union { int i; const void* p; }; int pad; int a, b; }` with
+    `aligned(8)`; with `aligned(16)` GCC clears the table with `stvx` first (006b886c, 006b9570, 006c94c0). A by-value 16-byte argument that is copied to the lowest stack slot is a class with a
+    copy constructor (passed by invisible reference); `char h[33] aligned(16) = {0}` clears with two `stvx` and one `stb`.
+  - A copy of the object pointer used only for the far fields (`addis rN,r30,8`) = a base-class pointer `B* z = s` (007cb264); a `bool` field lets a later load pass the store.
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 
