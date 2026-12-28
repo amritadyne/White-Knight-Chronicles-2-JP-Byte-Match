@@ -1,0 +1,4 @@
+#include "wkc2.h"
+enum ZE0_ { ZE0__a = 0, ZE0__b = 0xffffffffu };
+
+extern "C" struct R { u8 b[8]; }; struct D { ZE0_ a; u32 k; char m[40]; u32 n; char q[44]; u32 z; char t[56]; R* r; }; struct O { char p[68]; u32 m; }; extern "C" static D* __attribute__((noinline,pure)) stub_005aa354(int p0) { D* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } extern "C" static O* __attribute__((noinline,pure)) stub_005aa30c(u32 p0, u32 p1) { O* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } extern "C" { u32 fn_005afc00(void*); u32 fn_00c2f658(u32, u32, u32); int fn_005acd88(void*, int, int id) { D* d = stub_005aa354(id); O* o = stub_005aa30c(d->a, d->k); u32 n = fn_005afc00(d->m); u32 m = fn_00c2f658(d->a, n, 4); o->m = m; d->z = n; d->r = (R*)stub_005aa30c(d->a, m); for (u32 i = 0; i < n; i++) { R* r = &d->r[i]; r->b[0] = 0; r->b[1] = 0; r->b[2] = 0; r->b[3] = 0; r->b[4] = 0; r->b[5] = 0; r->b[6] = 0; r->b[7] = 0; } d->n = n; return 1; } }

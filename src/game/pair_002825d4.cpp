@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct L { u64 b[2]; }; extern "C" { void fn_00bc6180(u32, void*); int fn_00bc60e0(u32); float fn_00bc61e0(u32, int); int fn_00bc6230(u32, float); float fn_00bc32b0(float); int fn_002825d4(void* a) { L l; u32 p = (u32)&l; fn_00bc6180(p, a); if (fn_00bc60e0(p) <= 0) return fn_00bc6230(p, 0.0f); return fn_00bc6230(p, __builtin_sqrtf(fn_00bc61e0(p, 0))); } }

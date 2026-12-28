@@ -1,0 +1,4 @@
+#include "wkc2.h"
+enum ZE0_ { ZE0__a = 0, ZE0__b = 255 } __attribute__((packed));
+
+extern "C" struct P { float a; }; struct S { char p[12]; float a, b; char q[24]; float c, d; }; struct O { ZE0_ k; char z[3]; float f; }; extern "C" static float __attribute__((noinline,pure)) stub_005a8c90(void* p0, float p1, float p2) { float r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "f"(p1), "f"(p2)); return r; } extern "C" static u8 __attribute__((noinline)) stub_005a8c00(void* p0, float p1) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "f"(p1)); return r; } extern "C" { void fn_005a936c(void* s, O* o, S* t, void* u) { if (!u) u = s; float a = t->a, c = t->c; float f = stub_005a8c90(s, a, c) + t->b - t->d; if (f < 0.0f) f = 0.0f; else if (f > 1.0f) f = 1.0f; o->f = f; o->k = (ZE0_)(stub_005a8c00(u, f)); } }

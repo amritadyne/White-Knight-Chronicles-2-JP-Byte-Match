@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" static inline float sw(float f) { u8* p = (u8*)&f; u8 d = p[3], c = p[2], b = p[1], a = p[0]; u8 r[4]; r[3] = a; r[2] = b; r[1] = c; r[0] = d; return *(float*)r; } struct V { float x, y, z; }; extern "C" { void fn_0059393c(V* o, const V* v) { o->x = sw(v->x); o->y = sw(v->y); o->z = sw(v->z); } }

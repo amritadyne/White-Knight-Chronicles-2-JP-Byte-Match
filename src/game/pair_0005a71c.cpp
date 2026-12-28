@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" static void* __attribute__((noinline)) stub_0005a600(void* p0, void* p1, void* p2, int p3) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; } extern "C" { void* fn_0005a71c(void* s, void* b, void* c, u32 n, int k) { void* r = 0; for (u32 i = 0; i < n; i++) { void* t = stub_0005a600(s, b, c, k + i); if (i == 0) r = t; } return r; } }

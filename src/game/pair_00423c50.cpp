@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct E { u32* k; u32 z[5]; }; struct T { u32 z[2]; E* e; u32 y; u32 a:16; u32 n:4; u32 b:12; }; struct S { T* t; }; struct H { E* e; H(E* p) : e(p) {} }; extern "C" { H fn_00423c50(S* s, u32 k) { T* t = s->t; E* e = t->e; if (!e) return H(e); u32 n = t->n; for (u32 i = 0; i < n; i++) { E* p = &e[i]; if (p && *p->k == k) return H(p); } return H(0); } }

@@ -1,0 +1,5 @@
+#include "wkc2.h"
+static char pad_007ec934[216]; extern "C" void* stub_pad_007ec934() { return pad_007ec934; } struct A { A() {} void set(const char* x, int l, int y) { n = x; len = l; ty = y; v = 0; } const char* n; int len; int ty; int v; A(const char* x, int l, int y) : n(x), len(l), ty(y), v(0) {} }; typedef A KK; extern "C" { extern KK g_007ec934_1; } template<int N> struct AT { A a[N]; KK k; }; struct AS { A a[2]; AS() { a[0].set("WEIGHT", 6, 0); a[1] = g_007ec934_1; } }; extern "C" { int fn_0007a2cc(void*, const void*, void*, int, int, char, char, char); int fn_00bc8780(void*, const void*, void*, int, int, char, char, char); } struct R { char p[176]; float f; }; struct S2 { char p[4938]; char n[64]; }; struct G { u32 z; void* h; }; extern "C" { extern G* g_007ec934_0; R* fn_001684d8(void*, u32); void* fn_00bc2f30(void*, int, u32); }
+extern "C" {
+extern "C" char* fn_007ec934(S2* s) { static AS k; k.a[0].v = (int)(fn_001684d8(g_007ec934_0->h, 10000)->f * 10.0f); fn_00bc2f30(s->n, 0, 64); fn_0007a2cc(s->n, "{WEIGHT}kg", &k, 0, 0, 123, 125, 58); return s->n; }
+}

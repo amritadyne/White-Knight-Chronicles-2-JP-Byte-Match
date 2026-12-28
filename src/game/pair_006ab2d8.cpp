@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" typedef vector float vf4_; union V4 { vf4_ v; float f[4]; V4() {} V4(float a, float b, float c, float d) { f[0] = a; f[1] = b; f[2] = c; f[3] = d; } }; struct O { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void f(int, V4); }; struct S { char p[536]; O* o; char q[12383]; bool on; float f; }; extern "C" { void fn_006ab2d8(S* s) { if (!s->on) return; V4 v(0, 0, 0, 1.0f); s->o->f(1, v); s->on = 0; s->f = 1.0f; } }

@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct P { const char* n; int a, b; int c; }; extern "C" { extern P g_001170d4_0; extern const char g_001170d4_1[], g_001170d4_2[]; u8 fn_0007a2cc(void*, const char*, P*, int, int, int, int, int); int fn_001170d4(void* s, int a) { if (!s) return 0; P l[2]; l[0].n = g_001170d4_1; l[0].a = 7; l[0].b = 5; l[0].c = a; l[1] = g_001170d4_0; return fn_0007a2cc(s, g_001170d4_2, l, 0, 0, 123, 125, 58); } }
