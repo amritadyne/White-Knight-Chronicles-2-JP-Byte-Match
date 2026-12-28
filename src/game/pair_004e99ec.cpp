@@ -1,0 +1,5 @@
+#include "wkc2.h"
+static char pad_004e99ec[184]; extern "C" void* stub_pad_004e99ec() { return pad_004e99ec; } extern "C" { u32 fn_000769b4(const char*, const char*, int, int, int, int); u32 fn_00bc86f0(const char*, const char*, int, int, int, int); extern char g_004e99ec_9[]; } struct A { char p[264]; void* h; }; struct B { u32 z[2]; A* a; }; struct GG { char p[108]; B* b; }; struct U { char p[513]; bool f; }; struct G { U* u; }; extern "C" { extern GG* g_004e99ec_0; extern G* g_004e99ec_1; int fn_003de8c0(void*, const char*); }
+extern "C" {
+extern "C" u32 fn_004e99ec(u32 k) { if (g_004e99ec_1->u->f) return k; static u32 a[3] = {fn_000769b4(g_004e99ec_9, "k001", 0, -1, 0, 0), fn_000769b4(g_004e99ec_9, "k002", 0, -1, 0, 0), fn_000769b4(g_004e99ec_9, "k004", 0, -1, 0, 0)}; static u32 b[3] = {fn_000769b4(g_004e99ec_9, "k001_ev", 0, -1, 0, 0), fn_000769b4(g_004e99ec_9, "k002_ev", 0, -1, 0, 0), fn_000769b4(g_004e99ec_9, "k004_ev", 0, -1, 0, 0)}; for (int i = 0; i < 3; i++) if (a[i] == k) { A* p = g_004e99ec_0->b->a; if (p && p->h) { if (fn_003de8c0(p->h, "Phase") <= 79999) return b[i]; } return k; } return k; }
+}

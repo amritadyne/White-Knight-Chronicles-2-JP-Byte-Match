@@ -93,6 +93,25 @@ Add a finished session's notes at the top of "Sessions".
   - Open, close: 0077eff0 .006, 00715fd0 .009 (`cmpw` order), 006ddc6c .003 (one `stb`),
     00626cc4/006279fc/00627de4 .02, 005f72c0 .027 (last call takes 64 or 96), 006086d8 .05. 134 of the 794 don't lift: 27 `bdnz that is not a latch`, 23 `too much duplicated code`,
     17 `induction variable not stepped once`, 13 `loop test reads a variable before its step`.
+  - **Tables made on first use** (`lbz guard; bne; ...; stb guard`): a real
+    function-local `static` (never a guard byte tested by hand), with
+    `static char pad[N]` in front (kept alive by a function returning it) so
+    that the guard lands at the original's offset. `static u32 t[5] = {hash("STAND"), ...}`;
+    a table with constants among the calls goes to `.data`, one without to
+    `.bss`. Guards are 8 aligned, so the gap to the next guard gives the
+    table's real size. Solved with it: 00164fd0, 00167328, 0016739c, 00149464,
+    0006dfa8, 0094f6f8, 0094f76c, 0023847c, 0024438c, 0082e3b8, 008451d0,
+    00218b4c, 0043b4e8, 003c31cc (returns an enum: `clrldi r3,r3,58`),
+    004e99ec, 001d3d88, 005b2f40, 001590f8. About 60 more open functions have
+    such a guard.
+  - The text formatter's argument table (0007a2cc, 00bc8780) is
+    `struct A { const char* name; int length; int type; int value; }` times N
+    and then four colours copied from 014a54cc; give the struct a constructor
+    per element (an aggregate initializer clears the whole table first).
+  - A call through a table of member pointers: `(s->*tab[s->state].f)()` with
+    12 byte entries `{u32; void (S::*f)();}` (0011d62c). No `clrldi` on an
+    argument passed on: it is a `u64` parameter (008b37e4). `bool` bit fields
+    for `e->f && e->g` (00325718).
   - **Small functions rewritten by hand as natural code, 15 at a time (28 Dec):** about a third are exact within one round
     of `hand.py` (two to three minutes a round), most of them scored .15 to .6 as converted code. What the converted code had wrong:
     - an argument already in its register is dropped (`stub()` is `stub(s)`: 00305b30, 002fdf14); then stores go through r31;

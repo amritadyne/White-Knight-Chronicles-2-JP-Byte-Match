@@ -1,0 +1,9 @@
+#include "wkc2.h"
+struct K { u32 a, b, c; K(int); K() {} };
+struct WW; struct W { char z[404]; void* v; }; struct S;  struct S { char z0[44]; void* a44; void* a48; void* a52; u32 a56; };
+struct unk_00074a04_l { u64 f_0; u32 f_8; u32 f_c; u32 f_10; u32 f_14; u64 f_18; u32 f_20; u32 f_24; u32 f_28; u32 f_2c; }; extern char g_00074a04_0[];
+extern "C" {
+void* fn_0002baf8(int, K); int fn_00069d88(void*); int fn_00069e90(u32, void*); int fn_0006b57c(u32); int fn_0006a0a4(int, int, int, int, int, int); int fn_00069fe4(int); void* fn_0002b45c(int); int fn_0003782c(u32, u32); void fn_000378e8(u32, u32, u32, u32); int fn_0006d8bc(u32); int fn_0006d3f0(u32); int fn_0003696c(); int fn_00036978(); int fn_000369a8(); int fn_00036a7c(int);
+
+extern "C" void fn_00074a04(S* s, void* a1) { char* t1; char* t5; char* t15; char* t17; int t24; int t25; int t26; t1 = (char*)(fn_0002baf8(1092, K(2))); if (t1 != 0) { fn_00069d88((void*)(((t1)))); } s->a44 = (void*)(t1); fn_00069e90((u32)(t1), (void*)(g_00074a04_0)); t5 = (char*)(fn_0002baf8(36, K(2))); if (t5 != 0) { fn_0006b57c((u32)(t5)); } s->a48 = (void*)(t5); fn_0006a0a4(1, 1, 0, 0, 0, 0); fn_00069fe4(1); fn_0006a0a4(2, 0, 1, 1, 0, 0); fn_00069fe4(2); fn_0006a0a4(6, 0, 0, 0, 0, 0); fn_00069fe4(6); fn_0006a0a4(3, 0, 0, 0, 0, 0); fn_00069fe4(3); t15 = (char*)(fn_0002b45c(1)); t17 = (char*)(fn_0002baf8(32, K(2))); if (t17 != 0) { fn_0003782c((u32)(t17), (u32)(t15)); } s->a52 = (void*)(t17); s->a56 = (u32)(fn_0002baf8(1, K(2))); fn_000378e8((u32)(s->a52), (u32)(s->a44), (u32)(s->a48), (u32)(a1)); fn_0006d8bc((u32)(s->a48)); fn_0006d3f0((u32)(s->a48)); t24 = (int)(fn_0003696c()); if (t24 != 0) { return; } t25 = (int)(fn_00036978()); if ((t25 & 0xff) != 0) { return; } t26 = (int)(fn_000369a8()); if ((t26 & 0xff) != 0) { return; } { fn_00036a7c(0); return; } }
+}
