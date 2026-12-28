@@ -17,6 +17,7 @@ def variants(t):
     xs=re.match(r'(\w+)\* (\w+)$',ar[1]) if len(ar)>1 else None
     C=[('','')]+[('void*, D*','a9_, d'),('void*, D1*','a9_, d')]
     if ys: C+=[('void*, D*, void*','a9_, d, '+ys[2]),('void*, D1*, void*','a9_, d, '+ys[2])]
+    if ys and xs: C+=[('void*, D*, void*, void*','a9_, d, %s, %s'%(ys[2],xs[2])),('void*, D1*, void*, void*','a9_, d, %s, %s'%(ys[2],xs[2]))]
     ex='struct S9_ : %s { }; '%m[3]
     if xs: ex+='struct X9_ : %s { }; '%xs[1]
     for (va,vc),sp,dp,xp in itertools.product(C,(m[3],'S9_'),('D','D1'),(xs[1],'X9_') if xs else (None,)):

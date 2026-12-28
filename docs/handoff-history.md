@@ -38,6 +38,8 @@ Add a finished session's notes at the top of "Sessions".
   - **`tools/research/menu/co.py`: `const` on extern globals.** Loads from a `const` table may pass any store (0073a4d8, 00639efc, 0063aa2c).
   - A bit-field read through a `u8` getter compiles to `lbz` + `rldicl` when the word isn't used again (0092a2d8). A call that is `bl; nop` in ours and part of a merged tail call in the
     original is a same-file callee.
+  - **`tools/research/menu/cd.py`: a downcast copy of a parameter.** `D2* e = (D2*)d;` (D2 derived from D) gives a raw register copy (`mr r21,r29`) that is extended again at every call; 007b5784, 0092024c, 00687d9c.
+  - Menu event handlers, more forms: `st() == 1 || st() == 2` through an inline getter isn't folded into a range test, `f8() || f9()` keeps two bit tests; `if (x->b & 2) {..}` blocks with identical bodies stay separate when written out (0090e39c); `(char*)&g + 8` in a pointer variable gives `lwz base; addi 8`; an early block laid out after the function's end means the source has the other branch first (00638edc, 00664f7c); a float argument may be the last parameter of a callee whose register order doesn't show it (fn_0004517c: 00687d9c).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 
