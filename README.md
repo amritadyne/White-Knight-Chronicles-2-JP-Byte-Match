@@ -62,7 +62,7 @@ redrawn from `progress/report.json` with every progress update.</sub>
 - **Units:** 4,662, inferred by [`tools/make_units.py`](tools/make_units.py)
   (3,483 named after RTTI classes).
 
-Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md) and tell us what you'd like to work on.
+Want to help? Pick a task from [docs/help-wanted.md](docs/help-wanted.md).
 [Collaborating](CONTRIBUTING.md#collaborating) says how to
 send your work; [HANDOFF.md](HANDOFF.md) has the open leads.
 
@@ -116,6 +116,7 @@ register and every instruction, has to be identical.
 | `src/cls/` | Constructors written as C++ classes (`tools/classgen.py`) |
 | `src/usa/` | USA project source whose functions compile to JP functions (`tools/port_usa.py`, mapped in `config/symbols_usa.txt`) |
 | [`HANDOFF.md`](HANDOFF.md) | State, workflow and pitfalls for whoever picks this up next |
+| [`docs/help-wanted.md`](docs/help-wanted.md) | Tasks for outside contributors; the project's own agents stay off them |
 | [`docs/usa-handoff.md`](docs/usa-handoff.md) | The USA project's handoff: techniques and pitfalls learned there |
 | `orig/` | Your own game files (never committed) |
 
