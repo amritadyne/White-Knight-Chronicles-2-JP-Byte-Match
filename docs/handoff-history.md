@@ -397,6 +397,33 @@ Add a finished session's notes at the top of "Sessions".
     - `mr r29,r3; mr r31,r4` around a call with no argument set up = the callee takes no arguments (00996604);
     - a script value clamped to 0..60000: `cv(float f) { if (f > 600.0f) return 60000; if (f < 0.0f) return 0; return (u16)(f * 100.0f); }` (0042dd1c);
     - vectors taken apart with `stvewx`/`lfsx`: `vec_extract` from `wkc2_ppu.h` (00064188).
+  - Alias sets, pointer tests and globals of the same file (28 Dec, eighth part, evening):
+    - **a load of `u8` never moves above a store**, because `unsigned char` may
+      alias anything. If the target has `lbz` before the prologue's register
+      saves (or before an unrelated store), the member is `bool` or a packed
+      1-byte enum. Sweep: `tools/research/menu/em.py MAX [ADDR...]`
+      (002e09fc, 002e1044);
+    - **`if (x)` with the block moved to the end of the function** means that `x`
+      is an integer; a pointer keeps the block inline. Wrong `beq`/`bne` with the
+      same code in another order: change the member's type (00157450);
+    - **a global defined in the same file** (`U3 g_011b8638[7];`, not `extern`)
+      gives one TOC slot plus `addi rN,rM,off` for all its members; `extern`
+      gives a TOC slot per member (007dec28, 007deaa8, 000866cc);
+    - a record of 250 bytes filled and returned by value (id, name from
+      `->o + 15050`, a 76-byte copy): 0074c46c, 007818e4, 007a1fe0, 006d57dc;
+      sources in `src/game/pair_00774e18.cpp`;
+    - `rlwinm r3,r9,0,30,30` before the return is `return r & 2` with `r` 2 or 0;
+      `clrldi r3,r3,60` is an enum with values 0 to 15 (00a0baa4);
+    - triangle tests: name the differences and the cross product, then
+      `(x >= 0 && z >= 0 && y >= 0) || (x <= 0 && ...)` (009326e4, 001a2bb8);
+    - a byte swap needs its four parts bracketed in pairs:
+      `((x << 24) | ((x & 0xff00) << 8)) | (((x >> 8) & 0xff00) | (x >> 24))`
+      (00594434);
+    - three words that must be zeroed next to each other are one struct
+      `struct { u32 z, a, b; } m; m.z = 0; ...` (007eb168);
+    - a fixed pool with `first, last, n` and `id, prev, next` in each element
+      (009b245c, 009b0804, 005ba400, 005bc710, 0056398c, 00579068, 0056e63c) is
+      one template; the erase is 0.18 away, only registers differ.
   - Pure callees, vectors and arguments read before a store (28 Dec, eighth part):
     - **a function of the same file can be known to be pure or const.** GCC works
       that out when it has the body, and then moves loads and constants across
