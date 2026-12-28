@@ -1,5 +1,5 @@
 import os,sys,re; S=os.environ['S']; sys.path.insert(0,S); from n771 import *; import mkpad
-DF=''.join(l+'\n' for l in ''.join(open(S+'/qout/sg_01037248.cpp').readlines()).split('\n') if l.startswith('#define P'))
+DF=''.join(l+'\n' for l in ''.join(open(S+'/qout_landed/sg_01037248.cpp').readlines()).split('\n') if l.startswith('#define P'))
 def pad(t,n):
   t=t.replace('int Ng_0103d110::getifld',DF+'static inline __attribute__((always_inline)) void pad_(u32 x) { '+mkpad.stm(n)+' }\nint Ng_0103d110::getifld',1)
   return t.replace('  char* p = a;','  pad_(fl);\n  char* p = a;',1)
