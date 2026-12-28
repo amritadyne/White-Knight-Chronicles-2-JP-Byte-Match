@@ -7071,6 +7071,10 @@ Add a finished session's notes at the top of "Sessions".
   assignment order the stores, so separate the two (0092ce00). A clamp on an `s16` is two `if`s and the
   sum used as an index is another `s16` (003b9c84). GCC 4.1 bug: after `wkc2.h` the first local of a method
   defined in a class is taken as `extern`; put any prototype before the class (003d0d48 .34).
+  Destructors that only unwind through some members: declare the library destructors that get no landing pad
+  of their own `throw()` (0050bf68, 0050c1d0, nine 32-byte members of fn_00c2c508); the same for an
+  `operator new` that would otherwise add a `cmpdi r4,-1` filter (00401384 .039). 73 functions without source
+  have `_Unwind_Resume` and at most one branch, most of them constructor/destructor pairs.
 - Cloud session, 2026-12-13 (evening): the batch measured in
   `tools/research/lift_next.py` is merged into tools/lift.py (member-object
   virtual calls, per-load vtable guess `vtable_loads()` on a retry,
