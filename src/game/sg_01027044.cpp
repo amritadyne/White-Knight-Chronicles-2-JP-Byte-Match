@@ -16,8 +16,8 @@ struct Fi_01026c7c { u16 md; char h, c; int z; char* buf; char* bend; char* next
 extern Fi_01026c7c g_01435080[3];
 struct Mb_01026c7c { u32 w; u16 a, b; };
 struct Fz_01026c7c { int a; Mb_01026c7c s; };
-extern "C" { extern Fz_01026c7c g_01552a78; extern Mb_01026c7c g_0157f470; extern const int g_011bf480; }
-struct Ps_01026c7c { Fz_01026c7c sp() const { return fp; } operator int() const { return off + fp.a; } int off; Fz_01026c7c fp; Mb_01026c7c st; Ps_01026c7c(int o) : off(o), fp(g_01552a78), st(g_0157f470) {} Ps_01026c7c(Mb_01026c7c s, Fz_01026c7c f) : off(0), fp(f), st(s) {} };
+extern "C" { extern Fz_01026c7c g_01552a78; extern Mb_01026c7c g_0157f478; extern const int g_011bf480; }
+struct Ps_01026c7c { Fz_01026c7c sp() const { return fp; } operator int() const { return off + fp.a; } int off; Fz_01026c7c fp; Mb_01026c7c st; Ps_01026c7c(int o) : off(o), fp(g_01552a78), st(g_0157f478) {} Ps_01026c7c(Mb_01026c7c s, Fz_01026c7c f) : off(0), fp(f), st(s) {} };
 extern "C" { int fn_00bbec7c(void*, const Fz_01026c7c*); int fn_00bbe6f0(void*, Fz_01026c7c*); int fn_00b90958(void*, long, int); }
 enum Un_01026c7c { noinit_01026c7c };
 template <class E> struct Sb_01026c7c { virtual ~Sb_01026c7c() { delete loc; } virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void va(); virtual void vb(); virtual void vc(); virtual void vd(); virtual int sync(); int pubsync() { return sync(); }

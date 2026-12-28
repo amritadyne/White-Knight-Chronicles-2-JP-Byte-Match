@@ -10,5 +10,5 @@ static inline s64 t2ms(s64 t) { return ((s64)(u64)((double)t / tk) + 999) / 1000
 static inline const char* nu(u32 s) { return *(const char*)s ? (const char*)s : "N/A"; }
 static inline const char* nk(Nm_00ad8d6c k) { return k.g(); }
 static inline const char* nr(const Nm_00ad8d6c* n) { u32 s = (u32)n->s; if (*(const char*)s == 0) s = (u32)"N/A"; return (const char*)s; }
-void f_00ad8d6c(Op_00ad8d6c* o) { s64 n = tb(); double r = tk; int e = o->er; int q = o->t; const char* s = es(o->er); const char* p = nk(o->nm); fn_00adea8c("%09.4f: %14s op $%08X, err = $%08X / %-26s       %s\n", (float)(((s64)(u64)((double)n / r) + 999) / 1000) / 1000.0f, "completed", q, e, s, p); }
+void f_00ad8d6c(Op_00ad8d6c* o) { s64 n = tb(); double r = tk; int e = o->er; int q = o->t; const char* s = es(o->er); const char* p = nk(o->nm); fn_00adea8c("%09.4f: %14s op $%08X, err = $%08X / %-26s       %s\n", (float)(((s64)(u64)((double)n / r) + 999) / 1000) / 1000000.0f, "completed", q, e, s, p); }
 // as ._Z10f_00ad8d6cP11Op_00ad8d6c 00ad8d6c

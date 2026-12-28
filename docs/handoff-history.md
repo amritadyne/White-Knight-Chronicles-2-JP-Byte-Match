@@ -16,6 +16,32 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, Havok with lists of alternatives, and wrong constants corrected (2026-12-28, 20:00 landing): 41,764 -> 41,820**
+  - **Solved** (Havok flags, `src/game/hk3_ADDR.cpp`, 56 functions, 360 bytes each on average, in about two and a quarter hours, 24 an hour):
+    00c89dd8 00d2faa4 00d73708 00d73fd8 00d89748 00d8b0b4 00d928d8 00d93110 00d961e8 00d9fa50 00da1274 00da143c 00dfd564 00e55770
+    00e57cbc 00e5a088 00e5a520 00e5b5d4 00e5ba2c 00e5ede4 00e60cb8 00e89660 00eb7cbc 00eddd60 00f06330 00f40ba8 00f538a8 00f543e0
+    00f58a20 00f5c558 00f7d5c8 00f7d770 00f7dc90 00f7dea0 00f7e090 00f7e1e0 00f7ec30 00f82d28 00f82ec8 00f8c3d0 00f9b7e0 00fce0c8 00f93080 00fd0cf8
+    00fd0d94 00fd6de0 00fd7ed0 00fd9838 00fd9a70 00fe9748 00fe98ac 00fe9a90 00fe9be0 00fe9d7c 00fea930 00ff17ac
+  - **A match did not check the constants, and about 30 landed files had wrong ones.** `check.py` and `try.py` compare the instructions
+    and skip the TOC slots' contents, so `0.5f` in place of `63.0f`, a wrong string or the wrong global still says 100 %.
+    `tools/research/tocvals.py src/game/x.cpp ...` compares what each TOC load reads (floats, vectors, strings, addresses). Corrected here, all still
+    100 %: hk3_00cc5700 hk3_00d2385c hk3_00de0408 hk3_00e58728 hk3_00e60e60 hk3_00e68d28 hk3_00f9a088 hklock_00e3a8d0 hklock_00e3aaa8 hklock_00e80cb0 hklock_00e88f18 hklock_00e89040 o3_00aeccfc o3_00b563ec o3_00b56b98 o3_00b64940 o3_00b7a798 sg_00a7ed18 sg_00a9dde4 sg_00aa874c sg_00c69050 sg_00c691f8 sg_01027044 sg_0102a9c0 sg_01041e90 u1_00ad0184 u1_00ad6d08 u1_00ad6ef4 u1_00ad8d6c u1_00ad90a8 u1_00ade8f8.
+    Left: tables of game data that are placeholders on purpose (sg_00a586d4, sg_00a880cc), and the string or address differences it still
+    lists in 00c98920 00c98cc0 00c99038 00dd32fc 00de14d8. **Run it on everything you match.**
+  - **`so.py` (branch, `docs/research/fern_wip/havok/`) is what paid**: write the function once in the fixed vector style, put `<NAME>` where
+    you hesitate, and give each name a list of forms: `solve('00f538a8', 'mangled', src, NE=['a*b','b*a'], ...)`. Random starts and coordinate
+    descent over the lists, score 10 * wrong + moved lines. `sbs.py` prints target and draft side by side.
+    Most functions took two or three rounds of new forms.
+  - Forms: an entity found from a collidable by an offset held in the collidable (00f40ba8); a transform copied by loading all four rows first, then storing, and
+    a normalise split round a test, length first and scale inside the `if` (00f3f9ac, 00f54030); a virtual call's result read as `v[0] v[1] v[2]` through one pointer, not as three members (00d961e8);
+    shared tails of a `switch`: write each `case` with its own body, `case 24: x; return 0; case 26: x; return 0;` lets GCC merge them in the original's order (00e559b8, 11 left);
+    several members zeroed at the start: which ones share a register follows the order of the statements, scan it (00f8c3d0);
+    a value stored and then read again as `o->n` each time, never a local (00f543e0); a named reference to one array element before the other decides which index register comes first (00f538a8).
+  - An extra `mr` of a parameter outside a loop is a conversion between integer and pointer: the key of a string map is a `u32` parameter, hashed by
+    address arithmetic and stored as `u32`, and only `strcmp`'s argument is the cast (00fce0c8 3 and a register -> 0). Which register a pointer
+    parameter gets: pass it to the inlined body as `T* const& o` (00f9b7e0 7 and registers -> 0).
+  - Slots: an outer variable declared before a nested block takes the highest slot, the block's temporaries the lowest (00f82ec8); variables are otherwise sorted by size, smallest first.
+  - **Open, close**: 00f3f9ac (0 wrong, two registers), 00e5d1fc (one stack slot), 00fcd128 (0 wrong, registers), 00fe9efc (10), 00f9c170 (one `add` operand) and 00f9c3b0 (6), sisters of 00f9b7e0, 00e559b8 (11), 00f54030 (18), 00e3b6d8 (18), 00e67210 (20), 00d73d20 (23). Best sources in the branch's `havok/best/`.
 - **Fern, Havok vector functions as methods (2026-12-28, 18:00 landing)**
   - **Solved** (Havok flags, `src/game/hk3_ADDR.cpp`): 00c8a870 00c8ae3c 00cc0904 00cc09dc 00cc0ca4 00d7cc68 00d802f0 00d86e08 00d87470 00d8a638 00d8b37c 00d8e9e8 00d93b88 00d9fc18 00da05d0 
     00de2964 00de4f68 00de5b18 00decc38 00ded3d8 00e01db4 00e58398 00e58728 00e61ed8 00e67418 00e70b50 00e896cc 00f77a38 00f77f78 00f7c428 

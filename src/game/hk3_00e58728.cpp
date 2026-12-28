@@ -66,5 +66,5 @@ static inline void nrm(W& v) { muls(v, v, vec_splat(isq(hd(v, v)), 0)); }
 static inline float fz1(float x) { float y; __asm__("fabs %0,%1" : "=f"(y) : "f"(x)); return y; } static inline double fz2(double x) { double y; __asm__("fabs %0,%1" : "=f"(y) : "f"(x)); return y; } static inline float fa1(float x) { return __builtin_fabsf(x); } static inline float fa2(const float& x) { return __builtin_fabsf(x); } static inline float fa3(float x) { return float(__builtin_fabs(x)); } static inline float fa4(float x) { const float y = x; const float z = __builtin_fabsf(y); return z; }
 static inline void pp(W& o, const W& v) { int mi = 0, k1 = 1, k2 = 2; float a0 = fz1(v.at(0)); float a1 = fz1(v.at(1)); float a2 = fz1(v.at(2)); if (a0 > a1) { k1 = 0; mi = 1; a0 = a1; } if (a0 > a2) { k2 = mi; mi = 2; } o.zero(); o.at(k1) = v.at(k2); o.at(k2) = -v.at(k1); }
 struct Cb { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void vn(void* a, W& o) const; W m_16; void f(void* a, W& o) const; };
-void Cb::f(void* a, W& o) const { W n; vn(a, n); if (!(fst(hd(n, upw_)) < 0.99f)) { pp(o, n); } else { o.crs(n, m_16); } nrm(o); }
+void Cb::f(void* a, W& o) const { W n; vn(a, n); if (!(fst(hd(n, upw_)) < 0.98f)) { pp(o, n); } else { o.crs(n, m_16); } nrm(o); }
 // as ._ZNK2Cb1fEPvR1W 00e58728

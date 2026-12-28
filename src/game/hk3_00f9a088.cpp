@@ -25,6 +25,6 @@ struct hkV { V4 q; void zero() { const V4 z = {0,0,0,0}; q = z; } };
 
 struct Q { int x; }; struct P2 { int p[4]; int m_16, m_20; }; struct P1 { int m_0; P2* m_4; };
 struct Sc : RO { float m_8, m_12; Ar<s8> m_16, m_28; P1* m_40; Ar<u32> m_44; float m_56; Sc(P1* p); };
-Sc::Sc(P1* p) : m_40(p) { m_56 = -1.0f; m_12 = -1.0f; m_8 = 0.0f; if (p) { m_16.rv(16); m_16.ss2(m_40->m_4->m_16, -1); m_28.rv(16); m_28.ss2(m_40->m_4->m_20, -1); } }
+Sc::Sc(P1* p) : m_40(p) { m_56 = 1.0f; m_12 = 1.0f; m_8 = 0.0f; if (p) { m_16.rv(16); m_16.ss2(m_40->m_4->m_16, -1); m_28.rv(16); m_28.ss2(m_40->m_4->m_20, -1); } }
 // as ._ZN2ScC1EP2P1 00f9a088
 // as ._ZN2ScC2EP2P1 00f9a4e0

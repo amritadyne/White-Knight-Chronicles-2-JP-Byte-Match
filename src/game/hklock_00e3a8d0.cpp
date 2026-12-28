@@ -20,5 +20,5 @@ template <typename T> inline void cleanupNullPointers(hkArray_00e3a8d0<T>& a)
 extern __thread hk_mon_stream* hkMonitorStream__m_instance;
 struct L_00e3a8d0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void go(void*);  };
 struct Wd_00e3a8d0 { char pad[308]; hkArray_00e3a8d0<L_00e3a8d0*> l; };
-extern "C" void fn_00e3a8d0(Wd_00e3a8d0* w, void* a) { hkArray_00e3a8d0<L_00e3a8d0*>& s = w->l; for (int i = s.getSize() - 1; i >= 0; i--) { L_00e3a8d0* l = s[i]; if (l != 0) { HK_TIMER(*hkMonitorStream__m_instance, "TtX1", 12); l->go(a); HK_TIMER(*hkMonitorStream__m_instance, "Et", 12); } } cleanupNullPointers(reinterpret_cast<hkArray_00e3a8d0<void*>&>(s)); }
+extern "C" void fn_00e3a8d0(Wd_00e3a8d0* w, void* a) { hkArray_00e3a8d0<L_00e3a8d0*>& s = w->l; for (int i = s.getSize() - 1; i >= 0; i--) { L_00e3a8d0* l = s[i]; if (l != 0) { HK_TIMER(*hkMonitorStream__m_instance, "TtconRepairedCb", 12); l->go(a); HK_TIMER(*hkMonitorStream__m_instance, "Et", 12); } } cleanupNullPointers(reinterpret_cast<hkArray_00e3a8d0<void*>&>(s)); }
 // as .fn_00e3a8d0 00e3a8d0
