@@ -348,6 +348,23 @@ Add a finished session's notes at the top of "Sessions".
     - `mr r29,r3; mr r31,r4` around a call with no argument set up = the callee takes no arguments (00996604);
     - a script value clamped to 0..60000: `cv(float f) { if (f > 600.0f) return 60000; if (f < 0.0f) return 0; return (u16)(f * 100.0f); }` (0042dd1c);
     - vectors taken apart with `stvewx`/`lfsx`: `vec_extract` from `wkc2_ppu.h` (00064188).
+  - Zero registers tell the field types (28 Dec, sixth part):
+    - each kind of zero gets its own `li rN,0`: a **float** field set to `0` is
+      stored with `stw` from its own register, and so is a **bool** field
+      (`stb`); int, u32, u16 and u8 fields share one register, and u64
+      bit-fields have their own. So two `li rN,0` in one block mean: the stores
+      from one of them are floats (`stw`) or bools (`stb`)
+      (004ce2c8, 004d65d0, 00583374, 00797f4c, the 006cddac trio);
+    - `tools/research/menu/fz.py OUTDIR LIST` tries it on every near miss (fields set to zero
+      as float; with `MODE=bool` u8 against bool): about 2,000 functions in
+      two minutes, 57 + 51 better, 14 exact with small hand work after it;
+    - `li r0,0` then `b` to a shared exit: a result variable set before a second
+      test (`int ok = 1; if (!f()) ok = g(); if (ok) {...}`), not `||` (004ec444);
+    - an argument register set before a branch and reused by both calls: the
+      second callee doesn't take that parameter (00509ef8, 00583374);
+    - `ld r5,N(r1); ld r6,N+8(r1)` before a call: a 16-byte struct by value (001ac014);
+    - `lwz r9,TOC; stw r9,0(r3)` for a vtable after `new` (r9, not r0): the
+      base's vtable store was there too, with `-fno-strict-aliasing` (00294858).
   - Null tests and static initializers (28 Dec, fifth part):
     - **A pointer declared as a `u32`, or the other way round, lays out the null test differently**: an integer member gives the null block first, a pointer
       `beq` to it. `vq.py OUT LIST` tries it by wrapping one member, local or parameter in a small class (00541948, 008459e0, 0012d6a4, 001be12c, 0002decc ...).
