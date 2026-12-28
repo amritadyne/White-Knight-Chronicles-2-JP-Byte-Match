@@ -1,0 +1,6 @@
+#include "wkc2.h"
+template<class T> struct IP { u32 v; operator T*() const { return (T*)v; } T* operator->() const { return (T*)v; } void operator=(T* p) { v = (u32)p; } T* operator++() { v += sizeof(T); return (T*)v; } T* operator++(int) { u32 o = v; v += sizeof(T); return (T*)o; } void operator+=(int n) { v += n * sizeof(T); } };
+static struct GG { void* c; char p[16]; struct Q* q; void* h; char r[556]; } pad_001be12c; extern "C" void* stub_pad_001be12c() { return &pad_001be12c; } struct R { u32 a; u32* b; u32 get() { return *b + a; } }; struct M { u32 z; R r; }; struct Q { char p[228]; IP<M> m; u32 base() { if (m) return m->r.get(); return 0; } }; static u16 e1_001be12c, e2_001be12c; extern "C" { u32 fn_0003f9e4(); int fn_001c2458(void*, u16); u32 fn_00bc37b0(const char*); u16 fn_00bc4e30(void*, u32); }
+extern "C" {
+extern "C" int fn_001be12c() { u32 k = fn_0003f9e4(); if (!pad_001be12c.h) return 0; fn_001c2458(pad_001be12c.h, k); pad_001be12c.c = 0; static u32 a = fn_00bc37b0("l_eyelid_u1"); static u32 b = fn_00bc37b0("r_eyelid_u1"); u32 x = a; e1_001be12c = fn_00bc4e30((void*)pad_001be12c.q->base(), x); x = b; e2_001be12c = fn_00bc4e30((void*)pad_001be12c.q->base(), x); return 1; }
+}
