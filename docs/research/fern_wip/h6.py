@@ -1,20 +1,28 @@
-import h4; from h4 import *
-import itertools
-V=[]
-K={'i':'struct K16 { int a, b, c, d; };','v':'struct K16 { int v[4]; };','f':'struct K16 { float a, b, c, d; };','c':'struct K16 { char v[16]; };','m':'struct K16 { int v[2][2]; };','u':'struct K8 { int a, b; };\nstruct K16 { K8 a, b; };','n':'struct K16 { int v[4]; int& operator[](int i) { return v[i]; } K16(const K16& o) { int a = o.v[0], b = o.v[1], c = o.v[2], d = o.v[3]; v[0] = a; v[1] = b; v[2] = c; v[3] = d; } };'}
-EP='''extern "C" { void fn_00c60398(void*, const void*); void fn_00c60648(void*, const void*); }
-struct K4 { int v[4]; };
-struct A1 : Ar<K4> { A1(const A1& o) { fn_00c60398(this, &o); } };
-struct A2 : Ar<Op> { A2(const A2& o) { fn_00c60648(this, &o); } };
-struct M1 { A1 a; int k; %s };
-struct E { u8 b; M1 m; A2 c; %s; };
-void f(Ar<E>* t, const E& e) { t->push(e); }
-// as ._Z1fP2ArI1EERKS0_ 00c608f0
-'''
-for k in K:
-  for h,(m,v) in enumerate((('','K16 v'),('M1(const M1& o) : a(o.a), k(o.k) {}','K16 v'),('','K16 v'))):
-    e=EP%(m,v)
-    if h==2: e=e.replace('u8 b; M1 m; A2 c; K16 v;','u8 b; A1 m; int mk; A2 c; K16 v;')
-    V.append((k+str(h),W+PL2+OPD+K[k]+'\n'+e))
-    V.append((k+str(h)+'z',V[-1][1].replace('Ar() : cap(0), n(0), d(0) {}','Ar() { cap = 0; n = 0; d = 0; }')))
-flags(['-O3']); go('00c608f0',V,50,180)
+from h3 import *
+import random,time,sys
+print('-----')
+rnd=random.Random(5)
+B_=['struct B { virtual void k(); virtual ~B() { } char z[32]; };\n','struct B { virtual void k(); virtual ~B() { union { u32 u; B* p; } x; x.p = this; ((B*)x.u)->q(); } void q() { } char z[32]; };\n',
+'struct B { virtual void k(); virtual ~B(); char z[32]; };\ninline B::~B() { }\n','struct B0 { virtual void k(); char z[32]; ~B0() { } };\nstruct B : B0 { virtual ~B() { } };\n','struct B0 { virtual void k(); char z[32]; };\nstruct B : B0 { virtual ~B() { } };\n',
+'struct B { void** vt; char z[32]; ~B() { union { u32 u; B* p; } x; x.p = this; B* t = (B*)x.u; t->vt = g_01359548; } };\n','struct B { void** vt; char z[32]; ~B() { union { u32 u; B* p; } x; x.p = this; *(void***)x.u = g_01359548; } };\n']
+def lay(name,base,e): # e empty layers
+    s=''; b=base
+    for i in range(e): s+='struct %s_%d : %s { };\n'%(name,i,b); b='%s_%d'%(name,i)
+    return s,b
+def gen(g,d):
+    s='struct E0 { ~E0() { } };\n'+B_[g['b']]; ex=B_[g['b']].startswith('struct B { void')
+    V=lambda n,v:('~%s() { *(void***)this = g_%s; }' if ex else 'virtual ~%s() { }').replace('%s',n,1)%((v,) if ex else ())
+    l,bm=lay('LM','B',g['lm']); s+=l+'struct M1 : %s%s { %s };\n'%(bm,', E0' if g['em'] else '',V('M1','0135b048'))
+    l,b0=lay('L0','B',g['l0']); s+=l+'struct X1 : B { char y[3848]; %s m0; %s };\n'%(b0,V('X1','0135a9f0'))
+    l,b1=lay('L1','X1',g['l1']); s+=l+'struct X2 : %s { %s m1; %s };\n'%(b1,'M1',V('X2','0135a4f0'))
+    l,b2=lay('L2','X2',g['l2']); s+=l
+    if g['l2']: s+='typedef %s T;\n'%b2
+    else: s+='typedef X2 T;\n'
+    s=s.replace('struct X1 : B {','struct X1 : %s {'%['B','LB'][g['lb']]).replace('struct X1 :',('struct LB : B { };\n' if g['lb'] else '')+'struct X1 :')
+    return s+'extern "C" void @(T* o) { o->T::~T(); %s }\n'%('operator delete(o);' if d else '')
+AX=dict(b=range(7),lm=range(3),l0=range(3),l1=range(3),l2=range(2),em=range(2),lb=range(2))
+K=list(AX); fs=[gen(dict(zip(K,v)),0) for v in itertools.product(*AX.values())]
+
+for fl in (['-O2','-fno-strict-aliasing'],['-O3'],['-O2','-fno-exceptions'],['-O2','-fno-exceptions','-fno-strict-aliasing']):
+    print(fl); r=G('00c21cc8',fs,fl=fl)
+    if r[0]==0: print(r[3][-700:]); break

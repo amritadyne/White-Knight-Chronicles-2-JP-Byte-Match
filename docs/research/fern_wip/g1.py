@@ -1,18 +1,25 @@
-import os,re,subprocess,shutil
-S=os.environ['S']; FL=os.environ['FL'].split()
-def tr(a,t):
-    f='build/try/g_%s.cpp'%a; open(f,'w').write(t+'\n// as .fn_%s %s\n'%(a,a)); r=subprocess.run(['python3','tools/try.py',f]+FL,capture_output=True,text=True); o=(r.stdout+r.stderr).strip()
-    print(o[-300:]); os.remove(f)
-    if '100.00% MATCH' in o: open(S+'/gm/hk3_%s.cpp'%a,'w').write(t if t.endswith('\n') else t+'\n')
-if __name__=='__main__':
-    G='/home/user/land/src/game/'
-    c=open(G+'hkpBvTreeAgent_closest.cpp').read(); p=open(G+'hkpBvTreeAgent_penetrations.cpp').read()
-    tr('00da60b8',c.replace('fn_00dab4c8(void* t, ','fn_00da60b8('))
-    tr('00da5d08',p.replace('fn_00dabff8(void* t, ','fn_00da5d08('))
-    x=open(G+'hkpCharacterProxy_phantomRemoved.cpp').read()
-    for ea in ['== p) m.removeAt','== p) m.removeAt']:
-        y=x.replace('fn_00ef6640(','fn_00ef67e8(').replace('int z[29]','int z[26]').replace('type == 2','type == 1').replace('+ 12)','+ 8)').replace('hkArray<hkpRootCdPoint> manifold; hkArray<void*> bodies; int y[3];','hkArray<hkpRootCdPoint> manifold; hkArray<void*> bodies;')
-    print(y[-700:])
-    tr('00ef67e8',y)
-    k=open(G+'hkpConstraintConstructionKit.cpp').read(); i=k.index('extern "C" {\nint fn_00e719d8')
-    tr('00e71f80',k[:i]+'extern "C" {\nint fn_00e71f80(Kit* t, const hkVector4& v, int k) { t->s->commands.pushBack(5); t->s->commands.pushBack(k); int i = t->s->data.getSize(); t->s->data.pushBack(v); t->ang[k] = 1; return i; }\n}\n')
+from tr import *
+import itertools,os
+S=os.environ['S']; W='#include "wkc2.h"\n'
+# clone/dtor
+DL=W+'''extern "C" void fn_000f3500(void* heap, void* p, u32 size);
+struct Obj { virtual ~Obj() __asm__("@"); int a; };
+'''
+F=['''struct Bb { virtual void f(); @X int a; void operator delete(void* p, __SIZE_TYPE__ n) { fn_000f3500(0, p, n); } };
+''']
+for vt in [0]:
+    fs=[]
+    fs.append(W+'extern "C" void fn_000f3500(void* heap, void* p, u32 size);\nstruct Obj { virtual void k(); virtual ~Obj() { } int a; void operator delete(void* p) { fn_000f3500(0, p, 8); } };\nextern "C" void @(Obj* o) { o->Obj::~Obj(); Obj::operator delete(o); }\n')
+    fs.append(W+'extern "C" void fn_000f3500(void* heap, void* p, u32 size);\nextern void* g_vt[];\nstruct Obj { void** vt; int a; };\nextern "C" void @(Obj* o) { *(void***)o = g_vt; fn_000f3500(0, o, 8); }\n')
+    fs.append(W+'extern "C" void fn_000f3500(void* heap, void* p, u32 size);\nextern void* g_vt[];\nstruct Obj { void** vt; int a; ~Obj() { vt = g_vt; } void operator delete(void* p) { fn_000f3500(0, p, 8); } };\nextern "C" void @(Obj* o) { delete o; }\n')
+    go('00bd74b8',fs,D=30,out=S+'/g_00bd74b8.cpp')
+b0=open('src/game/sg_00bdf03c.cpp').read(); b0=b0[:b0.index('struct RefBase')]
+B='struct B2 { int n; RefItem e[2]; };\n'
+fs=[b0+B+x for x in ('extern "C" void @(B2* b, const Arr* s, int k) { b->e[1] = RefItem(k, *s); }\n','extern "C" void @(B2* b, const Arr* s, int k) { b->e[1] = make_item(k, *s); }\n','static inline void set(B2* b, int i, const RefItem& t) { b->e[i] = t; }\nextern "C" void @(B2* b, const Arr* s, int k) { set(b, 1, make_item(k, *s)); }\n')]
+fs+=[x.replace(' ~RefItem() {}','') for x in fs]
+go('00bd7500',fs,D=30,out=S+'/g_00bd7500.cpp')
+fs=[]
+for th,q,ty in itertools.product((' throw()',''),('if (*fd > 0) { fn_01057b68(*fd); *fd = 0; }','int n = *fd; if (n > 0) { fn_01057b68(n); *fd = 0; }'),('long','int')):
+    fs.append(W+'extern "C" long fn_01057b68(%s);\nstruct V { u32 a, b, c; };\nextern "C" void fn_0002b8ec(V v, void* p, int z);\nextern "C" void @(void* p, V v, int* fd)%s\n{\n    %s\n    fn_0002b8ec(v, p, 0);\n}\n'%(ty,th,q)); 
+    fs.append(fs[-1].replace('void* p, V v, int* fd)%s\n'%th,'void* p, V v, int* fd)%s;\nvoid @(void* p, V v, int* fd)%s\n'%(th,th)))
+go('00be792c',fs,D=40,out=S+'/g_00be792c.cpp')

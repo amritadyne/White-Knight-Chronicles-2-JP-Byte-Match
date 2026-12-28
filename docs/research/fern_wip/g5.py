@@ -1,18 +1,11 @@
-from gt import *
-G='/home/user/land/src/game/'
-def flip(f,fn,ad,static,pen):
-    t=open(G+f).read(); i=t.index('extern "C" void %s('%fn); body=t[i:]; h=t[:i]
-    ty='hkBool' if pen else 'float'; ini='false' if pen else '3.40282e+38f'
-    h=h.replace('struct hkBool { char v;','struct hkBool { char v; hkBool() {} hkBool(bool b) : v(b) {}')
-    h=h.replace('struct Coll { void* vt; hkBool earlyOut;','struct Coll { %s earlyOut; Coll() { earlyOut = %s; } virtual void c0(); virtual ~Coll() {} '%(ty,ini))
-    if not pen: h=h.replace('hkBool getEarlyOut() const { return earlyOut; }','')
-    h+='struct Flip : Coll { Coll& c; Flip(Coll& o) : c(o) {} virtual void c0(); virtual ~Flip() {} };\n'
-    b=body.replace('extern "C" void %s(void* t, '%fn,'static inline void body(')
-    p='' if static else 'void* t, '
-    m='extern "C" void fn_%s(%sconst hkpCdBody& a, const hkpCdBody& b, const hkpCollisionInput& in, Coll& o) { Flip c(o); body(b, a, in, c); }\n'%(ad,p)
-    d=h+b+m
-    return [d,d.replace('virtual ~Flip() {}',''),d.replace('virtual void c0(); virtual ~Coll() {}','virtual ~Coll() {} virtual void c0();'),d.replace('Coll() { earlyOut = %s; }'%ini,'Coll() : earlyOut(%s) {}'%ini)]
-V('00dacba8',flip('hkpBvTreeAgent_closest.cpp','fn_00dab4c8','00dacba8',0,0))
-V('00dab868',flip('hkpBvTreeAgent_closest.cpp','fn_00dab4c8','00dab868',1,0))
-V('00dac7e0',flip('hkpBvTreeAgent_penetrations.cpp','fn_00dabff8','00dac7e0',0,1))
-V('00dabc30',flip('hkpBvTreeAgent_penetrations.cpp','fn_00dabff8','00dabc30',1,1))
+from tr import *
+import itertools,os
+S=os.environ['S']; W='#include "wkc2.h"\n'
+fs=[]
+for p,q,ini in itertools.product(itertools.permutations('abc'),itertools.permutations('abc'),range(5)):
+    c=' '.join('u32 %s_ = v.%s;'%(x,x) for x in p); d=' '.join('w.%s = %s_;'%(x,x) for x in q); e=' '.join('w.%s = u.%s;'%(x,x) for x in q); g=' '.join('u.%s = v.%s;'%(x,x) for x in p)
+    cl=['%s V w; %s fn_0002b8ec(w, p, 0);'%(c,d),'V u; %s V w; %s fn_0002b8ec(w, p, 0);'%(g,e),'V u; %s fn_0002b8ec(cp(u), p, 0);'%g,'','V u = { v.a, v.b, v.c }; V w; %s fn_0002b8ec(w, p, 0);'%e][ini]
+    if ini==3: continue
+    fs.append(W+'extern "C" long fn_01057b68(long);\nstruct V { u32 a, b, c; };\nextern "C" void fn_0002b8ec(V v, void* p, int z);\nstatic inline V cp(const V& u) { V w; %s return w; }\nextern "C" void @(void* p, V v, int* fd) throw()\n{\n    if (*fd > 0) { fn_01057b68(*fd); *fd = 0; }\n    %s\n}\n'%(e,cl))
+go('00be792c',fs,D=20,out=S+'/g_00be792c.cpp')
+

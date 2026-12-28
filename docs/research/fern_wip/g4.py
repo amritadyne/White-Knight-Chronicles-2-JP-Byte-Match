@@ -1,17 +1,18 @@
-from gt import *
-G='/home/user/land/src/game/'
-k=open(G+'hkpConstraintConstructionKit.cpp').read(); i=k.index('extern "C" {\nint fn_00e719d8'); H=k[:i]+'extern "C" {\n'
-c='hkVector4(f, g, 0.0f, 0.0f)'
-Q=['int i = push(t, %s);'%c,'int i = pushv(t, %s);'%c,'hkVector4 q(f, g, 0.0f, 0.0f); int i = pushv(t, q);','hkVector4 q(f, g, 0.0f, 0.0f); int i = push(t, q);']
-for v in ['hkVector4 q(f, g, 0.0f, 0.0f);','hkVector4 q; q.set(f, g, 0.0f, 0.0f);']:
-    Q+=[v+' hkArray<hkVector4>& d = t->s->data; int i = d.getSize(); d.pushBack(q);',v+' Scheme* s = t->s; int i = s->data.getSize(); s->data.pushBack(q);','Scheme* s = t->s; '+v+' int i = s->data.getSize(); s->data.pushBack(q);','hkArray<hkVector4>& d = t->s->data; '+v+' int i = d.getSize(); d.pushBack(q);','hkArray<hkVector4>& d = t->s->data; int i = d.getSize(); '+v+' d.pushBack(q);']
-CT='hkVector4(float x, float y, float z, float w) { union { float f[4]; vf4 q; } u; u.f[0] = x; u.f[1] = y; u.f[2] = z; u.f[3] = w; v = u.q; }'
-HS=[H]
-for n in ['hkVector4(float x, float y, float z, float w) { v = (vf4){x, y, z, w}; }','hkVector4(float x, float y, float z, float w) { set(x, y, z, w); }','hkVector4(float x, float y, float z, float w) { float* p = (float*)&v; p[0] = x; p[1] = y; p[2] = z; p[3] = w; }']:
-    assert CT in H; HS.append(H.replace(CT,n))
-q='int fn_%s(Kit* t, u8 b, float f, float g) { t->s->commands.pushBack(%d); t->s->commands.pushBack(b); %s t->s->add(%s); return i; }\n}\n'
-r=lambda x:x.replace(', float g','').replace('f, g','f, 0.0f')
-V('00e7348c',[h+q%('00e7348c',17,x,'48, 1, 1') for h in HS for x in Q])
-V('00e7281c',[h+r(q%('00e7281c',21,x,'64, 1, 2')) for h in HS for x in Q])
-x='int fn_00e71f80(Kit* t, const hkVector4& v, int k) { t->s->commands.pushBack(5); t->s->commands.pushBack(k); int i = t->s->data.getSize(); t->s->data.pushBack(v); %s return i; }\n}\n'
-V('00e71f80',[H+x%y for y in ['u8* p = t->lin + k; p[0] = 1; p[3] = 1;','u8& a = t->ang[k]; u8& b = t->lin[k]; b = 1; a = 1;','u8& a = t->ang[k]; u8& b = t->lin[k]; a = 1; b = 1;','const int k3 = k + 3; t->lin[k3] = 1; t->lin[k] = 1;','t->lin[k + 3] = 1; t->lin[k] = 1;','t->lin[k] = 1; t->lin[k + 3] = 1;','((u8*)t)[k + 16] = 1; t->ang[k] = 1;','t->ang[k] = 1; ((u8*)t)[k + 16] = 1;']])
+from tr import *
+import itertools,os
+S=os.environ['S']; W='#include "wkc2.h"\n'
+fs=[]
+A={'a':'w.a = v.a;','b':'w.b = v.b;','c':'w.c = v.c;'}
+for p,rs,ty,h in itertools.product(itertools.permutations('abc'),('if (*fd > 0) { fn_01057b68(*fd); *fd = 0; }','int n = *fd; if (n > 0) { fn_01057b68(n); *fd = 0; }'),('u32 a, b, c;','u32 a; int b; void* c;'),range(4)):
+    c=' '.join(A[x] for x in p)
+    cl=['V w; %s fn_0002b8ec(w, p, 0);'%c,'fn_0002b8ec(cp(v), p, 0);','V w = cp(v); fn_0002b8ec(w, p, 0);','call(v, p);'][h]
+    fs.append(W+'extern "C" long fn_01057b68(long);\nstruct V { %s };\nextern "C" void fn_0002b8ec(V v, void* p, int z);\nstatic inline V cp(const V& v) { V w; %s return w; }\nstatic inline void call(const V& v, void* p) { V w; %s fn_0002b8ec(w, p, 0); }\nextern "C" void @(void* p, V v, int* fd) throw()\n{\n    %s\n    %s\n}\n'%(ty,c,c,rs,cl))
+go('00be792c',fs,D=20,out=S+'/g_00be792c.cpp')
+fs=[];gs=[]
+O=['n = 0; p = 0; a = 0; b = 0;','p = 0; n = 0; a = 0; b = 0;','n = 0; a = 0; b = 0; p = 0;']
+AD=[lambda o:'~VB() { u32 q = (u32)this; VB* t = (VB*)q; %s }'%o.replace('n =','t->n =').replace('p =','t->p =').replace('a =','t->a =').replace('b =','t->b ='),lambda o:'~VB() { %s }'%o]
+for o1,o2,ad,lp,dt,k in itertools.product(O,O,AD,('if (p && n) { E* e = p; for (int i = n; i != 0; i--, e++) e->~E(); }','E* e = p; if (e && n) { for (int i = n; i != 0; --i) { e->~E(); ++e; } }'),(0,1),('u32','int')):
+    s=W+'void operator delete(void* p) throw() __asm__("fn_01056574");\nextern "C" void fn_00085244(void*);\nstruct E { char p[160]; ~E() __asm__("fn_0018af00"); };\nstruct VB { E* p; %s n; u32 a, b; %s };\nstruct V : VB { void clear() { %s %s } ~V() { clear(); } };\n'%(k,ad(o2),lp.replace('int i',k+' i'),o1)
+    s+=['struct Bs { virtual void k(); virtual ~Bs() { fn_00085244(this); } char q[36]; };\nstruct Obj : Bs { V v; virtual ~Obj() { } };\n','struct Bs { virtual void k(); virtual ~Bs() __asm__("fn_00085244"); char q[36]; };\nstruct Obj : Bs { V v; virtual ~Obj() { } };\n'][dt]
+    gs.append(s+'extern "C" void @(Obj* o) { o->Obj::~Obj(); }\n'); fs.append(s+'extern "C" void @(Obj* o) { o->Obj::~Obj(); operator delete(o); }\n')
+go('00beb4f0',gs,D=40,out=S+'/g_00beb4f0.cpp'); go('00beb3e4',fs,D=20,out=S+'/g_00beb3e4.cpp')

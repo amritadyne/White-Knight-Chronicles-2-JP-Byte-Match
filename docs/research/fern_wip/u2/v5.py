@@ -1,6 +1,6 @@
 import sys,os,random,time
 import vall; from vex2 import *
-FL=[('00c32b8c','struct %s { u8 a[2]; u16 c; };'),('00c30a08','struct %s { u16 a[2]; };'),('00c2fec0','struct %s { u16 a[2]; };'),('00c31f48','struct %s { u16 a[2]; };')]
+FL=[('00c3175c','struct %s { char a[32]; u32 b; };'),('00c32b8c','struct %s { u8 a[2]; u16 c; };'),('00c30a08','struct %s { u16 a[2]; };'),('00c2fec0','struct %s { u16 a[2]; };'),('00c31f48','struct %s { u16 a[2]; };')]
 B0=dict(vall.B); T={a:bat.target(a) for a,_ in FL}; rnd=random.Random(int(os.environ.get('SEED','1')))
 B0.update(eval(os.environ.get('ST','{}')))
 KK=['site']*4+['ufn','uf','uc','des','fil','cb','grow','mid','old','sz','con','d1','pwp']
@@ -19,7 +19,7 @@ while time.time()-t0<float(os.environ.get('SECS','40')):
     def g(t):
         i,(c,s)=t; r=compf('8insert_nE',i,s,['-O2']); return bat.sc(T[FL[0][0]],r[1]) if r!='x' else 999
     for sc,(c,s) in zip(P.map(g,list(enumerate(J))),J):
-        if sc<=2:
+        if sc<=4:
             q=[sc]
             for i,(a,v) in enumerate(FL[1:]):
                 r=compf('8insert_nE',50+i,src(c,a,v),['-O2']); q.append(bat.sc(T[a],r[1]))

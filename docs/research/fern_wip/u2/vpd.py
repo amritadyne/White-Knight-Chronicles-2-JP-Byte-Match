@@ -4,7 +4,7 @@ from vax import *
 src=open(S+'/u2/pkg.py').read()
 h=open(S+'/inc/wkc2_gstring.h').read(); EX=h[h.index('namespace std {'):].replace('#endif','')
 VT={'p':'struct %s { u16 a, b; %s(const %s& o) : a(o.a), b(o.b) {} };','q':'struct %s { u8 a, b; u16 c; %s(const %s& o) : a(o.a), b(o.b), c(o.c) {} };'}
-FN={'00c2fec0':('p',1),'00c303bc':('p',1),'00c30a08':('p',1),'00c31f48':('p',0),'00c32b8c':('q',0)}
+FN={'00c2fec0':('p',1),'00c303bc':('p',1),'00c30a08':('p',1),'00c31f48':('p',0),'00c32b8c':('q',0),'00c3175c':('p',0)}
 def gen(a,c,vt=None):
     k,cc=FN[a]; H2=H
     if cc: H2=H2.replace('  Bs(const Bs& s) { T::tidy(this, false, 0); assign(s, 0, (u32)-1); }','  Bs(const Bs& s) __asm__("fn_00c2fbd0");'); assert 'fn_00c2fbd0' in H2

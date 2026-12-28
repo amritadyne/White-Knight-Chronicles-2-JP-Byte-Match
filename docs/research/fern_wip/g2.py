@@ -1,16 +1,16 @@
-from g1 import tr
-G='/home/user/land/src/game/'
-k=open(G+'hkpConstraintConstructionKit.cpp').read(); i=k.index('extern "C" {\nint fn_00e719d8')
-H=k[:i]+'extern "C" {\n'
-tr('00e71f80',H+'int fn_00e71f80(Kit* t, const hkVector4& v, int k) { t->s->commands.pushBack(5); t->s->commands.pushBack(k); int i = t->s->data.getSize(); t->s->data.pushBack(v); t->lin[k] = 1; t->ang[k] = 1; return i; }\n}\n')
-q='int fn_%s(Kit* t, u8 b, float f, float g) { t->s->commands.pushBack(%d); t->s->commands.pushBack(b); hkVector4 q(f, g, 0.0f, 0.0f); int i = t->s->data.getSize(); t->s->data.pushBack(q); t->s->add(%s); return i; }\n}\n'
-r=q.replace(', float g','').replace('f, g','f, 0.0f')
-tr('00e7348c',H+q%('00e7348c',17,'48, 1, 1'))
-tr('00e73644',H+q%('00e73644',16,'64, 1, 1'))
-tr('00e7281c',H+r%('00e7281c',21,'64, 1, 2'))
-tr('00e729c8',H+r%('00e729c8',20,'48, 1, 2'))
-x=open(G+'hkpCharacterProxy_phantomRemoved.cpp').read()
-y=x.replace('fn_00ef6640(','fn_00ef67e8(').replace('int z[29]','int z[29]').replace('type == 2','type == 1').replace('+ 12)','+ 8)').replace('hkArray<void*> bodies; int y[3]; hkArray<hkpPhantom*> phantoms;','int y0[3]; hkArray<hkpPhantom*> phantoms;').replace('fn_00e017d0','fn_00df3ff4')
-for a in ['hkGetPhantom(m[i].bodyB) == p','p == hkGetPhantom(m[i].bodyB)']:
-  for ix in ['d[i] = d[n]; }','T* q = d + n; d[i] = *q; }','T* e = d; e[i] = e[n]; }','T& a = d[i]; a = d[n]; }']:
-    tr('00ef67e8',y.replace('hkGetPhantom(m[i].bodyB) == p',a).replace('d[i] = d[n]; }',ix))
+from tr import *
+import itertools,os
+S=os.environ['S']; W='#include "wkc2.h"\n'
+fs=[]
+for vs,par,cl,th in itertools.product(('u32 a, b, c;','u32 a[3];','u32 a, b; void* c;','void* a; u32 b, c;','float* a; u32* b; void* c;','u64 a __attribute__((packed)); u32 b;','struct { u32 a, b; } x; u32 c;','u32 a, b, c; V(); V(const V& o) : a(o.a), b(o.b), c(o.c) { }','u32 a, b, c; V& operator=(const V& o) { a = o.a; b = o.b; c = o.c; return *this; }'),('V v','const V v'),('fn_0002b8ec(v, p, 0);','V w = v; fn_0002b8ec(w, p, 0);','V w; w = v; fn_0002b8ec(w, p, 0);','call(v, p);'),('','rs(fd);')):
+    q=th or 'if (*fd > 0) { fn_01057b68(*fd); *fd = 0; }'
+    fs.append(W+'extern "C" long fn_01057b68(long);\nstruct V { %s };\nextern "C" void fn_0002b8ec(V v, void* p, int z);\nstatic inline void call(V v, void* p) { fn_0002b8ec(v, p, 0); }\nstatic inline void rs(int* fd) { if (*fd > 0) { fn_01057b68(*fd); *fd = 0; } }\nextern "C" void @(void* p, %s, int* fd) throw()\n{\n    %s\n    %s\n}\n'%(vs,par,q,cl))
+go('00be792c',fs,D=20,out=S+'/g_00be792c.cpp')
+fs=[]
+FN='extern "C" void fn_000f3500(void* heap, void* p, u32 size);\n'
+for fl in (['-O2'],['-O3'],['-O2','-fno-exceptions'],['-Os']):
+  fs=[]
+  for base,ex,dl in itertools.product(('struct Ob { virtual void k(); virtual ~Ob() { } };\nstruct Obj : Ob { int a; virtual ~Obj() { }%s };\n','struct Ob { virtual void k(); int a; virtual ~Ob() { } };\nstruct Obj : Ob { %s };\n','struct Ob { virtual ~Ob() { } virtual void k(); };\nstruct Obj : Ob { int a;%s };\n','struct Obj { virtual void k(); int a; virtual ~Obj() { }%s };\n'),('o->Obj::~Obj(); Obj::operator delete(o);','o->Obj::~Obj(); fn_000f3500(0, o, sizeof(Obj));','o->Obj::~Obj(); fn_000f3500(0, o, 8); return o;'),(' void operator delete(void* p) { fn_000f3500(0, p, 8); }',' void operator delete(void* p, __SIZE_TYPE__ n) { fn_000f3500(0, p, n); }')):
+    if 'delete(o)' in ex and '__SIZE' in dl: ex=ex.replace('delete(o)','delete(o, sizeof(Obj))')
+    fs.append(W+FN+base%dl+'extern "C" %s @(Obj* o) { %s }\n'%('Obj*' if 'return' in ex else 'void',ex))
+  print(fl); go('00bd74b8',fs,fl=fl,D=16 if fl==['-O2'] else 0,out=S+'/g_00bd74b8.cpp' if fl==['-O2'] else None)

@@ -1,23 +1,20 @@
-from fam import *; import fam
-PL2='extern "C" void fn_00bcc290(void*, void*);\ninline void* operator new(unsigned int, void* p) throw() { return p; }\ninline void operator delete(void* a, void* b) { fn_00bcc290(a, b); }\n'
-OPD=PF.replace('T& operator[](int i) { return d[i]; } };\ntemplate <class T> struct Pn',AVG+AVP+'''void clr() { if (d) { for (u32 i = 0; i < n; i++) d[i].~T(); fn_00b2e380(d, cap * sizeof(T)); n = 0; d = 0; cap = 0; } } Ar& operator=(const Ar& o); T& operator[](int i) { return d[i]; } };
-template <class T> struct Pn''',1)
-OE='template <class T> Ar<T>& Ar<T>::operator=(const Ar<T>& o) { %s return *this; }\n'
-IN='T* q = (T*)fn_00b2e4dc(o.cap * sizeof(T), 16); if (q) { for (u32 i = 0; i < o.n; i++) new (&q[i]) T(o.d[i]); clr(); %s }'
-i0=['if (o.cap == 0) { clr(); } else { '+IN%'d = q; n = o.n; cap = o.cap;'+' }','if (o.cap == 0) clr(); else { '+IN%'n = o.n; cap = o.cap; d = q;'+' }','if (o.cap) { '+IN%'cap = o.cap; n = o.n; d = q;'+' } else clr();','if (o.cap == 0) { clr(); return *this; } '+IN%'n = o.n; cap = o.cap; d = q;']
-for x in ('00c60648','00c60bf8'): ad(x,'._ZN2ArI2OpEaSERKS1_',*[OE%b+'template struct Ar<Op>;' for b in i0],p=PL2+OPD)
-E='''template <> Ar<Kt<16> >::Ar(const Ar<Kt<16> >& o);
-'''
-EP='''struct K16 { int v[4]; };
-extern "C" { void fn_00c60398(Ar<K16>*, const Ar<K16>&); void fn_00c60648(Ar<Op>*, const Ar<Op>&); }
-struct A1 : Ar<K16> { A1(const A1& o) { fn_00c60398(this, o); } };
-struct A2 : Ar<Op> { A2(const A2& o) { fn_00c60648(this, o); } };
-struct M1 { A1 a; int k; };
-struct E { %s b; M1 m; A2 c; K16 v; };
-void f(Ar<E>* t, const E& e) { t->push(e); }'''
-for x in ('00c608f0','00c627cc'): ad(x,'._Z1fP2ArI1EERKS0_',EP%'u8',EP%'bool',p=PL2+OPD)
-D='struct L0 { virtual ~L0() {} };\nstruct S { Op a[4]; Op b; int z[10]; };\nstruct T : L0 { int z; Op a, b; Op c[4]; Op e; int y; S s[16]; virtual ~T(); };\nT::~T() {}'
-D2=D.replace('struct S { Op a[4]; Op b; int z[10]; };','struct S4 { Op a[4]; };\nstruct S { S4 a; Op b; int z[10]; };').replace('Op c[4]; Op e;','S4 c; Op e;')
-ad('00c79eb8','._ZN1TD1Ev',D,D2)
-ad('00c7a248','._ZN1TD0Ev',D,D2)
-if __name__=='__main__': main()
+from h3 import *
+print('-----')
+F2=[]
+for t9,t10,ts,t3,vol in itertools.product(('u32','int','u64','long'),('u32','u64'),('u32','u64'),('u32','void*'),(0,1,2)):
+    q='extern "C" int fn_000a61bc(%s a, u32 b, long n, u32 c, u32 d, u32 e, %s f, %s g, %s h, long z);\nstruct A { u32 z0; int n; u32 z8, zc, m16, m20; %s m24; u32 m28, m32, m36, m40, m44; };\n'%(t3,t9,t10,ts,t3)
+    c='fn_000a61bc(a->m24, a->m28, a->n, a->m40, a->m32, a->m36, a->m44, a->m16, a->m20, 0)'
+    b=['if (a->n == 0) return 0; %s;'%c,'u32 x = a->m44, y = a->m16; if (a->n == 0) return 0; %s;'%c.replace('a->m44','x').replace('a->m16','y'),'if (a->n == 0) return 0; u32 x = a->m44; u32 y = a->m16; %s;'%c.replace('a->m44','x').replace('a->m16','y')][vol]
+    F2.append(q+'extern "C" int @(A* a) { %s }\n'%b)
+G('00bddd34',F2,D=20)
+fs=[]
+W2='struct B { virtual void k(); virtual ~B() { } u32 z; };\n'
+for x in ('struct Y : B { virtual ~Y() { } };\n','struct M : B { };\nstruct Y : M { virtual ~Y() { } };\n','struct M : B { };\nstruct N : M { };\nstruct Y : N { virtual ~Y() { } };\n'):
+  for y in ('struct E0 { ~E0() { } };\n',''):
+    x2=x.replace('B {','B, E0 {',1) if y else x
+    fs+=[W2+y+x2+'extern "C" void @(Y* o) { o->Y::~Y(); fn_000f3500(0, o, 8); }\n']
+W3='struct B { void** vt; u32 z; ~B() { %s } };\nstruct Y : B { ~Y() { %s } };\n'
+for t1,t2 in itertools.product(TR,TR):
+    fs.append(W3%(t1%'g_01354f68',(t2%'g_01357b88').replace('B*','Y*'))+'extern "C" void @(Y* o) { o->~Y(); fn_000f3500(0, o, 8); }\n')
+    fs.append(W3%(t1%'g_01354f68',(t2%'g_01357b88').replace('B*','Y*'))+'extern "C" void @(Y* o) { u32 q = (u32)o; ((Y*)q)->~Y(); fn_000f3500(0, o, 8); }\n')
+G('00c1b99c',fs,D=16)

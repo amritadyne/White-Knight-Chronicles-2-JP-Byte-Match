@@ -1,25 +1,10 @@
-exec(open(__import__('os').environ['S']+'/u2/base6.py').read())
-H='extern const u32* const g_011be2fc_; struct Tb { u32 a[2]; u32 m_8[6]; u32 m_32[7]; u32 m_60[6]; }; extern const Tb g_011be2fcx_;\n'
-D='extern "C" const char* g_x;\n'
-E('00b2307c','int i, int k','ii',[z for z in ('switch (k) { case 1: if (i <= 5) return g_011be2fcx_.m_8[i]; break; case 3: case 10: if (i <= 6) return g_011be2fcx_.m_32[i]; break; case 8: if (i <= 5) return g_011be2fcx_.m_60[i]; break; } return 0;','switch (k) { case 1: if (i > 5) break; return g_011be2fcx_.m_8[i]; case 3: case 10: if (i > 6) break; return g_011be2fcx_.m_32[i]; case 8: if (i > 5) break; return g_011be2fcx_.m_60[i]; } return 0;')],'u32')
-H='struct Nm { int z; int m_4; }; struct Tn { u32 m_0; u32 m_4; }; struct T12 { int a, b, c, d, e; }; struct Ob { char z[8]; Nm m_8; }; extern "C" u32 fn_00b2efc0(Nm*);\n'
-E('00b26048','Ob* p, u32 i','P2Obj',['u32 b = fn_00b2efc0(&p->m_8); Tn* t = (Tn*)(b + p->m_8.m_4); if (t->m_0 <= i) return false; return ((T12*)(b + t->m_4))[i].a > 0;','u32 b = fn_00b2efc0(&p->m_8); Tn* t = (Tn*)(b + p->m_8.m_4); return t->m_0 > i && ((T12*)(b + t->m_4))[i].a > 0;','u32 b = fn_00b2efc0(&p->m_8); Tn* t = (Tn*)(b + p->m_8.m_4); bool r = false; if (t->m_0 > i) r = ((T12*)(b + t->m_4))[i].a > 0; return r;'],'bool')
-TR='__asm__ volatile ("tw 31,1,1");'
-H='struct E7 { char z[768]; int m_768; char y[8]; u16 m_780; u8 m_782; u8 x; }; struct Po { u32 m_0; int a, b; E7* m_12; }; struct Hd { Po* m_0; };\nstatic inline E7* at(Po* p, u32 i) { if (i >= p->m_0) { __asm__ volatile ("tw 31,1,1"); } return &p->m_12[i]; }\n'
-E('00b2aba4','Hd* h, u32* k','P2HdPj',['E7* e = at(h->m_0, *k >> 16); if (e->m_780 != (u16)*k) { %s } e = at(h->m_0, *k >> 16); e->m_782 = 0; e->m_780 = 0; e->m_768 = 0; *k = 0;'%TR,'if (at(h->m_0, *k >> 16)->m_780 != (*k & 0xffff)) { %s } E7* e = &h->m_0->m_12[*k >> 16]; e->m_782 = 0; e->m_780 = 0; e->m_768 = 0; *k = 0;'%TR])
-H='struct Sb { char z[44]; void* m_44; }; struct Gb { char z[1864]; int m_1864; }; extern Gb g_01550498_; extern "C" { void fn_0105af08(void*, int); void fn_0105af28(void*); void* fn_00b31d50(void*); void fn_00b3227c(Sb*); int fn_00bcdc80(const char*, ...); }\n'
-O=['fn_0105af08(&g_01550498_.m_1864, 0); if (!fn_00b31d50(p->m_44)) { fn_00bcdc80("%s"); __asm__ volatile ("tw 31,1,1"); } fn_00b3227c(p); fn_0105af28(&g_01550498_.m_1864);']
-d=open('orig/EBOOT.elf','rb').read(); i=d.index(b"global SharedBuffer object!!!"); i=d.rindex(b'\0',0,i)+1; s=d[i:d.index(b'\0',i)].decode().replace('\n','\\n'); print(s)
-O=[o%s for o in O]
-E('00b2f3c0','Sb* p','P2Sb',O); H=H.replace('extern Gb g_','Gb g_'); E('00b2f3c0','Sb* p','P2Sb',O)
-H='#define V4 __vector float\n'
-O=['for (int i = 1; i < 8; i++) p[i] = (V4){0,0,0,0}; p[0] = (V4){0,0,0,0};','V4 z = (V4){0,0,0,0}; '+' '.join('p[%d] = z;'%i for i in (1,2,3,4,5,6,7,0)),'V4 z = (V4)vec_splat_s32(0); '+' '.join('p[%d] = z;'%i for i in (1,2,3,4,5,6,7,0))]
-H='#include <altivec.h>\n'+H
-for a in ('00b309f0',): E(a,'V4* p','PU8__vectorf',O)
-H='struct M8 { char z[44]; u32 m_44; char y[12]; int m_60; long long m_64; int x; int m_76; }; extern "C" void* memset(void*, int, unsigned long) __asm__("fn_00bc80a0"); struct D8 { char z[88]; };\n'
-E('00b329e8','M8* p','P2M8',['memset(p, 255, 88); '+x for x in ('p->m_60 = 0; p->m_64 = 0; p->m_44 = 0x80000000; p->m_76 = 0;','p->m_44 = 0x80000000; p->m_60 = 0; p->m_64 = 0; p->m_76 = 0;','p->m_76 = 0; p->m_44 = 0x80000000; p->m_64 = 0; p->m_60 = 0;','p->m_64 = 0; p->m_60 = 0; p->m_44 = 0x80000000; p->m_76 = 0;')])
-H='struct Q7 { u32 m[6]; Q7* m_24; }; struct Pl { u32 a; u32 m_4; u32 b; u32 m_12, m_16; char z[36]; Q7* m_56; u32 m_60; };\nstatic inline Q7* al(Pl* p) { u32 n = p->m_16 - 28; if (n - p->m_12 < 28) return 0; p->m_16 = n; return (Q7*)(p->m_4 + n); }\n'
-Ord=['q->m[5] = f; q->m[1] = b; p->m_56->m_24 = q; p->m_56 = q; p->m_60 += b; q->m[3] = c; q->m_24 = 0; q->m[0] = a; q->m[2] = d; q->m[4] = e;','q->m[0] = a; q->m[1] = b; q->m[2] = d; q->m[3] = c; q->m[4] = e; q->m[5] = f; q->m_24 = 0; p->m_56->m_24 = q; p->m_56 = q; p->m_60 += b;','q->m[5] = f; q->m[1] = b; q->m[3] = c; q->m[0] = a; q->m[2] = d; q->m[4] = e; q->m_24 = 0; p->m_56->m_24 = q; p->m_56 = q; p->m_60 += b;']
-E('00b332a4','Pl* p, u32 a, u32 b, u32 c, u32 d, u32 e, u32 f','P2Pljjjjjj',[pre+o for o in Ord for pre in ('Q7* q = al(p); ','u32 n = p->m_16 - 28; Q7* q = 0; if (n - p->m_12 >= 28) { p->m_16 = n; q = (Q7*)(p->m_4 + n); } ')])
-H='struct E12 { u32 m_0; int m_4; u8 m_8; }; struct Pk { int m_0; u32 m_4, m_8, m_12; u8 m_16; }; extern "C" void fn_00b32aec(Pk*, int); '+'\n'+stub('void','stub_00b32aec','Pk*, u32')
-E('00b34024','Pk* p, u32 a, u32 b, u32 n, u32 c','P2Pkjjjj',['p->m_0 = n; p->m_8 = a; p->m_4 = a; p->m_12 = b; p->m_16 = 0; u32 d = a + ((n * 12 + 127) & ~127); u32 q = d; for (u32 i = 0; i < n; i++) { E12* e = &((E12*)a)[i]; e->m_0 = q; e->m_4 = 0; e->m_8 = 0; q += b; } if (a + c < d + b + b * (n - 1)) { __asm__ volatile ("tw 31,1,1"); } stub_00b32aec(p, n);','p->m_16 = 0; p->m_0 = n; p->m_4 = a; p->m_8 = a; p->m_12 = b; u32 d = a + ((n * 12 + 127) & ~127); u32 q = d; for (u32 i = 0; i < n; i++) { E12* e = &((E12*)a)[i]; e->m_0 = q; e->m_4 = 0; e->m_8 = 0; q += b; } if (a + c < b * (n - 1) + (d + b)) { __asm__ volatile ("tw 31,1,1"); } stub_00b32aec(p, n);'])
+import sys,os;sys.argv=['x','1','1']
+exec(open(os.environ['S']+'/u2/v5.py').read().split('P=ThreadPool')[0])
+c=dict(B0)
+VV={'00c30a08':['struct %s { u16 a[2]; };','struct %s { short a[2]; };','struct S1 { u16 a; }; struct %s { S1 x, y; };','struct %s { u16 a[1]; short b[1]; };','struct %s { short a[1]; u16 b[1]; };','struct %s { u16 a, b; };','struct %s { short a, b; };','struct %s { u16 a[1], b; };','struct %s { u16 a; u16 b[1]; };','struct S0 { u16 a; }; struct %s : S0 { u16 b; };','struct S0 { u16 a[1]; }; struct %s : S0 { u16 b[1]; };','struct %s { char16 a[2]; };'],
+'00c32b8c':['struct %s { u8 a[2]; u16 c; };','struct %s { u8 a[2]; u16 c[1]; };','struct %s { char a[2]; u16 c; };','struct %s { u8 a[1], b[1]; u16 c[1]; };','struct %s { u8 a, b[1]; u16 c; };','struct %s { u8 a[1], b; u16 c; };','struct %s { u8 a, b; u16 c[1]; };','struct %s { bool a, b; u16 c; };','struct %s { char a, b; short c; };','struct S0 { u8 a[2]; }; struct %s : S0 { u16 c; };','struct S0 { u8 a, b; }; struct %s { S0 s; u16 c; };','struct S0 { u8 a[2]; }; struct %s { S0 s; u16 c; };','struct S0 { u8 a[2]; }; struct %s { S0 s; u16 c[1]; };']}
+def g(t):
+    i,(a,k,s)=t; r=compf('8insert_nE',i,s,['-O2']); return a,k,bat.sc(T[a],r[1]) if r!='x' else 999
+J=[(a,k,src(c,a,v)) for a in VV for k,v in enumerate(VV[a])]
+R=ThreadPool(4).map(g,list(enumerate(J)))
+for a in VV: print(a,[x[2] for x in R if x[0]==a])

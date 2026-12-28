@@ -1,17 +1,52 @@
-import pk1
-from pk1 import *
-D6=list(dict.fromkeys(F['00ad6d08'])); F.clear()
-a='00ad336c'; L=[]; random.seed(4)
-h3=h.replace(re.search(r'struct V \{.*',H)[0],re.search(r'struct V \{.*',H3)[0])
-for i in range(230):
-    s=st[:]
-    if i: random.shuffle(s)
-    if i%2: j=s.index('o->a184 = a;'); s[j:j+1]=['o->a184 = a;','o->a168 = b;'];  s=list(dict.fromkeys(s))
-    L.append(h3+'Op* f(T* t, At* at, const char* path, s64 a, s64 b) { Op* o = fn_00acf5e4(t, at); if (unlikely(o == 0)) return 0; '+P0+' if (unlikely(b < 0)) return fail(t, o, 0x80010707); if (unlikely(a < 0)) return fail(t, o, 0x80010707); if (at) { if (at->fl & 0x3000) return fail(t, o, 0x80010707); if (at->fl & 12) return fail(t, o, 0x80010707); } '+'u32 m = (o->fl & 0x2000) ? 0x201 : 1; if (o->fl & 0x1000) m |= 0x100;'+' void* h = fn_00ad1df4(t, 1, path); if (unlikely(h == 0)) return fail(t, o, 0x8001070a); '+' '.join(s)+' sn(&o->nm, path); '+['o->a148 = m; o->v.set(&nv);','o->v.set(&nv); o->a148 = m;'][i%3>1]+' return fn_00ad2178(t, o); }')
-add(a,L)
-a='00ad6d08'; L=[]
-for x in D6[:2]:
-    for c in ('u32 me = (u32)t; cas(&gl, me, 0);','cr((u32)t, 0, &gl);','cr2((u32)t, &gl);','T* me = t; casp(&glp, me, (T*)0);','volatile u32* p = &gl; u32 me = (u32)t; cas(p, me, 0);','cr3(t);','cas2((u32)t);'):
-        L.append(x.replace('cas(&gl, (u32)t, 0);',c).replace('void f(T* t)','static inline bool cr(u32 o, u32 n, volatile u32* p) { u32 r; do { r = __lwarx(p); if (r != o) break; } while (!__stwcx(p, n)); return r == o; }\nstatic inline bool cr2(u32 o, volatile u32* p) { return cas(p, o, 0); }\nextern T* volatile glp __asm__("lbl_0153d244");\nstatic inline T* casp(T* volatile* p, T* o, T* n) { return (T*)casr((volatile u32*)p, (u32)o, (u32)n); }\nstatic inline void cr3(T* t) { u32 o = (u32)t; u32 r; do { r = __lwarx(&gl); if (r != o) break; } while (!__stwcx(&gl, 0)); }\nstatic inline void cas2(u32 o) { u32 n = 0; volatile u32* p = &gl; u32 r; do { r = __lwarx(p); if (r != o) break; } while (!__stwcx(p, n)); }\nvoid f(T* t)'))
-add(a,L)
-if __name__=='__main__': run(1300)
+import os,itertools
+from swd import *
+import bat
+from bls import *
+from multiprocessing.pool import ThreadPool
+S=os.environ['S']
+ST=['struct { u8 b[N * sizeof(T)]; } __attribute__((aligned(16)))']
+Z=['static inline void zero(void* p, u32 n) { u8* q = (u8*)p; for (u32 i = 0; i < n; ++i) q[i] = 0; }','static inline void zero(void* p, u32 n) { u8* q = (u8*)p; while (n--) *q++ = 0; }','static inline void zero(void* p, u32 n) { char* q = (char*)p; for (u32 i = 0; i != n; i++) q[i] = 0; }','static inline void zero(void* p, u32 n) { for (u32 i = 0; i < n; ++i) ((u8*)p)[i] = 0; }','static inline void zero(void* p, int n) { u8* q = (u8*)p; for (int i = 0; i < n; ++i) q[i] = 0; }']
+CT=['store() { zero(b, sizeof(b)); }','store() { zero(p(), sizeof(b)); }','store() { zero(this, sizeof(b)); }','store() { zero(b, N * sizeof(T)); }']
+B=['    dr.p = items.p(); nr.p = nodes.p();\n    init(&nr, &dr, @N);','    nr.p = nodes.p(); dr.p = items.p();\n    init(&nr, &dr, @N);',' @I dr(items.p()), nr(nodes.p()) @{    init(&nr, &dr, @N);']
+def gen(a,N,isz,z,ct,b,al):
+    c=bls(a); body=B[b]; ini=''
+    if '@I' in body: ini=' : dr(items.p()), nr(nodes.p())'; body='    init(&nr, &dr, @N);'
+    return '''#include "wkc2.h"
+struct node { u16 next, prev, index; };
+struct item { u8 b[%d]; };
+struct nref { node* p; nref() {} nref(node* q) : p(q) {} };
+struct iref { item* p; iref() {} iref(item* q) : p(q) {} };
+struct pool {
+    nref* n; iref* d; u32 max, free;
+    pool() __asm__("fn_%s");
+    void init(nref* n, iref* d, u32 c) __asm__("fn_%s");
+};
+%s
+template <class T, int N> struct store {
+    u8 b[N * sizeof(T)]%s;
+    T* p() { return (T*)b; }
+    %s
+}%s;
+struct big : pool {
+    store<item, %d> items;
+    store<node, %d> nodes;
+    iref dr;
+    nref nr;
+    big();
+};
+big::big()%s
+{
+%s
+}
+'''%(isz,c[0],c[1],Z[z],' __attribute__((aligned(16)))' if al else '',CT[ct],'' if al else ' __attribute__((aligned(16)))',N,N+2,ini,body.replace('@N',str(N)))
+L=(('00c15d4c',16384,8),('00c15f14',48,2052),('00c1c568',1,72),('00c1c878',1024,36))
+if __name__=='__main__':
+    for a,N,sz in L:
+        T=bat.target(a)
+        def f(t):
+            n,c=t; r=compf('_ZN3bigC1Ev',n,gen(a,N,sz,*c),['-O2']); return (bat.sc(T,r[1]),len(r[1]),c) if r!='x' else (9999,0,c)
+        R=sorted(ThreadPool(2).map(f,list(enumerate(itertools.product(range(len(Z)),range(len(CT)),range(3),(0,1)))))); print(a,len(T),R[:3],[e[-200:] for e in ERR[:1]])
+        if a=='00c15d4c':
+            r=compf('_ZN3bigC1Ev',1,gen(a,N,sz,*R[0][2]),['-O2'])[1]
+            import difflib
+            for l in list(difflib.unified_diff(T,r,lineterm='',n=1))[:40]: print('  ',l)

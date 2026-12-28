@@ -1,0 +1,46 @@
+exec(open(__import__('os').environ['S']+'/bd5.py').read().split('Y=[];lab')[0])
+P0=P0.replace('struct Mb { char b[56]; ~Mb() __asm__("fn_000886a8"); };\n','extern "C" void fn_000886a8(void*);\nextern "C" void fn_00088658(void*, const char*);\nextern "C" void fn_00082384(void*, const char*);\nstruct E0 { ~E0() { } };\nstruct Mb : E0 { char b[56]; Mb(const char* s) { fn_00088658(this, s); } ~Mb() { fn_000886a8(this); } };\n')
+IN=[': first(0), last(0), cnt(0), cap(0) { }','{ first = 0; last = 0; cnt = 0; cap = 0; }','{ cap = 0; first = 0; last = 0; cnt = 0; }','{ cnt = 0; cap = 0; first = 0; last = 0; }','{ last = 0; first = 0; cap = 0; cnt = 0; }','{ cap = 0; cnt = 0; last = 0; first = 0; }','{ first = last = 0; cnt = cap = 0; }']
+X0='struct X { B0 a; Mb m; B1 c; B2 d; u32 e; u8 f; X(); ~X() { fn_000845a8(this); } };\n%s\n'
+CT=['X::X() : m("uskCStack") { f = 0; fn_00082384(this, "uskCMemory"); } ','X::X() : m("uskCStack"), f(0) { fn_00082384(this, "uskCMemory"); } ']
+T=bat.target('00bd07bc'); Y=[];lab=[]
+import re
+OR=['first = 0; last = 0; cnt = 0; cap = 0;','cap = 0; cnt = 0; first = 0; last = 0;','cnt = 0; cap = 0; first = 0; last = 0;','last = 0; first = 0; cap = 0; cnt = 0;','cap = 0; cnt = 0; last = 0; first = 0;','first = last = 0; cnt = cap = 0;','cap = cnt = 0; last = first = 0;','cnt = cap = 0; first = last = 0;','cap = 0; first = 0; last = 0; cnt = 0;']
+import random,time,sys
+rnd=random.Random(int(sys.argv[1])); t0=time.time()
+ZZ2=['this->zero();','this->init2();','this->zero2();']
+def gen(g):
+    h2=h.replace('    void check()','    void zero() { %s }\n    void zero2() { %s }\n    void init2() { zero(); }\n    OList() %s\n    void check()'%(OR[g['i2']],OR[g['i3']],'{ %s }'%OR[g['i1']] if g['i1']<9 else IN[0]),1)
+    body=''
+    for k in range(3):
+        m=g['m%d'%k]; b=lay(k,g['p%d'%k],m,g['t%d'%k]); w=g['w%d'%k]; zz=ZZ2[g['z']]
+        if w=='Q': b=re.sub(r'struct Q(\d) : (\w+) \{',lambda m:m[0]+' Q%s() { %s }'%(m[1],zz),b)
+        elif w=='A': b=re.sub(r'struct A(\d) : ([^{]+) \{',lambda m:m[0]+' A%s() { %s }'%(m[1],zz),b)
+        elif w=='K': b=re.sub(r'struct K(\d)_0 : (\w+) \{',lambda m:m[0]+' K%s_0() { %s }'%(m[1],zz),b)
+        body+=b
+    X=''.join('%s.%s '%(n,zz.replace('this->','')) for n,k in (('a',0),('c',1),('d',2)) if g['w%d'%k]=='X')
+    pre,post=('f = 0; ','') if g['f']==1 else ('','f = 0; ') if g['f']==2 else ('','')
+    ct='X::X() : m("uskCStack")%s { %s%s%sfn_00082384(this, "uskCMemory"); }'%(', f(0)' if g['f']==0 else '',pre,X,post)
+    if g['f']==3: ct='X::X() : m("uskCStack") { clr(); %sfn_00082384(this, "uskCMemory"); }'%X
+    return h2+'typedef OList<OItem> L; typedef OItem I;\n'+P0+body+(X0%ct).replace('u8 f;',g['ty']+' f; void clr() { f = 0; }')
+AX={'i1':range(10),'i2':range(9),'i3':range(9),'z':range(3),'f':range(4),'ty':['u8','bool','char']}
+for k in range(3): AX.update({'m%d'%k:range(3),'p%d'%k:range(2),'t%d'%k:range(2),'w%d'%k:['Q','K','A','X','N']})
+cur=dict(i1=0,i2=0,i3=0,z=0,f=0,ty='u8'); 
+for k in range(3): cur.update({'m%d'%k:1,'p%d'%k:0,'t%d'%k:0,'w%d'%k:'Q'})
+def ev(t):
+    n,g=t
+    try: z=gen(g)
+    except Exception as e: return 9999,g,str(e)
+    r=compf('_ZN1XC1Ev',n,z,['-O2']); return (bat.sc(T,r[1])+2*abs(len(r[1])-301) if r!='x' else 9999),g,z
+P=ThreadPool(int(sys.argv[3])); bs=ev((0,cur))[0]; best=bs; print(bs,flush=True)
+while time.time()-t0<float(sys.argv[2]) and best:
+    C=[]
+    for _ in range(12):
+        g=dict(cur)
+        for _ in range(rnd.choice((1,1,2,3,4))): k=rnd.choice(list(AX)); g[k]=rnd.choice(list(AX[k]))
+        C.append(g)
+    for sc,g,z in P.map(ev,list(enumerate(C))):
+        if sc<=bs+(2 if rnd.random()<0.03 else 0):
+            bs=sc;cur=g
+            if sc<best: best=sc; open(S+'/bc6_%s.cpp'%sys.argv[1],'w').write(z); print(sc,g,flush=True)
+print('end',best)

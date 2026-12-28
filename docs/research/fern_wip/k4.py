@@ -1,15 +1,7 @@
-from j2 import *
-import re
-F.clear()
-KK='struct E { int a, b, c, d; %s };\nstruct K { int z[15]; };\nstruct Kt2 { int z; K k[32]; K* at(u32 i) { if (i > 31) __asm__ volatile ("tw 31,1,1"); return %s; } };\nextern "C" { extern Kt2 gk; u32 fn_00b31d50(K*); u32 fn_00b31d7c(K*, E*, u32, int); }\nstruct Bu { E* p; u32 n; Bu(u32 m) : p((E*)fn_00b2e4dc(m * sizeof(E), 16)), n(m) {} ~Bu() { fn_00b2e380(p, n * sizeof(E)); } };\nu32 f(u32 i, E* o, u32 mx) { K* k = gk.at(i); u32 n = fn_00b31d50(k) + 16; %s }'
-A0='E* b = (E*)fn_00b2e4dc(n * sizeof(E), 16); u32 m = fn_00b31d7c(k, b, n, 0); '
-FR='fn_00b2e380(b, n * sizeof(E));'
-for ix in ('k + i','&k[i]','(K*)((u32)k + i * sizeof(K))'):
-  for b in (A0+'E* p = b; for (u32 j = 0; j < m; j++, p++, o++) { if (j == mx) { '+FR+' return j; } *o = *p; } '+FR+' return m;',
-            A0+'E* p = b; u32 j = 0; while (j < m) { if (j == mx) { m = j; break; } *o++ = *p++; ++j; } '+FR+' return m;',
-            A0+'E* p = b; for (u32 j = 0; j < m; ++j) { if (j == mx) { '+FR+' return mx; } *o++ = *p++; } '+FR+' return m;',
-            A0+'for (u32 j = 0; j < m; ++j) { if (j == mx) { '+FR+' return j; } o[j] = b[j]; } '+FR+' return m;',
-            'Bu b(n); u32 m = fn_00b31d7c(k, b.p, n, 0); for (u32 j = 0; j < m; ++j) { if (j == mx) return j; o[j] = b.p[j]; } return m;',
-            'Bu b(n); u32 m = fn_00b31d7c(k, b.p, n, 0); E* p = b.p; for (u32 j = 0; j < m; ++j) { if (j == mx) return j; *o++ = *p++; } return m;'):
-    ad('00b2e890','._Z1fjP1Ej',KK%('',ix,b))
-if __name__=='__main__': main()
+from k3 import *
+fs=[]
+M={'a':'r->a = e->a;','b':'r->b = e->b;','k':'r->k = e->k;'}
+R2='struct V3 { __vector float v; V3() {} V3(const V3& o) : v(o.v) {} V3& operator=(const V3& o) { v = o.v; return *this; } };\n'
+for rs,k,p,pre,f in itertools.product(('struct R { V3 a, b; %s k; };\n','struct R { __vector float a, b; %s k; };\n'),('u32','float','void*'),itertools.permutations('abk'),('R* r = a->p + a->n;','R* r = &a->p[a->n];','u32 i = a->n; R* r = a->p + i;'),('if (a->n < a->cap) { %s ++a->n; } return 0;','if (a->n >= a->cap) return 0; %s ++a->n; return 0;','if (a->cap > a->n) { %s set(a, a->n + 1); } return 0;')):
+    fs.append(R2+rs%k+'struct L { u32 z0; u32 n; u32 cap, z[4]; R* p; };\nstatic inline void set(L* a, u32 n) { a->n = n; }\nextern "C" int @(L* a, const R* e) { '+f%(pre+' '+' '.join(M[x] for x in p))+' }\n')
+for fl in (['-O2'],['-O2','-fno-strict-aliasing']): r=G('00bddcd4',fs,D=30,fl=fl); print(r[3][-300:])
