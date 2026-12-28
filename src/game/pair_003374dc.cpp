@@ -1,0 +1,2 @@
+#include "wkc2.h"
+struct C2 { u32 a, b; }; extern "C" { float fn_0003fa18(C2*); void fn_0003facc(C2*, float); float fn_00bc32b0(float); int fn_003374dc(C2* s, int n) { float a = fn_0003fa18(s++); float b = fn_0003fa18(s++); float c = fn_0003fa18(s++); float d = fn_0003fa18(s++); float l = 0.0f; float q = a * a + b * b + c * c + d * d; if (q != 0.0f) l = __builtin_sqrtf(q); fn_0003facc(s++, l); if (n > 8) { fn_0003facc(s++, a / l); fn_0003facc(s++, b / l); fn_0003facc(s++, c / l); fn_0003facc(s, d / l); } return 1; } }
