@@ -348,6 +348,43 @@ Add a finished session's notes at the top of "Sessions".
     - `mr r29,r3; mr r31,r4` around a call with no argument set up = the callee takes no arguments (00996604);
     - a script value clamped to 0..60000: `cv(float f) { if (f > 600.0f) return 60000; if (f < 0.0f) return 0; return (u16)(f * 100.0f); }` (0042dd1c);
     - vectors taken apart with `stvewx`/`lfsx`: `vec_extract` from `wkc2_ppu.h` (00064188).
+  - Enums, bools and stores written twice (28 Dec, seventh part):
+    - **an integer member is often an enum.** An enum has its own alias set in
+      GCC, so its loads and stores move past those of ints, bools and pointers.
+      Sign: right instructions, but a `li rN,2; stw` or `lwz` on the other side
+      of its neighbours (0080da00, 0083db7c, 006d0784, 005ee1ac, 005ee58c).
+      `tools/research/menu/en.py MAX` tries it member by member;
+      `en2.py` does the same for globals, `*(int*)(...)`, arrays and small fields;
+    - a constructor that sets the same fields twice (zeros, then a reset
+      function) leaves a store order no single list gives: `dz.py` searches
+      over order and duplicates (0006a300, 000431d4, 00392fac, 005807dc,
+      00560e48, 0028a624);
+    - `li r3,-1` shared by early exits, loaded after the call: nest the good
+      case, `if (a) { if (b) { ...; return 0; } } return -1;` (005ee1ac);
+    - a test chain with two identical ends: compute a `bool r` in if/else if/else
+      and store or return it (006ca7ec, 006caa48, 006caad8, 008459e0);
+    - `if (idle()) { fd = open(); set(2); return 1; } set(2); return 1;`: both
+      copies stay separate only when `return 1` is written twice (0080da00);
+    - min/max through an inline `T mv(T a, T b) { return a < b ? b : a; }` with
+      a `short` argument keeps the value in r3 (008ec1ac);
+    - `cmpdi` on a "bool" parameter: it is a `u64` (00156f1c);
+    - a struct copied with alternating `lwz`/`stw` holds a union or an array
+      (00041bec); a union over 8 bytes stays in memory (00266ea8, 00266f70);
+    - `const` tables defined in the file: GCC folds a known first entry
+      (000764bc, 009ba87c with `-fno-unit-at-a-time`);
+    - `-fno-ivopts` for `E* p = &s->e[i]; ... s->e[i].b` (0014b37c, 0014b3cc);
+    - a constructor called on each array element: `class D { S s[32]; D() {} }`
+      with `S::S() : e() {}` (002109f4, 0021156c);
+    - an inline accessor `char* bp() { return (char*)this; }` gives
+      `add rD,base,offset` (0015ea70, 0015e8ec, 005abb38);
+    - `throw() __attribute__((pure))` on the handle test fn_00be83ec, and the
+      other handle classes: `tools/research/menu/rc.py`;
+    - sweeps: `sig.py` (callee argument lists), `sigr.py` (return types),
+      `bpo.py` (operand order through accessors), `nd.py`, `hx.py` (name a read
+      earlier). Few exact each, so run them again only on new drafts.
+    - Tried without success: 003ec7ac family (copy hoisted by if-conversion),
+      0055eb2c .083 and 0055ee44 (loop header conversions), 009afe58 .205
+      (count in r8, not in the return register), 006cf084, 00382a64.
   - Zero registers tell the field types (28 Dec, sixth part):
     - each kind of zero gets its own `li rN,0`: a **float** field set to `0` is
       stored with `stw` from its own register, and so is a **bool** field
