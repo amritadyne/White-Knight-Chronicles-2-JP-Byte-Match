@@ -1,0 +1,4 @@
+#include "wkc2.h"
+
+extern "C" { void* fn_00c2e0c8(void*, void*); extern char g_0054bf8c_0[];
+extern "C" void* fn_0054bf8c(vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) { void* t0; int v11; int v12; int v26; int v27;  v11 = (int)(0); v12 = (int)(0); do { t0 = fn_00c2e0c8((void*)(g_0054bf8c_0), (void*)(v12)); if ((int)(t0) != (int)(0)) {  switch ((int)((int)(((u32)(FIELD(u32, t0, 12)) >> 30) & 0x1))) { case 0:  v26 = (int)((int)(v11) + (int)((u32)(-__builtin_abs((int)(FIELD(u32, t0, 4)))) >> 31));  break; default:  v26 = (int)(v11);  break; } v27 = (int)(v26);  v11 = (int)(v27); } else {  v27 = (int)(v11);  v11 = (int)(v27); } v12 = (int)(v12 + 1); } while ((u32)(v12) != (u32)(150)); return (void*)(v11);  } }

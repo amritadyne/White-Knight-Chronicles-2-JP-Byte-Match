@@ -30,3 +30,41 @@ What the converter does, in order of what it brought:
 Single steps to run on their own (`OUTDIR FILE...`): `pad.py` (struct padding type, `bool` members, return type),
 `adall.py` (index sums through an inline helper), `addfix.py` (operand order of index sums). `minz.py SOLVED BASE`
 takes the random search's needless changes out of a solved template.
+
+## Any lifted draft, not only menus
+
+`run.py` over a list of open functions falls back to the lifter's own draft (`rawt.py`) when its converted form
+doesn't compile or is farther off, so every function that lifts gets a score. `follow.py OUTFILE LOG MAX` runs `greedy.py`
+on each as it arrives. `greedy.py OUTDIR FILE...` tries these rewrites, keeps the best and repeats:
+
+- `arr.py`: `FIELD(T, base + (i << k) + off, 4)` is an array element (`ARR` template); the largest gain of all.
+- `pw.py`: a pointer stepped beside the loop index is an array element; a table defined in this file instead of `extern`.
+- `zf.py`: a zero register of its own that only feeds `stw` belongs to float members.
+- `fld.py`: struct member reads, so GCC doesn't hoist `p + 6` out of a loop.
+- `clr.py`: `mr r9,r31; lwzu r0,228(r9); rlwinm; stw r0,0(r9)` is `s->m &= ~2` on the whole word.
+- `cut.py`: fewer arguments, when the draft loads argument registers the original doesn't.
+- `lvec.py`: a float read from a stack vector that a call filled is `vec_extract(l, 1)`.
+
+- `chain.py`: `if (S* r = f(..)) return r;` for every try and `return 0` at the end, with a typed pointer; also the flat
+  `r = f(); if (!r) r = g();`. `typ.py`: class pointers instead of `void*`, members only read as `s16(..)` are signed.
+- `tailm.py`: two branches that end alike are one shared ending after an `if/else`.
+- `phi.py`: branches that end in the same call or `return` with one value different are one exit with a variable
+  (`r = X; goto out; ... out: f(a, r);`); `&&`, `||`; operand order.
+- `shp.py`: `if` chains on one value as a `switch`; inverted `if/else`; `void` results; `u8`/`u16` parameters; callee types.
+- `sel.py`: an `if/else` that only picks a value is `v = B; if (c) v = A;` or a ternary.
+- `sml.py`: results kept in `u8`/`u16`, `bool` stores, neighbouring stores swapped (near misses only).
+- `alc.py`: the allocator handle of `fn_0002b48c` is a 12-byte class passed by value (`f(K(n), size, 0)`).
+- `inl.py`: a local that only holds a loaded value written out at its uses, or the reverse; shifts added up as a product.
+- `ret2.py`: the function's own return type, first of all `void` (a draft that "returns" its first argument or a call result by accident).
+- `ssa.py`: GCC orders the operands of `+ * == &` by the age of the values: a parameter copied to a local first (`float g = f;`), or
+  one operand read into a local before the statement. `ixs.py`: one index sum at a time as `(int)f() + i`; needless copies dropped.
+- `adda.py`: an argument the lifter dropped because it was already in its register. `loc.py`: a member read into a `u64`/`u16`/`u8`
+  local. `hrd.py`: a member read once, right after its object is known. `bbf.py`: `(x >> N) & 1` as a one-bit `bool` field.
+- `hand.py`: helper for hand-written versions: `T(address, declarations, function, flags)` tries every combination of
+  `@{a@|b@}` alternatives and flags and keeps the best; `st()` writes the same-file callees.
+- `zst.py`: runs of constant stores in every order, with 0/1 bytes as `bool`. `flg.py`: one known flag more or less; one `if` as a
+  one-case `switch`; call results as class pointers. `lpt.py`: loop counter types. `garr.py`: a walked table as an indexed array.
+- `ptr.py`: tested values as pointers (a member and the parameter it goes to together).
+- `beam2.py LOG FILE...`: two forms at a time, for near misses where no single form helps. `hk2.py`: tally of what is left.
+
+`fast.py` keeps scorers loaded (`fast.run(text, diff)`): 0.1 s a template instead of 0.4 s with `tpl.py`.
