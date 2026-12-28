@@ -81,6 +81,15 @@ Add a finished session's notes at the top of "Sessions".
     - a member struct passed by value twice (`memcpy` of 584 bytes three times): by-value parameter and a copy (006ac318);
     - an eight- or sixteen-byte record in r5/r6 built on the stack: a struct passed by value (0082c7ec, 00805a80);
     - a value copied to the stack, passed, destroyed, then the source released: a counted handle's copy constructor (009861b4).
+    - an array element's address rebuilt from the index each round with shifts (`rlwinm; rlwinm; subf; add`) and no pointer that
+      steps: `-fno-loop-optimize`, while the source stays `E* e = &q->e[i];` (003f9578, 003336c0, 003f4944, 005772ec);
+    - `clrldi r0,r0,63; xori` is `!e->f` with `bool f:1` (007bf418); `clrldi` before a call is a `u32` or pointer parameter of the
+      callee, `extsw` an `int` one (008348d0, 00811cec, 009106e4 with `-fno-tree-dce`);
+    - `std` of zero before member stores: a local struct zero-initialised with `= {}` (00144738);
+    - `cmpdi r4,0` on a pointer: the parameter is a `long`, cast inside (000faf54);
+    - an init list called through a table: `while ((f = *g) != 0) { g++; f(); }` (00010538); a nested ternary clamp (009617e8);
+    - `for (;;) { p = f(h, i); i++; if (!p) { if (i == 16) break; continue; } ..; if (i == 16) break; }` when both ends test (0056fc44);
+    - the near ones: let `greedy.py` choose the parameter types, it closes many by itself.
 - **Heron, 230-300 byte functions and long, regular ones (2026-12-27): since 39,518**
   - **Long but regular functions pay best.** Rank open functions by how repetitive their instructions are (few branches, the same
     call block many times), read one block and let a script generate the source from the listing. Of 21 functions of 1-3 KB

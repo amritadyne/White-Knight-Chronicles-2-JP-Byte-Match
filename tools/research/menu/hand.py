@@ -1,4 +1,4 @@
-src=open('build/menu/handrun.py').read(); exec(src[:src.index("s=vary.resolve")])
+exec(open('build/menu/handrun.py').read())
 import re,itertools
 def st(n,sig,ret='void'):
     ps=', '.join('%s p%d'%(t,i) for i,t in enumerate(sig)); cl=', '.join('"%s"(p%d)'%('f' if t=='float' else 'r',i) for i,t in enumerate(sig))
@@ -14,4 +14,4 @@ def T(a,head,fn,flags=('-O2',)):
             h,f=x.split('\n\x02'); O.append(('%s#%d'%(fl[4:],k),'// for: %s\n// flags: %s\n//BODY\n// game\n#include "wkc2.h"\n%s\nextern "C" {\n%s\n}\n'%(a,fl,h,f)))
     go(a,O[:int(os.environ.get('MX','400'))])
 import os
-A=('-O2','-O2 -fno-tree-dominator-opts','-O2 -fno-ivopts','-O2 -fno-tree-sink','-O2 -fno-strict-aliasing','-O2 -fno-tree-ter','-O2 -fno-tree-loop-optimize','-O2 -fno-gcse')
+A=('-O2','-O2 -fno-tree-dominator-opts','-O2 -fno-ivopts','-O2 -fno-tree-sink','-O2 -fno-strict-aliasing','-O2 -fno-tree-ter','-O2 -fno-tree-loop-optimize','-O2 -fno-loop-optimize','-O2 -fno-gcse')

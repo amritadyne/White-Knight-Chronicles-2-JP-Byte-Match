@@ -4230,3 +4230,6 @@ src/game/pair_006eb7d0.cpp -O2 -fno-regmove
 src/game/pair_007e94cc.cpp -O2 -fno-tree-ter
 src/game/pair_008c5718.cpp -O2 -fno-strict-aliasing
 src/game/pair_009861b4.cpp -O2 -fexceptions
+src/game/pair_003336c0.cpp -O2 -fno-loop-optimize
+src/game/pair_007e54c8.cpp -O2 -fno-tree-sink
+src/game/pair_009106e4.cpp -O2 -fno-tree-dce

@@ -5,8 +5,8 @@ from tailm import split
 F='-fno-strict-aliasing -fno-tree-sink -fno-tree-ter -fno-tree-dominator-opts -fno-ivopts -fno-schedule-insns -fno-reorder-blocks -fno-loop-optimize -fno-tree-dce -fno-tree-ch -fno-tree-copyrename -fno-tree-pre -fno-gcse -fexceptions -fno-if-conversion'.split()
 def forms(s,z=1):
     R=[]; m=re.search(r'// flags: (.*)',s); cur=m[1].split()
-    if z<.2:
-        for f in F:
+    if z<.2 or re.search(r'\b(for|while|do)\b',s):
+        for f in F if z<.2 else ('-fno-loop-optimize','-fno-tree-loop-optimize'):
             n=[x for x in cur if x!=f] if f in cur else cur+[f]
             R.append(('fl_'+f[5:],s[:m.start(1)]+' '.join(n)+s[m.end(1):]))
     pre,b,post,decl=split(s); c=0
