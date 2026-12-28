@@ -58,6 +58,10 @@ on each as it arrives. `greedy.py OUTDIR FILE...` tries these rewrites, keeps th
 - `ret2.py`: the function's own return type, first of all `void` (a draft that "returns" its first argument or a call result by accident).
 - `ssa.py`: GCC orders the operands of `+ * == &` by the age of the values: a parameter copied to a local first (`float g = f;`), or
   one operand read into a local before the statement. `ixs.py`: one index sum at a time as `(int)f() + i`; needless copies dropped.
+- `adda.py`: an argument the lifter dropped because it was already in its register. `loc.py`: a member read into a `u64`/`u16`/`u8`
+  local. `hrd.py`: a member read once, right after its object is known. `bbf.py`: `(x >> N) & 1` as a one-bit `bool` field.
+- `hand.py`: helper for hand-written versions: `T(address, declarations, function, flags)` tries every combination of
+  `@{a@|b@}` alternatives and flags and keeps the best; `st()` writes the same-file callees.
 - `zst.py`: runs of constant stores in every order, with 0/1 bytes as `bool`. `flg.py`: one known flag more or less; one `if` as a
   one-case `switch`; call results as class pointers. `lpt.py`: loop counter types. `garr.py`: a walked table as an indexed array.
 - `ptr.py`: tested values as pointers (a member and the parameter it goes to together).

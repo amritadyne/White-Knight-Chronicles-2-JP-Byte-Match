@@ -68,6 +68,19 @@ Add a finished session's notes at the top of "Sessions".
   - Open, close: 0077eff0 .006, 00715fd0 .009 (`cmpw` order), 006ddc6c .003 (one `stb`),
     00626cc4/006279fc/00627de4 .02, 005f72c0 .027 (last call takes 64 or 96), 006086d8 .05. 134 of the 794 don't lift: 27 `bdnz that is not a latch`, 23 `too much duplicated code`,
     17 `induction variable not stepped once`, 13 `loop test reads a variable before its step`.
+  - **Small functions rewritten by hand as natural code, 15 at a time (28 Dec):** about a third are exact within one round
+    of `hand.py` (two to three minutes a round), most of them scored .15 to .6 as converted code. What the converted code had wrong:
+    - an argument already in its register is dropped (`stub()` is `stub(s)`: 00305b30, 002fdf14); then stores go through r31;
+    - a member read into a `u64` local and passed later has one `clrldi` less (00716208, 006aab38, 00a00fdc);
+    - a member read late or twice is a local read where its object becomes known (0076df98, 00637d4c, 006eb7d0, 003447ec);
+    - `addi r9,r3,16; cmpwi r9,0`: an inline function that takes the sub-object's pointer and tests it (008348d0, 009861b4);
+    - `rldicl N,63; cmpwi` on a flag is a one-bit `bool` field; `u32 : 1` gives `rlwinm` (003240e0, open);
+    - an array element recomputed with `mulli` in each round of the loop: `-fno-tree-loop-optimize` (0056e374);
+    - `li r0,-1; ... cmpdi r3,40`: the loop counter is `s64` (0056e374, 00127be8 for a `switch`);
+    - `srawi r0,r3,31; xor; subf; srawi`: `r == 0 ? 6 : -1` or `r != 0`, not `abs` (0001a374 open);
+    - a member struct passed by value twice (`memcpy` of 584 bytes three times): by-value parameter and a copy (006ac318);
+    - an eight- or sixteen-byte record in r5/r6 built on the stack: a struct passed by value (0082c7ec, 00805a80);
+    - a value copied to the stack, passed, destroyed, then the source released: a counted handle's copy constructor (009861b4).
 - **Heron, 230-300 byte functions and long, regular ones (2026-12-27): since 39,518**
   - **Long but regular functions pay best.** Rank open functions by how repetitive their instructions are (few branches, the same
     call block many times), read one block and let a script generate the source from the listing. Of 21 functions of 1-3 KB

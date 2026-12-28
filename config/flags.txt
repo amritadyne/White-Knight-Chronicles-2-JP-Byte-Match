@@ -4213,3 +4213,20 @@ src/game/pair_00888040.cpp -O2 -fno-tree-sink
 src/game/pair_00917dc4.cpp -O2 -fno-tree-ch
 src/game/pair_007b4c50.cpp -O2 -fno-tree-pre
 src/game/pair_0004f48c.cpp -fno-strict-aliasing -O2
+src/game/pair_0004f430.cpp -fno-strict-aliasing -O2
+src/game/pair_000f5968.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_0014504c.cpp -O2 -fno-reorder-blocks
+src/game/pair_002dd34c.cpp -O2 -fno-ivopts
+src/game/pair_002de46c.cpp -O2 -fno-ivopts
+src/game/pair_0034242c.cpp -O2 -fno-tree-ter
+src/game/pair_0038a3cc.cpp -O2 -fno-tree-ch
+src/game/pair_00396cdc.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_003af1a0.cpp -O2 -fno-tree-pre
+src/game/pair_004e71b4.cpp -O2 -fno-strict-aliasing -fno-tree-pre
+src/game/pair_0054bf8c.cpp -O2 -fno-gcse
+src/game/pair_0056e374.cpp -O2 -fno-tree-loop-optimize
+src/game/pair_0057125c.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_006eb7d0.cpp -O2 -fno-regmove
+src/game/pair_007e94cc.cpp -O2 -fno-tree-ter
+src/game/pair_008c5718.cpp -O2 -fno-strict-aliasing
+src/game/pair_009861b4.cpp -O2 -fexceptions
