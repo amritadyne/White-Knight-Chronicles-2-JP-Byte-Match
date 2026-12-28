@@ -16,6 +16,40 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, block handles, cocktail sorts and shared buffers (2026-12-28): since 40,429**
+  - **Allocator handle passed by value** (`fn_0002b48c` makes it, `fn_0002b8ec` frees with it): `struct K { void* a; u32 b, c; K(int); }`. Its
+    first word must be a *pointer*: the alias sets of the three words decide the order in which they are stored. Solved the sorted
+    cache's 00c030bc and the template "destroy, then free the block" (`p->~T(); fn_0002b8ec(k, q, 0)`, a free function with `throw()`): 00be792c
+    00be7b04 00be7824 00be79f4 00c245b4 00c2cee8 00bda418 00bda1dc 00c26de0.
+  - **Pools with parallel arrays**: set-up 00bdd8e8, tear-down 00bddfa8 (seven frees) and 00bde220. Which frees are written out and which go
+    through a member helper decides the stack slots of the handles; list the slots (`addi r3,r1,N`) before looking at anything else.
+    - Open: 00bde430 (18): `while (free() && Pb::init(c)) { allocate..; return 1; } return 0;` gives every slot. The call to `init` must come
+      *after* the body in the source, so it sits in a loop condition. Left: `clrldi r28,r3,32` at entry instead of before the last test.
+      00bde764 is the same class with a counted object.
+  - **Cocktail sorts** 00c236ac 00c23e30 00c24268 (6, 16 and 24-byte records). The swap uses `memcpy` for all three copies: a builtin call
+    makes GCC predict the branch as not taken and moves the swap behind the function. A swap out of line and a temporary
+    kept in memory are the sign. Pointers from `&a[i]`, two separate `bool`s for the two passes. Open: 00c238b0 (21, 8-byte records).
+  - **Shared buffers** (`include/wkc2_ref.h`): 00be0fa0 00be2538 return the handle by value. Assigning in a `set()` member keeps the
+    pointer in a register over the volatile count. 00c2cab8 (destructor).
+  - Several owned buffers in one destructor need *different pointer types*, or their `p = 0` come in the wrong order: 00bdb3ac 00bdb4d0 00c1691c.
+  - An extra class layer with its own virtual destructor turned r11 into r10: 00bd4a28 00bd48d4. Destructor with four Havok arrays: 00bdd2c4.
+  - A 16-bit and a 32-bit zero share a register only if the 32-bit store is written first. "Store, then load it back" is
+    `return ++*p` on a `volatile int*`: 00c18864 00c18b50. Also 00c16388 00c334fc 00c2badc.
+  - Automatic walk over the kept near-misses (types of members, parameters and locals, operand order, neighbouring statements,
+    reference or value, accepting equal scores): 30 of about 400 came closer and one closed (00bdd8e8). Its compile must not use
+    `-fpermissive`.
+  - **Havok's number parsers** 00c9d710 00c9dd10 00c9e108 00c9ecd8 00c9e8e0 00c9e500 (int, short, u16, u32, s64, u64; 244 instructions, were in
+    `hk_leads`). What decided: the text buffer goes to the helpers as an *array reference* (`const char (&b)[256]`), which gives `extsw` plus a
+    frame address; the sign is tested outside `if (n)`; `setMark` returns a value (`li r4,64` before `mr r3,r31` at an ignored call);
+    `__builtin_expect(neg, 1)` (a `beq-` on a flag test) keeps the early zero in its register; an *unused* `const char* p = b + i;` before the
+    loop makes ivopts keep a pointer next to the index. In the 64-bit version all casts vanish, so its loop has one accumulator less. The operand
+    order of `d >= base` changes with the position in the file: one function per file.
+  - **Rigid body setters** 00df8a40 00df8c48 00df8e50 00df9058 (were in `hk_leads`): the original loads members through the zero-extended copy of
+    a parameter (`clrldi r29,r30,32; lwz r3,8(r29)`) although the parameter itself would do. That happens when the variable is *not a
+    pointer* (`u32 h = (u32)r; ((E*)h)->world`): GCC knows pointer registers are already extended. A second plain pointer serves the other uses.
+  - Didn't work: destructors that clear six array views twice, 00bea0d8 00bea250 00bea3b0 00bea57c (the second clearing goes through a
+    second pointer; the order of the four stores is off); slot tables 00c2c508 00c2be40 (69); intrusive lists 00bdac94 (60) 00bdafd8 (80);
+    vector copies 00c36454 (12) 00c36200 (46); record copy 00bdd734 (49); 00c2c404 (2).
 - **Fern, counted lists, small vectors and index pools (2026-12-28): since 40,337**
   - **The counted list of 0xbd0000-0xbdf000 is solved** (`include/wkc2_olist.h`; items know their owner, a power-of-two capacity is
     recomputed on every change): add 00bd0c80 and seven copies, insert before/after 00bd1a2c 00bd041c and nine copies, clear in the
