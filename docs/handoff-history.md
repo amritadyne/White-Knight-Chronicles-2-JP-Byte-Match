@@ -313,6 +313,20 @@ Add a finished session's notes at the top of "Sessions".
     - `mr r29,r3; mr r31,r4` around a call with no argument set up = the callee takes no arguments (00996604);
     - a script value clamped to 0..60000: `cv(float f) { if (f > 600.0f) return 60000; if (f < 0.0f) return 0; return (u16)(f * 100.0f); }` (0042dd1c);
     - vectors taken apart with `stvewx`/`lfsx`: `vec_extract` from `wkc2_ppu.h` (00064188).
+  - Null tests and static initializers (28 Dec, fifth part):
+    - **A pointer declared as a `u32`, or the other way round, lays out the null test differently**: an integer member gives the null block first, a pointer
+      `beq` to it. `vq.py OUT LIST` tries it by wrapping one member, local or parameter in a small class (00541948, 008459e0, 0012d6a4, 001be12c, 0002decc ...).
+    - **Static initializers, whole.** First choice is GCC's own `__static_initialization_and_destruction_0` from real globals (
+      `src/init/`, also by hand), as in tools/staticinit.py's notes; `// as` names it, config/symbols.txt maps it with the file's path. What decided the last ones:
+      a table of `{1, 1, id}` as an array of structs, not of ints (00731978); a copied string pointer in a constant table through `inline const char* st(const char* a) { return a; }`
+      (008a49c8, `-fno-strict-aliasing`); real virtual classes with `-fno-exceptions` (002b1930, vtable and base vtable stored in the destroy block);
+      a table object filled in its constructor from arrays passed as pointers, with a stepping element pointer (0022ec48).
+    - Second form, a plain function: `void fn_@A(int a, int b) { if (a == 1 && b == 65535) ct(&g); if (a == 0 && b == 65535) { ... } }` with an inline `ct`, the file's globals as one struct.
+      `sinit.py ADDR` writes it from the listing: 0087550c, 0004675c on the first run, 006cd680, 006fa694 once a value used twice was read back from the member that comes first in memory.
+    - Tag tables: `template<int N> struct Bl { Pp p[N]; V4 v; }`, `Pp { const char* s; u32 n, t, v; void set(...) }`, then `t->b.v = g_014a54cc;` (008930a4, 008ede54). Left: 0008dce0 (.095, the order of the string loads in the last table), 0019a4cc (hash table).
+    - `const char* x = c ? p : ""`: the listing shows an address without text; it is the literal `""`.
+    - Clearing through a kept pointer (`addi r29,r1,N; stvx v0,rX,r29`) = `__builtin_memset(this, 0, n)` in an inline constructor (003a8ff8, 003a92b8).
+    - `A16`-wise copies in a struct's own `operator=`: `(A16&)f = (const A16&)o.f` (000de118, 00566864, both open). Two sums stored: the second one computed first (007963e8).
   - **Finish the near misses** (the best yield per minute so far: 250 open functions were within 5% of exact, 625 within 10%). Two searches over all of them, then by hand:
     - `tools/research/menu/sig.py OUT LIST LIMIT`: the signatures of the called functions. **A callee declared to return a value (`int` instead of `void`) gets its first
       argument moved last** (`li r5; mr r4; mr r3` instead of `mr r3; mr r4; li r5`): 00656504, 00965b60 (virtual), 0055f034, 006ff084; also parameter types and one argument more or less;
