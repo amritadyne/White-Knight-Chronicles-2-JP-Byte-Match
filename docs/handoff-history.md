@@ -112,6 +112,22 @@ Add a finished session's notes at the top of "Sessions".
     12 byte entries `{u32; void (S::*f)();}` (0011d62c). No `clrldi` on an
     argument passed on: it is a `u64` parameter (008b37e4). `bool` bit fields
     for `e->f && e->g` (00325718).
+  - More forms found by hand (28 Dec, second half):
+    - `ld; rldicl N,63; cmpwi` on a flag in a `u64` unit: `u64 f:1` read through `inline bool B(int v) { return v; }`
+      (00509044, 003240e0, 0083e518; `build/heron/bw.py` = `tools/research/menu/bw.py` tries it on a draft);
+    - a constant at an offset in the file's read-only block (`toc r9=X; lwz 1472(r9)`): put `static const u32 pad[n/4]`, returned by a
+      function, in front (006ca96c, 006c93e0). `char t[256] = "help_page_0"` is a short copy and a `memset` of the rest;
+    - three floats set into a `vector float` through an inline setter, read back with `vec_extract` (003443e0, 00157208);
+    - a struct with several parts zeroed by `= {0}` starts with a `std` or `stvx` (0014467c); a frame 24 bytes off is an array's size;
+    - `cmpw r5,r0` against `cmpw r0,r5`: a copy of the parameter in a local first (007e5454, 007e55a0);
+    - a member is loaded into a register nobody uses: a `volatile` member (0006bcb0, open .089);
+    - a loop bound that stays in a register over a call: the callee is declared `__attribute__((pure))` (002026f4);
+    - `case 0: r = f(); break; default: r = f();` keeps the `cmplwi` of a three-way switch (00805af8);
+    - an element pointer that steps, with the lookup at the top and `i++` in the argument: `e = get(t, i++); while (e) {...; e = get(t, i++); }` (003fad14).
+  - **Static initializers by hand** (0052fa4c, 002b7d50, 0082c69c, 0004675c, 000d2480; `tools/staticinit.py FILE` installs an exact one):
+    the file's globals in source order; the constants' first use gives that order; a class with a virtual destructor, a holder
+    `P { p; ~P() { if (p) { f(p); p = 0; } } }`, a colour class `C { u32 v; C(u32) }`. Open below 0xa1ff20: 00814af4 86%, 0081d714 97%, 003f2cec 63%,
+    0034e7b4 88%, 0004b164 69%, 00731978 99.7%, 0087550c 99.3%, 006fa694 98.1%, 0019a4cc, 006cd680.
   - **Small functions rewritten by hand as natural code, 15 at a time (28 Dec):** about a third are exact within one round
     of `hand.py` (two to three minutes a round), most of them scored .15 to .6 as converted code. What the converted code had wrong:
     - an argument already in its register is dropped (`stub()` is `stub(s)`: 00305b30, 002fdf14); then stores go through r31;
