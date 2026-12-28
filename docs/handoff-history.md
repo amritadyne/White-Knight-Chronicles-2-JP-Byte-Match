@@ -7095,7 +7095,12 @@ Add a finished session's notes at the top of "Sessions".
   `operator new` that would otherwise add a `cmpdi r4,-1` filter (00401384 .039). 73 functions without source
   have `_Unwind_Resume` and at most one branch, most of them constructor/destructor pairs.
   A callee declared `int` where it was `void` changes the order around every call (008fa4a8 .176 to 0, eighteen calls
-  in a row whose `mr r4` and `lwz r3` were swapped). A `struct H` passed by value twice: copy it field by field
+  in a row whose `mr r4` and `lwz r3` were swapped). `tools/research/menu/vi.py OUTDIR LIST` tries it
+  callee by callee (greedy) on a list of sources: 16 exact out of 7,700 hand and menu drafts in ten minutes, from
+  scores up to .128, and 120 closer. `subs.py` tries the product of text substitutions on one source.
+  A script command with optional arguments is nested (`if (n > 1) { ... if (n > 2) { ...`), and an inner call goes
+  into a local first when the outer call's global address is loaded after it (00232ba8). Declare parameters as
+  pointers, not u32, when the target holds one extended copy per argument (003b5758). A `struct H` passed by value twice: copy it field by field
   in the order `b, a, c` (008c5564, as in 008796bc).
 - Cloud session, 2026-12-13 (evening): the batch measured in
   `tools/research/lift_next.py` is merged into tools/lift.py (member-object
