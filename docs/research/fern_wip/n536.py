@@ -1,0 +1,8 @@
+import sys,re,itertools; sys.path.insert(0,'/tmp/claude-0/s/551377546439/scratchpad'); from kp import run
+S='/tmp/claude-0/s/551377546439/scratchpad'; a='0104f17c'; sy='_Z11fn_%sPK11Co_%sPKcS3_S3_S3_'%(a,a)
+b=open(S+'/z4.cpp').read(); E0='T::mov(my() + off, my() + off + n, k - n);'; assert E0 in b
+cur=re.search(r'#define TAIL (.*)',b).group(1)
+EE={'0':E0,'a':'fn_00b9148c((char*)(my() + off), (const char*)(my() + off + n), k - n);','b':'E* z_ = my(); fn_00b9148c((char*)(z_ + off), (const char*)(z_ + off + n), k - n);','c':'T::mov(ptr() + off, ptr() + off + n, k - n);','d':'T::mov(my() + off, cstr() + off + n, k - n);','e':'T::mov(my() + off, cstr() + (off + n), k - n);','f':'char* d_ = (char*)(my() + off); fn_00b9148c(d_, d_ + n, k - n);','g':'T::mov(my() + off, (const E*)(my() + off) + n, k - n);'}
+TT={'d':cur,'1':'{ u32 k = n2 - n1; return k == 0 ? 0 : n1 < n2 ? -1 : 1; }','2':'{ u32 k = n2 - n1; if (k == 0) return 0; return n1 < n2 ? -1 : 1; }','3':'{ u32 k = n2 - n1; return k == 0 ? 0 : cz(n2, n1); }','4':'{ int k = n2 - n1; return k == 0 ? 0 : n1 < n2 ? -1 : 1; }','5':'{ u32 k = n2 - n1; return k == 0 ? 0 : !(n2 <= n1) ? -1 : 1; }','6':'{ u32 k = n2 - n1; return k == 0 ? 0 : n2 <= n1 ? 1 : -1; }','7':'{ u32 k = n2 - n1; return k == 0 ? 0 : n1 >= n2 ? 1 : -1; }','8':'{ return (int)n2 == (int)n1 ? 0 : n1 < n2 ? -1 : 1; }'}
+J=[(b.replace(cur,t).replace(E0,e).replace('static inline int cr(','static inline int cz(u32 a, u32 b) { return a > b ? -1 : 1; }\nstatic inline int cr('),tn+en) for (tn,t),(en,e) in itertools.product(TT.items(),EE.items())]
+r=run(a,sy,J,['-O2']); print([(z[0],z[1][:300] if z[0]>9000 else J[z[2]][1]) for z in r][:14]); open(S+'/z5.cpp','w').write(J[r[0][2]][0])

@@ -1,0 +1,53 @@
+import os,sys; sys.path.insert(0,os.environ['S'])
+from go import *
+random.seed(int(os.environ.get('SEED','1')))
+s=open(S+'/ty/00c36454_012.cpp').read()
+import time
+M='GV_AI static T* z(It a, It b, T* d) { for (; a.p != b.p; ++d) { construct(d, *a.p); a.p = gp(a) + 1; } return d; }'; assert M in s
+UN='union { u32 u; T* p; };'
+O=dict(par=['It a, It b','It a, const It& b','const It& a_, It b','It a, T* b_','const It& a_, const It& b','It a_, It b','T* a_, T* b_'],
+ cond=['a.p != b.p','b.p != a.p','!(a.p == b.p)','nv(a, b)','nr(a, b)','!ev(a, b)','!er(a, b)','a.u != b.u'],
+ step=['++a.p','a.p++','a = It(a.p + 1)','a.p = gp(a) + 1','ir(a)','ia(a, 1)','a = ip(a, 1)','io(a)','a.p = nx(a.p)','a.p = nx2(a)','a.u += sizeof(T)','{ It t = a; ++t.p; a = t; }'],
+ de=['*a.p','dv(a)','dr(a)','*gp(a)','*gr(a)','a.p[0]'],
+ ds=['++d','d++','d += 1','d = d + 1'],
+ sh=[0,1,2,3,4],
+ un=[UN,'T* p;','union { T* p; u32 u; };','union { u32 u; T* p; T* q; };'],
+ con=['construct','construct1','CP'],
+ y=['struct Y { E* a; E* b; E* c; };','struct Y { u32 a, b, c; };','struct Y { u32 a; u32 b; int c; };'])
+def mk(o):
+    par=o['par']; pre=''
+    if 'a_' in par: pre+='It a = It(a_); ' if 'T*' in par else 'It a = a_; '
+    if 'b_' in par: pre+='It b = It(b_); '
+    c='%s(d, %s);'%(o['con'],o['de']) if o['con']!='CP' else 'new (d) T(%s);'%o['de']
+    st=o['step']; br=st[0]=='{'
+    st1=st if br else st+';'
+    sh=o['sh']
+    if br and sh in(0,1): sh=2
+    b={0:'for (; %s; %s, %s) %s'%(o['cond'],st,o['ds'],c),1:'for (; %s; %s, %s) { %s }'%(o['cond'],o['ds'],st,c),
+       2:'for (; %s; %s) { %s %s }'%(o['cond'],o['ds'],c,st1),3:'while (%s) { %s %s; %s }'%(o['cond'],c,o['ds'],st1),4:'while (%s) { %s %s %s; }'%(o['cond'],c,st1,o['ds'])}[sh]
+    x=s.replace(M,'GV_AI static T* z(%s, T* d) { %s%s return d; }'%(par,pre,b)).replace(UN,o['un']).replace('struct Y { E* a; E* b; E* c; };',o['y'])
+    if 'u;' not in o['un']: x=x.replace('a.u != b.u','a.p != b.p').replace('a.u += sizeof(T)','a.p += 1')
+    return x
+T=bat.target('00c36454'); t0=time.time(); seen={}; k=[0]
+def ev(o):
+    key=tuple(o.values())
+    if key in seen: return seen[key]
+    k[0]+=1
+    try: q=swd.compf('fn_00c36454',300+k[0]%200,mk(o),['-O2']); v=bat.sc(T,q[1]) if q!='x' else 999
+    except Exception: v=999
+    seen[key]=v; return v
+best=(999,None)
+while time.time()-t0<float(os.environ.get('TL','105')) and best[0]>0:
+    c=dict((n,random.choice(v)) for n,v in O.items()); 
+    p=pool.map(ev,[c]+[dict((n,random.choice(v)) for n,v in O.items()) for _ in range(2)]); cs=p[0]; bad=0
+    while bad<8 and time.time()-t0<float(os.environ.get('TL','105')):
+        L=[]
+        for _ in range(3):
+            d=dict(c)
+            for n in random.sample(list(O),random.choice((1,1,2,3))): d[n]=random.choice(O[n])
+            L.append(d)
+        r=pool.map(ev,L); m=min(range(3),key=lambda i:r[i])
+        if r[m]<=cs: bad=0 if r[m]<cs else bad+1; cs=r[m]; c=L[m]
+        else: bad+=1
+        if cs<best[0]: best=(cs,c); print(cs,c,flush=True); open(S+'/n98_best_%s.cpp'%os.environ.get('SEED','1'),'w').write(mk(c))
+print(len(seen),best[0])

@@ -13,6 +13,7 @@ def tls(L):
             for j in range(i-1,-1,-1):
                 if re.match(r'lwz r%s,-?\w+\(r2\)'%m[2],L[j][1]): L[j][1]='addis r%s,r13,0'%m[2]; break
         elif re.match(r'addi r\d+,r\d+,-2[78]\d\d\d$',t0): L[i][1]=t0[:t0.rindex(',')]+',TLS'
+        elif re.match(r'addi r\d+,(r\d+),0$',t0) and any(re.match(r'addis %s,r13,0'%re.match(r'addi r\d+,(r\d+),0$',t0)[1],x[1]) for x in L[:i]): L[i][1]=t0[:t0.rindex(',')]+',TLS'
     return [tuple(x) for x in L]
 def norm(L,start=None):
     L=tls(L)

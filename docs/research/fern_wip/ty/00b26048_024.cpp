@@ -1,7 +1,6 @@
 // flags: -O2
 #include "wkc2.h"
-struct T20 { u16 a, b, c, d, e; }; struct Tn { u32 m_0; u32 m_4; }; extern "C" { u32 fn_00b2efc0(void*); u32 fn_00b2efcc(void*); }
-struct Nm { int z; u32 m_4; T20* at(u32 i) { u32 b = fn_00b2efc0(this); Tn* t = (Tn*)(b + m_4); return i < t->m_0 ? (T20*)(b + t->m_4 + i * 20) : 0; } T20* at2(u32 i) { u32 b = fn_00b2efc0(this); Tn* t = (Tn*)(b + m_4); if (t->m_0 <= i) return 0; return &((T20*)(b + t->m_4))[i]; } bool pos(u32 i) { u32 b = fn_00b2efc0(this); Tn* t = (Tn*)(b + m_4); if (t->m_0 <= i) return false; return ((T20*)(b + t->m_4))[i].a > 0; } void set(u32 i, u32 v) { u32 b = fn_00b2efcc(this); Tn* t = (Tn*)(b + m_4); if (t->m_0 > i) ((T20*)(b + t->m_4))[i].a = v; } };
-struct Ob { char z[8]; Nm m_8; };
-bool f(Ob* p, u32 i) { T20* t = p->m_8.at(i); return t && t->a > 0; }
-// as ._Z1fP2Obj 00b26048
+struct T20_00b26048 { int a; int b; int c; int d; int e; }; struct Tn_00b26048 { u32 m_0; char* m_4; }; extern "C" { u32 fn_00b2efc0(void*); u32 fn_00b2efcc(void*); }
+struct Nm_00b26048 { int z; u32 m_4; T20_00b26048* at(u32 i) { u32 b = fn_00b2efc0(this); Tn_00b26048* t = (Tn_00b26048*)(b + m_4); return i < t->m_0 ? (T20_00b26048*)(b + t->m_4 + i * 20) : 0; } T20_00b26048* at2(u32 i) { u32 b = fn_00b2efc0(this); Tn_00b26048* t = (Tn_00b26048*)(b + m_4); if (t->m_0 <= i) return 0; return &((T20_00b26048*)(b + t->m_4))[i]; } int p2(u32 i) { int r = 0; u32 b = fn_00b2efc0(this); Tn_00b26048* t = (Tn_00b26048*)(b + m_4); if (t->m_0 > i) r = ((T20_00b26048*)(b + t->m_4))[i].a > 0; return r; } bool p3(u32 i) { u32 b = fn_00b2efc0(this); Tn_00b26048* t = (Tn_00b26048*)(b + m_4); if (t->m_0 > i) return ((T20_00b26048*)(b + t->m_4))[i].a > 0; return false; } bool pos(u32 i) { u32 b = fn_00b2efc0(this); Tn_00b26048* t = (Tn_00b26048*)(b + m_4); if (t->m_0 <= i) return false; return ((T20_00b26048*)(b + t->m_4))[i].a > 0; } void set(u32 i, u32 v) { u32 b = fn_00b2efcc(this); Tn_00b26048* t = (Tn_00b26048*)(b + m_4); if (t->m_0 > i) { T20_00b26048* q = (T20_00b26048*)(b + t->m_4); q += i; q->a = v; } } };
+struct Ob_00b26048 { char z[8]; Nm_00b26048 m_8; };
+bool f_00b26048(Ob_00b26048* p, u32 i) { return p->m_8.pos(i); }

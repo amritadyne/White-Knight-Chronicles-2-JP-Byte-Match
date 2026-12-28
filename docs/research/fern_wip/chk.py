@@ -1,11 +1,11 @@
-from dt75 import *
-import glob
-def ck(f):
-    fl=HK if 'hkok' in f else []
-    p=f'build/try/ck_{f[-12:]}'; open(p,'w').write(open(f).read())
-    r=subprocess.run(['python3','tools/try.py',p]+fl,capture_output=True,text=True); o=r.stdout+r.stderr
-    if 'MATCH' not in o: print('no',f[-12:],o[:200])
-from concurrent.futures import ThreadPoolExecutor
-if __name__=='__main__':
-    fs=glob.glob(os.environ['S']+'/hkok/*.cpp')+[f for f in glob.glob(OK+'*.cpp') if 'wkc2_lock' in open(f).read()]
-    print(len(fs)); list(ThreadPoolExecutor(4).map(ck,fs))
+import sys,os; sys.path.insert(0,'tools'); S=os.environ['S']
+import swd,bat,re
+k=900
+for f in sys.argv[1:]:
+  s=open(f).read(); b=os.path.basename(f)
+  fl=['-O3','-fno-strict-aliasing','-fno-exceptions'] if b[:3]=='hk3' else ['-O3'] if b[:2]=='o3' else ['-O2']
+  for sy,a in re.findall(r'^// as \.(\S+) ([0-9a-f]{8})',s,re.M):
+    k+=1
+    try: r=swd.compf(sy,k,s,fl)
+    except TypeError: print(b,sy,'missing'); continue
+    print(b,sy, str(swd.ERR)[-300:] if r=='x' else bat.sc(bat.target(a),r[1]))

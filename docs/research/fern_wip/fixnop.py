@@ -28,7 +28,7 @@ for p in sys.argv[1:]:
     for a in re.findall(r'^// as \S+ (\w{8})',s,re.M): C.update(calls(int(a,16)))
     for x in sorted(set(re.findall(r'\bfn_([0-9a-f]{8})\b',s))):
         if x not in C or C[x]: continue
-        rx=re.compile(r'(extern "C" )?((?:const |unsigned |long |struct )*\w+(?:\s*[*&]+)?)\s*\bfn_'+x+r'\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*(?:__asm__\("[^"]*"\))?\s*;')
+        rx=re.compile(r'(extern "C" )?((?:const |unsigned |long |struct )*\w+(?:\s*[*&]+)?)\s*\bfn_'+x+r'\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*(?:__asm__\("[^"]*"\))?\s*(?:throw\(\)\s*)?;')
         m=rx.search(s)
         if not m: print('no decl',p[-12:],x); continue
         d='static %s __attribute__((noinline)) stub_%s(%s) %s'%(m[2].strip(),x,m[3],body(m[2],x,m[3]))
