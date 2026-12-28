@@ -6991,7 +6991,11 @@ Add a finished session's notes at the top of "Sessions".
   a `clrldi r4` that `extern` arrays give (00086e74). A tag table for the text
   formatter (00847400, 00847ed4) is filled field by field; an aggregate
   initializer clears it with `stvx` first. `rldicl rX,rX,42,63` on a 32-bit
-  load is `bool f : 1` inside `u32` neighbours (00214aa0).
+  load is `bool f : 1` inside `u32` neighbours (00214aa0). Constructor
+  with a smart pointer pair and unwinding (00950338/009504ac): members with
+  their own inline constructors, bit fields set in the initializer list (not in
+  the body) so that they come between the member constructors, destructors
+  only on the members that have cleanup code.
 - Cloud session, 2026-12-13 (evening): the batch measured in
   `tools/research/lift_next.py` is merged into tools/lift.py (member-object
   virtual calls, per-load vtable guess `vtable_loads()` on a retry,
