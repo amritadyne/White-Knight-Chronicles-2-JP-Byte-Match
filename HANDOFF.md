@@ -78,7 +78,7 @@ Grep the history for an address before you start on it.
   (all in `tools/research/`). Rules: grep the history for "Heron". Handles:
   `include/wkc2_ref.h`; a callee in the same file: a noinline stub. About 330 use the
   allocator's handle, `K(tag)`: `src/game/pool_*.cpp`. 12 static initializers left (`tools/staticinit.py`).
-- **Near misses below 0xa1ff20** (250 within 5%): `en.py`, `sig.py` and `flall.py` in `tools/research/menu/`, then by hand (history: "Finish the near misses"). **Menu setup functions**: `tools/research/menu/README.md`.
+- **Near misses below 0xa1ff20** (250 within 5%): `pc.py`, `en.py`, `sig.py` and `flall.py` in `tools/research/menu/`, then by hand (history: "Finish the near misses"). **Menu setup functions**: `tools/research/menu/README.md`.
 - `member_arrays_at`: 326 have the shape, 13 matched. Close: fn_0068b4c4, fn_003fa8b8.
 - **Inlined vector maths** (1,400 functions, Sony vectormath and Havok): solve
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in
