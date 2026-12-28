@@ -1,0 +1,5 @@
+#include "wkc2.h"
+#include "wkc2_vmath.h"
+#include "wkc2_ppu.h"
+static inline vf4 dt(vf4 a, vf4 b) { vf4 r = vec_madd(a, b, VF4(0.0f)); r = vec_madd(vec_sld(a, a, 4), vec_sld(b, b, 4), r); return vec_madd(vec_sld(a, a, 8), vec_sld(b, b, 8), r); } static inline float x0(vf4 v) { return vec_extract(vec_splat(v, 0), 0); } static inline vf4 nrm(vf4 a) { return vec_madd(a, rsqrtf4(vec_splat(dt(a, a), 0)), VF4(0.0f)); } static inline vf4 len(vf4 a) { return sqrtf4(dt(a, a)); } static inline vf4 xyz0(vf4 v) { v = vec_sld(v, v, 4); v = vec_sld(v, VF4(0.0f), 4); return vec_sld(v, v, 8); } union U4 { vf4 v; float f[4]; struct { float x, y, z, w; }; }; struct RV { vf4 v; }; 
+extern "C" struct S { char p[320]; vf4 a, b; float f; u32 z[3]; vf4 c, d; float g; }; extern "C" { float fn_00bc38d0(float, float); void fn_0053c2a0(S* s, const vf4* p, int k) { vf4 a = s->a; s->f = fn_00bc38d0(x0(len(vec_sub(*p, a))), 1e-06f); vf4 b = nrm(vec_sub(*p, a)); s->b = b; if (k) { s->g = s->f; s->c = a; s->d = b; } } }

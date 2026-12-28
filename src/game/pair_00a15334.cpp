@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct SA { u8 l, f; u16 port; u32 ip; u32 z[2]; }; extern "C" { int fn_010583e8(int, void*, u32, int, SA*, u32*); u32 fn_00a16758(); u32 fn_00a15334(int h, void* b, u32 n, int* r, u32* ip, u32* pt) { if (!b || !r || !ip || !pt) return 2; if (!n) { *r = n; return 0; } SA a; u32 l = 16; int k = fn_010583e8(h, b, n, 0, (SA*)((u32)&a & ~3), (u32*)((u32)&l & ~15)); if (k < 0) { *r = 0; *ip = 0; *pt = 0; return fn_00a16758(); } *r = k; *ip = a.ip; *pt = a.port; return 0; } }

@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct M { u8 b[32]; }; extern "C" static M __attribute__((noinline)) stub_00593b48(M* s) { M r; __asm__ volatile ("" : : "r"(s), "r"(&r) : "memory"); return r; } extern "C" { void fn_0059629c(M* s) { *s = stub_00593b48(s); } }

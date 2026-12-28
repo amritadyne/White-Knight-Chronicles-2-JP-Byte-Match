@@ -1,0 +1,5 @@
+#include "wkc2.h"
+#include "wkc2_vmath.h"
+#include "wkc2_ppu.h"
+static inline vf4 dt(vf4 a, vf4 b) { vf4 r = vec_madd(a, b, VF4(0.0f)); r = vec_madd(vec_sld(a, a, 4), vec_sld(b, b, 4), r); return vec_madd(vec_sld(a, a, 8), vec_sld(b, b, 8), r); } static inline float x0(vf4 v) { return vec_extract(vec_splat(v, 0), 0); } static inline vf4 nrm(vf4 a) { return vec_madd(a, rsqrtf4(vec_splat(dt(a, a), 0)), VF4(0.0f)); } static inline vf4 len(vf4 a) { return sqrtf4(dt(a, a)); } static inline vf4 xyz0(vf4 v) { v = vec_sld(v, v, 4); v = vec_sld(v, VF4(0.0f), 4); return vec_sld(v, v, 8); } union U4 { vf4 v; float f[4]; struct { float x, y, z, w; }; }; struct RV { vf4 v; }; 
+extern "C" struct S { char p[1376]; vf4 a, b; }; extern "C" int fn_0017e438(S* s, vf4* o, vf4* q, vf4 p) { vf4 a = s->a; vf4 d = xyz0(vec_sub(p, a)); if (x0(dt(d, d)) <= 1e-05f) { *o = a; *q = s->b; return 1; } return 0; }

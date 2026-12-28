@@ -1,0 +1,5 @@
+#include "wkc2.h"
+#include "wkc2_vmath.h"
+#include "wkc2_ppu.h"
+static inline vf4 dt(vf4 a, vf4 b) { vf4 r = vec_madd(a, b, VF4(0.0f)); r = vec_madd(vec_sld(a, a, 4), vec_sld(b, b, 4), r); return vec_madd(vec_sld(a, a, 8), vec_sld(b, b, 8), r); } static inline float x0(vf4 v) { return vec_extract(vec_splat(v, 0), 0); } static inline vf4 nrm(vf4 a) { return vec_madd(a, rsqrtf4(vec_splat(dt(a, a), 0)), VF4(0.0f)); } static inline vf4 len(vf4 a) { return sqrtf4(dt(a, a)); } static inline vf4 xyz0(vf4 v) { v = vec_sld(v, v, 4); v = vec_sld(v, VF4(0.0f), 4); return vec_sld(v, v, 8); } union U4 { vf4 v; float f[4]; struct { float x, y, z, w; }; }; struct RV { vf4 v; }; 
+extern "C" { int fn_00289be0(vf4 o, vf4 a, vf4 b) { b = xyz0(vec_sub(b, o)); a = xyz0(a); vf4 x = nrm(a); vf4 y = nrm(b); int r; vf4 c = vec_splat(cross3(x, y), 1); vf4 d = vec_splat(dt(x, y), 0); r = vec_extract(d, 0) > 0 ? 1 : 2; if (vec_extract(c, 0) > 0) r |= 4; else r |= 8; return r; } }

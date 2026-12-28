@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct GG { char p[3180]; int st; }; extern "C" static u32 __attribute__((noinline)) stub_00a13f14(int* p0) { u32 r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } extern "C" { extern GG g_0152f7d8; u32 fn_00a15ac0(int, void*, void*, u32*); u32 fn_00a14644(int h, void* a, void* b, u32* o) { if (g_0152f7d8.st != 1) return 5; if (h == -1 || !a || !o) return 2; u32 n = 0; if (h < 0) { u32 r = stub_00a13f14(&h); if (r) return r; } u32 r = fn_00a15ac0(h, a, b, &n); if (r == 0 || r == 53006) { *o = n; return 0; } return r; } }

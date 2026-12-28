@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" { void fn_00bc9eb0(void*); void fn_00bc9ef0(void*); } struct X { char p[12]; X() { fn_00bc9eb0(this); } ~X() { fn_00bc9ef0(this); } }; struct E { char p[302]; u16 k; char q[424]; }; extern "C" { extern E* g_014dcb38; void* fn_00bc9ea0(); void fn_00bc9ed0(void*, X*, u16); bool fn_00bc9ee0(X*); bool fn_00bcc460(X*); int fn_00958294() { void* c = fn_00bc9ea0(); E* e = g_014dcb38; for (int i = 0; i < 40; i++) { X x; fn_00bc9ed0(c, &x, e[i].k); if (!fn_00bc9ee0(&x)) continue; if (fn_00bcc460(&x)) return 1; } return 0; } }

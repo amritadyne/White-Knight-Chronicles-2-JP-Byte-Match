@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct O { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual u32 v5(); }; extern "C" { int fn_005cd2cc(void*, O* o, u32 k) { int r = -1; if (o) { if (k) { switch (o->v5()) { case 2: r = 0; break; case 8: r = 5; break; case 10: case 11: r = 7; break; } } else { switch (o->v5()) { case 0: case 1: break; case 2: r = 0; break; case 3: r = 1; break; case 4: r = 2; break; case 5: r = 3; break; case 8: r = 5; break; case 9: r = 6; break; case 10: case 11: r = 7; break; } } } return r; } }
