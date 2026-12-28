@@ -359,6 +359,39 @@ Add a finished session's notes at the top of "Sessions".
     - `mr r29,r3; mr r31,r4` around a call with no argument set up = the callee takes no arguments (00996604);
     - a script value clamped to 0..60000: `cv(float f) { if (f > 600.0f) return 60000; if (f < 0.0f) return 0; return (u16)(f * 100.0f); }` (0042dd1c);
     - vectors taken apart with `stvewx`/`lfsx`: `vec_extract` from `wkc2_ppu.h` (00064188).
+  - Pure callees, vectors and arguments read before a store (28 Dec, eighth part):
+    - **a function of the same file can be known to be pure or const.** GCC works
+      that out when it has the body, and then moves loads and constants across
+      the call. Sign: right instructions, but a `mr`, `li` or `lwz` on the other
+      side of a `bl` without `nop`. Declare the `stub_` callee
+      `__attribute__((noinline, pure))` or `const`;
+      `tools/research/menu/pc.py MAX [ADDR...]` tries it callee by callee
+      (15 exact and 98 closer out of 913 drafts in one pass);
+    - `mr r0,r3; lwz r3,N(rX); mr r4,r0; stw r0,M(rY)` after a call: the other
+      argument was read before the result was stored:
+      `h = f(..); u64 z = e->a; x->v = h; g((u32)z, h);` (005acbb0, 005acc98,
+      005ace88, 005ac538, 005aa7f0);
+    - `std::vector::push_back` of 4-byte items (the insert helper gets the
+      iterator by value: `mr r4,r10` without `clrldi`): the class in
+      `src/game/sg_00c393c0.cpp`; solved 005ad27c, 005ad41c, 005ad59c, 005ade0c;
+    - a table accessor: `T* at(u32 k) { T* p = 0; if (n > k && t) p = &t[k]; return p; }`;
+    - a ring buffer of 64 (two indexes, -1 when empty): `size()`, `ix(i)` returning
+      -1 when empty, `at(i)`: 00577e48, 00577f34;
+    - a linked list walked by an inline `next()` that skips entries without a
+      flag: the search is repeated in the loop's tail (00084470);
+    - a value compared with 0 is predicted "non-null" only when it is a pointer:
+      if the blocks are the other way round, change pointer to `u32` or back
+      (005a5ff0, 003cccc0);
+    - formatter calls: `P l[N + 1]; ... l[N] = g_014a54cc;` with `g_014a54cc` an
+      `extern P` that is not const;
+    - `extern const` on a global object makes loads from it independent of
+      stores (`cq.py`);
+    - `union { vector float v; struct { float r, g, b, a; }; }` keeps the float
+      stores in memory and aligns the frame to 16 (008f7d1c);
+    - `fmr`-free float index: `o->f[736 + k * 4 + j]` (0033ddcc);
+    - `(f & 0xc) = 0` in one `rlwinm rN,rN,28,2,31` is one field `u32 g:2`,
+      tested with `g & 1` (00833470); a 16-bit flag word tested with `lhz` and
+      `rldicl` is `(w >> n) & 1` returned as bool, not a bit-field (00214960).
   - Enums, bools and stores written twice (28 Dec, seventh part):
     - **an integer member is often an enum.** An enum has its own alias set in
       GCC, so its loads and stores move past those of ints, bools and pointers.

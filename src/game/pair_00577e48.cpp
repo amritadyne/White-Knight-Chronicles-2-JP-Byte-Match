@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct E { u32 t; u16 z; u8 k; u8 y[9]; }; struct Rg { E e[64]; int a, b; u32 size() const { if (a < 0 && b < 0) return 0; int d = b - a; if (d < 0) d += 64; return d + 1; } int ix(u32 i) const { return size() == 0 ? -1 : (i + a) & 63; } E& at(u32 i) { return e[ix(i)]; } }; struct T { char p[364]; Rg q; }; struct S { T* t; }; extern "C" { int fn_00577e48(S* s, E* x) { Rg& q = s->t->q; for (u32 i = 0; i < q.size(); i++) { E& e = q.at(i); if (e.k == x->k && e.t > x->t) return 0; } return 1; } }
