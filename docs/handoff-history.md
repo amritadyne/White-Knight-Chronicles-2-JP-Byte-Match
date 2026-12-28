@@ -414,6 +414,28 @@ Add a finished session's notes at the top of "Sessions".
     is stored as `std r0,848(r1)` (0090bad0, 00918fa4). `cmpwi rldicl 1,63`
     of `x - 1` is `x == 0`. A second copy of a parameter used for some calls
     only: parameter of a derived type and `D* e = d;` (0073eb10).
+  - Menu-screen functions of 1-3 KB (28 Dec, twelfth part, night): written
+    whole with shared preambles they come out at .04-.16 at the first draft
+    and exact after 2-4 tries (00741464, 007c488c, 00799a28, 00909170,
+    00790e90); the best bytes per hour now. What closed them: `clrldi 63` on
+    a constant return is an `enum { NO, YES }` (005da294); a missing
+    `extsw r6` means a u32 parameter or array; `cror eq,lt,eq; beq` is
+    `if (t <= 0.0f)`; two s16 fields loaded before two stores are an inline
+    setter `st(s->px, s->py)` (007bb0e0). A default loaded first is
+    `u32 k = g.m108; if (kd != 2) k = g.m112;`. `ld; oris; std` on a u64
+    flag can be a 1-bit field assignment, not `|=` (00909170: only the bit
+    field orders the reload right). Deleting through an ordinary virtual call
+    `p->del()` instead of `delete p` gives the out-of-line shared-pointer
+    release (00067394/00067768). `bl fn_01056694(this)` at the end of a
+    destructor is an extern base destructor (`virtual ~B() __asm__("fn_..")`).
+    A 780-byte dialog struct by value to fn_006be530: `struct H { int a; s16
+    b,c,d,e; char n[512]; char o[2][128]; H(); }`; the `li r0,0` stored next
+    to it is one more int argument. Structs copied by value: 64/64/49-byte
+    arrays at 16-byte offsets become 11 lvx/stvx plus a byte, a 16-byte class
+    with its own copy constructor an ld/std pair. Open: 0075172c, 007859fc,
+    007a45a4 (two copies of the parameter d), 007c9b40 (.026, only the place
+    of `return 3` blocks). `tools/research/menu/hd.py`: destructor preamble,
+    `fu.py`: variants of whole functions.
   - Loops over struct arrays, list insertion, bit-field clears (28 Dec, tenth
     part, evening): `T* e = s->arr + i` (pointer from `arr + i`, or the pointer
     handed to an inline helper) keeps the `i*size` multiplication inside the
