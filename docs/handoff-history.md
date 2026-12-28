@@ -16,6 +16,25 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, C++ library streams and Havok's small maths (2026-12-28, 10:00 landing): since 40,940**
+  - **Streams, files, facets** (`include/wkc2_xstring.h`, options are guarded): `_Endwrite` 010264c0 01029e3c needs `memset` declared `throw()`;
+    `eq_int_type`/`not_eof` take their arguments by reference (overflow 01025f88 01029930); the wide filebuf calls the string's `_Tidy`
+    (010579a4) where the narrow one inlines it (`XS_FILLT`); facet constructors build `_Locinfo i("C")` inside, `_Locinfo` is 36 words.
+    seekoff 01026e74 0102a7f0: the block that decrements the offset sits before its test (`goto`). seekpos 01026c7c 0102a5f8: `fpos_t` with
+    `operator int() { return off + fp.a; }`, Dinkumware's `_FPOSOFF`.
+  - **Static-init functions** match from real static objects: `_GLOBAL__D_` (r3=0, lower address) then `_GLOBAL__I_`; ios init, 0xbad-0xbba.
+  - An empty loop in the destructor of the temporary string, C1/C2 clones that differ by the inline budget, and dead stores of the base's
+    fields explain most of the string and stream constructors in 0xbae000-0xbbb000. Open: 00baf4d4 00bafa54 00bb41b4 00bb46bc (8, order of clean-up blocks).
+  - **`bl` without a `nop` after it = the callee is in the same original file**: define it, or a `static noinline` function named `stub_ADDR`.
+  - **hkMatrix6 and the 6-vector** 010212d0 010213c0 01021a20 01021b84 01021d70 01021ed8: `M6 t(in)` as a copy constructor; a braced block around
+    the scale step swaps stack slots.
+  - **k-d tree box query** 01022dc8 (recursive) and 01023df0 (its first level inlined): the leaf loop walks a `const u16*` to the key and reads the
+    vector at `z - 3`. The mask table is one `extern const struct`, which lets GCC hoist the load. A **union type** keeps a value where it was
+    computed (tree-ssa-sink skips it) and a local struct in memory. **Stack slots**: equal-sized locals are placed smallest first, then
+    compiler temporaries (newest first), then named variables from the outer block inwards; so `const Nu& n = get(p);` and passing `V4(expr)`
+    straight to the call move them.
+    Open: 01023548 (94, `v5*.py` in the branch's `fern_wip`: the pointer of the leaf loop is set up after the `if (out)` test), then
+    010230d8 01023918 01022538, and 01021080 (41).
 - **Fern, neighbours of matched functions (2026-12-28, morning): since 40,810**
   - **Best source of quick matches**: for every open function, the *nearest matched function* by instruction text with registers and branch
     targets hidden (`docs/research/fern_wip/nnd.py` on the branch `claude/gallant-ramanujan-mn3yum`, list sorted by differing lines). Copy its

@@ -28,6 +28,9 @@ extern "C" __SIZE_TYPE__ fn_00b93984(const char*) throw();
 #define GS_LEN strlen
 #endif
 typedef __SIZE_TYPE__ sz;
+#ifdef GS_LIB
+extern "C" void* gs_mov(void*, const void*, sz) throw() GS_FN("fn_00bc2ef0", "fn_00b9148c");  /* memmove as a plain function, not the compiler's builtin */
+#endif
 extern "C" { sz strlen(const char*) GS_FN("fn_00bc2f00", "fn_00b93984"); void* memcpy(void*, const void*, sz) GS_FN("fn_00bc2ee0", "fn_00b90ec8"); void* memmove(void*, const void*, sz) GS_FN("fn_00bc2ef0", "fn_00b9148c"); void* GS_ALLOC(sz, sz); }
 void operator delete(void* p) throw() GS_FN("fn_01056574", "fn_00bada68");
 struct Xb { void xlen() GS_FN("fn_01056614", "fn_00bb34e4"); void xran() GS_FN("fn_01056604", "fn_00bb392c"); };
@@ -131,6 +134,9 @@ template <class E> struct Bs : Bv<E> {
   }
   GS_AI Bs& assign(const E* q) { return assign(q, T::len(q)); }
   GS_AI Bs& asni(const E* q) { u32 n = T::len(q); if (inside(q)) return assign(*this, q - my(), n); if (growi(n)) { T::cpy(my(), q, n); eos(n); } return *this; }
+#ifdef GS_LIB
+  Bs& asngg(const E* q) { u32 n = T::len(q); if (inside(q)) return assigng(*this, q - my(), n); if (grow(n)) { T::cpy(my(), q, n); eos(n); } return *this; }
+#endif
   GS_AI Bs& asng(const E* q) { u32 n = T::len(q); if (inside(q)) return assign(*this, q - my(), n); if (grow(n)) { T::cpy(my(), q, n); eos(n); } return *this; }
   Bs& replace(u32 o, u32 n0, const Bs& s, u32 ro, u32 n) {
     if (m_n < o || s.m_n < ro) ((Xb*)this)->xran();
@@ -189,8 +195,31 @@ template <class E> struct Bs : Bv<E> {
   Bs(const Bs& s, Inl) { tidy(); assigni(s, 0, (u32)-1); }
   struct Cpy {}; struct Asn {};
   GS_AS Bs(const Bs& s, Asn) { tidy(); assign(s, 0, (u32)-1); }
+#ifdef GS_LIB
+  struct Tdy {}; Bs(const Bs& s, Tdy) { T::tidy(this, false, 0); assign(s, 0, (u32)-1); }  /* tidy called, as where GCC had reached its size limit */
+  struct Tdi {}; Bs(const Bs& s, Tdi) { T::tidy(this, false, 0); assigng(s, 0, (u32)-1); }  /* and assign inlined, grow called */
+  Bs& erasg(u32 off = 0, u32 n = (u32)-1) {
+    if (m_n < off) ((Xb*)this)->xran();
+    u32 k = m_n - off;
+    if (k < n) n = k;
+    if (0 < n) { E* a = my() + off; const E* b = my() + off; const E* c = b; c += n; gs_mov(a, c, m_n - off - n); eos(m_n - n); }
+    return *this;
+  }
+  Bs& assigng(const Bs& s, u32 o, u32 n) {
+    if (s.size() < o) ((Xb*)this)->xran();
+    u32 k = s.size() - o;
+    if (n < k) k = n;
+    if (this == &s) erasg((u32)(o + k)), erasg(0, o);
+    else if (grow(k)) { T::cpy(my(), s.my() + o, k); eos(k); }
+    return *this;
+  }
+#endif
   Bs(const Bs& s, Cpy) { tidy(); u32 k = s.size(); if (this != &s && grow(k)) { T::cpy(my(), s.my(), k); eos(k); } }
   GS_AI Bs(const E* q) { tidy(); assign(q); }
+#ifdef GS_LIB
+  struct Gri {};   /* the one use whose growth GCC still inlined before it hit its size limit */
+  GS_AI Bs(const E* q, Gri) { tidy(); asni(q); }
+#endif
   Bs(const Bs& s) { tidy(); assign(s, 0, (u32)-1); }
   Bs() { tidy(); }
 #ifdef GS_TIDY_DTOR
