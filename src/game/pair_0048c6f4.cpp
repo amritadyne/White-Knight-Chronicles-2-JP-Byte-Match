@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct C2 { u32 a, b; }; struct A { u32 a; u32 c __attribute__((aligned(8))); float d; u32 e, f, g, h; float i; u32 j; }; extern "C" static void __attribute__((noinline)) stub_0048bc24(A a) { __asm__ volatile ("" : : "m"(a)); }
+extern "C" { u32 fn_00041b4c(C2*); float fn_00041b94(C2*); int fn_0048c6f4(C2* s, int n) { u32 x = fn_00041b4c(s++); int y = fn_00041b4c(s++); u32 z = fn_00041b4c(s++); float f = 0; if (n > 3) f = fn_00041b94(s++); u32 w = 0; if (n > 4) w = fn_00041b4c(s); int t[2]; t[0] = 7; t[1] = 256; A l; l.a = x; l.c = t[y]; l.d = 0; l.i = f; l.e = z; l.h = 0; l.g = 0; l.j = w; l.f = 0; A m; m = l; stub_0048bc24(m); return 1; } }

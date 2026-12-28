@@ -1,0 +1,6 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; }; struct D1 : D { }; struct X { u32 z; void* v; }; struct M { char p[14716]; int k14716; char p1[266]; char n14986[64]; }; struct S { char f0[30566]; s16 h30566; char f1[1304]; M* m; char f2[7784]; int st; u32 z; u32 base; char f3[593]; bool b; }; extern "C" { void fn_006ad640(M*, D*, u32, int); void fn_006bbf74(M*); u8 fn_0004ff0c(D*, u32, u32); void fn_006aed80(M*, D*, u32, u32, int); u8 fn_006aeafc(M*, D*, u32, u32); void fn_0004dfc8(D*, u32, u32, int, int); int fn_006ac7dc(M*, int, char*); }
+extern "C" int fn_006f88f8(S* s, void*, D1* d) { u32 w = d->w; if (s->st == 1) { fn_006ad640(s->m, d, w, 388); fn_006ad640(s->m, d, w, 440); fn_006ad640(s->m, d, w, 531); fn_006bbf74(s->m); s->st = 3; return 2; }
+if (s->st == 3) { if (!fn_0004ff0c(d, w, 388)) { s->st = 4; for (int i = 0; i < 6; i++) fn_006aed80(s->m, d, w, s->base + i, 0); } return 2; }
+if (s->st == 4) { if (!fn_006aeafc(s->m, d, w, s->base)) s->st = 5; return 2; }
+if (s->st == 5) { s->st = 1; fn_0004dfc8(d, w, 2, 1, 0); fn_0004dfc8(d, w, 42, 1, 0); if (!s->b) { s->b = 1; M* m = s->m; s->h30566 = fn_006ac7dc(m, 31081, m->n14986); } return s->m->k14716 != 12 ? 1 : 3; } return 2; }

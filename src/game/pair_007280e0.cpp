@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; }; struct D1 : D { }; struct M; struct X { u32 z; void* v; }; struct S { char p[36]; M* m; char q[84]; u32 id; char q1[16]; bool b144; char q2[1202]; bool b1347; }; struct G { char p[120]; void* snd; };
+extern "C" { extern G* g_014a54b8; extern u32 g_0141f0a0; void fn_006b0ec8(M*, int, void*, int); void fn_0004dfc8(D*, u32, u32, int, int); void fn_006bc234(M*); void fn_000210fc(void*, u32); }
+extern "C" int fn_007280e0(S* s, void*, D1* d, X* y) { u32 w = d->w; void* n = g_014a54b8->snd; if (s->b144) { s->b144 = 0; fn_000210fc(n, g_0141f0a0); fn_0004dfc8(d, w, s->id, 1, 0); fn_006b0ec8(s->m, 26, y->v, 3); return 4; } if (s->b1347) { s->b1347 = 0; fn_006b0ec8(s->m, 26, y->v, 3); return 4; } fn_0004dfc8(d, w, 1331, 1, 0); fn_006bc234(s->m); return 5;}

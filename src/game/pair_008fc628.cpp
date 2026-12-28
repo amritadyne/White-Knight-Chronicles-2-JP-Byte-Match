@@ -1,0 +1,10 @@
+#include "wkc2.h"
+struct WB { virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4(); virtual void vf5(); virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void v36(); virtual void v40(); virtual void vf9(); virtual void vf10(); virtual void v52(); }; struct W : WB { char p[1004]; u64 fl; };
+struct GF { struct { int z; void* p4; }* p; }; struct O { char p[10236]; u32 a, b; char q[44]; u64 r0 : 32; u64 r1 : 2; bool b28 : 1; bool b27 : 1; u64 r2 : 28; };
+struct F { int a, b; void (*f)(); int c; };
+extern "C" static u8 __attribute__((noinline)) stub_008f758c(O* p0) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" static u8 __attribute__((noinline)) stub_008f75f4(O* p0) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" static u8 __attribute__((noinline)) stub_008f74ac(O* p0) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+
+extern "C" { extern GF g_014fae3c; extern void* g_01550c20; int fn_00bcab70(int); WB* fn_00bc9f70(void*, u32); u8 fn_00bca880(W*); void fn_00bc9060(); void fn_00b08484(void*, F*, int); void fn_008f64e8(); void fn_008f656c(); u32 fn_00b63da8(const char*); void fn_00bcb940(W*, u32, int, int); void fn_00bc90a0(); }
+extern "C" int fn_008fc628(O* o) { if (fn_00bcab70(6150) == 1 || stub_008f758c(o)) return 0; if (stub_008f75f4(o) && stub_008f74ac(o)) return 0; if (o->b28 && !stub_008f74ac(o)) return 0; void* w = g_014fae3c.p->p4; WB* a0 = fn_00bc9f70(w, o->a); W* a = (W*)a0; WB* b0 = fn_00bc9f70(w, o->b); W* b = (W*)b0; if (!a || !b || !fn_00bca880(a) || !fn_00bca880(b)) return 0; if (o->b27) { void* L = g_01550c20; F f; fn_00bc9060(); f.f = fn_008f64e8; f.a = 0; f.b = 0; f.c = 0; fn_00b08484(L, &f, 1); b->fl |= 0x8000000000000000ULL; b0->v52(); b->fl &= 0x7fffffffffffffffULL; fn_00bcb940(b, fn_00b63da8("giorama_cursor01_b"), 0, 0); f.f = fn_008f656c; f.a = 0; f.b = 0; f.c = 0; fn_00b08484(L, &f, 1); a->fl |= 0x8000000000000000ULL; a0->v36(); a0->v40(); a->fl &= 0x7fffffffffffffffULL; fn_00bc90a0(); } return 1; }

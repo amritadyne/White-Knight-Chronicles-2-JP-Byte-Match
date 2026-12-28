@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; }; struct D1 : D { }; struct X { u32 z; void* v; }; extern "C" { void* fn_00bc2f30(void*, int, int); char* fn_00bc31f0(char*, const char*); } struct H { long a; s16 b, c, d, e; char n[512]; char o[2][128]; H() : a(0), b(0), c(0), d(0), e(0) { fn_00bc2f30(n, 0, 512); for (int i = 0; i < 2; i++) fn_00bc2f30(o[i], 0, 128); } }; struct P6 { char p[224]; u8 b224; char p1[823]; int k1048; void set(int k, bool z) { b224 = z; k1048 = k; } }; struct M { char f0[604]; P6* p604; char f1[392]; char d1000[408]; char f2[13100]; int k14508; char f3[204]; int k14716; void st(int v) { k14716 = v; } }; extern "C" X* fn_00043548(D*, int);
+extern "C" static void __attribute__((noinline)) stub_006b0378(M* p0, H p1) { __asm__ volatile ("" : : "r"(p0), "m"(p1)); }
+extern "C" static void __attribute__((noinline)) stub_006b05fc(M* p0, X* p1, void* p2, int p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
+extern "C" int fn_006be530(M* m, int k, void* v, H h, bool z) { stub_006b0378(m, h); int i = m->k14508; m->p604->set(k, z); m->k14716 = 9; stub_006b05fc(m, fn_00043548((D*)m->d1000, i), v, 0); return 1; }

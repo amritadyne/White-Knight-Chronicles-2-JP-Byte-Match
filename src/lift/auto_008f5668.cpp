@@ -131,20 +131,6 @@ int fn_008f5854(unk_008f5854_a0* a0) {
     return (int)(v0);
 }
 
-struct unk_008f587c_a0 {
-    char pad_0[10296];
-    u32 f_2838;
-};
-int fn_008f587c(unk_008f587c_a0* a0) {
-    int v0;
-    if ((int)(a0->f_2838) != (int)(5)) {
-        v0 = (int)((u32)(__builtin_abs((int)((u32)(a0->f_2838) ^ 0x17)) + -1) >> 31);
-    } else {
-        v0 = (int)(1);
-    }
-    return (int)(v0);
-}
-
 struct unk_008f58ac_a0 {
     char pad_0[10296];
     u32 f_2838;

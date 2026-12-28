@@ -1,0 +1,12 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; char q[80]; float f488; }; struct D1 : D { }; struct X { u32 z; void* v; }; struct V2; union FL { struct { u32 a:1; u32 x:1; u32 b:1; u32 c:29; }; int i; }; struct S { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7(); virtual void w8(); virtual void w9(); virtual void w10(); virtual void w11(); virtual void w12(); virtual void w13(); virtual void w14(); virtual V2* v60(); char p0[114]; union { u16 h; u8 b[2]; } u; char p1[148]; int st268; char p2[12]; int k284; char p3[16]; u32 id; char p4[1040]; s16 a, b; float f1352; FL f; }; struct V2 { s16 a, b; }; extern "C" { extern const s16 g_011af8f8; extern const float g_011af8f4; u8 fn_0004fff4(D*, u32, u32); u8 fn_0004ff0c(D*, u32, u32); float fn_000450fc(float*, float, s16, float); int fn_00bc3710(float); void fn_0004e6c8(D*, u32, u32, s16, s16); void fn_0004fbe4(D*, u32, u32, float, float, int); void fn_0004dfc8(D*, u32, u32, int, int); }
+extern "C" static void __attribute__((noinline)) stub_006a323c(S* p0, D* p1, u8 p2, int p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
+extern "C" static void __attribute__((noinline)) stub_006a3104(S* p0, D* p1, int p2, int p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
+extern "C" int fn_006a3e8c(S* s, void*, D1* d) { if (!d) return 3; u32 w = d->w; D* e = d;
+if (!s->f.a) {if (fn_0004fff4(e, w, 47)) { s->f1352 = 0; return 3; }
+float r = fn_000450fc(&s->f1352, g_011af8f4, g_011af8f8, d->f488); s16 x = fn_00bc3710((float)s->a - r); s16 y = fn_00bc3710((float)s->b - r); fn_0004e6c8(e, w, 47, x, y); return 3; }
+V2* v = s->v60(); if (!fn_0004ff0c(e, w, s->id)) {
+s->f.a = 0; if (s->k284 == 0) { if (s->st268 != 1) return 4; fn_0004fbe4(e, w, 47, 1.0f, 0.25f, 8); s->k284 = 1; stub_006a323c(s, e, s->u.b[1], 1); fn_0004dfc8(e, w, 43, 1, 1); return 3; }
+else if (s->k284 == 1) { fn_0004fbe4(e, w, 47, 1.0f, 0.25f, 8); stub_006a323c(s, e, s->u.b[1], 0); stub_006a3104(s, e, 1, 1); s->k284 = 2; s->f.b = s->u.h == 0; return 3; }
+else if (s->k284 == 2) { stub_006a3104(s, e, 0, 0); if (v->b == 0) return 4; fn_0004fbe4(e, w, 47, 1.0f, 0.25f, 8); s->k284 = 1; stub_006a323c(s, e, s->u.b[1], 1); stub_006a3104(s, e, 0, 0); return 3; } } return 3;
+}

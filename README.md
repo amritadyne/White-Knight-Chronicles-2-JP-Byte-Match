@@ -37,7 +37,7 @@ redrawn from `progress/report.json` with every progress update.</sub>
   of v01.01's functions are unchanged in v01.15 apart from addresses.
 - **Code:** 51,929 functions in 17.0 MB of PowerPC code (not counting 3,232
   linker stubs), found by [`tools/find_functions.py`](tools/find_functions.py).
-  **41,944 match** (34.69% of the code; 2,081 units complete; 12 of them up to loop-alignment `nop`s, `check.py --strict` leaves them out):
+  **42,009 match** (34.92% of the code; 2,087 units complete; 12 of them up to loop-alignment `nop`s, `check.py --strict` leaves them out):
   - 8,678 small functions written by [`tools/gen_simple.py`](tools/gen_simple.py)
     from their instruction shape;
   - the rest lifted to C from their machine code by [`tools/lift.py`](tools/lift.py),
@@ -62,7 +62,7 @@ redrawn from `progress/report.json` with every progress update.</sub>
 - **Units:** 4,662, inferred by [`tools/make_units.py`](tools/make_units.py)
   (3,483 named after RTTI classes).
 
-Want to help? Read [CONTRIBUTING.md](CONTRIBUTING.md) and tell us what you'd like to work on.
+Want to help? Pick a task from [docs/help-wanted.md](docs/help-wanted.md).
 [Collaborating](CONTRIBUTING.md#collaborating) says how to
 send your work; [HANDOFF.md](HANDOFF.md) has the open leads.
 
@@ -116,6 +116,7 @@ register and every instruction, has to be identical.
 | `src/cls/` | Constructors written as C++ classes (`tools/classgen.py`) |
 | `src/usa/` | USA project source whose functions compile to JP functions (`tools/port_usa.py`, mapped in `config/symbols_usa.txt`) |
 | [`HANDOFF.md`](HANDOFF.md) | State, workflow and pitfalls for whoever picks this up next |
+| [`docs/help-wanted.md`](docs/help-wanted.md) | Tasks for outside contributors; the project's own agents stay off them |
 | [`docs/usa-handoff.md`](docs/usa-handoff.md) | The USA project's handoff: techniques and pitfalls learned there |
 | `orig/` | Your own game files (never committed) |
 
