@@ -5,9 +5,9 @@ import threading
 FL='-fno-ivopts -fno-tree-loop-optimize -fno-tree-dominator-opts -fno-tree-copyrename -fno-tree-pre -fno-gcse -fno-strict-aliasing -fno-tree-dce -fno-loop-optimize -fno-tree-sink -fno-tree-ter -fno-tree-fre -fno-tree-lrs -fno-tree-ch -fno-schedule-insns -fno-regmove -fno-if-conversion -fno-rerun-loop-opt -fno-tree-copy-prop -fno-guess-branch-probability -fno-cse-follow-jumps -fno-cse-skip-blocks -fno-tree-store-copy-prop -fno-reorder-blocks -fno-crossjumping -fno-optimize-sibling-calls -fforce-addr'.split()
 cnt=[0]; lk=threading.Lock(); D='build/menu/vary_%d'%os.getpid(); os.makedirs(D,exist_ok=True)
 def score(s):
-    with lk: cnt[0]+=1; n=cnt[0]
-    p='%s/%d.cpp'%(D,n); open(p,'w').write(s)
-    r=subprocess.run([sys.executable,'tools/research/tpl.py',p],capture_output=True,text=True); t=r.stdout+r.stderr; os.remove(p)
+    import fast
+    with lk: cnt[0]+=1
+    t=fast.run(s)
     if re.search(r' 1/1 match',t): return 0.0,t
     m=re.search(r'/([01]\.\d{3})',t)
     return (float(m[1]) if m and ' error' not in t else 9.0),t
@@ -245,7 +245,11 @@ def forms(s):
     t=re.sub(r's16\((v\d+) << (\d+)\)',lambda m:'s16((int)%s * %d)'%(m[1],1<<int(m[2])),s)
     if t!=s: add('ishl',t)
     try:
-        import pad,adall,absx
+        import pad,adall,absx,fld,arr,zf,pw
+        for n_,t_ in pw.forms(s): add(n_,t_)
+        for n_,t_ in zf.forms(s,re.search(r'// for: (\w+)',s)[1]): add(n_,t_)
+        for n_,t_ in arr.forms(s): add(n_,t_)
+        for n_,t_ in fld.forms(s): add(n_,t_)
         for n_,t_ in pad.forms(s):
             if '+b' not in n_ or n_=='bm+b': add('P'+n_,t_)
         a_=re.search(r'// for: (\w+)',s)[1]
@@ -254,6 +258,10 @@ def forms(s):
         t_=absx.oneexit(absx.absx(s))
         if t_!=s: add('exit1',t_)
     except Exception as e_: pass
+    t=re.sub(r'(\w+)->b(\d+)\.b(\d+) = 0;',lambda m:'%s->a%s &= ~%d;'%(m[1],m[2],1<<int(m[3])),s)
+    if t!=s: add('clrw',t)
+    t2=re.sub(r'(\w+)->b(\d+)\.b(\d+) = (?:1|true);',lambda m:'%s->a%s |= %du;'%(m[1],m[2],1<<int(m[3])),t)
+    if t2!=t: add('clrset',t2)
     # one shared unsigned copy of a loop index; 16-bit fields read through a struct
     for m in list(re.finditer(r'for \((?:\w+ )?(\w+) = [^;()]*(?:\(\d+\))?; \1 [<!]=? [^;]*; \1\+\+\) \{ ',s))[:8]:
         d=1; z=m.end()

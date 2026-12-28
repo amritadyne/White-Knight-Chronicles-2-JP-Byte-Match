@@ -1,0 +1,8 @@
+#include "wkc2.h"
+struct WW; struct W { char z[404]; void* v; }; struct S; struct S3; struct unk_0090b5d0_a0_24; struct unk_0090b5d0_a3; struct S { char z0[36]; unk_0090b5d0_a0_24* a36; char z40[88]; u32 a128; u32 a132; u32 a136; u8 a140; }; struct S3 { char z0[4]; u32 a4; };
+struct unk_0090b5d0_a0_24 { char pad_0[10224]; u16 f_27f0; }; struct unk_0090b5d0_a3 { char pad_0[4]; u32 f_4; }; 
+extern "C" {
+void fn_008fbb68(u32, int, u32); void fn_008fb014(u32); void fn_008fafa4(u32); void fn_008fe67c(u32, u16); void fn_00bcba90(WW*, void*, int, int); void fn_008faa70(u32, u32, int); void fn_008faf08(u32);
+extern "C" static int __attribute__((noinline)) stub_0090b480(S* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } extern "C" static int __attribute__((noinline)) stub_0090b4a4(S* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" int fn_0090b5d0(S* s, int a1, W* w, S3* a3) { int t1; int t2; int t13;  if (w != 0) { void* v = w->v; WW* d = (WW*)w; fn_008fbb68((u32)(s->a36), 11, (u32)(a3->a4)); if (s->a132 == 0) { s->a140 = (u8)(u8(s->a132)); t1 = (int)(stub_0090b480(s)); if ((t1 & 0xff) != 0) { fn_008faf08((u32)(s->a36)); } t13 = (int)(stub_0090b4a4(s)); if ((t13 & 0xff) != 0) { fn_008faa70((u32)(s->a36), (u32)(s->a128 == 0xa), 1); } if ((s->a136 & 0x8) == 0) { s->a132 = (u32)(1); return 2; } fn_008fb014((u32)(s->a36)); fn_008fafa4((u32)(s->a36)); fn_008fe67c((u32)(s->a36), u16(s->a36->f_27f0)); fn_00bcba90(d, v, 122, 0); s->a132 = (u32)(1); } else { if (s->a132 != 1) { if (s->a132 != 2) { return 3; } s->a132 = (u32)(0); s->a136 = (u32)(0); return 3; } s->a132 = (u32)(2); } return 2; } return 2;  }
+}

@@ -42,7 +42,7 @@ def fix(f,out):
     S=sums(s); z0=z=vary.score(s)[0]
     if z>=9 or not S: return a,z,z
     # what the original wants, from the listing
-    r=subprocess.run(['bash','tools/research/menu/listing.sh',a],capture_output=True,text=True).stdout.split('\n'); want=[]
+    r=subprocess.run(['bash','build/menu/LL.sh',a],capture_output=True,text=True).stdout.split('\n'); want=[]
     for n,l in enumerate(r):
         if re.search(r'\bbl fn_(00048e64|00bc8c70)\b',l):
             q=None

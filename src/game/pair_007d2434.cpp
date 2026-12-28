@@ -1,0 +1,8 @@
+#include "wkc2.h"
+struct WW; struct W { char z[404]; void* v; }; struct S; struct WW; struct unk_007d2434_g7094; struct unk_007d2434_g708c; struct unk_007d2434_g7088; struct S { char z0[36]; u32 a36; char z40[4]; u32 a44; char z48[266]; u16 a314; char z316[72]; u32 a388; u16 a392; u16 a394; }; struct WW { char z0[408]; u32 a408; char z412[76]; float a488; };
+struct unk_007d2434_g7094 { float f_0; }; struct unk_007d2434_g708c { u16 f_0; }; struct unk_007d2434_g7088 { float f_0; }; struct unk_007d2434_l { u16 f_0; u16 f_2; }; extern unk_007d2434_g7094 g_007d2434_0; extern unk_007d2434_g708c g_007d2434_1; extern unk_007d2434_g7088 g_007d2434_2;
+extern "C" {
+int fn_0004fff4(WW*, u32, u32); int fn_0004ff0c(WW*, u32, u32); void fn_0004fbe4(WW*, u32, u32, float, float, int); float fn_000450fc(void*, float, short, float); void fn_0004daa4(WW*, u32, u32, void*, void*); void fn_0004e6c8(WW*, u32, u32, short, short); int fn_00bc3710(float);
+
+extern "C" int fn_007d2434(S* s, int a1, WW* d) { int t0; int t1; float t3; int t8; unk_007d2434_l l; u32 v0; u32 v1; if (d != 0) { v0 = d->a408; t0 = fn_0004fff4(d, v0, s->a36); if ((t0 & 0xff) == 0) { t3 = fn_000450fc((char*)s + 388, float(g_007d2434_2.f_0), s16(g_007d2434_1.f_0), float(d->a488)); fn_0004daa4(d, v0, (s16(s->a314)) + s->a44, &l, &l.f_2); v1 = s->a36; fn_0004e6c8(d, v0, v1, s16(fn_00bc3710(float(float((s16(l.f_0)) + (s16(s->a392))) - t3))), s16(fn_00bc3710(float(float((s16(l.f_2)) + (s16(s->a394))) - t3)))); } else { s->a388 = 0; } t1 = fn_0004ff0c(d, v0, s->a36); if ((t1 & 0xff) != 0) { return 3; } fn_0004fbe4(d, v0, s->a36, 1.0f, float(g_007d2434_0.f_0), 1); return 3; } return 3; }
+}

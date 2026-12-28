@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**39,833 of 51,929 functions match** (29.39% of the code, 1,906 units
+**40,076 of 51,929 functions match** (30.08% of the code, 1,925 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -122,7 +122,7 @@ Grep the history for an address before you start on it.
   and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
 - **Vtable pointer in the wrong register?** r0 is one class level, r9 two, r11
   three, then r10, r8: add empty bases (`lvl.py`, grep "counts the class levels").
-- **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch". **Sorted caches 0xbe0000-0xc0c000** (Fern): about 15 members left, grep "the sorted cache's own functions".
+- **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch". **Sorted caches 0xbe0000-0xc0c000** (Fern): 15 members left, grep "sorted cache". **std::string/map**: `wkc2_gstring.h`, `wkc2_gtree.h`, grep "std::map, the string class".
 - **SGX sound code 0xa2a31c-0xac0000 (`-O2`) by hand pays best**: `un.py`, `fixnop.py`, grep "Sixth round", "Seventh round", "Tenth round". Near miss: `rt2.py`, `mix.py`, `conv.py`; big ones: `decls.py`.
 - **The middleware (0xa1ff20-0xa2a31c, 0xae88ac-0xb8b000, 0xc5f000-0x1016000)
   is built at `-O3`** (`config/flags.txt`). Lead: 0xae88ac-0xb8b000 by hand; near

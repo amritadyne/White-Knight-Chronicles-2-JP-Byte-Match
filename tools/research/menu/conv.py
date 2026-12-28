@@ -115,6 +115,7 @@ def post(s):
     s=re.sub(r'\b(?:void|int) (fn_00bc2f30|fn_00bc2ee0|fn_00bc2f10)\(',r'void* \1(',s)
     s=re.sub(r'\bs16\((v\d+) << (\d+)\)',lambda m:'s16((int)%s * %d)'%(m[1],1<<int(m[2])),s)
     s=re.sub(r'\bFIELD\(([\w*]+), \(char\*\)((?:\(char\*\))?\w+) \+ (-?\d+), (\d+)\)',lambda m:'FIELD(%s, %s, %d)'%(m[1],m[2],int(m[3])+int(m[4])),s)
+    if re.search(r'\bfn_00048e64\((?:d|w), \(int\)\(?s->',s): s=re.sub(r'\bfn_00048e64\(WW\*, int,','fn_00048e64(WW*, u32,',s); s=re.sub(r'\bfn_00048e64\((d|w), \(int\)\((s->\w+)\)',r'fn_00048e64(\1, \2',s)
     t=re.sub(r'\bs16\(FIELD\(u16, (t\d+), 2\)\)',r'((FF2*)\1)->f2',s)
     if t!=s:
         h=re.search(r'(?m)^[\w\* ]+fn_@A\(',t)
@@ -133,7 +134,7 @@ def post(s):
     except Exception: pass
     return s
 def conv(a,quiet=False,cast=False):
-    subprocess.run([sys.executable,'tools/lift_try.py',a],capture_output=True)
+    import fast; fast.lift(a)
     t=open('build/try/f_%s.cpp'%a).read()
     t=trunc(t,a)
     U='unk_'+a+'_'
@@ -307,7 +308,7 @@ def conv(a,quiet=False,cast=False):
         for x in S0:
             if re.match(r'^v\d+$',x):
                 # read anywhere else?
-                rd=len(re.findall(r'\b%s\b'%x,body))-len(re.findall(r'\b%s = '%x,body))-len(re.findall(r'\breturn \(?%s\)?;'%x,body))-sum(len(re.findall(r'\b%s = \(?%s\)?;'%(y,x),body)) for y in S0)
+                rd=len(re.findall(r'\b%s\b'%x,body))-len(re.findall(r'\b%s = '%x,body))-len(re.findall(r'\breturn \(?%s\)?;'%x,body))-sum(len(re.findall(r'\b%s = \(?%s\)?;'%(re.escape(y),re.escape(x)),body)) for y in S0)
                 if rd: ok=False
             elif not (re.match(r'^t\d+$',x) or x in P): ok=False
         if ok and any(re.match(r'^t\d+$',x) and re.search(r'\b%s = \(?(fn_0004dfc8|fn_00bc8110|fn_0004\w+|fn_0005\w+|fn_00bc[78]\w+)\('%x,body) for x in S0):

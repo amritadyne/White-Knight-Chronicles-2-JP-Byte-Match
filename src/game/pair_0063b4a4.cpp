@@ -1,0 +1,8 @@
+#include "wkc2.h"
+struct WW; typedef bool BT; struct BITS { BT b31 : 1; BT b30 : 1; BT b29 : 1; BT b28 : 1; BT b27 : 1; BT b26 : 1; BT b25 : 1; BT b24 : 1; BT b23 : 1; BT b22 : 1; BT b21 : 1; BT b20 : 1; BT b19 : 1; BT b18 : 1; BT b17 : 1; BT b16 : 1; BT b15 : 1; BT b14 : 1; BT b13 : 1; BT b12 : 1; BT b11 : 1; BT b10 : 1; BT b9 : 1; BT b8 : 1; BT b7 : 1; BT b6 : 1; BT b5 : 1; BT b4 : 1; BT b3 : 1; BT b2 : 1; BT b1 : 1; BT b0 : 1; }; struct W { char z[404]; void* v; }; struct S; struct S3; struct unk_0063b4a4_g2fa4; struct unk_0063b4a4_a3; struct S { char z0[88]; u32 a88; char z92[160]; u32 a252; char z256[80]; u16 a336; char z338[14]; union { u32 a352; BITS b352; }; }; struct S3 { char z0[4]; u32 a4; };
+struct unk_0063b4a4_g2fa4 { float f_0; }; struct unk_0063b4a4_a3 { char pad_0[4]; u32 f_4; }; extern unk_0063b4a4_g2fa4 g_0063b4a4_0;
+extern "C" {
+int fn_0004ff0c(WW*, void*, u16); void fn_0004c6dc(WW*, void*, u16, int, int); void fn_0004dfc8(WW*, void*, u32, int, bool); int fn_005f3d7c(u32, u32, int); void fn_00044044(WW*, void*, u16, float); void fn_0004fbe4(WW*, void*, u32, float, float, int);
+static void __attribute__((noinline)) stub_0063a348(S* p0, W* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+extern "C" int fn_0063b4a4(S* s, int a1, W* w, S3* a3) { int t0; int v1; if (w != 0) { void* v = w->v; WW* d = (WW*)w; if (s->b352.b30 == 0) { s->b352.b30 = 1; fn_00044044(d, v, u16(s->a336), 1.0f); fn_0004fbe4(d, v, s->a252, 0.0f, float(g_0063b4a4_0.f_0), 1); fn_00044044(d, v, u16(142), 1.0f); return 4; } t0 = fn_0004ff0c(d, v, u16(s->a336)); if ((t0 & 0xff) == 0) { fn_0004c6dc(d, v, u16(s->a336), 1, 1); fn_0004dfc8(d, v, 564, 1, 1); stub_0063a348(s, w); fn_005f3d7c(s->a88, a3->a4, 0); v1 = 5; } else { v1 = 4; } return v1; } return 1; }
+}

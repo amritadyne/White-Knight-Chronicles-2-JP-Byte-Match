@@ -1,0 +1,9 @@
+#include "wkc2.h"
+typedef u8 FLT;
+struct WW; struct W { char z[404]; void* v; }; struct S; struct unk_0076df98_g6210; struct unk_0076df98_g620c; struct unk_0076df98_g6210_0; struct unk_0076df98_g6210_0_6c; struct unk_0076df98_g6210_0_6c_8; struct S { char z0[36]; u32 a36; char z40[2]; s16 a42; char z44[224]; u32 a268; char z272[3146]; FLT a3418; char z3419[1]; FLT a3420; };
+struct unk_0076df98_g6210 { unk_0076df98_g6210_0* f_0; }; struct unk_0076df98_g620c { char pad_0[16]; u32 f_10; }; struct unk_0076df98_g6210_0 { char pad_0[108]; unk_0076df98_g6210_0_6c* f_6c; }; struct unk_0076df98_g6210_0_6c { char pad_0[8]; unk_0076df98_g6210_0_6c_8* f_8; }; struct unk_0076df98_g6210_0_6c_8 { char pad_0[284]; u32 f_11c; }; extern unk_0076df98_g6210 g_0076df98_0; extern unk_0076df98_g620c g_0076df98_1;
+extern "C" {
+void* fn_003f4af0(u32); void fn_006bc2d0(u32, u32);
+
+extern "C" void fn_0076df98(S* s) { char* t0;  if (s->a3418 == 0) { switch ((int)(s->a3420)) { case 0:  if (s->a268 != 2) { if (s->a268 != 1) { t0 = (char*)(fn_003f4af0((u32)(u32(g_0076df98_0.f_0->f_6c->f_8->f_11c)))); u8 k_ = FIELD(u8, t0, 1); if (s->a268 == 0) { if ((s16(s->a42)) != 0) { if (k_ <= 11) { if (k_ != s16(s->a42)) { fn_006bc2d0((u32)(s->a36), (u32)(u32(g_0076df98_1.f_10))); return; } fn_006bc2d0((u32)(s->a36), (u32)(FIELD(u32, &g_0076df98_1, 12))); return; } } else { fn_006bc2d0((u32)(s->a36), (u32)(FIELD(u32, &g_0076df98_1, 12))); return; } } fn_006bc2d0((u32)(s->a36), (u32)(u32(g_0076df98_1.f_10))); return; } fn_006bc2d0((u32)(s->a36), (u32)(FIELD(u32, &g_0076df98_1, 12))); return; } fn_006bc2d0((u32)(s->a36), (u32)(FIELD(u32, &g_0076df98_1, 8))); return;  break; } fn_006bc2d0((u32)(s->a36), (u32)(FIELD(u32, &g_0076df98_1, 4))); return; } fn_006bc2d0((u32)(s->a36), (u32)(FIELD(u32, &g_0076df98_1, 0)));  }
+}

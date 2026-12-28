@@ -16,6 +16,28 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, std::map, the string class, factories and more caches (2026-12-28): since 39,833**
+  - **The game's `std::string` and `std::map` are solved**: `include/wkc2_gstring.h` (string plus the library's exceptions) and
+    `include/wkc2_gtree.h` (tree insert and erase, `Ref<N>`). Exact: growth 00bdf238, assign 00bd78d8, throwers 00be71bc 00bd8940
+    00c22314, map insert 00be5108 00be68a8, map erase 00be5730 00be3954 00c04eac 00bd7d40 (640-712 instructions). What decided:
+    `memmove`/`memcpy` declared as the builtins with an `__asm__` name (a zero-length one then folds away); `GS_GROW` = `grow` when
+    the target calls 00bdf238, else `growi`; `always_inline` where the target inlined everything; placement new with `throw()`
+    (gives the null check); one more inline layer in the caller (00c04eac), the iterator passed on as a `u32` (00bd7d40).
+    A class member gives another prologue than an `extern "C"` wrapper that inlines it: name the member itself.
+  - **Factories of the counted block** `Ref block* fn(const Arr* s, int k)`: ten copies of 97 instructions (00be1120 00be1474 00be192c 00be1c88
+    00be1fe0 00be233c 00be2694 00be2ad8 00be2cd4 00bdf03c). The destructor must reach the object through a 32-bit address
+    (`u32 q = (u32)this; Arr* a = (Arr*)q; if (a->p) ..`): it keeps the address in a register. Open: the two-element ones 00be0924 00be0d20 (41).
+  - **Tree destructors** 00be33b8 00be2ed0 (`_Erase`), **quicksorts** 00cc1b40 00e2d910 00e00a60 00e3ced0 (shape read in the public
+    fnv_decomp, credited in the files).
+  - **More of the sorted cache:** inserts 00c02670 00c08d30 00bf1610 00bf243c, purges 00c05e94 00c06258 00c06d4c, 15 out-of-line `init`s
+    (00c05afc 00c0661c 00c069b4 00bed1e8 00bf2058 00bed5ec 00beda04 00bf9a5c 00bfbd44 00bffb5c 00c009fc 00c0400c 00c0189c 00bedea8 00bee29c):
+    - *Alias sets change the load order in a struct copy*: with pointers (or enums) for the middle members instead of `u32`, their loads move.
+    - *A value of another type is not coalesced*: `u32 b = (u32)block->base; entry* e = (entry*)b;` keeps two registers.
+    - Mixed packed and plain members (`struct { u32 v; } __attribute__((packed))` beside a `u32`) keep a by-value parameter in memory.
+  - **Didn't work:** inserts 00c0bee0 (41), 00c0463c (4), 00bf700c (8), 00bfc224 (28), 00bf5754 and five copies (10); init 00c030bc
+    (8, operand order in the array destructor); sweeps 00bff4b8 00bfdee4 00c01fcc 00bfed78 (registers only, 113). In progress: `std::vector<std::string>` at 0xc2f000-0xc3a000 (insert 00c38a88,
+    push_back 00c393c0: right instructions, registers differ).
+
 - **Fern, the sorted cache's own functions (2026-12-28): since 39,763**
   - **One class template, about 35 functions of 1.2-3.4 KB** (0xbd4e7c-0xc0c000 and 0x53fbc-0x5199a0): `insert(key, value)` with
     `reserve()` inlined in it, `reserve(n)` with `insert` inlined in it, and callers with both. Exact now: 00bd4e7c 00bd579c 00bd60bc
@@ -69,10 +91,55 @@ Add a finished session's notes at the top of "Sessions".
     { return i + c; }`, in every loop of the function (00917dc4), once with `-fno-tree-sink` as well (00888040).
   - `(((abs(x ^ K) - 1) >> 30) & 2) + 1` returned from several places: one exit, `return x != K ? 1 : 3;` (007a4f44).
   - The return type of memset matters: `void* fn_00bc2f30(..)` puts `mr r3` in the right place (0066db4c).
+  - Operand order of `fadds`, `fmuls`, `cmpw`, `add` that no rewriting of the expression changes: the operands are sorted by when their
+    values were made. Copy the parameter first (`float g = f;`, 008f7e2c) or drop a needless local (00378c64); in one of several
+    equal calls `(int)f() + i` (0077eff0).
+  - A draft that returns its first argument, or a call's result with an extra `clrldi`/`extsw r3`, is a `void` function (0012ce18, 0029246c).
+  - `beq` over an early return to one store at the end: `switch (x & 7) { case 0: p->v = a; }` (0004f430, 0013388c).
+  - `cmplwi n,1; mtctr; blt` with a constant 1 far away: `for (u32 i = 0; i < p->n; i++)` with the bound read from memory (0045d224).
+  - Stores of 0 through two registers before the epilogue: one of them is a `bool`; then try every order (005eec78, 0047005c).
   - `(char*)F(..) + i` puts r3 first in the `add`, `(int)i + F(..)` second (0066db4c).
+  - `FIELD(T, (char*)s + ((i << 2) + 112), 4)` is a member array `s->v[i]` (0072e2f0 .212 to exact, 007d0b3c .421 to .158, 0065dbc0
+    .127 to .011). A raw `FIELD(u16, p, 6)` makes GCC hoist `p + 6` out of a loop, a struct member doesn't.
+  - Clearing a bit with `mr r9,r31; lwzu r0,228(r9); rlwinm; stw r0,0(r9)`: `s->a228 &= ~2` on the whole word, not a bit field (00911998).
+  - `fn_00048e64(WW*, u32, u32)`: the second argument is `u32` (006e49c4). `-fno-tree-pre` closed 007b4c50.
+  - A float read from a stack vector that a call filled: `vec_extract(l, 1)`, not a struct member (003441b4).
+  - `Q* q = (Q*)s; return &q->a[i];` with real member arrays, one per branch, instead of base + i * 314 (007b3238).
+  - `rldicl r0,r0,33,63` on a 64-bit word: `(x >> 31) & 1`; the lifter drops the `& 1` (0041d890).
+  - The same rewrites work on any lifted draft (00618858 .329 to exact by script): `tools/research/menu/README.md`, last section.
+  - Rules found on ordinary drafts, each now a script form (README there): several branches ending in the same call with one argument
+    different are one call with a variable (003781ec, 00379190, 003740b0); repeated tries are `if (S* r = f(..)) return r;` ending in
+    `return 0` with a typed pointer, `void*` does not match (00467658, 00468f8c and four more); two branches with one ending
+    (00305b30 .254 to .014, 0083e380, 0002ee98, 0079fc30); `if` chains as a `switch` (004665a4, 0038660c, 003864d0); `v = B; if (c) v = A;`
+    (00579828, 0057993c); a member only read as `(short)` is `s16` (0086eda0); a `u8` result kept in a `u32` local (0023008c).
   - Open, close: 0077eff0 .006, 00715fd0 .009 (`cmpw` order), 006ddc6c .003 (one `stb`),
     00626cc4/006279fc/00627de4 .02, 005f72c0 .027 (last call takes 64 or 96), 006086d8 .05. 134 of the 794 don't lift: 27 `bdnz that is not a latch`, 23 `too much duplicated code`,
     17 `induction variable not stepped once`, 13 `loop test reads a variable before its step`.
+  - **Small functions rewritten by hand as natural code, 15 at a time (28 Dec):** about a third are exact within one round
+    of `hand.py` (two to three minutes a round), most of them scored .15 to .6 as converted code. What the converted code had wrong:
+    - an argument already in its register is dropped (`stub()` is `stub(s)`: 00305b30, 002fdf14); then stores go through r31;
+    - a member read into a `u64` local and passed later has one `clrldi` less (00716208, 006aab38, 00a00fdc);
+    - a member read late or twice is a local read where its object becomes known (0076df98, 00637d4c, 006eb7d0, 003447ec);
+    - `addi r9,r3,16; cmpwi r9,0`: an inline function that takes the sub-object's pointer and tests it (008348d0, 009861b4);
+    - `rldicl N,63; cmpwi` on a flag is a one-bit `bool` field; `u32 : 1` gives `rlwinm` (003240e0, open);
+    - an array element recomputed with `mulli` in each round of the loop: `-fno-tree-loop-optimize` (0056e374);
+    - `li r0,-1; ... cmpdi r3,40`: the loop counter is `s64` (0056e374, 00127be8 for a `switch`);
+    - `srawi r0,r3,31; xor; subf; srawi`: `r == 0 ? 6 : -1` or `r != 0`, not `abs` (0001a374 open);
+    - a member struct passed by value twice (`memcpy` of 584 bytes three times): by-value parameter and a copy (006ac318);
+    - an eight- or sixteen-byte record in r5/r6 built on the stack: a struct passed by value (0082c7ec, 00805a80);
+    - a value copied to the stack, passed, destroyed, then the source released: a counted handle's copy constructor (009861b4).
+    - an array element's address rebuilt from the index each round with shifts (`rlwinm; rlwinm; subf; add`) and no pointer that
+      steps: `-fno-loop-optimize`, while the source stays `E* e = &q->e[i];` (003f9578, 003336c0, 003f4944, 005772ec);
+    - `clrldi r0,r0,63; xori` is `!e->f` with `bool f:1` (007bf418); `clrldi` before a call is a `u32` or pointer parameter of the
+      callee, `extsw` an `int` one (008348d0, 00811cec, 009106e4 with `-fno-tree-dce`);
+    - `std` of zero before member stores: a local struct zero-initialised with `= {}` (00144738);
+    - `cmpdi r4,0` on a pointer: the parameter is a `long`, cast inside (000faf54);
+    - an init list called through a table: `while ((f = *g) != 0) { g++; f(); }` (00010538); a nested ternary clamp (009617e8);
+    - `for (;;) { p = f(h, i); i++; if (!p) { if (i == 16) break; continue; } ..; if (i == 16) break; }` when both ends test (0056fc44);
+    - the two ends of an `if` in the other order, or one shared epilogue where the original has two: a value tested against 0 is
+      a pointer (`const char**`, not `u32`): GCC predicts pointers non-null, integers not (00910794 .25 to .065);
+    - an 8-byte by-value argument stored field by field after other work: `-fno-tree-sra` (005b0980);
+    - the near ones: let `greedy.py` choose the parameter types, it closes many by itself.
 - **Heron, 230-300 byte functions and long, regular ones (2026-12-27): since 39,518**
   - **Long but regular functions pay best.** Rank open functions by how repetitive their instructions are (few branches, the same
     call block many times), read one block and let a script generate the source from the listing. Of 21 functions of 1-3 KB

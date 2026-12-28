@@ -3,7 +3,7 @@ import sys,re,os; sys.path.insert(0,'tools/research/menu'); import vary, addfix,
 from concurrent.futures import ThreadPoolExecutor
 D='static inline u32 ad(u32 i, u32 c) { return i + c; }\n'
 def want(a):
-    r=subprocess.run(['bash','tools/research/menu/listing.sh',a],capture_output=True,text=True).stdout.split('\n'); W=[]
+    r=subprocess.run(['bash','build/menu/LL.sh',a],capture_output=True,text=True).stdout.split('\n'); W=[]
     for n,l in enumerate(r):
         if re.search(r'\bbl fn_(00048e64|00bc8c70)\b',l):
             q=None
