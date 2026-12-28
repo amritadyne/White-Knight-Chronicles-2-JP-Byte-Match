@@ -1,0 +1,7 @@
+// flags: -O2
+#include "wkc2.h"
+struct Vv { char z[64]; }; struct Arr { char* p; int n; }; struct Src { int m_0, m_4; u32 m_8; }; struct Ds { char z[280]; Arr m_280; }; extern "C" { void fn_00b2e380(void*, u32); void* fn_00b2e4dc(u32, int); }
+static inline void al(Arr* a, int n) { if (a->n != n) { if (a->p) fn_00b2e380(a->p, a->n * 64); a->p = 0; a->n = 0; a->p = (char*)fn_00b2e4dc(n * 64, 16); a->n = n; } }
+struct It { int a; char q[12]; __vector float v[3]; }; struct __attribute__((aligned(16))) V4 { __vector float v; V4& operator=(const V4& o) { v = o.v; return *this; } }; struct It2 { int a, b; V4 v[3]; };struct Vx { float f[4]; Vx& operator=(const Vx& o) { __builtin_altivec_stvx((__vector signed int)__builtin_altivec_lvx(0, (void*)&o), 0, (void*)this); return *this; } }; struct It3 { int h[2]; int pad[2]; Vx v[3]; };
+void f(Ds* d, const Src* s) { int n = s->m_4; if (n == 0) return; Arr* a = &d->m_280; al(a, n); u32 k = s->m_4; if (k == 0) return; const It3* R = (const It3*)s->m_8; It3* D = (It3*)a->p; for (u32 i = 0; i != k; i++) { It3* q = &D[i]; const It3* r = &R[i]; __vector signed int x0 = (__vector signed int)__builtin_altivec_lvx(0, (void*)&r->v[0]); __builtin_altivec_stvx(x0, 0, (void*)&q->v[0]); __vector signed int x1 = (__vector signed int)__builtin_altivec_lvx(16, (void*)&r->v[0]); __builtin_altivec_stvx(x1, 0, (void*)&q->v[1]); q->h[0] = r->h[0]; q->h[1] = r->h[1]; __builtin_altivec_stvx((__vector signed int)__builtin_altivec_lvx(0, (void*)&r->v[2]), 0, (void*)&q->v[2]); } }
+// as ._Z1fP2DsPK3Src 00af875c

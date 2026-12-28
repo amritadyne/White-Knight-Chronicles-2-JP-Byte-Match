@@ -1,16 +1,40 @@
-from hj import *
-from hk1 import HKV,O1
-T=float(sys.argv[1]); W=sys.argv[2:]
-VF=lambda p,n: ' '.join('virtual void %s%d();'%(p,i) for i in range(n))
-def both(s,a): return [(s.replace('C1E','C2E').replace('D1E','D2E'),a)]
-if '1' in W:
-    go('00d173d8','._ZN2BRC1EPK2BEPK2CR','''struct BE { const char* a; const char* b; }; struct CR; struct PP { const BE* p; @{pc} }; struct Mp { @{mz} @{mc} void ins(const char* k, const char* v) __asm__("fn_01056a84"); };
-struct CC : hkReferencedObject { u32 z[6]; CC(const CR* n) __asm__("fn_00cee8ac"); virtual void c0(); }; struct BR : CC { hkArray<void*> m_32; Mp m_44; @{pd} Mp m_60; BR(const BE* l, const CR* n); virtual void r0(); };
-BR::BR(@{lt} l, const CR* n) : CC(n), m_44(l), m_60(l) { @{L} }''',dict(O1,lt=['const BE*'],mz=['u32 z[4];','u32 z[3];'],pd=['','u32 pd;'],pc=[''],mc=['void ct(PP p) __asm__("fn_01056a94"); Mp(const BE* l) { PP p; p.p = l; ct(p); }','void ct(const BE* p) __asm__("fn_01056a94"); Mp(const BE* l) { ct(l); }','void ct(u64 p) __asm__("fn_01056a94"); Mp(const BE* l) { ct((u64)l); }','void ct(int p) __asm__("fn_01056a94"); Mp(const BE* l) { ct((int)(long)l); }','Mp(const BE* l) __asm__("fn_01056a94");','Mp(PP l) __asm__("fn_01056a94"); Mp(const BE* l) __asm__("fn_01056a94");'],
-     L=['if (l) { @{M} }','if (l != 0) @{M}'],M=['while (l->a) { @{X} l++; }','for (; l->a; l++) { @{X} }','for (const BE* p = l; p->a; p++) { @{Y} }','for (int i = 0; l[i].a; i++) { @{Z} }','for (int i = 0; l[i].a; i++) { const BE* p = &l[i]; @{Y} }','for (; l->a != 0; ) { const BE* p = l; l++; @{Y} }','for (; l->a != 0; ) { const BE* p = l++; @{Y} }','for (; l->a; l++) { const char* a = l->a; const char* b = l->b; m_44.ins(a, b); m_60.ins(b, a); }','{ const BE* q = l; while (q->a) { @{W} q++; } }'],
-     X=['m_44.ins(l->a, l->b); m_60.ins(l->b, l->a);'],Y=['m_44.ins(p->a, p->b); m_60.ins(p->b, p->a);'],Z=['m_44.ins(l[i].a, l[i].b); m_60.ins(l[i].b, l[i].a);'],W=['m_44.ins(q->a, q->b); m_60.ins(q->b, q->a);'])
-     ,T,both('._ZN2BRC1EPK2BEPK2CR','00d174d8'),hk=HKV)
-if '2' in W:
-    go('00e5f7e8','._ZN2CDD1Ev','''struct CI { u32 z[16]; hkReferencedObject* a; hkReferencedObject* b; hkReferencedObject* c; u32 p; }; struct CCD : hkReferencedObject { u32 z[4]; virtual ~CCD() {} virtual void x(); };
-struct CD : CCD { @{ar} m_i; virtual ~CD(); virtual void y(); };
-CD::~CD() { @{F} }''',dict(O1,ar=['hkArray<CI>'],F=['for (int i = 0; i < m_i.getSize(); i++) { @{R} }','int i = 0; while (i < m_i.getSize()) { @{R} ++i; }','int i; for (i = 0; i < m_i.getSize(); ++i) { @{R} }','hkArray<CI>& q = m_i; for (int i = 0; i < q.m_size; i++) { @{R2} }'],R=['CI& c = m_i[i]; if (c.a) c.a->removeReference(); if (c.b) c.b->removeReference(); if (c.c) c.c->removeReference();','if (m_i[i].a) m_i[i].a->removeReference(); if (m_i[i].b) m_i[i].b->removeReference(); if (m_i[i].c) m_i[i].c->removeReference();','rr(m_i[i].a); rr(m_i[i].b); rr(m_i[i].c);','rr(m_i.m_data[i].a); rr(m_i.m_data[i].b); rr(m_i.m_data[i].c);'],R2=['if (q[i].a) q[i].a->removeReference(); if (q[i].b) q[i].b->removeReference(); if (q[i].c) q[i].c->removeReference();','rr(q[i].a); rr(q[i].b); rr(q[i].c);']),T,both('._ZN2CDD1Ev','00e5f918'),hk=HKV+'static inline void rr(const hkReferencedObject* p) { if (p) p->removeReference(); }\n')
+import os,re,itertools,swd,bat
+from multiprocessing.pool import ThreadPool
+S=os.environ['S']; s=open(S+'/c9g.cpp').read(); T=bat.target('00c9d710')
+fl=['-O3','-fno-strict-aliasing','-fno-exceptions']
+PI0='int i = 0; neg = 0; if (b[0] == \'+\') { i = 1; } else if (b[0] == \'-\') { i = 1; neg = 1; }'
+assert PI0 in s
+PI=[PI0,"int i; if (b[0] == '+') { i = 1; neg = 0; } else if (b[0] == '-') { i = 1; neg = 1; } else { i = 0; neg = 0; }","neg = 0; int i = 0; if (b[0] == '+') { i = 1; } else if (b[0] == '-') { i = 1; neg = 1; }","char g = 0; int i = 0; if (b[0] == '+') { i = 1; } else if (b[0] == '-') { i = 1; g = 1; } neg = g;","int i = 0; char g = 0; if (b[0] == '+') { i = 1; } else if (b[0] == '-') { i = 1; g = 1; } neg = g;","int i = 0; neg = 0; if (b[0] == '+') { i++; } else if (b[0] == '-') { neg = 1; i++; }","int i = 0; bool g = false; if (b[0] == '+') { i = 1; } else if (b[0] == '-') { i = 1; g = true; } neg = g;"]
+SG=['Rd* s','Rd* const s','Rd& s_','Is* t_','hk<Rd>']
+fs=[];nm=[]
+for pi,sg,sg2,ne,dv in itertools.product(range(7),range(4),range(4),(0,1,2),(0,1)):
+    x=s.replace(PI0,PI[pi])
+    def ch(x,k,fn,a):
+        if k==1: return x.replace(fn+'(Rd* s',fn+'(Rd* const s')
+        if k==2: return x.replace(fn+'(Rd* s',fn+'(Rd& s_').replace
+        return x
+    for k,fn,call in ((sg,'eat','eat('),(sg2,'ri','ri(')):
+        if k==1: x=x.replace(fn+'(Rd* s',fn+'(Rd* const s')
+        if k==2: 
+            a=x.index(fn+'(Rd* s'); b=x.index('\n',a); l=x[a:b].replace('(Rd* s','(Rd& s_',1).replace('s->','s_.').replace('eat(s)','eat(&s_)'); x=x[:a]+l+x[b:]
+        if k==3 and fn=='eat':
+            a=x.index(fn+'(Rd* s'); b=x.index('\n',a); l=x[a:b].replace('(Rd* s) {','(Rd* s_) { Rd* s = s_;',1); x=x[:a]+l+x[b:]
+        if k==3 and fn=='ri':
+            a=x.index(fn+'(Rd* s'); b=x.index('\n',a); l=x[a:b].replace('(Rd* s, T& out) {','(Is* t_, T& out) { Rd* s = t_->s;',1); x=x[:a]+l+x[b:]
+    if sg==2: x=x.replace('eat(s);','eat(*s);').replace('eat(&s_)','eat(s_)')
+    if sg2==2: x=x.replace('ri(t->s,','ri(*t->s,')
+    if sg2==3: x=x.replace('ri(t->s,','ri(t,')
+    if ne==1: x=x.replace('if (__builtin_expect(neg, 1))','if (neg)')
+    if ne==2: x=x.replace('if (__builtin_expect(neg, 1)) v = -v; out = (T)v;','out = (T)(neg ? -v : v);')
+    if dv: x=x.replace('U8 v = 0;','U8 v; v = 0;')
+    fs.append(x); nm.append((pi,sg,sg2,ne,dv))
+def g(t):
+    q=swd.compf('fn_00c9d710',t[0],t[1],fl)
+    if q=='x': return (9999,t[0],'')
+    I=q[1]; 
+    return (bat.sc(T,I),t[0],len(I),[y for y in I if re.match(r'b(eq|ne)-',y)])
+R=sorted(ThreadPool(4).map(g,list(enumerate(fs))))
+for r in R[:8]: print(r,nm[r[1]])
+for c,n in ((0,7),(1,4),(2,4),(3,3)): print(c,[(k,[r[0] for r in R if nm[r[1]][c]==k][0]) for k in range(n)])
+print([x for x in swd.ERR][:1])
+open(S+'/c9h.cpp','w').write(fs[R[0][1]])

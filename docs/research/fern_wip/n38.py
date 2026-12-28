@@ -1,0 +1,20 @@
+exec(open(__import__('os').environ['S']+'/n37.py').read().split('J=[(a,ty,H')[0])
+J=[]
+for w in itertools.product(range(4),range(4),range(3),range(3),range(3),range(2)):
+    a,b,c,d,e,h=w; x=H
+    x=x.replace('u32 base = 10; ',['u32 base = 10; ','u32 base; ','u32 base; base = 10; ',''][a])
+    if a==1: x=x.replace('base = 8; i += 1; }','base = 8; i += 1; } else base = 10;')
+    if a==3: x=x.replace('int i = 0; char g = 0;','u32 base = 10; int i = 0; char g = 0;')
+    x=x.replace('int i, int n, u32 base,',['int i, int n, u32 base,','int i, int n, const u32& base,','int i, int n, int base_,','int i, int n, u32 base_,'][b])
+    if b>=2: x=x.replace('{ U8 v = 0; const char* p','{ const u32 base = base_; U8 v = 0; const char* p')
+    x=x.replace('u32 d; if',['u32 d; if','int d; if','u32 d; u32 q = base; if'][c])
+    if c==1: x=x.replace('d >= base','(u32)d >= base')
+    if c==2: x=x.replace('d >= base','d >= q')
+    if d==1: x=x.replace('d >= base) break; v = v * base + d;','d < base) v = v * base + d; else break;')
+    if d==2: x=x.replace('v = v * base + d;','v = d + v * (U8)base;')
+    if e==1: x=x.replace('long long w;','U8 w;').replace('long long& out','U8& out')
+    if e==2: x=x.replace('long long w;','U8 w;').replace('long long& out','U8& out').replace('long long v = 0; char neg','U8 v = 0; char neg')
+    if h: x=x.replace('if (__builtin_expect(neg, 1)) v = -v; out = (T)v;','out = __builtin_expect(neg, 1) ? -v : v;')
+    J.append(('00c9e8e0','long long',x,w))
+R=sorted(ThreadPool(4).map(g,J)); print(R[:5])
+if R[0][0]==0: open(S+'/c9e8.cpp','w').write([x for a,t,x,w in J if w==R[0][3]][0]+f('00c9e8e0','long long'))

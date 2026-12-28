@@ -1,14 +1,16 @@
-from hj import *
-from hk1 import HKV,O1
-T=float(sys.argv[1]); W=sys.argv[2:]
-VF=lambda p,n: ' '.join('virtual void %s%d();'%(p,i) for i in range(n))
-Q4='char* q = b; char* r = b + 3; char* a1 = b + 1; char* a2 = b + 2; for (int i = 0; i < h; i++) { sx(*q, *r); q = r + 1; r += 4; sx(*a1, *a2); a1 += 4; a2 += 4; }'
-Q8='char* q = b; char* r = b + 7; char* a1 = b + 1; char* a6 = b + 6; char* a2 = b + 2; char* a5 = b + 5; char* a3 = b + 3; char* a4 = b + 4; for (int i = 0; i < h; i++) { sx(*q, *r); q = r + 1; r += 8; sx(*a1, *a6); a1 += 8; a6 += 8; sx(*a2, *a5); a2 += 8; a5 += 8; sx(*a3, *a4); a3 += 8; a4 += 8; }'
-G4='for (int i = 0; i < h; ++i) { char* q = b + i * 4; for (int j = 0; j < 2; j++) sx(q[j], q[3 - j]); }'
-L=[('00ca08f8','float','f',4),('00ca0fd0','u32','j',4),('00ca0ad0','u64','y',8),('00ca0d50','s64','x',8)]
-for ad,ty,mg,es in L:
-    if ad in W:
-        go(ad,'._ZN2OA1wE'+mg,'''struct SW : hkReferencedObject { '''+VF('s',1)+''' virtual int write(const void* b, int n); }; extern "C" void fn_00c86d2c(void* d, const void* s, int n);
-static inline void sx(char& a, char& b) { char t = a; a = b; b = t; }
-struct OA : hkReferencedObject { SW* m_w; hkBool m_sw; void w(%s f); void g(const void* p, int n) { if (m_sw) { @{D} char b[512]@{al}; const char* s = (const char*)p; while (len > 0) { if (len < 512) { k = rem; h = hr; } fn_00c86d2c(b, s, k); @{Q} m_w->write(b, k); len -= k; s += k; } } else m_w->write(p, n * %d); } };
-void OA::w(%s f) { g(&f, 1); }'''%(ty,es,ty),dict(O1,D=['int len = n * %d; int rem = len %% 512; int hr = rem / %d; int k = 512, h = %d;'%(es,es,512//es)],al=['',' __attribute__((aligned(16)))'],Q=[Q4 if es==4 else Q8]),T,[],hk=HKV)
+from k3 import *
+import os
+S=os.environ['S']
+print('-----')
+VT='typedef __vector float V4;\nstruct U { union { V4 v; float f[4]; }; U() { } U(V4 q) : v(q) { } float x() const { return f[0]; } float y() const { return f[1]; } float z() const { return f[2]; } void set(float a, float b, float c) { f[0] = a; f[1] = b; f[2] = c; } void set2(const float& a, const float& b, const float& c) { f[0] = a; f[1] = b; f[2] = c; } float operator[](int i) const { return f[i]; } float& at(int i) { return f[i]; } };\n'
+CV={'a':'static inline V4 cv(V4 q) { U s, d; s.v = q; d.set(s.x(), s.y(), s.z()); return d.v; }','b':'static inline V4 cv(V4 q) { U s(q); U d; d.set(s[0], s[1], s[2]); return d.v; }','c':'static inline V4 cv(const V4& q) { U s; s.v = q; U d; d.set2(s.f[0], s.f[1], s.f[2]); return d.v; }','d':'static inline void c3(U& a, const U& b) { a.set(b.x(), b.y(), b.z()); }\nstatic inline V4 cv(V4 q) { U s, d; s.v = q; c3(d, s); return d.v; }','e':'static inline void c3(U& a, const U& b) { float x = b.f[0], y = b.f[1], z = b.f[2]; a.f[0] = x; a.f[1] = y; a.f[2] = z; }\nstatic inline V4 cv(V4 q) { U s, d; s.v = q; c3(d, s); return d.v; }','f':'struct V3 { __attribute__((aligned(16))) float x, y, z; V3(const U& q) : x(q.f[0]), y(q.f[1]), z(q.f[2]) { } };\nstatic inline V4 cv(V4 q) { V3 d = V3(U(q)); return *(V4*)&d; }','g':'struct V3 { union { V4 v; struct { float x, y, z; }; }; V3(float a, float b, float c) { x = a; y = b; z = c; } };\nstatic inline V4 cv(V4 q) { U s(q); return V3(s.x(), s.y(), s.z()).v; }'}
+ORD=['o->f = g[x] != 0; o->a = cv(b[x]); o->c = cv(a[x]);','o->a = cv(b[x]); o->f = g[x] != 0; o->c = cv(a[x]);','o->a = cv(b[x]); o->c = cv(a[x]); o->f = g[x] != 0;']
+HD=['if (fn_000b9700(k) <= i) return 0; u16 x = fn_000b96f8(k) + i; if (cnt <= x) return 0; ','if (!gt(fn_000b9700(k), i)) return 0; u16 x = fn_000b96f8(k) + i; if (cnt <= x) return 0; ','u32 n = fn_000b9700(k); if (n <= (u32)i) return 0; u16 x = fn_000b96f8(k) + i; if (cnt <= x) return 0; ','int n = fn_000b9700(k); if (n <= i) return 0; u16 x = fn_000b96f8(k) + i; if (cnt <= x) return 0; ','if (!Sp(k).has(i)) return 0; u16 x = Sp(k).b() + i; if (cnt <= x) return 0; ','Sp s(k); if (!s.has(i)) return 0; u16 x = s.b() + i; if (cnt <= x) return 0; ','if (ck(k, i)) return 0; u16 x = fn_000b96f8(k) + i; if (cnt <= x) return 0; ']
+OUTS=['struct Out { bool f; V4 a, c; };','struct Out { bool f; U a, c; };']
+fs=[];nm=[]
+for c,o,h,ou,g in itertools.product(CV,ORD,range(7),(0,1),('u8*','bool*')):
+    x='extern "C" { u16 fn_000b9700(void*); u16 fn_000b96f8(void*); }\nstatic inline bool gt(u16 a, u16 b) { return a > b; }\nstatic inline bool ck(void* k, u16 i) { return !(fn_000b9700(k) > i); }\nstruct Sp { void* k; Sp(void* q) : k(q) { } u16 n() const { return fn_000b9700(k); } u16 b() const { return fn_000b96f8(k); } bool has(u16 i) const { return n() > i; } };\n'+VT+CV[c]+'\n'+OUTS[ou]+'\nstruct P { u32 v; u32 ff; u32 cnt; int tag; void* r; u32 w; void* m24; void* m28; V4* a; V4* b; u32* e; GT g; int go(void* k, u16 i, Out* o) const { '
+    x+=HD[h]+'if (!m24) return 0; '+(o if not ou else o.replace('o->a','o->a.v').replace('o->c','o->c.v'))
+    x+=' return 1; } };\nextern "C" int @(P* p, void* k, u16 i, Out* o) { return p->go(k, i, o); }\n'
+    fs.append(x.replace('GT',g)); nm.append((c,ORD.index(o),h,ou,g))
+r=G('00bdddbc',fs,D=90,th=1); print(nm[r[1]])

@@ -1,50 +1,77 @@
-from hj import *
-from hk1 import HKV,O1
-import threading
-T=float(sys.argv[1]); W=sys.argv[2:]
-VF=lambda p,n: ' '.join('virtual void %s%d();'%(p,i) for i in range(n))
-HV='''struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } void zero() { const V4 z = {0,0,0,0}; q = z; } void set(float a, float b, float c, float d) { union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q; } };
+from k3 import *
+import os,sys,random,time
+S=os.environ['S']
+print('-----')
+CM='// Table of slots linked by 1-based 16-bit indices: the destructor moves every used slot to the free list.\n'
+D=dict(
+ AT=['En* at(u16 i) const { return b->at(i); }','En* at(u16 i) const { return b->at2(i); }','En* at(u16 i) const { return b->at3(i); }','En* at(u16 i) const { return b->at4(i); }','En* at(u16 i) const { return b->at5(i); }','En* at(u16 i) const { En* r = 0; if (i) r = &b->d[i - 1]; return r; }','En* at(u16 i) const { En* r; if (i != 0) r = &b->d[i - 1]; else r = 0; return r; }','En* at(u16 i) const { return i ? &b->d[i - 1] : 0; }','En* at(u16 i) const { if (i == 0) return 0; return b->d + i - 1; }','En* at(const u16& i) const { if (i) return &b->d[i - 1]; return 0; }','En* at(u32 i) const { return i ? &b->d[i - 1] : 0; }'],
+ IX=['u16 ix(En* e) const { return b->ix(e); }','u16 ix(En* e) const { return b->ix2(e); }','u16 ix(En* e) const { return b->ix3(e); }','u16 ix(En* e) const { return b->ix4(e); }','u16 ix(En* e) const { u16 r; if (e) r = ((u32)e - (u32)b->d) / sizeof(En) + 1; else r = 0; return r; }','u16 ix(En* e) const { if (e) return ((u32)e - (u32)b->d) / sizeof(En) + 1; else return 0; }','u16 ix(En* e) const { return e != 0 ? ((u32)e - (u32)b->d) / sizeof(En) + 1 : 0; }','u16 ix(En* e) const { if (!e) return 0; return ((u32)e - (u32)b->d) / sizeof(En) + 1; }','u32 ix(En* e) const { return e != 0 ? ((u32)e - (u32)b->d) / sizeof(En) + 1 : 0; }','u16 ix(En* e) const { u16 r = 0; if (e) r = ((u32)e - (u32)b->d) / sizeof(En) + 1; return r; }','u16 ix(const En* e) const { return e == 0 ? 0 : (u16)(((u32)e - (u32)b->d) / sizeof(En) + 1); }'],
+ IN=['v = d; k = 0; nx = 0; pv = 0;','k = 0; v = d; nx = 0; pv = 0;','k = 0; v = d; pv = 0; nx = 0;','v = d; k = 0; pv = 0; nx = 0;'],
+ LP=['for (En* e = first; e; ) { last = e; NN I1; ST; e = n; }','last = first; while (last) { NN I1; e_ ST2; if (!n) break; last = n; }','last = first; if (last) for (;;) { NN2 I2; ST2; if (!n) break; last = n; }','for (last = first; last; ) { NN2 I2; ST2; if (n) last = n; else break; }','if (first) { En* e = first; do { last = e; NN I1; ST; e = n; } while (e); }','En* e = first; while (e) { NN I1; ST; last = e; e = n; }','En* e = first; if (e) while (1) { last = e; NN I1; ST; if (!n) break; e = n; }','En* e = first; while (e) { last = e; NN I1; ST; if (n == 0) break; e = n; }','En* n = first; while (n) { last = n; n = at(last->nx); I2; ST2; }','En* n = first; while (n) { En* e = n; last = n; n = at(e->nx); I1; ST; }','for (En* n = first; n; ) { last = n; n = at(n->nx); I2; ST2; }'],
+ NX=['at(#->nx)','next(#)','nxr(#)'],
+ I=['#->init(df)','rs(#)','*# = En(df)'],
+ ST=['#->nx = ix(n)','setn(#, n)'],
+ FI=['En* first = 0; En* last = 0; first = at(u.hd);','En* last = 0; En* first = 0; first = at(u.hd);','En* last = 0; En* first = at(u.hd);','En* first = at(u.hd); En* last = 0;','En* last = 0; En* const first = at(u.hd);'],
+ TL=['En* t = at(f.tl); if (t) { t->nx = ix(first); f.tl = ix(last); f.n += u.n; } else { f = u; }',
+     'En* t = at(f.tl); if (t) { t->nx = ix(first); f.tl = ix(last); f.n += u.n; } else { f.hd = u.hd; f.tl = u.tl; f.n = u.n; }',
+     'if (En* t = at(f.tl)) { setn(t, first); f.tl = ix(last); f.n = f.n + u.n; } else { f = u; }',
+     'En* t = at(f.tl); if (!t) { f = u; } else { t->nx = ix(first); f.tl = ix(last); f.n += u.n; }'],
+ CL=['u.n = 0; u.hd = 0; u.tl = 0;','u.hd = 0; u.tl = 0; u.n = 0;','u.clear();','u.n = u.hd = u.tl = 0;','u.tl = 0; u.hd = 0; u.n = 0;'],
+ MS=['if (ex) fn_00bc2f30((char*)b->d + ex, 0, cap * 2);','if (ex) fn_00bc2f30((void*)((u32)b->d + ex), 0, cap * 2);','if (ex) fn_00bc2f30((void*)(ex + (u32)b->d), 0, cap * 2);','if (u16* g = gen()) fn_00bc2f30(g, 0, cap * 2);','if (ex) fn_00bc2f30(ex + (char*)b->d, 0, cap * 2);'],
+ W=['~T() { t.removeAll(); }','~T() { Ta& q = t; q.removeAll(); }','void all() { t.removeAll(); } ~T() { all(); }'],
+ DF=['u32','void*'],
+ CP=['','Li& operator=(const Li& o) { hd = o.hd; tl = o.tl; n = o.n; return *this; }'],
+)
+K=list(D)
+def mk(d,a):
+    lp=d['LP'].replace('e_ ','').replace('NN2','En* n = '+d['NX'].replace('#','last')+';')
+    lp=lp.replace('NN','En* n = '+d['NX'].replace('#','last' if 'ST2' in lp else 'e')+';').replace('ST2',d['ST'].replace('#','last')).replace('ST',d['ST'].replace('#','e')).replace('I2',d['I'].replace('#','last')).replace('I1',d['I'].replace('#','last' if 'last)) {' in lp and 0 else 'e'))
+    if lp.startswith('last = first; while'): lp=lp.replace('e->','last->').replace('(e)','(last)').replace('*e ','*last ')
+    d=dict(d); d['LP']=lp
+    x='''extern "C" void* fn_00bc2f30(void*, int, u32);
+void operator delete(void* p) throw() __asm__("fn_01056574");
+struct En { VT v; u32 k; u16 nx; u16 pv; En() { } En(VT d) { @IN } void init(VT d) { @IN } };
+struct Bl { En* d;
+  En* at(u16 i) { return i ? &d[i - 1] : 0; } En* at2(u16 i) { if (i == 0) return 0; return &d[i - 1]; } En* at3(u32 i) { return i ? d + (i - 1) : 0; } En* at4(u16 i) { if (i) return d + i - 1; else return 0; } En* at5(u16 i) { En* r = 0; if (i) r = &d[i - 1]; return r; }
+  u16 ix(En* e) { return e ? ((u32)e - (u32)d) / sizeof(En) + 1 : 0; } u16 ix2(En* e) { if (e == 0) return 0; return ((u32)e - (u32)d) / sizeof(En) + 1; } u32 ix3(En* e) { return e ? ((u32)e - (u32)d) / sizeof(En) + 1 : 0; } u16 ix4(En* e) { u16 r = 0; if (e) r = ((u32)e - (u32)d) / sizeof(En) + 1; return r; } };
+struct Li { u16 hd, tl, n; @CP void clear() { n = 0; hd = 0; tl = 0; } };
+struct Ta { Li u; Li f; Bl* b; u32 ex; u8 id; u8 q; u16 cap; VT df;
+  @AT
+  @IX
+  u16* gen() const { return ex ? (u16*)((char*)b->d + ex) : 0; }
+  En* nxr(const En* e) const { return e->nx ? b->d + (e->nx - 1) : 0; } En* next(En* e) const { return at(e->nx); } void rs(En* e) { e->init(df); }
+  void setn(En* e, En* n) { e->nx = ix(n); }
+  void removeAll() { @FI @LP @TL @CL @MS } };
+struct T { virtual @W; Ta t; };
 '''
-B22='''struct B22 : hkBaseObject { u16 m_mem, m_ref; B22() { m_ref = 1; } virtual ~B22() {} void* operator new(__SIZE_TYPE__ n) { B22* b = static_cast<B22*>(TM->allocateChunk(n, 22)); b->m_mem = (u16)n; return b; } void operator delete(void* p) { TM->deallocateChunk(p, static_cast<B22*>(p)->m_mem, 22); } };
-'''
-D=[]
-def F(a_,sym,body,more=(),**o): D.append((a_,sym,body,list(more),o))
-
-
-
-SPL='static inline V4 spl(float f) { union { V4 q; float r[4]; } u; u.r[0] = f; return vec_splat(u.q, 0); }\n'
-IQ='static inline V4 isq(V4 l) { const V4 z = {0,0,0,0}; V4 r = vec_rsqrte(l); vector bool int m = vec_cmpeq(z, l); V4 rr = vec_madd(r, r, z); V4 h = vec_madd(r, g_0120e230, z); V4 e = vec_madd(vec_nmsub(l, rr, (V4){1.0f,1.0f,1.0f,1.0f}), h, r); return vec_sel(e, z, m); }'
-def O_(n): return VF('o',n)
-TF='struct Tf { hkV c[4]; };'
-def AR(el,dcl,pb): return dcl+' struct Ar { '+el+'* d; int n; int c; void rs(int k) __asm__("fn_00c86620"); '+el+'& ex() { if (n == (c & 0x3fffffff)) rs(sizeof('+el+')); '+el+'& r = d[n]; n++; return r; } void pb(const '+el+'& v) { if (n == (c & 0x3fffffff)) rs(sizeof('+el+')); '+pb+' } };'
-PB=['d[n] = v; n++;','d[n++] = v;']
-RL='static inline int ix(const hkArray<void*>& a, void* p) { for (int i = 0; i < a.m_size; i++) { if ((int)a[i] == (int)p) return i; } return -1; } static inline void rm(hkArray<void*>& a, int i) { a.m_size--; a.m_data[i] = a.m_data[a.m_size]; } '
-AGH='struct Mg; struct C0 : hkReferencedObject { Mg* m_8; C0(Mg* m) : m_8(m) {} static void* operator new(__SIZE_TYPE__ n) { hkReferencedObject* b = static_cast<hkReferencedObject*>(TM->allocateChunk(n, 32)); b->m_memSizeAndFlags = (u16)n; return b; } virtual void a0(); }; struct C1 : C0 { C1(Mg* m) : C0(m) {} virtual void a1(); }; struct Cd { const char* m_0; }; struct A3 { void* d; int n; int c; A3() : d(0), n(0), c(0x80000000) {} };'
-SC='struct SC { '+O_(6)+' virtual void ar(int c, const char* n, const void* p, int u, int a); }; extern "C" int fn_00cd9adc(int n); template <class T> static inline void sa(SC* c, const char* nm, const hkArray<T>& a) { if (a.m_capacityAndFlags >= 0) { int s = fn_00cd9adc((a.m_capacityAndFlags & 0x3fffffff) * sizeof(T)); c->ar(3, nm, a.m_data, a.m_size * sizeof(T), s); } }'
-AC='struct Ca { char* d; int n; int c; void rr(int n, int s) __asm__("fn_00c86700"); void rv(int k) { const int o = c & 0x3fffffff; if (@{q}) { @{r} } } };'
-R2=['const int c2 = o * 2; rr(k < c2 ? c2 : k, 1);','const int c2 = 2 * o; rr(k > c2 ? k : c2, 1);']
-RM=['const int n = --a.m_size; for (int j = i; j < n; j++) a.m_data[j] = a.m_data[j + 1];','a.m_size--; for (int j = i; j < a.m_size; j++) a.m_data[j] = a.m_data[j + 1];','a.m_size--; for (int j = i; j < a.m_size; ++j) { a[j] = a[j + 1]; }']
-BD=HV+'struct Bd { u8 z[416]; hkV m_416; void w(float f) __asm__("fn_00df68f0"); void rr() __asm__("fn_00c922e8"); }; struct SO { u32 z[8]; hkArray<Bd*> m_32; Bd* r(int i); void q(); }; static inline void rc(hkArray<Bd*>& a, int i) { @{m} } static inline float g3(const hkV& v) { @{g} }\n'
-G3=['hkV t; t.q = vec_splat(v.q, 3); return t(0);','union { V4 q; float f[4]; } t; t.q = vec_splat(v.q, 3); return t.f[0];']
-AAB=HV+TF+' struct Aa { hkV a, b; }; struct Sh { '+O_(8)+' virtual void x(const Tf& t, float r, Aa& o) const; }; struct Ci { u32 z[8]; float m_32; }; struct Wd { u32 z[29]; const Ci* m_116; };'
-DL=' void operator delete(void* p) { hkReferencedObject* b = static_cast<hkReferencedObject*>(p); TM->deallocateChunk(p, b->m_memSizeAndFlags, %d); } '
-CI='extern "C" { void fn_00c924ac(); void fn_00c918a4(); } struct Md { u32 m_0; u16 m_4; short m_6; Md() @{md} }; struct En; struct Dt; struct CI : hkReferencedObject { void* m_8; hkReferencedObject* m_12; void* m_16; hkReferencedObject* m_20; hkReferencedObject* m_24; u8 m_28; hkBool m_29, m_30; u8 y; @{ms} CI(hkReferencedObject* a, hkReferencedObject* b, hkReferencedObject* d, u8 p); virtual ~CI(); };\nCI::CI(hkReferencedObject* a, hkReferencedObject* b, hkReferencedObject* d, u8 p) @{il} { @{b} fn_00c924ac(); m_20->addReference(); if (m_24) m_24->addReference(); m_12->addReference(); fn_00c918a4(); }'
-import random
-R=random.Random(11); bs=[]
-st=['m_12 = d;','m_28 = p;','m_29 = true;','m_8 = 0;','m_30 = false;','m_32.in();','m_20 = a;','m_24 = b;','m_52 = -16;','m_16 = 0;','m_40 = 0;','m_44 = 0;','m_48 = 0;']
-for i in range(500):
-    k=list(st)
-    for q in range(R.randint(1,4) if i else 0):
-        x=k.pop(R.randrange(len(k))); k.insert(R.randrange(len(k)+1),x)
-    bs.append(' '.join(k))
-for a,m in (('00de9d0c','C2'),('00dea024','C1')):
-    F(a,'._ZN2CI%sEP18hkReferencedObjectS1_S1_h'%m,CI,ms=['Md m_32; void* m_40; void* m_44; void* m_48; int m_52;'],md=['{ m_4 = 0; m_6 = -32768; m_0 = 0; }','{ m_0 = 0; m_4 = 0; m_6 = -32768; }','{ m_6 = -32768; m_0 = 0; m_4 = 0; }'],il=[''],b=bs)
-F('00d8d030','._ZNK2TS1gERK2TffR2Aa',HV+'struct Tf { hkV c[4]; }; struct Aa { hkV a, b; }; struct Sh { '+O_(8)+' virtual void x(const Tf& t, float r, Aa& o) const; }; struct TS { u32 z[6]; const Sh* m_24; u32 y; hkV m_32; void g(const Tf& t, float r, Aa& o) const; }; static inline void rt(hkV& d, const Tf& t, const hkV& v) { const V4 z = {0,0,0,0}; V4 a = vec_madd(vec_splat(v.q, 0), t.c[0].q, z); a = vec_madd(vec_splat(v.q, 1), t.c[1].q, a); d.q = vec_madd(vec_splat(v.q, 2), t.c[2].q, a); }\nvoid TS::g(const Tf& t, float r, Aa& o) const { const hkV& v = m_32; @{x} hkV d; rt(d, @{t}, v); hkV& a = o.a; a.q = vec_add(a.q, d.q); hkV& b = o.b; b.q = vec_add(b.q, d.q); }',t=['t','*(const Tf*)t.c'],x=['const Sh* s = m_24; s->x(t, r, *(Aa*)&o.a);','const Sh* s = m_24; const Tf& u = t; s->x(u, r, *(Aa*)&o.a);','const Sh* s = m_24; const Tf* u = &t; s->x(*u, r, *(Aa*)&o.a);','const Sh* s = m_24; s->x((const Tf&)t.c, r, (Aa&)o.a);'])
-DA=['static inline u32 nz(int x) { return x != 0; }']
-F('00dd5068','._ZN2SM1wEPvi','struct Tr { u32 a, b, c; u32 m_12; }; extern "C" void fn_00da39f8(u32 i, void* s, u32 k, u32* w); struct SM { u32 z[5]; u8 m_20; u32 y[3]; hkArray<Tr> m_36; u32 x[4]; u8 m_64; void w(void* s, int k); };\nvoid SM::w(void* s, int k) { m_64 = k; const @{bt} q = @{q}; for (int i = 0; i < m_36.getSize(); i++) fn_00da39f8(i, s, @{cc}, &m_36[i].m_12); m_20 = 1; }',cc=['q','(u32)q'],bt=['bool','int','u32','u8'],q=['k != 5','(k ^ 5) != 0','k - 5 ? 1 : 0'])
-if __name__=='__main__':
-    for a,sym,body,more,o in D:
-        if W and a not in W: continue
-        if os.path.exists(S+'/hkok/%s.cpp'%a): continue
-        try: go(a,sym,body,dict(O1,**o),T,more,hk=HKV)
-        except Exception as e: print(a,'ERR',repr(e)[:200])
+    for k in sorted(K,key=len,reverse=True): 
+        if k not in('DF','NX','I','ST'): x=x.replace('@'+k,d[k])
+    if d['W'].startswith('void all'): x=x.replace('virtual void all() { t.removeAll(); } ~T()','void all() { t.removeAll(); } virtual ~T()')
+    n='tab_'+a
+    x=x.replace('VT',d['DF'])
+    import re
+    x=re.sub(r'\bT\b',n,x)
+    # force emission without extra symbols: out-of-line destructor
+    m=re.search(r'virtual ~%s\(\) \{ (.*?) \}'%n,x)
+    x=x.replace(m[0],'virtual ~%s()'%n)+'%s::~%s() { %s }\n'%(n,n,m[1])
+    return W+x
+def climb(a,secs,seed,th=3,n=30,start=None):
+    random.seed(seed); best=None; t0=time.time(); seen=set()
+    cur={k:random.choice(D[k]) for k in K}; cs=9999
+    if start: cur.update(start)
+    sy='_ZN12tab_%sD%dEv'%(a,0 if a=='00c2be40' else 1)
+    while time.time()-t0<secs:
+        ps=[]
+        for _ in range(n):
+            d=dict(cur)
+            for k in random.sample(K,random.choice((1,1,2,3))): d[k]=random.choice(D[k])
+            t=tuple(d[k] for k in K)
+            if t in seen: continue
+            seen.add(t); ps.append(d)
+        if not ps: cur={k:random.choice(D[k]) for k in K}; continue
+        r=go(a,[mk(d,a) for d in ps],D=0,th=th,sym=sy,out=S+'/tmp_%s.cpp'%a)
+        if r[0]<cs: cs=r[0]; cur=ps[r[1]]
+        if best is None or r[0]<best[0]: best=(r[0],r[3]); open(S+'/h_%s.cpp'%a,'w').write(r[3]); print('**',a,r[0],r[2],{k:D[k].index(cur[k]) for k in K})
+        if best[0]==0: open(S+'/q3/sg_%s.cpp'%a,'w').write(CM+r[3]); break
+    return best
+if __name__=='__main__': climb(sys.argv[1],float(sys.argv[2]),int(sys.argv[3]))

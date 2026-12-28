@@ -1,27 +1,30 @@
-from hj import *
-from hk1 import HKV,O1
-T=float(sys.argv[1]); W=sys.argv[2:]
-VF=lambda p,n: ' '.join('virtual void %s%d();'%(p,i) for i in range(n))
-def both(s,a): return [(s.replace('C1E','C2E').replace('D1E','D2E'),a)]
-if '1' in W:
-    go('00d83480','._ZN2SQC1EPKPK18hkReferencedObjectiRK2Tr','''extern const V4 g_01216560, g_0120e530[16];
-struct hkV { V4 q; void rc(const hkV& s) { set(1.0f / s(0), 1.0f / s(1), 1.0f / s(2)); } void sa(float e) { union { V4 q; float r[4]; } t; t.r[0] = e; q = vec_splat(t.q, 0); } int eq3(const hkV& b, float e) const { @{eq} } };
-extern hkV g_01557280; struct Ro { V4 m[3]; hkBool aeq(const Ro& o, float e) const __asm__("fn_00cc09dc"); }; extern Ro g_015571c0; struct Tr { Ro r; hkV t; };
-struct Qu { V4 q; void set(const Ro& r) __asm__("fn_00c8ac04"); Qu() {} Qu(const Ro& r) { set(r); } }; struct QT { Qu r; hkV t; };
-struct Sb { u8 m_t, m_st; u16 m_2; const void* m_4; u16 m_8, m_10; const void* m_12; u32 m_16; Sb(int t)@{cj} { @{cb} } };
-static inline void c4(void* d, const void* s, int n) { @{c4} }
-struct SQ : Sb { const hkReferencedObject** m_20; int m_24; hkBool m_28, m_29, m_30; QT m_32; SQ(const hkReferencedObject* const* s, int n, const Tr& t); };
-SQ::SQ(const hkReferencedObject* const* s, int n, const Tr& t) : Sb(1)@{in} { @{tr} @{al} @{cp} for (int i = 0; i < n; i++) m_20[i]->addReference(); @{f1} @{f2} }''',dict(O1,pd=Perm(['union { V4 q; float r[4]; } t; t.r[0] = e;','V4 d = vec_sub(q, b.q);','V4 nz = @{NZ};','V4 a = vec_andc(d, nz);','V4 sp = vec_splat(t.q, 0);','vector bool int k = @{MB};']),NZ=['g_01216560','{-0.0f,-0.0f,-0.0f,-0.0f}'],c1=['sp, a'],c2=['vec_or(m, k)','vec_or(k, m)'],eq=['@{pd} vector bool int m = vec_cmpge(@{c1}); m = @{c2}; return vec_all_eq((vector unsigned int)m, (vector unsigned int)vec_splat_s32(-1));','V4 d = vec_sub(q, b.q); @{ab} union { V4 q; float r[4]; } t; t.r[0] = e; @{cmp}','union { V4 q; float r[4]; } t; t.r[0] = e; V4 d = vec_sub(q, b.q); @{ab} @{cmp}','V4 d = vec_sub(q, b.q); union { V4 q; float r[4]; } t; t.r[0] = e; @{ab} @{cmp}','V4 d = vec_sub(q, b.q); @{ab} hkV h; h.sa(e); vector bool int m = vec_cmpge(h.q, a); m = vec_or(m, @{MB}); return vec_all_eq((vector unsigned int)m, (vector unsigned int)vec_splat_s32(-1));','hkV h; h.sa(e); V4 d = vec_sub(q, b.q); @{ab} vector bool int m = vec_cmpge(h.q, a); m = vec_or(m, @{MB}); return vec_all_eq((vector unsigned int)m, (vector unsigned int)vec_splat_s32(-1));'],MB=['(vector bool int)vec_ld(224, (const float*)g_0120e530)','(vector bool int)g_0120e530[14]','(vector bool int)vec_ld(224, (const u8*)g_0120e530)'],
-     ab=['V4 a = vec_abs(d);','V4 a = vec_andc(d, (V4)vec_sl(vec_splat_u32(-1), vec_splat_u32(-1)));','V4 a = vec_andc(d, g_01216560);','const V4 nz = {-0.0f,-0.0f,-0.0f,-0.0f}; V4 a = vec_andc(d, nz);'],
-     cmp=['return vec_all_eq((vector unsigned int)vec_or((vector unsigned int)vec_cmpge(vec_splat(t.q, 0), a), (vector unsigned int)@{MB}), (vector unsigned int)vec_splat_s32(-1));','vector bool int m = vec_cmpge(vec_splat(t.q, 0), a); m = vec_or(m, @{MB}); return vec_all_eq((vector unsigned int)m, (vector unsigned int)vec_splat_s32(-1));','vector unsigned int m = (vector unsigned int)vec_cmpge(vec_splat(t.q, 0), a); m = vec_or(m, (vector unsigned int)@{MB}); return vec_all_eq(m, (vector unsigned int)vec_splat_s32(-1));','vector bool int m = vec_cmpge(vec_splat(t.q, 0), a); m = vec_or(m, @{MB}); return vec_all_eq((vector signed int)m, vec_splat_s32(-1));'],
-     cj=['',': m_t(t)',': m_t(t), m_st(1)'],cb=Perm(['m_t = t;','m_10 = 1;','m_st = 1;','m_8 = 0;','m_2 = 0;','m_12 = 0;','m_4 = 0;','m_16 = 0;']),
-     c4=['@{ni} for (int i = 0; i < n; ++i) { ((u32*)d)[i] = ((const u32*)s)[i]; }','@{ni} u32* a = (u32*)d; const u32* b = (const u32*)s; for (int i = 0; i < n; ++i) a[i] = b[i];','for (int i = 0; i < @{nh}; ++i) { ((u32*)d)[i] = ((const u32*)s)[i]; }','int k = @{nh}; for (int i = 0; i < k; ++i) { ((u32*)d)[i] = ((const u32*)s)[i]; }'],nh=['(n >> 2)','int((u32)n >> 2)','n / 4'],ni=['n >>= 2;','n = (u32)n >> 2;','n /= 4;'],**{'in':['']},tr=['m_32.r.set(t.r); m_32.t = t.t;'],al=['const hkReferencedObject** p = (const hkReferencedObject**)TM->allocateChunk(n * 4, 40); m_30 = true; m_24 = n; m_20 = p;','void* p = TM->allocateChunk(n * 4, 40); m_20 = (const hkReferencedObject**)p; m_30 = true; m_24 = n;','m_20 = (const hkReferencedObject**)TM->allocateChunk(n * 4, 40); m_24 = n; m_30 = true;','m_24 = n; m_20 = (const hkReferencedObject**)TM->allocateChunk(n * 4, 40); m_30 = true;','m_30 = true; m_24 = n; m_20 = (const hkReferencedObject**)TM->allocateChunk(n * 4, 40);','m_30 = true; m_20 = (const hkReferencedObject**)TM->allocateChunk(n * 4, 40); m_24 = n;'],cp=['c4(m_20, s, n * sizeof(void*));','c4(m_20, s, n * 4);','c4(m_20, s, m_24 * 4);'],
-     f1=['m_28 = !m_32.t.eq3(g_01557280, 0.001f);','m_28 = !hkBool(m_32.t.eq3(g_01557280, 0.001f));'],f2=['m_29 = !t.r.aeq(g_015571c0, 0.001f);']),T,both('._ZN2SQC1EPKPK18hkReferencedObjectiRK2Tr','00d83668'),hk=HKV)
-if '2' in W: # sampled height field
-    go('00d97754','._ZN2SHC1ERK2Cih',"""struct hkV { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; }
- void set(float a, float b, float c, float d = 0) { @{se} } void mul(const hkV& a) { const V4 z = {0,0,0,0}; q = vec_madd(q, a.q, z); } void rc(const hkV& s) { set(1.0f / s(0), 1.0f / s(1), 1.0f / s(2)); } void sa(float e) { union { V4 q; float r[4]; } t; t.r[0] = e; q = vec_splat(t.q, 0); } void sm(const hkV& a, float f) { mul4(f, a); } void m4(float f) { const V4 z = {0,0,0,0}; union { V4 q; float r[4]; } t; t.r[0] = f; q = vec_madd(q, vec_splat(t.q, 0), z); } void mul4(float f, const hkV& a) { const V4 z = {0,0,0,0}; union { V4 q; float r[4]; } t; t.r[0] = f; q = vec_madd(a.q, vec_splat(t.q, 0), z); } };
-extern "C" float fn_01056b74(); static inline bool gf(float a, float b) { return a > b; } static inline bool lf(float a, float b) { return a < b; }
-struct Ci { hkV m_s; int m_x, m_z; float m_min, m_max; @{bt} m_p; }; struct Sh : hkReferencedObject { u32 m_8; int m_12; Sh(int t) : m_8(0), m_12(t) {} virtual void s0(); }; struct HF : Sh { HF(int t) : Sh(t) {} virtual void h0(); };
-struct SH : HF { int m_16, m_20; float m_24; @{bt} m_28; u8 m_29; hkV m_32, m_48, m_64, m_80; SH(const Ci& c, u8 ty); virtual void t0(); };
-SH::SH(const Ci& c, u8 ty) : HF(13) { @{h} m_80.set(float(@{x1}), c.m_max - c.m_min, float(@{z1}), 0); m_80.mul(c.m_s); @{mm} if (@{cn}) { m_24 = -1.0f; m_80(1) = -1.0f; } else { m_24 = (@{sm}) * 0.5f * c.m_s(1); } @{tl} }""",dict(O1,sv=['hkV v; v.mul4(fn_01056b74(), sc); v','hkV v; v.sm(sc, fn_01056b74()); v'],cs=['c.m_s','cs'],si=['sc = c.m_s','sc.q = c.m_s.q','const hkV& cs = c.m_s; sc = cs'],se=['union { V4 q; float r[4]; } t; t.r[0] = a; t.r[1] = b; t.r[2] = c; t.r[3] = d; q = t.q;'],bt=['hkBool','u8'],h=Perm(['m_29 = ty;','m_16 = c.m_x;','m_20 = c.m_z;','m_28 = c.m_p;']),x1=['c.m_x - 1.0f','m_16 - 1.0f','(float)c.m_x - 1.0f'],z1=['c.m_z - 1.0f','m_20 - 1.0f'],ms=['m_32','sc'],mm=['float mn = c.m_min, mx = c.m_max;','float mx = c.m_max, mn = c.m_min;','float mx = c.m_max; float mn = c.m_min;','float mn = c.m_min; float mx = c.m_max;','const float& mx = c.m_max; const float& mn = c.m_min;'],cn=['mn > mx','gf(c.m_min, c.m_max)','c.m_min > c.m_max','lf(c.m_max, c.m_min)','mx < mn'],sm=['mn + mx','c.m_min + c.m_max','c.m_max + c.m_min','mx + mn'],
-   tl=['hkV& sc = m_32; sc = c.m_s; m_48.set(1.0f / c.m_s(0), 1.0f / c.m_s(1), 1.0f / c.m_s(2), 0); @{fc}','hkV& sc = m_32; sc = c.m_s; m_48.set(1.0f / c.m_s(0), 1.0f / c.m_s(1), 1.0f / c.m_s(2)); @{fc}','hkV& sc = m_32; @{si}; m_48.rc(@{cs}); @{fc}','m_32 = c.m_s; m_48.set(1.0f / c.m_s(0), 1.0f / c.m_s(1), 1.0f / c.m_s(2), 0); @{fc}','m_32 = c.m_s; m_48.set(1.0f / c.m_s(0), 1.0f / c.m_s(1), 1.0f / c.m_s(2)); @{fc}','m_32 = c.m_s; float a = 1.0f / c.m_s(0); float b = 1.0f / c.m_s(1); float d = 1.0f / c.m_s(2); m_48.set(a, b, d, 0); @{fc}'],fc=['float f = fn_01056b74(); hkV v; union { V4 q; float r[4]; } t; t.r[0] = f; { const V4 z = {0,0,0,0}; v.q = vec_madd(@{ms}.q, vec_splat(t.q, 0), z); } v(1) = 0; m_64 = v;','hkV v, w; w.sa(fn_01056b74()); { const V4 z = {0,0,0,0}; v.q = vec_madd(@{ms}.q, w.q, z); } v(1) = 0; m_64 = v;','hkV v; v.sm(@{ms}, fn_01056b74()); v(1) = 0; m_64 = v;','hkV v; v = @{ms}; v.m4(fn_01056b74()); v(1) = 0; m_64 = v;','@{sv}(1) = 0; m_64 = v;','float f = fn_01056b74(); hkV v; v.mul4(f, @{ms}); v(1) = 0; m_64 = v;','hkV v; v.mul4(fn_01056b74(), @{ms}); v(1) = 0.0f; m_64 = v;']),T,both('._ZN2SHC1ERK2Cih','00d97924'),hk=HKV)
+import os,re,itertools,swd,bat
+from multiprocessing.pool import ThreadPool
+S=os.environ['S']; s=open(S+'/c9f.cpp').read(); T=bat.target('00c9d710')
+fl=['-O3','-fno-strict-aliasing','-fno-exceptions']
+i=s.index('template <class T>'); j=s.index('extern "C" Is*'); p=s.index('static inline int parse')
+s0=s[:p]; PA=s[p:i]
+E=['out = (T)(neg ? -v : v);','if (neg) v = -v; out = (T)v;','if (neg) { v = -v; } out = (T)v;','if (__builtin_expect(neg, 1)) v = -v; out = (T)v;','return neg ? -v : v;','if (neg) v = -v; return v;','if (neg) return -v; return v;']
+PI=['int i = 0; neg = 0; if (b[0] == \'+\') { i = 1; } else if (b[0] == \'-\') { i = 1; neg = 1; }',"int i = 0; if (b[0] == '+') { i = 1; } else if (b[0] == '-') { i = 1; neg = 1; }","int i = 0; if (b[i] == '+') { i++; } else if (b[i] == '-') { neg = 1; i++; }","int i = 0; neg = b[0] == '-'; if (b[0] == '+' || neg) i = 1;"]
+assert PI[0] in PA
+B=['if (n) { int k = parse(buf, n, v, neg); s->rewindToMark(); s->skip(k); }','if (n) { int k; k = parse(buf, n, v, neg); s->rewindToMark(); s->skip(k); }','if (n) { long long w; int k = parse(buf, n, w, neg); v = w; s->rewindToMark(); s->skip(k); }','if (n) { U8 w; int k = parse(buf, n, w, neg); v = w; s->rewindToMark(); s->skip(k); }','int k = 0; if (n) { k = parse(buf, n, v, neg); s->rewindToMark(); s->skip(k); }']
+fs=[];nm=[]
+for e,pi,b,vt,nt,ini,dg in itertools.product(range(7),range(4),range(5),('long long','U8'),('char',),(0,1),(0,1)):
+    vv,nn=vt+' v = 0;',nt+' neg = 0;'
+    bd='eat(s); char buf[256]; '+(nn+' '+vv if ini else vv+' '+nn)+' s->setMark(255); int n = s->read(buf, 255); '+B[b]+' '+E[e]
+    if 'return' in E[e]: r='static inline '+vt+' rv(Rd* s) { '+bd+' }\ntemplate <class T> static inline void ri(Rd* s, T& out) { out = (T)rv(s); }\n'
+    else: r='template <class T> static inline void ri(Rd* s, T& out) { '+bd+' }\n'
+    ot='U8' if (b==3 or (b!=2 and vt=='U8')) else 'long long'
+    x0=s0.replace('long long& out',ot+'& out')
+    if dg: x0=x0.replace('U8 v = 0;','long long v = 0;')
+    x=x0+PA.replace(PI[0],PI[pi]).replace('long long& out',ot+'& out').replace('[255]','[256]')+r+s[j:]
+    fs.append(x); nm.append((e,pi,b,vt,ini,dg))
+def g(t):
+    q=swd.compf('fn_00c9d710',t[0],t[1],fl)
+    if q=='x': return (9999,t[0],'')
+    I=q[1]; 
+    return (bat.sc(T,I),t[0],len(I),[y for y in I if re.match(r'b(eq|ne)-',y)],[y for y in I[60:86] if y.startswith('li ')])
+R=sorted(ThreadPool(4).map(g,list(enumerate(fs))))
+for r in R[:12]: print(r,nm[r[1]])
+print([(r,nm[r[1]]) for r in R if len(r)>3 and (r[3] or len(r[4])>1)][:5])
+open(S+'/c9g.cpp','w').write(fs[R[0][1]])

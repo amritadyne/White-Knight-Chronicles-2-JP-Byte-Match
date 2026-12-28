@@ -1,17 +1,24 @@
-from hj import *
-from hk1 import HKV,O1
-T=float(sys.argv[1]); W=sys.argv[2:]
-VF=lambda p,n: ' '.join('virtual void %s%d();'%(p,i) for i in range(n))
-if '1' in W:
-    go('00dd5a38','._ZN2SMC2E24hkFinishLoadedObjectFlag',"""struct La { virtual ~La() {} virtual void l0(); };
-struct Sto : hkReferencedObject { hkArray<int> a8, a20, a32, a44, a56, a68, a80; @{st} virtual void t0(); }; struct Shs : hkReferencedObject { hkArray<int> a8, a20, a32, a44; @{ss} virtual void u0(); };
-@{en} struct Sp { u8 m_0; @{e1} m_1; u16 m_2; void* m_4; u16 m_8, m_10; void* m_12; u32 m_16, m_20; void* m_24; u32 z[9]; void* m_64; u32 z68; @{e2} m_72; u8 z73[23]; };
-struct Sq { u8 m_0; @{e1} m_1; u16 m_2; void* m_4; u16 m_8, m_10; void* m_12; u32 z[12]; };
-struct Lz { u32 z8[2]; };
-struct MS : hkReferencedObject, Lz, La { u32 z20[40]; Sp* m_sp; int m_n1, m_188; Sq* m_sq; int m_n2, m_200; u32 z204[5]; MS(hkFinishLoadedObjectFlag f) __asm__("fn_00d82d90"); """+VF('m',15)+""" };
-struct SM : MS { hkArray<Sto*> m_st; hkArray<Shs*> m_ss; SM(hkFinishLoadedObjectFlag f); virtual void s0(); };
-SM::SM(hkFinishLoadedObjectFlag f) : MS(f), m_st(f), m_ss(f) { if (f.m_finishing) { @{lo} { @{B0} @{nw} @{C1} @{C2} p.m_12 = s.a68.begin(); } @{L2} } }""",{**O1,'en':['enum ET { E0, E1, E2 }; struct hE { s8 v; operator ET() const { return (ET)v; } }; struct eE { s8 v; operator int() const { return v; } bool operator==(ET x) const { return ((ET)v) == x; } bool operator!=(ET x) const { return ((ET)v) != x; } }; struct bE { u8 v; operator ET() const { return (ET)v; } bool operator==(int x) const { return v == x; } };'],'e1':['s8','u8','hE','bE'],'e2':['s8','hE','eE'],'st':['Sto(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), a8(f), a20(f), a32(f), a44(f), a56(f), a68(f), a80(f) {}'],'ss':['Shs(hkFinishLoadedObjectFlag f) : hkReferencedObject(f), a8(f), a20(f), a32(f), a44(f) {}'],
- 'lo':['int n = m_n1; for (int i = 0; i < n; i++)','for (int i = 0; i < m_n1; ++i)','for (int i = 0; i < m_n1; i++)'],'B0':['Sp& p = m_sp[i];','Sp& p = m_sp[i]; Sto& s = *m_st[i];'],'nw':['new (m_st[i]) Sto(f); Sto& s = *m_st[i]; p.m_24 = s.a8.begin();','new (m_st[i]) Sto(f); p.m_24 = s.a8.begin();'],
- 'C1':['if (p.m_72 == 1) { p.m_64 = s.a20.begin(); } else { if (p.m_72 == 2) { p.m_64 = s.a32.begin(); } else { p.m_64 = s.a44.begin(); } }', 'if (p.m_72 != 1) { if (p.m_72 == 2) p.m_64 = s.a32.begin(); else p.m_64 = s.a44.begin(); } else p.m_64 = s.a20.begin();', 'if (p.m_72 != 1) { if (p.m_72 != 2) p.m_64 = s.a44.begin(); else p.m_64 = s.a32.begin(); } else p.m_64 = s.a20.begin();', 'if (p.m_72 == 1) p.m_64 = s.a20.begin(); else if (p.m_72 != 2) p.m_64 = s.a44.begin(); else p.m_64 = s.a32.begin();', 'switch (p.m_72) { case 2: p.m_64 = s.a32.begin(); break; case 1: p.m_64 = s.a20.begin(); break; default: p.m_64 = s.a44.begin(); }', 'switch (p.m_72) { default: p.m_64 = s.a44.begin(); break; case 1: p.m_64 = s.a20.begin(); break; case 2: p.m_64 = s.a32.begin(); break; }', 'switch (p.m_72) { case 1: p.m_64 = s.a20.begin(); break; default: p.m_64 = s.a44.begin(); break; case 2: p.m_64 = s.a32.begin(); break; }', 'int t = p.m_72; if (t == 1) p.m_64 = s.a20.begin(); if (t == 2) p.m_64 = s.a32.begin(); if (t != 1 && t != 2) p.m_64 = s.a44.begin();', 'if (p.m_72 == E1) p.m_64 = s.a20.begin(); else if (p.m_72 == E2) p.m_64 = s.a32.begin(); else p.m_64 = s.a44.begin();', 'ET t = (ET)p.m_72; if (t == E1) p.m_64 = s.a20.begin(); else if (t == E2) p.m_64 = s.a32.begin(); else p.m_64 = s.a44.begin();','if (p.m_72 == 1) p.m_64 = s.a20.begin(); else if (p.m_72 == 2) p.m_64 = s.a32.begin(); else p.m_64 = s.a44.begin();','int t = p.m_72; if (t == 1) p.m_64 = s.a20.begin(); else if (t == 2) p.m_64 = s.a32.begin(); else p.m_64 = s.a44.begin();','switch (p.m_72) { case 1: p.m_64 = s.a20.begin(); break; case 2: p.m_64 = s.a32.begin(); break; default: p.m_64 = s.a44.begin(); }'],
- 'l3':['if (p.m_1 == 1) p.m_4 = s.a20.begin(); else p.m_4 = s.a44.begin();'],'l4':['if (p.m_1 == 1) p.m_4 = m_ss[i]->a20.begin(); else p.m_4 = m_ss[i]->a44.begin();'],'C2':['if (p.m_1 != 1) p.m_4 = s.a80.begin(); else p.m_4 = s.a56.begin();','if (p.m_1 == 1) p.m_4 = s.a56.begin(); else p.m_4 = s.a80.begin();'],
- 'L2':['for (int i = 0; i < m_n2; i++) { Sq& p = m_sq[i]; new (m_ss[i]) Shs(f); Shs& s = *m_ss[i]; @{l3} p.m_12 = s.a32.begin(); }','for (int i = 0; i < m_n2; i++) { Sq& p = m_sq[i]; new (m_ss[i]) Shs(f); @{l4} p.m_12 = m_ss[i]->a32.begin(); }']},T,[],hk=HKV)
+import os,re,itertools,swd,bat
+from multiprocessing.pool import ThreadPool
+S=os.environ['S']; s=open(S+'/c9d.cpp').read(); T=bat.target('00c9d710')
+fl=['-O3','-fno-strict-aliasing','-fno-exceptions']
+i=s.index('template <class T>'); j=s.index('extern "C" Is*')
+D=['struct Nm { long long v; char neg; };|Nm q; q.v = 0;','struct Nm { long long v; char neg; Nm() : v(0) { } };|Nm q;','struct Nm { long long v; int neg; Nm() : v(0), neg(0) { } };|Nm q;','struct Nm { long long v; char neg; int k; int n; Nm() : v(0) { } };|Nm q;','struct Nm { char neg; long long v; Nm() : neg(0), v(0) { } };|Nm q;','struct Nm { long long v; };|Nm q; q.v = 0; char neg;','struct Nm { long long v; };|Nm q = { 0 }; char neg;','|long long v[1]; v[0] = 0; char neg;','|long long v[1] = { 0 }; char neg;','struct Nm { int hi; unsigned lo; };|union { long long v; Nm w; } q; q.v = 0; char neg;']
+E=['if (NEG) V = -V; } out = (T)V;','if (__builtin_expect(NEG, 1)) V = -V; } out = (T)V;']
+fs=[];nm=[]
+for d,e,o,k in itertools.product(D,E,('if (n) {','if (n > 0) {'),(0,1)):
+    df,de=d.split('|')
+    V='q.v' if 'q' in de else 'v[0]'; N='neg' if 'char neg;' in de else 'q.neg'
+    r=df+'\ntemplate <class T> static inline void ri(Rd* s, T& out) { eat(s); char buf[255]; '+de+' s->setMark(255); int n = s->read(buf, 255); '+o+' '+('int k = parse(buf, n, V, NEG);' if not k or 'int k;' not in df else 'q.k = parse(buf, n, V, NEG);')+' s->rewindToMark(); s->skip('+('k' if not k or 'int k;' not in df else 'q.k')+'); '+e+' }\n'
+    r=r.replace('NEG',N).replace('V',V)
+    x=s[:i]+r+s[j:]
+    if 'int neg' in df: x=x.replace('char& neg','int& neg')
+    fs.append(x); nm.append((D.index(d),E.index(e),o,k))
+def g(t):
+    q=swd.compf('fn_00c9d710',t[0],t[1],fl)
+    if q=='x': return (9999,t[0],'')
+    I=q[1]; 
+    return (bat.sc(T,I),t[0],len(I),[y for y in I if re.match(r'b(eq|ne)-',y)],[y for y in I[60:86] if y.startswith('li ')])
+R=sorted(ThreadPool(4).map(g,list(enumerate(fs))))
+for r in R[:30]: print(r,nm[r[1]])
+open(S+'/c9e.cpp','w').write(fs[R[0][1]])

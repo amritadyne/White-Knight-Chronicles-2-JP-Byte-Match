@@ -1,12 +1,20 @@
-from hj import *
-from hk1 import HKV,O1
-T=float(sys.argv[1]); W=sys.argv[2:]
-VF=lambda p,n: ' '.join('virtual void %s%d();'%(p,i) for i in range(n))
-def both(s,a): return [(s.replace('C1E','C2E').replace('D1E','D2E'),a)]
-if '1' in W: # constraint instance dtor
-    go('00dea398','._ZN2CID1Ev','''enum AT { A0 = 0, A22 = 22, AMAX = 0x7fff@{am} }; struct Md { u16 m_id; u16 p[7]; u16 m_size; u16 q; Md* m_next; void del() { @{de} } @{ty2} gt() const { return (@{ty2})m_id; }}; static inline bool im(int t) { return t > 22; } static inline bool im2(@{ty2} t) { return t > A22; } struct SA { void** d; u16 n; @{ty} c; ~SA() { if (@{t}) TM->deallocateChunk(d, @{sz}, 24); } };
-struct CI : hkReferencedObject { u32 m_8; hkReferencedObject* m_12; Md* m_16; hkReferencedObject* m_20; hkReferencedObject* m_24; int m_28; SA m_32; virtual ~CI(); virtual void c0(); void f() __asm__("fn_00df0110"); };
-struct At { u16 m_id; @{ty2} gt() const { return (@{ty2})m_id; } bool is() const { return gt() > 22; } }; static inline void da3(At* a) { while (@{w3}) { Md* n = (Md*)a; a = (At*)n->m_next; n->del(); } } static inline void da4(At* a) { while (@{w3}) { Md* n = (Md*)a; At* x = (At*)n->m_next; n->del(); a = x; } }
-static inline void da(Md* m) { while (@{w}) { Md* n = m->m_next; TM->deallocateChunk(m, m->m_size, 44); m = n; } }
-static inline void da2(Md* m) { while (@{w}) { Md* n = m; m = m->m_next; TM->deallocateChunk(n, n->m_size, 44); } }
-CI::~CI() { @{f} if (m_20) m_20->removeReference(); if (m_24) m_24->removeReference(); @{dm} if (m_12) m_12->removeReference(); }''',dict(O1,de=['TM->deallocateChunk(this, m_size, 44);','Md* p = this; TM->deallocateChunk(p, p->m_size, 44);'],dm=['if (m_16) da2(m_16);','if (m_16) da3((At*)m_16);','if (m_16) { At* a = (At*)m_16; while (@{w3}) { Md* n = (Md*)a; a = (At*)n->m_next; n->del(); } }','if (m_16) da4((At*)m_16);','if (At* a = (At*)m_16) { while (@{w3}) { Md* n = (Md*)a; a = (At*)n->m_next; n->del(); } }'],w3=['a->is()','im(a->m_id)','a->gt() > 22'],ty2=['int','AT'],am=['',', AN = -1'],f=['f();'],ty=['u16','s16'],t=['(s16)c >= 0','(c & 0x8000) == 0','!(c & 0x8000)'],sz=['(c & 0x3fff) * 4','(c & 0x3fff) * sizeof(void*)'],w=['im(m->m_id)','(int)m->m_id > 22','im2(m->gt())','m->gt() > 22']),T,both('._ZN2CID1Ev','00dea688'),hk=HKV)
+import sys; sys.argv=['x','y']
+exec(open(__import__('os').environ['S']+'/n20.py').read())
+fs=[];nm=[]
+UN=['union Vl { long long s; U8 u; };','struct Vl { union { long long s; U8 u; }; };','struct Vl { U8 u; };']
+DG2="static inline int digits(const char* b, int i, int n, u32 base, OT out) { U8 v = 0; for (; i < n; i++) { char c = b[i]; u32 d; if (c >= '0' && c <= '9') d = c - '0'; else if (c >= 'B' && c <= 'F') d = c - 'A' + 10; else if (c >= 'b' && c <= 'f') d = c - 'a' + 10; else break; if (d >= base) break; v = v * base + d; } out OU = v; return i; }\n"
+DG3=DG2.replace('U8 v = 0;','out OU = 0; U8 v = 0;')
+DG4=DG2.replace('U8 v = 0;','out OU = 0;').replace('v = v * base + d','out OU = out OU * base + d').replace('out OU = v; ','')
+for un,(ot,ou),d,bb,neg,ini in itertools.product(UN,(('Vl&','.u'),('U8&',''),('long long&','')),(DG2,DG3,DG4),('255','256'),('v.u = -v.u;','v.s = -v.s;','{ Vl w; w.u = -v.u; v = w; }'),('v.u = 0;','v.s = 0;')):
+    if un==UN[2] and ('.s' in neg+ini or ot[0]=='l'): continue
+    q=PR.replace('BT','const char (&b)[BB]').replace('NT','char&')
+    rr='template <class T> static inline void ri(Rd* s, T& out) { eat(s); char buf[BB]; Vl v; INI s->setMark(255); int n = s->read(buf, 255); if (n) { char neg; int k = parse(buf, n, VV, neg); s->rewindToMark(); s->skip(k); if (neg) NEG } out = (T)v.u; }\n'.replace('INI',ini).replace('NEG',neg).replace('VV','v' if ot=='Vl&' else 'v.u' if ot=='U8&' else 'v.s')
+    fs.append(W+H+un+'\n'+(d+q+rr).replace('OT',ot).replace('OU',ou).replace('BB',bb)+'extern "C" Is* @(Is* t, int& out) { ri(t->s, out); return t; }\n'); nm.append((UN.index(un),ot,(DG2,DG3,DG4).index(d),bb,neg,ini))
+#r=G('00c9d710',fs,fl=fl,D=110,th=2); print(nm[r[1]])
+seen={}
+def g(t):
+    q=compf('fn_00c9d710',t[0],t[1].replace('@','fn_00c9d710'),fl); return (bat.sc(T,q[1]),t[0]) if q!='x' else (9999,t[0])
+T=bat.target('00c9d710')
+for s,k in sorted(ThreadPool(4).map(g,list(enumerate(fs)))):
+    key=nm[k][:3]
+    if key not in seen: seen[key]=1; print(s,nm[k])

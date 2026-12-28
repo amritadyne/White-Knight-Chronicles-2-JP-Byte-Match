@@ -1,20 +1,28 @@
-from hj import *
-from hk1 import HKV,O1
-T=float(sys.argv[1]); W=sys.argv[2:]
-VF=lambda p,n: ' '.join('virtual void %s%d();'%(p,i) for i in range(n))
-def both(s,a): return [(s.replace('C1E','C2E').replace('D1E','D2E'),a)]
-VEC='''struct hkVector4 { V4 q; void zero() { const V4 z = {0,0,0,0}; q = z; } float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } };
-'''
-if '1' in W:
-    go('00ddd890','._ZN2SMC1E24hkFinishLoadedObjectFlag',"""enum ET { E0, E1, E2 }; struct hE { s8 v; operator ET() const { return (ET)v; } }; struct bE { u8 v; operator ET() const { return (ET)v; } bool operator==(int x) const { return v == x; } }; struct La { virtual ~La() {} virtual void l0(); };
-struct La0 { u32 z8[2]; }; struct Sto : hkReferencedObject { hkArray<int> a8, a20, a32, a44, a56, a68; };
-struct Sp { void* m_0; u32 z4[2]; void* m_12; @{e1} m_16; @{e2} m_17; u32 z20[3]; void* m_32; u32 z36; void* m_40; u32 z44[3]; };
-struct MS : hkReferencedObject, La0, La { u32 z20[8]; hkArray<Sp> m_sp; u32 z64[8]; MS(hkFinishLoadedObjectFlag f) __asm__("fn_00d96528"); """+VF('m',13)+""" };
-struct SM : MS { hkArray<Sto*> m_st; SM(hkFinishLoadedObjectFlag f); virtual void s0(); };
-SM::SM(hkFinishLoadedObjectFlag f) : MS(f), m_st(f) { if (f.m_finishing) { @{lo} { @{B} } } }""",dict(O1,e1=['u8','hE','bE'],e2=['s8','hE','u8','bE'],lo=['for (int i = 0; i < m_sp.m_size; ++i)','int i = -1; while (++i < m_sp.getSize())','for (int i = 0; m_sp.getSize() > i; i++)','int i; for (i = 0; i < m_sp.getSize(); i++)','for (int i = 0; i != m_sp.getSize(); i++)','for (int i = 0; i < m_sp.getSize(); i++)','int n = m_sp.getSize(); for (int i = 0; i < n; i++)'],B=['@{B0} p.m_0 = s.a8.begin(); @{C1} @{C2} p.m_40 = s.a56.begin();'],C1=['if (p.m_16 == E1) { p.m_12 = s.a20.begin(); } else { p.m_12 = s.a32.begin(); }','p.m_12 = s.a32.begin(); if (p.m_16 == 1) p.m_12 = s.a20.begin();','if (p.m_16 == E2) { p.m_12 = s.a32.begin(); } else { p.m_12 = s.a20.begin(); }','if (p.m_16 == 1) p.m_12 = s.a20.begin(); else p.m_12 = s.a32.begin();','if (p.m_16 != 1) p.m_12 = s.a32.begin(); else p.m_12 = s.a20.begin();','switch (p.m_16) { case 1: p.m_12 = s.a20.begin(); break; default: p.m_12 = s.a32.begin(); break; }','if (p.m_16 == 1) { p.m_12 = s.a20.begin(); } if (p.m_16 != 1) { p.m_12 = s.a32.begin(); }','void* q = s.a32.begin(); if (p.m_16 == 1) q = s.a20.begin(); p.m_12 = q;','p.m_12 = p.m_16 == 1 ? s.a20.begin() : s.a32.begin();'],C2=['if (p.m_17 == E1) { p.m_32 = s.a44.begin(); } else { p.m_32 = s.a68.begin(); }','p.m_32 = s.a68.begin(); if (p.m_17 == 1) p.m_32 = s.a44.begin();','if (p.m_17 == 1) p.m_32 = s.a44.begin(); else p.m_32 = s.a68.begin();','if (p.m_17 != 1) p.m_32 = s.a68.begin(); else p.m_32 = s.a44.begin();','switch (p.m_17) { case 1: p.m_32 = s.a44.begin(); break; default: p.m_32 = s.a68.begin(); break; }','void* w = s.a68.begin(); if (p.m_17 == 1) w = s.a44.begin(); p.m_32 = w;','p.m_32 = p.m_17 == 1 ? s.a44.begin() : s.a68.begin();'],B0=['Sp& p = m_sp[i]; Sto& s = *m_st[i];','Sto& s = *m_st[i]; Sp& p = m_sp[i];']),T,both('._ZN2SMC1E24hkFinishLoadedObjectFlag','00ddd9c8'),hk=HKV)
-if '2' in W:
-    go('00dd07e8','._Z1fRK2CBS1_RK2CIR2CO',"""struct Shp { u32 z[2]; int a8; int m_type; u32 m_16; const Shp* m_20; u32 z2[6]; V4 m_t[4]; }; struct CB { const Shp* m_s; u32 k; const void* m_m; const CB* m_p; @{cc} void set(const Shp* s, u32 q) { m_s = s; k = q; } void set2(const Shp* s, u32 q) { k = q; m_s = s; } };
-struct Mt { V4 q[4]; void setMul(const void* a, const void* b) __asm__("fn_00c89860"); }; struct CO;
-struct CI; typedef void (*Fn)(const CB&, const CB&, const CI&, CO&); struct FE { u32 a; Fn f; u32 b[3]; }; struct DI { char z[416]; u8 m_t[2048]; FE m_f[64]; Fn get(int a, int b) const { @{gt} } }; struct CI { const DI* m_d; };
-void f(const CB& a, const CB& b, const CI& in, CO& out) { @{B} }""",dict(cc=['CB() {} CB(const CB* p) : m_p(p) {}','CB() {} CB(const CB* p) { m_p = p; }','CB(const Shp* s, const void* m, const CB* p) { m_p = p; m_m = m; k = 0; m_s = s; } CB() {} CB(const CB* p) { k = 0; m_p = p; }','CB(const Shp* s, const void* m, const CB* p) : m_s(s) { m_p = p; m_m = m; k = 0; } CB() {} CB(const CB* p) { k = 0; m_p = p; }','CB(const Shp* s, const void* m, const CB* p) : m_s(s), k(0), m_m(m), m_p(p) {} CB() {} CB(const CB* p) { k = 0; m_p = p; }','CB(const CB* p, const Shp* s, const void* m) { m_s = s; k = 0; m_m = m; m_p = p; } CB(const Shp* s, const void* m, const CB* p) : m_s(s), k(0), m_m(m), m_p(p) {} CB(const CB* p) { m_p = p; k = 0; }','CB(const Shp* s, const void* m, const CB* p) : m_s(s), k(0), m_m(m), m_p(p) {} CB(const CB* p) : k(0), m_p(p) {}'],gt=['return m_f[m_t[a * 32 + b]].f;','return m_f[m_t[b * 32 + a]].f;','int t = m_t[a * 32 + b]; return m_f[t].f;','int t = m_t[b * 32 + a]; return m_f[t].f;','int t = m_t[b + a * 32]; return m_f[t].f;'],
-    B=['const Shp* t = a.m_s; @{m0} @{o1} @{ge}','const Shp* t = a.m_s; @{m0} @{o2} @{ge}'],m0=['Mt m; m.setMul(a.m_m, &t->m_t); CB c(&a);','CB c(&a); Mt m; m.setMul(a.m_m, &t->m_t);','Mt m; CB c(&a); m.setMul(a.m_m, &t->m_t);','Mt m; m.setMul(a.m_m, &t->m_t); CB c; c.m_p = &a;','Mt m; m.setMul(a.m_m, &t->m_t); CB c; c = a; c.m_p = &a;'],o1=['c.m_m = &m; c.k = 0; c.m_s = t->m_20;','c.m_m = &m; c.m_s = t->m_20; c.k = 0;','c.set(t->m_20, 0); c.m_m = &m;','c.m_m = &m; c.set(t->m_20, 0);','c.m_m = &m; c.set2(t->m_20, 0);','c.m_m = &m; c.m_s = t->m_20;','const Shp* h = t->m_20; c.m_m = &m; c.m_s = h;','c.m_m = &m; const Shp* h = t->m_20; c.m_s = h;'],o2=['c.m_s = t->m_20; c.m_m = &m;'],ge=['in.m_d->get(@{ar})(c, b, in, out);','Fn g = in.m_d->get(@{ar}); g(c, b, in, out);','int ta = t->m_20->m_type; int tb = b.m_s->m_type; in.m_d->get(@{ar2})(c, b, in, out);','int tb = b.m_s->m_type; int ta = t->m_20->m_type; in.m_d->get(@{ar2})(c, b, in, out);'],ar2=['ta, tb','tb, ta'],ar=['t->m_20->m_type, b.m_s->m_type','b.m_s->m_type, t->m_20->m_type','c.m_s->m_type, b.m_s->m_type']),T,[],hk='#include <altivec.h>\ntypedef vector float V4;\n')
+import os,re,itertools,swd,bat
+from multiprocessing.pool import ThreadPool
+S=os.environ['S']; s=open(S+'/c9b.cpp').read(); T=bat.target('00c9d710')
+fl=['-O3','-fno-strict-aliasing','-fno-exceptions']
+i=s.index('template <class T>'); j=s.index('extern "C" Is*')
+E=['if (__builtin_expect(neg, 1)) v = -v; } out = (T)v;','if (__builtin_expect(neg != 0, 1)) v = -v; } out = (T)v;','if (__builtin_expect(!!neg, 1)) { v = -v; } } out = (T)v;','if (neg) { do { v = -v; } while (0); } } out = (T)v;','v = neg ? -v : +v; } out = (T)v;','if (neg) goto ng; goto fin; ng: v = -v; } fin: out = (T)v;','if (neg) { v = -v; out = (T)v; return; } } out = (T)v;','out = (T)v; if (neg) out = (T)-v; } else out = 0;','if (!neg) { out = (T)v; return; } v = -v; } out = (T)v;','if (neg && v) v = -v; } out = (T)v;','if (neg) { v = ~v + 1; } } out = (T)v;','v = neg ? 0 - v : v; } out = (T)v;']
+NG=['char neg;','bool neg;','signed char neg;','char neg = 0;']
+VV=['long long v = 0;','U8 v = 0;','static const U8 z = 0; long long v = z;','volatile long long v0 = 0; long long v = v0;']
+fs=[];nm=[]
+pre='static inline long long sg(long long v, char n) { return n ? -v : v; }\nstatic inline void ng(long long& v) { v = -v; }\n'
+for a,(e,n,v,o) in enumerate(itertools.product(E,NG,VV[:2],('if (n) {','if (n != 0) {','if (n > 0) {'))):
+    r='template <class T> static inline void ri(Rd* s, T& out) { eat(s); char buf[255]; '+v+' s->setMark(255); int n = s->read(buf, 255); '+o+' '+n+' int k = parse(buf, n, v, neg); s->rewindToMark(); s->skip(k); '+e+' }\n'
+    x=s[:i]+pre+r+s[j:]
+    if v[0]=='U': x=x.replace('long long& out','U8& out').replace('long long& v','U8& v')
+    if n.startswith('bool'): x=x.replace('char& neg','bool& neg')
+    if n.startswith('signed'): x=x.replace('char& neg','signed char& neg')
+    fs.append(x); nm.append((E.index(e),n,v[:4],o))
+def g(t):
+    q=swd.compf('fn_00c9d710',t[0],t[1],fl)
+    if q=='x': return (9999,t[0],'')
+    I=q[1]; 
+    return (bat.sc(T,I),t[0],len(I),[y for y in I if re.match(r'b(eq|ne)-',y)],[y for y in I[60:80] if y.startswith('li ')])
+R=sorted(ThreadPool(4).map(g,list(enumerate(fs))))
+for r in R[:8]: print(r,nm[r[1]])
+print([ (r,nm[r[1]]) for r in R if r[3:] and r[3]][:6])
+for k in range(len(E)): 
+    q=[r for r in R if nm[r[1]][0]==k][0]; print(k,q)
+open(S+'/c9d.cpp','w').write(fs[R[0][1]])

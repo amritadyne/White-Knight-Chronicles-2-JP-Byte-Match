@@ -1,6 +1,25 @@
-import os,sys,subprocess; a=sys.argv[2:]; n=int(sys.argv[1]); sys.argv=['x']; exec(open(os.environ['S']+'/tf.py').read().split('for w in sys.argv')[0])
-for w in a:
-    v=beam._lifted(int(w,16))[1][0]; x=file_text([],v[3],[(int(w,16),v[1],v[2])]); open('build/try/ke/ld.cpp','w').write(x)
-    i=x.index('extern "C" {'); print('==',w); print('\n'.join(l for l in x[i+13:].split('\n') if l.strip() and 'pad_' not in l and 'noinline' not in l and not l.startswith('struct') and l!='};')[-3500:])
-    q=subprocess.run(['python3','tools/try.py','build/try/ke/ld.cpp','-d'],capture_output=True,text=True).stdout
-    print('\n'.join([l[:108] for l in q.split('\n') if l[:1] in '!~'][:n]))
+import os,re,glob,swd,bat
+import itertools; CT=itertools.count(1)
+from multiprocessing.pool import ThreadPool
+S=os.environ['S']; M=set(open(S+'/m_new.txt').read().split())
+from bls import F
+FF={('%08x'%k if isinstance(k,int) else k):v for k,v in F.items()}
+def sc(f):
+    s=open(f).read(); h=s[:600]
+    A=['%08x'%int(x,16) for x in re.findall(r'\b(?:00)?([0-9a-f]{6}|10[0-9a-f]{5})\b',' '.join(l for l in h.split('\n') if l.startswith('//')))]
+    A=[a for a in A if a in FF]
+    m=re.search(r'// flags: (.*)',s); fl=m.group(1).split() if m else ['-O3','-fno-strict-aliasing','-fno-exceptions']
+    open_=[a for a in A if a not in M]
+    if not open_: return (f,'done')
+    names=set(re.findall(r'\bfn_(00[0-9a-f]{6}|01[0-9a-f]{6})\b',s))
+    out=[]
+    for a in open_:
+        T=bat.target(a); best=(9999,)
+        for sy in ['fn_'+a,'_Z1fPv']+[m for m in re.findall(r'^(?:[\w:<>*& ]+ )?(\w+)\(',s,re.M)][-4:]:
+            try: q=swd.compf(sy,next(CT),s,fl)
+            except TypeError: q='x'
+            if q!='x' and q[1]: best=min(best,(bat.sc(T,q[1]),sy,len(q[1])))
+        out.append((a,FF[a],len(T),best))
+    return (f,out)
+for r in ThreadPool(4).map(sc,sorted(glob.glob('docs/research/hk_leads/*.cpp'))):
+    if r[1]!='done': print(os.path.basename(r[0]),r[1])
