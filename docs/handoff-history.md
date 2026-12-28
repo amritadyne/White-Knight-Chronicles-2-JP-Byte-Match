@@ -16,6 +16,19 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, the C++ library's money facets (2026-12-28, 14:00 landing): since 41,271**
+  - **Solved** (`-O2`, `include/wkc2_xstring.h` with `XS_INS`, `XS_MY2 2`): `_Getmfld` 01051358 (10,752 bytes) 01034b60, `_Putmfld` 0104f854
+    01037b64, `_Fput` 01040308, `_Getffld` 01043160 0103933c, 01048660. 0.35 % of the code.
+  - **A `bool` used for two purposes** lets GCC hoist its zero-extension; give each purpose its own variable (`_Getmfld`: `gb`, then `bad`).
+  - **Destructor inlined on the normal path and called on the exception path**: a local string type without a destructor, plus a guard object
+    whose destructor tests a flag set at the end of the scope (01051358).
+  - **`while (!(++f).eqx(l) && ...)`** shares its first increment with the loop's. `127 <= (unsigned char)c` is a plain `cmplwi 126`.
+  - `use_facet`: the inlined ctype lookup needs the pointer kept as `const Ct*` and registered as `Fb*` (narrow), `const Fb*` twice (wide).
+  - In `for (u32 n = 0; ...)` with a second variable, the order of the declarations is the order of the two `li`.
+  - **collate do_transform 0104ebb4 0102f4b8, not solved** (352 of 353 instructions, 7 lines differ by kind): the size test in the loop and the one in the
+    last `resize` have their operands in opposite order, else GCC drops the second. What gives that: `_LStrxfrm` counts in `u32` and
+    returns `int`, `const int& k = lxfrm(...); c = k; if (s.size() >= (u32)k) break;`, outer count `int`, `while (c != 0)`, and
+    `resize(int n) { if (m_n >= (u32)n) erase(n); ...`. Left: one extra `mr`, and the exit's block order, which an "early return" prediction decides.
 - **Fern, the C++ library's locale facets (2026-12-28, 12:00 landing): since 41,158**
   - **Solved families** (all `-O2`, `include/wkc2_xstring.h`, options guarded): numpunct/moneypunct `_Init` 01042f04 01032698 0104a720 01031c64;
     `_Maklocstr`/time_get init 0103235c; collate do_compare, string `replace` 0104b044 0102cd04; time_put::do_put 0105618c 01032ea0;
@@ -47,9 +60,7 @@ Add a finished session's notes at the top of "Sessions".
   - `*st |= g()` loads `*st` first; `union { int i; u32 u; } o; o.i = g(); *st |= o.u;` gives `or r0,r0,r3` after the call (time_get).
   - `Z <= c` with a variable Z becomes `c >= Z`; `const E& Z` keeps it. Testing two spellings of one value (`Z <= *q && p[n] <= Q`) avoids the
     range test. `(E)0` index loops: `int o` in one of two loops moves the compare (0104b6ac).
-  - **Open there**: 0102fb0c (4), 0104ebb4 0102f4b8 (85-94), 010564d0
-    0105652c (tail call without `nop`), then `_Getmfld` 01051358 01034b60, `_Putmfld` 0104f854 01037b64, `_Fput` 01040308, num_get
-    `_Getffld` 01043160 0103933c.
+  - **Open there**: 0102fb0c (4), 0104ebb4 0102f4b8, 010564d0 0105652c (tail call without `nop`).
   - **Dead end**: the order of equal stack slots does not come from an unstable `qsort` in Sony's cc1plus (all 1021 periods tried).
 - **Fern, C++ library streams and Havok's small maths (2026-12-28, 10:00 landing): since 40,940**
   - **Streams, files, facets** (`include/wkc2_xstring.h`, options are guarded): `_Endwrite` 010264c0 01029e3c needs `memset` declared `throw()`;
