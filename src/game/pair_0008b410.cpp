@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct S { char p[428]; float k; }; struct GL { u32 c; char p[6]; s8 w; }; struct E { char p[14]; short w; char q[6]; short n; }; extern "C" { void* fn_00077ff4(const char*, int*); u32 fn_000790dc(void*); u32 fn_000782d4(const char*, int*); }
+extern "C" static float __attribute__((noinline)) stub_0008a878(S* p0, GL* p1, float* p2, float* p3) { float r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; }
+extern "C" static GL* __attribute__((noinline)) stub_0008b1c4(S* p0, u32 p1) { GL* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+extern "C" { u32 fn_0008b410(S* s, const char* p, float* w, float* h, bool* ok, E* e) { *w = 0.0f; int n = 1; *h = 0.0f; *ok = 0; if (e) { n = e->n; *w = (float)e->w * s->k + 2.0f; } else { u32 c = fn_000782d4(p, &n); if (c != 10) { GL* g = stub_0008b1c4(s, c); float f = stub_0008a878(s, g, w, h); if (g) { if (g->c != 32 && g->c != 0x00e38080) f = (float)g->w * s->k; else *ok = 1; *w = f; } else { g = stub_0008b1c4(s, 14849696); if (!g) return 1; *w = stub_0008a878(s, g, w, h); } } } return n; } }

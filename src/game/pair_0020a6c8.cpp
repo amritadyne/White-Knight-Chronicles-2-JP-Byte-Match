@@ -1,0 +1,10 @@
+#include "wkc2.h"
+extern "C" { void fn_00032e9c(void*); void fn_00032f00(void*); }
+template<class T> struct Pc { T* o; };
+template<class T> struct Rc { Pc<T>* p; Rc() : p(0) {} Rc(const Rc& r) : p(r.p) { if (p) fn_00032e9c(p->o); } ~Rc() { if (p) { fn_00032f00(p->o); p = 0; } } Rc& operator=(const Rc& r) { if (this != &r) { if (p) { fn_00032f00(p->o); p = 0; } p = r.p; if (p) fn_00032e9c(p->o); } return *this; } T* operator->() const { return p->o; } T* get() const { return p->o; } bool ok() const throw() __asm__("fn_00be83ec"); bool nul() const throw() __asm__("fn_00be8408"); };
+template<class T> struct Lk { Pc<T>* p; Lk(const Rc<T>& r) : p(0) { if (r.p) { p = r.p; fn_00032e9c(p->o); } } ~Lk() { if (p) { fn_00032f00(p->o); p = 0; } } T* operator->() const { return p->o; } T* get() const { return p->o; } };
+template<class T> struct Rp { u32 a; int* b; T* get() const { return (T*)(*b + a); } };
+template<class T> struct Op { u32 z; Rp<T> r; T* g2() const { return (T*)(*r.b + r.a); } T* get() const { return z ? r.get() : 0; } };
+template<class T> struct Oq { Op<T>* o; bool nn() const { return o != 0; } T* gx() const { return nn() ? o->r.get() : 0; } T* get() const { return o ? o->r.get() : 0; } };
+struct Ob { char p[157]; u8 b157; u8 b158; u8 b159; }; typedef Rc<Ob> R;
+extern "C" struct TB { u32 z[4]; u32 a; u32 y[3]; u32 b; u32 n; }; struct D { char p[12]; u16 off; }; struct F { char p[52]; Oq<TB> t; }; struct S { Rc<F> f; char p[4]; Pc<D>* d; }; extern "C" { extern u32 fn_00bc57a0(const char*); extern u32 fn_00bc4e40(const char*); extern void fn_00bc5c60(void*, u32, const char*, u32, u32); u16* fn_0020a6c8(S* s, const char* q) { D* d = s->d->o; u16* o = (u16*)((char*)d + d->off); if (*o) return o + 1; TB* t = Lk<F>(s->f)->t.gx(); *o = 1; u32 k = t->n; const char* c = (char*)t + t->a + t->b; u32 n = fn_00bc57a0(q); u32 m = fn_00bc4e40(q); fn_00bc5c60(o + 1, k, c, n, m); return o + 1; } }

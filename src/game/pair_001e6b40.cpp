@@ -1,0 +1,9 @@
+#include "wkc2.h"
+extern "C" { void fn_00032e9c(void*); void fn_00032f00(void*); }
+template<class T> struct Pc { T* o; };
+template<class T> struct Rc { Pc<T>* p; Rc() : p(0) {} Rc(const Rc& r) : p(r.p) { if (p) fn_00032e9c(p->o); } ~Rc() { if (p) { fn_00032f00(p->o); p = 0; } } Rc& operator=(const Rc& r) { if (this != &r) { if (p) { fn_00032f00(p->o); p = 0; } p = r.p; if (p) fn_00032e9c(p->o); } return *this; } T* operator->() const { return p->o; } T* get() const { return p->o; } bool n4() const throw() __asm__("fn_00be8448"); bool ok() const throw() __asm__("fn_00be83ec"); bool nul() const throw() __asm__("fn_00be8408"); };
+template<class T> struct Lk { Pc<T>* p; Lk(const Rc<T>& r) : p(0) { if (r.p) { p = r.p; fn_00032e9c(p->o); } } ~Lk() { if (p) { fn_00032f00(p->o); p = 0; } } T* operator->() const { return p->o; } T* get() const { return p->o; } };
+template<class T> struct Rp { u32 a; int* b; T* get() const { return (T*)(*b + a); } };
+template<class T> struct Op { u32 z; Rp<T> r; T* get() const { return z ? r.get() : 0; } };
+struct Ob { char p[157]; u8 b157; u8 b158; u8 b159; }; typedef Rc<Ob> R;
+extern "C" struct C2 { u32 a, b; }; struct O { char p[52]; R a[2]; int i; }; struct G { char p[36]; void* m; u32 z; int k; char q[12]; O* o; }; extern "C" { extern G* g_014dc254; int fn_00041b4c(C2*); int fn_0016496c(int); int fn_0016499c(int); R fn_001fe61c(void*, int, int, u8, void*, int); int fn_001e6b40(C2* a, int n) { if (n != 2) return 1; int x = fn_00041b4c(a++); int y = fn_00041b4c(a); G* g = g_014dc254; O* o = g->o; int i = o->i; R h = fn_001fe61c(g->m, fn_0016496c(g->k), fn_0016499c(g->k), x, (void*)y, 1); if (h.n4()) return 1; o->a[i] = h; o->i++; return 0; } }
