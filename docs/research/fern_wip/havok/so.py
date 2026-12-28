@@ -2,6 +2,7 @@
 Adds the constant kinds (KD) and isq forms (IQ) by itself. Env N (random starts), SEED, SEC. Best -> $S/hp/so_ADDR.cpp"""
 import os,sys,re,random,time
 from hv1 import *; import gmk; from pm import PM,PM2; from pmk import *
+if os.environ.get('FL'): gmk.FL[:]=os.environ['FL'].split()
 def solve(a,sym,src,T_=None,**L):
   T=T_ or float(os.environ.get('SEC','60')); random.seed(int(os.environ.get('SEED','1'))); t0=time.time()
   L=dict(L); body=src+''.join(''.join(v) for v in L.values()); s=PM2+src+'\n// as .%s %s\n'%(sym,a)
@@ -12,7 +13,7 @@ def solve(a,sym,src,T_=None,**L):
   ks=list(L)
   def mk(x):
     d={k:L[k][i] for k,i in zip(ks,x)}; t=s
-    for _ in range(4):
+    for _ in range(8):
       for k in ks: 
         if not k.endswith('_'): t=t.replace('<%s>'%k,d[k])
     for i in '012i': t=re.sub(r'@%s(.*?\})'%i,lambda m:m[1].replace('<I>',i),t)

@@ -60,9 +60,16 @@ static inline void abs_(W& o, const W& a) { o.q = vec_andc(a.q, (V4)sg); }
 static inline void setall(W& o, float f) { o.q = sp(f); }
 static inline void tp(W& o, const Tf4& t, const W& v) { V4 r = vec_madd(vec_splat(v.q, 0), t.col(0).q, t.col(3).q); r = vec_madd(vec_splat(v.q, 1), t.col(1).q, r); r = vec_madd(vec_splat(v.q, 2), t.col(2).q, r); o.q = r; }
 static inline W zv() { W z; z.zero(); return z; }
+#define AV_(i) (*(const float*)((const char*)&q + (i) * 4))
+#define AW_(i) (*(const float*)((unsigned int)&q + (i) * 4))
+#define AX_(i) (*(&q.v(0) + (i)))
+struct Vf { float f[4]; };
+#define AY_(i) (((const Vf&)q).f[i])
 #define AT_(i) (((const float*)&q)[i])
 #define AU_(i) (*((i) + (const float*)&q))
 static inline float sq_(float x) { float r; __asm__("fsqrts %0,%1" : "=f"(r) : "f"(x)); return r; } extern const V4 mskq __asm__("lbl_01229c10"); struct Qv { V4 q; float& operator()(int i) { return ((float*)&q)[i]; } const float& operator()(int i) const { return ((const float*)&q)[i]; } }; struct Qt { Qv v; };
-struct Pk { static void f(const Qt& q, unsigned short* o); static inline void g(const Qt& q, unsigned short* o) { static const float fr = 16383.0f * sq_(2.0f);  Qv a; a.q = vec_andc(((const Qv&)q).q, mskq); short id = a(1) > a(0); if (a(2) > a(id)) id = 2; if (a(3) > a(id)) id = 3; int x = 0, y, z; x += x == id; y = x + 1; y += y == id; z = y + 1; z += z == id; int a0 = ((int)(((const Qv&)q)(x) * fr) + 16383); int b0 = ((int)(((const Qv&)q)(y) * fr) + 16383); int c0 = ((int)(((const Qv&)q)(z) * fr) + 16383); o[0] = a0 | ((id & 1) << 15); o[1] = b0 | (((id >> 1) & 1) << 15); const int sg_1 = ((const Qv&)q)(id) < 0.0f ? 1 : 0; o[2] = c0 | (sg_1 << 15); } };
-void Pk::f(const Qt& q, unsigned short* o) { g(q, o); }
+static inline void or2_(unsigned char& a, unsigned char b) { a = a | b; }
+static inline void or_(unsigned char& a, int b) { a |= b; }
+struct Pk { static void f(const Qt& q, unsigned short* o); static inline void g(const Qt& q, unsigned short* const& o) { static const float fr = sq_(2.0f) * 16383.0f;  Qv a; a.q = vec_andc(((const Qv&)q).q, mskq); short id = a(1) > a(0); if (a(2) > a(id)) id = 2; if (a(3) > a(id)) id = 3; const int ii = id; int x = 0; x += x == ii; int y = x + 1; y += y == ii; int z = y + 1; z += z == ii; unsigned short a0 = (unsigned short)((int)(((const Qv&)q)(x) * fr) + 16383); unsigned short b0 = (unsigned short)((int)(((const Qv&)q)(y) * fr) + 16383); unsigned short c0 = (unsigned short)((int)(((const Qv&)q)(z) * fr) + 16383); const int e0 = id << 15; const int e1 = (id >> 1) << 15; o[0] = e0 | a0; o[1] = e1 | b0; const int sg_1 = ((const Qv&)q)(id) < 0.0f ? 1 : 0; o[2] = ((unsigned int)sg_1 << 15) | c0; } };
+void Pk::f(const Qt& q, unsigned short* o) { g(q, *(unsigned short(*)[8])o); }
 // as ._ZN2Pk1fERK2QtPt 00f9c170
