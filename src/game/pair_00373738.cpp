@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct Vb { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual bool ok(); }; struct G { u32 z; Vb* o; }; extern "C" { extern G g_00373738_0; extern char g_00373738_1[], g_00373738_2[]; void* fn_00bc3e60(void*, void*, void*, int); bool fn_003b76a4(void*); void fn_0003b008(void*, int); }
+extern "C" {
+extern "C" void fn_00373738(void* s) {  int r_;  if (g_00373738_0.o && g_00373738_0.o->ok()) { void* p = g_00373738_0.o ? fn_00bc3e60(g_00373738_0.o, g_00373738_2, g_00373738_1, 0) : 0; if (p && __builtin_expect((fn_003b76a4(p)) != 0, 1)) { { r_ = (int)(1); goto out_; } } } r_ = (int)(0); out_: fn_0003b008(s, (int)r_);   }
+}

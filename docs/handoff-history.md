@@ -228,6 +228,19 @@ Add a finished session's notes at the top of "Sessions".
     - six `ld`/`std` in odd order = one struct assignment, `*(U6*)&s->a = *(U6*)p;` (00023474); four `stvx` in odd order = the vectors cleared in source order (006b0168);
     - `mr r9,r4` at the start of a function = the parameter is copied into another type, `char c0 ... int c = c0` (0007cac0);
     - `cmpdi r3` without `clrldi` later = the parameter is a pointer after all, not a `long` (0007cd68); `cmpwi` of `x + 304 == 0` kept as `addi; cmpwi` = a local for the address (003f261c).
+    - **A branch laid out the wrong way** (`beq` against `bne`, a copied epilogue in the other place) is GCC's branch prediction, not the source order.
+      `tools/research/menu/hint.py OUT LIST LIMIT` tries the forms that change it on every condition (about 25 exact and 90 closer out of 900 in ten minutes):
+      a `bool` between test and `if`, as from an inline function (`({ bool c_ = a == 0; c_; })`: 0052764c, 0088d804, 0023a83c), `__builtin_expect` when the original has
+      `beq-`/`bne+` or the climb needs it (0013dde0, 00198640, 003ea758), and the tested value as a **pointer** instead of `u32`:
+      `const char* f() { return *p ? *p : ""; }` (0042fc28, 0083f870), since GCC predicts pointers non-null;
+    - `rldicl r0,r0,57,7; cmpdi` = an eight-bit flag byte through `inline bool Bx(u8 v) { return v; }` with a `u64 f : 1` field (008b2724, 009286e8, 0092c7b0);
+    - `rlwinm r0,r0,26,1,31; rotlwi r0,r0,6; cmpwi 1` = `x & ~0x20` compared, not `x >> 6` (00826e84); the same pair with 27/5 and `addi` = two constants that differ in one bit (00827018);
+    - `li r0,112; li r9,128` swapped before two zeroed vectors: clear the one at the lower address first (001228cc);
+    - `extsb`/`extsw` around a small callee result: `int k = f()` instead of `signed char k` (0055e074); `extsh; extsh; mullw` = `(short)a * (short)b` (009625a8);
+    - `rlwinm r0,r3,28; xori 15` = `(i & 15) ^ 15`, not `15 - (i & 15)` (003bf124); struct zeroed with `stvx` instead of `std` = its alignment (001d3a3c);
+    - a local for a member read before the null test (005daf1c, 008cd258), the size argument read first (001ac1dc), stores of the same fields in another order (00912fb4, 006a0a08, 00882de8);
+    - `tools/research/menu/asmfind.py --build`, then `asmfind.py REGEX ...` lists the matched functions that contain a sequence of instructions, with their source: the quickest answer to
+      "which source gives this odd instruction".
   - **Real C++ constructors** (162 pairs of adjacent identical functions below 0xa1ff20 are the C1/C2 copies of a constructor or the D1/D2 copies of a destructor;
     597 open functions stored a vtable). Write a real class and add `// as ._ZN<class>C1Ev ADDR` to the template (0009b1b8, 00727370, 0078de7c, 007196e8, 00745b64, 0051aa1c, 001c500c):
     - the order of the member initialisers matters little, the statement order in the body matters: `tools/research/menu/cto.py OUT FILE` climbs over it (statements of every

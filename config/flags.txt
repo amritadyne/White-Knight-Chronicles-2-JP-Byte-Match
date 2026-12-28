@@ -4331,3 +4331,10 @@ src/game/pair_003528dc.cpp -O2 -fno-strict-aliasing
 src/game/pair_0049923c.cpp -O2 -fno-tree-dce
 src/game/pair_00578128.cpp -O2 -fno-strict-aliasing
 src/game/pair_00964c60.cpp -O2 -fno-tree-sink -fno-ivopts
+src/game/pair_0010309c.cpp -O2 -fno-tree-dce
+src/game/pair_00198640.cpp -O2 -fno-tree-pre
+src/game/pair_001d3a3c.cpp -O2 -fno-tree-dce
+src/game/pair_00469418.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_006a821c.cpp -O2 -fno-tree-pre
+src/game/pair_006ca384.cpp -O2 -fno-tree-sink
+src/game/pair_0099d960.cpp -O2 -fno-reorder-blocks

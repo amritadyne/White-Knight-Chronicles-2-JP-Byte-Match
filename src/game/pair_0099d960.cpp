@@ -1,0 +1,8 @@
+#include "wkc2.h"
+struct WW; struct W { char z[404]; void* v; }; struct S { int z; }; struct S1; struct unk_0099d960_a1; struct S1 { virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual int vf3(void); virtual void vf4(); virtual int vf5(void); virtual void vf6(); virtual int vf7(void); virtual void vf8(); virtual int vf9(void); virtual void vf10(); virtual int vf11(void); virtual void vf12(); virtual int vf13(void); char z4[4]; void* a8; };
+struct unk_0099d960_a1 { virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual int vf3(void); virtual void vf4(); virtual int vf5(void); virtual void vf6(); virtual int vf7(void); virtual void vf8(); virtual int vf9(void); virtual void vf10(); virtual int vf11(void); virtual void vf12(); virtual int vf13(void); char pad_4[4]; u32 f_8; }; 
+extern "C" {
+
+static int __attribute__((noinline)) stub_0099d8dc(S* p0, u32 p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+extern "C" int fn_0099d960(S* s, S1* a1) { int t1; char* t2; int t4; char* t5; int t7; char* t8; int t10; char* t11; int t13; char* t14; int v6; if (a1 != 0) { if (a1->a8 != 0) { stub_0099d8dc(s, (u32)(a1->a8)); } t1 = (int)(a1->vf5()); if (t1 != 0) { t2 = (char*)(a1->vf5()); stub_0099d8dc(s, (u32)(t2)); } t4 = (int)(a1->vf7()); if (t4 != 0) { t5 = (char*)(a1->vf7()); stub_0099d8dc(s, (u32)(t5)); } t7 = (int)(a1->vf9()); if (t7 != 0) { t8 = (char*)(a1->vf9()); stub_0099d8dc(s, (u32)(t8)); } t10 = (int)(a1->vf11()); if (t10 != 0) { t11 = (char*)(a1->vf11()); stub_0099d8dc(s, (u32)(t11)); } t13 = (int)(a1->vf13()); if (t13 != 0) { t14 = (char*)(a1->vf13()); stub_0099d8dc(s, (u32)(t14)); } a1->vf3(); v6 = (int)(1); } else { v6 = (int)(0); } return v6; }
+}
