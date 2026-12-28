@@ -1,0 +1,2 @@
+#include "wkc2.h"
+struct H { virtual ~H() __asm__("fn_005195c8"); }; struct T1 : H { char p[92]; virtual ~T1() {} }; struct T4 : H { char p[60]; virtual ~T4() {} }; struct M9 { char p[32]; ~M9() throw() __asm__("fn_00c2c508"); }; struct T3 { char p[268]; ~T3() __asm__("fn_0051759c"); }; struct T2 { char p[144]; ~T2() __asm__("fn_00516ab0"); }; struct T5 { char p[4]; ~T5() __asm__("fn_000330c8"); }; struct D_0050c1d0 { char p[12]; T1 a; T2 b; T3 c; M9 d1, d2, d3, d4, d5, d6, d7, d8, d9; T4 e, f; char g[4]; T5 h; virtual ~D_0050c1d0(); }; D_0050c1d0::~D_0050c1d0() {}

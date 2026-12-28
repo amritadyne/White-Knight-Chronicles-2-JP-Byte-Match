@@ -4395,3 +4395,14 @@ src/game/pair_00086e74.cpp -O2 -fno-tree-dominator-opts
 src/game/pair_0065ef80.cpp -O2 -fno-tree-ter
 src/game/pair_006965c8.cpp -O2 -fno-tree-dce
 src/game/pair_00847ed4.cpp -O2 -fno-strict-aliasing
+src/game/pair_000ee3dc.cpp -O2 -fno-tree-loop-optimize
+src/game/pair_00272024.cpp -O2 -fno-strict-aliasing
+src/game/pair_004c9eb4.cpp -O2 -fno-strict-aliasing -fno-schedule-insns
+src/game/pair_00271f20.cpp -O2 -fno-strict-aliasing
+src/game/pair_00311788.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_00336df8.cpp -O2 -fno-tree-loop-optimize
+src/game/pair_004c9744.cpp -O2 -fno-strict-aliasing -fno-schedule-insns
+src/game/pair_0092ce00.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_00928bac.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_00126cb0.cpp -O2 -fno-strict-aliasing
+src/game/pair_00126e08.cpp -O2 -fno-strict-aliasing

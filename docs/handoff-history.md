@@ -7096,6 +7096,42 @@ Add a finished session's notes at the top of "Sessions".
   their own inline constructors, bit fields set in the initializer list (not in
   the body) so that they come between the member constructors, destructors
   only on the members that have cleanup code.
+- **Small ones since pool 125** (Heron): a call with a 9th argument puts the locals at r1+128 (0087995c,
+  005f328c). A function returning a struct by hidden pointer that ends in `mr r3,r30` is
+  `RR fn(..) { return g(..); }`, with `u16`/`u8` parameter types where the original has them (0054ddc0); a
+  4-byte struct returned in memory gets its slot after all other locals (005c17f0). `bool c = e->a != 0;
+  u32 b = e->fb;` tested together give `cmpwi cr6` + `rldicl ..,63` (00258960), and the implicit
+  `operator=` of a class with a destructor gives the member-by-member copy order (00258960). The script
+  lock and handle classes: `LK(R* q) { p = 0; if (q) { p = q; lock(p->h); } }` and `R0::b(i)` (00231ae0,
+  002321b8). A temporary with a copy constructor passed by value gives a raw `addi r7,r1,N` (004e8994).
+  A struct whose copy goes field by field (byte, halfword, word in turn) has a user-written
+  `operator=` called from its copy constructor, and a plain first part in a base struct (`struct H : T4`)
+  keeps the plain load order for that part (00562b3c). `if (s->n == 0) s->n = 1; h.d = s->n; s->n = h.d + 1;`
+  is a wrapping counter (00562b3c). `tools/research/menu/prm.py FILE SECONDS` hill-climbs the order of the
+  simple statements between `/*<*/` and `/*>*/` (000e3850 .035, 00774e18 .223 -> .116).
+- **Small ones since pool 126** (Heron): the scheduler pulls the last store of a block up first, so the
+  store that comes early or first in the target is the LAST one in the source, the rest keep source order
+  (0002a060, 008c3844, 006a8a2c, 0092ce00). `aprm.py SECONDS FILES` marks every run of simple assignments
+  and runs prm.py on it: 007da644, 00272024, 005cf2f4, 0034495c, 009a8c48, 00775d9c. `pp.py FILE "a; b; c;"`
+  tries every order of one span. An inline difference `off(a, b)` keeps an address difference unfolded in
+  upload loops; an `s64` index gives `cmpdi rN,K; bne`. Two `u8` flags next to each other tested in one
+  `if` are merged into one word load: write two `if`s (00807118). A small struct on the stack whose stores
+  are reversed is declared and assigned in reverse (003be2a0). A table of functions that takes only the
+  object (`vt->del(p)`) is not a virtual (00567444). Three `bool f : 1` and a `u64 : 61` in one 8-byte word
+  give the single-bit tests on `ld` (001513c0). `operator new`/`delete` defined inline over same-file
+  stubs give the unwinding call with the size (00311788). A named constant `extern const float g_..`, or
+  `g + g`, instead of a literal (0084e2d8, 006620b4). A null-terminated `void* v[8] = {a, a + 1, 0}` is a
+  local initialiser (00404b6c). Four equal zeroed locals: the declaration order fixes the slots and the
+  assignment order the stores, so separate the two (0092ce00). A clamp on an `s16` is two `if`s and the
+  sum used as an index is another `s16` (003b9c84). GCC 4.1 bug: after `wkc2.h` the first local of a method
+  defined in a class is taken as `extern`; put any prototype before the class (003d0d48 .34).
+  Destructors that only unwind through some members: declare the library destructors that get no landing pad
+  of their own `throw()` (0050bf68, 0050c1d0, nine 32-byte members of fn_00c2c508); the same for an
+  `operator new` that would otherwise add a `cmpdi r4,-1` filter (00401384 .039). 73 functions without source
+  have `_Unwind_Resume` and at most one branch, most of them constructor/destructor pairs.
+  A callee declared `int` where it was `void` changes the order around every call (008fa4a8 .176 to 0, eighteen calls
+  in a row whose `mr r4` and `lwz r3` were swapped). A `struct H` passed by value twice: copy it field by field
+  in the order `b, a, c` (008c5564, as in 008796bc).
 - Cloud session, 2026-12-13 (evening): the batch measured in
   `tools/research/lift_next.py` is merged into tools/lift.py (member-object
   virtual calls, per-load vtable guess `vtable_loads()` on a retry,
