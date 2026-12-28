@@ -124,6 +124,21 @@ Add a finished session's notes at the top of "Sessions".
     - a loop bound that stays in a register over a call: the callee is declared `__attribute__((pure))` (002026f4);
     - `case 0: r = f(); break; default: r = f();` keeps the `cmplwi` of a three-way switch (00805af8);
     - an element pointer that steps, with the lookup at the top and `i++` in the argument: `e = get(t, i++); while (e) {...; e = get(t, i++); }` (003fad14).
+  - More forms from the same batches (28 Dec, third part; the next 77 functions):
+    - `rldicl r9,r0,57,7; cmpdi` (or `33,31` on a word, `1,63` on a doubleword) for a top bit, where GCC normally tests the sign:
+      a one-bit field read through `inline bool Bl(s64 v) { return v; }` with `-fno-tree-dce` (0083e5e8, 000446b8, 000445ac,
+      009836bc); on a plain byte `(u64)s->c >> 7` is enough (001584b8);
+    - stores in the order `last, 0, 1, 2 ...` with one base register (`stwu`): an inline `clr()` or constructor of the sub-struct with
+      plain `t[0] = 0; ... t[n] = 0;` (0011f3f0, 00100268, 00968144, 0043c244); the same rotation in a byte copy is an inlined
+      `strcpy` of a literal (00154fd8). 32 bytes in plain order are 32 statements (009688f4);
+    - placement `new (p) M` with a null test on each element: `operator new` declared `throw()` (00968144);
+    - `li r4,0; rldimi r4,r0,32,0`: a struct of three words returned or passed by value (009a61d4); its stores can be swapped (00962a10);
+    - a struct returned with two constructors, copied from a temporary on one path only (0056fb48);
+    - `case 0: x; case 1: x;` with equal bodies, a `u8` key (001450e8); an if chain keeps 0,1,2,3 where a switch makes a tree (008dee2c);
+    - a register that holds a tested value is stored for the constant: `s->f = 1` after `k == 1`, `= 0` after a call gave false (0011f3f0);
+    - `(a == 0) | (b == 0)` gives `srawi; xor; subf; addi -1; or; cmpwi` (00435d84); `1 - x` shapes `4 - !on()` (008b840c);
+    - `-fno-tree-ch`: a loop entered by a jump to its test (0046bc3c, close); a `do`-less binary search is `lo + (hi - lo + 1) / 2`;
+    - a script command reads its arguments with `f(s++)` (0033dcb8, 001e5848); a pointer result returned after `beq-` is a pointer type (003fd1f0).
   - **Static initializers by hand** (0052fa4c, 002b7d50, 0082c69c, 0004675c, 000d2480; `tools/staticinit.py FILE` installs an exact one):
     the file's globals in source order; the constants' first use gives that order; a class with a virtual destructor, a holder
     `P { p; ~P() { if (p) { f(p); p = 0; } } }`, a colour class `C { u32 v; C(u32) }`. Open below 0xa1ff20: 00814af4 86%, 0081d714 97%, 003f2cec 63%,
