@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct B { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual int lock(void**); virtual void unlock(); }; struct I { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7(); virtual void w8(); virtual void w9(); virtual void w10(); virtual void w11(); virtual struct R v48(); virtual void w13(); virtual int v56(); virtual int v60(); }; struct F { char p[4296]; I* k4296; }; struct GF { char p[96]; F* k96; }; struct G { char p[112]; void* k112; }; extern GF* g_014fae3c; extern G* g_014a54b8; struct S { char p[5112]; int k5112; s16 h5116; };
+extern "C" { void fn_00064f18(void*, void*, u32); } extern "C" void fn_00bc3740(void*);
+struct R { B* p; ~R() { if (p) fn_00bc3740(p); } B* operator->() { return p; } };
+extern "C" void fn_007edbc0(S* s) { F* f = g_014fae3c->k96; if (s->k5112 == 3) { I* i = f->k4296; void* d = g_014a54b8->k112; R r = i->v48(); int w = i->v56(); int n = w * (i->v60() * 4); void* q; r->lock(&q); fn_00064f18(d, q, n & ~3); r->unlock(); s->k5112 = 4; s->h5116 = 60; } }

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 35.417% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">42,145 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 35.424% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">42,147 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 32.68% matched, 32.68% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="68.77" width="3.90" height="2.31" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -5701,9 +5701,9 @@
 <rect x="303.35" y="375.02" width="9.97" height="2.89" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="303.35" y="375.02" width="9.97" height="2.89" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMenu_MainMenu_WantedMonster_2: 23.83% matched, 23.83% fuzzy, 9,416 bytes</title>
+<g><title>CMenu_MainMenu_WantedMonster_2: 32.20% matched, 32.20% fuzzy, 9,416 bytes</title>
 <rect x="313.32" y="361.72" width="15.63" height="16.18" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="313.32" y="374.05" width="15.63" height="3.86" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="313.32" y="372.70" width="15.63" height="5.21" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMenu_MainMenuWarning: 100.00% matched, 100.00% fuzzy, 400 bytes</title>
 <rect x="299.41" y="377.91" width="1.85" height="5.80" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -7353,9 +7353,9 @@
 <rect x="418.96" y="422.26" width="30.78" height="13.35" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="418.96" y="430.97" width="30.78" height="4.65" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CCharaMakeMenu_Controller_CMyMQEx: 27.03% matched, 27.03% fuzzy, 21,336 bytes</title>
+<g><title>CCharaMakeMenu_Controller_CMyMQEx: 29.12% matched, 29.12% fuzzy, 21,336 bytes</title>
 <rect x="418.96" y="435.61" width="30.78" height="18.62" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="418.96" y="449.19" width="30.78" height="5.03" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="418.96" y="448.81" width="30.78" height="5.42" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMenu_CM_Etc: 53.63% matched, 53.63% fuzzy, 2,700 bytes</title>
 <rect x="418.96" y="454.23" width="5.25" height="13.80" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
