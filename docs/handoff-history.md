@@ -143,6 +143,14 @@ Add a finished session's notes at the top of "Sessions".
     - two flags in neighbouring bytes tested one after the other: an inline `bool busy() { if (a) return true; if (b) return true; return false; }`;
       `||` on the fields merges them into one masked word (0048a8f4);
     - an enum parameter of values 0 to 3 gives `clrldi r4,r4,62`; a hidden result pointer is extended on entry (0010b844).
+    - `clrldi r3,r3,63` on a returned 0/1 = the function returns an `enum { NO, YES }` (one bit wide), not `bool`;
+    - an argument address with no `clrldi` before a `memcpy` call = a struct assignment (`m.e = w->e[i]`);
+      with `clrldi` = a written call;
+    - a pointer extended on entry and returned (`clrldi r29,r3,32` ... `mr r3,r29`) = a struct returned by value, built in place (007b36a8);
+    - a `float` argument also uses up an integer register: `li r8,4` after four integers and one float is the fifth parameter, not the sixth (00921490);
+    - `srawi rN,rN,31; and` in a loop = `if (a == b) ok = 0;`, not `ok &= a != b` (00336b80);
+    - an object passed by address and also kept in a register: the copy is an inline function's parameter (`u16 id(E* e) { return f(&e); }`, 005885cc);
+    - a member read again after `++` with the value unused = a `volatile` counter (000ee2cc); the same field tested six times from memory = `volatile` too (00151cc8).
   - **Static initializers by hand** (0052fa4c, 002b7d50, 0082c69c, 0004675c, 000d2480; `tools/staticinit.py FILE` installs an exact one):
     the file's globals in source order; the constants' first use gives that order; a class with a virtual destructor, a holder
     `P { p; ~P() { if (p) { f(p); p = 0; } } }`, a colour class `C { u32 v; C(u32) }`. Open below 0xa1ff20: 00814af4 86%, 0081d714 97%, 003f2cec 63%,
