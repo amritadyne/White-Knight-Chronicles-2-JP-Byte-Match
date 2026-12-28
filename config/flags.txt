@@ -4305,3 +4305,5 @@ src/game/pair_007b31b4.cpp -O2 -fno-tree-dce
 src/game/pair_0080dee4.cpp -O2 -fno-tree-pre
 src/game/pair_0083705c.cpp -O2 -fno-ivopts
 src/game/pair_008dc2ec.cpp -O2 -fno-if-conversion
+src/game/pair_00578bcc.cpp -O2 -fno-tree-dce
+src/game/pair_0093aa18.cpp -O2 -fno-strict-aliasing
