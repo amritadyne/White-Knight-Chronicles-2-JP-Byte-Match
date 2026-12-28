@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**40,570 of 51,929 functions match** (30.82% of the code, 1,961 units
+**40,614 of 51,929 functions match** (30.95% of the code, 1,975 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -78,7 +78,7 @@ Grep the history for an address before you start on it.
   (all in `tools/research/`). Rules: grep the history for "Heron". Handles:
   `include/wkc2_ref.h`; a callee in the same file: a noinline stub. About 330 use the
   allocator's handle, `K(tag)`: `src/game/pool_*.cpp`. 12 static initializers left (`tools/staticinit.py`).
-- **Menu setup functions** (about 760 open, 1.3 MB): `tools/research/menu/README.md` (converter, then search, then `tplrand.py`).
+- **Near misses below 0xa1ff20** (250 within 5%): `tools/research/menu/sig.py` and `flall.py`, then by hand (history: "Finish the near misses"). **Menu setup functions**: `tools/research/menu/README.md`.
 - `member_arrays_at`: 326 have the shape, 13 matched. Close: fn_0068b4c4, fn_003fa8b8.
 - **Inlined vector maths** (1,400 functions, Sony vectormath and Havok): solve
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in

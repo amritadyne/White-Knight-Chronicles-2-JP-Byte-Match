@@ -1,0 +1,9 @@
+#include "wkc2.h"
+typedef u8 FLT;
+struct WW; struct W { char z[404]; void* v; }; struct S; struct S1; struct unk_001321cc_a1; struct S { u64 a0; }; struct S1 { u8 a0; FLT a1; FLT a2; FLT a3; FLT a4; FLT a5; FLT a6; FLT a7; FLT a8; FLT a9; FLT a10; FLT a11; FLT a12; FLT a13; };
+struct unk_001321cc_a1 { u8 f_0; u8 f_1; u8 f_2; u8 f_3; u8 f_4; u8 f_5; u8 f_6; u8 f_7; u8 f_8; u8 f_9; u8 f_a; u8 f_b; u8 f_c; u8 f_d; }; struct unk_001321cc_l { u32 f_0; char pad_4[4]; u8 f_8; u8 f_9; u8 f_a; u8 f_b; u8 f_c; char pad_d[3]; u16 f_10; u8 f_12; u8 f_13; u8 f_14; u8 f_15; u8 f_16; }; 
+extern "C" {
+s64 fn_0007bae4(s64); s64 fn_0007b954(void*);
+extern "C" static int __attribute__((noinline)) stub_00132050(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+extern "C" int fn_001321cc(S* s, S1* a1) { int t0; int t1; int t2; int t3; int t4; int t5; unk_001321cc_l l; if (a1 != 0) { if (s != 0) { int z_ = 0; l.f_0 = z_; l.f_8 = u8(a1->a0); l.f_9 = u8(a1->a1); l.f_a = u8(a1->a2); l.f_b = u8(a1->a3); l.f_c = z_; t0 = stub_00132050(&l, &l.f_8); if ((t0 & 0xff) == 0) { return 0; } l.f_10 = u16(l.f_0); l.f_8 = u8(a1->a4); l.f_9 = u8(a1->a5); l.f_a = 0; t1 = stub_00132050(&l, &l.f_8); if ((t1 & 0xff) == 0) { return 0; } l.f_12 = u8(l.f_0); l.f_8 = u8(a1->a6); l.f_9 = u8(a1->a7); l.f_a = 0; t2 = stub_00132050(&l, &l.f_8); if ((t2 & 0xff) == 0) { return 0; } l.f_13 = u8(l.f_0); l.f_8 = u8(a1->a8); l.f_9 = u8(a1->a9); l.f_a = 0; t3 = stub_00132050(&l, &l.f_8); if ((t3 & 0xff) == 0) { return 0; } l.f_14 = u8(l.f_0); l.f_8 = u8(a1->a10); l.f_9 = u8(a1->a11); l.f_a = 0; t4 = stub_00132050(&l, &l.f_8); if ((t4 & 0xff) == 0) { return 0; } l.f_15 = u8(l.f_0); l.f_8 = u8(a1->a12); l.f_9 = u8(a1->a13); l.f_a = 0; t5 = stub_00132050(&l, &l.f_8); if ((t5 & 0xff) == 0) { return 0; } l.f_16 = u8(l.f_0); s->a0 = fn_0007bae4(fn_0007b954(&l.f_10)); return 1; } } return 0; }
+}
