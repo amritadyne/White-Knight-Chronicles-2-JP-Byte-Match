@@ -6971,6 +6971,19 @@ Add a finished session's notes at the top of "Sessions".
     (an inlined helper's copy, fn_00c4cf6c). "branch out of a loop body"
     (1,137): letting loop exits into shared return tails lift gave 58
     lifts and no match (the tails need joins, fn_0096176c).
+- **Small ones since pool 120** (Heron): a float parameter before later integer ones skips a GPR, so an
+  unloaded r4 can be the float's slot (005650e8, 006939e8); `addi r3,r1,N; li r4,K; bl` without a
+  `clrldi` on r3 is a constructor `K(int)` or a struct returned by value, and a 12-byte struct passed by
+  value is an `ld` pair (0069f914, 0092c4a0, 008a2520); `rldicl ..,63; cmpwi` is `bool f : 1`, also in a
+  u32 or u64 unit (002f5fac, 00886d60, 00611dc8, 006959f8), `rlwinm r0,r0,0,29,29` is `u32 f : 1`;
+  quicksort (00660ec8, 0041f424, 00889664): swap the middle to `l`, `if (less(a[l], a[i])) swap(++m, i)`,
+  swap back, two self calls; `R r = { 0 };` keeps the dead zero store of a member written later
+  (0016b538); `memset(p, 0, 64)` and `(p, 0, 36)` store the tail word first (004996e0, 0064d1a4);
+  `int r = 1; if (x) { ... r = 4; ... }` gives `li r9,K` and one `extsw` return (00886d60, 0063703c);
+  a loop count read once into r27 is `int n = s->n;` before the loop (0075c328);
+  `E* r = 0; if (n) {... r = e;} return r;` gives `li r0,0; b` to a single exit (0031c248);
+  `cmpdi` on a pointer parameter is `T* const p`; two-value enum returns are `clrldi r3,r3,63` (005e19e0).
+  `K(int)` of a library import (00bc8a30) has to be named `stub_K`: an import isn't a function start.
 - Cloud session, 2026-12-13 (evening): the batch measured in
   `tools/research/lift_next.py` is merged into tools/lift.py (member-object
   virtual calls, per-load vtable guess `vtable_loads()` on a retry,

@@ -21,7 +21,7 @@ def w(f):
                 k=m.end()
                 if s[max(0,m.start()-9):m.start()].endswith('__asm__ '): continue
                 b=None
-                for n in ALT.get(m.group(1),[]):
+                for n in (['bool','u32'] if re.match(r' \w* ?: 1;',s[m.end():m.end()+12]) else ALT.get(m.group(1),[])):
                     t=s[:m.start()]+n+s[m.end():]; y=vary.score(t)[0]
                     if y<z-1e-9 and (b is None or y<b[0]): b=(y,t)
                     if y==0: break
