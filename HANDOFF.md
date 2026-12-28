@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**39,805 of 51,929 functions match** (29.01% of the code, 1,904 units
+**39,833 of 51,929 functions match** (29.39% of the code, 1,906 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -66,8 +66,7 @@ Grep the history for an address before you start on it.
   rough configuration already gives 47 exact functions. Its source is GPL
   (with the runtime exception), so **the maintainer has to decide** whether it
   may be in this MIT repository; nothing of it is committed.
-- History, "Tenth round": `dlmalloc`'s `malloc` (00b9e8e8), Havok's quicksort (about 21 left, 1.5-2.4 KB each):
-  only operand order is wrong, see "SSA numbering" (Fern, 12-28).
+- `dlmalloc`'s `malloc` (00b9e8e8), Havok's quicksorts (about 21 left): operand order, grep "SSA numbering" and "Tenth round".
 - Squirrel's last one: `SQCompiler::Compile` (00c5a19c, 2 words: bb-reorder
   copies the loop test's load).
 
