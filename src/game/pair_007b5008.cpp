@@ -1,0 +1,12 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; }; struct D1 : D { }; struct X { u32 z; void* v; }; struct M { char p[14716]; int k14716; }; struct S { char f0[36]; M* m; char f1[188]; u16 h228; char f2[6]; u16 h236; char f3[78506]; u16 g8; char f4[6]; u16 g16; char f5[31402]; bool b0, b1; char f6[30]; int q188; u16 h192; char f7[2]; int q196; u16 h200; char f8[6694]; bool c0, c1; char f9[2]; int k900; u16 h904, h906; }; extern "C" { u8 fn_006abb80(M*); void fn_0004dbfc(D*, u32, u32, int, u16); void fn_0004e738(D*, u32, u32, s16); void fn_006ab808(M*); void fn_00044d28(D*, u32, u32, int, u16, int, int, int, int); void fn_006ae9b8(M*, D*, u32, int, u16, u16, int, int*); }
+extern "C" static void __attribute__((noinline)) stub_007b4660(S* p0, D* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+extern "C" static void __attribute__((noinline)) stub_007b40a4(S* p0, D1* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+extern "C" static void __attribute__((noinline)) stub_007b4e14(S* p0, D1* p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+extern "C" static void __attribute__((noinline)) stub_007b31b4(S* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+struct LH { D* d; u32 w; void p2(S* s, D1* d1) { if (fn_006abb80(s->m) && !s->b1 && s->g8 != 1000) { fn_0004dbfc(d, w, 2453, 3, s->h200); fn_0004e738(d, w, 2453, 0); s->b1 = 1; fn_006ab808(s->m); if (s->g8 == 0) { fn_00044d28(d, w, 2449, 3, s->g16, -3, 0, 0, 0); fn_006ae9b8(s->m, d, w, 13, s->h200, s->g16, 2453, &s->q196); stub_007b31b4(s, 1); stub_007b40a4(s, d1); stub_007b4e14(s, d1, 1); } else stub_007b40a4(s, d1); }
+ } }; extern "C" void fn_007b5008(S* s, D1* d) { u32 w = d->w; LH l; l.d = d; l.w = w; 
+if (!s->b0 && s->h228 != 1000) { fn_0004dbfc(d, w, 2400, 3, s->h192); fn_0004e738(d, w, 2400, 0); s->b0 = 1; fn_006ab808(s->m); if (s->h228 == 0) { fn_00044d28(d, w, 2356, 3, s->h236, -3, 0, 0, 0); fn_006ae9b8(s->m, d, w, 13, s->h192, s->h236, 2400, &s->q188); stub_007b31b4(s, 0); stub_007b4660(s, d); stub_007b4e14(s, d, 1); } else stub_007b4660(s, d); }
+l.p2(s, d); if (!s->c0) { if (fn_006abb80(s->m)) { if (s->b0 && s->b1) s->c0 = 1; } else if (s->b0) s->c0 = 1;
+if (s->c0) { if (s->h228 != 0) { s->c1 = 1; s->k900 = s->h228; s->h904 = 6; s->h906 = 2; } else if (fn_006abb80(s->m) && s->g8 != 0) { s->c1 = 1; s->k900 = s->g8; s->h904 = 6; s->h906 = 3; } } }
+if (s->c1) { int k = s->m->k14716; if (k != 33 && k != 45 && k != 47) s->c1 = 0; } }

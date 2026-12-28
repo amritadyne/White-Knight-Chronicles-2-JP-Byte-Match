@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 34.612% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">41,896 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 34.682% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">41,908 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 32.68% matched, 32.68% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="68.77" width="3.90" height="2.31" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -5913,10 +5913,9 @@
 <rect x="352.73" y="396.63" width="7.01" height="13.81" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="352.73" y="407.31" width="7.01" height="3.13" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMenu_Title_NewGamePlus_5: 8.98% matched, 8.98% fuzzy, 5,480 bytes</title>
+<g><title>CMenu_Title_NewGamePlus_5: 25.91% matched, 25.91% fuzzy, 5,480 bytes</title>
 <rect x="344.31" y="410.44" width="14.29" height="10.30" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="344.31" y="419.81" width="14.29" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="344.31" y="419.81" width="14.29" height="0.92" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="344.31" y="418.07" width="14.29" height="2.67" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMenu_Title_Logo_7: 100.00% matched, 100.00% fuzzy, 176 bytes</title>
 <rect x="358.60" y="410.44" width="1.14" height="4.16" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -6156,9 +6155,9 @@
 <rect x="303.93" y="420.73" width="9.21" height="4.29" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="303.93" y="420.73" width="9.21" height="4.29" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMenu_GeoNet_Main_4: 36.85% matched, 36.85% fuzzy, 8,640 bytes</title>
+<g><title>CMenu_GeoNet_Main_4: 50.65% matched, 50.65% fuzzy, 8,640 bytes</title>
 <rect x="299.80" y="425.03" width="13.33" height="17.40" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="299.80" y="436.02" width="13.33" height="6.41" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="299.80" y="433.62" width="13.33" height="8.82" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMenu_GeoNet_NPConnection: 55.24% matched, 55.24% fuzzy, 1,412 bytes</title>
 <rect x="299.80" y="442.43" width="13.22" height="2.87" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -6641,9 +6640,9 @@
 <rect x="371.07" y="319.83" width="9.33" height="17.01" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="371.07" y="331.11" width="9.33" height="5.73" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMenu_GeoNet_MovePage: 17.33% matched, 17.33% fuzzy, 1,616 bytes</title>
+<g><title>CMenu_GeoNet_MovePage: 100.00% matched, 100.00% fuzzy, 1,616 bytes</title>
 <rect x="380.40" y="319.83" width="9.01" height="4.82" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="380.40" y="323.81" width="9.01" height="0.83" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="380.40" y="319.83" width="9.01" height="4.82" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CGraphicMenuObject_80: 100.00% matched, 100.00% fuzzy, 12 bytes</title>
 <rect x="389.41" y="319.83" width="0.07" height="4.82" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -6717,9 +6716,9 @@
 <rect x="386.90" y="336.84" width="0.06" height="5.31" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="386.90" y="336.84" width="0.06" height="5.31" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMenu_GeoNet_MatchingList_2: 18.50% matched, 18.50% fuzzy, 4,368 bytes</title>
+<g><title>CMenu_GeoNet_MatchingList_2: 25.92% matched, 25.92% fuzzy, 4,368 bytes</title>
 <rect x="377.86" y="342.15" width="9.11" height="12.88" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="377.86" y="352.64" width="9.11" height="2.38" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="377.86" y="351.69" width="9.11" height="3.34" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMenu_GeoNet_RoomInfo: 100.00% matched, 100.00% fuzzy, 396 bytes</title>
 <rect x="377.86" y="355.02" width="1.99" height="5.34" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -6803,9 +6802,9 @@
 <rect x="465.12" y="301.55" width="0.07" height="4.69" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="465.12" y="301.55" width="0.07" height="4.69" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMenu_GeoNet_EditDiary_3: 12.57% matched, 12.57% fuzzy, 10,912 bytes</title>
+<g><title>CMenu_GeoNet_EditDiary_3: 26.39% matched, 26.39% fuzzy, 10,912 bytes</title>
 <rect x="448.41" y="306.24" width="16.78" height="17.47" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="448.41" y="321.51" width="16.78" height="2.20" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="448.41" y="319.10" width="16.78" height="4.61" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMenu_GeoNet_AddEasyFriend: 100.00% matched, 100.00% fuzzy, 1,644 bytes</title>
 <rect x="465.19" y="301.55" width="3.82" height="11.55" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -6924,9 +6923,9 @@
 <rect x="399.87" y="420.50" width="22.17" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
 <rect x="399.87" y="420.50" width="22.17" height="1.76" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMenu_GeoNet_EditBBS: 81.91% matched, 81.91% fuzzy, 4,444 bytes</title>
+<g><title>CMenu_GeoNet_EditBBS: 100.00% matched, 100.00% fuzzy, 4,444 bytes</title>
 <rect x="422.03" y="360.37" width="7.58" height="15.75" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="422.03" y="363.22" width="7.58" height="12.90" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="422.03" y="360.37" width="7.58" height="15.75" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CGraphicMenuObject_99: 100.00% matched, 100.00% fuzzy, 12 bytes</title>
 <rect x="422.03" y="376.12" width="7.58" height="0.04" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -7039,9 +7038,9 @@
 <rect x="365.48" y="433.88" width="0.32" height="4.06" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="365.48" y="433.88" width="0.32" height="4.06" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMenu_GeoNet_GuildEditBBS_4: 21.13% matched, 21.13% fuzzy, 8,272 bytes</title>
+<g><title>CMenu_GeoNet_GuildEditBBS_4: 30.85% matched, 30.85% fuzzy, 8,272 bytes</title>
 <rect x="365.80" y="422.26" width="14.17" height="15.68" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="365.80" y="434.62" width="14.17" height="3.31" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="365.80" y="433.10" width="14.17" height="4.84" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMenu_GeoNet_GuildMake: 82.54% matched, 82.54% fuzzy, 1,672 bytes</title>
 <rect x="379.97" y="422.26" width="10.07" height="4.46" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -7068,14 +7067,13 @@
 <rect x="392.57" y="422.90" width="8.75" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
 <rect x="392.57" y="422.90" width="8.75" height="7.59" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CGraphicMenuObject_107: 25.51% matched, 25.51% fuzzy, 5,284 bytes</title>
+<g><title>CGraphicMenuObject_107: 43.45% matched, 43.45% fuzzy, 5,284 bytes</title>
 <rect x="390.04" y="430.49" width="11.28" height="12.58" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="390.04" y="439.86" width="11.28" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="390.04" y="439.86" width="11.28" height="3.21" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="390.04" y="437.60" width="11.28" height="5.47" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMenu_GeoNet_GuildMember_3: 3.60% matched, 3.60% fuzzy, 13,664 bytes</title>
+<g><title>CMenu_GeoNet_GuildMember_3: 9.46% matched, 9.46% fuzzy, 13,664 bytes</title>
 <rect x="401.32" y="422.26" width="17.64" height="20.81" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="401.32" y="442.32" width="17.64" height="0.75" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="401.32" y="441.10" width="17.64" height="1.97" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMenu_GeoNet_GuildRanking: 66.91% matched, 66.91% fuzzy, 556 bytes</title>
 <rect x="390.04" y="443.06" width="6.75" height="2.21" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -7089,9 +7087,10 @@
 <rect x="390.04" y="453.91" width="6.75" height="0.05" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="390.04" y="453.91" width="6.75" height="0.05" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMenu_GeoNet_GuildRanking_3: 23.63% matched, 23.63% fuzzy, 8,988 bytes</title>
+<g><title>CMenu_GeoNet_GuildRanking_3: 38.14% matched, 38.14% fuzzy, 8,988 bytes</title>
 <rect x="396.79" y="443.06" width="22.17" height="10.89" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="396.79" y="451.38" width="22.17" height="2.57" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="396.79" y="449.80" width="22.17" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
+<rect x="396.79" y="449.80" width="22.17" height="4.15" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMenu_GeoNet_GuildMakeRoom: 100.00% matched, 100.00% fuzzy, 1,736 bytes</title>
 <rect x="359.74" y="453.95" width="14.96" height="3.12" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -8635,17 +8634,17 @@
 <rect x="594.58" y="183.51" width="5.03" height="3.57" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="594.58" y="185.35" width="5.03" height="1.73" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMenu_GeoramaEdit_Main_3: 27.76% matched, 27.76% fuzzy, 7,752 bytes</title>
+<g><title>CMenu_GeoramaEdit_Main_3: 44.53% matched, 44.53% fuzzy, 7,752 bytes</title>
 <rect x="587.93" y="187.08" width="11.68" height="17.82" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="587.93" y="199.95" width="11.68" height="4.95" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="587.93" y="196.96" width="11.68" height="7.94" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMenu_GeoramaEdit_PartsList: 51.27% matched, 51.27% fuzzy, 944 bytes</title>
 <rect x="587.93" y="204.90" width="3.24" height="7.84" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="587.93" y="208.72" width="3.24" height="4.02" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMenu_GeoramaEdit_PartsList_2: 67.52% matched, 67.52% fuzzy, 2,020 bytes</title>
+<g><title>CMenu_GeoramaEdit_PartsList_2: 100.00% matched, 100.00% fuzzy, 2,020 bytes</title>
 <rect x="591.16" y="204.90" width="6.92" height="7.84" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="591.16" y="207.44" width="6.92" height="5.29" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="591.16" y="204.90" width="6.92" height="7.84" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CGraphicMenuObject_169: 100.00% matched, 100.00% fuzzy, 444 bytes</title>
 <rect x="598.09" y="204.90" width="1.52" height="7.84" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

@@ -67,4 +67,8 @@ on each as it arrives. `greedy.py OUTDIR FILE...` tries these rewrites, keeps th
 - `ptr.py`: tested values as pointers (a member and the parameter it goes to together).
 - `beam2.py LOG FILE...`: two forms at a time, for near misses where no single form helps. `hk2.py`: tally of what is left.
 
+- `dv.py`: which callee takes the derived layout pointer `D1* d` and which its base copy; `lh.py`: the same with a second copy
+  in a small handle struct. `hc.py`: statement orders between two markers. `xs.py`: variants ranked by differing lines.
+- `db.py` derived-to-base copies, `inv.py` store orders, `rv.py` results dropped by the caller, `fo.py` flag-word class.
+
 `fast.py` keeps scorers loaded (`fast.run(text, diff)`): 0.1 s a template instead of 0.4 s with `tpl.py`.

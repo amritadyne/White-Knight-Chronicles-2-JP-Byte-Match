@@ -439,6 +439,28 @@ Add a finished session's notes at the top of "Sessions".
     is stored as `std r0,848(r1)` (0090bad0, 00918fa4). `cmpwi rldicl 1,63`
     of `x - 1` is `x == 0`. A second copy of a parameter used for some calls
     only: parameter of a derived type and `D* e = d;` (0073eb10).
+  - Menu-screen functions, thirteenth part (28 Dec, evening): exact 006e81cc
+    006a3e8c 007babc8 0072f3fc 0090401c 007572c0 0078ace0 007ab518 0073e9cc
+    007b5d2c 007b5008 009060ec. New idioms:
+    (a) *Two base copies of the layout pointer.* Where one half of a function
+    uses `ext(d)` from a second copy, the original keeps `struct LH { D* d;
+    u32 w; } l; l.d = d; l.w = w;` beside the plain variables; the split-up
+    struct members are registers of their own. Which callee takes the derived
+    `D1*` and which the base `D*` decides the rest (007b5008).
+    `lh.py` and `dv.py` try the combinations.
+    (b) The 780-byte dialog struct starts with `long a`, not `int`: a long
+    doesn't alias the u32 flag word changed just before, which fixes the
+    order of `stw a` and `sth b` (0078ace0, 007ab518, 007572c0).
+    (c) Array offsets: in `addi r,r,C1; extsw; add; ld C2(..)` a component
+    offset o puts o%16 in C2 and the rest in C1. So 34/12 is a coordinate
+    pair `struct Pt { s16 h[2]; }`, and 66/36 a nested array of them.
+    (d) A far flag word is cleared by a member function (`rlwinm; rotlwi`
+    through an extended pointer) but set and tested directly.
+    (e) A maximum with a constant is `t = t > 422 ? t : 422;`, not `if`.
+    (f) `if (x == 0) { long } else { short }` puts the long arm first where
+    `!= 0` first does not.
+    `hc.py ADDR START END ROUNDS` climbs over statement orders between two
+    markers, `xs.py` ranks variants by differing lines (finer than the score).
   - Menu-screen functions of 1-3 KB (28 Dec, twelfth part, night): written
     whole with shared preambles they come out at .04-.16 at the first draft
     and exact after 2-4 tries (00741464, 007c488c, 00799a28, 00909170,
