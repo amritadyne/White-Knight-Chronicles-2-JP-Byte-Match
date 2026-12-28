@@ -89,6 +89,9 @@ Add a finished session's notes at the top of "Sessions".
     - `cmpdi r4,0` on a pointer: the parameter is a `long`, cast inside (000faf54);
     - an init list called through a table: `while ((f = *g) != 0) { g++; f(); }` (00010538); a nested ternary clamp (009617e8);
     - `for (;;) { p = f(h, i); i++; if (!p) { if (i == 16) break; continue; } ..; if (i == 16) break; }` when both ends test (0056fc44);
+    - the two ends of an `if` in the other order, or one shared epilogue where the original has two: a value tested against 0 is
+      a pointer (`const char**`, not `u32`): GCC predicts pointers non-null, integers not (00910794 .25 to .065);
+    - an 8-byte by-value argument stored field by field after other work: `-fno-tree-sra` (005b0980);
     - the near ones: let `greedy.py` choose the parameter types, it closes many by itself.
 - **Heron, 230-300 byte functions and long, regular ones (2026-12-27): since 39,518**
   - **Long but regular functions pay best.** Rank open functions by how repetitive their instructions are (few branches, the same

@@ -4233,3 +4233,7 @@ src/game/pair_009861b4.cpp -O2 -fexceptions
 src/game/pair_003336c0.cpp -O2 -fno-loop-optimize
 src/game/pair_007e54c8.cpp -O2 -fno-tree-sink
 src/game/pair_009106e4.cpp -O2 -fno-tree-dce
+src/game/pair_003f9578.cpp -O2 -fno-loop-optimize
+src/game/pair_0046bd28.cpp -O2 -fno-strict-aliasing -fno-tree-ch
+src/game/pair_005b0980.cpp -O2 -fno-tree-sra
+src/game/pair_007e573c.cpp -O2 -fno-tree-ter
