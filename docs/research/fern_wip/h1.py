@@ -1,10 +1,28 @@
-from tr import *
-import os,itertools
-S=os.environ['S']; W='#include "wkc2.h"\n'
-def G(a,fs,**k): return go(a,[W+f for f in fs],out=S+'/h_%s.cpp'%a,**k)
-G('00c1ae2c',['extern "C" int @(void* p) { return !((u8*)p)[20]; }\n','struct A { u32 z[5]; bool b; }; extern "C" int @(A* p) { return !p->b; }\n','struct A { u32 z[5]; u8 b; }; extern "C" int @(A* p) { return (int)(p->b == 0); }\n','struct A { u32 z[5]; u8 b; }; extern "C" int @(A* p) { return p->b ? 0 : 1; }\n','struct A { u32 z[5]; u8 b; }; extern "C" int @(A* p) { bool r = p->b > 0; return !r; }\n','struct A { u32 z[5]; signed char b; }; extern "C" int @(A* p) { return !(p->b != 0); }\n','struct A { u32 z[5]; u8 b; bool f() const { return b != 0; } }; extern "C" int @(A* p) { return !p->f(); }\n','struct A { u32 z[5]; u8 b; bool f() const { return b != 0; } }; extern "C" int @(A* p) { return p->f() ^ 1; }\n','struct A { u32 z[5]; u8 b; int f() const { return b != 0; } }; extern "C" int @(A* p) { return p->f() ^ 1; }\n','struct A { u32 z[5]; u8 b; int f() const { return b != 0; } }; extern "C" int @(A* p) { return p->f() == 0; }\n'],D=20)
-V='struct V { float x, y, z; }; '
-G('00c1d3d4',[V+'extern "C" V @(void*, const float* s) { V v; v.x = s[4]; v.y = s[5]; v.z = s[6]; return v; }\n',V+'struct A { float z[4]; V v; V get() const; }; extern "C" V @(const A* a) { return a->v; }\n',V+'struct A { float z[4]; float a, b, c; }; extern "C" V @(const A* a) { V v = { a->a, a->b, a->c }; return v; }\n','struct V { float x, y, z; V(float a, float b, float c) : x(a), y(b), z(c) {} V(const V& o) : x(o.x), y(o.y), z(o.z) {} }; struct A { float z[4]; float a, b, c; }; extern "C" V @(const A* a) { return V(a->a, a->b, a->c); }\n'],D=20)
-G('00bddcd4',['struct E { u8 v[16] __attribute__((aligned(16))); u8 w[16]; u32 k; u32 pad[3]; };\nstruct E3 { E e; };\nextern "C" void @(void* p, const void* e) { }\n'])
-G('00bddd34',['extern "C" int fn_000a61bc(u32 a, u32 b, int n, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, int z);\nstruct A { u32 z0; int n; u32 z8, zc, m16, m20, m24, m28, m32, m36, m40, m44; };\nextern "C" int @(A* a) { if (a->n == 0) return 0; return fn_000a61bc(a->m24, a->m28, a->n, a->m40, a->m32, a->m36, a->m44, a->m16, a->m20, 0); }\n','extern "C" int fn_000a61bc(u32 a, u32 b, long n, u32 c, u32 d, u32 e, u32 f, u32 g, u32 h, int z);\nstruct A { u32 z0; int n; u32 z8, zc, m16, m20, m24, m28, m32, m36, m40, m44; };\nextern "C" int @(A* a) { if (a->n == 0) return 0; return fn_000a61bc(a->m24, a->m28, a->n, a->m40, a->m32, a->m36, a->m44, a->m16, a->m20, 0); }\n'],D=30)
-G('00bd4118',['extern "C" int fn_01056584(u32 a, void* p, u32 n, u32 r6, u16 r7, u32 r8, u16 r9, u32 r10, u32 s0, u16 s1, int s2);\nextern "C" int @(void* a, char* p, u32 n, u32 r6, u16 r7, u32 r8, u16 r9, u32 r10, u32 s0, u16 s1) { return fn_01056584(*(u32*)((char*)a + 11980), p + 2, n - 2, r6, r7, r8, r9, r10, s0, s1, 1); }\n','extern "C" int fn_01056584(u32 a, void* p, u32 n, u32 r6, u16 r7, u32 r8, u16 r9, u32 r10, u32 s0, u16 s1, int s2);\nextern "C" void @(void* a, u32 p, u32 n, u32 r6, u16 r7, u32 r8, u16 r9, u32 r10, u32 s0, u16 s1) { fn_01056584(*(u32*)((char*)a + 11980), (void*)(p + 2), n - 2, r6, r7, r8, r9, r10, s0, s1, 1); }\n'],D=30)
+from gmk import *
+t=open(S+'/gm_ok.cpp').read().replace('01051358','01034b60')
+def r(a,c,n=-1):
+  global t
+  assert a in t,a; t=t.replace(a,c,n)
+r('typedef char E;','typedef u16 E;\ntemplate <> inline Bs<char>::~Bs() { tidy(true, 0); }')
+r('static int ti(const E& c) { return (unsigned char)c; }','static int ti(const E& c) { return c; }'); r('static inline char tc(int c) { return (char)c; }','static inline E tc(int c) { return (E)c; }')
+r('fn_01042cb4','fn_0102b3c0'); r('fn_00bce330','fn_0102d400'); r('fn_0104f618','fn_010346e0'); r('fn_01051114','fn_0103491c')
+r('#define XS_FILLG 2','#define XS_FILLG 2\n#define XS_WMT')
+r('  void inc() { Lk l(0); if (m_4 < (u32)-1) ++m_4; } };','  void inc() { Lk l(0); if (m_4 < (u32)-1) ++m_4; } void incx() __asm__("fn_0102b5c4"); };')
+r('Lo(const Lo& r) throw() : p(r.p) { p->inc(); }','Lo(const Lo& r) throw() : p(r.p) { p->inc(); } Lo(const Lo& r, int) throw() : p(r.p) { p->incx(); }')
+r('Lo getloc() const { return *pl; }','Lo getloc() const { return *pl; } Lo getlocx() const { return Lo(*pl, 0); }')
+r('&uf1_01034b60(io.getloc())','&uf1_01034b60(io.getlocx())'); r('ufc_01034b60(io.getloc())','ufc_01034b60(io.getlocx())')
+r('bool is(short m, char c) const { return (t.a[(unsigned char)c] & m) != 0; }','Cv cv; virtual bool dis(short m, E c) const; bool is(short m, E c) const { return dis(m, c); }')
+r('void init(const Li&) { t = gt_(); }','void init(const Li& l) { t = gt_(); cv = l.gc(); }')
+r('struct Li { char x[144];','extern "C" { void* fn_00b95b68(); void* fn_00b97b68(); }\nstruct Cv { void *a, *b; };\nstruct Li { char x[144]; Cv gc() const { Cv c; c.a = fn_00b95b68(); c.b = fn_00b97b68(); return c; }')
+r('((Fb*)pf)->inc(); fn_00bb0aa8','((Fb*)pf)->incx(); fn_00bb0aa8')
+r('struct Mg_01034b60 {','struct Mb { u32 a; u16 b, c; Mb() { a = 0; b = 0; c = 0; } };\nextern "C" int m2w_01034b60(u16* w, const char* s, u32 n, Mb* st, void* cv) __asm__("fn_00ba4e44");\nstatic inline u16 mk(char c, void* const& cv) { u16 w = 0; Mb s; m2w_01034b60(&w, &c, 1, &s, cv); return w; }\nstruct Mg_01034b60 {')
+r('Bs<char> getm(','Bs<E> getm('); r('Bs<char> Mg_','Bs<E> Mg_'); r('  Bs<char> str;','  Bs<E> str;')
+r('f.eq(l)','f.eqx(l)'); r('*cs.cstr()','*cs.my()'); r('*p->ps().cstr()','*p->ps().my()'); r('*p->ns().cstr()','*p->ns().my()')
+r('sg.assigni(p->ps(), 0, (u32)-1)','as1(sg, p->ps())')
+r("'0' <= *f && *f <= '9'","e0 <= *f && *f <= e0 + 9")
+r('      const int fd = p->fd();\n',"      const int fd = p->fd();\n      const E e0 = mk('0', cv);\n")
+r("; ++f) str.append(1, *f);","; ++f) str.appendi(1, *f);"); r("            str.append(1, *f);\n            if (gs","            str.appendi(1, *f);\n            if (gs")
+r("str.append(1, '0')","str.append(1, e0)"); r("str.insert(0, 1, '-')","str.insert(0, 1, mk('-', cv))")
+t=re.sub(r'// as .*','',t).rstrip()+'\n// as ._ZNK11Mg_01034b604getmER11Ii_01034b60S1_bR3Ios 01034b60\n'
+b=t; init('01034b60',b); open(S+'/x_gw.cpp','w').write(b)
+if __name__=='__main__': ev([(b,'0')],out='gw1'); show(b,w=170)

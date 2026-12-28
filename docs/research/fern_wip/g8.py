@@ -1,15 +1,14 @@
-from tr import *
-import os,itertools
-S=os.environ['S']; b=open(S+'/g_beb.cpp').read().replace('fn_00beb4f0(Obj','@(Obj')
-for fl in (['-O3'],['-O2','-fno-strict-aliasing'],['-O3','-fno-strict-aliasing']): go('00beb4f0',[b],fl=fl)
-L0='if (p) { E* e = p; for (u32 i = n; i != 0; --i) { e->~E(); ++e; } }'; assert L0 in b
-fs=[]
-W_=['this->clear();','VM* m = this; m->clear();','((VM&)*this).clear();','clr();','reset();']
-X=['void clr() { clear(); }','void clr() { if (p) { kill(); } z(); } void kill() { E* e = p; for (u32 i = n; i != 0; --i) { e->~E(); ++e; } } void z() { n = 0; a = 0; b = 0; p = 0; }','E* begin() { return p; } E* end() { return p + n; } void clr() { kill(begin(), n); z(); } static void kill(E* e, u32 i) { if (e) for (; i != 0; --i) { e->~E(); ++e; } } void z() { n = 0; a = 0; b = 0; p = 0; }','void clr() { if (p) { del(p, n); } z(); } void del(E* e, u32 i) { while (i != 0) { e->~E(); ++e; --i; } } void z() { n = 0; a = 0; b = 0; p = 0; }','void clr() { if (p) { u32 c = size(); for (u32 i = 0; i < c; ++i) p[i].~E(); } z(); } u32 size() const { return n; } void z() { n = 0; a = 0; b = 0; p = 0; }','void clr() { E* q = p; if (q) { u32 c = size(); E* e = q; while (c--) { e->~E(); e++; } } z(); } u32 size() const { return n; } void z() { n = 0; a = 0; b = 0; p = 0; }','void clr() { if (p) { for (E* e = p, *z = p + n; e != z; ++e) e->~E(); } z(); } void z() { n = 0; a = 0; b = 0; p = 0; }','void clr() { if (p) { u32 i = n; E* e = p; if (i != 0) { for (;;) { e->~E(); if (--i == 0) break; ++e; } } } z(); } void z() { n = 0; a = 0; b = 0; p = 0; }']
-W_=['clr();','VM* m = this; m->clr();']
-for w,x,ob,tail in itertools.product(W_,X,(0,1,2),('','int c;')):
-    s=b.replace('~V() { clear(); }','~V() { %s }'%w).replace('struct VM : VB {','struct VM : VB { '+x)
-    if ob==1: s=s.replace('struct Obj : Bs { V v;','struct V2 : V { };\nstruct Obj : Bs { V2 v;')
-    if ob==2: s=s.replace('struct Obj : Bs { V v; virtual ~Obj() { } };','struct Obj : Bs { V v; virtual ~Obj() { } };\nstruct O2 : Obj { virtual ~O2() { } };').replace('o->Obj::','((O2*)o)->O2::')
-    fs.append(s.replace('u32 a, b; ~VB','u32 a, b; '+''+'~VB'))
-R=go('00beb4f0',fs,D=30); open(S+'/g_beb2.cpp','w').write(R[3])
+from g7 import *
+B0="pf = ps; ps_01051358 = ps; ((Fb*)pf)->inc(); fn_00bb0aa8(pf); }"
+Q={'0':B0,'a':"pf = ps; ps_01051358 = pf; ((Fb*)pf)->inc(); fn_00bb0aa8(pf); }",'b':"ps_01051358 = pf = ps; ((Fb*)pf)->inc(); fn_00bb0aa8(pf); }",'c':"pf = ps; ps_01051358 = ps; ((Fb*)ps)->inc(); fn_00bb0aa8(ps); }",
+'d':"ps_01051358 = ps; pf = ps; ((Fb*)pf)->inc(); fn_00bb0aa8(pf); }",'e':"pf = ps; ps_01051358 = pf; Fb* q_ = (Fb*)pf; q_->inc(); fn_00bb0aa8(q_); }",'f':"pf = ps; ps_01051358 = ps; Fb* q_ = (Fb*)pf; q_->inc(); fn_00bb0aa8(q_); }",'g':"ps_01051358 = ps; ((Fb*)ps)->inc(); fn_00bb0aa8(ps); pf = ps; }",
+'h':"pf = ps; ps_01051358 = ps; Lk l2(0); if (pf->m_4 < (u32)-1) ++((Fb*)pf)->m_4; fn_00bb0aa8(pf); }",'i':"const Fb* t_ = ps; pf = t_; ps_01051358 = t_; ((Fb*)t_)->inc(); fn_00bb0aa8(t_); }",'j':"pf = ps; ps_01051358 = pf; ((Fb*)ps)->inc(); fn_00bb0aa8(pf); }"}
+PI={'0':rp(),'v':rp(("const Fb* pf = fn_00bb0b1c(&c, i);","Fb* pf = (Fb*)fn_00bb0b1c(&c, i);"),("pf = ps;","pf = (Fb*)ps;"))}
+if __name__=='__main__':
+  J=[]
+  for m in ('0','c','d','e'):
+    for q in Q:
+      for z in PI:
+        try: J.append((ap(b,rp((O1,M[m])) if m!='0' else rp(),rp((B0,Q[q])),PI[z]),m+q+z))
+        except KeyError: pass
+  ev(J,out='gm8')

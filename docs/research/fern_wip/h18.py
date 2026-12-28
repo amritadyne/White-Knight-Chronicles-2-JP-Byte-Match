@@ -1,25 +1,12 @@
-import hdr, itertools; from hdr import *
-Z='(vector float){0, 0, 0, 0}'
-G='static inline vf4 nr(vf4 q) { return vec_madd(q, vec_splat(hk_rsqrt(hk_dot3(q, q)), 0), %s); }\n'%Z
-src={}
-rf=lambda m,i,k:[f'{m}.c{i}',f'(&{m}.c0)[{i}]',f'{m}.col({i})'][k]
-def E(addr,texts):
-    r=compile_texts({k:'#include "wkc2.h"\nextern "C" {\n'+HD+v+'\n}\n' for k,v in texts.items()},{k:P.flags_at(addr) for k in texts}); out=[]
-    for k,q in r.items():
-        if isinstance(q,str) or q is None: out.append((9e9,k,(q or '')[:200])); continue
-        ob=Object(q)
-        for n,sec,st,sz in ob.functions():
-            if n==f'.fn_{addr:08x}':
-                s=R_.score(ob.section_bytes(sec)[st:st+sz],o.read(addr,F[addr]),reloc_masks(ob,sec,st,sz)); out.append((0 if s[2] else s[0],k,sz))
-    return sorted(out)
+from h17 import *
+w=ap(c0_,HK['r'],F['0'])
+i=w.index('template <> struct Tr<signed char>'); j=w.index('template <> inline Bs<u16>::Bs()')
+GB_='struct Gb { char al; union { char b[16]; char* p; } u; u32 m_n, m_r; const char* my() const { return 16 <= m_r ? u.p : u.b; } const char* mz() { return m_r < 16 ? u.b : u.p; } const char* cstr() const { return my(); }\n  void eos(u32 n) { Bs<char>::as(((16 <= m_r) ? u.p : u.b)[m_n = n], char()); } void tidy(bool, u32) { if (16 <= m_r) fn_00bada68(u.p); m_r = 15; eos(0); } };\n'
+w2=(w[:i]+w[j:]) if i<j else w[:j]+w[j:i]+w[w.index('\n',w.index('template <> inline Bs<signed char>::~Bs()'))+1:]
+w2=w2.replace('Bs<signed char>','Gb').replace('Tr<signed char>::tidy(&s','Tr<char>::tidy((Bs<char>*)&s').replace('const signed char* q','const char* q')
+assert GDS.replace('Bs<signed char>','Gb')[:10] in w2
+k=w2.index('void lock_(int'); w2=w2[:k]+GB_+w2[k:]
 if __name__=='__main__':
-    T={}
-    for b in itertools.product((0,2),repeat=3):
-      for w in itertools.product((0,1),repeat=3):
-        for cr in (0,1):
-          for tr in (0,1):
-            im='static inline void im(hk_mat3* o, hk_mat3& a, const hk_mat3& b) { hk_mat3 t = a; %s }\n'%' '.join('hk_rot_inv_to((&o->c0)[%d], t, %s);'%(i,rf('b',i,b[i])) for i in (2,1,0))
-            if tr: im=im.replace('hk_mat3 t = a;','hk_mat3 t; hk_mat_set(&t, a);')
-            c='cross3(p, q)' if cr else 'cross3(%s.v, %s.v)'%(rf('r',0,w[0]),rf('r',1,w[1]))
-            T[f'{b}{w}{cr}{tr}']=G+im+'void fn_00e609b4(char* o, hk_mat3& a, hk_mat3& b, const hk_col& x, const hk_col& y) { hk_mat3 r; vf4 p = nr(x.v), q = nr(y.v); %s.v = p; %s.v = q; %s.v = %s; im((hk_mat3*)(o + 32), a, r); im((hk_mat3*)(o + 80), b, r); }'%(rf('r',0,w[0]),rf('r',1,w[1]),rf('r',2,w[2]),c)
-    for x in E(0xe609b4,T)[:12]: print(x)
+  open('build/try/x_gw.cpp','w').write(w2)
+  X=[(w2,'0'),(w2.replace('q = g.my()','q = g.mz()'),'mz'),(w2.replace('gs.at(gi) > *q','*q < gs.at(gi)'),'lt'),(w2.replace('gs.at(gi) > *q','*q < gs.at(gi)').replace('q = g.my()','q = g.cstr()'),'ltc')]
+  ev(X,out='gw18'); raw(open(S+'/gw18.cpp').read(),m=100)

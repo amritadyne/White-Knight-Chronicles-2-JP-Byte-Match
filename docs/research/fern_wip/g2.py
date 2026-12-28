@@ -1,16 +1,15 @@
-from tr import *
-import itertools,os
-S=os.environ['S']; W='#include "wkc2.h"\n'
-fs=[]
-for vs,par,cl,th in itertools.product(('u32 a, b, c;','u32 a[3];','u32 a, b; void* c;','void* a; u32 b, c;','float* a; u32* b; void* c;','u64 a __attribute__((packed)); u32 b;','struct { u32 a, b; } x; u32 c;','u32 a, b, c; V(); V(const V& o) : a(o.a), b(o.b), c(o.c) { }','u32 a, b, c; V& operator=(const V& o) { a = o.a; b = o.b; c = o.c; return *this; }'),('V v','const V v'),('fn_0002b8ec(v, p, 0);','V w = v; fn_0002b8ec(w, p, 0);','V w; w = v; fn_0002b8ec(w, p, 0);','call(v, p);'),('','rs(fd);')):
-    q=th or 'if (*fd > 0) { fn_01057b68(*fd); *fd = 0; }'
-    fs.append(W+'extern "C" long fn_01057b68(long);\nstruct V { %s };\nextern "C" void fn_0002b8ec(V v, void* p, int z);\nstatic inline void call(V v, void* p) { fn_0002b8ec(v, p, 0); }\nstatic inline void rs(int* fd) { if (*fd > 0) { fn_01057b68(*fd); *fd = 0; } }\nextern "C" void @(void* p, %s, int* fd) throw()\n{\n    %s\n    %s\n}\n'%(vs,par,q,cl))
-go('00be792c',fs,D=20,out=S+'/g_00be792c.cpp')
-fs=[]
-FN='extern "C" void fn_000f3500(void* heap, void* p, u32 size);\n'
-for fl in (['-O2'],['-O3'],['-O2','-fno-exceptions'],['-Os']):
-  fs=[]
-  for base,ex,dl in itertools.product(('struct Ob { virtual void k(); virtual ~Ob() { } };\nstruct Obj : Ob { int a; virtual ~Obj() { }%s };\n','struct Ob { virtual void k(); int a; virtual ~Ob() { } };\nstruct Obj : Ob { %s };\n','struct Ob { virtual ~Ob() { } virtual void k(); };\nstruct Obj : Ob { int a;%s };\n','struct Obj { virtual void k(); int a; virtual ~Obj() { }%s };\n'),('o->Obj::~Obj(); Obj::operator delete(o);','o->Obj::~Obj(); fn_000f3500(0, o, sizeof(Obj));','o->Obj::~Obj(); fn_000f3500(0, o, 8); return o;'),(' void operator delete(void* p) { fn_000f3500(0, p, 8); }',' void operator delete(void* p, __SIZE_TYPE__ n) { fn_000f3500(0, p, n); }')):
-    if 'delete(o)' in ex and '__SIZE' in dl: ex=ex.replace('delete(o)','delete(o, sizeof(Obj))')
-    fs.append(W+FN+base%dl+'extern "C" %s @(Obj* o) { %s }\n'%('Obj*' if 'return' in ex else 'void',ex))
-  print(fl); go('00bd74b8',fs,fl=fl,D=16 if fl==['-O2'] else 0,out=S+'/g_00bd74b8.cpp' if fl==['-O2'] else None)
+from g1 import *
+b=ap(b,V['g1'],V['n1'],V['l1'])
+C1="It s = beg(cs);\n"
+V.update({
+'u1':rp(("      if (n != 3) {\n","      if (n == 3) break;\n      {\n")),
+'e1':rp(("  if (!bad && 1 < sg.size()) {","  if (bad) ;\n  else if (1 < sg.size()) {")),
+'s1':rp(("      if (s != ene(cs)) bad = true;","      bad = s != ene(cs);")),
+'s2':rp(("      if (s != ene(cs)) bad = true;","      if (s == ene(cs)) ; else bad = true;")),
+'v1':rp(("  if (!bad && 1 < sg.size()) {","  if (!bad)\n  if (1 < sg.size()) {")),
+'z1':rp(("  Bs<char> str;\n  Bs<E> sg;\n","  Bs<E> sg;\n  Bs<char> str;\n")),
+'z2':rp(("  Bs<char> str;\n  Bs<E> sg;\n  Pt pt = p->nf();\n","  Pt pt = p->nf();\n  Bs<E> sg;\n  Bs<char> str;\n")),
+})
+if __name__=='__main__':
+  ev([(b,'0')]+[(b.replace("XS_FILLG 1","XS_FILLG 1\n#define XS_TDW 1"),'tdw')]+[(ap(b,V[k]),k) for k in('u1','e1','s1','s2','v1','z1','z2')],out='gm2')
+  show(b,w=170)

@@ -1,15 +1,18 @@
-from tr import *
-import itertools,os,re
-S=os.environ['S']; W='#include "wkc2.h"\n'
-fs=[];gs=[];lab=[]
-O=['n = 0; p = 0; a = 0; b = 0;','n = 0; a = 0; b = 0; p = 0;','p = 0; n = 0; a = 0; b = 0;']
-T_=lambda o:re.sub(r'(\w) =',r't->\1 =',o)
-AD=[lambda o:'~VB() { u32 q = (u32)this; VB* t = (VB*)q; %s }'%T_(o),lambda o:'~VB() { union { u32 u; VB* v; } x; x.v = this; VB* t = (VB*)x.u; %s }'%T_(o),lambda o:'~VB() { union { u32 u; VB* v; } x; x.u = (u32)this; VB* t = x.v; %s }'%T_(o),lambda o:'void z() { %s } ~VB() { ((VB*)(u32)this)->z(); }'%o,lambda o:'static void z(u32 q) { VB* t = (VB*)q; %s } ~VB() { z((u32)this); }'%T_(o), lambda o:'static void z(VB* t) { %s } ~VB() { z(this); }'%T_(o)]
-ST=['struct V : VB { void clear() { @L @1 } ~V() { clear(); } };','struct V { VB i; void clear() { E* p = i.p; u32 n = i.n; @L @2 } ~V() { clear(); } };','struct VM : VB { void clear() { @L @1 } };\nstruct V : VM { ~V() { clear(); } };']
-BB=['struct Obj : Bs { V v; virtual ~Obj() { } };\n','struct Obj : Bs { V v; virtual ~Obj() { v.clear(); } };\n']
-for o1,o2,ad,st,lp,bb in itertools.product(O,O,AD,ST,('if (p && n) { E* e = p; for (u32 i = n; i != 0; i--, e++) e->~E(); }','if (p) { E* e = p; for (u32 i = n; i != 0; --i) { e->~E(); ++e; } }'),(0,1)):
-    s=W+'void operator delete(void* p) throw() __asm__("fn_01056574");\nextern "C" void fn_00085244(void*);\nstruct E { char p[160]; ~E() __asm__("fn_0018af00"); };\nstruct VB { E* p; u32 n; u32 a, b; %s };\n%s\n'%(ad(o2),(st if not bb else st.replace('~V() { clear(); }','')).replace('@L',lp).replace('@1',o1).replace('@2',re.sub(r'(\w) =',r'i.\1 =',o1)))
-    s+='struct Bs { virtual void k(); virtual ~Bs() { fn_00085244(this); } char q[36]; };\n'+BB[bb]
-    gs.append(s+'extern "C" void @(Obj* o) { o->Obj::~Obj(); }\n'); fs.append(s+'extern "C" void @(Obj* o) { o->Obj::~Obj(); operator delete(o); }\n')
+from g5 import *
+GA="        else bad = true;\n        for (const char* q = g.cstr(); !bad && 0 < gi; )\n"
+GB="*q < gs.at(gi))) bad = true;\n          else if ('\\0' < q[1]) ++q;\n"
+G0="        if (gi == 0) ;\n"
+H={'0':rp(),
+'a':rp((G0,"        bool gb = false;\n"+G0),(GA,GA.replace('bad','gb')),(GB,GB.replace('bad','gb')+"        if (gb) bad = true;\n")),
+'b':rp((G0,"        bool gb = false;\n"+G0),(GA,GA.replace('bad','gb')),(GB,GB.replace('bad','gb')+"        bad = gb;\n")),
+}
+CT="static u32 cat(const Fb** p) { if (p != 0 && *p == 0) *p = new Ct_01051358; return 2; }"
+UF="if (pf != 0) ; else if (ps != 0) pf = ps; else if (Ct_01051358::cat(&ps) == (u32)-1) ; else {"
+K={'0':rp(),
+'a':rp((UF,"if (pf == 0) { if (ps != 0) pf = ps; else if (Ct_01051358::cat(&ps) == (u32)-1) ; else {"),("fn_00bb0aa8(pf); }\n","fn_00bb0aa8(pf); } }\n")),
+'b':rp((UF,"if (pf == 0) { if (ps == 0) { if (Ct_01051358::cat(&ps) == (u32)-1) ; "),("pf = ps; ps_01051358 = ps; ((Fb*)pf)->inc(); fn_00bb0aa8(pf); }","ps_01051358 = ps; ((Fb*)ps)->inc(); fn_00bb0aa8(ps); } pf = ps; }")),
+'c':rp(("== (u32)-1) ; else {","== (u32)-1) throw bc_(); else {"),("struct Lk {","struct bc_ { bc_() throw(); virtual ~bc_() throw(); };\nstruct Lk {")),
+'d':rp(("*p = new Ct_01051358; return 2;","{ Ct_01051358* q_ = new Ct_01051358; *p = q_; } return 2;")),
+}
 if __name__=='__main__':
-    r=go('00beb4f0',gs,D=40,out=S+'/g_00beb4f0.cpp'); print(r[3][-900:]); go('00beb3e4',fs,D=0,out=S+'/g_00beb3e4.cpp')
+  ev([(ap(b,H[h],K[k]),h+k) for h in H for k in K],out='gm6'); show(open(S+'/gm6.cpp').read(),w=150)

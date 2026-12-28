@@ -1,15 +1,12 @@
-import hdr; from hdr import *
-L=[]
-for q in ('hk_mat4& a','hk_mat4* a_'):
-  for d in ('vec_sub(b.t.v, a.t.v)','d.v'):
-    for tg in ('o->t.v','(&o->r.c0)[3].v'):
-      for cs in ('a.r.c0.v, a.r.c1.v, a.r.c2.v','(&a.r.c0)[0].v, (&a.r.c0)[1].v, (&a.r.c0)[2].v','a.r.col(0).v, a.r.col(1).v, a.r.col(2).v'):
-        b='hk_mat_inv_mul(&o->r, a.r, b.r); '+('hk_col d; d.v = vec_sub(b.t.v, a.t.v); ' if d=='d.v' else '')+'%s = hk_rot_inv(%s, %s);'%(tg,cs,d)
-        if '*' in q: b=b.replace('a.r','a_->r').replace('a.t','a_->t')
-        L.append('void fn_00c89c3c(hk_mat4* o, %s, const hk_mat4& b) { %s }'%(q,b))
-for i,b in enumerate(L): print(i,end=' '); run({'':[]},{0xc89c3c:b})
-P=['struct T : hk_mat4 { inline T() {} inline T(const hk_mat4& o) { r = o.r; t = o.t; } };\n','struct T : hk_mat4 { inline T() {} inline T(const hk_mat4& o) { r.c0 = o.r.c0; r.c1 = o.r.c1; r.c2 = o.r.c2; t = o.t; } };\n',
-'struct T : hk_mat4 { inline T() {} inline T(const hk_mat4& o) { (&r.c0)[0] = (&o.r.c0)[0]; (&r.c0)[1] = (&o.r.c0)[1]; (&r.c0)[2] = (&o.r.c0)[2]; (&r.c0)[3] = (&o.r.c0)[3]; } };\n']
-for i,p in enumerate(P):
-    for c in ('T t(*o);','T t = *o;','T t; t = T(*o);'):
-        print('ip',i,c,end=' '); run({'':[]},{0xc8a0e8:p+'void fn_00c8a0e8(hk_mat4* o, const hk_mat4& b) { %s hk_xform_mul(o, t, b); }'%c})
+from h11 import *
+import h2
+bc=ap(uf('c','c','0','a','-1')(h2.b) if 0 else h2.b,HL,rp((DG,DF['h'])),EZ['nc'])
+i0=bc.index("static inline const Ct_%s& ufc_"%A); i1=bc.index("static inline It ene("); c0=bc.index("  static u32 cat("); c1=bc.index("extern Id id_")
+j0=b0.index("static inline const Ct_%s& ufc_"%A); j1=b0.index("static inline It ene("); d0=b0.index("  static u32 cat("); d1=b0.index("extern Id id_")
+bc=bc[:c0]+b0[d0:d1]+bc[c1:i0]+b0[j0:j1]+bc[i1:]
+DC='template <> inline Bs<char>::~Bs() { tidy(true, 0); }'
+def dc(n): return rp((DC,'template <> inline Bs<char>::~Bs() { %s%stidy(true, 0); }'%('u32 q_ = m_n; ' if n else '',''.join('q_ = q_ * %d + 1; '%(3+i%20) for i in range(n)))))
+CB='virtual ~Cb_01034b60() {}'; LK='struct Lk {'
+def ws(n,k): return rp((CB,'virtual ~Cb_01034b60() { %s}'%('wst_(m_4); '*k)),(LK,'static inline __attribute__((always_inline)) void wst_(u32 q_) { '+''.join('q_ = q_ * %d + 1; '%(3+i%20) for i in range(n))+'}\n'+LK))
+if __name__=='__main__':
+  ev([(ap(bc,dc(d)),'d%d'%d) for d in (0,30,60)]+[(ap(bc,dc(d),ws(50,k)),'d%dk%d'%(d,k)) for d in (30,60) for k in range(4,164,4)],out='gw12')
