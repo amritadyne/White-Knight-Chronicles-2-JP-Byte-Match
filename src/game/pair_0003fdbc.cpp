@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct S { u32 z; const char* s; }; struct B { u32 z[2]; char b[32]; }; extern "C" { B g_0003fdbc_0; void* fn_00bc2f10(char*, const char*, __SIZE_TYPE__); char* fn_0003fdbc(S* const s) {  if (!s) __builtin_strcpy(g_0003fdbc_0.b, "(Unknown)"); else if (s->s) { fn_00bc2f10(g_0003fdbc_0.b, s->s, 31); g_0003fdbc_0.b[31] = 0; } else __builtin_strcpy(g_0003fdbc_0.b, "(null)"); return g_0003fdbc_0.b; } }

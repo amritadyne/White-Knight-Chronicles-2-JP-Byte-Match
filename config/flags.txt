@@ -4385,3 +4385,4 @@ src/game/pair_00931da4.cpp -O2 -fno-tree-lrs
 src/game/pair_0002c998.cpp -O2 -fno-tree-dominator-opts
 src/game/pair_001ffc78.cpp -O2 -fno-loop-optimize
 src/game/pair_0075fc1c.cpp -O2 -fno-tree-sink
+src/game/pair_0005a600.cpp -O2 -fno-tree-dce

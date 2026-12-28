@@ -4,7 +4,7 @@ strcmp, strlen, memcmp are pure builtins in the original: the loop bound is then
 hoisted by the loop optimizer and `cmpw i,n` has its operands in that order."""
 import sys,re,os; sys.path[:0]=['build/heron','tools','tools/research','tools/research/menu']; import vary
 from multiprocessing import Pool
-P='00bc2fc0 00bc2fd0 00bc2f00 00bc8710 00bc37b0'.split()
+P='00bc36d0 00bc2fc0 00bc2fd0 00bc2f00 00bc8710 00bc37b0'.split()
 def w(f):
     try:
         s=vary.resolve(open(f).read()); z0=vary.score(s)[0]; a=os.path.basename(f)[:8]
