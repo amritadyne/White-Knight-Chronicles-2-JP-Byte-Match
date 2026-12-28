@@ -4382,3 +4382,4 @@ src/game/pair_0007e550.cpp -O2 -fno-strict-aliasing -fno-tree-dominator-opts
 src/game/pair_003a14d8.cpp -O2 -fno-tree-loop-optimize
 src/game/pair_003a3574.cpp -O2 -fno-tree-loop-optimize
 src/game/pair_00931da4.cpp -O2 -fno-tree-lrs
+src/game/pair_0002c998.cpp -O2 -fno-tree-dominator-opts

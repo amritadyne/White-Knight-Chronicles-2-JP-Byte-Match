@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" typedef void (*Fn)(); struct E { u32 a, b; Fn f; u32 d; }; struct S; extern "C" { void fn_002bde98(); void fn_002d25c8(); void fn_002d2574(); u32 fn_002ceec4(S*); E* fn_002ceecc(S*); void fn_002bf500(S* s) { E l = {0}; u32 n = fn_002ceec4(s); E* e = fn_002ceecc(s); E* p = &l; for (u32 i = 0; i < n; i++) { if (e->f == (&fn_002d25c8) || e->f == (&fn_002d2574)) { if (p->f == (&fn_002d25c8) || p->f == (&fn_002d2574)) p->f = (&fn_002bde98); } p = e; e++; } } }
