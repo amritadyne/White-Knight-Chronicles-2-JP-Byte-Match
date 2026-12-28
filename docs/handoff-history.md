@@ -250,6 +250,15 @@ Add a finished session's notes at the top of "Sessions".
     - a local for a member read before the null test (005daf1c, 008cd258), the size argument read first (001ac1dc), stores of the same fields in another order (00912fb4, 006a0a08, 00882de8);
     - `tools/research/menu/asmfind.py --build`, then `asmfind.py REGEX ...` lists the matched functions that contain a sequence of instructions, with their source: the quickest answer to
       "which source gives this odd instruction".
+      - Pools 108 and 109 (21 functions by hand), what was new:
+        - a `u64` parameter used as `(S*)(u32)s` gives `clrldi rN,r3,32` at entry (0001840c);
+        - lv2 system calls inline: `register u64 a __asm__("3")`, `n __asm__("11") = NUMBER`, `"sc" : "+r"(a), "+r"(n)` with the full clobber list (r0, r4-r10, r12, lr, ctr, xer, cr0, cr1, cr5-cr7, memory) (0006a054, 00149948, 0006d034, 000e9858, 000e9958, 000e9f08);
+        - an address argument reached as `lwz r4,TOC; addi r4,r4,N` without `clrldi` is a `u64` parameter given `(u64)g_x + N` (000e9858 family);
+        - `cmpdi r4,-1 / _Unwind_Resume / unexpected` at the tail is a `throw()` specification under -fexceptions (001c34f0); a class with a test in constructor and destructor gives the twice-tested cleanup (0082c5dc);
+        - a 12-byte handle returned by value and passed on at once, `f(g(k), n)`, stays in one temporary; named first, it is copied (00818c34);
+        - `clrldi r3,r3,63` on a result is a two-valued enum return (0002d8c8);
+        - **a one-bit field tested as `rldicl rA,rS,1,63; cmpdi rA,0`** is `(s64)(u32)(x >> 63)` through an inline (009872c0); the bitfield itself gives `cmpdi rS,0; blt`;
+        - angle normalisation written as an inline used once at the end, the first copy by hand (0006e708).
   - **Real C++ constructors** (162 pairs of adjacent identical functions below 0xa1ff20 are the C1/C2 copies of a constructor or the D1/D2 copies of a destructor;
     597 open functions stored a vtable). Write a real class and add `// as ._ZN<class>C1Ev ADDR` to the template (0009b1b8, 00727370, 0078de7c, 007196e8, 00745b64, 0051aa1c, 001c500c):
     - the order of the member initialisers matters little, the statement order in the body matters: `tools/research/menu/cto.py OUT FILE` climbs over it (statements of every
