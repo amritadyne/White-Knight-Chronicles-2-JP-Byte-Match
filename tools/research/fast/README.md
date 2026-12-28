@@ -96,3 +96,17 @@ parameters and `volatile` members on the near misses of an address range
 `fl3.py LO HI` scores with other compiler flags, and `inl.py LO HI` lists
 unmatched functions that contain the body of a matched one. `tryd.py` has
 `score(addr, sources, flags)` through `tools/try.py -d`.
+
+`decls.py ADDR FILE LO HI STEP FLAGS` puts LO to HI unused declarations before
+a function: big functions change registers, operand order and block order with
+that number. `ret.py LO HI [K/N]` tries other return and parameter types for
+the callees, `wr.py LO HI` and `wrapg.py ADDR` move the body into an inline
+function or turn early returns into a result variable (`MX`: highest score).
+
+Operand order that no declaration count changes: `python3 -c "from tdmp import
+dump; dump(open('FILE').read(), 'NAME')"` writes every tree pass to
+`$S/dmp/NAME`, `frees.py NAME` lists the SSA names each pass frees and
+creates (new names reuse freed versions, last freed first), and
+`md.py FUNCTION ADDR FILE [FLAGS]` prints the differences with register
+numbers masked. `swd.py` compiles one variant (`compf`);
+`wrl.py` puts extra wrapper functions around inline helpers.

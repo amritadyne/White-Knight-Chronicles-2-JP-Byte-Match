@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**39,581 of 51,929 functions match** (28.32% of the code, 1,893 units
+**39,833 of 51,929 functions match** (29.39% of the code, 1,906 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -66,8 +66,7 @@ Grep the history for an address before you start on it.
   rough configuration already gives 47 exact functions. Its source is GPL
   (with the runtime exception), so **the maintainer has to decide** whether it
   may be in this MIT repository; nothing of it is committed.
-- `dlmalloc` 2.8.3 (public domain; libffi ships it), 0xb9c4f0-0xba1074: Sony's
-  build has asserts on, lwmutex locks and extra checking functions.
+- `dlmalloc`'s `malloc` (00b9e8e8), Havok's quicksorts (about 21 left): operand order, grep "SSA numbering" and "Tenth round".
 - Squirrel's last one: `SQCompiler::Compile` (00c5a19c, 2 words: bb-reorder
   copies the loop test's load).
 
@@ -79,13 +78,14 @@ Grep the history for an address before you start on it.
   (all in `tools/research/`). Rules: grep the history for "Heron". Handles:
   `include/wkc2_ref.h`; a callee in the same file: a noinline stub. About 330 use the
   allocator's handle, `K(tag)`: `src/game/pool_*.cpp`. 12 static initializers left (`tools/staticinit.py`).
+- **Menu setup functions** (about 760 open, 1.3 MB): `tools/research/menu/README.md` (converter, then search, then `tplrand.py`).
 - `member_arrays_at`: 326 have the shape, 13 matched. Close: fn_0068b4c4, fn_003fa8b8.
 - **Inlined vector maths** (1,400 functions, Sony vectormath and Havok): solve
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in
   `tools/vmath.py`; the lifter then uses it everywhere. Next: node matrices
   in larger functions (0018fb7c, 004d105c), a transform's inverse (00b65280).
 - **Small functions by hand** pay well: `tpl.py` templates (45% at the first try), then `tools/research/tplflags.py`. **What stops within 0.1 goes to `tools/research/tplrand.py`** (random mutations; solves about 4 of 10). Now by families: `tools/research/families.py` (alike shapes; `-c`: a shared callee), `vslot.py` (users of one class) and `resemble.py`. Idioms and open families: grep the history for "the smallest functions by hand". Single ones: 165 bytes and up.
-- **Functions of 1-4 KB: `tools/research/regsolve/README.md`** (8 of 10 exact in the trial): score, recipe, idioms.
+- **Functions of 1-4 KB: `tools/research/regsolve/README.md`** (score, recipe, idioms). Repetitive ones first, written by script from the listing: 9 of 11 exact in 25 minutes (history: "long, regular ones").
 - **Large functions, written instead of lifted** (`src/game/script_*.cpp`: the
   script commands, `int f(script_value* v, int n)`, 0x4ef468-0x508658, and
   `cache_*.cpp`): 160 unmatched functions inline the same sorted-cache
@@ -122,8 +122,8 @@ Grep the history for an address before you start on it.
   and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
 - **Vtable pointer in the wrong register?** r0 is one class level, r9 two, r11
   three, then r10, r8: add empty bases (`lvl.py`, grep "counts the class levels").
-- **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch".
-- **SGX sound code 0xa2a31c-0xac0000 (`-O2`) by hand pays best**: `un.py`, `fixnop.py`, grep "Sixth round", "Seventh round", "Ninth round". Near miss: `rt2.py`, `mix.py`, `conv.py`.
+- **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch". **Sorted caches 0xbe0000-0xc0c000** (Fern): about 15 members left, grep "the sorted cache's own functions".
+- **SGX sound code 0xa2a31c-0xac0000 (`-O2`) by hand pays best**: `un.py`, `fixnop.py`, grep "Sixth round", "Seventh round", "Tenth round". Near miss: `rt2.py`, `mix.py`, `conv.py`; big ones: `decls.py`.
 - **The middleware (0xa1ff20-0xa2a31c, 0xae88ac-0xb8b000, 0xc5f000-0x1016000)
   is built at `-O3`** (`config/flags.txt`). Lead: 0xae88ac-0xb8b000 by hand; near
   misses are listed in the history (grep "Closest left"). Try `const T&`, field

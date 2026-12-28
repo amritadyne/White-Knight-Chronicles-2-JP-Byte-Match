@@ -16,6 +16,98 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, the sorted cache's own functions (2026-12-28): since 39,763**
+  - **One class template, about 35 functions of 1.2-3.4 KB** (0xbd4e7c-0xc0c000 and 0x53fbc-0x5199a0): `insert(key, value)` with
+    `reserve()` inlined in it, `reserve(n)` with `insert` inlined in it, and callers with both. Exact now: 00bd4e7c 00bd579c 00bd60bc
+    00bd69dc 00be8d74 00bec7f8 00c097ec 00c2ac0c 00053fbc 00055504 00057334 005199a0 00bee708 00bf0320 002063b8 (one-word and one-byte values), 00bf0c84
+    00c0ab88 00c0b534 00c0a108 (structs), 00c0018c 00c0102c 00c03730 (counted references, `init` out of line), 00c07110 00c079f4
+    00c082d8 00bef0f0 00bef9a0 (`reserve`), 0022fb8c (reserve 90, then load a script). Start from `src/game/sg_00bd4e7c.cpp`
+    (insert), `sg_00c07110.cpp` (reserve), `sg_00c0018c.cpp` (references).
+  - **What decided the last 10 instructions was SSA numbering.** `tree_swap_operands_p` puts the name with the lower version first in
+    `a < b` and `a + b`. Names made by jump threading, `ch` and PRE reuse *released* versions, last freed first, so what small
+    inline helpers leave behind decides the order. No declaration count changes that. What does: another shape of a
+    helper (a reference parameter, a temporary, `while` or `for`), a second read through a `const T&` accessor, or a cast in the
+    compare (`u32 i; (int)i < size - 1` keeps `i` first). `tools/research/fast/tdmp.py` dumps the tree passes, `frees.py`
+    lists the names each pass frees and creates, `md.py` diffs with register numbers masked.
+  - **Wrapper depth decided the last three** (00bee708 00bf0320 002063b8): the same helper called through one to four more inline
+    functions that only pass their arguments on. Each layer uses a few names, so the free list turns. `wrl.py` adds the layers as search axes; try
+    it on any near miss whose one difference is an operand order.
+  - **How it was searched:** each place with several plausible spellings is one axis (about 15 axes with 3 to 40 forms), a climber
+    changes one to four axes at a time and starts from the solutions of the copies already matched. A new value type was usually exact within
+    a minute once its fields were right.
+  - Field types show in the scheduling: a load that moves above the store of a `u32` is a pointer, a `u8` member makes GCC read
+    other members again (it may alias), a `bool` does not. 64-bit members move a struct's stack slot to an 8-byte boundary; a pair of
+    words copied byte by byte is `__attribute__((packed))`.
+  - `max(count, n)`: `cmplwi r0,90; bgt` with `li r29,90` before it is `int m = 90; if (count > (u32)m) m = count;` (0022fb8c).
+    The order of the stack slots of inlined temporaries follows `always_inline`: without it on `init` the order is release, alloc, free.
+  - Left, with the differences that remain: 00c0463c (4: `cmplw` order of the loop after the `memmove`), 00bf700c (8: three compares), 001c15a0 (8: one compare, order of the first stores), 00203b00 and 00204d10 (17-19: compare order at the end of `upper`), 00bfc224 = 00bfce6c (28), 00bf5754 and its five copies (10, `docs/research/nearmiss_00bf5754.cpp`). Not set up: 0005bd60, 00057d9c, 00be2ed0, 00be33b8, 00be7c54, 00bf243c. The best drafts are in `docs/research/cache/`.
+- **Heron, menu and UI setup functions by converter and search (2026-12-27): since 39,721**
+  - **794 open functions (1.36 MB, 9% of the code) set up menus through the same API** (0x5c0000-0x91ffff). The lifter reads
+    them right but writes them wrong in the same few ways, so `tools/research/menu/` (README there) rewrites the draft and searches
+    source forms. Exact with little or no editing: 004c9a28, 000ff660, 006d8efc, 0071240c, 007246d8, 0072b610, 0070d5bc, 00715c5c,
+    0074dff4, 007834e8, 008c8610, 0065d664, 007a5190, 0090f998, 0071ae60, 0063e37c, 0076bf40, 0076d21c, 00651d74, 007cc258,
+    0071b8f0, 007068ac, 0077a14c, 0079c44c, 00738588, 0071b6d8, 00748af4, 0071aaac, 00746d3c,
+    0066db4c, 007c16cc, 008cd3e0, 00911dbc, 00888040, 00917dc4, 008de560, 009065c4, 007a4f44, 007443ac.
+  - The lifter invents extra last arguments from leftover registers (`fn_00048f90` has 6, not 7). True counts: `argc.json`.
+    A literal last argument is real (`fn_00bcac80(.., 0)`).
+  - `for (;;)` with an exit test in every branch is a plain counted loop after jump threading. A first round written out before the
+    loop is `for (i..) { if (i != 0) {A} else {B} }` (0071b8f0).
+  - A ladder `if (x != 0) { if (x != 1) ..` that is no `switch`: `int k = (short)x; if ((short)k == 0) .. else if` (0077a14c).
+  - A table search ending at -1: `for (T* p = tab; p->a != -1; p++, i++) { int k = p->a; if (k == (short)x && p->b == (short)y)`
+    with `u32 x; u16 y` locals (007068ac, 13 others).
+  - `add r28,r28,r3; clrldi r5,r28,32` for index + call: one shared copy, `u32 k = i;`, used in a compare and in the sum (0079c44c).
+    `(short)((int)i * 32)` gives `rlwinm`, `i << 5` with a 64-bit index `rldicr`.
+  - A separate `li rX,0; stw` beside shared zero registers: that field is a float (`= 0.0f`) (00911eb4, 007b0888, 006086d8).
+  - A 16-bit field behind a returned pointer: read it through a struct; `*(u16*)((char*)p + 2)` makes GCC add the 2 first (0079c44c).
+  - `abs(a ^ b) - 1 >> 31` is `a == b` as a `bool`; the operand order of `==` decides the `xor`. `x & 0x7fffffff` clears a bit field.
+  - A `u64` local for a value read before a store and passed after it avoids an extra `clrldi` (007068ac).
+  - Prologue saves in another order: the type of an unused parameter (`long a2`, 00748af4) or a `bool` return (0071b6d8).
+  - Same symptom, more often: flag bytes are `bool` members, not `u8` (007c16cc, 008cd3e0; 0077eff0 .044 to .006).
+  - `char` padding in a struct can alias anything, so it changes scheduling and operand order. `bool z[404]` for the unknown bytes
+    made 00911dbc exact.
+  - `add r29,r29,r3; clrldi r5,r29` in one loop: the sum goes through an inline helper, `static inline u32 ad(u32 i, u32 c)
+    { return i + c; }`, in every loop of the function (00917dc4), once with `-fno-tree-sink` as well (00888040).
+  - `(((abs(x ^ K) - 1) >> 30) & 2) + 1` returned from several places: one exit, `return x != K ? 1 : 3;` (007a4f44).
+  - The return type of memset matters: `void* fn_00bc2f30(..)` puts `mr r3` in the right place (0066db4c).
+  - `(char*)F(..) + i` puts r3 first in the `add`, `(int)i + F(..)` second (0066db4c).
+  - Open, close: 0077eff0 .006, 00715fd0 .009 (`cmpw` order), 006ddc6c .003 (one `stb`),
+    00626cc4/006279fc/00627de4 .02, 005f72c0 .027 (last call takes 64 or 96), 006086d8 .05. 134 of the 794 don't lift: 27 `bdnz that is not a latch`, 23 `too much duplicated code`,
+    17 `induction variable not stepped once`, 13 `loop test reads a variable before its step`.
+- **Heron, 230-300 byte functions and long, regular ones (2026-12-27): since 39,518**
+  - **Long but regular functions pay best.** Rank open functions by how repetitive their instructions are (few branches, the same
+    call block many times), read one block and let a script generate the source from the listing. Of 21 functions of 1-3 KB
+    (32,000 bytes) 13 were exact after one to three rounds, about 50 minutes: 004bf560 (shader constants), 00973614 (allocate and
+    name), 008402b0, 002843c4 (script setter), and 0038d160, 00398008, 005490c0, 0039bc98 (virtual calls), 008f96b0,
+    008f9c0c, 000750ac (delete/new through an allocator), 003dfbf0, 003d6204. Of 17 functions of 400-1,020 bytes 7 were exact in 40
+    minutes. Never-tried small functions (230-300 bytes, about 100 drafts) end at 40-60% exact but bring 250 bytes each.
+    `tools/research/regsolve/ra.py` was useful to show that registers follow the shape; no function needed forced registers.
+  - A callee's return type changes the order of its arguments: with a `void` callee GCC loads `li r3,N` last, with an `int` one in
+    order. A memset/insert helper declared `void` where the original returned something shows as `li`/`clrldi r3` one place off
+    (0006cb08, 0006bf38, 0006bd50, 003dfbf0). Try `int` before anything else when only argument order differs.
+  - `extsw r3,r3` before the return of a function that sets 0/1: a `u32` local returned as `int` (003d6204).
+  - `if (v) call(v)` with the call out of line: `v` is a pointer, not an int (pointers are expected non-null) (005490c0).
+  - Vtable loads repeated after the inner call: `T v = s->get(k); s->set(k, v);` as two statements (0039bc98).
+  - Struct copies through `lhz/sth` or `lbz/stb` groups with `clrldi` on both addresses: `memcpy` between typed pointers (003d6204).
+  - A loop that stores from the last element down (`addi -2` with a positive start): `for (i = n - 1; i >= 0; i--) p[i] = 0`.
+  - `delete` through an allocator: `Del(p, alloc(n), p)` where the callee takes `(void*, P3, X*)` by value (008f96b0, 000750ac).
+  - `new (alloc(16)) T; s->m = a; a->owner = s;`: the constructor is an inline wrapper of the real one (008f9c0c).
+  - `std r17,112(r1)` before a call is a ninth argument (00363eb4). `GA g;` defined in the file gives one base register (0006cb08).
+  - Network battle messages (000f9420/000faf54): `union { vector v; u32 w[4]; struct {..}; }` with a constructor that zeroes the word,
+    then the vector, then the kind byte.
+  - Loops: `mulli` recomputed each round with `bdnz` is a `u64` index; `(u32)(n-1)+1` with `cmpd` is a plain `u32` loop (00202600).
+    A chain `cmpwi cr7,x,1; cmpwi cr6,x,0` is `if`s, not a `switch`.
+  - A one-bit field tested through an inline `int` wrapper gives `rldicl N,63; cmpwi` instead of `rlwinm; cmpdi` (001ecaa4).
+  - A function that ends in `clrldi r3,r3,63` returns a two-value enum (00280bb8, 005ddaa4), `clrldi r3,r3,60` one with 9-16 values.
+  - Script command arguments: walk with `a++`; `fn_00041b4c` int, `fn_00041bd0` string, `fn_00041b94` float (001e3c04).
+  - A swap of 44-byte records with the array pointer reloaded for each copy: `-fno-strict-aliasing` (0045bc94, one `cmpw` operand
+    order left); the same flag brought 004c0724 from .21 to .014.
+  - A pointer member typed as its real class, not `void*`, makes GCC reload other members of that type (00840780).
+  - Function-local `static T t[] = { { hash("A"), 1 }, .. }; static M m(t, 0, n);` inside an inline function: two guard bytes 8 apart
+    (002313b0, .005).
+  - Open, close (distance): 003d6934 (one `sth` one place early), 00363eb4 .01, 007cfa48 .01, 0041e24c .018 `-fno-crossjumping
+    -fno-strict-aliasing`, 006b10d8 .02, 00218cbc .017, 000fc650 .01, 000e9df4 .01, 0010acac .02, 0007c804 .02, 00088c38 .02,
+    00a0b800 .045 (order of the zero stores), 005dc36c .05, 00140f48 .06. Not solved: 00545f00 (five 24-byte stack slots, two
+    unused), 001fd188/001fdf98 (store order inside inlined constructors), 00808124.
 - **Warden, ten large functions with a better score (2026-12-27)**: `tools/research/regsolve/` (README there: recipe,
   survey, idioms; method after boktai3-decomp). 8 of 10 functions of 1-2.5 KB exact: 003ec034, 008ebb34, 0091ac68,
   0006a62c, 0086cda8, 006d6a08, 00486a30, 0054a34c. Open: 007b0888 (2 registers of 781), 00199384 (stack slots of four
@@ -1327,7 +1419,7 @@ Add a finished session's notes at the top of "Sessions".
       member constructors: the sub-operation record of 00ab8688 (8 off),
       00acc974 (10) and 00ad0b98 (loop layout still open).
     - Also matched: 00ad4280, 00ad90a8, 00ae00d0, 00ae251c, 00ae4078.
-  - **Havok, first batch (27 December): 190 functions, 277 more by 06:00, 106 more by 08:00, 96 more by 10:00, 111 more by 12:00, 426 more by 14:00, 232 more by 16:00, 86 more by 18:00, 55 more by 20:00**, `src/game/hk3_*.cpp`,
+  - **Havok, first batch (27 December): 190 functions, 277 more by 06:00, 106 more by 08:00, 96 more by 10:00, 111 more by 12:00, 426 more by 14:00, 232 more by 16:00, 86 more by 18:00, 55 more by 20:00, 42 more by 22:00**, `src/game/hk3_*.cpp`,
     `-O3 -fno-strict-aliasing -fno-exceptions`: constructor, "finish" and
     destructor pairs from `copies.py` up to 512 bytes. Method: a shared prelude
     (hkReferencedObject, hkArray, hkBool, thread memory; `hk1.py`), one template
@@ -1792,6 +1884,53 @@ Add a finished session's notes at the top of "Sessions".
         instead of the limit after the loop.
       - `tryd.py` scores through `tools/try.py -d`: slower than `bat.py`, but
         right for static initialisers and several globals.
+    - **Tenth round, the allocator (27 December, 20:00-22:00 UTC): 42
+      more**, most of 0xb9c4f0-0xba1074 and the sound and socket code.
+      - **`dlmalloc` 2.8.3** (public domain, from the copy in the
+        `libffi-sys` crate): `src/game/dlmalloc.c` with
+        `include/wkc2_dlmalloc.h` and `wkc2_dlmalloc_body.h` holds the whole
+        allocator, compiled as **C** at -O2: 21 functions, `free` (3,588
+        bytes, 00b9dac4) among them. Sony's check functions return 1 instead
+        of stopping, every call ends in a trace record (00b9d070) and memory
+        comes from system calls. `mparams` is **static**: an extern one
+        reloads its members in the trace loop.
+      - **GCC 4.1 visits variables in the order of their declaration
+        numbers** (a hash of `DECL_UID`, so mostly modulo a prime such as
+        251). In big functions the *number of declarations in the file*
+        therefore decides register names, operand order of `add`/`or`, loop
+        rotation and block order. `free` went from 95 differing lines to 0 by
+        that number alone; where the declarations stand hardly matters.
+        `decls.py` (new, `tools/research/fast/`) sweeps it. Small functions
+        do not move. Before giving up on a big function whose only
+        differences are registers and operand order, sweep.
+      - **MALLOC**: 00b9e8e8 (6,896 bytes) is at 45 of 1,724; every line but four is right for some number. Those
+        four: `cmpw r26,r0` of `m == mparams.gm` (twice; a `volatile` read
+        fixes it) and `lwz` before `add` in the loop over segments. Also near:
+        00ba0988 (one `clrldi` two places early).
+      - **A cast on a call's result keeps an extra register copy**: declare
+        the callee with the right return type (`ret.py`: 00a4ac80 00a4b704
+        00a4ba44 00a61604).
+      - **Mixed `int` and `u32` operands stop GCC from regrouping** `a | b |
+        c`: 00a2de14 needs `(u32)(b << s) | a` (near 00a2dff4 4).
+      - `(u8)(1 << j) & m[i]` keeps the shift, `1 << j` becomes `m >> j & 1`;
+        a class whose constructor clears it with `memset(this, 0, n)` gives
+        the `stvx` run (near 00a4c2dc 22).
+      - **About 24 open functions of 1.5-2.4 KB in 0xcc1b40-0xfc4598 are one
+        template**: Havok's recursive quicksort inlined into itself (they
+        call themselves once). The template must be `inline` when the
+        comparison is a function pointer, the middle element is a variable
+        declared `aligned(16)` outside the loop, and the number of
+        declarations before it (0-1,020) decides the register order. Exact:
+        00e8c270 00e8a9f0 00e85e98; ten more are within 20 lines.
+      - A parameter that is copied and passed on with plain `mr` (never
+        `clrldi`) is 64 bits wide or a **one-word struct passed by value**
+        (00fd4644).
+      - `memcpy(p, array, 35)` from an `extern const char a[35]` is a byte
+        copy (00a2d238).
+      - `n = x = 0` in one statement shares one zero register; `u32 h =
+        o->m_0` read before an indirect call keeps the original's load order
+        (00a49ecc). Its bigger sibling 00a499a8 (1,316 bytes) is at 170: the
+        pointer parameter and its per-part copies swap r28 and r31.
   - **Search named alternatives together** (`alt.py` in
     `docs/research/fern_wip/` on branch `claude/gallant-ramanujan-mn3yum`):
     a source template with a list of choices per place, single changes plus
