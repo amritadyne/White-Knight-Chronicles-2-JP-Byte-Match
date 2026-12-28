@@ -1,29 +1,30 @@
-import la1; from la1 import *
-F.clear()
-CH={'0':'struct B0 : stub_C { B0() {} virtual ~B0() {} };\n','1':'struct B0 : stub_C { B0() {} virtual ~B0(); };\n'}
-CB={'0':'struct A0 : stub_C { Bf b; A0() {} virtual ~A0() {} };\nstruct B0 : A0 { B0() {} virtual ~B0() {} };\n','1':'struct A0 : stub_C { Bf b; A0() {} virtual ~A0(); };\nstruct B0 : A0 { B0() {} virtual ~B0(); };\n'}
-def both(a,b,k,src,cls,args='v'):
-    A_(a,k,src+'// as ._ZN%d%sC1E%s %s\n'%(len(cls),cls,args,a)); 
-    if b: A_(b,k,src+'// as ._ZN%d%sC2E%s %s\n'%(len(cls),cls,args,b))
-AR3='template <class T> struct Aq { T* d; u32 n; u32 cap; Aq() { d = 0; n = 0; cap = 0; } ~Aq(); };\ntemplate <class T> struct Ap { u32 a; u32 n; T* d; Ap() : a(0), n(0), d(0) {} ~Ap(); };\ntemplate <class T> struct Au { u32 a; u32 n; T* d; Au() { d = 0; a = 0; n = 0; } ~Au(); };\nstruct P2 { int a, b; P2() : a(0), b(0) {} ~P2(); }; struct P3 { int a, b; P3() : a(0), b(0) {} };\n'
-for c,h in CH.items():
-  for p in ('P2','P3','Pn<char>','Bf'):
-    both('00b23554','00b235d8',c+p,B8+AR3+h+'struct Cv : B0 { int f8, fc, f10, f14, f18, f1c; %s a20; %s a28; int f30; Cv(); virtual ~Cv(); };\nCv::Cv() : f8(0), fc(0), f10(0), f14(0), f18(0), f1c(0), f30(0) {}\n'%(p,p),'Cv')
-    both('00b23554','00b235d8',c+p+'b',B8+AR3+h+'struct Cv : B0 { int f8, fc, f10, f14, f18, f1c; %s a20; %s a28; int f30; Cv(); virtual ~Cv(); };\nCv::Cv() { f8 = 0; fc = 0; f10 = 0; f14 = 0; f18 = 0; f1c = 0; f30 = 0; }\n'%(p,p),'Cv')
-for c,h in CB.items():
-  for p in ('Ar<int>','Aq<int>','Ap<int>','Au<int>','Ar<Op>'):
-   for i,(x,y) in enumerate((('f10(0), f14(0), f24(0), f2c(0), f28(0)',''),('f10(0), f14(0), f24(0)','f2c = 0; f28 = 0;'),('f10(0), f14(0)','f24 = 0; f2c = 0; f28 = 0;'),('f10(0), f14(0)','f24 = 0; f28 = 0; f2c = 0;'),('f10(0), f14(0)','f28 = 0; f24 = 0; f2c = 0;'),('f10(0), f14(0)','f28 = 0; f2c = 0; f24 = 0;'))):
-    both('00b23bcc','00b23c64',c+p+str(i),B8+AR3+h+'struct Cv : B0 { int f10, f14; %s a18; int f24, f28, f2c; Cv(); virtual ~Cv(); };\nCv::Cv() : %s { %s }\n'%(p,x,y),'Cv')
-   for i,(x,y) in enumerate((('f10(0), f14(0), f24(0)','f38 = 0; f28 = 0; f2c = 0; f30 = 0; f34 = 0;'),('f10(0), f14(0)','f24 = 0; f38 = 0; f28 = 0; f2c = 0; f30 = 0; f34 = 0;'),('f10(0), f14(0), f24(0), f38(0)','f28 = 0; f2c = 0; f30 = 0; f34 = 0;'),('f10(0), f14(0), f24(0), f28(0), f2c(0), f30(0), f34(0), f38(0)',''),('f10(0), f14(0), f24(0)','f28 = 0; f2c = 0; f30 = 0; f34 = 0; f38 = 0;'))):
-    both('00b23d9c','00b23e40',c+p+str(i),B8+AR3+h+'struct Cv : B0 { int f10, f14; %s a18; int f24, f28, f2c, f30, f34, f38; Cv(); virtual ~Cv(); };\nCv::Cv() : %s { %s }\n'%(p,x,y),'Cv')
-for p in ('Ar<int>','Aq<int>','Ap<int>','Au<int>','Ar<Op>'):
-  for q in ('u8','bool','char'):
-    both('00aec7e0','00aec83c',p+q,B8+AR3+'struct Cv : stub_C { %s a8; %s f14; Cv(); virtual ~Cv(); };\nCv::Cv() : f14(0) {}\n'%(p,q),'Cv')
-  for c,h in CH.items():
-   for q in ('Ar<int>','Ap<int>','Aq<Op>','Ap<Op>'):
-    for r in ('u8','bool'):
-     for i,(x,y) in enumerate((('f8(0), f24(0), f28(1)',''),('f8(0), f24(0)','f28 = 1;'),('f8(0)','f24 = 0; f28 = 1;'))):
-      both('00b6b4b4','00b6b540',c+p+q+r+str(i),B8+AR3+h+'struct Cv : B0 { int f8; %s ac; %s a18; int f24; %s f28; P3 a2c; Cv(); virtual ~Cv(); };\nCv::Cv() : %s { %s }\n'%(p,q,r,x,y),'Cv')
-for i,h in enumerate(('struct A0 : stub_C { A0() {} virtual ~A0() {} };\nstruct B0 : A0 { B0() {} virtual ~B0() {} };\n','struct A0 : stub_C { A0() {} virtual ~A0(); };\nstruct B0 : A0 { B0() {} virtual ~B0(); };\n')):
-    both('00b4acb4','00b4afd4',str(i),B8+h+'struct Cv : B0 { Cv(); virtual ~Cv(); };\nCv::Cv() {}\n','Cv')
-if __name__=='__main__': main()
+from hv1 import *; from pm import PM2 as A; import itertools,random
+s=A+'''CC
+static inline V4 hs4(V4 d) { const V4 e = vec_add(d, vec_sld(d, d, 8)); return vec_add(e, vec_sld(e, e, 4)); }
+static inline V4 rs(V4 l) { RS }
+struct Q : W { inline V4 l4() const { return hs4(vec_madd(q, q, ZERO())); } inline void n1() { N1 } };
+struct Qs { W t; Q r; W s; };
+static inline void n4(Q& a, Q& b, Q& c, Q& d) { N4 }
+void f(Qs* p, int n) { BD }
+// as ._Z1fP2Qsi 00f7c428
+'''
+hx='extern const float hf_[4] __asm__("lbl_0120e230"); static inline V4 half_() { return *(const V4*)hf_; }'; ox='static inline V4 one_() { const V4 z = {1.0f,1.0f,1.0f,1.0f}; return z; }'; assert hx in s and ox in s
+HX=[hx,'extern const V4 hh_ __asm__("lbl_0120e230"); static inline V4 half_() { return hh_; }','extern V4 hh_ __asm__("lbl_0120e230"); static inline V4 half_() { return hh_; }']
+OX=[ox,'extern const float of_[4] __asm__("lbl_0120e1d0"); static inline V4 one_() { return *(const V4*)of_; }','extern const V4 oo_ __asm__("lbl_0120e1d0"); static inline V4 one_() { return oo_; }']
+RS=['const V4 r = vec_rsqrte(l); const V4 rr = vec_madd(r, r, ZERO()); const V4 h = vec_madd(r, half_(), ZERO()); return vec_madd(vec_nmsub(l, rr, one_()), h, r);']
+N1=['muls(*this, *this, vec_splat(isq(l4()), 0));','const V4 k = vec_splat(isq(l4()), 0); q = vec_madd(q, k, ZERO());']
+SR=[0,1,2]
+L=['UF l; '+''.join('l.f[%d] = fst(%s.l4()); '%(i,c) for i,c in enumerate('abcd'))+'const V4 k = rs(l.q); ','W l; '+''.join('l.at(%d) = fst(%s.l4()); '%(i,c) for i,c in enumerate('abcd'))+'const V4 k = rs(l.q); ','W l; float* p = (float*)&l; '+''.join('p[%d] = fst(%s.l4()); '%(i,c) for i,c in enumerate('abcd'))+'const V4 k = rs(l.q); ','W l; l.set4(fst(a.l4()), fst(b.l4()), fst(c.l4()), fst(d.l4())); const V4 k = rs(l.q); ','W l; '+''.join('{ const float x = fst(%s.l4()); l.at(%d) = x; } '%(c,i) for i,c in enumerate('abcd'))+'W k_; k_.q = rs(l.q); const V4 k = k_.q; ']
+M=[''.join('muls(%s, %s, vec_splat(k, %d)); '%(c,c,i) for i,c in enumerate('abcd')),''.join('%s.q = vec_madd(%s.q, vec_splat(k, %d), ZERO()); '%(c,c,i) for i,c in enumerate('abcd')),'const V4 k0 = vec_splat(k, 0), k1 = vec_splat(k, 1), k2 = vec_splat(k, 2), k3 = vec_splat(k, 3); '+''.join('muls(%s, %s, k%d); '%(c,c,i) for i,c in enumerate('abcd'))]
+C='n4(s[0].r, s[1].r, s[2].r, s[3].r); s += 4; '
+B=['int m = n / 4; Qs* s = p; for (int i = 0; i < m; i++) { C} for (int i = m * 4; i < n; i++) { s->r.n1(); s++; }',
+ 'const int m = n / 4; Qs* s = p; for (int i = m; i != 0; i--) { C} for (int j = n - m * 4; j != 0; j--) { s->r.n1(); s++; }',
+ 'const int m = n / 4; Qs* s = p; for (int i = m; i != 0; i--) { C} s = p + m * 4; for (int j = n - m * 4; j != 0; j--) { s->r.n1(); s++; }',
+ 'const int m = n / 4; { Qs* s = p; for (int i = m; i != 0; i--) { C} } { Qs* s = p + m * 4; for (int j = n - m * 4; j != 0; j--) { s->r.n1(); s++; } }',
+ 'const int m = n / 4; { Qs* s = p; for (int i = m; i != 0; i--) { C} } { Qs* s = p + m * 4; int j = n - m * 4; while (j != 0) { s->r.n1(); s++; j--; } }',
+ 'const int m = n / 4; { Qs* s = p; int i = m; while (i != 0) { C i--; } } p += m * 4; { Qs* s = p; int j = n - m * 4; while (j != 0) { s->r.n1(); s++; j--; } }']
+OP=[range(3),range(3),range(2),range(len(L)),range(3),range(len(B))]
+init('00f7c428',s.replace('CC','').replace('RS','').replace('N1','',1).replace('N4','').replace('BD',''))
+def mk(x): return s.replace(hx,'').replace(ox,HX[x[0]]+OX[x[1]]).replace('CC','').replace('{ RS }','{ '+RS[0]+' }').replace('{ N1 }','{ '+N1[x[2]]+' }').replace('{ N4 }','{ '+L[x[3]]+M[x[4]]+'}').replace('BD',B[x[5]].replace('C}',C+'}').replace(' C ',' '+C)).replace('inline void setf(','inline void set4(float x, float y, float z, float w) { at(0) = x; at(1) = y; at(2) = z; at(3) = w; } inline void setf(',1)
+X=list(itertools.product(*OP)); random.seed(1); random.shuffle(X)
+R=ev([(mk(x),x) for x in X[:350]],out='hp/lc1',top=4); raw(open(S+'/hp/lc1.cpp').read(),n=0,m=60)

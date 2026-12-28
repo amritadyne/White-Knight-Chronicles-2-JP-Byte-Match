@@ -1,0 +1,10 @@
+from is1 import *; from cds import *
+s=open(S+'/hp/is2.cpp').read(); init('00e394b0',s)
+z=s.index('struct hA'); o='m_size--; for (int i = index; i < m_size; i++) m_data[i] = m_data[i + 1];'; assert o in s[z:]
+F=['const int n = --m_size; for (int i = index; i < m_size; i++) m_data[i] = m_data[i + 1];','m_size--; int i = index; while (i < m_size) { m_data[i] = m_data[i + 1]; i++; }','m_size--; for (int i = index; !(i >= m_size); i++) m_data[i] = m_data[i + 1];','const int n = m_size - 1; m_size = n; for (int i = index; i < m_size; i++) m_data[i] = m_data[i + 1];','--m_size; for (int i = index; i < this->getSize(); i++) m_data[i] = m_data[i + 1];','m_size = m_size - 1; if (m_size > index) { int i = index; do { m_data[i] = m_data[i + 1]; i++; } while (i < m_size); }','m_size--; if (m_size > index) for (int i = index; i < m_size; i++) m_data[i] = m_data[i + 1];','int& q = m_size; q--; for (int i = index; i < q; i++) m_data[i] = m_data[i + 1];','--m_size; T* p = m_data; for (int i = index; m_size > i; i++) m_data[i] = m_data[i + 1];','m_size--; for (int i = index; m_size - i > 0; i++) m_data[i] = m_data[i + 1];','m_size--; for (int i = index; i + 1 <= m_size; i++) m_data[i] = m_data[i + 1];','m_size--; for (int i = index; i < m_size; i++) { T* p = m_data + i; p[0] = p[1]; }']
+J=[(s[:z]+s[z:].replace(o,x,1),x[:60]) for x in F]
+q='template <typename T> inline void cleanupNullPointers(hA<T>& a) { for (int i = a.getSize() - 1; i >= 0; i--) { if (a[i] == 0) a.removeAtAndCopy(i); } }'; assert q in s
+for nm,x in (('u',q.replace('int i = a.getSize() - 1','int n = a.getSize(), i = n - 1')),('w',q.replace('for (int i = a.getSize() - 1; i >= 0; i--) {','int i = a.getSize(); while (--i >= 0) {')),('ref',q.replace('a.removeAtAndCopy(i)','{ const int& j = i; a.removeAtAndCopy(j); }'))): J.append((s.replace(q,x),nm))
+J+=[(s[:z]+s[z:].replace('removeAtAndCopy(int index)','removeAtAndCopy('+a+' index)',1),a) for a in ('const int','const int&','u32','long')]
+J+=[(s[:z]+s[z:].replace('int m_size;','%s m_size;'%a,1),'n'+a) for a in ('long','unsigned int')]
+ev(J,out='hp/is3',top=6)

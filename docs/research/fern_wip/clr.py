@@ -1,22 +1,12 @@
-import bat,os,re,sys
-S=os.environ['S']
-from concurrent.futures import ThreadPoolExecutor
-FL={}
-for l in open(S+'/best.txt'):
-    f=l.split(None,3)
-    if len(f)<3: continue
-    FL[f[0]]=l
-import io,contextlib
-for a in open(S+'/b6.txt').read().split():
-    p=S+'/best/%s.cpp'%a
-    s=open(p).read()
-    if not re.search(r'--',s): continue
-    fl=['-O3','-fno-strict-aliasing','-fno-exceptions'] if a>'00c7' else ['-O2']
-    try: r,D=bat.score(a,[s],fl=fl)
-    except Exception as e: continue
-    b=io.StringIO()
-    with contextlib.redirect_stdout(b):
-        try: bat.show(a,D[0],600)
-        except Exception: pass
-    t=b.getvalue()
-    if re.search(r'-clrldi r\d+,r\d+,(32|48|56).*\+clrldi r\d+,r\d+,(32|48|56)',t.replace('\n',' ')): print(a,r,t[:250].replace('\n',' '))
+import struct,sys,re,bisect
+d=open('orig/EBOOT.elf','rb').read(); ph=struct.unpack('>Q',d[32:40])[0]; n=struct.unpack('>H',d[56:58])[0]
+t=[struct.unpack('>IIQQQQ',d[ph+56*i:ph+56*i+40]) for i in range(n)]; t,f,off,va,pa,fs=[x for x in t if x[0]==1][0]
+want={int(a,16):a for a in sys.argv[1:]}
+import os; S=os.environ['S']; done=set(open(S+'/m_new.txt').read().split()); um={l.split()[0] for l in open(S+'/um.txt')}
+al=sorted(int(a,16) for a in done|um if re.match('[0-9a-f]{8}$',a))
+for q in range(0xa00000,0x1060000,4):
+  w=struct.unpack_from('>I',d,off+q-va)[0]
+  if w>>26 in(18,) :
+    s=w&0x3fffffc; s-=(1<<26) if s>>25 else 0
+    if q+s in want:
+      o=al[bisect.bisect_right(al,q)-1]; print(want[q+s],'<-','%08x'%o,'matched' if '%08x'%o in done else 'OPEN')

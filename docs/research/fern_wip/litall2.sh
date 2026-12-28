@@ -1,0 +1,2 @@
+cd /home/user/White-Knight-Chronicles-2-JP-Byte-Match
+grep -lE "extern (const )?(V4|U4|B4|I4|vector unsigned char|vector unsigned int|vector float) [^\[]*;" $S/best/*.cpp | awk -v k=$1 'NR%3==k' | while read f; do a=$(basename $f .cpp); grep -q "$a" $S/qsyms.txt $S/m_now.txt 2>/dev/null && continue; fl=$(grep "^$a " $S/best.txt | tail -1 | cut -d' ' -f4-); timeout 60 python3 $S/lit2.py $a $f "${fl:--O3 -fno-strict-aliasing -fno-exceptions}" 2>&1 | tail -1 | cut -c1-160; done > $S/litall2_$1.out; echo done >> $S/litall2_$1.out

@@ -1,18 +1,16 @@
-import ld1; from ld1 import *
-F.clear()
-T='__asm__ volatile ("tw 31,1,1");'
-HI={'0':'(id >> 16)','1':'((id >> 16) & 0xffff)','2':'(u16)(id >> 16)'}
-G={'a':'u32 h = @; Rg* g = h <= 127 ? &t->r[h] : 0; ','b':'u32 h = @; Rg* g = &t->r[h]; if (h > 127) g = 0; ','c':'Rg* g = t->g2(@); ','d':'Rg* g = t->g3(@); ','e':'Rg* g = t->g4(@); ','f':'Rg* g = t->g5(@); ','g':'Rt* q = t; u32 h = @; Rg* g = 0; if (h <= 127) g = &q->r[h]; ','h':'u16 lo = id; u32 h = @; Rg* g = h <= 127 ? &t->r[h] : 0; '}
-C={'a':'if (g->id != (u16)id) '+T,'b':'if (!(g->id == (u16)id)) '+T,'c':'u16 lo2 = id; if (g->id != lo2) '+T}
-BD2={'a':BD['a'],'d':BD['d'],'g':BD['g'],'h':'En* e = l->at(i); return cs(e);','i':'if (l->n <= i) return 0; return l->d[i].as2();','j':'if (l->n > i) return cs(l->d + i); return 0;'}
-GL['c']='Ls& l0 = g->l; Ls* l = &l0; '
-TY2=TY.replace('Rg* get(u32 h2)','Rg* g2(u32 h) { return h <= 127 ? &r[h] : 0; } Rg* g3(u16 h) { return h <= 127 ? &r[h] : 0; } Rg* g4(u32 h) { if (h > 127) return 0; return r + h; } Rg* g5(int h) { return h >= 0 && h <= 127 ? &r[h] : 0; } Rg* get(u32 h2)').replace('Vl* as(int q)','Vl* as2() { return this && k == @ ? &v : 0; } Vl* as(int q)')
-for n,a in enumerate(('00b26708','00b2679c','00b26830','00b268c4')):
-  for h1 in HI:
-   for h in G:
-    for cc in C:
-     for g in GL:
-      for b in BD2:
-          if (cc!='a')+(g!='a')+(b!='a')>1: continue
-          A_(a,h1+h+cc+g+b,W0+TY2.replace('@',str(n))+CS.replace('@',str(n))+'struct Hd { Rt* t; Vl* f(u32 id, u32 i); };\nVl* Hd::f(u32 id, u32 i) { '+G[h].replace('@',HI[h1])+C[cc]+' '+GL[g]+BD2[b].replace('@',str(n))+' }\n// as ._ZN2Hd1fEjj %s\n'%a)
-if __name__=='__main__': main()
+from hv1 import *; import itertools
+s=open(S+'/hp/ld1.cpp').read(); init('00d8e31c',s); J=[]
+AS='template <class T> struct As { T* d; int n; int c; As(T* p, int s, int k) : d(p), n(s), c(k | 0x80000000) {} };'; assert AS in s
+i=s.index('R3::R3('); j=s.index('// as',i); print(s[i:j]); BD=s[s.index(', m_92(0) {',i)+11:j].strip()[:-1]
+A_=[AS,AS.replace('c(k | 0x80000000)','c(0x80000000 | k)'),AS.replace(': d(p), n(s), c(k | 0x80000000) {}','{ d = p; n = s; c = k | 0x80000000; }'),AS.replace('int s, int k','const int& s, const int& k')]
+R=[('struct R1 : R0 { int m_8, m_12; R1(int t) : m_8(0), m_12(t) {}',)]
+R1=[R[0][0],'struct R1 : R0 { int m_8, m_12; R1(int t) : m_12(t) { m_8 = 0; }','enum TY { T0, T6 = 6 }; struct R1 : R0 { u32 m_8; TY m_12; R1(int t) : m_8(0), m_12((TY)t) {}']
+NE=['(n + 3 & ~3) / 4','((n + 3) & ~3) >> 2','((n + 3 & ~3)) / 4']
+IN=['m_64(v, N, N), m_76(n), m_80(p, np, np), m_92(0) { ','m_64(v, N, N), m_80(p, np, np) { m_76 = n; m_92 = 0; ','m_64(v, N, N), m_76(n), m_80(p, np, np) { m_92 = 0; ','m_64(v, N, N), m_80(p, np, np) { m_92 = 0; m_76 = n; ']
+TM=['','W t; ','UF hh; ']
+SMX=re.search(r'static inline void sm\(W& o, float f\) \{.*?\}\n',s)[0]
+SS=[SMX,'static inline void sm(W& o, const float& f) { o.q = vec_madd(o.q, sp(f), ZERO()); }\n','static inline W sw(float f) { W r; setall(r, f); return r; } static inline void sm(W& o, float f) { o.mul4(o, sw(f)); }\n','static inline SR sw(float f) { return SR(sp(f)); } static inline void sm(W& o, float f) { muls(o, o, sw(f).v); }\n','static inline void sm(W& o, float f) { SR r; r.v = sp(f); muls(o, o, r.v); }\n','static inline void sm(W& o, float f) { W r; setall(r, f); o.mul4(o, r); }\n']
+for x in itertools.product(range(4),range(3),range(2),range(4),range(3),range(6)):
+  t=s[:i]+'R3::R3(char* v, int n, char* p, int np, const Aa& a, float r) : R2(6, r), '+IN[x[3]].replace('N',NE[x[2]])+TM[x[4]]+BD+' }\n'+s[j:]
+  J.append((t.replace(AS,A_[x[0]]).replace(R[0][0],R1[x[1]]).replace(SMX,SS[x[5]]),x))
+print(len(J)); ev(J,out='hp/ld2',top=4); raw(open(S+'/hp/ld2.cpp').read(),n=0,m=60)

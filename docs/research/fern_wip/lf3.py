@@ -1,19 +1,27 @@
-import lf2; from lf2 import *
-Z=dict(F['00b31514']); F.clear()
-for k,s in Z.items():
-    if '320int' not in k: continue
-    for n,(a,b) in enumerate((('Vd<E8> a4[2];','struct W2 { Vd<E8> a[2]; } a4;'),('Vd<E8> a4[2];','struct W2 { Vd<E8> a[2]; ~W2() {} } a4;'),('a4[2];','a4[2]; void st() { fn_01059308(h); fn_01059408(h); fn_00bcdc40(h); }'))):
-      t=s.replace(a,b)
-      if n==2: t=t.replace('{ fn_01059308(h); fn_01059408(h); fn_00bcdc40(h); }\n//','{ st(); }\n//')
-      A_('00b31514',k+str(n),t)
-    t=s.replace('struct Tx { u32 h; Vd<E8> a4[2]; ~Tx(); };','struct Th { u32 h; ~Th() { fn_01059308(h); fn_01059408(h); fn_00bcdc40(h); } };\nstruct Tx { Vd<E8>* q() { return a4; } u32 h; Vd<E8> a4[2]; ~Tx(); };')
-    A_('00b31514',k+'3',t)
-    for n,x in enumerate(('u32* p = &h; fn_01059308(*p); fn_01059408(*p); fn_00bcdc40(*p);','fn_01059308(h); { u32 z = h; fn_01059408(z); } fn_00bcdc40(h);','if (this) { fn_01059308(h); fn_01059408(h); fn_00bcdc40(h); }')):
-      A_('00b31514',k+'x%d'%n,s.replace('{ fn_01059308(h); fn_01059408(h); fn_00bcdc40(h); }\n//','{ '+x+' }\n//'))
-P2Z='struct Pz { int a, b; Pz() {} void z() { a = 0; b = 0; } void y() { b = 0; a = 0; } };\n'
-for v in ('{}',';'):
- for i in ('',' : f10(1)'):
-  for z in ('P2 a1c;','P3 a1c;','Pz a1c;'):
-   for y in itertools.permutations(('a8.z();','f18 = 0;')+(('a1c.y();',) if z[:2]=='Pz' else ())+(('f10 = 1;',) if not i else ())):
-     both('00b0c968','00b0c9dc',v[0]+i+z+' '.join(y),B8+AR3+P2Z+'struct B0 : stub_C { B0() {} virtual ~B0() %s };\nstruct Cv : B0 { Pz a8; int f10, f14, f18; %s Cv(); virtual ~Cv(); };\nCv::Cv()%s { %s }\n'%(v,z,i,' '.join(y)),'Cv')
-if __name__=='__main__': main()
+from hv1 import *; import itertools
+s=open(S+'/hp/lf1.cpp').read(); init('00e89540',s); i=s.index('m_144 = c; ')+11; j=s.index('}\n',i); print(s[i:j]); J=[]
+R={'plain':'W i; i.setf(1.0f / d.at(0), 1.0f / d.at(1), 1.0f / d.at(2)); ',
+'two':'W i; i.setf(1.0f / d.at(0), 1.0f / d.at(1), 1.0f / d.at(2)); W i2; i2.setf(1.0f / d.at(0), 1.0f / d.at(1), 1.0f / d.at(2)); ',
+'sel':'W i; i.setf(d.at(0) != 0.0f ? 1.0f / d.at(0) : 0.0f, d.at(1) != 0.0f ? 1.0f / d.at(1) : 0.0f, d.at(2) != 0.0f ? 1.0f / d.at(2) : 0.0f); ',
+'byc':'W i; { const W e = d; i.setf(1.0f / e.at(0), 1.0f / e.at(1), 1.0f / e.at(2)); } ',
+'byr':'W i; { const W& e = d; i.setf(1.0f / e.at(0), 1.0f / e.at(1), 1.0f / e.at(2)); } ',
+'vol':'W i; float* p = &d.at(0); float* p1 = p + 1; float* p2 = p + 2; i.setf(1.0f / *p, 1.0f / *p1, 1.0f / *p2); ',
+'mul':'W i; i.setf(1.0f / d.at(0) * 1.0f, 1.0f / d.at(1) * 1.0f, 1.0f / d.at(2) * 1.0f); ',
+'pre':'W i; const float a0 = d.at(0), a1 = d.at(1), a2 = d.at(2); const float b0 = d.at(0), b1 = d.at(1), b2 = d.at(2); i.setf(1.0f / a0, 1.0f / b1, 1.0f / b2); ',
+'inp':'W i; d.at(0) = 1.0f / d.at(0); d.at(1) = 1.0f / d.at(1); d.at(2) = 1.0f / d.at(2); i.setf(d.at(0), d.at(1), d.at(2)); ',
+'inp2':'W i; i.setf(d.at(0) = 1.0f / d.at(0), d.at(1) = 1.0f / d.at(1), d.at(2) = 1.0f / d.at(2)); ',
+'asm':'W i; const float *q0 = &d.at(0), *q1 = &d.at(1), *q2 = &d.at(2); i.setf(1.0f / *q0, 1.0f / *q1, 1.0f / *q2); (void)*q1; (void)*q2; ',
+'e2':'W e; e.sub(m_48, m_32); W i; i.setf(1.0f / e.at(0), 1.0f / e.at(1), 1.0f / e.at(2)); ',
+'e3':'W e; e = d; W i; i.setf(1.0f / e.at(0), 1.0f / e.at(1), 1.0f / e.at(2)); ',
+'fn':'W i; iv(i, d); ','fn2':'W i; iv(i, d); W k; iv(k, d); ','fv':'W i = ivv(d); ','fv2':'W i; i = ivv(d); '}
+FN='static inline void iv(W& o, const W& d) { o.setf(1.0f / d.at(0), 1.0f / d.at(1), 1.0f / d.at(2)); }\nstatic inline W ivv(const W& d) { W o; o.setf(1.0f / d.at(0), 1.0f / d.at(1), 1.0f / d.at(2)); return o; }\nvoid Q::f('
+pl=R['plain']; assert pl in s
+AMs=['am(m_80, m_64, d, 0.0625f); ','{ W t; t.mul(d, 0.0625f); m_80.add(m_64, t); } ','{ W t = d; t.mul(t, 0.0625f); m_80.add(m_64, t); } ','{ W t = m_64; W e = d; e.mul(e, 0.0625f); t.add(t, e); m_80 = t; } ']
+SC=['m_96.mul(i, 16.0f); ','i.mul(i, 16.0f); m_96 = i; ','m_96 = i; m_96.mul(m_96, 16.0f); ','m_96.mul4(i, W16()); ']
+am=re.search(r'am\(m_80[^;]*; ',s)[0] if 'am(m_80' in s else re.search(r'am\(y[^;]*; ',s)[0]
+sc=[x for x in SC if x in s]; print(am,sc)
+for (k,r),(b,a),(c,m) in itertools.product(R.items(),enumerate(AMs),enumerate(SC[:3])):
+  t=s.replace(pl,r).replace(am,a).replace('void Q::f(',FN,1)
+  t=t.replace(sc[0],m) if sc else t
+  J.append((t,(k,b,c)))
+ev(J,out='hp/lf3',top=8); raw(open(S+'/hp/lf3.cpp').read(),n=0,m=40)

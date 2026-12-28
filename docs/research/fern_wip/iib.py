@@ -1,0 +1,9 @@
+import sys; from lcp import *; from hv1 import *; from cds import *
+b=open(S+'/hp/lcp_00d191a0.cpp').read(); init('00d191a0',b); raw(b,n=0,m=30)
+i=b.index('struct Pm {'); IQ=re.search(r'void ins_?\([^\n]*?\} ',b[i:]).group(0); c0=re.search(r'\w+\.ins\(\w+, 0\);',b).group(0)
+IS=['void ins(const void* k, unsigned long v) __asm__("fn_00cb92e4"); ','void ins_(unsigned long k, unsigned long v) __asm__("fn_00cb92e4"); void ins(const void* k, unsigned long v) { ins_((unsigned long)k, v); } ','void ins_(unsigned long k, unsigned long v) __asm__("fn_00cb92e4"); void ins(const void* const& k, unsigned long v) { ins_((unsigned long)k, v); } ','void ins_(long k, long v) __asm__("fn_00cb92e4"); void ins(const void* k, long v) { ins_((long)k, v); } ','void ins(const En* k, u32 v) __asm__("fn_00cb92e4"); ','void ins_(unsigned long k, unsigned long v) __asm__("fn_00cb92e4"); void ins(const void* k, const void* v) { ins_((unsigned long)k, (unsigned long)v); } ','int ins_(const void* k, const void* v) __asm__("fn_00cb92e4"); void ins(const void* k, unsigned long v) { ins_(k, (const void*)v); } ']
+s2=re.search(r'\{ const Sa<Mb>& a = [^\n]*?TM->fst\(m.nm\); \} TM->fst\(d\); \}',b).group(0); fo=re.search(r'for \(int i = 0; i < n; i\+\+\) \{ const Mb& m = d\[i\];',s2)
+print(s2); g=fo.group(0) if fo else None
+SL=[('ins',IQ,IS),('c',c0,[c0.replace(', 0)',', (unsigned long)0)'),'{ const unsigned long z_ = 0; %s }'%c0.replace(', 0)',', z_)'),'(&%s'%c0.replace('.ins',')->ins')])]
+if g: SL.append(('g',g,[g.replace('d[i]','*(i + d)'),g.replace('const Mb& m = d[i];','const Mb* const mp = &d[i]; const Mb& m = *mp;'),'for (int i = 0; i != n && i < n; i++) { const Mb& m = d[i];','const Mb* e_ = d; for (int i = 0; i < n; i++, e_++) { const Mb& m = *e_;','for (int i = 0; n > i; i++) { const Mb& m = d[i];','for (int i = 0; i < n; ++i) { const Mb& m = ((const Mb*)(const void*)d)[i];']))
+s=cds('00d191a0',b,SL,secs=60,out='hp/iib'); raw(s,n=0,m=20)

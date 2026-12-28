@@ -1,0 +1,12 @@
+from ij1 import *
+b=open(S+'/hp/ij4.cpp').read()
+CD='Cd(const Cd* p, const void* m) : m_m(m), m_p(p) {}'; assert CD in b
+CDs=['Cd(const Cd* p, const void* m) { m_p = p; m_m = m; }','Cd(const Cd* p, const void* m) { m_m = m; m_p = p; }','Cd(const Cd* p) : m_p(p) {} Cd(const Cd* p, const void* m) { m_p = p; m_m = m; }','Cd(const Cd* p, const void* m) : m_m(m) { m_p = p; }','Cd(const Cd* p, const Mo* m) : m_m(m), m_p(p) {}']
+NA=re.search(r'CA\* na\(.*?\} \};',b).group(0); call='CA* const c = in.na(nb, b, g);'; assert call in b; print(NA)
+CL=['Mg* const mg = g; const In& ii = in; CA* const c = ii.na(nb, b, mg);','CA* const c = in.na(nb, b, m_g);','CA* c; c = in.na(nb, b, g);','const In* const ii = &in; CA* const c = ii->na(nb, b, g);','CA* const c = in.m_d->na_(nb, b, in, g);','CA* const c = na0(in, nb, b, g);']
+NAs=['CA* na(const Cd& a, const Cd& b, Mg* m) const { Fn f = m_d->fn(a.m_s->m_c, b.m_s->m_c, m_pr != 0); return f(a, b, *this, m); } };','CA* na(const Cd& a, const Cd& b, Mg* const& m) const { return m_d->fn(a.m_s->m_c, b.m_s->m_c, m_pr != 0)(a, b, *this, m); } };','CA* na(const Cd& a, const Cd& b, Mg* m) const { const In& t = *this; return m_d->fn(a.m_s->m_c, b.m_s->m_c, m_pr != 0)(a, b, t, m); } };','CA* na(const Cd& a, const Cd& b, Mg* m) const { return na2(a, b, *this, m); } CA* na2(const Cd& a, const Cd& b, const In& t, Mg* m) const { return m_d->fn(a.m_s->m_c, b.m_s->m_c, m_pr != 0)(a, b, t, m); } };']
+b=b.replace('struct CA : RO {','static inline CA* na0(const In& in, const Cd& a, const Cd& b, Mg* m) { return in.m_d->fn(a.m_s->m_c, b.m_s->m_c, in.m_pr != 0)(a, b, in, m); }\nstruct CA : RO {',1).replace('  Fn fn(int a,','  CA* na_(const Cd& a, const Cd& b, const In& t, Mg* m) const;\n  Fn fn(int a,',1).replace('static inline CA* na0(','inline CA* Di::na_(const Cd& a, const Cd& b, const In& t, Mg* m) const { return fn(a.m_s->m_c, b.m_s->m_c, t.m_pr != 0)(a, b, t, m); }\nstatic inline CA* na0(',1)
+HD='const Msp* const s = (const Msp*)a.m_s; const int n = s->m_n; m_c.rv(n);'; assert HD in b
+HDs=['const Msp* s = (const Msp*)a.m_s; int n = s->m_n; m_c.rv(n);','const Msp& ss_ = *(const Msp*)a.m_s; const Msp* const s = &ss_; const int n = s->m_n; m_c.rv(n);']
+C2='CA(Mg* g) : m_g(g) {}'
+s=cds('00dc2200',b,[('cd',CD,CDs),('na',NA,NAs),('cl',call,CL),('hd',HD,HDs),('ca',C2,['CA(Mg* g) { m_g = g; }','CA(Mg* const& g) : m_g(g) {}']),('nb','Cd nb(&a, &ms);',['Cd nb(&a, &ms.t);','Cd nb(&a, (const void*)&ms);'])],secs=90,out='hp/ij5'); raw(s,n=0,m=50)

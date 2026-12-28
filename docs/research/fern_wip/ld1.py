@@ -1,27 +1,18 @@
-import lc8; from lc8 import *
-F.clear()
-W0='#include "wkc2.h"\n'
-TY='struct Vl { int v[3]; };\nstruct En { char c0[16]; int k; char c20[16]; Vl v; Vl* as(int q) { return k == q ? &v : 0; } };\nstruct Ls { int z; u32 n; En* d; En* at(u32 i) { return i < n ? &d[i] : 0; } };\nstruct Rg { u16 a, id; Ls l; int pad[6]; };\nstruct Rt { char h[776]; Rg r[128]; Rg* get(u32 h2) { Rg* g = 0; if (h2 <= 127) g = &r[h2]; return g; } };\n'
-HD={'a':'u32 h = id >> 16; Rg* g = 0; if (h <= 127) g = &t->r[h]; if (!g || g->id != (u16)id) __asm__ volatile ("tw 31,1,1"); ',
-'b':'u16 h = id >> 16; Rg* g = 0; if (h <= 127) g = &t->r[h]; if (g->id != (u16)id) __asm__ volatile ("tw 31,1,1"); ',
-'c':'u32 h = id >> 16; Rg* g = 0; if (h <= 127) g = &t->r[h]; if (g->id != (u16)id) __asm__ volatile ("tw 31,1,1"); ',
-'d':'u16 h = id >> 16; Rg* g = 0; if (h < 128) g = &t->r[h]; if ((int)g->id != (int)(u16)id) __asm__ volatile ("tw 31,1,1"); ',
-'e':'Rg* g = t->get((u16)(id >> 16)); if (g->id != (u16)id) __asm__ volatile ("tw 31,1,1"); '}
-GL={'a':'Ls* l = &g->l; ','b':'Ls* l = (Ls*)((u32)g + 4); '}
-BD={'a':'if (l->n > i) { En* e = &l->d[i]; Vl* v = &e->v; if (e && e->k == @) return v; return 0; } return 0;',
-'b':'En* e; if (i >= l->n) return 0; e = &l->d[i]; Vl* v = &e->v; if (!e || e->k != @) v = 0; return v;',
-'c':'if (i >= l->n) return 0; En* e = &l->d[i]; return e && e->k == @ ? &e->v : 0;',
-'d':'if (i >= l->n) return 0; En* e = &l->d[i]; return cs(e);',
-'e':'En* e = 0; if (i < l->n) e = &l->d[i]; else return 0; Vl* v = &e->v; return (e && e->k == @) ? v : 0;',
-'f':'if (i < l->n) { return cs(&l->d[i]); } return 0;',
-'g':'if (i >= l->n) return 0; return cs((En*)((char*)l->d + i * 48));'}
-CS='static inline Vl* cs(En* e) { if (!e) return 0; switch (e->k) { case @: return &e->v; } return 0; }\n'
-CS2='static inline Vl* cs(En* e) { Vl* v = &e->v; if (e && e->k == @) return v; return 0; }\n'
-for n,a in enumerate(('00b26708','00b2679c','00b26830','00b268c4')):
-  for h in HD:
-    for g in GL:
-      for b in BD:
-        for c,cs in (('1',CS),('2',CS2)):
-          if c=='2' and 'cs(' not in BD[b]: continue
-          A_(a,h+g+b+c,W0+TY+cs.replace('@',str(n))+'struct Hd { Rt* t; Vl* f(u32 id, u32 i); };\nVl* Hd::f(u32 id, u32 i) { '+HD[h]+GL[g]+BD[b].replace('@',str(n))+' }\n// as ._ZN2Hd1fEjj %s\n'%a)
-if __name__=='__main__': main()
+from hv1 import *; from pm import PM2 as A; import itertools,random
+s=A+'''template <class T> struct As { T* d; int n; int c; As(T* p, int s, int k) : d(p), n(s), c(k | 0x80000000) {} };
+struct R0 { virtual ~R0(); u16 a, m_6; R0() : m_6(1) {} }; struct R1 : R0 { int m_8, m_12; R1(int t) : m_8(0), m_12(t) {} virtual ~R1(); }; struct R2 : R1 { float m_16; R2(int t, float r) : R1(t), m_16(r) {} virtual ~R2(); };
+struct R3 : R2 { W m_32, m_48; As<char> m_64; int m_76; As<char> m_80; int m_92; R3(char* v, int n, char* p, int np, const Aa& a, float r); virtual ~R3(); };
+static inline void sm(W& o, float f) { SM }
+R3::R3(char* v, int n, char* p, int np, const Aa& a, float r) : R2(6, r), m_64(v, (n + 3 & ~3) / 4, (n + 3 & ~3) / 4), m_76(n), m_80(p, np, np), m_92(0) { BD }
+// as ._ZN2R3C1EPciS0_iRK2Aaf 00d8e31c
+'''
+init('00d8e31c',s.replace('BD','').replace('SM','')); J=[]
+SM=['o.mul(o, f);','o.q = vec_madd(o.q, sp(f), ZERO());','muls(o, o, sp(f));','UF u; u.f[0] = f; const V4 k = vec_splat(u.q, 0); o.q = vec_madd(o.q, k, ZERO());','W k; k.at(0) = f; o.q = vec_madd(o.q, vec_splat(k.q, 0), ZERO());','const V4 k = sp(f); muls(o, o, k);','const V4 k = sp(f); const V4 x = o.q; o.q = vec_madd(x, k, ZERO());']
+B1=['m_32.sub(a.b, a.a); ','a.ha0(m_32); ','{ W x; x.sub(a.b, a.a); m_32 = x; } ']
+B2=['m_48.add(a.a, a.b); ','m_48.add(a.b, a.a); ','a.ce0(m_48); ','{ W x; x.add(a.a, a.b); m_48 = x; } ']
+H=['0.5f','h']
+for (a,x),(b,y),(c,z),(d,h),e in itertools.product(enumerate(SM),enumerate(B1),enumerate(B2),enumerate(H),range(2)):
+  bd=('const float h = 0.5f; ' if d else '')+y+'sm(m_32, %s); '%h+z+'sm(m_48, %s); '%h
+  if e: bd=('const float h = 0.5f; ' if d else '')+'{ W& e = m_32; '+y.replace('m_32','e')+'sm(e, %s); } '%h+'{ W& c = m_48; '+z.replace('m_48','c')+'sm(c, %s); } '%h
+  J.append((s.replace('SM',x).replace('BD',bd).replace('struct Aa { W a, b;','struct Aa { W a, b; inline void ha0(W& r) const { r.sub(b, a); } inline void ce0(W& r) const { r.add(a, b); }'),(a,b,c,d,e)))
+print(len(J)); ev(J,out='hp/ld1',top=4); raw(open(S+'/hp/ld1.cpp').read(),n=0,m=60)

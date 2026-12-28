@@ -1,0 +1,6 @@
+from hv1 import *; import itertools
+s=open(S+'/hp/kh2b.cpp').read(); init('00fc5218',s); o='const int k = m_32[i] - 1; if (k < 0) continue; Sh* s = m_20[k];'; J=[]
+for n,x in enumerate(['if (m_32[i] - 1 < 0) continue; Sh* s = m_20[m_32[i] - 1];','const int k = m_32[i] - 1; if (k < 0) continue; Sh* s = m_20[m_32[i] - 1];','if (m_32[i] - 1 < 0) continue; const int k = m_32[i] - 1; Sh* s = m_20[k];','const int k = m_32[i] - 1; if (m_32[i] - 1 < 0) continue; Sh* s = m_20[k];','int k; if ((k = m_32[i] - 1) < 0) continue; Sh* s = m_20[k];','const int k = -1 + m_32[i]; if (k < 0) continue; Sh* s = *(m_20 + k);','const int k = m_32[i] - 1; if (k < 0) continue; Sh* s = *(Sh**)((char*)m_20 + 4 * k);','const int k = m_32[i]; if (k - 1 < 0) continue; Sh* s = m_20[k - 1];','const u32 k = m_32[i] - 1; if ((int)k < 0) continue; Sh* s = m_20[k];','const int k = m_32[i] - 1; if (k <= -1) continue; Sh* s = m_20[k];','const int k = ((int*)m_32)[i] - 1; Sh** q = m_20; if (k < 0) continue; Sh* s = q[k];','int k = m_32[i]; k -= 1; if (k < 0) continue; Sh* s = m_20[k]; k = 0;']):
+  J.append((s.replace(o,x),n)); J.append((s.replace(o,x).replace('int* m_32;','u32* m_32;'),(n,'u')))
+  J.append((s.replace(o,x).replace('m_32[i]','(int)m_32[i]').replace('int* m_32;','long* m_32;'),(n,'l')))
+ev(J,out='hp/kh6',top=8); raw(J[0][0],n=0,m=30)

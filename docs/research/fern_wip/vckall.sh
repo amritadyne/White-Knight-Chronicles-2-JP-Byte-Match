@@ -1,0 +1,2 @@
+cd /home/user/White-Knight-Chronicles-2-JP-Byte-Match
+grep -lE "V4|vector" $S/best/*.cpp | awk -v k=$1 'NR%3==k' | while read f; do a=$(basename $f .cpp); grep -q "$a" $S/qsyms.txt $S/m_now.txt 2>/dev/null && continue; fl=$(grep "^$a " $S/best.txt | tail -1 | cut -d' ' -f4-); timeout 60 python3 $S/vck.py $a $f "${fl:--O3 -fno-strict-aliasing -fno-exceptions}" 2>&1 | grep "==\|norm\|Error" | cut -c1-170; done > $S/vckall_$1.out; echo done >> $S/vckall_$1.out

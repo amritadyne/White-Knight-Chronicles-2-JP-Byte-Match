@@ -1,10 +1,15 @@
-import la1; from la1 import *
-F.clear()
-for w in W5:
-  for a in 'ac':
-   for ba in BA:
-    for bo in 'ab':
-     t=mk(w,'a','m',a,ba,bo,'a')
-     A_('00b172ac',w+a+ba+bo,t.replace(' Ob() {',' __attribute__((always_inline)) Ob() {'))
-     if w=='a': A_('00b172ac',w+a+ba+bo+'n',re.sub(r' Ob\(\) \{([^}]*)\}','',t))
-if __name__=='__main__': main()
+from hv1 import *; import itertools
+s=open(S+'/hp/la1a.cpp').read(); init('00d81e54',s); J=[]
+ob=re.search(r'static inline void ob\(.*?\}\n',s)[0]; tp0=re.search(r'static inline void tp\(.*?\}\n',s)[0]
+AX={'q':'x.q = vec_madd(vec_splat(h.q, 0), t.c0.q, ZERO()); y.q = vec_madd(vec_splat(h.q, 1), t.c1.q, ZERO()); z.q = vec_madd(vec_splat(h.q, 2), t.c2.q, ZERO()); ','qc':'x.q = vec_madd(vec_splat(h.q, 0), t.col(0).q, ZERO()); y.q = vec_madd(vec_splat(h.q, 1), t.col(1).q, ZERO()); z.q = vec_madd(vec_splat(h.q, 2), t.col(2).q, ZERO()); ','mu':'muls(x, t.col(0), vec_splat(h.q, 0)); muls(y, t.col(1), vec_splat(h.q, 1)); muls(z, t.col(2), vec_splat(h.q, 2)); ','mx':'x.q = vec_splat(h.q, 0); y.q = vec_splat(h.q, 1); z.q = vec_splat(h.q, 2); x.mul4(x, t.col(0)); y.mul4(y, t.col(1)); z.mul4(z, t.col(2)); ','ld':'const V4 h_ = h.q; x.q = vec_madd(vec_splat(h_, 0), t.col(0).q, ZERO()); y.q = vec_madd(vec_splat(h_, 1), t.col(1).q, ZERO()); z.q = vec_madd(vec_splat(h_, 2), t.col(2).q, ZERO()); ','sp':'const V4 a0 = vec_splat(h.q, 0), a1 = vec_splat(h.q, 1), a2 = vec_splat(h.q, 2); x.q = vec_madd(a0, t.col(0).q, ZERO()); y.q = vec_madd(a1, t.col(1).q, ZERO()); z.q = vec_madd(a2, t.col(2).q, ZERO()); '}
+SM=['x.add(x, y); z.add(z, rr); W e; e.add(x, z); ','x.add(x, y); z.add(z, rr); x.add(x, z); W& e = x; ','W a1, a2; a1.add(x, y); a2.add(z, rr); W e; e.add(a1, a2); ']
+TP={'0':tp0,'a':'static inline void tp(W& o, const Tf4& t, const W& v) { V4 r = vec_madd(vec_splat(v.q, 0), t.c0.q, t.col(3).q); r = vec_madd(vec_splat(v.q, 1), t.c1.q, r); r = vec_madd(vec_splat(v.q, 2), t.c2.q, r); o.q = r; }\n','b':'static inline void tp(W& o, const Tf4& t, const W& v) { const V4 a = vec_splat(v.q, 0), b = vec_splat(v.q, 1), c = vec_splat(v.q, 2); V4 r = vec_madd(a, t.col(0).q, t.col(3).q); r = vec_madd(b, t.col(1).q, r); r = vec_madd(c, t.col(2).q, r); o.q = r; }\n','c':'static inline void tp(W& o, const Tf4& t, const W& v) { const V4 u = v.q; o.q = vec_madd(vec_splat(u, 0), t.col(0).q, t.col(3).q); o.q = vec_madd(vec_splat(u, 1), t.col(1).q, o.q); o.q = vec_madd(vec_splat(u, 2), t.col(2).q, o.q); }\n'}
+END=['W m; tp(m, t, c); W n; n.sub(zv(), e); o.b.add(e, m); o.a.add(n, m); ','W n; n.sub(zv(), e); W m; tp(m, t, c); o.a.add(n, m); o.b.add(e, m); ','W n; n.sub(zv(), e); W m; tp(m, t, c); n.add(n, m); e.add(e, m); o.a = n; o.b = e; ','W n; n.sub(zv(), e); W m; tp(m, t, c); n.q = vec_add(n.q, m.q); e.q = vec_add(e.q, m.q); o.a = n; o.b = e; ','o.b = e; o.a.sub(zv(), e); W m; tp(m, t, c); o.a.add(o.a, m); o.b.add(o.b, m); ']
+AB=['abs_(x, x); abs_(y, y); abs_(z, z); W rr; setall(rr, r); ','W rr; setall(rr, r); abs_(x, x); abs_(y, y); abs_(z, z); ']
+X=list(itertools.product(AX,range(3),TP,range(5),range(2)))
+import random; random.seed(3)
+if len(sys.argv)>1: random.shuffle(X); X=X[:int(sys.argv[1])]
+for x in X:
+  o='static inline void ob(Aa& o, const Tf4& t, const W& h, const W& c, float r) { W x, y, z; '+AX[x[0]]+AB[x[4]]+SM[x[1]]+END[x[3]]+'}\n'
+  J.append((s.replace(ob,o).replace(tp0,TP[x[2]]),x))
+print(len(J)); ev(J,out='hp/la2',top=6); raw(open(S+'/hp/la2.cpp').read(),n=0,m=36)

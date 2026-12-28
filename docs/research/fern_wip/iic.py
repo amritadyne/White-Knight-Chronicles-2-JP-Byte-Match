@@ -1,0 +1,12 @@
+import sys; from lcp import *; from hv1 import *; from cds import *
+b=open(S+'/hp/iib.cpp').read(); init('00d191a0',b)
+s1=re.search(r'\{ const Sa<En>& a = [^\n]*? TM->fst\(d\); \}',b).group(0); print(s1)
+s2=re.search(r'\{ const Sa<Mb>& a = [^\n]*?TM->fst\(m.nm\); \} TM->fst\(d\); \}',b).group(0)
+fe=re.search(r'void fe\(const En& e\) \{.*?\n',b).group(0); IQ='void ins_(unsigned long k, unsigned long v) __asm__("fn_00cb92e4");'; assert IQ in b
+AA=lambda k:'const En& q_ = d[i]; fe(q_);'
+S1=[s1.replace('fe(d[i])',x) for x in ('fe(*(d + i))','fe(*(i + d))','{ const En& q_ = d[i]; fe(q_); }','{ const En* const q_ = &d[i]; fe(*q_); }','fe(a.d[i])','fe((const En&)d[i])','fq(d + i)','fq(&d[i])')]+[s1.replace('const int n = a.n; const En* d = a.d;',x) for x in ('const En* d = a.d; const int n = a.n;','const int n = a.n; const En* const d = a.d;')]+[s1.replace('for (int i = 0; i < n; i++)',x) for x in ('int i = 0; for (; i < n; i++)','for (int i = 0; i < n; ++i)','for (int i = 0; n > i; i++)')]
+b=b.replace(fe,fe+'static inline __attribute__((always_inline)) void fq(const En* q) { fe(*q); }\n',1)
+FE=[fe.replace('const It8* const d = e.d;','const It8* d = e.d;'),fe.replace('void fe(const En& e) {','void fe(const En& r) { const En& e = r;'),fe.replace('d[i].n)','(i + d)->n)'),fe.replace('d[i].n)','(d + i)->n)'),fe.replace('const En& e','const En e'),fe.replace('int i = 0; i < e.n','int j = 0; j < e.n').replace('i++','j++').replace('d[i]','d[j]')]
+S2=[s2.replace('const Mb* d = a.d; for','for').replace('d[i]','a.d[i]').replace('fst(d)','fst(a.d)'),s2.replace('Pm& em = m_; ','').replace('em.','m_.'),s2.replace('em.ins(q, 0)','em.ins(m.e, 0)'),s2.replace('em.ins(q, 0)','m_.ins(q, 0)'),s2.replace('em.ins(q, 0)','{ const En* const w = q; em.ins(w, 0); }'),s2.replace('const En* q = m.e;','const En* const q = m.e;'),s2.replace('Pm& em = m_; const int n = a.n; const Mb* d = a.d;','const int n = a.n; const Mb* d = a.d; Pm& em = m_;'),s2.replace('Pm& em = m_;','Pm* const ep = &m_; Pm& em = *ep;')]
+IS=['void ins_(const unsigned long& k, unsigned long v) { insw(k, v); } void insw(unsigned long k, unsigned long v) __asm__("fn_00cb92e4");','int ins_(unsigned long k, unsigned long v) __asm__("fn_00cb92e4");','void ins_(unsigned long k, int v) __asm__("fn_00cb92e4");','void ins_(unsigned long k, long v) __asm__("fn_00cb92e4");']
+s=cds('00d191a0',b,[('s1',s1,S1),('fe',fe,FE),('s2',s2,S2),('i',IQ,IS)],secs=60,out='hp/iic'); raw(s,n=0,m=20)

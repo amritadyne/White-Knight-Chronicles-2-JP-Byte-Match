@@ -20,6 +20,7 @@ template <class T> struct Ar : AB { T* d; int n; int c;
   T& operator[](int i) { return d[i]; } const T& operator[](int i) const { return d[i]; } int size() const { return n; }
   void rv(int k) { const int o = cap(); if (o < k) { int c2 = 2 * o; rs(k < c2 ? c2 : k, sizeof(T)); } }
   void ss(int k) { rv(k); n = k; }
+  void pz(const T& t) { if (n == cap()) rm(sizeof(T)); int k = n; d[k] = t; n = k + 1; }
   T& ex() { if (n == cap()) rm(sizeof(T)); return d[n++]; }
   T& ex2() { if (n == cap()) rm(sizeof(T)); T& r = d[n]; n++; return r; }
   void pb(const T& t) { if (n == cap()) rm(sizeof(T)); d[n++] = t; }

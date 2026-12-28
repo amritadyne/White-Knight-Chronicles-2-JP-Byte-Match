@@ -68,7 +68,7 @@ if __name__=='__main__':
     for x in sys.argv[3:]: a,f=x.split('='); f,fl=f.split(':'); L.append((a,open(f).read(),fl.split()))
   else:
     mx=int(os.environ.get('MAX','12'))
-    for l in open(S+'/best.txt'):
+    for l in open(os.environ.get('LST',S+'/best.txt')):
       f=l.split()
       if len(f)>3 and f[1].isdigit() and int(f[1])<=mx: L.append((f[0],None,f[3:]))
   c=0
