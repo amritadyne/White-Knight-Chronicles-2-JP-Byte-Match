@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 35.017% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">42,050 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 35.028% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">42,052 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 32.68% matched, 32.68% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="68.77" width="3.90" height="2.31" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -3966,10 +3966,9 @@
 <rect x="270.25" y="241.59" width="30.97" height="3.48" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="270.25" y="243.31" width="30.97" height="1.77" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CEventMotion: 51.20% matched, 53.18% fuzzy, 65,120 bytes</title>
+<g><title>CEventMotion: 54.07% matched, 54.07% fuzzy, 65,120 bytes</title>
 <rect x="270.25" y="245.07" width="30.97" height="56.47" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="270.25" y="271.51" width="30.97" height="1.12" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="270.25" y="272.63" width="30.97" height="28.91" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="270.25" y="271.01" width="30.97" height="30.53" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>EFREQ_PLAY_EFFECT: 57.13% matched, 57.13% fuzzy, 35,448 bytes</title>
 <rect x="301.22" y="241.59" width="27.27" height="34.91" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

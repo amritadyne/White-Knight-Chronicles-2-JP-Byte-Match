@@ -187,7 +187,7 @@ extern "C" int fn_004f551c(script_value* v, int n) {
         if (m != 0 && g != 0) {
             l->from = l->cur;
             l->to = fvec3(x, y, z);
-            fn_005249a4(&l->tw); l->tw.type = 3; l->tw.total = (float)k2 * 0.0333333351f; l->tw.cur = &l->cur; l->tw.from = &l->from; l->tw.to = &l->to; l->tw.f_e = 0; l->tw.time = (float)k * 0.03f;
+            fn_005249a4(&l->tw); l->tw.type = 3; l->tw.total = (float)k2 * 0.0333333351f; l->tw.cur = &l->cur; l->tw.from = &l->from; l->tw.to = &l->to; l->tw.f_e = 0; l->tw.time = (float)k * 0.0333333351f;
         }
     }
 

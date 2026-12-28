@@ -188,7 +188,7 @@ struct light { char pad_0[108]; fvec3 cur, from, to; tween tw; char pad_x[136]; 
             l->cur = t->color;
             l->from = t->color;
             l->to = fvec3(x / 255.0f, y / 255.0f, z / 255.0f);
-            fn_005249a4(&l->tw); l->tw.total = (float)k2 * 0.0333333351f; l->tw.type = 3; l->tw.cur = &l->cur; l->tw.from = &l->from; l->tw.to = &l->to; l->tw.f_e = 0; l->tw.time = (float)k * 0.03f;
+            fn_005249a4(&l->tw); l->tw.total = (float)k2 * 0.0333333351f; l->tw.type = 3; l->tw.cur = &l->cur; l->tw.from = &l->from; l->tw.to = &l->to; l->tw.f_e = 0; l->tw.time = (float)k * 0.0333333351f;
         }
     }
 
