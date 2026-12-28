@@ -31,7 +31,7 @@ struct Hf : Sh { int m_10, m_14; float m_18; hkBool m_1c; char m_1d; hkV m_20, m
 static inline float mx2(float a, float b) { return (float)__fsel((double)(a - b), (double)a, (double)b); } static inline float mn2(float a, float b) { return (float)__fsel((double)(a - b), (double)b, (double)a); }
 struct Cf : Hf { Ar<u16> m_60; hkBool m_6c; float m_70, m_74; Cf(const Hf* o); virtual ~Cf() {} virtual float ha(int, int) const; virtual hkBool fl() const; u16 cp(float h) const { return (u16)(int)((h - m_70) / m_74); } int ix(int x, int z) const { return z * m_10 + x; } void sv(int x, int z, float h) { m_60[z * m_10 + x] = cp(h); } };
 Cf::Cf(const Hf* o) { m_10 = o->m_10; m_14 = o->m_14; m_1d = true; m_6c = o->fl(); m_18 = o->m_18; m_20 = o->m_20; m_30 = o->m_30; m_40 = o->m_40; m_50 = o->m_50;
-  m_60.ss(m_10 * m_14); float lo = 3.4e38f, hi = -3.4e38f;
+  m_60.ss(m_10 * m_14); float lo = 3.40282e38f, hi = -3.40282e38f;
   for (int z = 0; z < m_14; z++) for (int x = 0; x < m_10; x++) { const float h = o->ha(x, z); lo = mn2(h, lo); hi = mx2(h, hi); }
   m_70 = lo; m_74 = (hi - lo) / 65535.0f;
   for (int z = 0; z < m_14; z++) for (int x = 0; x < m_10; x++) m_60[ix(x, z)] = cp(o->ha(x, z)); }

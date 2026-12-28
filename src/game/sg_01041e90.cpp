@@ -3,12 +3,12 @@ typedef u16 E;
 extern "C" int spf_01041e90(char* b, const char* f, ...) __asm__("fn_00b98e08");
 struct Oi_01041e90 { bool f; void* b; };
 struct Io_01041e90 { u32 v[4]; int fl; int pr; };
-static inline int fmt_01041e90(char* b, int fl, int s, double v) { int ff = fl & 0x3000; if (ff == 0x2000) { if (fl & 0x20) { if (fl & 0x10) return spf_01041e90(b, "%+#.*f", s, v); else return spf_01041e90(b, "%+.*f", s, v); }
-  else { if (fl & 0x10) return spf_01041e90(b, "%#.*f", s, v); else return spf_01041e90(b, "%.*f", s, v); } }
-  else if (ff == 0x1000) { if (fl & 0x20) { if (fl & 0x10) return spf_01041e90(b, "%+#.*e", s, v); else return spf_01041e90(b, "%+.*e", s, v); }
-  else { if (fl & 0x10) return spf_01041e90(b, "%#.*e", s, v); else return spf_01041e90(b, "%.*e", s, v); } }
-  else { if (fl & 0x20) { if (fl & 0x10) return spf_01041e90(b, "%+#.*g", s, v); else return spf_01041e90(b, "%+.*g", s, v); }
-  else { if (fl & 0x10) return spf_01041e90(b, "%#.*g", s, v); else return spf_01041e90(b, "%.*g", s, v); } } }
+static inline int fmt_01041e90(char* b, int fl, int s, double v) { int ff = fl & 0x3000; if (ff == 0x2000) { if (fl & 0x20) { if (fl & 0x10) return spf_01041e90(b, "%+#.*Lf", s, v); else return spf_01041e90(b, "%+.*Lf", s, v); }
+  else { if (fl & 0x10) return spf_01041e90(b, "%#.*Lf", s, v); else return spf_01041e90(b, "%.*Lf", s, v); } }
+  else if (ff == 0x1000) { if (fl & 0x20) { if (fl & 0x10) return spf_01041e90(b, "%+#.*Le", s, v); else return spf_01041e90(b, "%+.*Le", s, v); }
+  else { if (fl & 0x10) return spf_01041e90(b, "%#.*Le", s, v); else return spf_01041e90(b, "%.*Le", s, v); } }
+  else { if (fl & 0x20) { if (fl & 0x10) return spf_01041e90(b, "%+#.*Lg", s, v); else return spf_01041e90(b, "%+.*Lg", s, v); }
+  else { if (fl & 0x10) return spf_01041e90(b, "%#.*Lg", s, v); else return spf_01041e90(b, "%.*Lg", s, v); } } }
 struct Np_01041e90 { void* v; u32 r;
   Oi_01041e90 fput(Oi_01041e90 d, Io_01041e90& io, E fill, const char* b, u32 bp, u32 ap, u32 tz, u32 n) const __asm__("fn_01040308");
   Oi_01041e90 do_put(Oi_01041e90 d, Io_01041e90& io, E fill, double v) const; };

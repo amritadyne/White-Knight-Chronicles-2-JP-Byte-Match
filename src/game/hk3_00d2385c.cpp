@@ -35,5 +35,5 @@ template <class T_00d2385c> struct hkArray_00d2385c { T_00d2385c* m_data; int m_
   void removeAt(int i) { m_size--; m_data[i] = m_data[m_size]; }
 };
 struct Ob_00d2385c { hkBool_00d2385c a; u8 z[11]; u32 y; }; struct Wr_00d2385c { u32 z[7]; int sv(void* a, const Ob_00d2385c& o) __asm__("fn_00d522b0"); void wr(void* a, void* p) __asm__("fn_00d344e0"); void w2(float f, void* p) __asm__("fn_00d60ca0"); void w3(void* p) __asm__("fn_00d3fd58"); }; extern "C" { void fn_00d39630(Wr_00d2385c*); void fn_00d317d0(Ob_00d2385c*); void fn_00d37160(Wr_00d2385c*); }
-void f_00d2385c(void* a, void* p, void* q) { Wr_00d2385c w; fn_00d39630(&w); Ob_00d2385c o; fn_00d317d0(&o); o.a = true; if (w.sv(a, o) != -1) { w.wr(0, p); w.w2(1.9998f, 0); w.w3(q); } fn_00d37160(&w); }
+void f_00d2385c(void* a, void* p, void* q) { Wr_00d2385c w; fn_00d39630(&w); Ob_00d2385c o; fn_00d317d0(&o); o.a = true; if (w.sv(a, o) != -1) { w.wr(0, p); w.w2(0.9999f, 0); w.w3(q); } fn_00d37160(&w); }
 // as ._Z10f_00d2385cPvS_S_ 00d2385c

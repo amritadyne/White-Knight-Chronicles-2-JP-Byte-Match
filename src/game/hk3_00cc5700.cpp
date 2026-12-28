@@ -43,6 +43,6 @@ static inline void szf(AA& a, int k) { a.sz(k); } static inline void szp(AA* a, 
 static inline void szu2(void* a, int k) { ((AA*)a)->sz(k); } static inline void szu3(unsigned long a, int k) { ((AA*)a)->sz(k); }
 extern float g_f; extern const char g_n[];
 struct X0 { AA m_0; }; struct X : X0 { Ar<char> m_12; int m_24, m_28; const char* m_32; X(int c, int w, int h); void set(int w, int h) { m_24 = w; m_28 = h; } void clr() { for (int i = 0; i < m_0.n; i++) m_0[i].n = 0; } };
-X::X(int c, int w, int h) { g_f = 1.5f; m_12.rv(c); m_32 = "Physics"; AA& q = m_0; union { AA* x; AA* a; } u_; u_.x = &q; u_.a->sz(w + h); m_28 = h; m_24 = w; m_12.n = 0; for (int i = 0; i < q.n; i++) q[i].n = 0; }
+X::X(int c, int w, int h) { g_f = 16666.6f; m_12.rv(c); m_32 = "Physics"; AA& q = m_0; union { AA* x; AA* a; } u_; u_.x = &q; u_.a->sz(w + h); m_28 = h; m_24 = w; m_12.n = 0; for (int i = 0; i < q.n; i++) q[i].n = 0; }
 // as ._ZN1XC1Eiii 00cc5700
 // as ._ZN1XC2Eiii 00cc5b70

@@ -22,7 +22,7 @@ static inline const char* nmo(u32 t) { return t < 20 ? nt[t] : "UNKNOWN"; }
 static inline u64 us(s64 t) { return (u64)((double)t / tk); }
 static inline s64 ml(s64 u) { return (u + 999) / 1000; }
 static inline float fl_(s64 m) { return (float)m / 1000.0f; }
-static inline float sec() { return (float)ml(us(tb())) / 1000.0f; }
+static inline float sec() { return (float)ml(us(tb())) / 1000000.0f; }
 static inline const char* ne(const char* s) { return *(const u8*)s ? s : ""; }
 static inline const char* nn1(const char* const& p) { u32 s = (u32)p; const char* r = ""; if (*(const u8*)s != 0) r = (const char*)s; return r; }
 static inline const char* nn2(const char* p) { u32 s = (u32)p; if (*(const u8*)s != 0) return p; return ""; }
