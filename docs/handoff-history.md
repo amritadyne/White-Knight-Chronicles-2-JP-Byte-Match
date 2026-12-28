@@ -41,6 +41,38 @@ Add a finished session's notes at the top of "Sessions".
   - `max(count, n)`: `cmplwi r0,90; bgt` with `li r29,90` before it is `int m = 90; if (count > (u32)m) m = count;` (0022fb8c).
     The order of the stack slots of inlined temporaries follows `always_inline`: without it on `init` the order is release, alloc, free.
   - Left, with the differences that remain: 00c0463c (4: `cmplw` order of the loop after the `memmove`), 00bf700c (8: three compares), 001c15a0 (8: one compare, order of the first stores), 00203b00 and 00204d10 (17-19: compare order at the end of `upper`), 00bfc224 = 00bfce6c (28), 00bf5754 and its five copies (10, `docs/research/nearmiss_00bf5754.cpp`). Not set up: 0005bd60, 00057d9c, 00be2ed0, 00be33b8, 00be7c54, 00bf243c. The best drafts are in `docs/research/cache/`.
+- **Heron, menu and UI setup functions by converter and search (2026-12-27): since 39,721**
+  - **794 open functions (1.36 MB, 9% of the code) set up menus through the same API** (0x5c0000-0x91ffff). The lifter reads
+    them right but writes them wrong in the same few ways, so `tools/research/menu/` (README there) rewrites the draft and searches
+    source forms. Exact with little or no editing: 004c9a28, 000ff660, 006d8efc, 0071240c, 007246d8, 0072b610, 0070d5bc, 00715c5c,
+    0074dff4, 007834e8, 008c8610, 0065d664, 007a5190, 0090f998, 0071ae60, 0063e37c, 0076bf40, 0076d21c, 00651d74, 007cc258,
+    0071b8f0, 007068ac, 0077a14c, 0079c44c, 00738588, 0071b6d8, 00748af4, 0071aaac, 00746d3c,
+    0066db4c, 007c16cc, 008cd3e0, 00911dbc, 00888040, 00917dc4, 008de560, 009065c4, 007a4f44, 007443ac.
+  - The lifter invents extra last arguments from leftover registers (`fn_00048f90` has 6, not 7). True counts: `argc.json`.
+    A literal last argument is real (`fn_00bcac80(.., 0)`).
+  - `for (;;)` with an exit test in every branch is a plain counted loop after jump threading. A first round written out before the
+    loop is `for (i..) { if (i != 0) {A} else {B} }` (0071b8f0).
+  - A ladder `if (x != 0) { if (x != 1) ..` that is no `switch`: `int k = (short)x; if ((short)k == 0) .. else if` (0077a14c).
+  - A table search ending at -1: `for (T* p = tab; p->a != -1; p++, i++) { int k = p->a; if (k == (short)x && p->b == (short)y)`
+    with `u32 x; u16 y` locals (007068ac, 13 others).
+  - `add r28,r28,r3; clrldi r5,r28,32` for index + call: one shared copy, `u32 k = i;`, used in a compare and in the sum (0079c44c).
+    `(short)((int)i * 32)` gives `rlwinm`, `i << 5` with a 64-bit index `rldicr`.
+  - A separate `li rX,0; stw` beside shared zero registers: that field is a float (`= 0.0f`) (00911eb4, 007b0888, 006086d8).
+  - A 16-bit field behind a returned pointer: read it through a struct; `*(u16*)((char*)p + 2)` makes GCC add the 2 first (0079c44c).
+  - `abs(a ^ b) - 1 >> 31` is `a == b` as a `bool`; the operand order of `==` decides the `xor`. `x & 0x7fffffff` clears a bit field.
+  - A `u64` local for a value read before a store and passed after it avoids an extra `clrldi` (007068ac).
+  - Prologue saves in another order: the type of an unused parameter (`long a2`, 00748af4) or a `bool` return (0071b6d8).
+  - Same symptom, more often: flag bytes are `bool` members, not `u8` (007c16cc, 008cd3e0; 0077eff0 .044 to .006).
+  - `char` padding in a struct can alias anything, so it changes scheduling and operand order. `bool z[404]` for the unknown bytes
+    made 00911dbc exact.
+  - `add r29,r29,r3; clrldi r5,r29` in one loop: the sum goes through an inline helper, `static inline u32 ad(u32 i, u32 c)
+    { return i + c; }`, in every loop of the function (00917dc4), once with `-fno-tree-sink` as well (00888040).
+  - `(((abs(x ^ K) - 1) >> 30) & 2) + 1` returned from several places: one exit, `return x != K ? 1 : 3;` (007a4f44).
+  - The return type of memset matters: `void* fn_00bc2f30(..)` puts `mr r3` in the right place (0066db4c).
+  - `(char*)F(..) + i` puts r3 first in the `add`, `(int)i + F(..)` second (0066db4c).
+  - Open, close: 0077eff0 .006, 00715fd0 .009 (`cmpw` order), 006ddc6c .003 (one `stb`),
+    00626cc4/006279fc/00627de4 .02, 005f72c0 .027 (last call takes 64 or 96), 006086d8 .05. 134 of the 794 don't lift: 27 `bdnz that is not a latch`, 23 `too much duplicated code`,
+    17 `induction variable not stepped once`, 13 `loop test reads a variable before its step`.
 - **Heron, 230-300 byte functions and long, regular ones (2026-12-27): since 39,518**
   - **Long but regular functions pay best.** Rank open functions by how repetitive their instructions are (few branches, the same
     call block many times), read one block and let a script generate the source from the listing. Of 21 functions of 1-3 KB

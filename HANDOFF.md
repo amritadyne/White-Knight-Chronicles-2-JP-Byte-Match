@@ -66,8 +66,8 @@ Grep the history for an address before you start on it.
   rough configuration already gives 47 exact functions. Its source is GPL
   (with the runtime exception), so **the maintainer has to decide** whether it
   may be in this MIT repository; nothing of it is committed.
-- History, "Tenth round": `dlmalloc`'s `malloc` (00b9e8e8, 45 of 1,724 lines), Havok's
-  quicksort (about 21 left, 1.5-2.4 KB each). Both differ only in operand order: see "SSA numbering" (Fern, 12-28).
+- History, "Tenth round": `dlmalloc`'s `malloc` (00b9e8e8), Havok's quicksort (about 21 left, 1.5-2.4 KB each):
+  only operand order is wrong, see "SSA numbering" (Fern, 12-28).
 - Squirrel's last one: `SQCompiler::Compile` (00c5a19c, 2 words: bb-reorder
   copies the loop test's load).
 
@@ -79,6 +79,7 @@ Grep the history for an address before you start on it.
   (all in `tools/research/`). Rules: grep the history for "Heron". Handles:
   `include/wkc2_ref.h`; a callee in the same file: a noinline stub. About 330 use the
   allocator's handle, `K(tag)`: `src/game/pool_*.cpp`. 12 static initializers left (`tools/staticinit.py`).
+- **Menu setup functions** (about 760 open, 1.3 MB): `tools/research/menu/README.md` (converter, then search, then `tplrand.py`).
 - `member_arrays_at`: 326 have the shape, 13 matched. Close: fn_0068b4c4, fn_003fa8b8.
 - **Inlined vector maths** (1,400 functions, Sony vectormath and Havok): solve
   one by hand, put its helper in `include/wkc2_vmath.h` and its data flow in
