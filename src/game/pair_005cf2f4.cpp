@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct L1 { u32 a, b, c, d; vector float v; float e, f; u8 g; u32 h; }; struct S { char p[688]; char m[4]; }; extern "C" __attribute__((noinline)) void stub_005ce588(void* a, int b, L1 l) { asm volatile("" : : "r"(a), "r"(b), "m"(l)); } extern "C" { int fn_005cf2f4(S* s, int a, u32 b, u32 c, u32 d, vector float v) { L1 l; l.c = d; u8 k_ = 0; l.g = 0; l.h = 0; l.v = v; l.a = 0; l.b = 0; l.e = 0; l.d = 0; l.f = 0;stub_005ce588(s->m, a, l); return 1; } } 

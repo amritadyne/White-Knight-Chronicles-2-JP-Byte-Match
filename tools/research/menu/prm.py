@@ -1,6 +1,6 @@
 """prm.py FILE SECONDS : hill-climb over the order of simple statements in every span between /*<*/ and /*>*/ (statements also move between spans marked /*<s*/ .. /*>s*/ is not done)."""
 import sys,random,os,re,time
-os.chdir('/home/user/White-Knight-Chronicles-2-JP-Byte-Match'); sys.path.insert(0,'build/heron')
+sys.path.insert(0,'tools/research/menu')
 import fast
 from concurrent.futures import ThreadPoolExecutor
 f=sys.argv[1]; lim=float(sys.argv[2]); J=int(os.environ.get('J','3')); src=open(f).read()
@@ -10,7 +10,7 @@ spans=[st(p) if p.startswith('/*<*/') else p for p in parts]
 def mk(s): return ''.join(x if isinstance(x,str) else ' '.join(x) for x in s)
 def sc(s):
     o=fast.run(mk(s)); v=[float(x) for x in re.findall(r'(?<![\w.])\d\.\d+',o)]
-    return min(v) if v else 9.0
+    return 0.0 if '1/1 match' in o else min(v) if v else 9.0
 def mk2(s): return "".join(x if isinstance(x,str) else "/*<*/"+" ".join(x)+"/*>*/" for x in s)
 idx=[i for i,x in enumerate(spans) if not isinstance(x,str)]
 def mut(s):

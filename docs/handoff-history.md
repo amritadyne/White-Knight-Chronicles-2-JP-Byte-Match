@@ -7055,6 +7055,22 @@ Add a finished session's notes at the top of "Sessions".
   keeps the plain load order for that part (00562b3c). `if (s->n == 0) s->n = 1; h.d = s->n; s->n = h.d + 1;`
   is a wrapping counter (00562b3c). `tools/research/menu/prm.py FILE SECONDS` hill-climbs the order of the
   simple statements between `/*<*/` and `/*>*/` (000e3850 .035, 00774e18 .223 -> .116).
+- **Small ones since pool 126** (Heron): the scheduler pulls the last store of a block up first, so the
+  store that comes early or first in the target is the LAST one in the source, the rest keep source order
+  (0002a060, 008c3844, 006a8a2c, 0092ce00). `aprm.py SECONDS FILES` marks every run of simple assignments
+  and runs prm.py on it: 007da644, 00272024, 005cf2f4, 0034495c, 009a8c48, 00775d9c. `pp.py FILE "a; b; c;"`
+  tries every order of one span. An inline difference `off(a, b)` keeps an address difference unfolded in
+  upload loops; an `s64` index gives `cmpdi rN,K; bne`. Two `u8` flags next to each other tested in one
+  `if` are merged into one word load: write two `if`s (00807118). A small struct on the stack whose stores
+  are reversed is declared and assigned in reverse (003be2a0). A table of functions that takes only the
+  object (`vt->del(p)`) is not a virtual (00567444). Three `bool f : 1` and a `u64 : 61` in one 8-byte word
+  give the single-bit tests on `ld` (001513c0). `operator new`/`delete` defined inline over same-file
+  stubs give the unwinding call with the size (00311788). A named constant `extern const float g_..`, or
+  `g + g`, instead of a literal (0084e2d8, 006620b4). A null-terminated `void* v[8] = {a, a + 1, 0}` is a
+  local initialiser (00404b6c). Four equal zeroed locals: the declaration order fixes the slots and the
+  assignment order the stores, so separate the two (0092ce00). A clamp on an `s16` is two `if`s and the
+  sum used as an index is another `s16` (003b9c84). GCC 4.1 bug: after `wkc2.h` the first local of a method
+  defined in a class is taken as `extern`; put any prototype before the class (003d0d48 .34).
 - Cloud session, 2026-12-13 (evening): the batch measured in
   `tools/research/lift_next.py` is merged into tools/lift.py (member-object
   virtual calls, per-load vtable guess `vtable_loads()` on a retry,
