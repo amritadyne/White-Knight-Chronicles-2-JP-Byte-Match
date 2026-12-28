@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct Q { char p[404]; u32 k; }; struct S { u32 a[49]; char q[60]; u8 f; char r[23]; u32 z; }; extern "C" { extern u16 g_011bb418[]; void fn_00bc89e0(void*, u32, u32); void fn_008c9398(S* s, const Q* q) { if (!q) return; Q* r = (Q*)q; u32 k = q->k; s->z = 0; if (s->f) { for (int i = 1; i >= 0; i--) for (int j = 0; j < g_011bb418[i]; j++) fn_00bc89e0((void*)r, k, s->a[48 + i] + j); s->f = 0; } } }
