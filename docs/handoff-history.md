@@ -482,6 +482,18 @@ Add a finished session's notes at the top of "Sessions".
     (l) A leading `if (k == 0) {..; return} if (k == 1) {..; return}` chain
     lays the blocks out in source order; the same thing as `else if` or
     `switch` moves them (00743e24, 007c718c, 4 lines left each).
+    (m) *Which arm of a guard comes first in the source decides what is
+    hoisted.* `if (s->k) { A; return 4; } B; return 5;` and `if (!s->k) { B;
+    return 5; } A; return 4;` have the same branches, but the scheduler
+    breaks ties by source position (00767774, 007280e0, 001ad490). `iv.py
+    MAXSCORE [ADDR...]` turns every guard round: 90 drafts closer in its
+    first run, several from .25 to under .02.
+    (n) *A u64 temporary for an argument.* `u64 k = g_table.d; s->f |= 2;
+    f(m, k);` loads the text id before the flag store without a `clrldi`
+    (007bc0b4); `ku.py` tries it for every simple argument.
+    (o) `u32 v = n + 116; if ((u16)v < 422) v = 422;` with an `int` helper
+    result closed 006c983c; two pointers from one call (base for the virtual
+    calls, derived for the fields) closed 008fc628.
     `hc.py ADDR START END ROUNDS` climbs over statement orders between two
     markers, `xs.py` ranks variants by differing lines (finer than the score).
   - Menu-screen functions of 1-3 KB (28 Dec, twelfth part, night): written

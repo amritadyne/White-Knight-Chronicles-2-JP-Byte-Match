@@ -1,0 +1,9 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; }; struct D1 : D { }; struct M { char p[15180]; s16 h0, h2; }; struct N4 { char p[264868]; bool b; }; struct X { u32 z; void* v; }; struct FT { char p[12]; float f; }; struct G { char p[128]; void* w128; };
+struct S { char p[36]; M* m; N4* n; char q[84]; u32 id; char q1[16]; s16 h148, h150; bool b152; char q2[11]; u32 f; char q3[140]; int st; };
+extern "C" { extern FT g_0150ad78; extern G* g_014a54b8; void fn_0004fbe4(D*, u32, u32, float, float, int); void fn_000f98c4(void*); void fn_0004dfc8(D*, u32, u32, int, int); void fn_0004fe94(D*, u32, u32, float); void fn_006bdb10(M*, int, void*); void fn_006b1018(M*, int, void*, int); void fn_006bc26c(M*); void fn_006b0ec8(M*, int, void*, int); u8 fn_0004ff0c(D*, u32, int); }
+struct PR { s16 a, b; }; static inline void sb(M* m, void* v, u8* b) { *b = 1; fn_006bdb10(m, 48, v); } static inline void st(M* m, s16 a, s16 b) { m->h0 = a; m->h2 = b; } static inline void st2(M* m, s16 a, s16 b) { m->h2 = b; m->h0 = a; } static inline void st3(M* m, s16 b, s16 a) { m->h0 = a; m->h2 = b; } static inline void sn(N4* n) { n->b = 1; } static inline void cl(u32* p, u32 b) { *p &= ~b; }
+extern "C" int fn_007c1188(S* s, void*, D1* d, X* y) { u32 w = d->w; if (s->f & 8) { fn_0004dfc8(d, w, s->id, 1, 0); fn_006b1018(s->m, 48, y->v, 0); fn_006bc26c(s->m); return 1; }
+if (s->f & 2) { cl(&s->f, 2); fn_0004dfc8(d, w, s->id, 1, 0); fn_0004fe94(d, w, s->id, 0.0f); s->b152 = 1; fn_006bdb10(s->m, 48, y->v); return 1; }
+if (s->f & 1) { cl(&s->f, 1); fn_006b0ec8(s->m, 45, y->v, 3); { s16 z = s->h150; s16 x = s->h148; s->n->b = 1; M* m = s->m; m->h0 = x; m->h2 = z; } return 1; }
+if (s->st == 1) { fn_0004fbe4(d, w, 238, 0.0f, g_0150ad78.f, 4); s->st = 2; fn_000f98c4(g_014a54b8->w128); return 4; } if (s->st == 2) { if (!fn_0004ff0c(d, w, 238)) s->st = 3; return 4; } if (s->st == 3) { s->st = 1; return 5; } return 4; }

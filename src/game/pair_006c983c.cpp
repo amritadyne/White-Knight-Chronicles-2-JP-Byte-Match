@@ -1,0 +1,7 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; }; struct D1 : D { };  struct M { char p[1000]; D1 d; }; extern "C" static int __attribute__((noinline)) stub_006ae770(M* p0, const char* p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
+extern "C" static void __attribute__((noinline)) stub_006aeff4(M* p0, D* p1, u16 p2, u16 p3, s16* p4, s16* p5) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); }
+
+extern "C" { void fn_0004dfc8(D*, u32, u32, int, int); int fn_0004ee0c(D*, u32, u32, int, const char*, u32); void fn_0004dc64(D*, u32, u32, int, u16); int fn_0004dccc(D*, u32, u32, int); void fn_0004e4d4(D*, u32, u32, s16, s16); int fn_00048fe4(D*, int, u16, u16); void fn_0004e784(D*, u32, u32, s16); void fn_0004e2b8(D*, u32, u32, int); }
+static inline u16 mx(u16 a, u16 b) { return a > b ? a : b; } static inline u16 mx2(u16 a, u16 b) { return a <= b - 1 ? b : a; }
+extern "C" void fn_006c983c(M* m, const char* t) { D1* d = &m->d; u32 w = d->w; fn_0004dfc8(d, w, 1611, 1, 1); int n = stub_006ae770(m, t, 0); fn_0004ee0c(d, w, 1618, 0, t, 0x10000200); u16 h = n + 32; u16 v = h + 84; if ((u16)v <= 421) v = 422; fn_0004dc64(d, w, 1612, 1, v); s16 x, y; stub_006aeff4(m, d, v, fn_0004dccc(d, w, 1612, 1), &x, &y); fn_0004e4d4(d, w, 1611, x, y); fn_0004e784(d, w, 1616, fn_00048fe4(d, 0, v, h)); fn_0004dfc8(d, w, 1612, 2, 1); fn_0004e2b8(d, w, 1612, 1); }

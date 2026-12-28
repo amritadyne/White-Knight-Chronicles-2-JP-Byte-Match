@@ -1,0 +1,10 @@
+#include "wkc2.h"
+struct FH { char p[24]; int k; }; struct C3 { union { int a; char a_[4]; }; union { int b; char b_[4]; }; union { int c; char c_[4]; }; void clr() { a = 0; b = 0; c = 0; }  }; struct W; struct P108 { char p[8]; void* p8; }; struct G { char p[108]; P108* p108; }; struct ST { char p[28]; void* p28; }; struct GF { ST* p; };
+struct O { char p0[344]; char n344[4008]; char n4352[4008]; int k8360; char h8364[40]; FH fh[5]; char p2[1744]; u8 b10288; char p3[7]; int k10296; char p4[512]; u8 b10812, b10813; float k10816; char p5[4]; C3 c; u16 h10836; u8 b10838; };
+extern "C" static void __attribute__((noinline)) stub_008f6a4c(O* p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" static void __attribute__((noinline)) stub_008f6828(O* p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" static u8 __attribute__((noinline)) stub_008f6d74(O* p0) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" static void __attribute__((noinline)) stub_008f7294(O* p0) { __asm__ volatile ("" : : "r"(p0)); }
+
+extern "C" { extern ST* g_014fae3c; extern G* g_014a54b8; extern float g_011af92c; void fn_00bc90f0(char*); void fn_00bc90e0(FH*, int); void fn_00bc8b20(char*); int fn_00bc8ac0(u32); int fn_00bc8ea0(const char*, FH*); void fn_00bc9e30(void*, float, float, int); W* fn_00bc8400(void*); void fn_00bc9480(W*, int); void fn_00bcb9d0(W*); void fn_00bcba40(W*); void fn_00bcb9e0(W*); u8 fn_00bcba50(W*); }
+extern "C" void fn_00900fec(O* o) { o->k8360 = 2; fn_00bc90f0(o->h8364); for (int i = 0; i < 5; i++) fn_00bc90e0(&o->fh[i], 0); fn_00bc8b20(o->n344); fn_00bc8b20(o->n4352); FH* h = &o->fh[0]; if (!(h->k != -1 && fn_00bc8ac0(h->k)) || h->k == -1) h->k = fn_00bc8ea0("data/menu/pack/diorama_07_<LG>.hpk", h); void* x = g_014fae3c->p28; if (x) fn_00bc9e30(x, 0.0f, g_011af92c, 2); stub_008f6a4c(o); stub_008f6828(o); o->b10288 = 0; o->k10296 = stub_008f6d74(o) ? 33 : 0; o->b10812 = 0; o->b10813 = 0; o->k10816 = 0; o->c.clr(); o->h10836 = 0; W* w = fn_00bc8400(g_014a54b8->p108->p8); fn_00bc9480(w, 1); fn_00bcb9d0(w); fn_00bcba40(w); fn_00bcb9e0(w); stub_008f7294(o); o->b10838 = 1; if (fn_00bcba50(w)) o->b10838 = 0; }

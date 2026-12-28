@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct M; struct S { char p[36960]; M* m; }; struct TT { u32 a, b, c, d, e, f; }; extern "C" { extern TT g_01509ca4; u8 fn_006bc7a0(M*); int fn_006ac268(M*); void fn_006bc2d0(M*, u32);
+void fn_0072023c(S* s) { if (fn_006bc7a0(s->m)) { if (fn_006ac268(s->m) == 22) fn_006bc2d0(s->m, g_01509ca4.a); else if (fn_006ac268(s->m) == 23) fn_006bc2d0(s->m, g_01509ca4.b); else fn_006bc2d0(s->m, g_01509ca4.c); } else { if (fn_006ac268(s->m) == 22) fn_006bc2d0(s->m, g_01509ca4.d); else if (fn_006ac268(s->m) == 23) fn_006bc2d0(s->m, g_01509ca4.e); else fn_006bc2d0(s->m, g_01509ca4.f); } } }
