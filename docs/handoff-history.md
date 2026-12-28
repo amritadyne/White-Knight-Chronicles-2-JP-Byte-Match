@@ -16,6 +16,53 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, Havok functions looked up by their strings in fnv_decomp (2026-12-28, 22:00 landing)**
+  - **Solved** (Havok flags, `src/game/hk3_ADDR.cpp`; 00c82158 is `o3_`, -O3 animation library; 56 functions in two hours, 28 an hour, 600 to 1,300 bytes most of them):
+    00c82158 00c9aa48 00c9af34 00cd9d38 00d14ad0 00d1d3cc 00d81338 00d816d0 00d8e6d0 00db3b00 00db3fe0 00db44d8 00db6a70 00db7928
+    00db7de8 00db8178 00db84e0 00db8860 00db8bb8 00db8f60 00dbabbc 00dbb1fc 00dbb6d0 00dbb990 00dbf2b8 00dbf88c 00dbfb04 00dc0120
+    00dc0764 00dc0a88 00dc5248 00dc7028 00dc7510 00dc79d8 00dd14a4 00de82d4 00de858c 00de88c8 00dffdb8 00e00180 00e07e50 00e08168
+    00e0a8f8 00e0acc0 00e36c38 00e520d8 00e7a508 00e7a718 00e7a900 00e8a728 00ee0750 00f785e0 00f9cf58 00fcca58 00fdde6c 00fdfc90
+  - **Unfinished drafts in the ranges now reserved for outside contributors** (sound library, graphics engine, malloc): on the branch
+    `claude/gallant-ramanujan-mn3yum`, `docs/research/fern_wip/` and `docs/research/fern_wip/havok/best/`, named by address (`ls | grep 00a4a29c`).
+  - **What paid**: `fnvs.py` (branch, `docs/research/fern_wip/havok/`) lists, for every open Havok function, the strings it loads and the function
+    of the public repository momusdigital/fnv_decomp that uses the same ones (timer names, assert texts, class names); `ref.py NAME` prints it. The
+    source there is for another compiler and version, so only structure and order carry over; written again in the `so.py` style and
+    credited in each file. One core often serves four agents (get closest points, penetrations, cast, and the flipped forms).
+  - Error text written into a raw buffer (00c9af34): `char wm[32]` with the writer placement-new'd in it. `if (!f())` instead of `f() == 0` drops the
+    branch hint (00e520d8). Two pointers to one array: `SB& a = b; a.cl()` (00cd9d38).
+  - `const T& jr` as the parameter and `Jo* const j = (Jo*)&jr` gives one `mr` and a late `clrldi` (00e36c38). Array built through a pointer to raw storage:
+    `u32 nb[3]; Ay& n = *mka(nb)` (00e36c38). A body's sweep as a sub-struct `const Sq& n = o.s` (00dd14a4).
+  - Memory check of the watch dog as a member function, critical sections as static functions without arguments (00e0a8f8 00e0acc0).
+  - A virtual call on a member object is devirtualised; go through a getter returning the base pointer (00f266fc, open).
+  - lvewx + vspltw of one stack word = GCC's own expansion of a vector literal with four equal variable floats: (V4){x, x, x, x} (temp slot highest). Not vec_lde.
+  - pointer IV kept as old/next pair ('mr p,next' at the latch): write p = &base[i + 1] in the for increment, p itself being the used pointer (00c82158 9 -> 0). A type test inside a loop as switch(k){case 2:} lays the body inline with bne. Local buffer from thread memory: 00fcca58 has LocalBuffer + setSize shapes (0/0 at first run).
+  - so.py ignores the nop after bl: a call without nop to a far address = callee emitted in the same file (linkonce member of another module's template); define a noinline stub_ADDR there (00c82158 = animation library at 00b6xxxx, -O3).
+  - -O3 (strict aliasing) keeps two block-local structs of different types in separate stack slots; the same type shares one (00c82158: one sample struct with void* members for vector and float tracks).
+  - only an alignment nop left (-O3): put (address mod 16)/4 nops minus the stubs' words before (00c82158).
+  - vector fill loops that reload the value from the stack each time: vec_ld(0,(const V4*)src) inside the loop (00e364e0; 8/12 left, scheduling only).
+  - hkString::memCpy4 inlined with a constant count = loop *(d++)=*(s++), completely unrolled: each destination word gets its own address register, the last two share one (00ee0750). fnv_decomp usually has the function under its Havok class name: grep a string or member first.
+  - 00e364e0 parked at 8/12: argument types of the call do not change the clrldi order (s17.py 1).
+  - 00d95ec0 parked 14/28 (tail schedule of the triangle constructor; radius as const float&, HD: k reassigned after pt(k)).
+  - fnvs.py (new): lists for each open function the strings it loads and the fnv_decomp function using the same strings (fnvs.txt, 116 with a counterpart). 00d1d3cc (computeMemberSize) 0/0 at the first run, 00ee0750 (addToiEvent), 00e7a718 00e7a508 00e7a900 (agent machine statistics) within half an hour.
+  - loop entry pointer declared OUTSIDE the for, its end computed from a const copy `e2 = e` (00e7a718 1/17 -> 0; `add r31,r31,r0` operand order too).
+  - infinite outer loop with the refill block reached by goto (`goto re; pr: do {..} while; i++; re: {..} goto pr;`) gives the hoisted constants in source order (00e7a508).
+  - switched value through an enum/u32 getter: no extsb before the bit-test shift (00e7a900).
+  - transform rows read through `const V4* z = (const V4*)&t; a = z[0]..z[3]` (all four, then stored) give base registers r9/r11 for the 16/32/48 offsets; through a struct member they use r0 (sphere-triangle agents 00dbabbc 00dbb6d0 00dbb1fc 00dbb990).
+  - castRay output of the AABB phantom: `const Ay& o = ov; d* const p0 = o.d; const int n = o.n; p = p0` + rows r2 before r1 (00dffdb8 00e00180).
+  - shape-collection static agents (00db3b00 00db44d8 00db3fe0): `for (k = first; k != -1; k = next)`, agent table lookup inline.
+  - open: 00dbae60 0/8 (a/b swapped r12/r20), 00d86af8 12/28 (loop bound load scheduled before the zero-trip test).
+  - so.py bug: parallel runs of one address with the same SEED shared temp files (fixed: pid in the name); earlier conclusions from such runs are unreliable.
+  - capsule-triangle agents (all eight 00db6a70 00db7928 00db7de8 00db8178 00db84e0 00db8860 00db8bb8 00db8f60): both vertex sets through one inline `tpc(out, tf, v, n)`; two exits that both end in the same virtual call: write `if (..) return;` in each branch and one call after the join (a call per branch is hoisted by the scheduler first and does not merge the same way).
+  - convex-list getClosestPoints 00dc0764 00dc0120 (matched), 00dbef98 00dc0448 (0/10: base vtable and &x swap r16/r17). `w` of a vector that is stored as `12(rN)`: `((Fw&)v).w` with struct Fw {float a,b,c,w;}, not `((float*)&v)[3]`.
+  - linear-cast input (172 bytes, copied with memcpy(…,172)): `struct In {…} __attribute__((packed, aligned(4)))` with `In t __attribute__((aligned(16))) = i;` when the copy is nested (00dbfb04 00dc0a88); a derived `struct Ti : In { Ti(const In& i) : In(i) {} }` works for a single copy (00dbf2b8 00dbf88c) but copies twice when nested. `const Wn& p0 = i.pt; const V4& p = p0.q;` for the path.
+  - stored vector w read with a register-held address (`lfs f0,12(r31)` with r31 = &o): `*(float*)((u32)&o + 12)` instead of a struct cast (00de82d4). GSK solver object: Gk{da,db,mb,ma,c,d as 16-byte ints; W va[12], vb[11]}.
+  - 0 wrong / registers only can hide a wrong base pointer (a.m instead of b.m, 00de88c8): the instrumented solver naming two swapped parameters is the hint. Two float splats: slot order = declaration order, so a local `UF um;` declared before the inline splat takes the higher slot.
+  - two timer commands in a row (`tl(..); tm(..);`, first `ble` jumps over both, second has `ble-`): the space check is an inline function returning hkBool (`static inline hkBool ah(MSt* s) { return s->m_48 > s->m_16; }`); as a plain comparison the TLS pointer is shared and gets a `clrldi` (00de858c).
+  - two registers for one pointer parameter (`mr r22,r31` next to `mr r27,r4`): a `const Base& ca = *A;` local passed to one callee while the comparison uses the pointer A (00e07e50 00e08168, `getClosestPoints`/`getPenetrations` over the broad phase). In-place array: base class with ctor `(st, 0, N | 0x80000000)` and the dtor in the base gives the `8(r18)` reads.
+  - a loop entered by a jump to its test with the invariants ahead of the first test: `K: if (i < n) { …; i++; goto K; }` (00d86fa8 list-shape ray cast, 2/4 left: order of the bottom compare). Out-of-line `Et` timers at the end: `if (lo < 0) { tm; return false; } …; tm; return true;` (00d8e6d0 convex-vertices ray cast).
+  - height-field agents (00dc5248 00dc7510 00dc79d8 00dc7028, one core, fnv_decomp hkpHeightFieldAgent): stack allocator inline `as(n)`/`ds(p)` on the thread memory (16 cur, 24 base, 28 end; virtual slots 6/7 for overflow); transform rows copied with `tin.c0.q, tin.col(1).q, …`; the sign loop needs `((const float*)h)[3] < 0` with `h++` last in the body.
+  - shape collection ray casts (00d816d0 00d81338): `this` is Shape plus container base at +16; the container calls go through a pointer of the derived type (`const Sl* const C = this`), so the vtable is read through the object while the argument is the adjusted pointer.
+  - pair jobs (00fdfc90 fnv_decomp hkCpuPairGetClosestPointsJob): the implementation takes only the job pointer and reads its fields first (`cm`, `n`) before the locals are built: that decides whether the base vtable load comes before or after them. Loop over `char* cu = (char*)cb; … cu += sizeof(Cm)` gives `lwz r0; mr r29,r0` + separate `addi r30,r29,20`. 16-byte padded pointer as `union { T* p; u64 a; }; u64 b;` copies with two `ld`. Atomic add: `int r, t; do { r = (int)__lwarx(p); t = r + v; } while (!__stwcx(p, t));` gives `add new,v,old`.
 - **Fern, Havok with lists of alternatives, and wrong constants corrected (2026-12-28, 20:00 landing): 41,764 -> 41,820**
   - **Solved** (Havok flags, `src/game/hk3_ADDR.cpp`, 56 functions, 360 bytes each on average, in about two and a quarter hours, 24 an hour):
     00c89dd8 00d2faa4 00d73708 00d73fd8 00d89748 00d8b0b4 00d928d8 00d93110 00d961e8 00d9fa50 00da1274 00da143c 00dfd564 00e55770
