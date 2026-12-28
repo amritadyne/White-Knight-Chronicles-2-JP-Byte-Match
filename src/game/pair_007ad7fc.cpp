@@ -1,0 +1,2 @@
+#include "wkc2.h"
+struct E { s16 h0, h2; char p[52]; s16 a, b, c, d; char q[8]; bool on; char r[3]; }; extern "C" void fn_00046278(E*); struct T5 { s16 a[5]; }; extern "C" const T5 g_011b80b8; struct S { char p[44]; E e[7]; }; extern "C" void fn_007ad7fc(S* s) { E* e = s->e; for (int i = 0; i < 7; i++, e++) { fn_00046278(e); e->on = 0; if (i <= 4) { e->a = 2; e->c = 2; T5 t = g_011b80b8; e->b = t.a[i]; e->d = t.a[i]; } else if (i == 5) { e->a = 6; e->b = 4; e->c = 6; e->d = 4; } } }

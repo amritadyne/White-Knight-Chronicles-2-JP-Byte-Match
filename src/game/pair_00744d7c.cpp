@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; }; struct D1 : D { }; struct X { u32 z; void* v; }; extern "C" { void fn_0004e14c(D*, u32, u32, int, s16*, s16*); void fn_0004e4d4(D*, u32, u32, s16, s16); void fn_000506a0(D*, u32, u32, s16, s16, float, int); } enum EN { E0,E1,E2,E3 }; struct S { char p[432]; u32 id; char q[3414]; s16 x, y; };
+extern "C" void fn_00744d7c(S* s, D1* d, u8 i, int m) { u32 w = d->w; fn_0004e14c(d, w, i == 0 ? 917 : i == 1 ? 1736 : i == 2 ? 918 : 898, 0, &s->x, &s->y); s->x -= 40; s->y -= 40; if (m == 0) fn_0004e4d4(d, w, s->id, s->x, s->y); else fn_000506a0(d, w, s->id, s->x, s->y, 0.15f, 8); }

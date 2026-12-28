@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct E { s16 h0, h2; char p[52]; u16 m[4]; char q[12]; }; struct S { char p[52]; u8 n0; char q0[13943]; u8 n1; char q1[46425]; u8 n4; char q2[14889]; E e[6]; char q3[10892]; u8 n2; char q4[50015]; u8 n3; char q5[50015]; u8 n5; };
+extern "C" void fn_006d5198(S* s) { E* e = s->e; for (int i = 0; i < 6; i++, e++) { if (i == 0) { e->m[1] = (s->n0 > 5 ? 6 : s->n0); e->m[3] = s->n0; } else if (i == 1) { e->m[1] = (s->n1 > 5 ? 6 : s->n1); e->m[3] = s->n1; } else if (i == 4) { e->m[1] = (s->n4 > 5 ? 6 : s->n4); e->m[3] = s->n4; } else if (i == 2) { e->m[1] = (s->n2 > 5 ? 6 : s->n2); e->m[3] = s->n2; } else if (i == 3) { e->m[1] = (s->n3 > 5 ? 6 : s->n3); e->m[3] = s->n3; } else if (i == 5) { e->m[1] = (s->n5 > 5 ? 6 : s->n5); e->m[3] = s->n5; } } }

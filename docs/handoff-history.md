@@ -16,6 +16,19 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, menu functions by hand, sixth part (2026-12-28, evening): 42,009 -> 42,052 on the branch**
+  - **Fields of a pair of points are arrays.** Loops over the 76-byte list items (`fn_00046278` initialises one) stayed at 60-80 % with four
+    `s16` fields at 56/58/60/62 in every loop form, and are exact with `u16 m[4]`: GCC then walks two extra pointers (+58, +62). Solved 006edeac 0074c2ec 007816a0
+    007203a8 006e0658 0073f660 007c2944 0070cf20 0076afdc 00805974 006d5198 006ea834. Try it whenever the target keeps a second pointer into the same item.
+  - `v > 11 ? 12 : v` with an `s16` value and a `u16` target is not folded to a minimum: the target has `li 12; cmpwi 11; ble` (006ea834). With equal types it is `cmpwi 12`.
+  - Copying the dialog pointer into its base type (`D* e = d;`) gives the second register copy (00781d44, 007a22e0).
+  - A bit-field flag read through an inline getter (`bool f() const { return b55; }`) gives `rldicl 63; cmpwi` (00929670, 00928418).
+  - `bool` last parameter of `fn_0004dfc8`: `rldicl r7,r7,33,63` for `i == j` (006e0e30). File handles take `u32`, with `idle()`/`done()`/`close()` inline (006cf084, 006d05dc).
+  - Two adjacent message buffers: `a.ms(); b.ms(); a.st(); b.st();` (006ee2c4, 00795294). A heap tag passed by value with an inline constructor (0073264c). A table filled by eight calls
+    is an aggregate initialiser (00903a2c).
+  - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
+    00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
+
 - **Fern, Havok with lists of alternatives, and wrong constants corrected (2026-12-28, 20:00 landing): 41,764 -> 41,820**
   - **Solved** (Havok flags, `src/game/hk3_ADDR.cpp`, 56 functions, 360 bytes each on average, in about two and a quarter hours, 24 an hour):
     00c89dd8 00d2faa4 00d73708 00d73fd8 00d89748 00d8b0b4 00d928d8 00d93110 00d961e8 00d9fa50 00da1274 00da143c 00dfd564 00e55770

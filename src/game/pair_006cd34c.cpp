@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; }; struct D1 : D { }; struct M { char p[1000]; D1 d; char q[3612]; char a[128]; char b[64]; }; extern "C" static void __attribute__((noinline)) stub_006cd214(M* p0, char* p1, u32 p2, u32 p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
+extern "C" static bool __attribute__((noinline)) stub_006ad830(M* p0) { bool r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" { int fn_0004ee0c(D*, u32, u32, int, char*, u32); void fn_0004cf10(D*, u32, u32, int, int); int fn_0004ec5c(D*, u32, u32, int, u32, int); void fn_0004dfc8(D*, u32, u32, int, int); void fn_00bc2f30(void*, int, u32); void fn_00bc31f0(char*, const char*); }
+extern "C" void fn_006cd34c(M* m, u32 a, u32 b, const char* c) { D1* d = &m->d; u32 w = d->w; stub_006cd214(m, m->a, a, b); fn_00bc2f30(m->b, 0, 64); fn_00bc31f0(m->b, c); if (stub_006ad830(m)) { fn_0004ee0c(d, w, 182, 0, m->b, 0); fn_0004cf10(d, w, 181, 1, 1); } else { fn_0004ee0c(d, w, 182, 0, m->a, 0); fn_0004cf10(d, w, 181, 0, 1); } fn_0004ec5c(d, w, 182, 0, 0x18000200, 1); fn_0004dfc8(d, w, 181, 1, 1); fn_0004dfc8(d, w, 182, 1, 1); }

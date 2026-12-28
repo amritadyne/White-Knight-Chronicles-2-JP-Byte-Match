@@ -1,0 +1,6 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; }; struct D1 : D { }; struct T8 { char p[260]; void* p260; void* p264; char q[4]; void* p272; char q1[12]; void* p288; }; struct P1 { char p[8]; T8* p8; }; struct G { char p[72]; void* p72; void* p76; char q[28]; P1* p108; void* p112; }; extern "C" extern G* g_014a54b8; struct U { u64 z0 : 37; bool b26 : 1; u64 z1 : 26; }; struct S { char p[4316]; int k4316; char q[16]; u32 k4336; char r[1020]; U u; }; struct GF { char p[120]; void* p120; }; extern "C" { extern GF* g_014fae3c; bool fn_00927c5c(void*); u32 fn_00bca320(void*, int); int fn_00bca330(void*, u32, int); void fn_00bc93f0(void*, int, int); void fn_00bc9400(void*, int, u32, int, int); }
+extern "C" static bool __attribute__((noinline)) stub_0092bf48(S* p0) { bool r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" static u32 __attribute__((noinline)) stub_0092c18c(S* p0) { u32 r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+
+extern "C" void fn_0092cb3c(S* s) { bool r = fn_00927c5c(g_014fae3c->p120); s->u.b26 = 0; if (r) return; void* p = g_014a54b8->p76; u32 n = fn_00bca320(p, 1); if ((stub_0092bf48(s) && s->k4336 <= 1 && fn_00bca330(p, n, 1) == 512) || fn_00bca330(p, n, 1) == 1024) { s->u.b26 = 1; s->k4316 = fn_00bca330(p, n, 1); } if (!s->u.b26) { fn_00bc93f0(p, 6, 1); fn_00bc9400(p, 6, stub_0092c18c(s), 1, 1); } }
