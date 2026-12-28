@@ -16,6 +16,44 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, Havok classes that come in two copies (2026-12-28, 16:00 landing): since 41,509**
+  - **What**: functions over 300 bytes that exist twice with the same instructions (C1/C2 constructors, D1/D2 destructors, activate/deactivate
+    callbacks). Written from the listing on one preamble, then coordinate descent over its slots. Solved: 00e53208 00c86b80 00f57a50 00db4e78
+    00dda438 00f9a088 00d82aa8 00e04148 00e6bb40 00fc85f0 00d74f50 00d87da8 00d8ff90 00fb5628 00fb5a50 00d191a0 00d19640 00d1c8f0 00d11bc0
+    00cc5700 00ced9a8 00cedb60 00c95134 00fc66b0 00de0408 00f38c28 00f39048 00f39468 00f77318 00e394b0 00e39910 00efabf0 00f39968 00e030f8 00e61cb4 00e61da4 00f6c15c 00d11310 00f47328 00df32f0 00c8a40c 00eef7f4 and their twins.
+    About 8 matches an hour, 700 bytes each (FIOS: about 12 an hour, 150 bytes each).
+  - **Label shift** (`lcp.py`, in the branch's `docs/research/fern_wip/havok/`): GCC's PRE hashes the names of string labels (`.LC<n>`), and with
+    them the order of hoisted TOC constants, their registers and spill slots. A placeholder function `stub_lcp_...` with k string constants in
+    front shifts the numbers. When only such slots are left, scan k = 0-60: 00d191a0 (1), 00d19640 (31), 00d1c8f0 (15).
+  - **`const&` on the parameter of an inline helper** swaps the operands of an `add` (`crf.py` tries every one): 00d11bc0 00d191a0 00cc5700.
+  - **Reading a member through another struct type** (`((const Sx*)this)->m_40`) keeps `r3` and the order of loads (`vwt.py`): 00ced9a8 00c95134
+    00fc66b0.
+  - **Array members of one class have different element types** (`clt.py` gives single members their own copy of the class): GCC keys memory
+    expressions by the field's declaration, so two `hkArray<int>` members and an `hkArray<int>` beside an `hkArray<char>` schedule and allocate
+    differently. Constructors 00e030f8 (12 to 0), 00e61cb4 (79 to 0), 00f47328 (26 to 12).
+  - **Statement order in constructors by hill climbing** (`oclimb.py`, `oca.py`: moves, swaps, blocks of statements): 00f47328 (12 to 0 in 40 s).
+  - **`this` passed as its base class** (`p->init((Base*)this)`; `pct.py` tries pointer casts on every argument): 00e61da4 (14 to 0).
+  - **A byte zero that does not share the word zero's register** (`li r0,0` beside a live zero) means a 16-bit zero was stored before it, even one the
+    compiler removes later: 00f6c15c.
+  - **A store written twice**: the last statement of a constructor is scheduled early; when the original does not do that, a duplicate store that GCC
+    removes after register allocation follows it (00df32f0: hkpEntity's constructor; fnv_decomp's member names helped to read it).
+  - **Matrix columns are named members** (`hkV a, b, c;` reached through `(&a)[i]`), not an array: 00c8a40c (46 to 0). `arn.py` tries it on every
+    array member.
+  - **An uninitialized register as an argument** is an empty struct passed by value (00d11310, hash operations of a map).
+  - **hkArray's reserve helper as a free function** `rsf(void*, int, int)` instead of a member: one zero-extended address serves both calls
+    (00d74f50 00f77318). The member form gives two.
+  - **A member in its own base class level**: `struct S0 : RO { u32 m_8; }; struct Sh : S0 { int m_c; }` moves the constructor's stores
+    (00de0408 00d8ff90 00cc5700).
+  - **One declaration per thread-local variable**: two declarations with different types load its address twice (00f38c28).
+  - **Recursive destructor inlined once** (00f38c28): GCC inlines `delete child` one level when the body is within its size limits. Dead constant
+    branches in the size-to-row helper give the size. The second copy calls the first without a `nop`: a local placeholder `stub_00f38c28`.
+  - **`dst->begin()` written out each time** instead of a variable: GCC makes the copy itself, after the other loop variables (00e7ca30).
+  - `getSize()` in the shift loop of `removeAtAndCopy` turns the first compare round (00e394b0); handles as temporaries give the original stack
+    order (00d191a0); a float member set to `0.0f` uses its own zero register.
+  - **Open**: 00e7ca30/00e7cf50 (10, r8/r10 in the second pool get), 00d1c410 (8, two spill slots), 00dc2200/00dc25ac (8, r16/r17), 00d15d30 (6),
+    00fd5730 (4), 00cdb170/00cf2600 (registers), 00fc5e80/00fc6298 (block order of the fill in `setSize(n, v)`, one loop counter),
+    00df1bf0/00df2058, 00e5c8e4/00e5ca98. Best sources in `docs/research/fern_wip/havok/best/`.
+  - **Parked**: collate do_transform 0104ebb4/0102f4b8 (1,900 more forms and a random sweep: no change), 01023548 (94).
 - **Fern, the C++ library's money facets (2026-12-28, 14:00 landing): since 41,271**
   - **Solved** (`-O2`, `include/wkc2_xstring.h` with `XS_INS`, `XS_MY2 2`): `_Getmfld` 01051358 (10,752 bytes) 01034b60, `_Putmfld` 0104f854
     01037b64, `_Fput` 01040308, `_Getffld` 01043160 0103933c, 01048660. 0.35 % of the code.
