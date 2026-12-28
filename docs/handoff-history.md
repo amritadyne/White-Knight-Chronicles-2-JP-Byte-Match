@@ -111,7 +111,17 @@ Add a finished session's notes at the top of "Sessions".
     - `clrldi r0,r0,63; xori` is `!e->f` with `bool f:1` (007bf418); `clrldi` before a call is a `u32` or pointer parameter of the
       callee, `extsw` an `int` one (008348d0, 00811cec, 009106e4 with `-fno-tree-dce`);
     - `std` of zero before member stores: a local struct zero-initialised with `= {}` (00144738);
-    - `cmpdi r4,0` on a pointer: the parameter is a `long`, cast inside (000faf54);
+    - `cmpdi r4,0` on a pointer: a plain pointer parameter that is only dereferenced (000faf54, 005273b0, 009887c4); on an integer, `u64`/`s64`
+      (`long` gives `cmpwi`);
+    - a counter loop whose two ends test 16: `s64 i = 0; do { p = f(h, (u32)i++); if (p) n += g(h, p) != 0; } while (i != 16);` (0056f848);
+    - `add r9,idx,base` instead of `base,idx`: the parameter is the struct that holds the array (`s->e[i]`), not an element pointer (00594208);
+    - a local struct built by its constructor's init list fixes the order of the loads (00564c08); the word that holds the lookup's
+      result may be the handle itself: `P n; n.h = f(..); if (n.h) g(&n, p); else p->h = n.h;` (0059f788, .05);
+    - one early `return f(s);` per test keeps a tail call per test (0007e764, 0007e6c4, 00030418);
+    - `if (q->f) q->n++; q->f = 0;` duplicates nothing when written so; `li r3,1` early is the final `return 1` (00491b50);
+    - `u16` arithmetic written as two statements (`v -= m; r->b = v;`) loses the second `extsh` (0072c04c);
+    - zeroing a timer block (`u16 a,b,c` twice, two words, `u8` 14, `u8` 1, `u16`): an inline `clear()` that sets `c, a, b`
+      with `-fno-strict-aliasing` (001bfad4, 0031c3c0, .03; also 00513bd8, 00227c48, 003edf28).
     - an init list called through a table: `while ((f = *g) != 0) { g++; f(); }` (00010538); a nested ternary clamp (009617e8);
     - `for (;;) { p = f(h, i); i++; if (!p) { if (i == 16) break; continue; } ..; if (i == 16) break; }` when both ends test (0056fc44);
     - the two ends of an `if` in the other order, or one shared epilogue where the original has two: a value tested against 0 is

@@ -14,4 +14,4 @@ def T(a,head,fn,flags=('-O2',)):
             h,f=x.split('\n\x02'); O.append(('%s#%d'%(fl[4:],k),'// for: %s\n// flags: %s\n//BODY\n// game\n#include "wkc2.h"\n%s\nextern "C" {\n%s\n}\n'%(a,fl,h,f)))
     go(a,O[:int(os.environ.get('MX','400'))])
 import os
-A=('-O2','-O2 -fno-tree-dominator-opts','-O2 -fno-ivopts','-O2 -fno-tree-sink','-O2 -fno-strict-aliasing','-O2 -fno-tree-ter','-O2 -fno-tree-loop-optimize','-O2 -fno-loop-optimize','-O2 -fno-gcse')
+A=('-O2','-O2 -fno-tree-pre','-O2 -fno-reorder-blocks','-O2 -fno-tree-dominator-opts','-O2 -fno-ivopts','-O2 -fno-tree-sink','-O2 -fno-strict-aliasing','-O2 -fno-tree-ter','-O2 -fno-tree-loop-optimize','-O2 -fno-loop-optimize','-O2 -fno-gcse')
