@@ -1,3 +1,3 @@
-# dump.sh FILE OUTDIR [flags]: GCC's dumps of FILE
-D=$2; rm -rf $D; mkdir -p $D; R=/home/user/White-Knight-Chronicles-2-JP-Byte-Match; f=$(realpath $1); fl="$3"
-cd $D && $R/tools/ppu-gcc/bin/ppu-lv2-g++ ${fl:--O2} -I$R/include -S $f -o x.s -fdump-tree-all -da -fsched-verbose=4 2>err; ls | wc -l; head -3 err
+# dump.sh FILE NAME FLAGS: all tree dumps in $S/dmp/NAME.cpp.t*
+cp $1 $S/dmp/$2.cpp; cd $S/dmp; rm -f $2.cpp.t*; R=/home/user/White-Knight-Chronicles-2-JP-Byte-Match
+shift; n=$1; shift; $(ls $R/tools/ppu-gcc/bin/*g++ | head -1) -maltivec -mabi=altivec "$@" -I$R/include -S -fdump-tree-all $n.cpp -o $n.s 2>&1 | head -5
