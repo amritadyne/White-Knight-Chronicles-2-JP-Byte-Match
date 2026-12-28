@@ -7098,6 +7098,11 @@ Add a finished session's notes at the top of "Sessions".
   in a row whose `mr r4` and `lwz r3` were swapped). `tools/research/menu/vi.py OUTDIR LIST` tries it
   callee by callee (greedy) on a list of sources: 16 exact out of 7,700 hand and menu drafts in ten minutes, from
   scores up to .128, and 120 closer. `subs.py` tries the product of text substitutions on one source.
+  **Callees that only read memory, tried as `pure`**: `tools/research/menu/vk.py OUTDIR LIST` adds `__attribute__((pure))` or
+  `throw()` to one callee at a time, or declares memset/memcpy/strlen/strcmp/... as GCC's own builtin renamed with `__asm__`
+  (greedy, on hand and menu drafts). Eight exact in two minutes (003f0eb4 002342ac 000deec4 00218cbc 001ac0d8 00891380
+  008ae76c 00969010, from up to .285), 190 of the first 2,000 closer; two thirds of the gains are `pure`. Signs: a global or field read once and kept
+  in a register over a call, a load that stays after a call it could cross.
   A script command with optional arguments is nested (`if (n > 1) { ... if (n > 2) { ...`), and an inner call goes
   into a local first when the outer call's global address is loaded after it (00232ba8). Declare parameters as
   pointers, not u32, when the target holds one extended copy per argument (003b5758). A `struct H` passed by value twice: copy it field by field
