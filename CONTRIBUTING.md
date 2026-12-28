@@ -69,6 +69,11 @@ identical. Compiler quirks that cost the most time are in
 
 ## Working with an AI agent
 
+**Have it write functions by hand; don't leave the searches running.** The
+long permuter runs gain almost nothing now.
+[docs/help-wanted.md](docs/help-wanted.md#how-to-work-write-the-code-dont-leave-a-search-running)
+has the numbers and the method our own cloud agents use.
+
 AI coding agents are welcome. [AGENTS.md](AGENTS.md) tells an agent how to
 work here: the hard rules, the pattern-research loop (`tools/deltas.py`,
 `tools/lift_try.py`) and how to measure a change. Claude Code loads it
