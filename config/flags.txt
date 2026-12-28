@@ -4307,3 +4307,14 @@ src/game/pair_0083705c.cpp -O2 -fno-ivopts
 src/game/pair_008dc2ec.cpp -O2 -fno-if-conversion
 src/game/pair_00578bcc.cpp -O2 -fno-tree-dce
 src/game/pair_0093aa18.cpp -O2 -fno-strict-aliasing
+src/game/pair_001c500c.cpp -O2 -fno-sched-interblock
+src/game/pair_001c6394.cpp -O2 -fno-sched-interblock
+src/game/pair_0040ffe8.cpp -O2 -fno-tree-dce
+src/game/pair_0041007c.cpp -O2 -fno-tree-dce
+src/game/pair_00410110.cpp -O2 -fno-tree-dce
+src/game/pair_004101a4.cpp -O2 -fno-tree-dce
+src/game/pair_0051aa1c.cpp -O2 -fno-strict-aliasing
+src/game/pair_0051adb8.cpp -O2 -fno-strict-aliasing
+src/game/pair_0094fbb4.cpp -O2 -fno-strict-aliasing
+src/game/pair_009532fc.cpp -O2 -fno-strict-aliasing
+src/game/pair_0099185c.cpp -O2 -fno-loop-optimize

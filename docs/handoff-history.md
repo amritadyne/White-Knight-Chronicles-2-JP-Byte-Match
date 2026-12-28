@@ -178,6 +178,24 @@ Add a finished session's notes at the top of "Sessions".
     - `mr r29,r3; mr r31,r4` around a call with no argument set up = the callee takes no arguments (00996604);
     - a script value clamped to 0..60000: `cv(float f) { if (f > 600.0f) return 60000; if (f < 0.0f) return 0; return (u16)(f * 100.0f); }` (0042dd1c);
     - vectors taken apart with `stvewx`/`lfsx`: `vec_extract` from `wkc2_ppu.h` (00064188).
+  - **Real C++ constructors** (162 pairs of adjacent identical functions below 0xa1ff20 are the C1/C2 copies of a constructor or the D1/D2 copies of a destructor;
+    597 open functions stored a vtable). Write a real class and add `// as ._ZN<class>C1Ev ADDR` to the template (0009b1b8, 00727370, 0078de7c, 007196e8, 00745b64, 0051aa1c, 001c500c):
+    - the order of the member initialisers matters little, the statement order in the body matters: `tools/research/menu/cto.py OUT FILE` climbs over it (statements of every
+      constructor body, zeroed members as `u32`/`float`/`bool`/`u8`, base class split off);
+    - menus: `struct Cm { char n[31]; u8 z; Cm() {} virtual ~Cm() {} void nm(const char*) { strncpy(n, s, 32); z = 0; } }`; a zero byte stored from the register of `z` = that member is `bool`;
+    - second vtable at `first + K` = second base class with virtuals; K gives the number of virtual functions of the first (K = 32: six slots);
+    - pad with only `bl _Unwind_Resume` = a member or base with an empty **non-virtual** destructor; with a vtable store before it = base with an empty virtual destructor;
+    - external base or member constructors and destructors: `Bs() __asm__("fn_X"); ~Bs() __asm__("fn_Y");` on the class;
+    - several three-float members cleared with one `mr rN,r3; stfsu` each = members with a zeroing constructor; plain floats at the front are stored directly;
+    - block of `sth` 4, 0, 2 after words of the same object: `V3 { u16 x, y, z; V3() {} void s(int a, int b, int c) }`, called `b.s(0,0,0); a.s(0,0,0);` at the end of the
+      owner's constructor (`int` parameters make `sth` and `stw` share the zero register);
+    - reference-counted handles copied with `++p->n` on a `volatile int`: `-O2 -fno-sched-interblock` (001c500c, 001c6394).
+  - `if (x) n++` on a `u16`/`u8` counter gives `srawi; xor; subf; neg; rlwinm 1,31,31` (003fa330), `n += x != 0` on an int the combined form (009a5830).
+    An enum as return type gives `clrldi r3,r3,61`/`63` (00991cd0). A member array at an offset that isn't a multiple of 16 behind a nested struct gives
+    `addi r9,idx,K; extsw; add; stb N(r9)`. `V* p = &v; *p = vec_sld(*p, *p, 0)` with `-fno-tree-dce` keeps a vector parameter in memory (0040ffe8 and three more).
+  - Pool lists: `E* first() { if (h < 0 || !n) return 0; return &e[h]; }`, `E* nx(E* p) { if (p->nx < 0) return 0; return &e[p->nx]; }` and
+    `while (true) { if (!p) return i; ...; p = l->nx(p); }` (009b1a94, 005c52e0; about 30 more near misses between 0055e and 005c8).
+  - Store order and statement order: `tools/research/menu/sto.py` and `mov.py OUT FILE...` (hill climbs; pay on near misses below 0.15 whose difference is only order).
   - **Static initializers by hand** (0052fa4c, 002b7d50, 0082c69c, 0004675c, 000d2480; `tools/staticinit.py FILE` installs an exact one):
     the file's globals in source order; the constants' first use gives that order; a class with a virtual destructor, a holder
     `P { p; ~P() { if (p) { f(p); p = 0; } } }`, a colour class `C { u32 v; C(u32) }`. Open below 0xa1ff20: 00814af4 86%, 0081d714 97%, 003f2cec 63%,
