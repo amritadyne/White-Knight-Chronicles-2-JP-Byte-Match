@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct Nd { const char* n; char p[24]; }; struct L { u32 a; Nd* n; u32 b; }; struct S { char p[500]; L l[8]; }; struct K { const char* n; }; extern "C" { int fn_00bc2fc0(const char*, const char*) __attribute__((pure)); L* fn_0008ae24(S* s, K* const k) { if (k) { for (long i = 0; i != 8; i++) { L* l = &s->l[(u32)i]; Nd* n = l->n; if (n) { for (; n->n; n++) { if (fn_00bc2fc0(k->n, n->n) == 0) return l; } } } } return 0; } }

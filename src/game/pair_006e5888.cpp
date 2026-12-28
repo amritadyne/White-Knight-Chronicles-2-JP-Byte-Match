@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct S { char p[588]; void* m; }; extern "C" { u8 fn_006ada3c(void*); int fn_006e5888(S* s, u32 k) { if (fn_006ada3c(s->m)) { switch (k) { case 2: return 2; case 3: return 3; case 5: case 43: return 5; case 1: case 19: return 1; case 4: return 4; case 6: return 6; default: return 0; } } else { switch (k) { case 2: return 2; case 3: return 3; case 6: return 5; case 1: case 19: return 1; case 5: case 43: return 4; default: return 0; } } } }

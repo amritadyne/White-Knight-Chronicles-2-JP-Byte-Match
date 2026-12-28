@@ -359,6 +359,20 @@ Add a finished session's notes at the top of "Sessions".
     - `mr r29,r3; mr r31,r4` around a call with no argument set up = the callee takes no arguments (00996604);
     - a script value clamped to 0..60000: `cv(float f) { if (f > 600.0f) return 60000; if (f < 0.0f) return 0; return (u16)(f * 100.0f); }` (0042dd1c);
     - vectors taken apart with `stvewx`/`lfsx`: `vec_extract` from `wkc2_ppu.h` (00064188).
+  - Null tests and static initializers (28 Dec, fifth part):
+    - **A pointer declared as a `u32`, or the other way round, lays out the null test differently**: an integer member gives the null block first, a pointer
+      `beq` to it. `vq.py OUT LIST` tries it by wrapping one member, local or parameter in a small class (00541948, 008459e0, 0012d6a4, 001be12c, 0002decc ...).
+    - **Static initializers, whole.** First choice is GCC's own `__static_initialization_and_destruction_0` from real globals (
+      `src/init/`, also by hand), as in tools/staticinit.py's notes; `// as` names it, config/symbols.txt maps it with the file's path. What decided the last ones:
+      a table of `{1, 1, id}` as an array of structs, not of ints (00731978); a copied string pointer in a constant table through `inline const char* st(const char* a) { return a; }`
+      (008a49c8, `-fno-strict-aliasing`); real virtual classes with `-fno-exceptions` (002b1930, vtable and base vtable stored in the destroy block);
+      a table object filled in its constructor from arrays passed as pointers, with a stepping element pointer (0022ec48).
+    - Second form, a plain function: `void fn_@A(int a, int b) { if (a == 1 && b == 65535) ct(&g); if (a == 0 && b == 65535) { ... } }` with an inline `ct`, the file's globals as one struct.
+      `sinit.py ADDR` writes it from the listing: 0087550c, 0004675c on the first run, 006cd680, 006fa694 once a value used twice was read back from the member that comes first in memory.
+    - Tag tables: `template<int N> struct Bl { Pp p[N]; V4 v; }`, `Pp { const char* s; u32 n, t, v; void set(...) }`, then `t->b.v = g_014a54cc;` (008930a4, 008ede54). Left: 0008dce0 (.095, the order of the string loads in the last table), 0019a4cc (hash table).
+    - `const char* x = c ? p : ""`: the listing shows an address without text; it is the literal `""`.
+    - Clearing through a kept pointer (`addi r29,r1,N; stvx v0,rX,r29`) = `__builtin_memset(this, 0, n)` in an inline constructor (003a8ff8, 003a92b8).
+    - `A16`-wise copies in a struct's own `operator=`: `(A16&)f = (const A16&)o.f` (000de118, 00566864, both open). Two sums stored: the second one computed first (007963e8).
   - **Finish the near misses** (the best yield per minute so far: 250 open functions were within 5% of exact, 625 within 10%). Two searches over all of them, then by hand:
     - `tools/research/menu/sig.py OUT LIST LIMIT`: the signatures of the called functions. **A callee declared to return a value (`int` instead of `void`) gets its first
       argument moved last** (`li r5; mr r4; mr r3` instead of `mr r3; mr r4; li r5`): 00656504, 00965b60 (virtual), 0055f034, 006ff084; also parameter types and one argument more or less;
@@ -7141,8 +7155,32 @@ Add a finished session's notes at the top of "Sessions".
   `operator new` that would otherwise add a `cmpdi r4,-1` filter (00401384 .039). 73 functions without source
   have `_Unwind_Resume` and at most one branch, most of them constructor/destructor pairs.
   A callee declared `int` where it was `void` changes the order around every call (008fa4a8 .176 to 0, eighteen calls
-  in a row whose `mr r4` and `lwz r3` were swapped). A `struct H` passed by value twice: copy it field by field
+  in a row whose `mr r4` and `lwz r3` were swapped). `tools/research/menu/vi.py OUTDIR LIST` tries it
+  callee by callee (greedy) on a list of sources: 16 exact out of 7,700 hand and menu drafts in ten minutes, from
+  scores up to .128, and 120 closer. `subs.py` tries the product of text substitutions on one source.
+  **Callees that only read memory, tried as `pure`**: `tools/research/menu/vk.py OUTDIR LIST` adds `__attribute__((pure))` or
+  `throw()` to one callee at a time, or declares memset/memcpy/strlen/strcmp/... as GCC's own builtin renamed with `__asm__`
+  (greedy, on hand and menu drafts). Eight exact in two minutes (003f0eb4 002342ac 000deec4 00218cbc 001ac0d8 00891380
+  008ae76c 00969010, from up to .285), 190 of the first 2,000 closer; two thirds of the gains are `pure`. Signs: a global or field read once and kept
+  in a register over a call, a load that stays after a call it could cross.
+  A script command with optional arguments is nested (`if (n > 1) { ... if (n > 2) { ...`), and an inner call goes
+  into a local first when the outer call's global address is loaded after it (00232ba8). Declare parameters as
+  pointers, not u32, when the target holds one extended copy per argument (003b5758). A `struct H` passed by value twice: copy it field by field
   in the order `b, a, c` (008c5564, as in 008796bc).
+  **Declarations of data** (`tools/research/menu/vn.py`): `const`, `volatile` or hidden globals and `const volatile` members, tried greedily: 0063acb4, 005f691c, 007e65f8,
+  007e66b4. `vm.py` runs vi, vj, vk together. `permst.py FILE "a; b; c;"` tries every order of a run of statements (009ab388, 000e74f4).
+  **More forms found by hand:**
+  - A null test whose *null* case is laid out first (`bne` to a block far below) is a test of an `int`/`u32` (an offset or handle), not a pointer; a pointer gives `beq` to the null case
+    (000d0354, 0044d218, 00128e84; the other way round 004229b0).
+  - A null test kept after the same pointer was written through: two pointers, `void* pp = alloc(); Pt* p = (Pt*)pp; p->id = n; ... if (pp) free(pp)` (00145654).
+  - A struct copy that moves only the used bytes (37 of 40): the struct has a constructor of its own (003f6450).
+  - `K k(5); return alloc(k.k, n, 0);` in two inline functions shares one stack slot; an unused `K(5);` temporary takes another (00145654).
+  - `rlwinm rX,rX,N,N,31; rotlwi rX,rX,32-N` clears the N bits after the first N, i.e. `u32 z : N; u32 f : N` with `f = 0` (003c50fc, 00217098).
+  - `cmplwi r30,5` on an unmasked parameter before a switch table = `u16` parameter (008c0c18). `beq-` on a null test = pointer-typed parameter (008c9670).
+  - A struct passed by value to a same-file function: `stub(void* a, Q q) { asm("" : : "r"(a), "r"(&q)); }` (00372024).
+  - Reference-counted handles written as a class (copy constructor, destructor, `operator=` with the self test) match whole functions at once (0020e104, 0093e150).
+  - Lua functions: early exits through `if (!x || s.count() <= 1) return s.none();` and the array append as an inline method that returns when full (00287754).
+  - `cmpdi` on a pointer parameter that is also used later: `T* const k` (0008ae24).
 - Cloud session, 2026-12-13 (evening): the batch measured in
   `tools/research/lift_next.py` is merged into tools/lift.py (member-object
   virtual calls, per-load vtable guess `vtable_loads()` on a retry,

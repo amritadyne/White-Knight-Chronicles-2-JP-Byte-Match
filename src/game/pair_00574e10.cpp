@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct B { u32 a[4]; }; struct E { char p[28]; }; struct T { char p[17972]; E e[1]; int num(); }; struct S { T* t; }; extern "C" static int __attribute__((noinline, pure)) stub_00571254(S* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } extern "C" { void fn_005c5238(B*, E*); bool fn_005c54f0(void*, B*); E* fn_00574e10(S* s, void* k) { T* t = (T*)s->t; int n = stub_00571254((S*)s); for (int i = 0; i != n; i++) { E* e = &t->e[i]; B b; fn_005c5238(&b, e); if (fn_005c54f0(k, &b)) return e; } return 0; } }
