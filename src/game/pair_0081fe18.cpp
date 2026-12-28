@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" typedef float VF __attribute__((vector_size(16))); struct V { u32 x, y, z, w; }; union U { VF v; float f[4]; V i; }; struct C { char p[840]; union { float f[4]; V i; }; }; struct B { C* c; }; struct A { u32 z[2]; B* b; }; struct S { char p[1448]; A* a; }; extern "C" { void fn_0081fe18(S* s, float w) { A* a = s->a; if (!a) return; C* c = a->b->c; if (!c) return; V* d = &c->i; U u; u.v = (VF){ 0, 0, 0, 0 }; u.f[0] = ((float*)d)[0]; u.f[1] = ((float*)d)[1]; u.f[2] = ((float*)d)[2]; u.f[3] = w; *d = u.i; } }

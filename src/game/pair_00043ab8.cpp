@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct G { char p[20]; u32 a, b, c; char q[16]; int t[4]; }; extern "C" { extern G g_01498e00; u32 fn_00043ab8(float f) { u32 v[3] = { g_01498e00.a, g_01498e00.b, g_01498e00.c }; int i = f >= 1.0f ? 0 : f > 0.0f ? 1 : 2; return v[i]; } }

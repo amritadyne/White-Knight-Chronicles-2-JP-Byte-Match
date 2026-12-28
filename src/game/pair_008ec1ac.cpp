@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct S { char p[4212]; float f; }; static inline const short& mx(const short& a, const short& b) { return a < b ? b : a; } static inline short mv(short a, short b) { return a < b ? b : a; } static inline short mw(short a, short b) { return a > b ? a : b; } extern "C" { int fn_008ec1ac(S* s) { return mv((short)s->f, 4); } }

@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct E { char p[8]; int a, b; char q[56]; u32 n; char r[712]; }; struct S { E e[5]; }; extern "C" { static inline u32 cnt(const S* s) { u32 r = 0; for (int i = 0; i < 5; i++) { const E* p = &s->e[i]; if (!p->a) break; if (!s->e[i].b) break; r += p->n; } return r; } u32 fn_0014b37c(S* e) { return cnt(e); } }

@@ -1,0 +1,2 @@
+#include "wkc2.h"
+class D_0006a4a4 { u64 a, b; char p[24]; float c40, c44; int c48; char q[12]; float c64; public: D_0006a4a4(); }; D_0006a4a4::D_0006a4a4() { c40 = 0; c64 = 0; a = 0; c48 = 0; c48 = 0; c64 = 0; c40 = 0; c44 = 0; a = 0; b = 0; }

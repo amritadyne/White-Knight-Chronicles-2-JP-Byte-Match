@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct E { int a0; float a4; int a8, a12; int a16; u8 b20; int a24, a28; float a32, a36; }; struct S { char p[544]; E e[40]; }; extern "C" { void fn_000431d4(S* s, int i) { E* e = &s->e[i]; e->a8 = -1; e->a0 = -1; e->a0 = -1; e->a4 = 0; e->a8 = -1; e->a12 = -1; e->a28 = 100; e->a16 = 0; e->a32 = 0; e->b20 = 1; e->a24 = 100; e->a36 = 0; e->a28 = 100; e->a28 = 100; } }

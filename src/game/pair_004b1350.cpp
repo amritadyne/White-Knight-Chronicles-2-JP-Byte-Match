@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct E { int k; char p[20]; u32 v; int z; }; struct S { int a; E* e; int b; u32 n; }; extern "C" { void* fn_004b1350(S* s, int k) { if (!s->e) return 0; for (u32 i = 0; i < s->n; i++) if (s->e[i].k == k) return (void*)s->e[i].v; return 0; } }

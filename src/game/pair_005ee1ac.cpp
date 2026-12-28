@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" enum EN { E0, E1, E9 = -1 }; struct Z { ~Z() {} }; struct M { u32 a, b; M(u32 x, u32 y) : a(x), b(y) {} ~M() {} }; struct S { char p[4104]; EN st; u32 fd; char q[160]; void* m; }; extern "C" { int fn_00035700(u32); void fn_00035734(u32, u32*, u32*); void fn_0063acb4(void*, M*); void fn_00035ad4(u32); int fn_005ee1ac(S* s) { if (s->st == 1) { if (fn_00035700(s->fd) == 6) { u32 a = 0, b = 0; fn_00035734(s->fd, &a, &b); M m(a, b); fn_0063acb4(s->m, &m); fn_00035ad4(s->fd); s->fd = (u32)-1; s->st = (EN)2; return 0; } } return -1; } }

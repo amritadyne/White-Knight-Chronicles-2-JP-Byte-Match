@@ -4432,5 +4432,9 @@ src/game/pair_004327b4.cpp -O2 -fno-tree-dce
 src/game/pair_006fc8e0.cpp -O2 -fno-tree-pre
 src/game/pair_003cbadc.cpp -O2 -fno-tree-pre
 src/game/pair_00431a98.cpp -O2 -fno-tree-dominator-opts
+src/game/pair_0014b37c.cpp -O2 -fno-ivopts
+src/game/pair_0014b3cc.cpp -O2 -fno-ivopts
+src/game/pair_0049b050.cpp -O2 -fno-tree-dce
+src/game/pair_009ba87c.cpp -O2 -fno-unit-at-a-time
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing

@@ -1,0 +1,4 @@
+#include "wkc2.h"
+enum ZE0_ { ZE0__a = 0, ZE0__b = 0xffffffffu };
+
+extern "C" struct E { char n[32]; u32 h; ZE0_ v; char p[40]; }; struct S { E e[32]; int n; }; extern "C" static E* __attribute__((noinline)) stub_00127668(S* p0, u32 p1) { E* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } extern "C" static void __attribute__((noinline)) stub_00128868(S* p0) { __asm__ volatile ("" :  : "r"(p0)); } extern "C" { extern char g_011aff30[]; u32 fn_000769b4(void*, const char*, int, int, int, int); int fn_00bc2f10(char*, const char*, __SIZE_TYPE__); int fn_0012a710(S* s, const char* n, u32 v) { u32 h = fn_000769b4(g_011aff30, n, 0, -1, 0, 0); if (stub_00127668(s, h)) return 1; for (E* e = s->e; ({ __typeof__((e)+0) a_ = e; __typeof__((s->e + 32)+0) b_ = s->e + 32; a_ < b_; }); e++) { if (e->h == 0) { fn_00bc2f10(e->n, n, 32); e->h = h; e->v = (ZE0_)(v); s->n++; stub_00128868(s); return 1; } } return 0; } }

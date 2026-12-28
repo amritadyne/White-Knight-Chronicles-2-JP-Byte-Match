@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct S { char p[352]; char v[656]; u64 a : 2; u64 on : 1; u64 r : 61; }; extern "C" static void __attribute__((noinline)) stub_00156c74(void* p, float f) { __asm__ volatile ("" : : "r"(p), "f"(f)); } extern "C" { void fn_00156f1c(S* s, u64 a, bool b) { s->on = a; if (!a) if (b) stub_00156c74(s->v, 1.0f); } }

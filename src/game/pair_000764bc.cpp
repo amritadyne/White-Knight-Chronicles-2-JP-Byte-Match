@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" { extern const char* const g_x; } struct E { int k; const char* s; }; extern "C" { extern const E g_01355170[]; const E g_01355170[] = { { 0x04c11db7, "a" }, { 2, "b" }, { 5, "c" }, { 0, 0 } }; const char* fn_000764bc(int k) { for (const E* e = g_01355170; e->s; e++) if (e->k == k) return e->s; return 0; } }

@@ -1,0 +1,4 @@
+#include "wkc2.h"
+enum ZE0_ { ZE0__a = 0, ZE0__b = 0xffffffffu };
+
+extern "C" struct C2 { u32 a, b; }; struct I2 { u32 z[2]; u32 a, b; }; struct L { u32 z[16]; I2 i[1]; }; struct M { u32 n; char* e; }; struct K { u32 n; char* e; void* o; }; struct W { u32 z[16]; struct { u32 q[2]; } i[4]; }; extern "C" { extern K* g_0043a4c4_0; void* fn_0037a3c4(void*, int); int fn_00041b4c(C2*); const char* fn_00041bd0(C2*); u32 fn_000343e0(void*, const char*, int, int, int); struct P2 { u32 a; ZE0_ b; }; struct R { char p[72]; P2 i[3]; }; int fn_0043a4c4(C2* a) { void* q; if (!g_0043a4c4_0->o) return 0; q = fn_0037a3c4(g_0043a4c4_0->o, 1); if (!q) return 0; if (g_0043a4c4_0->n > 2) return 0; ((R*)g_0043a4c4_0->e)->i[g_0043a4c4_0->n].a = fn_00041b4c(a); const char* s = fn_00041bd0(a + 1); ((R*)g_0043a4c4_0->e)->i[g_0043a4c4_0->n].b = (ZE0_)(fn_000343e0(q, s, 0, 0, 0)); g_0043a4c4_0->n++; return 1; } }

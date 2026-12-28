@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" struct T2 { union { u32 a; float f; }; u32 b; }; struct S { char p[12]; int n, m; T2* e; }; extern "C" { void fn_00041bec(S* s, T2 v) { int n = s->n; if (n >= s->m) return; s->e[n] = v; s->n = n + 1; } }

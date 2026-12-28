@@ -4394,3 +4394,8 @@
 00731978 src/init/init_00731978.cpp:._Z41__static_initialization_and_destruction_0ii
 0022ec48 src/init/init_0022ec48.cpp:._Z41__static_initialization_and_destruction_0ii
 008a49c8 src/init/init_008a49c8.cpp:._Z41__static_initialization_and_destruction_0ii
+0006a300 ._ZN10D_0006a300C1Ev
+0006a324 ._ZN10D_0006a324C1Ev
+0006a4a4 ._ZN10D_0006a4a4C1Ev
+002109f4 ._ZN10D_002109f4C1Ev
+0021156c ._ZN10D_0021156cC1Ev

@@ -1,0 +1,2 @@
+#include "wkc2.h"
+struct E { float a; float b, c; u16 h; u16 b1 : 1; u16 b2 : 2; u16 r : 13; E() { a = 0; b = 75.0f; c = 1.0f; h = 0; b1 = 1; b2 = 0; } }; struct S { char p[28]; E e; char q[100];  }; class D_002109f4 { S s[32]; public: D_002109f4(); }; D_002109f4::D_002109f4() {}
