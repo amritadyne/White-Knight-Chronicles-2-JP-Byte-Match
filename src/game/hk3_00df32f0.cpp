@@ -1,3 +1,4 @@
+// Order of the hkpEntity members after momusdigital/fnv_decomp (public repository).
 #include "wkc2.h"
 #include <altivec.h>
 typedef vector float V4;
