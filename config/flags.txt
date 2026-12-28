@@ -4436,5 +4436,6 @@ src/game/pair_0014b37c.cpp -O2 -fno-ivopts
 src/game/pair_0014b3cc.cpp -O2 -fno-ivopts
 src/game/pair_0049b050.cpp -O2 -fno-tree-dce
 src/game/pair_009ba87c.cpp -O2 -fno-unit-at-a-time
+src/game/pair_00519448.cpp -O2 -fno-tree-loop-optimize
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing

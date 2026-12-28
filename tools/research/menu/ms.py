@@ -21,6 +21,20 @@ def var(t):
             for j in range(i,len(L)):
                 e='__builtin_memset(&%s, 0, sizeof(%s));'%(F[i],F[i]) if i==j else '__builtin_memset(&%s, 0, (char*)(&%s + 1) - (char*)&%s);'%(F[i],F[j],F[i])
                 out.append(t[:m.start()]+' '.join(L[:i]+[e]+L[j+1:])+' '+t[m.end():])
+    # methods and constructors that clear their own members
+    for m in re.finditer(r'\{((?:\s*\w+(?:\[\d+\])? = (?:0|0\.0f|false);)+)\s*\}',t):
+        L=[x.strip() for x in re.findall(r'\s*(\w+(?:\[\d+\])?) = [^;]*;',m[1])]
+        out.append(t[:m.start()]+'{ __builtin_memset(this, 0, sizeof(*this)); }'+t[m.end():])
+        for i in range(len(L)):
+            for j in range(i,len(L)):
+                e='__builtin_memset(&%s, 0, (char*)(&%s + 1) - (char*)&%s);'%(L[i],L[j],L[i])
+                out.append(t[:m.start()]+'{ '+' '.join([x+' = 0;' for x in L[:i]]+[e]+[x+' = 0;' for x in L[j+1:]])+' }'+t[m.end():])
+    for m in re.finditer(r'for \(\w+ (\w+) = 0; \1 (?:<|!=) (\w+); (?:\1\+\+|\+\+\1)\) \{?\s*(\w+)\[\1\] = (?:0|0\.0f|false);\s*\}?',t):
+        out.append(t[:m.start()]+'__builtin_memset(%s, 0, %s * sizeof(%s[0])); '%(m[3],m[2],m[3])+t[m.end():])
+    # zero vectors set through a method with arguments
+    for m in re.finditer(r'(void \w+\((?:float|int|u32|s32|short|u16) \w+(?:, (?:float|int|u32|s32|short|u16) \w+)+\) \{)[^{}]*\}',t):
+        out.append(t[:m.end(1)]+' __builtin_memset(this, 0, sizeof(*this)); }'+t[m.end():])
+    # and back: a memset of the first n bytes in another size
     return out
 def one(J):
     a,p=J; t=open(p).read(); b=b0=sc(t)
@@ -44,6 +58,8 @@ if __name__=='__main__':
         if float(os.environ.get('LO','0'))<float(f[0])<=mx and (not W or f[1] in W) and not os.path.exists('build/try/ti/done/%s.cpp'%f[1]):
             q=p if os.path.exists(p) else f[3]
             if var(open(q).read()): J.append((f[1],q))
+    for w in W:
+        if w not in [j[0] for j in J] and os.path.exists('build/heron/uk/%s.cpp'%w): J.append((w,'build/heron/uk/%s.cpp'%w))
     print(len(J),flush=True)
     with Pool(int(os.environ.get('N','2'))) as p:
         for r in p.imap_unordered(one,J):

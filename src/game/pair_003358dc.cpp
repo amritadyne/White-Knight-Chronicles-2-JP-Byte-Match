@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" { extern char g_014f8e40[]; void* fn_00bc2f30(void*, int, u32); } struct M { char z[2316]; M() throw() __asm__("fn_0003f668"); }; class D_003358dc { public: M m[7]; u32 a[7]; u32 b[7]; char* v; u32 n; char p[409]; u8 c[7]; D_003358dc(); }; D_003358dc::D_003358dc() { v = g_014f8e40 + 8; n = 0; fn_00bc2f30(m, 0, 16212); __builtin_memset(a, 0, 28); __builtin_memset(b, 0, 28); __builtin_memset(c, 0, 7); }

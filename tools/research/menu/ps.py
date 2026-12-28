@@ -4,7 +4,7 @@ from multiprocessing import Pool
 def sc(t):
     try: return vary.score(t)[0]
     except Exception: return 9.0
-ST=r'(?:(?:\*\([^;{}()]*(?:\([^;{}()]*\)[^;{}()]*)*\)|[\w@]+(?:->|\.)[\w.>\-]+(?:\[\w+\])?(?:\.\w+)?) = [^;{}()=]*(?:\([^;{}()]*\))?[^;{}()=]*;\s*)'
+ST=r'(?:(?:\*\([^;{}()]*(?:\([^;{}()]*\)[^;{}()]*)*\)|[\w@]+(?:->|\.)[\w.>\-]+(?:\[\w+\])?(?:\.\w+)?) = [^;{}()=]*(?:\([^;{}()]*\))?[^;{}()=]*;\s*|__builtin_memset\([^;{}]*\);\s*)'
 RUN=re.compile(ST+'{3,}')
 def runs(t):
     i=t.find('extern "C"'); return [m for m in RUN.finditer(t,max(i,0))]
@@ -40,6 +40,8 @@ if __name__=='__main__':
         if float(os.environ.get('LO','0'))<float(f[0])<=mx and (not W or f[1] in W) and not os.path.exists('build/try/ti/done/%s.cpp'%f[1]):
             q=p if os.path.exists(p) else f[3]
             if runs(open(q).read()): J.append((f[1],q))
+    for w in W:
+        if w not in [j[0] for j in J] and os.path.exists('build/heron/uk/%s.cpp'%w): J.append((w,'build/heron/uk/%s.cpp'%w))
     print(len(J),flush=True)
     with Pool(int(os.environ.get('N','2'))) as p:
         for r in p.imap_unordered(one,J):

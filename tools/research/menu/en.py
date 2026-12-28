@@ -49,6 +49,8 @@ if __name__=='__main__':
     for l in open('/tmp/claude-0/allsc.txt'):
         f=l.split(); p='build/heron/uk/%s.cpp'%f[1]
         if float(os.environ.get('LO','0'))<float(f[0])<=mx and (not W or f[1] in W) and not os.path.exists('build/try/ti/done/%s.cpp'%f[1]): J.append((f[1],p if os.path.exists(p) else f[3]))
+    for w in W:
+        if w not in [j[0] for j in J] and os.path.exists('build/heron/uk/%s.cpp'%w): J.append((w,'build/heron/uk/%s.cpp'%w))
     print(len(J),flush=True)
     with Pool(int(os.environ.get('N','2'))) as p:
         for r in p.imap_unordered(one,J):
