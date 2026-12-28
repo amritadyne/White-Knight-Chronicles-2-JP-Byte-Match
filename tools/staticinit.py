@@ -391,7 +391,7 @@ def main():
     log = (ROOT / 'build' / 'check.log').read_text(errors='replace')
     matched = {int(m, 16) for m in re.findall(r'^([0-9a-f]{8}) .*MATCH', log, re.M)}
     texts, why = {}, {}
-    for a in initializers():
+    for a in sorted(set(initializers()) | set(keep)):
         if only and a not in only or not only and (a in matched or a in mine):
             continue
         if a in keep:

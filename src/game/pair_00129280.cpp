@@ -1,0 +1,4 @@
+#include "wkc2.h"
+
+extern "C" { static void* __attribute__((noinline)) stub_00129118(void* p0, void* p1) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } int fn_00bc2f10(void*, void*, void*); void fn_00bc2f30(void*, int, void*); int fn_01057b48(int, u32);
+extern "C" void* fn_00129280(void* a0, void* a1, void* a2) { void* t0; int t1;   char l[256] __attribute__((aligned(8))); switch ((int)((int)(a1))) { case 0:  break; default:  if ((u32)(a2) <= (u32)(23)) { return (void*)(0); } t0 = stub_00129118((void*)(a0), (void*)(a1)); switch ((int)((int)(t0))) { case 1:  break; default:  return (void*)(t0);  break; } t1 = fn_01057b48((int)(8), (u32)(((&l)))); if ((int)(t1) != (int)(0)) { return (void*)(0); } fn_00bc2f30((void*)(a1), (int)(0), (void*)(a2)); fn_00bc2f10((void*)(a1), (void*)((&l)), (void*)(a2)); return (void*)(t0);  break; } return (void*)(0);   } }

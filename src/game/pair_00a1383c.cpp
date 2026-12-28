@@ -1,0 +1,4 @@
+#include "wkc2.h"
+
+extern "C" { static int __attribute__((noinline)) stub_00a135f8(int p0, void* p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; } struct unk_00a1383c_gm2b20; struct unk_00a1383c_gm2b20_0; struct unk_00a1383c_gm2b20 { unk_00a1383c_gm2b20_0* f_0; }; struct unk_00a1383c_gm2b20_0 { char pad_0[240]; u32 f_f0; char pad_f4[20]; u32 f_108; }; struct unk_00a1383c_a0 { u32 f_0; }; extern unk_00a1383c_gm2b20 g_00a1383c_0;
+extern "C" u32 fn_00a1383c(unk_00a1383c_a0* a0, void* a1, u32 a2, int a3, int a4) { int t0; if ((u32)(a0) != (u32)(0)) { if ((int)(a1) != (int)(0)) { if ((int)(a2) > (int)(0)) { if ((u32)((&g_00a1383c_0)->f_0->f_108) >= (u32)((&g_00a1383c_0)->f_0->f_f0)) { return (u32)(((u32)(10) & (u32)(11))); } a0->f_0 = (u32)((&g_00a1383c_0)->f_0->f_108); t0 = stub_00a135f8((int)((int)a0->f_0), (void*)(a1), (int)((int)a2)); return (u32)((t0)); } } } return (u32)(((u32)(3) & (u32)(11))); } }

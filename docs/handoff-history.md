@@ -16,6 +16,43 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, counted lists, small vectors and index pools (2026-12-28): since 40,337**
+  - **The counted list of 0xbd0000-0xbdf000 is solved** (`include/wkc2_olist.h`; items know their owner, a power-of-two capacity is
+    recomputed on every change): add 00bd0c80 and seven copies, insert before/after 00bd1a2c 00bd041c and nine copies, clear in the
+    destructors 00bd0198 00bd0044 00bd02c8 00bd0dac 00bd0ef0 00bd103c, find and add 00bd2524 00bd3824 00bd3dcc, sorted insert 00bd2178
+    00bd3450 00bd3a04 (235 instructions), the destructor of three lists 00bd12d0 (467). What decided:
+    - *A null test inside an inlined helper* (`n != 0 ? n->owner == this : false`) that a caller already did: it folds away late, but its
+      block had two predecessors, so `cprop-registers` does not carry the parameter's register into it. The sign is a `mr r11,r3` at
+      function entry that is used only in a later block.
+    - `-fno-cprop-registers` as an experiment shows whether a leftover copy comes from that pass.
+    - *Empty classes between the class with `clear()` and the outer one* keep both vtable stores in an inlined destructor; an empty base with a
+      destructor of its own (`struct E { ~E() { } }`) under a member adds the block boundary that stops constants being hoisted from the next loop.
+    - Declaring a virtual function that is never defined before the virtual destructor keeps GCC from emitting the vtable.
+    - `find(const L* l, ..)` instead of `L*` saves a register copy; `f(&k, &(const key&)key(p->k))` puts the temporary below the named one.
+    - Open: 00bd3268 (14, `add` reached with a second copy of the list pointer), constructor 00bd07bc (35 of 301).
+  - **Index-linked pools and binary searches at 0xc15000-0xc24000**: pool reset 00c15c70 and eleven copies, constructors 00c15d4c 00c15f14 00c1c568 00c1c878 (byte arrays cleared by an inline loop), free 00c15a68 00c15bcc 00c17410
+    00c17c64 00c17e90 00c1bfbc, alloc 00c17b2c, searches 00c231cc 00c23264 00c232fc 00c23c88 00c23d20 00c23da8 (the half goes through its own
+    variable: `int h = (hi - lo + 1) >> 1; int m = lo + h;`).
+  - **`std::vector` of small elements** (`include/wkc2_gvector.h`): insert_n 00c2fec0 00c303bc 00c30a08 00c3175c 00c31f48 00c32b8c,
+    `vector<string>::push_back` 00c393c0, `string(const char*)` 00c226e0, `_Tidy` 00c2eef4, a record's destructor 00c2f968. What decided:
+    - *An iterator that holds a union* (`union { u32 u; T* p; }`, passed by value) is not scalarized: its load is not sunk, so a second register
+      is copied at function entry.
+    - An out-of-line cleanup function must be declared `throw()`, otherwise every call ends the basic block.
+    - A struct with a `char` member conflicts with every alias set: member pointers are read again after each element copy (00c3175c).
+      `u16 a[2]` copies interleaved, two `u16` members do not.
+    - Two member vectors with different element types swap the order of the zero stores (00c2f968).
+    - A few unused forward declarations (`struct user1;`) shift the declaration numbers and settle the last register ties.
+    - Open: insert_n 00c38a88 (4 of 533, two operand orders), 00c30f04 (8, schedule only), 00c39560 (one `mr` missing), 00c3128c (66).
+      Not started: 00c34560.
+  - **Small functions of the same area** (0xbd0000-0xc30000, 24 of them): copy into a counted block 00be21dc 00be2890, owning-array destructors
+    00beb3e4 00beb4f0 00beb5ec 00beb6f8 (`-fno-strict-aliasing`), free to the per-thread list 00bdc7c0 00bdc850, 00bd7500 00be17c4, 00bdd4ac 00bdd59c,
+    00bd74b8 00bdeff4 00c1b99c, 00c1d694 00c1d71c, 00bd4064, 00bdf938, 00bd4118, 00c1ae2c, 00c2f8d8.
+    - *A destructor that reaches the object through a union* (`union { u32 u; T* p; } x; x.p = this; ((T*)x.u)->n = 0;`) keeps stores that a
+      second set of stores would make dead, and shows as a `clrldi` of an address the code already has.
+    - *One empty class between two with virtual destructors* keeps both vtable stores next to each other (00c1b99c).
+    - Open: 00c18dd4 00c190e8 (two-reference factories: 3 of 181, one zero is loaded again), 00c21cc8 00c220b4 00c21cfc 00c22110 (vtable chains: right
+      stores, 12 in the schedule), 00be792c 00be7b04 (2), 00c245b4, 00bddd34 (3), 00bddcd4 (24).
+
 - **Fern, std::map, the string class, factories and more caches (2026-12-28): since 39,833**
   - **The game's `std::string` and `std::map` are solved**: `include/wkc2_gstring.h` (string plus the library's exceptions) and
     `include/wkc2_gtree.h` (tree insert and erase, `Ref<N>`). Exact: growth 00bdf238, assign 00bd78d8, throwers 00be71bc 00bd8940
@@ -35,8 +72,7 @@ Add a finished session's notes at the top of "Sessions".
     - *A value of another type is not coalesced*: `u32 b = (u32)block->base; entry* e = (entry*)b;` keeps two registers.
     - Mixed packed and plain members (`struct { u32 v; } __attribute__((packed))` beside a `u32`) keep a by-value parameter in memory.
   - **Didn't work:** inserts 00c0bee0 (41), 00c0463c (4), 00bf700c (8), 00bfc224 (28), 00bf5754 and five copies (10); init 00c030bc
-    (8, operand order in the array destructor); sweeps 00bff4b8 00bfdee4 00c01fcc 00bfed78 (registers only, 113). In progress: `std::vector<std::string>` at 0xc2f000-0xc3a000 (insert 00c38a88,
-    push_back 00c393c0: right instructions, registers differ).
+    (8, operand order in the array destructor); sweeps 00bff4b8 00bfdee4 00c01fcc 00bfed78 (registers only, 113).
 
 - **Fern, the sorted cache's own functions (2026-12-28): since 39,763**
   - **One class template, about 35 functions of 1.2-3.4 KB** (0xbd4e7c-0xc0c000 and 0x53fbc-0x5199a0): `insert(key, value)` with
@@ -115,6 +151,73 @@ Add a finished session's notes at the top of "Sessions".
   - Open, close: 0077eff0 .006, 00715fd0 .009 (`cmpw` order), 006ddc6c .003 (one `stb`),
     00626cc4/006279fc/00627de4 .02, 005f72c0 .027 (last call takes 64 or 96), 006086d8 .05. 134 of the 794 don't lift: 27 `bdnz that is not a latch`, 23 `too much duplicated code`,
     17 `induction variable not stepped once`, 13 `loop test reads a variable before its step`.
+  - **Tables made on first use** (`lbz guard; bne; ...; stb guard`): a real
+    function-local `static` (never a guard byte tested by hand), with
+    `static char pad[N]` in front (kept alive by a function returning it) so
+    that the guard lands at the original's offset. `static u32 t[5] = {hash("STAND"), ...}`;
+    a table with constants among the calls goes to `.data`, one without to
+    `.bss`. Guards are 8 aligned, so the gap to the next guard gives the
+    table's real size. Solved with it: 00164fd0, 00167328, 0016739c, 00149464,
+    0006dfa8, 0094f6f8, 0094f76c, 0023847c, 0024438c, 0082e3b8, 008451d0,
+    00218b4c, 0043b4e8, 003c31cc (returns an enum: `clrldi r3,r3,58`),
+    004e99ec, 001d3d88, 005b2f40, 001590f8. About 60 more open functions have
+    such a guard.
+  - The text formatter's argument table (0007a2cc, 00bc8780) is
+    `struct A { const char* name; int length; int type; int value; }` times N
+    and then four colours copied from 014a54cc; give the struct a constructor
+    per element (an aggregate initializer clears the whole table first).
+  - A call through a table of member pointers: `(s->*tab[s->state].f)()` with
+    12 byte entries `{u32; void (S::*f)();}` (0011d62c). No `clrldi` on an
+    argument passed on: it is a `u64` parameter (008b37e4). `bool` bit fields
+    for `e->f && e->g` (00325718).
+  - More forms found by hand (28 Dec, second half):
+    - `ld; rldicl N,63; cmpwi` on a flag in a `u64` unit: `u64 f:1` read through `inline bool B(int v) { return v; }`
+      (00509044, 003240e0, 0083e518; `build/heron/bw.py` = `tools/research/menu/bw.py` tries it on a draft);
+    - a constant at an offset in the file's read-only block (`toc r9=X; lwz 1472(r9)`): put `static const u32 pad[n/4]`, returned by a
+      function, in front (006ca96c, 006c93e0). `char t[256] = "help_page_0"` is a short copy and a `memset` of the rest;
+    - three floats set into a `vector float` through an inline setter, read back with `vec_extract` (003443e0, 00157208);
+    - a struct with several parts zeroed by `= {0}` starts with a `std` or `stvx` (0014467c); a frame 24 bytes off is an array's size;
+    - `cmpw r5,r0` against `cmpw r0,r5`: a copy of the parameter in a local first (007e5454, 007e55a0);
+    - a member is loaded into a register nobody uses: a `volatile` member (0006bcb0, open .089);
+    - a loop bound that stays in a register over a call: the callee is declared `__attribute__((pure))` (002026f4);
+    - `case 0: r = f(); break; default: r = f();` keeps the `cmplwi` of a three-way switch (00805af8);
+    - an element pointer that steps, with the lookup at the top and `i++` in the argument: `e = get(t, i++); while (e) {...; e = get(t, i++); }` (003fad14).
+  - More forms from the same batches (28 Dec, third part; the next 77 functions):
+    - `rldicl r9,r0,57,7; cmpdi` (or `33,31` on a word, `1,63` on a doubleword) for a top bit, where GCC normally tests the sign:
+      a one-bit field read through `inline bool Bl(s64 v) { return v; }` with `-fno-tree-dce` (0083e5e8, 000446b8, 000445ac,
+      009836bc); on a plain byte `(u64)s->c >> 7` is enough (001584b8);
+    - stores in the order `last, 0, 1, 2 ...` with one base register (`stwu`): an inline `clr()` or constructor of the sub-struct with
+      plain `t[0] = 0; ... t[n] = 0;` (0011f3f0, 00100268, 00968144, 0043c244); the same rotation in a byte copy is an inlined
+      `strcpy` of a literal (00154fd8). 32 bytes in plain order are 32 statements (009688f4);
+    - placement `new (p) M` with a null test on each element: `operator new` declared `throw()` (00968144);
+    - `li r4,0; rldimi r4,r0,32,0`: a struct of three words returned or passed by value (009a61d4); its stores can be swapped (00962a10);
+    - a struct returned with two constructors, copied from a temporary on one path only (0056fb48);
+    - `case 0: x; case 1: x;` with equal bodies, a `u8` key (001450e8); an if chain keeps 0,1,2,3 where a switch makes a tree (008dee2c);
+    - a register that holds a tested value is stored for the constant: `s->f = 1` after `k == 1`, `= 0` after a call gave false (0011f3f0);
+    - `(a == 0) | (b == 0)` gives `srawi; xor; subf; addi -1; or; cmpwi` (00435d84); `1 - x` shapes `4 - !on()` (008b840c);
+    - `-fno-tree-ch`: a loop entered by a jump to its test (0046bc3c, close); a `do`-less binary search is `lo + (hi - lo + 1) / 2`;
+    - a script command reads its arguments with `f(s++)` (0033dcb8, 001e5848); a pointer result returned after `beq-` is a pointer type (003fd1f0).
+    - `static` tables whose loop reloads the table's address (`lwz r9,TOC` twice): index form `tb[i].k`, not a stepping pointer (00127914, close);
+    - two flags in neighbouring bytes tested one after the other: an inline `bool busy() { if (a) return true; if (b) return true; return false; }`;
+      `||` on the fields merges them into one masked word (0048a8f4);
+    - an enum parameter of values 0 to 3 gives `clrldi r4,r4,62`; a hidden result pointer is extended on entry (0010b844).
+    - `clrldi r3,r3,63` on a returned 0/1 = the function returns an `enum { NO, YES }` (one bit wide), not `bool`;
+    - an argument address with no `clrldi` before a `memcpy` call = a struct assignment (`m.e = w->e[i]`);
+      with `clrldi` = a written call;
+    - a pointer extended on entry and returned (`clrldi r29,r3,32` ... `mr r3,r29`) = a struct returned by value, built in place (007b36a8);
+    - a `float` argument also uses up an integer register: `li r8,4` after four integers and one float is the fifth parameter, not the sixth (00921490);
+    - `srawi rN,rN,31; and` in a loop = `if (a == b) ok = 0;`, not `ok &= a != b` (00336b80);
+    - an object passed by address and also kept in a register: the copy is an inline function's parameter (`u16 id(E* e) { return f(&e); }`, 005885cc);
+    - a member read again after `++` with the value unused = a `volatile` counter (000ee2cc); the same field tested six times from memory = `volatile` too (00151cc8).
+    - zero stores of bytes from their own register (`li r11,0; stb`) beside other zeros in `r28`, or a byte 0 that is not shared with a known-zero register:
+      try `bool` members (seen in 0092c6a0, 000fbafc, 008ec384; all still open);
+    - `mr r29,r3; mr r31,r4` around a call with no argument set up = the callee takes no arguments (00996604);
+    - a script value clamped to 0..60000: `cv(float f) { if (f > 600.0f) return 60000; if (f < 0.0f) return 0; return (u16)(f * 100.0f); }` (0042dd1c);
+    - vectors taken apart with `stvewx`/`lfsx`: `vec_extract` from `wkc2_ppu.h` (00064188).
+  - **Static initializers by hand** (0052fa4c, 002b7d50, 0082c69c, 0004675c, 000d2480; `tools/staticinit.py FILE` installs an exact one):
+    the file's globals in source order; the constants' first use gives that order; a class with a virtual destructor, a holder
+    `P { p; ~P() { if (p) { f(p); p = 0; } } }`, a colour class `C { u32 v; C(u32) }`. Open below 0xa1ff20: 00814af4 86%, 0081d714 97%, 003f2cec 63%,
+    0034e7b4 88%, 0004b164 69%, 00731978 99.7%, 0087550c 99.3%, 006fa694 98.1%, 0019a4cc, 006cd680.
   - **Small functions rewritten by hand as natural code, 15 at a time (28 Dec):** about a third are exact within one round
     of `hand.py` (two to three minutes a round), most of them scored .15 to .6 as converted code. What the converted code had wrong:
     - an argument already in its register is dropped (`stub()` is `stub(s)`: 00305b30, 002fdf14); then stores go through r31;
@@ -133,7 +236,17 @@ Add a finished session's notes at the top of "Sessions".
     - `clrldi r0,r0,63; xori` is `!e->f` with `bool f:1` (007bf418); `clrldi` before a call is a `u32` or pointer parameter of the
       callee, `extsw` an `int` one (008348d0, 00811cec, 009106e4 with `-fno-tree-dce`);
     - `std` of zero before member stores: a local struct zero-initialised with `= {}` (00144738);
-    - `cmpdi r4,0` on a pointer: the parameter is a `long`, cast inside (000faf54);
+    - `cmpdi r4,0` on a pointer: a plain pointer parameter that is only dereferenced (000faf54, 005273b0, 009887c4); on an integer, `u64`/`s64`
+      (`long` gives `cmpwi`);
+    - a counter loop whose two ends test 16: `s64 i = 0; do { p = f(h, (u32)i++); if (p) n += g(h, p) != 0; } while (i != 16);` (0056f848);
+    - `add r9,idx,base` instead of `base,idx`: the parameter is the struct that holds the array (`s->e[i]`), not an element pointer (00594208);
+    - a local struct built by its constructor's init list fixes the order of the loads (00564c08); the word that holds the lookup's
+      result may be the handle itself: `P n; n.h = f(..); if (n.h) g(&n, p); else p->h = n.h;` (0059f788, .05);
+    - one early `return f(s);` per test keeps a tail call per test (0007e764, 0007e6c4, 00030418);
+    - `if (q->f) q->n++; q->f = 0;` duplicates nothing when written so; `li r3,1` early is the final `return 1` (00491b50);
+    - `u16` arithmetic written as two statements (`v -= m; r->b = v;`) loses the second `extsh` (0072c04c);
+    - zeroing a timer block (`u16 a,b,c` twice, two words, `u8` 14, `u8` 1, `u16`): an inline `clear()` that sets `c, a, b`
+      with `-fno-strict-aliasing` (001bfad4, 0031c3c0, .03; also 00513bd8, 00227c48, 003edf28).
     - an init list called through a table: `while ((f = *g) != 0) { g++; f(); }` (00010538); a nested ternary clamp (009617e8);
     - `for (;;) { p = f(h, i); i++; if (!p) { if (i == 16) break; continue; } ..; if (i == 16) break; }` when both ends test (0056fc44);
     - the two ends of an `if` in the other order, or one shared epilogue where the original has two: a value tested against 0 is
