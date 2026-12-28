@@ -21,6 +21,37 @@ If an AI agent does the work, point it at [AGENTS.md](../AGENTS.md) and say
 that it works for an outside contributor. Give it one task, a spending limit,
 and tell it to report after five to ten functions.
 
+## How to work: write the code, don't leave a search running
+
+Long automatic searches on your own computer (`tools/permute.py`,
+`tools/randperm.py`, `tools/permute_all.sh`, all running the compiler in Docker)
+**gain almost nothing now**. They did well early on, but what they can solve is
+solved. From 27 to 28 December the project went from 35,471 to 42,009
+functions. Nearly all of that was written by our AI agents in cloud
+sessions; only 9 of the new source files came from the searches.
+
+So work the way our agents do:
+
+1. **Take a family, not a single function:** near-copies, one class, or
+   functions that share a callee.
+2. **Read the original and write the source it probably came from**, with real
+   classes and inline helpers. Don't polish the lifter's draft.
+3. **Get the shape right first:** the size, then the order of the blocks and
+   calls, and the registers last. A wrong register usually means that a type, a
+   return type or a helper is wrong.
+4. **Try many forms at once.** When one detail is unclear, write 5-40 variants
+   and score them together. [tools/research/fast/README.md](../tools/research/fast/README.md)
+   has the tools: over 100 variants a second, a minute or so per search.
+5. **Reuse what worked.** Once a form solves one function, try it on every
+   near miss in your range.
+6. **Move on** when a few rounds change nothing, and note what you tried.
+
+**Where to run it:** a Linux cloud session suits this best. The compiler runs
+there without Docker, so many small tries are quick, and your computer can be off.
+[CONTRIBUTING.md](../CONTRIBUTING.md#collaborating) says how to set one up from
+a **private** repository of your own. On Windows everything works too, but the
+compiler runs in Docker, so keep Docker Desktop open.
+
 ## 1. First pull request: near-copies of solved functions
 
 Each of these closely resembles a function that already matches. Copy the

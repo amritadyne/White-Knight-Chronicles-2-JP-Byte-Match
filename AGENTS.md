@@ -53,6 +53,8 @@ steps in this file:
 - Do the task your human gives you, from
   [docs/help-wanted.md](docs/help-wanted.md) if they haven't agreed on
   another. Skip `config/jobs.txt`: those jobs are for the maintainer's agents.
+- Work as "How to work" in `docs/help-wanted.md` says: families written by hand,
+  many variants scored at once. Don't start `permute_all.sh` or a long `randperm.py` run.
 - Don't run `tools/land.py`, push to main, or edit the totals, HANDOFF.md or
   `docs/handoff-history.md`. Commit to a branch of the fork. What you learned
   goes in the pull request's description; open it only if your human said so.
@@ -195,6 +197,11 @@ or the permuter can match hundreds of functions. The loop:
    `build/check.log`.
 
 ### Overnight: the random permuter (no agent needed)
+
+**Nearly exhausted (28 December 2026): don't start here.** Of the 6,500
+functions matched on 27 and 28 December, only a handful came from the permuters.
+Write functions by hand, by family, and use short searches over your own
+drafts (`tools/research/fast/README.md`).
 
 When `permute.py` has nothing new to try, `tools/randperm.py` grinds the
 near-misses with random mutations (statement swaps and moves, cast and
