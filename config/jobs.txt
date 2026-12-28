@@ -15,6 +15,6 @@
     if Fern has stopped). Read docs/research/middleware.md first. In order: the
     copy pairs of tools/research/copies.py up to 512 bytes, the drafts in
     docs/research/hk_leads/, the classes around what matches, the reflection
-    files (tools/hkrefl.py --dry -v). Leave functions of 1 KB and more. Solve
-    families, not single functions. After about 3 hours, write matches per hour
+    files (tools/hkrefl.py --dry -v). Solve families, not single functions;
+    1 KB and more is fine in a family, leave single ones that big for later. After about 3 hours, write matches per hour
     next to FIOS's in the history, so the coordinator can compare.

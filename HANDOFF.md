@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**39,833 of 51,929 functions match** (29.39% of the code, 1,906 units
+**40,027 of 51,929 functions match** (29.71% of the code, 1,922 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -66,7 +66,7 @@ Grep the history for an address before you start on it.
   rough configuration already gives 47 exact functions. Its source is GPL
   (with the runtime exception), so **the maintainer has to decide** whether it
   may be in this MIT repository; nothing of it is committed.
-- History, "Tenth round": `dlmalloc`'s `malloc` (00b9e8e8), Havok's quicksort (about 21 left, 1.5-2.4 KB each).
+- `dlmalloc`'s `malloc` (00b9e8e8), Havok's quicksorts (about 21 left): operand order, grep "SSA numbering" and "Tenth round".
 - Squirrel's last one: `SQCompiler::Compile` (00c5a19c, 2 words: bb-reorder
   copies the loop test's load).
 
@@ -122,7 +122,7 @@ Grep the history for an address before you start on it.
   and run `python3 tools/research/tpl.py FILE -d`; `-i` installs a match.
 - **Vtable pointer in the wrong register?** r0 is one class level, r9 two, r11
   three, then r10, r8: add empty bases (`lvl.py`, grep "counts the class levels").
-- **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch".
+- **Havok** (Fern): `copies.py` pairs, then `hj.py` (`tools/research/fast/`). Grep "Havok, first batch". **Sorted caches 0xbe0000-0xc0c000** (Fern): about 15 members left, grep "the sorted cache's own functions".
 - **SGX sound code 0xa2a31c-0xac0000 (`-O2`) by hand pays best**: `un.py`, `fixnop.py`, grep "Sixth round", "Seventh round", "Tenth round". Near miss: `rt2.py`, `mix.py`, `conv.py`; big ones: `decls.py`.
 - **The middleware (0xa1ff20-0xa2a31c, 0xae88ac-0xb8b000, 0xc5f000-0x1016000)
   is built at `-O3`** (`config/flags.txt`). Lead: 0xae88ac-0xb8b000 by hand; near
