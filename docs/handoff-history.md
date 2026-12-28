@@ -16,6 +16,43 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, counted lists, small vectors and index pools (2026-12-28): since 40,337**
+  - **The counted list of 0xbd0000-0xbdf000 is solved** (`include/wkc2_olist.h`; items know their owner, a power-of-two capacity is
+    recomputed on every change): add 00bd0c80 and seven copies, insert before/after 00bd1a2c 00bd041c and nine copies, clear in the
+    destructors 00bd0198 00bd0044 00bd02c8 00bd0dac 00bd0ef0 00bd103c, find and add 00bd2524 00bd3824 00bd3dcc, sorted insert 00bd2178
+    00bd3450 00bd3a04 (235 instructions), the destructor of three lists 00bd12d0 (467). What decided:
+    - *A null test inside an inlined helper* (`n != 0 ? n->owner == this : false`) that a caller already did: it folds away late, but its
+      block had two predecessors, so `cprop-registers` does not carry the parameter's register into it. The sign is a `mr r11,r3` at
+      function entry that is used only in a later block.
+    - `-fno-cprop-registers` as an experiment shows whether a leftover copy comes from that pass.
+    - *Empty classes between the class with `clear()` and the outer one* keep both vtable stores in an inlined destructor; an empty base with a
+      destructor of its own (`struct E { ~E() { } }`) under a member adds the block boundary that stops constants being hoisted from the next loop.
+    - Declaring a virtual function that is never defined before the virtual destructor keeps GCC from emitting the vtable.
+    - `find(const L* l, ..)` instead of `L*` saves a register copy; `f(&k, &(const key&)key(p->k))` puts the temporary below the named one.
+    - Open: 00bd3268 (14, `add` reached with a second copy of the list pointer), constructor 00bd07bc (35 of 301).
+  - **Index-linked pools and binary searches at 0xc15000-0xc24000**: pool reset 00c15c70 and eleven copies, constructors 00c15d4c 00c15f14 00c1c568 00c1c878 (byte arrays cleared by an inline loop), free 00c15a68 00c15bcc 00c17410
+    00c17c64 00c17e90 00c1bfbc, alloc 00c17b2c, searches 00c231cc 00c23264 00c232fc 00c23c88 00c23d20 00c23da8 (the half goes through its own
+    variable: `int h = (hi - lo + 1) >> 1; int m = lo + h;`).
+  - **`std::vector` of small elements** (`include/wkc2_gvector.h`): insert_n 00c2fec0 00c303bc 00c30a08 00c3175c 00c31f48 00c32b8c,
+    `vector<string>::push_back` 00c393c0, `string(const char*)` 00c226e0, `_Tidy` 00c2eef4, a record's destructor 00c2f968. What decided:
+    - *An iterator that holds a union* (`union { u32 u; T* p; }`, passed by value) is not scalarized: its load is not sunk, so a second register
+      is copied at function entry.
+    - An out-of-line cleanup function must be declared `throw()`, otherwise every call ends the basic block.
+    - A struct with a `char` member conflicts with every alias set: member pointers are read again after each element copy (00c3175c).
+      `u16 a[2]` copies interleaved, two `u16` members do not.
+    - Two member vectors with different element types swap the order of the zero stores (00c2f968).
+    - A few unused forward declarations (`struct user1;`) shift the declaration numbers and settle the last register ties.
+    - Open: insert_n 00c38a88 (4 of 533, two operand orders), 00c30f04 (8, schedule only), 00c39560 (one `mr` missing), 00c3128c (66).
+      Not started: 00c34560.
+  - **Small functions of the same area** (0xbd0000-0xc30000, 24 of them): copy into a counted block 00be21dc 00be2890, owning-array destructors
+    00beb3e4 00beb4f0 00beb5ec 00beb6f8 (`-fno-strict-aliasing`), free to the per-thread list 00bdc7c0 00bdc850, 00bd7500 00be17c4, 00bdd4ac 00bdd59c,
+    00bd74b8 00bdeff4 00c1b99c, 00c1d694 00c1d71c, 00bd4064, 00bdf938, 00bd4118, 00c1ae2c, 00c2f8d8.
+    - *A destructor that reaches the object through a union* (`union { u32 u; T* p; } x; x.p = this; ((T*)x.u)->n = 0;`) keeps stores that a
+      second set of stores would make dead, and shows as a `clrldi` of an address the code already has.
+    - *One empty class between two with virtual destructors* keeps both vtable stores next to each other (00c1b99c).
+    - Open: 00c18dd4 00c190e8 (two-reference factories: 3 of 181, one zero is loaded again), 00c21cc8 00c220b4 00c21cfc 00c22110 (vtable chains: right
+      stores, 12 in the schedule), 00be792c 00be7b04 (2), 00c245b4, 00bddd34 (3), 00bddcd4 (24).
+
 - **Fern, std::map, the string class, factories and more caches (2026-12-28): since 39,833**
   - **The game's `std::string` and `std::map` are solved**: `include/wkc2_gstring.h` (string plus the library's exceptions) and
     `include/wkc2_gtree.h` (tree insert and erase, `Ref<N>`). Exact: growth 00bdf238, assign 00bd78d8, throwers 00be71bc 00bd8940
@@ -35,8 +72,7 @@ Add a finished session's notes at the top of "Sessions".
     - *A value of another type is not coalesced*: `u32 b = (u32)block->base; entry* e = (entry*)b;` keeps two registers.
     - Mixed packed and plain members (`struct { u32 v; } __attribute__((packed))` beside a `u32`) keep a by-value parameter in memory.
   - **Didn't work:** inserts 00c0bee0 (41), 00c0463c (4), 00bf700c (8), 00bfc224 (28), 00bf5754 and five copies (10); init 00c030bc
-    (8, operand order in the array destructor); sweeps 00bff4b8 00bfdee4 00c01fcc 00bfed78 (registers only, 113). In progress: `std::vector<std::string>` at 0xc2f000-0xc3a000 (insert 00c38a88,
-    push_back 00c393c0: right instructions, registers differ).
+    (8, operand order in the array destructor); sweeps 00bff4b8 00bfdee4 00c01fcc 00bfed78 (registers only, 113).
 
 - **Fern, the sorted cache's own functions (2026-12-28): since 39,763**
   - **One class template, about 35 functions of 1.2-3.4 KB** (0xbd4e7c-0xc0c000 and 0x53fbc-0x5199a0): `insert(key, value)` with

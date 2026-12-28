@@ -9,6 +9,7 @@
 /* The game's std::string (basic_string<char> of the SDK's C++ library) and the
    library's exceptions, as the code at 0xbd0000-0xc12000 uses them ("// flags: -O2").
    GS_GROW: growi (growth inlined) or grow (call of fn_00bdf238) in assign.
+   GS_TIDY_CALL: constructors and the destructor call _Tidy (fn_00c2eef4).
    GS_AI: __attribute__((always_inline)) where a large function inlines everything. */
 #include "wkc2.h"
 typedef __SIZE_TYPE__ sz;
@@ -23,6 +24,7 @@ template <> struct Tr<char> {
   static char* cpy(char* d, const char* s, u32 n) { return (char*)memcpy(d, s, n); }
   static char* mov(char* d, const char* s, u32 n) { return (char*)memmove(d, s, n); }
   static char* set(char* d, u32 n, char c) ;
+  static void tidy(Bs<char>* t, bool built, u32 n) throw() __asm__("fn_00c2eef4");
   static bool grow(Bs<char>* t, u32 n, bool trim) __asm__("fn_00bdf238");
   static Bs<char>& append(Bs<char>* t, u32 n, char c);
   static Bs<char>& assign(Bs<char>* t, const Bs<char>& s, u32 o, u32 n) __asm__("fn_00bd78d8");
@@ -159,11 +161,20 @@ template <class E> struct Bs : Bv<E> {
     return *this;
   }
   struct Inl {};
+#ifdef GS_TIDY_CALL
+  void tidyo(bool built, u32 n) { T::tidy(this, built, n); }
+  Bs(const Bs& s, Inl) { tidy(); assign(s, 0, (u32)-1); }
+  Bs(const E* q) __asm__("fn_00c226e0");
+  Bs(const Bs& s) { tidyo(false, 0); assign(s, 0, (u32)-1); }
+  Bs() { tidyo(false, 0); }
+  ~Bs() { tidyo(true, 0); }
+#else
   Bs(const Bs& s, Inl) { tidy(); assigni(s, 0, (u32)-1); }
   GS_AI Bs(const E* q) { tidy(); assign(q); }
   Bs(const Bs& s) { tidy(); assign(s, 0, (u32)-1); }
   Bs() { tidy(); }
   ~Bs() { tidy(true); }
+#endif
 };
 typedef Bs<char> Ss;
 

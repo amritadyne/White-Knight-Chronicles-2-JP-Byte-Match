@@ -1,4 +1,4 @@
-// hkAlgorithm's recursive quicksort (public algorithm, shape found by experiment), inlined into itself.
+// hkAlgorithm's recursive quicksort, inlined into itself. Its shape was read with the help of the public Fallout: New Vegas decompilation (github.com/momusdigital/fnv_decomp, CC0).
 #include "wkc2.h"
 struct hkBool_00e85e98 { char v; hkBool_00e85e98() {} hkBool_00e85e98(bool b) : v(b) {} operator bool() const { return v != 0; } };
 struct D_00e85e98 { u32 a, b; };
