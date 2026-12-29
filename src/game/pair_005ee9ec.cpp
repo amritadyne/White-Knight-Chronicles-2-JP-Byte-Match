@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct Gw { char q[112]; void* k112; }; extern Gw* g_014a54b8; struct Em { ~Em() {} }; typedef __vector float vf4;
+extern "C" { int fn_00035700(u32) throw(); void fn_00035734(u32, u32*, u32*) throw(); void* fn_00038db0(void*, const char*, u32*); void fn_000685c8(void*, int, const char*, void*, u32, void*, u32); void fn_00035ad4(u32); void fn_00bc2f30(void*, int, u32) throw(); int fn_00bc3120(char*, const char*, ...) throw(); }
+struct M { char q[4072]; int k4072; int k4076; u32 k4080; };
+extern "C" int fn_005ee9ec(M* m, u16 id) { if (m->k4072 == 1) { Em e; if (fn_00035700(m->k4080) == 6) { u32 p, z, n, n2; char s1[64], s2[64]; void* g = g_014a54b8->k112; p = 0; z = 0; fn_00035734(m->k4080, &p, &z); void* f = (void*)p; n = 0; n2 = 0; fn_00bc2f30(s1, 0, 64); fn_00bc2f30(s2, 0, 64); fn_00bc3120(s1, "dpi_%05d.p3img", id); fn_00bc3120(s2, "dpi_%05d.p3igg", id); void* b = fn_00038db0(f, s1, &n); void* c = fn_00038db0(f, s2, &n2); if (g) fn_000685c8(g, 5, "georama_parts_img", b, n, c, n2); fn_00035ad4(m->k4080); m->k4080 = -1; m->k4072 = 2; return 0; } } return -1; }

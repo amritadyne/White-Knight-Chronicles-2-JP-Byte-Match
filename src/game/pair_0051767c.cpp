@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct Gw { char q[112]; void* k112; }; extern Gw* g_014a54b8; struct Em { ~Em() {} }; typedef __vector float vf4;
+extern "C" { int fn_00035700(u32); void fn_00035734(u32, u32*, u32*) throw(); void* fn_00038db0(void*, const char*, u32*); void fn_000685c8(void*, int, const char*, void*, u32, void*, u32); void fn_00035ad4(u32); void fn_00bc2f30(void*, int, u32); int fn_00bc3120(char*, const char*, ...) throw(); }
+struct M { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual u8 v4(); int k4; bool b8; char q[20]; bool b29; char r[34]; u32 k64; char k68[4]; };
+extern "C" void fn_0051767c(M* m) { if (!m->b8) { if (m->v4()) { Em e; m->b8 = 1; m->b29 = 0; u32 p; u32 z, n2, n; p = 0; z = 0; fn_00035734(m->k64, &p, &z); char s[64] = {0}; n = 0; n2 = 0; void* f = (void*)p; fn_00bc3120((char*)&s, "%s.p3img", m->k68); void* b = fn_00038db0(f, (char*)&s, &n); fn_00bc3120((char*)&s, "%s.p3igg", m->k68); void* c = fn_00038db0(f, (char*)&s, &n2); if (g_014a54b8->k112) fn_000685c8(g_014a54b8->k112, 7, m->k68, b, n, c, n2); fn_00035ad4(m->k64); m->k64 = -1; } } }

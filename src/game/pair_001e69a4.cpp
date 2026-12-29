@@ -1,0 +1,5 @@
+#include "wkc2.h"
+extern "C" { int fn_00032e9c(u32); int fn_00032f00(u32); void* fn_00038db0(void*, const char*, u32*); const char* fn_00041bd0(void*); int fn_0016496c(int); }
+struct Hh { u32* p; Hh() : p(0) {} ~Hh() { if (p) fn_00032f00(*p); } Hh& operator=(const Hh& o) { if (this != &o) { if (p) { fn_00032f00(*p); p = 0; } p = o.p; if (p) fn_00032e9c(*p); } return *this; } };
+struct O { char p[84]; Hh h; }; struct G { char p[44]; int k; void** q; char r[8]; O* o; }; extern "C" { extern G* g_001e69a4_0; Hh fn_001beabc(int, void*, u32); static inline G* gg() { return g_001e69a4_0; }
+int fn_001e69a4(void* a, int n) { if (n != 1) return 0; const char* s = fn_00041bd0(a); G* g = g_001e69a4_0; u32 z = 0; void* p = fn_00038db0(*g->q, s, &z); if (!p) return 0; O* o = g->o; if (!o) return 0; Hh h = fn_001beabc(fn_0016496c(g_001e69a4_0->k), p, z); o->h = h; return 1; } }
