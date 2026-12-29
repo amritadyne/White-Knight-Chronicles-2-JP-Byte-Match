@@ -16,6 +16,17 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, more handle functions (2026-12-29, 09:40 landing)**
+  - **Solved**: 001e84d8 001b8d00 00066714 0068fdbc 001e1b20 001dfc30 001e0010 000f2ef8 002d6740 001eabb4 001ea3e4 001e9dd8 001ebca0.
+  - **Copy constructor with an early return** (`p = o.p; if (!p) return; p->addref();`) gives other block orders than `if (p)`: 001dfc30, 001e0010.
+  - **`throw()` on a declared library function** decides whether a temporary's delete block stays inline: a call that may throw after the destruction pushes
+    it to the end. When only delete blocks or the order of landing pads differ, try `throw()` on each callee: 001e9dd8 (31 lines to 0), 001ebca0.
+  - **A by-value parameter whose class has a copy constructor** is a stack copy and its address in the register: 001eabb4, 001ea3e4, 001e9dd8.
+  - A named result (`Rh r = f(...); x->m = r;`) destroys the argument temporaries before the assignment; inline helpers steer the stack slots of handles (001ebca0).
+  - Add and release reach the count at +4 through different address forms (`&n` and `(char*)this + 4`): 001e84d8, 001fe9e0.
+  - **std::map insert** (Dinkumware tree) as one template: 000f2ef8. In a map's constructor the zero size goes through a `const u32&`, which keeps it in the
+    register that already holds 0; placement `new` needs a class argument to keep the null tests (draft 005dbd64, 5 lines left: a load that GCC moves).
+  - Compare-order leftovers that every header spelling leaves at one line: 001bb138, 000f2894, 00065090, 001fe9e0. 001eb168 differs only in landing-pad order.
 - **Heron, the refcounted-handle family (2026-12-29, 08:30 landing)**
   - **What**: classes that hold small handles to refcounted blocks (`fn_000f3500(0, p, size)` frees the 12- or 20-byte block, `fn_00032f00` /
     `fn_00032e9c` release and add a reference). About 140 open functions, 340 kB, all with landing pads; 20 or so solved. Header: `include/wkc2_ref.h`.
