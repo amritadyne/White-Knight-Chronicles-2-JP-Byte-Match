@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**42,683 of 51,929 functions match** (37.35% of the code, 2,194 units
+**42,708 of 51,929 functions match** (37.44% of the code, 2,199 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -75,7 +75,7 @@ Grep the history for an address before you start on it.
 - **Landing pads**: 1,300 unmatched functions call `_Unwind_Resume` (0xbc3340)
   as they hold objects with destructors, mostly in pairs. List: `kin.py -p`;
   read: `asm.py`; write the *class* as a template and search it with `climb.py`
-  (all in `tools/research/`). **Then `tools/research/eh/`** (`wt.py`, `thr.py`): `throw()` on the right callees decides most of them. Rules: grep "Heron". Handles (about 120 open, the best family now; grep "refcounted-handle family"):
+  (all in `tools/research/`). **Then `tools/research/eh/`** (`wt.py`, `thr.py`): `throw()` on the right callees decides most of them. **`bws.py` there works on any draft whose blocks or argument registers are in the wrong order** (conditions through inline `bool` methods, callees that return a value). Rules: grep "Heron". Handles (about 120 open, the best family now; grep "refcounted-handle family"):
   `include/wkc2_ref.h`; a callee in the same file: a noinline stub. About 330 use the
   allocator's handle, `K(tag)`: `src/game/pool_*.cpp`. 12 static initializers left (`tools/staticinit.py`).
 - **Near misses below 0xa1ff20** (250 within 5%): `pc.py`, `en.py`, `sig.py` and `flall.py` in `tools/research/menu/`, then by hand (history: "Finish the near misses"). **Menu setup functions**: `tools/research/menu/README.md`.
