@@ -3463,6 +3463,7 @@ src/game/hk3_00f40450.cpp -O3 -fno-strict-aliasing -fno-exceptions -falign-funct
 src/game/hk3_00cee480.cpp -O3 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
 src/game/ehd_*.cpp -O2
 src/game/hkr_*.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
+src/game/hk3_00ca973c.cpp -O3 -fno-strict-aliasing -fno-exceptions -fno-section-anchors
 src/game/hk3_*.cpp -O3 -fno-strict-aliasing -fno-exceptions
 src/game/u2_*.cpp -O2 -fno-optimize-sibling-calls
 src/game/hklock_*.cpp -O3 -fno-strict-aliasing -fno-exceptions
