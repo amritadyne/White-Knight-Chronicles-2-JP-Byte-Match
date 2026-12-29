@@ -16,7 +16,7 @@ MAGIC = {b'\x7fELF': 'an ELF', b'SCE\0': 'a signed PS3 executable', b'\x7fPKG': 
 MAX_BYTES = 1 << 20
 LEAVE_OUT = re.compile(r'progress/|src/(gen|lift|perm|cls|usa|hk|hkcls)/|config/symbols_(gen|cls|hk|usa)\.txt$|config/jobs\.txt$'
                        r'|HANDOFF\.md$|docs/handoff-history\.md$')
-LOOK = re.compile(r'tools/|\.github/|\.claude/|\.git|(.*/)?(AGENTS|CLAUDE)\.md$|config/(units|functions)\.txt$')
+LOOK = re.compile(r'tools/|\.github/|\.claude/|\.git|(.*/)?(AGENTS|CLAUDE)\.md$|config/(units|functions|constants_known)\.txt$')
 TOTALS = re.compile(rb'^[-+].*\*\*[\d,]+ match\*\*', re.M)
 
 
@@ -80,7 +80,7 @@ def main():
             print(f'::{level}::{show(path)} {why}')
         if len(found) > 50:
             print(f'::{level}::and {len(found) - 50} more')
-    print(f'{len(errors)} to fix, {len(notes)} to look at. Matches are not checked here: the maintainer does that with the game file.')
+    print(f'{len(errors)} to fix, {len(notes)} to look at. Matches and constants are not checked here: the maintainer does that with the game file.')
     return bool(errors)
 
 

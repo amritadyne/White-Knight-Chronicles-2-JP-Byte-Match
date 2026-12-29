@@ -10,6 +10,8 @@ fields a linker fills in: the targets of calls and branches to other
 functions (REL24/REL14) and 16-bit address/TOC offsets (ADDR16*, TOC16*).
 A call the original makes through a TOC-switching stub keeps its TOC
 restore (ld r2,40(r1)) where the object has the linker's placeholder nop.
+What a match loads through the TOC (floats, strings, addresses) is compared
+by tools/constants.py: a wrong value is a `warning:`, and nothing lands with one.
 """
 import fnmatch
 import hashlib
@@ -26,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import JOBS
+from constants import PLACEHOLDERS, Constants, message
 from common import (BUILD, CFLAGS, COMPILER, ROOT, Object, Original, load_flags, load_functions,
                     load_symbols, load_units)
 
@@ -464,7 +467,8 @@ def main():
     orig = None if compile_only else Original()
     sources = sorted(p for ext in ('*.c', '*.cpp') for p in (ROOT / 'src').rglob(ext))
     compiled = compile_all(sources)
-    results, problems = {}, []
+    constants = None if compile_only else Constants(orig)
+    results, problems, wrong = {}, [], []
     for src, obj_path in compiled.items():
         if isinstance(obj_path, str):
             problems.append(f'{src.relative_to(ROOT)}: compile failed\n{obj_path}')
@@ -506,6 +510,9 @@ def main():
             ours = obj.section_bytes(section)[start:start + size]
             theirs = orig.read(address, functions[address])
             fuzzy, exact = compare(ours, theirs, reloc_masks(obj, section, start, size))
+            if exact and not rel.startswith(PLACEHOLDERS):
+                wrong += [f'{rel}: {message(address, d)}'
+                          for d in constants.differences(obj, section, start, size, address, functions[address])]
             # Keep the best copy: a second definition (a noinline stand-in, a template copy) never hides a match.
             if address not in results or (exact, fuzzy) > (results[address][1], results[address][0]):
                 results[address] = (fuzzy, exact, name, src)
@@ -567,6 +574,13 @@ def main():
           f"({m['matchedCodePercent']:.4f}% of code, fuzzy {m['fuzzyMatchPercent']:.4f}%)")
     for p in problems:
         print('warning:', p)
+    for p in wrong:
+        print('warning:', p)
+    if wrong:
+        print(f'{len(wrong)} wrong constants: the instructions match but not the values, so correct them in the source')
+    for address, offset, ours in sorted(constants.known - constants.seen):
+        if address in constants.checked:
+            print(f'note: {address:08x}+{offset:x} {ours} is corrected: delete its line in config/constants_known.txt')
     if problems:
         print(f'{len(problems)} problems: the GitHub build fails on these, so fix them before pushing')
     return 1 if any('compile failed' in p for p in problems) else 0
