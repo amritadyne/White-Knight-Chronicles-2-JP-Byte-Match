@@ -243,6 +243,20 @@ Add a finished session's notes at the top of "Sessions".
     `-fexceptions`; argument scratch arrays fix the frame size (00551f80 0054ac78).
   - Linked pool container (009b0804 005bf1b8 005ba400 005c5f70 009b11a0 009b245c exact; used by some 30 functions of 0056xxxx-005dxxxx and 009bxxxx): `struct Pool { struct E { T d; int idx, prev, next; }; E e[N]; int head, tail, count; }`; `first()` = `head >= 0 && count ? &e[head] : 0`; `nx(p)` = `p->next < 0 ? 0 : &e[p->next]`; removal = `if (a) { if (b) a->next = b->idx; else a->next = -1; } else if (b) head = b->idx; else head = -1; if (b) b->sp(a); else if (a) tail = a->idx; else tail = -1; p->idx = -1; p->prev = -1; p->next = -1; if (--count == 0) { memset(this, -1, sizeof(*this)); count = 0; }` with a method `sp(a) { prev = a ? a->idx : -1; }`. A pool at offset 0 of the parameter must sit in an outer struct (`s->k.first()`), or an extra register copy appears. Open: search loops that call a function (005c592c 7 lines, 005c5da4, 0057d1d4, 005c4a00, 005c2bd4, 0057cf58): the original computes the loop invariants before the first null test and doesn't rotate the loop.
   - Scratch arrays of different sizes go at function level (0058034c 005804b4). `for (u32 i = 0; n = fn(x), i < n; i++, p++, v++)` compares with the call's result second (0057a708). A copy of a parameter (`u32 r = q;`) made after the count call (00566b44).
+  - **A copied 16-byte vector that stays in memory** (`lfs 12(p); lfs 0; lfs 4; lfs 8; stfs ...`, w first) is a union:
+    `struct F4 { union { struct { float x, y, z, w; }; float v[4]; }; F4() {} F4(const F4& o) { x = o.x; y = o.y; z = o.z; w = o.w; } }`
+    (004e6b90 004e639c exact; a plain struct is split into registers). `lwzx rN,base,i*4` with a `u16` index: the array is
+    a struct member behind the pointer (`struct W { u32 w[256]; }* p; p->w[i]`) (003f5140).
+  - Sorting records of 8 bytes in 0047xxxx: swaps are `__builtin_memcpy` of the record, not `=` (00471724, 2 lines left).
+  - A `u64` flag word: `u64 w:38; bool f:1; u64 z:25;` read through a getter gives `rldicl; cmpwi` and is cleared with
+    `rldicl/rotldi` (005f1aec); of a `u32`: `bool f() const { return (w >> 15) & 1; }` (00496e88 family).
+  - `fn_00044d28` takes nine `int`s, the last three 0 (0063c7dc). `for (u64 i = 0; i != 31; i++)` for `cmpdi rN,31` (009615d0).
+  - A pointer parameter compared with `cmpdi rN,0` in cr0 and used later through `clrldi`: `const N* n0`, then
+    `N* n = (N*)n0` (00609f4c). `r = 1; if (cond2) r = 0;` after a first call gives an early `li r28,1` (004a9e90).
+  - Two tests of one value kept apart (`cmpwi 1; beq; cmpwi 0; beq`): a getter `bool is(int k) const { if (v == k) return true; return false; }`
+    used twice, and an `if` chain instead of `switch` (004c1968).
+  - `sib = r ? r->b : id, r != 0` as separate assignments in `if`/`else` (00610bac); `if (l[0]) { for (p = l; *p; p++) ... }`
+    puts the loop's constants after the first test (005f2bc0).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 
