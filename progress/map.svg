@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 36.980% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">42,607 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 36.994% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">42,609 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 32.68% matched, 32.68% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="68.77" width="3.90" height="2.31" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -1396,9 +1396,9 @@
 <rect x="151.10" y="215.28" width="8.83" height="29.25" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="151.10" y="243.98" width="8.83" height="0.55" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CTexAnimeInst: 45.03% matched, 45.03% fuzzy, 23,036 bytes</title>
+<g><title>CTexAnimeInst: 55.32% matched, 55.32% fuzzy, 23,036 bytes</title>
 <rect x="159.93" y="215.28" width="21.16" height="29.25" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="159.93" y="231.36" width="21.16" height="13.17" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="159.93" y="228.35" width="21.16" height="16.18" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>smeRenTexAnime_2: 0.00% matched, 0.00% fuzzy, 12,624 bytes</title>
 <rect x="119.39" y="244.53" width="17.97" height="18.87" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

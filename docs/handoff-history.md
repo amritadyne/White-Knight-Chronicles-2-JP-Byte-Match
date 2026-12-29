@@ -16,6 +16,22 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, the refcounted-handle family (2026-12-29, 08:30 landing)**
+  - **What**: classes that hold small handles to refcounted blocks (`fn_000f3500(0, p, size)` frees the 12- or 20-byte block, `fn_00032f00` /
+    `fn_00032e9c` release and add a reference). About 140 open functions, 340 kB, all with landing pads; 20 or so solved. Header: `include/wkc2_ref.h`.
+    Solved models: 001b6b38 001fba28 001b0778 002d392c 001b55f4 001b3aa0 001c74b0 001b64dc 001b5eb0 002d4308 001c7a3c.
+  - **The spelling of the header decides the compare order** (`cmpw r31,r28` or `cmpw r28,r31`) in every inlined release: `return --*(volatile int*)&n`,
+    `if (dec() == 0)`, `free()` or an inlined destructor, `delete` with or without a size. Search the header alone against several near drafts at once;
+    this solved 000ce004 000d6678 001c74b0 001c6f14 001b5eb0. The C1 and C2 twins of one constructor can differ in that order.
+  - **The heap id is an enum bitfield**: `enum HH { h0 = -64, h1 = 63 }; s64 z:11; HH heap:7; u64 z2:46;` gives `sradi` then `extsw r4`; int and s64 fields don't.
+  - Clearing a member: `x = R20();` and `x.free()` give different code; a destructor may call `free()` on every member and let the member destructors collapse.
+  - `const R12& t = fn(...); h = t; if (!h.ok()) return 0;` puts the temporary's stack slot below `h`.
+  - A real virtual base class stores the vtable before the loads that follow; a hand-written `vt = g_...` doesn't.
+  - Tables and allocators read through "TOC slot, then addi" are defined in the same file. Vector constants loaded before a loop: `const vf4* c1 = &g_...;`.
+  - A `// as ._ZN...D2Ev` alias warns about D1: use the D1Ev (or D0Ev) name.
+  - Open: 001b0d78 with its twin 001b2068 (2,388 bytes each): the four-vector matrix copied to three vectors at the start, and which frame register holds the
+    in-flight exception; 001dfc30 001e042c 001e0010 (a null test before the handle's release isn't threaded away); 001b8d00 5 lines (vtable store order).
+
 - **Fern, Havok collision agents after fnv_decomp (2026-12-29, 00:00 landing)**
   - **What**: 33 functions, about 37 kB, written from the listing beside the public fnv_decomp source (credited in each file), 15 an hour: 00d8a9a8 00dba4f0 00dba9b0 00dbae60 00dbc56c 00dbc80c 00dbef98 00dc0448 00dc13fc 00dc1a50 00dc1f60 00dc2200 00dc25ac 00dc2e50 00dc30d8 00dc35d8 00dc3a90 00dc3d38 00dc3fb0 00dc4640 00dc48c8 00dcee20 00dcf290 00dcf7b4 00dd1798 00dd2028 00dd2258 00dd2564 00dd2acc 00dfc2c8 00f54800. Plus the vehicle batching managers 00f55ff8 and 00f55ae0 (no source in the reference).
   - open: 00fe06b8 hkCpuPairLinearCastJob (s25 c, 42/64): structure right only with an empty asm between the table lookup and `c.r2 ? &g : 0` (it
