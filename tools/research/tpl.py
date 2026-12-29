@@ -120,7 +120,7 @@ def show(path_obj, name, a):
         if ours and 'GOT_TPREL' in t: t = re.sub(r'(?:lwz|ld)\s+(r\d+),.*', r'addis \1,r13,0', t)
         if ours and '<TLS' in t: t = re.sub(r'add\s+(r\d+),(r\d+),r13.*', r'addi \1,\2,TLS', t)
         m = None if ours else re.match(r'\s*addi\s+(r\d+),(r\d+),-(\d+)', t)
-        if m and m[2] in ha and int(m[3]) > 20000: t = f'addi {m[1]},{m[2]},TLS'
+        if m and ha and int(m[3]) > 20000: t = f'addi {m[1]},{m[2]},TLS'
         return (x[0], t)
     L, M = [n(tls(x, 0)) for x in A], [n(tls(x, 1)) for x in B]
     L = ['nop' if x == 'ld r2,40(r1)' and L[i - 1] == 'bl' else x for i, x in enumerate(L)]     # a linker stub was called
