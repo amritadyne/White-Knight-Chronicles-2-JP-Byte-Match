@@ -1,0 +1,1 @@
+for a in "$@"; do echo "## $a"; python3 $S/tocs.py $a 2>/dev/null | tail -n +2 | cut -c1-100 | head -${T:-8}; sh $S/l.sh $a | sed 's/ld r[0-9]*,[0-9]*(r1);//g;s/std r[0-9]*,[0-9]*(r1);//g;s/std r2,40(r1);mtctr r0;lwz r2,4(r\([0-9]*\));bctrl/VCALL r\1/g;s/clrldi r\([0-9]*\),r\1,32/z r\1/g'; done

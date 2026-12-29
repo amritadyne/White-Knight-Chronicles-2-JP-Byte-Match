@@ -124,3 +124,12 @@
 - **`operator[](int)` on the array wrapper instead of `.d[i]`** with a `u8` loop variable compared without a cast: 00f59718, 00f55630.
 - A scan of all saved drafts found three that had matched long ago and were never queued: 00d83a18 00e794bc 00cca938 (`scan.py`).
 - **Pointer parameter handed on in a loop** (00dd5068): `mr r27,r4` in front of the loop, where ours has `clrldi r27,r4,32`, is a cast between pointer and integer at the call (`fn(i, (u32)&s, ..)` with a `u32` callee parameter, or the reverse). A parameter handed on in straight-line code with no `clrldi` at all is 64 bits wide or a one-word struct by value (00ddb4b0). Test file with all sixteen type pairs: pointer, reference, u32, int, long and enum all extend.
+- isFixed() as an inline function (static inline bool fx(int x){return x==5;}) puts the body on the fallthrough path (plain bne to the exit): 00e86520, 00df5210; an open-coded == 5 is predicted false.
+- a struct aligned(16) with a non-POD member set (own constructor) is copied by its size without the tail padding (36 of 48 bytes: lvx, lvx, lwz): 00e3b438.
+- Template container destructors with EH (00c83b94, 00c828c8, plain -O2): the base destructor must be defined in the same file (tail call, no nop), and the element types decide the schedule: the pointer stores of two neighbouring containers are only ordered when both have the same element type (type-based aliasing), so give each container its own element struct.
+- `back()` (and any repeated use of a member array) through `Ar<T>& v = m_56;` gives `addi r11,r3,56; lwz 4(r11)`; direct member access folds the offsets (00f40a7c, 00e5d8c8).
+- An index that is only needed in the loop but summed after it (`b += t`): `w[b++]` in the loop puts the sum right behind the inner loop (00d820e0).
+- A recursive member function inlined into itself several times (00d13dc0, four copies): it has to be declared `inline __attribute__((used))`; without `inline` GCC keeps the plain recursive call.
+- `const V2_& q = l; p.a = q.a; p.b = q.b;` (copy through a base-class reference) gives the second copy of the parameter (00d7f3c0).
+- Agent registration records (12 callback pointers and 3 flags on the stack; 00e8750c, 01015438): the order of the member assignments decides the last few stores. The pointers keep one order (0,11,10,2,3,4,5,1); a random search over where the zeros and flags go finds it in under 1,500 tries.
+- A parameter whose class derives from the callee's parameter type gives a second zero-extended copy (01015530).
