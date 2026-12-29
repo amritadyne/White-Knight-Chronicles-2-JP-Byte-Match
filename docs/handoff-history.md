@@ -71,6 +71,13 @@ Add a finished session's notes at the top of "Sessions".
   - `fctidz; stfd` = a cast to `s64`; `fctiwz` = to `int` or `u32` (008c9200).
   - A 9th argument is a `std` to 112(r1): fn_00bc8650 has nine (008cad38). `u32 k = flag; if (!flag) …` reading the
     bit-field twice against once decides `mr r28,r0` (009285ac).
+  - A list walked as `ext r9,rN; mr r4,r9; lwz rN,4(r9)` = a reference to the node: `const L& c = *l; L* nx = c.k4; … f(z, &c or l); l = nx;`
+    (0098800c); 009a8a84 wanted the plain `L* nx = l->k4; f(s, l); l = nx;`.
+  - A copy loop with strictly alternating `lfs/stfs` or `lwz/stw` = the fields are an array (`float v[4]`, `u32 k[3]`): with named fields
+    GCC knows that two of them can't overlap and groups the loads (009b1b14).
+  - Two single-bit fields copied with one load and one store of the target byte: read both into locals, then write them (009b1b14).
+  - Bytes joined through memory (`stb; stb; lhz`): `u8 c[2]; … *(u16*)c` (00a01b4c; a union gives shifts).
+  - `return f(x) & 10` with `li r3,0; and` = an inline helper that returns the value and a mask outside (00a0cef4, still open).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 

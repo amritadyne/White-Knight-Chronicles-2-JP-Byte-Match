@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct T1 { char p[32]; void* k32; }; struct T3 { char p[8]; T1* k8; }; struct G { char p[72]; void* k72; char q[32]; T3* k108; void* k112; char q1[4]; void* k120; char q2[20]; void* k144; }; extern G* g_014a54b8; struct L { u32 z; L* k4; char p[8]; int k16; }; struct Q1 { char p[192]; }; struct LL { char p[4]; }; struct S { char p[272]; Q1 k272; LL k464; }; extern "C" { int fn_00bccf50(void*); int* fn_00bccf60(void*); L* fn_00c4c9d4(LL*); }
+extern "C" static void __attribute__((noinline)) stub_00985540(Q1* p0, L* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+extern "C" static void __attribute__((noinline)) stub_00987f28(S* p0, u32 p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+extern "C" int fn_0098800c(S* s) { if (!g_014a54b8->k108) return 0; T1* t = g_014a54b8->k108->k8; if (!t) return 0; void* x = t->k32; if (!x) return 0; Q1* z = &s->k272; int n = fn_00bccf50(x); int* a = fn_00bccf60(x); LL* ll = &s->k464; for (int i = 0; i != n; i++, a++) { L* l = fn_00c4c9d4(ll); while (l) { const L& c = *l; L* nx = c.k4; if (c.k16 == *a) stub_00985540(z, l); l = nx; } stub_00987f28(s, *a, 0); } return 1; }

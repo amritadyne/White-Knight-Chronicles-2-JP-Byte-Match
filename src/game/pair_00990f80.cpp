@@ -1,0 +1,5 @@
+#include "wkc2.h"
+extern const char g_01364d00[]; struct A1 { char p[48]; ~A1() __asm__("fn_00bccd00"); }; struct A2 { char p[68]; ~A2() __asm__("fn_00bcccf0"); }; struct A3 { char p[404]; ~A3() __asm__("fn_00bcd250"); }; struct A4 { char p[5316]; ~A4() __asm__("fn_009a9424"); }; struct A5 { char p[20832]; ~A5() __asm__("fn_009a6c1c"); }; extern "C" static void __attribute__((noinline)) stub_00981000(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" static void __attribute__((noinline)) stub_0097fe6c(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+struct Le { u32 a, b, c; ~Le() { stub_0097fe6c(this); } }; struct Ls { Le e[256]; u32 z[517]; ~Ls() { stub_00981000(this); } }; struct Q1 { A1 a; A2 b, c; char q[8]; }; struct B0 { const char* vt; char p[268]; ~B0() __asm__("fn_00bc8bb0"); }; extern "C" void fn_00bc8ba0(void*); struct B1 : B0 { ~B1() { vt = g_01364d00; fn_00bc8ba0(this); } }; struct D_00990f80 : B1 { Q1 q; char p1[19516]; Ls l; A5 a5; A4 a4; A3 a3; A2 a2, a1; A1 a0; ~D_00990f80(); };
+D_00990f80::~D_00990f80() { }

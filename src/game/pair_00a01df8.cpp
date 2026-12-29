@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct VM; struct HO { u32 a, b; }; struct TH { VM* v; char p[16]; HO o20, o28; TH* k36; }; struct S { VM* v; char p[36]; TH* k40; }; extern "C" { void* fn_00bc8b30(int); void fn_00bc8190(void*); VM* fn_009c22f8(VM*, int); void fn_009c0024(VM*, int); void fn_009c19a0(VM*); void fn_009c6a88(VM*, int, HO*); void fn_009c0590(VM*, HO*); void fn_009c0368(VM*); void fn_009c726c(VM*, int); void fn_009c03e4(VM*, int); }
+extern "C" { void thr0(); static void __attribute__((noinline)) stub_00a01da8(void* p0) { thr0(); } }
+inline void* operator new(unsigned int n, int) { return fn_00bc8b30(n); } inline void operator delete(void* p, int) { fn_00bc8190(p); } struct TH2 : TH { TH2() { stub_00a01da8(this); } };
+extern "C" TH* fn_00a01df8(S* s) { TH2* t = new (0) TH2; t->v = fn_009c22f8(s->v, 128); if (!t->v) __asm__ volatile ("tw 31,1,1"); fn_009c0024(t->v, 1); fn_009c19a0(t->v); fn_009c6a88(t->v, -1, &t->o28); fn_009c0590(t->v, &t->o28); fn_009c0368(t->v); fn_009c726c(t->v, -2); fn_009c03e4(t->v, 1); fn_009c6a88(s->v, -1, &t->o20); fn_009c0590(s->v, &t->o20); fn_009c03e4(s->v, 1); t->k36 = s->k40; s->k40 = t; return t; }

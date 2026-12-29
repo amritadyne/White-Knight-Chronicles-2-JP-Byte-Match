@@ -4450,5 +4450,9 @@ src/game/pair_00067394.cpp -O2 -fexceptions
 src/game/pair_003a33e8.cpp -O2 -fno-tree-loop-optimize
 src/game/pair_00846000.cpp -O2 -fno-tree-dce
 src/game/pair_007edbc0.cpp -O2 -fexceptions
+src/game/pair_00990f80.cpp -O2 -fexceptions
+src/game/pair_009911ec.cpp -O2 -fexceptions
+src/game/pair_00a01df8.cpp -O2 -fexceptions
+src/game/pair_00a1c8cc.cpp -O0
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing

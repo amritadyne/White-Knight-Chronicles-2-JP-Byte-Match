@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct N { N* a; N* b; char p[12]; u32 k20; char q[80]; char nm[4]; }; extern N* g_01530570; extern N* g_01530574; extern "C" { N* fn_00a1cb08(N*); void fn_00a1d2c8(N*); }
+extern "C" static N* __attribute__((noinline)) stub_00a1cd3c(char* p0) { N* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" N* fn_00a1c8cc(N* n) { N* o; if (!n) return 0; o = stub_00a1cd3c(n->nm); if (o) { if (o->k20 & 0x80) return 0; fn_00a1d2c8(fn_00a1cb08(o)); } if (n->k20 & 0x80) { if (!g_01530570) { g_01530570 = n; n->a = g_01530570; n->b = g_01530570; } else { n->a = g_01530570->a; n->b = g_01530570; n->a->b = n; n->b->a = n; } } else { if (!g_01530574) { g_01530574 = n; n->a = g_01530574; n->b = g_01530574; } else { n->a = g_01530574->a; n->b = g_01530574; n->a->b = n; n->b->a = n; } } return n; }
