@@ -300,6 +300,23 @@ Add a finished session's notes at the top of "Sessions".
   - **Saved thread-pointer base** (`addis r29,r13,0` kept across calls): plain `extern __thread` (initial-exec, relaxed by the linker), not `local-exec`.
     `tpl.py -d` now shows the relaxed pairs as equal, as check.py does. Family with vtable base 01368068: about 20 open functions (000affa0, 000aad7c, 000a838c, 000a10dc ...).
   - Two locals in swapped stack slots: GCC sorts small aggregates by size, so the higher one is the larger or the more aligned (000affa0).
+  - **Reference-counted handles (free through `fn_000f3500(0, p, size)`; 163 open EH functions, 370 KB, use them):**
+    the count sits in a base class with an *empty inline destructor*: `struct Rc0 { volatile int n; ~Rc0() {} int dec()
+    { --n; return n; } };`, `struct C20 : Rc0 { Se e[2]; operator delete }` (20 bytes), `struct C12 : Rc0 { Se e[1]; … }`
+    (12 bytes: `addi r9,r11,4; addi r9,r9,4`), `struct Se { u32 a; Hb h; }`. The empty destructor gives the extra landing
+    pads (`b` without a `mr`) and their order. Exact: 0008f474, 0017555c, 002cbfb8, 000c5d98.
+  - Destructor of a class that has virtual functions but a *non-virtual* destructor stores its vtable through a
+    `clrldi`-extended base pointer (002cbfb8). Plain `~X` with `virtual void v();` in the base.
+  - Member objects: a nested member's address is kept in a register (`addi r28,r27,6432`, then `lwzu r3,144(r28)`) when
+    the *last* members are inside the nested class too; an own destructor body (`if (f != -1) close(f);`) rather than a
+    member class for the first release settles the last line (002b97b8, 002ba07c, 002b9c10 = D1, D2, D0).
+  - Havok-derived classes (vtable base 01368068): base `R00 { virtual ~R00() {} }; R0 : R00 { u16 sz, rc; R0() : rc(1) {} }`,
+    class `operator new`/`delete` through `tls_00bdd1b0_0` (declared plain `extern __thread`), constructor parameters that
+    are only passed through must be declared; hkArray `{ T* d; int n, c; }` with `c = 0x80000000`. Exact: 000a838c,
+    000aad7c, 000affa0, 000afba0.
+  - `const T& x = o.accessor();` or `T* x = ar[i];` swaps two spill slots four bytes apart (000a838c).
+  - A second zero register for some `stw` is a float `0.0f`; member types (`bool`, pointer, float) decide the order of zero
+    stores: a random search over member types finds them.
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 
