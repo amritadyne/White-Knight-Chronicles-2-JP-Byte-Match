@@ -4604,5 +4604,12 @@ src/game/pair_002946b0.cpp -O2 -fexceptions
 src/game/pair_006134a8.cpp -O2 -fexceptions
 src/game/pair_00613594.cpp -O2 -fexceptions
 src/game/pair_009811f4.cpp -O2 -fexceptions
+src/game/pair_000c5f88.cpp -O2 -fexceptions
+src/game/pair_001f62f4.cpp -O2 -fexceptions
+src/game/pair_004c6360.cpp -O2 -fexceptions
+src/game/pair_0052f0fc.cpp -O2 -fexceptions
+src/game/pair_0057fa48.cpp -O2 -fexceptions
+src/game/pair_005f511c.cpp -O2 -fexceptions
+src/game/pair_00985f9c.cpp -O2 -fexceptions
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing

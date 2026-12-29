@@ -1,0 +1,9 @@
+#include "wkc2.h"
+struct EE; struct HD { u32 k0, k4; u16 h8; HD() __asm__("fn_00556538");  ~HD() __asm__("fn_00556554"); u8 ok() __asm__("fn_0055b318"); };
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) void stub_0057d1d4(void* a0, u16 a1) { fn_00bc3c80(0); __asm__ __volatile__("" : : "r"(a0), "r"(a1)); }
+struct R4 { u8 a, b, c, d; u32 z; }; struct S; struct T5 { char q[8]; u16 h8; }; struct P { u16 h0; char q[12]; s16 h14; char r[3]; u8 b19; T5* k20; }; struct S { u32 k0; void* k4; void** k8; void* k12; }; struct Q { char q[5]; u8 b5; };
+extern "C" { void fn_00563b0c(void*, void*, HD*, u16); Q* fn_00575a50(void*, u32); void* fn_00559768(HD*); u8 fn_005a37e8(void*); u8 fn_005603e8(void*, u16, u32); u16 fn_00559934(HD*); s8 fn_005636e8(u32, u16, u32); }
+extern "C" void fn_00bc3c80(void*); extern "C" __attribute__((noinline)) R4 stub_0057f9b0(void* a, void* b, T5* c, int d) { R4 r; fn_00bc3c80(0); __asm__ __volatile__("" : : "r"(a), "r"(b), "r"(c), "r"(d), "r"(&r)); return r; }
+extern "C" void fn_0057fa48(S* s, P** pp) { void** g = s->k8; void* w = s->k12; T5* t = (*pp)->k20; void* z = g[0]; u16 id = t->h8; void* y = s->k4; HD h; fn_00563b0c(z, w, &h, id); R4 r = stub_0057f9b0(z, w, t, 1); if (!h.ok() || r.d) { Q* q = fn_00575a50(w, (*pp)->h14); if (q) q->b5 = 2; stub_0057d1d4(y, (*pp)->h0); return; }
+ u8 k = fn_005a37e8(fn_00559768(&h)); if (k || !fn_005636e8(h.k0, fn_00559934(&h), 0x874f66fc)) (*pp)->b19 = 1; else (*pp)->b19 = 0; if (fn_005603e8(g, id, 0xdec4faf5)) { Q* q = fn_00575a50(w, (*pp)->h14); if (q) q->b5 = 2; stub_0057d1d4(s->k4, (*pp)->h0); } else { Q* q = fn_00575a50(w, (*pp)->h14); if (q) q->b5 = 1; } }

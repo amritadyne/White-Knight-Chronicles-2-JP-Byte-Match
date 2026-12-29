@@ -16,6 +16,22 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, `throw()` decides functions with cleanup code (2026-12-29, 11:00 landing)**
+  - **Solved**: 0046df90 001bb138 000cd5a0 001ef280 002946b0 00294508 009811f4 006134a8 00613594 001b0a78 001f0a70 (1,788 bytes) 001f13f0 (1,776) 000c5f88
+    001f62f4 0052f0fc 00985f9c 00096f24 004c6360 005f511c 0057fa48; before those 001394d8 00139988 003a56e8 003aae5c 0049f28c 0051b728 0051b918.
+  - **`throw()` on the right callees.** A call that may throw ends a basic block, so it changes register ties, where zeros and addresses are shared, the
+    schedule and the order of landing pads. `tools/research/eh/thr.py` toggles it on each callee; one sweep over 92 drafts solved five and cut others from
+    329 to 177 or from 41 to 5 lines. A stub in the same file must contain a call that may throw, or its callers lose their landing pads.
+  - **Compare with register numbers masked** (`tools/research/eh/nsc.py`): one swapped register no longer hides that the shape is right. `wt.py` writes and
+    varies a draft with that score, `mix.py` finishes it by random search; seven new functions of 350 to 620 bytes were written in under an hour that way.
+  - **Anonymous unions change the schedule**: a direct member access of a union conflicts with every other memory access: 003a56e8, 003aae5c, 0049f28c, 0046df90.
+  - A constant passed as `const T&` stays in the register that already holds it. An explicit destructor call on a member (`((Hy*)&h)->~Hy();`) gives
+    `addi r0,r1,136; clrldi r31,r0` (001f62f4, 0052f0fc; same buffer class in 001f6518 00067f60 000685c8 001cbed8 0051df6c 000e1220 005ddd84).
+  - `if (x) {...} else {fail}` against `if (!x) {fail}` decides whether the zero register survives (001f0a70). An inlined predicate's return type (`int` or
+    `const char*`) decides which block goes far. `if (h.ok()) if (f(&h)) r = 1;` differs from `&&` (005f511c). An 8-byte struct result moves the next
+    object on the stack by 8 (0057fa48). A `const char*` structure filled with zero and then with a saved value stores the member twice (00325ffc).
+  - Landing pad `cmpdi r4,-1; bl __cxa_call_unexpected`: the function itself, or one inlined in it, is declared `throw()` and calls something that may throw (00226040, 001c5fcc).
+  - Near: 005522e4 00552abc (argument order before fn_00562b3c, 3 lines), 00325ffc (one swapped `add`), 0056bd80, 00553834 (one `clrldi`), 00582de4, 0082c894, 0014afd8.
 - **Heron, more handle functions (2026-12-29, 09:40 landing)**
   - **Solved**: 001e84d8 001b8d00 00066714 0068fdbc 001e1b20 001dfc30 001e0010 000f2ef8 002d6740 001eabb4 001ea3e4 001e9dd8 001ebca0.
   - **Copy constructor with an early return** (`p = o.p; if (!p) return; p->addref();`) gives other block orders than `if (p)`: 001dfc30, 001e0010.
