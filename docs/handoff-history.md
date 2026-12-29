@@ -16,6 +16,22 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, the network manager's request and state functions (2026-12-29, 15:10 landing).** The callers of
+  `fn_000f9420` (0xf9xxx to 0x111xxx) share one set of idioms. Exact now: 000fbe64 000fb8b4 000fc920 000fb5e4 000fbc24
+  000fb6c8 00105118 00111aa8 000fe42c 00104558 0010f2f8 001016e4 0010003c 000fc83c 00111400 00106224 0010221c 000ff144
+  00108444 and more.
+  - *Request:* `Q q; memset(&q, 0, 20); q.t = id;` then the local starter `fn_000faf54(s, &q)`. The argument is stored by
+    copying the whole struct. `find(s, id)` returns null when the state isn't running.
+  - *Clearing a state* is `__builtin_memset(this, 0, 20)`: the stores come out in the order 16, 0, 4, 8, 12. A byte
+    array cleared through a method (`x.cl()` with memset on `this`) gives single `stb`s.
+  - *A two-bit flag cleared* with `rldicl r,r,N,2; rotldi` is two neighbouring one-bit fields set to 0, not a two-bit
+    field (that gives `rldimi` with a zero). A bit of a u32 at the top of a u64 tested with `rldicl r,r,47,63`: a `u64`
+    bitfield read through an `int` getter that masks with `& 1`.
+  - *State handlers* are `int f(S* s, P* p)` with a plain `switch (p->h6)`: the odd `cmpwi 1; beq; cmplwi 1; bge` comes
+    from the switch itself. Cases that share a body (`case 1: case 3:`) explain a jump into the last case.
+  - *Web requests* (`fn_00138ec8`, about 20 functions): `R r = { 34, id, 0, 0 }; P a[] = { { "i_app_id", 5, V() }, ... };`
+    with `App* app = g->k144;` before both. Then `p->h6 = n; p->f12 = 0;` in that order.
+  - A result set with `li rN,-1` out of line comes from an inline helper with an early return (0012c0b4, 5 left).
 - **Heron, sprites, block layout and a small-edit search (2026-12-29, 13:35 landing)**
   - **Solved**: 0068d81c 0068de6c 004c2bd0 (sprite draws of 1.8 to 2.1 KB) 005bd00c 005b4b50 0057ca60 00342028 003894a8 00389918
   - **`tools/research/eh/stx.py ADDR SECONDS`** (new): for a draft that differs only in a few registers or in
