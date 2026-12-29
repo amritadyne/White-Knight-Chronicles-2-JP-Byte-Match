@@ -819,3 +819,5 @@
 00d738a8 4 kx.cpp -O3 -fno-strict-aliasing -fno-exceptions
 00c894f0 8 kx.cpp -O3 -fno-strict-aliasing -fno-exceptions
 00f03e80 3 kx.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00d92a68 14 00d92a68.cpp -O3 -fno-strict-aliasing -fno-exceptions
+00f7ca78 2 00f7ca78.cpp -O3 -fno-strict-aliasing -fno-exceptions

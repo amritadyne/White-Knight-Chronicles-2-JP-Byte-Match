@@ -1,0 +1,17 @@
+00c894f0 src/game/hk3_00c894f0.cpp:._Z2f_RK2M3f
+00c8af54 src/game/hk3_00c8af54.cpp:._Z1fj
+00c8c034 src/game/hk3_00c8c034.cpp:._Z1fff
+00cca938 src/game/hk3_00cca938.cpp:._ZN1XD2Ev
+00d83a18 src/game/hk3_00d83a18.cpp:._ZN2XM2exEv
+00da0088 src/game/hk3_00da0088.cpp:._Z1fRKfS0_
+00dbcac4 src/game/hk3_00dbcac4.cpp:._ZN2Ga2clER2Ow
+00dbd414 src/game/hk3_00dbd414.cpp:._Z10f_00dbd414RK11Cd_00dbd414S1_RK11In_00dbd414P11Mg_00dbd414
+00dd5068 src/game/hk3_00dd5068.cpp:._ZN2SM1wERK1Qi
+00ddb4b0 src/game/hk3_00ddb4b0.cpp:.xg
+00e794bc src/game/hk3_00e794bc.cpp:._Z1fPv
+00ef6988 src/game/hk3_00ef6988.cpp:._ZNK2CP2giER2Ci
+00f026c8 src/game/hk3_00f026c8.cpp:._ZNK2PF1wER2Oa
+00f53560 src/game/hk3_00f53560.cpp:._ZN2VA1cEf
+00f55630 src/game/hk3_00f55630.cpp:._ZNK2Vm2svEPK2SIiPv
+00f57128 src/game/hk3_00f57128.cpp:.xg
+00f59718 src/game/hk3_00f59718.cpp:._ZN2WC1iEPK2VIRK2SL
