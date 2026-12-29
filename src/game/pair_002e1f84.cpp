@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct E { E* nx() { return (E*)((char*)this + k2); } u16 k0, k2; union { float f4; u8 b4; }; }; typedef int (*FN)(E*, u32, float); struct P { u32 k0; E* k4; E* k8; FN* k12; u32 k16; float f20; };
+enum RT { R0, R1 }; extern "C" RT fn_002e1f84(P* p, float t) { int f = 0; if (t == 0.0f) return R0; for (;;) { E* e = p->k4; int r = p->k12[e->k0](e, p->k16, t); if (r == 2) return R1; if ((int)(e->f4 * 10000.0f) == 0) { if (f) return R0; f = 1; } p->f20 += t; float d = e->f4 - p->f20; if (d > 0.0f) return R0; if (r == 1) return R0; p->f20 = 0; u32 z = (u32)p->k4; z += e->k2; u32 y = (u32)p->k8; p->k4 = (E*)z; if (z == y) return R0; if (d <= 0.0f) t = __builtin_fabsf(d); if (t == 0.0f) return R0; } return R0; }

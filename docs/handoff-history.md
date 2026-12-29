@@ -186,6 +186,22 @@ Add a finished session's notes at the top of "Sessions".
     `rlwinm`: put it in a getter with two returns, `bool fl() const { if ((w >> 19) & 1) return true; return false; }`
     (00258720). For a byte flag that GCC widens to a `ld`, `int fl() const { return (b16 >> 6) & 1; }`
     on a `u8` view (00258afc).
+  - One-bit flags declared `bool b:1` (not `u64 b:1`) inside a 64-bit flag word:
+    the test is `rldicl r9,r0,N,63; cmpdi r9,0` (cr0) or a byte load followed by
+    `rldicl r9,r0,57,7; cmpdi r9` (00347178, 0034c9f0).
+  - A load that comes *after* the register saves at the function entry: the field
+    has alias set 0, `union { u16 st; u8 b0[2]; }` (002ac300, 002ac500);
+    `un8.py` tries it on every field and improved 77 of 2,718 drafts.
+  - Script commands `(AG* a, int n)`: the argument reader that takes a name or a
+    hash increments inside each branch: `u32 id2(AG*& a) { if (a->a != 2) return
+    geti(a++); return hash(gets(a++)); }`; then `addi r31,r3,8` stands before the
+    first call (0034e8e0). With a single later use GCC sinks the increment.
+  - Inline helpers taking the value by `const int&` load it after their first call
+    (00286354, 00286fd8).
+  - Several loops over one array: `E* e = &a[i]` in the first ones, a walking
+    pointer in the others; `bool` flags so that the count isn't reloaded (002a4bb0).
+  - `for (...) if (a[i] == k) return i;` in an inline whose result is tested gives
+    `mr r29,i; addi i,i,1` before the compare (speculative copy of the result).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 

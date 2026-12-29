@@ -1,0 +1,5 @@
+#include "wkc2.h"
+extern "C" u32 fn_000769b4(void*, const char*, int, int, int, int);
+extern u32 g_011aff30[];
+struct S; struct M; struct T; struct A; struct E; extern "C" { M* fn_002bde9c(S*); T* fn_002beb54(S*, u32); A* fn_002cd060(T*); u32 fn_002dabd8(A*); u32 fn_002dac3c(A*, u32); E* fn_002bdcfc(S*); E* fn_002cd100(E*); u32 fn_002cd048(E*); const char* fn_002d8840(M*, u16); char* fn_00bc31f0(char*, const char*); u32 fn_002d82a0(M*); void fn_002cd27c(T*, u32, int); }
+extern "C" void fn_002b0470(S* s) { if (!s) return; M* m = fn_002bde9c(s); if (!m) return; T* t = fn_002beb54(s, fn_000769b4(g_011aff30, "bk_stop", 0, -1, 0, 0)); if (!t) return; A* a = fn_002cd060(t); if (!a) return; u32 n = fn_002dabd8(a); if (!n) return; char buf[256]; for (u32 i = 0; i < n; i++) { u32 k = fn_002dac3c(a, i); bool f = false; for (E* e = fn_002bdcfc(s); e; e = fn_002cd100(e)) { __builtin_strcat(fn_00bc31f0(buf, fn_002d8840(m, fn_002cd048(e))), "_col"); if (k == fn_000769b4(g_011aff30, buf, 0, -1, 0, 0)) { f = true; break; } } if (fn_002d82a0(m) <= 67) f = true; fn_002cd27c(t, i, !f); } }
