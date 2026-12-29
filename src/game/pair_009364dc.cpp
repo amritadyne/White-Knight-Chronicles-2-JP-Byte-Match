@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct Ct { u32 a; int n; }; struct Ob { virtual void v0(); virtual void v1(); Ct* c; }; struct Hb { u32 v; u32* k4; u32 k8; u32 k12; }; struct Wh { u32* k0; u32 k4; Wh(Hb* e) : k0(0), k4(0) { k0 = e->k4; k4 = e->k8; add(); } Ob* get() const { if (!k0) return 0; return (Ob*)(*k0 + k4); } void add() { get()->c->n++; } void free() { if (k0) { Ob* o = (Ob*)(*k0 + k4); if (--o->c->n == 0) o->v1(); k0 = 0; k4 = 0; } } ~Wh() { free(); } Wh& operator=(const Wh& o) { if (this != &o) { free(); k0 = o.k0; k4 = o.k4; if (k0) ((Ob*)(*k0 + k4))->c->n++; } return *this; } };
+struct Hp { virtual void* al(int, u32, u32**, u32*, int); virtual void fr(int, u32, u32*, u32); }; extern Hp* g_0150c410; struct S { char q[12]; void* k12; char r[8]; Wh k24; };
+struct X : Hb { char q[356]; X(void*, void*) __asm__("fn_009355a8"); void* operator new(__SIZE_TYPE__ n) { u32* a; u32 b; Hb* p = (Hb*)g_0150c410->al(4, n, &a, &b, 1); p->k4 = a; p->k8 = b; p->k12 = n; return p; } void operator delete(void* q) { Hb* p = (Hb*)q; g_0150c410->fr(4, p->k12, p->k4, p->k8); } };
+extern "C" void fn_009364dc(S* s, void* b) { s->k24 = Wh(new X(s->k12, b)); }

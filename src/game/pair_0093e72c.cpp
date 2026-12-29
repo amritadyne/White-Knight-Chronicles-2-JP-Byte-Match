@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct Ct { u32 a; int n; }; struct Ob { virtual void v0(); virtual void v1(); Ct* c; char q[36]; int k44; }; struct Wh { u32* k0; u32 k4; Wh() : k0(0), k4(0) {} Ob* get() const { if (!k0) return 0; return (Ob*)(*k0 + k4); } Ob* op() const { return (Ob*)(*k0 + k4); } void add() { ((Ob*)(*k0 + k4))->c->n++; } void free() { if (k0) { Ob* o = (Ob*)(*k0 + k4); if (--o->c->n == 0) o->v1(); k0 = 0; k4 = 0; } } ~Wh() { free(); } Wh& operator=(const Wh& o) { if (this != &o) { free(); k0 = o.k0; k4 = o.k4; if (k0) add(); } return *this; } };
+struct Ar { Wh* p; int n; }; struct S { char q[52]; Ar a; };
+extern "C" void fn_0093e72c(S* s, Ob* e) { Ar* a = &s->a; int i = e->k44; int l = a->n - 1; a->p[i] = a->p[l]; a->p[i].op()->k44 = i; a->p[l] = Wh(); a->n--; }

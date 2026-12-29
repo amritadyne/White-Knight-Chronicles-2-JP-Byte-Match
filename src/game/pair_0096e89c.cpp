@@ -1,0 +1,6 @@
+#include "wkc2.h"
+template <class T, class U> static inline void stc_(T& d, const U& v) { d = (T)v; }
+extern "C" { void fn_00b2decc(void*); void fn_00b2df78(void*); } struct Rb { void* p; Rb() : p(0) {} Rb(void* q) : p(q) { if (p) fn_00b2df78(p); } Rb(const Rb& o) : p(o.p) { if (p) fn_00b2df78(p); } void free() { if (p) { fn_00b2decc(p); stc_(p, 0); } } Rb& operator=(const Rb& o) { if (this != &o) { free(); p = o.p; if (p) fn_00b2df78(p); } return *this; } ~Rb() { free(); } };
+struct mem_pool { u32 a, b, c; mem_pool(int) throw() __asm__("fn_00bc8a30"); }; void* operator new(__SIZE_TYPE__ n, mem_pool p) throw() __asm__("fn_00bc8aa0");
+struct Bs { virtual void v0(); u32 a, b, c; Bs() __asm__("fn_00bcc150"); ~Bs() __asm__("fn_00bcc170"); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); }; struct E { char q[72]; Rb k72; Rb k76; char r[32]; E() { i(); } void i() __asm__("fn_0097a418"); }; struct Mm { u8 q[176]; E e[256]; Mm() { i(); } void i() __asm__("fn_0097b4b0"); }; struct X : Bs { Mm m; char t[64]; virtual void v0(); X() {} }; struct S { u32 a; X* k4; };
+extern "C" void fn_0096e89c(S* s) { if (s->k4) return; X* x = new (mem_pool(14)) X; stc_(s->k4, x); x->v7(); }
