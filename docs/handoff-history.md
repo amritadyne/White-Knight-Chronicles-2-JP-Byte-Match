@@ -16,6 +16,16 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, movie player / monitor lock family (2026-12-29, 18:30 landing).** Exact now: 000e5214 000eb1cc 000eb2a8 000e52f0 000e7be8 000e4b64 000eb5b0 000eb3f0 000e49cc 000e86ec 000e57d0 000eac38 000e5e68 000e5f88 000e2f44 000e7250 00105de0. What solved them:
+  - Lock, wait and signal (000e956c 000e9538 000e950c 000e94b0) are inline methods that pass `(u32)this`; so are calls on sub-objects, `((U*)&s->p[off])->m()`. 000e2f44 is only such calls and matched at the first try.
+  - Debug prints: `fn_00bc4a20(fmt, (u64)g_name + N, (u32)r, file, line)`. `beq-`/`bne-` in error checks = `__builtin_expect`.
+  - `extern const T g` lets GCC move the loads of `g` across stores. Tool: `build/heron/cst.py` (tries it on each extern of a draft; few gains over all drafts).
+  - A function-local `static` guard was emulated with a pad global defined in the same file (000eac38).
+  - An early `return` on a pointer null test gives `beq` to the shared epilogue; on a u32 it gives `bne` and a copied epilogue.
+  - Common error tail: `s->e = x; goto o; ... o: if (s->e < 0 && s->e != -5) {...}`, testing the member, not a local.
+  - `if (cond && f()) return;` before a shared tail against `bne`: `if (!cond || !f()) goto g; return; g:` (00105de0).
+  - A bitfield is accessed with `ld`/`std` or `lwz`/`stw` depending on the known alignment of the local that holds it.
+  - Open: 000ecb54, 000e9090, 000ebaa0, 000e5a54, 000e5438, 000e8310, 000e28e4, 000e798c, 000e6108, 000e2284, 000e0360.
 - **Heron, flag words, state handlers and event sends (2026-12-29, 17:00 landing).** Exact now: 001086a8 001079b0
   00105208 00121bc0 00100b38 000f4408 000f6964 000f6a00 000f76cc 000f83f0 009aca4c.
   - **`rlwinm r,r,32-n,1,31; rotlwi r,r,n` is a plain mask: `w &= ~(1 << n)`** on a `u32` (`u8` and `u16` too), and
