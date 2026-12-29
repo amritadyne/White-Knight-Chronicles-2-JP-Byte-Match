@@ -16,7 +16,7 @@ about the compiler and the lifter is in
 
 ## Current state
 
-**42,148 of 51,929 functions match** (35.43% of the code, 2,132 units
+**42,181 of 51,929 functions match** (35.61% of the code, 2,153 units
 complete), 2026-12-24. Update this number and the README's with every push.
 
 What is left, by how close the lifted code gets (functions, KB of code;
@@ -134,7 +134,7 @@ Grep the history for an address before you start on it.
   replaces it (it cost matches on main once). Grep for the name first.
 - After changing what `lift.py` writes, run `hkgen.py` and check that nothing
   in `src/hk/` was deleted: the generators parse the lifter's text.
-- Wrong callees and wrong constants still match: run `tools/research/callees.py` (6 left) and `tools/research/tocvals.py FILE...` (values behind the TOC).
+- Wrong callees still match: run `tools/research/callees.py` (6 left). Wrong constants (floats, strings, addresses) are a `warning:` in `check.py` and stop a landing; `try.py` shows them too. Old ones: `config/constants_known.txt`.
 - Compare matched **sets**, not totals: `tools/research/lost.sh`, or
   `matchset.py` when one address has two results (check.py keeps the last).
 - Extra typedefs in `include/wkc2.h` change operand order elsewhere; use a

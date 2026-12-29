@@ -110,7 +110,7 @@ void fn_00b006a8(state_set* s, int a, int b) {
 }
 
 void fn_00b00738(state_set* s, float v) {
-    s->set<u16>(18, (int)(v * 8.0f));
+    s->set<u16>(18, (int)(v * 256.0f));
 }
 
 void fn_00b00dd4(state_set* s, u32 v) {

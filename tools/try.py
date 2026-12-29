@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check
 from check import compare, compile_all, reloc_masks
 from common import ROOT, Object, Original, load_functions
+from constants import Constants, message
 from diff import instructions, objdump
 
 
@@ -34,6 +35,7 @@ def main():
     if isinstance(result, str):
         raise SystemExit(result)
     orig, functions = Original(), load_functions()
+    constants = Constants(orig)
     obj = Object(result)
     alias = {s: int(a, 16) for s, a in re.findall(r'^// as (\S+) ([0-9a-f]{8})$', src.read_text(), re.M)}
     for name, section, start, size in obj.functions():
@@ -45,6 +47,9 @@ def main():
         theirs = orig.read(address, functions[address])
         fuzzy, exact = compare(ours, theirs, reloc_masks(obj, section, start, size))
         print(f'{address:08x} {fuzzy:6.2f}% {"MATCH" if exact else ""}')
+        if exact:
+            for d in constants.differences(obj, section, start, size, address, functions[address]):
+                print(f'  wrong constant: {message(address, d)}')
         if '-d' in sys.argv and not exact:
             a = instructions(objdump(['-D', f'--start-address={address:#x}',
                                       f'--stop-address={address + functions[address]:#x}', 'orig/EBOOT.elf']))
