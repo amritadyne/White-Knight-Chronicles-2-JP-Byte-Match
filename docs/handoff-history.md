@@ -16,6 +16,21 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, short unwritten game functions in batches (2026-12-29, evening).** Exact now: 003629ec 0044e89c 0057b4a8
+  006784e0 007feda8 00933e88 00063cc0 004d7720. What solved them:
+  - `rldicl r,r,k,63; cmpwi; bne B; A…; B…`: `switch (s->bit()) { default: { B } case 0: { A } }` with an `int` bit-field
+    getter and the **default case first**. An `if` gives `rlwinm` (006784e0).
+  - 4-byte ids passed as `struct Id { int v; bool ok() const { return v != -1; } }` by value: plain `cmpwi r4,-1`, no extension.
+  - Parameters and fields typed `u32` when the target has no `extsw` before a call; the call result goes in a local first
+    when another argument is loaded after the call (007feda8). `u32`/pointer (`clrldi`) or `int` (`extsw`) of each callee's
+    parameters is read off the listing (00063cc0).
+  - Vector locals declared in reverse (`VC c, b, a;`) give ascending stack slots (00933e88). A zero vector written
+    `(vector float){0,0,0,0}` is `vxor` and shared; `vec_splat_u32(0)` is `vspltisw` with copies (004d7720).
+  - Values computed only when a loop runs: `if (a != e) { …; do { … } while (++a != e); }` (004d7720).
+  - `enum YN { NO, YES }` as return type = `clrldi r3,r3,63`. `int g[][2]` indexed `[i][1]` = offset register `i*8+4`.
+  - Script command with many arguments: one statement `T pN = f(&a[N]);` each (0044e89c). A global whose TOC slot is
+    followed by `addi rX,r9,4` is defined in the file (0057b4a8).
+  - An early `return r;` for the "nothing there" case in place of a wrapping `if` moves that block to the end.
 - **Heron, more small game functions (2026-12-29, 19:15 landing).** Exact now: 000c4da0 000df660 000d25e0 004ed66c
   004eda1c 00103438 00118cc4 00308bd4 00301680 0034012c 00340500 002f5c18 004c2a84 003462bc 0098a804 0037a0b8.
   - **Whether a callee returns something decides the order of the arguments** even when the result is dropped. The

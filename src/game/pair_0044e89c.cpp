@@ -1,0 +1,6 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct Sv { u32 t, v; }; struct H { u32 k0; s16 h4, h6, h8, h10, h12, h14, h16, h18; int z[3]; }; struct R { int k0; H a, b; }; struct E { char p[32]; R* k32; char q[8]; }; struct G { int z; u16 h4; char p[1310]; int k1316; E* k1320; };
+extern "C" { extern G* g_014faad8; int fn_00041b4c(Sv*); u16 fn_004367a4(u32); }
+extern "C" int fn_0044e89c(Sv* a, int n) { u32 p0 = fn_004367a4(fn_00041b4c(a++)); u32 p1 = fn_004367a4(fn_00041b4c(a++)); int p2 = fn_00041b4c(a++); int p3 = fn_00041b4c(a++); u32 p4 = fn_004367a4(fn_00041b4c(a++)); u32 p5 = fn_004367a4(fn_00041b4c(a++)); int p6 = fn_00041b4c(a++); int p7 = fn_00041b4c(a++); int p8 = fn_00041b4c(a++); int p9 = fn_00041b4c(a++); int p10 = fn_00041b4c(a++); int p11 = fn_00041b4c(a++); int p12 = fn_00041b4c(a++); int p13 = fn_00041b4c(a++); int p14 = fn_00041b4c(a++); int p15 = fn_00041b4c(a++); int p16 = fn_00041b4c(a++); int p17 = fn_00041b4c(a++); R* r = &g_014faad8->k1320[g_014faad8->k1316].k32[g_014faad8->h4]; H* x = &r->a; H* y = &r->b; x->k0 = p0; x->h4 = p2; x->h6 = p4; x->h8 = p6; x->h10 = p8; x->h12 = p10; x->h14 = p12; x->h16 = p14; x->h18 = p16; y->k0 = p1; y->h4 = p3; y->h6 = p5; y->h8 = p7; y->h10 = p9; y->h12 = p11; y->h14 = p13; y->h16 = p15; y->h18 = p17;  return 1; }
