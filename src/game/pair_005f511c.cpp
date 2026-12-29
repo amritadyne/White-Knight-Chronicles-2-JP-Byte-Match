@@ -1,0 +1,6 @@
+#include "wkc2.h"
+struct EE; struct HD { u32 k0, k4; u16 h8; HD() __asm__("fn_00556538"); HD(void*) __asm__("fn_00552830"); ~HD() __asm__("fn_00556554"); u8 ok() __asm__("fn_0055b318"); };
+struct A8 { char q[272]; void* k272; }; struct A7 { u32 a, b; A8* k8; }; struct A6 { char q[108]; A7* k108; }; extern A6* g_014a54b8;
+struct EE { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void* v7(int); }; struct S { char q[4456]; u16 h; };
+extern "C" { void* fn_003fd62c(void*, u16, int, int); u16 fn_003fa250(void*); EE* fn_003fd1c8(void*, u16); u8 fn_00557194(HD*); }
+extern "C" int fn_005f511c(S* s) { A7* y = g_014a54b8->k108; if (y) { A8* x = y->k8; if (x) { void* m = x->k272; if (m && fn_003fd62c(m, s->h, 0, 0)) { u16 n = fn_003fa250(m); bool r = 0; for (u16 i = 0; i != n; i++) { EE* e = fn_003fd1c8(m, i); if (e) { HD h; h = HD(e->v7(3)); if (h.ok()) if (fn_00557194(&h)) r = 1; } } return r; } } } return 0; }

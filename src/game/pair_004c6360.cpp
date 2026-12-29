@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct Ob { char q[32]; Ob(u32) __asm__("fn_000c7484"); ~Ob() __asm__("fn_000c5c44"); };
+struct S { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(void*); virtual void* v13(); virtual void v14(void*); virtual void v15(); virtual void v16(void*); char q[24]; u32 k28; };
+extern "C" { int fn_000c52a8(Ob*, void*); void fn_000c5104(Ob*, void*, u32); void fn_000d50c4(void*, void*, int); void fn_000c4ac8(Ob*, void*); void fn_000c51c0(Ob*, void*); }
+extern "C" void fn_004c6360(S* s, void* a) { s->v12(a); s->v14(a); void* p = s->v13(); { Ob o(s->k28); int n = fn_000c52a8(&o, a); for (int i = 0; i != n; i++) { fn_000c5104(&o, a, i); fn_000d50c4(p, a, 0); fn_000c4ac8(&o, a); } fn_000c51c0(&o, a); } s->v16(a); s->v11(); }
