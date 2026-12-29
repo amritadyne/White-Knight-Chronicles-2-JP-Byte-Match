@@ -1,0 +1,2 @@
+#include "wkc2.h"
+struct T2 { union { u32 a; float f; }; u32 b; }; struct S { char p[24]; union { T2* e; char e__[4]; }; }; extern "C" static void __attribute__((noinline)) stub_0003fbf4(S* s) { __asm__ volatile ("" : : "r"(s)); } extern "C" { void fn_0003fd6c(S* s, T2 v, u32 c) { stub_0003fbf4(s); *s->e++ = v; } }

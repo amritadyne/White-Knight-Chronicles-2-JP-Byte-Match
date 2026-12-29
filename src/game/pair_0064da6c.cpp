@@ -1,0 +1,15 @@
+#include "wkc2.h"
+struct Y; struct N { char p[404]; Y* k404; };
+struct L { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84(); virtual void v85(); virtual void v86(); virtual void v87(); virtual void v88(); virtual u8 v89();  };
+struct WW; struct GG { WW* k0; }; extern GG* g_014fae3c; struct S { char p[46]; s16 h46; char q[314]; u16 h362, z; s16 h366; };
+extern "C" L* fn_002e4124(WW*);
+extern "C" static u8 __attribute__((noinline)) stub_0064d844(S* p0) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" static u8 __attribute__((noinline)) stub_0064cd44(S* p0) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" u8 fn_00321df4(L*);
+extern "C" u8 fn_00320a14(L*);
+extern "C" u8 fn_00321cb4(L*);
+extern "C" static u8 __attribute__((noinline)) stub_0064d5c4(S* p0, u32 p1) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+extern "C" u32 fn_00048e64(N*, u32, u32);
+extern "C" void fn_0004ec18(N*, Y*, u32, int, u32);
+
+extern "C" int fn_0064da6c(S* s, const N* n0) { if (!n0) return 0; N* n = (N*)n0; Y* y = n0->k404; WW* w = g_014fae3c->k0; L* x = fn_002e4124(w); u32 c = 0x7F7F7FFF; bool f = false; if (s->h366 < s->h362 && !stub_0064d844(s) && !stub_0064cd44(s) && x->v89() && !fn_00321df4(x) && !fn_00320a14(x) && !fn_00321cb4(x)) { c = 0xDCD7D2FF; f = true; } for (int i = 0; i < 10; i++) { u32 k = 0x7F7F7FFF; if (!f || stub_0064d5c4(s, s->h46 + i)) k = c; fn_0004ec18(n, y, fn_00048e64(n, 72, 500) + i, 0, k); } return 1; }

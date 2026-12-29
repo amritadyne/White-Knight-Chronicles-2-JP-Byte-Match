@@ -1,0 +1,2 @@
+#include "wkc2.h"
+extern "C" static int __attribute__((noinline)) stub_0018aa70(void* a, int b, void* c, float d, float e, int f, int g, int h, int i) { int r; __asm__ volatile ("" : "=r"(r) : "r"(a), "r"(b), "r"(c), "f"(d), "f"(e), "r"(f), "r"(g), "r"(h), "r"(i)); return r; } template<class T> inline const T& mx(const T& a, const T& b) { return a < b ? b : a; } extern "C" { void fn_0018ce70(void* a, int b, void* c, float d, float e, int x, int y) { stub_0018aa70(a, b, c, d, e, -x, x, mx(-y, 0), mx(y, 0)); } }

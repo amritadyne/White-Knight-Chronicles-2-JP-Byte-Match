@@ -1,0 +1,2 @@
+#include "wkc2.h"
+struct H { u32 z[2]; int k; }; struct V { u32 a, b; bool any() const { return a || b; } }; struct P { char p[80]; V v; char q[44]; H* a; H* b; }; extern "C" { u32 fn_009719fc(void* s, P* p) { u32 r = 0; if (p) { H* ha = p->a; H* hb = p->b; int a = 0; if (ha) a = ha->k; int b = 0; if (hb) b = hb->k; r = a ? 0xe00000 : 0; if (b) r = r | 0x1200000; if (p->v.any()) r |= 0x2000000; } return r; } }
