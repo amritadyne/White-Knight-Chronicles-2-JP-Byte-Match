@@ -1,0 +1,13 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct R2 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual u32 v7(int);}; struct W2 { char p[272]; void* k272; }; struct G1 { char p[8]; W2* k8; int z; u8 b16; }; struct G2 { char pad0[72]; void* k72; char pad76[32]; G1* k108; char pad112[8]; void* k120; void* k124; void* k128; char pad132[12]; void* k144;  }; char ckG272[__builtin_offsetof(G2, k72) == 72 ? 1 : -1]; char ckG2108[__builtin_offsetof(G2, k108) == 108 ? 1 : -1]; char ckG2120[__builtin_offsetof(G2, k120) == 120 ? 1 : -1]; char ckG2124[__builtin_offsetof(G2, k124) == 124 ? 1 : -1]; char ckG2128[__builtin_offsetof(G2, k128) == 128 ? 1 : -1]; char ckG2144[__builtin_offsetof(G2, k144) == 144 ? 1 : -1];
+ extern "C" { extern G2* g_014a54b8; }
+struct H { char p[57]; u8 b57; }; struct P { char p[508]; void* k508; }; struct G3 { P* k0; char p[96]; void* k100; char q[40]; void* k144; char r[12]; void* k160; }; extern "C" { extern G3* g_014fae3c; void fn_003340b0(void*, int); H* fn_002919b8(void*, u32); void fn_00310900(void*); void fn_000fb1a0(void*, int); int fn_00320ce0(void*); void fn_00bc56e0(void*, int); void fn_00143d0c(); R2* fn_003fcc98(void*); }
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) void* stub_002e4124(P* a0) { void* r; fn_00bc3c80(0); __asm__ __volatile__("" : "=r"(r) : "r"(a0)); return r; }
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) u32 stub_002e9830(P* a0) { u32 r; fn_00bc3c80(0); __asm__ __volatile__("" : "=r"(r) : "r"(a0)); return r; }
+
+template <class A_, class B_> static inline void stc_(A_& d, B_ v) { d = v; }
+extern "C" int fn_002fad74(int id) { P* p = g_014fae3c->k0; void* z = 0; void* n = g_014a54b8->k128; if (p) z = stub_002e4124(p); void* w = p->k508; G1* g1 = g_014a54b8->k108; void* q = g_014fae3c->k160; void* g = g_014fae3c->k100; void* y = g1->k8->k272; if (id == 0x2c4020) { if (w) fn_003340b0(w, 1); { H* h = fn_002919b8(q, stub_002e9830(p)); if (h) h->b57 |= 2; } if (y) { R2* r = fn_003fcc98(y); if (r) { if (r->v7(0) != stub_002e9830(p)) { H* h = fn_002919b8(q, r->v7(0)); if (h) h->b57 |= 2; } } } if (g) fn_00310900(g); if (n) fn_000fb1a0(n, 2); } else if (id == 0x2c4034) { if (w) fn_003340b0(w, 1); { H* h = fn_002919b8(q, stub_002e9830(p)); if (h) h->b57 |= 2; } if (g) fn_00310900(g); if (n) fn_000fb1a0(n, 2); void* t = g_014fae3c->k144; if (t && z && !fn_00320ce0(z)) { fn_00bc56e0(t, 1); fn_00143d0c(); } } return 0; }

@@ -1,0 +1,5 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct Q { char p[60]; u32 k60; }; struct R { char p[4292]; Q* k4292; }; struct S { char p[40]; u8 b40; char q[7]; u32 k48[7]; u32 k76, k80, k84, k88; char r[4]; u16 h96; char t[62]; R* k160; }; struct X { char p[404]; void* k404; }; extern "C" { void fn_0004e860(X*, void*, u32, s16*, s16*); void fn_000506a0(X*, void*, u32, s16, s16, float, u32); }
+extern "C" void fn_00696218(S* s, X* x, s16 a, s16 b, float f, u32 z) { void* g = x->k404; s16 x0 = 0, y0 = 0; fn_0004e860(x, g, s->k88, &x0, &y0); x0 = a - x0; y0 = b - y0; u32 ids[5] = { s->k88, s->k80, s->k84, s->k76, 120 }; for (int i = 0; i < 5; i++) { s16 x1, y1; x1 = 0; y1 = 0; fn_0004e860(x, g, ids[i], &x1, &y1); fn_000506a0(x, g, ids[i], x1 + x0, y1 + y0, f, z); } for (int i = 0; i < 7; i++) { s16 x1, y1; x1 = 0; y1 = 0; fn_0004e860(x, g, s->k48[i], &x1, &y1); fn_000506a0(x, g, s->k48[i], x1 + x0, y1 + y0, f, z); } Q* q = s->k160->k4292; { s16 x1, y1; x1 = 0; y1 = 0; fn_0004e860(x, g, q->k60, &x1, &y1); fn_000506a0(x, g, q->k60, x1 + x0, y1 + y0, f, z); } if ((s->b40 & 1) && s->h96) s->h96 += y0; }

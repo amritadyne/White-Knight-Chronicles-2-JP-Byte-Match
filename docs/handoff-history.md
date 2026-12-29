@@ -18,8 +18,15 @@ Add a finished session's notes at the top of "Sessions".
 
 - **Heron, short unwritten game functions in batches (2026-12-29, evening).** Exact now: 003629ec 0044e89c 0057b4a8
   006784e0 007feda8 00933e88 00063cc0 004d7720 008bee28 00173984 0045a310 0081b0c4 0034ec3c 0034d794 00509a2c 008ae26c
-  008fb0bc 00405b20 00240a00 003cdb50 00036b00 008e14bc 00820bfc 003e7cec 003c2614.
+  008fb0bc 00405b20 00240a00 003cdb50 00036b00 008e14bc 00820bfc 003e7cec 003c2614 00696218 0019fd48 00360a88 00393a74 0057a40c 002fad74.
   What solved them:
+- Save-data chunk readers (`int f(T*, u8* buf, u32 size, u8** cur, u32* used)`, about 45 open: 003ba0cc 003e59f8
+  003c6bb0 003aa7cc ...): `__builtin_memset`/`__builtin_memcpy`, not the library calls (argument order), and
+  `-O2 -fno-tree-sink` when `li -257` comes before the compare. Composite ones (003ba0cc 003ba444 003babe4 0040762c):
+  `for (u32 tot = 0; tot < h.len;) { ...; tot += us; }` with `-O2 -fno-loop-optimize -fno-tree-copyrename`.
+- `neg; rldicl 1,63` in a loop = `bool g = f(); ok = ok && g;` (0057a40c); `clrldi r3,r3,63` at a return = a `u32`
+  function returning a `bool` variable; a flag test followed by a virtual call may be two `if / else if` arms with the
+  same body (00393a74); an id list is an aggregate `u32 ids[5] = {...}` (00696218).
   - `rldicl r,r,k,63; cmpwi; bne B; A…; B…`: `switch (s->bit()) { default: { B } case 0: { A } }` with an `int` bit-field
     getter and the **default case first**. An `if` gives `rlwinm` (006784e0).
   - 4-byte ids passed as `struct Id { int v; bool ok() const { return v != -1; } }` by value: plain `cmpwi r4,-1`, no extension.
