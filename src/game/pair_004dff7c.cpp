@@ -1,0 +1,6 @@
+#include "wkc2.h"
+struct X { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual u8 v21();  };
+struct U { char p[3608]; u8 k3608; }; struct HH { struct W0* a; char p[40]; X* k44; }; extern HH* g_014fae3c; struct S { int k0; float k4, k8; char p[9]; bool k21; };
+extern "C" U* fn_002e3f84(W0*);
+extern "C" static void __attribute__((noinline)) stub_004dfe38(S* p0, int p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+extern "C" void fn_004dff7c(S* s, float f) { if (s->k0 == 1) { if (s->k4 < 1.0f) s->k4 += 0.0666666701f; else { s->k4 = 1.0f; s->k0 = 2; } } else if (s->k0 == 3) { s->k4 -= 0.0666666701f; if (s->k4 <= -1.0f) { s->k4 = -2.0f; s->k0 = 0; s->k8 = 0.0f; s->k21 = 0; } } if (s->k0 == 1 || s->k0 == 2) { U* u = fn_002e3f84(g_014fae3c->a); X* x = g_014fae3c->k44; if ((u && u->k3608) || (x && x->v21())) { if (s->k21) { s->k8 += f; if (s->k8 > 5.0f) { s->k21 = 0; stub_004dfe38(s, 0); } } else stub_004dfe38(s, 0); } } }

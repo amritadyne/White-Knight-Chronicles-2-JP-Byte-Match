@@ -226,6 +226,21 @@ Add a finished session's notes at the top of "Sessions".
     `if` and a `k <= 1 ||` for ranges (0040b73c); a function returning a big struct by value shows as every access
     through a 32-bit-extended r3 (003fda94); cocktail sorts whose temporary is larger than the record: a struct with
     padding for it (0043efdc 16 in 52, 00436a40 12 in 16 bytes).
+  - Four floats copied load, store, load, store in order (not all loads first) are
+    `float v[4]` members copied element by element; `{x, y, z, w}` fields load all
+    four first (0048d9e4 004af1a0 004af368). With a by-value constructor, members
+    `float f[4]` assigned in the body give `lfs/stfs/lwz/stw` copies through a
+    stack temporary (00523944).
+  - `new (K(9)) X` needs `operator new(unsigned int, K) throw()` for the null check
+    (004c6094). Flag words: `union { u32 f; struct { bool b0 : 1; ... }; }`, a mask
+    first and single bits after it (004e2334 004e24d0).
+  - A test `(a->b7 && a->k80 >= 0.5f) || a->k32->k64` with the second half out of
+    line is an inline returning the first half as bool, `if (x) { if (y) return
+    true; } return false;` (0050973c 004e4f98).
+  - Two objects handled alike at the end of a function are one inline called twice
+    (0050b714). `u32 r |= v` with a `u8` return drops the extra `clrlwi` (00559b6c).
+  - Handles of 0055xxxx (ctor 005526b4/00563dcc, dtor 00556554) are 12 bytes,
+    `-fexceptions`; argument scratch arrays fix the frame size (00551f80 0054ac78).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 
