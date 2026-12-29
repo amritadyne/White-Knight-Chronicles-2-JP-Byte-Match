@@ -1,0 +1,10 @@
+#include "wkc2.h"
+struct H3 { int a; u32 b, c; }; extern H3 g_011af778[]; struct Gw { char q[112]; void* k112; }; extern Gw* g_014a54b8; struct Em { ~Em() {} };
+
+enum EN { e0, e1, e2 }; struct Fz { u64 id : 32; u64 y : 32; };
+struct M { char q[272]; char k272[324]; char k596[3684]; EN k4280; int k4284; char k4288[40]; int k4328; char r[36]; u32 k4368; }; 
+struct R { u32 a; u32 k4; };
+extern "C" { int fn_00bc8ac0(u32); void fn_00bc8ad0(u32, void**, u32*) throw(); void* fn_00bc9260(void*, const char*, u32*); void fn_00bc8ae0(void*, void*, int, int, u32, u32, int); void fn_00bc8af0(char*, const char*, int); void fn_00bc9270(void*, int, const char*, void*, u32, void*, u32); int fn_00bc9280(int); void fn_00bc9290(void*, void*, u32, void*, int); int fn_00bc8a50(u32) throw(); int fn_00bc8b00(M*, int, int, int, int, int) throw(); R* fn_00bc8a10(void*, int) throw(); 
+__attribute__((noinline)) void stub_008df3a4(M* m) { fn_00bc8a50((u32)m); } __attribute__((noinline)) void stub_008e1048(M* m) { fn_00bc8a50((u32)m); } }
+static inline void snd(M* m, int a, int id) { fn_00bc8b00((M*)m, a, id, 0, 0, 5); } 
+extern "C" int fn_008e1964(M* m, int on) { if (m->k4280 == (EN)1) { Em e; if (fn_00bc8ac0(m->k4368) == 6) { if (on) {  void* p; u32 n2, z, n; p = 0; z = 0; fn_00bc8ad0(m->k4368, &p, &z); void* f = (void*)p;  n = 0; void* a = fn_00bc9260(f, "geo03_<LG>.lia", &n); int hp = g_011af778[18].a; fn_00bc8ae0(m->k272, a, n, hp, g_011af778[18].b, g_011af778[18].c, 0); fn_00bc8af0(m->k596, "GeoramaMenu", 16); stub_008df3a4(m); n = 0; n2 = 0; void* b = fn_00bc9260(f, "geo03_<LG>.p3img", &n); void* c = fn_00bc9260(f, "geo03_<LG>.p3igg", &n2); if (g_014a54b8->k112) fn_00bc9270(g_014a54b8->k112, 0, "geo03_<LG>", b, n, c, n2); n = 0; void* d = fn_00bc9260(f, "georoom_menu_text_<LG>.cfg.bin", &n); void* hh = (void*)fn_00bc9280(hp); fn_00bc9290(m->k4288, d, n, hh, 0); } fn_00bc8a50(m->k4368); m->k4368 = -1; m->k4280 = (EN)2; fn_00bc8b00((M*)m, 2, 882, 0, 0, 5);  R* r = fn_00bc8a10(m->k272, m->k4328); if (r && r->k4) stub_008e1048(m); } } return 0; }

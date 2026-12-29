@@ -17,4 +17,7 @@ everything from the repository root.
   processes): random search over unions, constants passed by reference,
   statement order, member types and `throw()`. `clean.py ADDR...` then removes
   what the search added without need.
+- `bws.py MIN MAX SECONDS [ADDR...]`: wraps single conditions in an inline
+  `bool` function (block layout), gives `void` callees a return value (order
+  of the argument registers) and toggles `throw()`.
 - `uni2.py MIN MAX ADDR...`: anonymous unions around single members.

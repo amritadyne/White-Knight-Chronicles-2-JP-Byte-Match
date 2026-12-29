@@ -16,6 +16,31 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, menu file loaders and predicate methods (2026-12-29, 12:35 landing)**
+  - **Solved**: 005f1854 005ee9ec 0068bbb4 008c06f4 00803748 00818578 0051767c 0051b31c 008b04ac 00516b90
+    001e69a4 001e7a30 004d0158 00219e44 008e1964 008f3ce4 00011ce4 000fa084
+  - **Two causes of whole classes of near misses** (search both with `tools/research/eh/bws.py`):
+    - **A condition that goes through an inline `bool` method** (`bool on() { return h != -1; }`,
+      `bool ready() { return state(h) == 6; }`) is predicted differently from the same comparison
+      written in the `if`: the block after it moves to the end of the function. Wrong block order with
+      right code = try `static inline bool bw_(bool x) { return x; }` around each condition. A test that
+      keeps the shifted bit (`rldicl r0,r0,41,63; cmpwi r0,0`) instead of a mask (`rlwinm r0,r0,0,8,8`)
+      is a method returning the bit, or a `switch` over it (`switch (slot()) { case 0: ..; default: ..; }`).
+    - **A callee declared `void` that returns a value**: with the result, the call also sets r3 for the
+      scheduler, so `mr r3,rX` moves behind the `li r4..r8` when the next call loads r3 or none does
+      (00219e44, 008e1964, 008f3ce4: fn_00bc8b00, fn_000c09dc and fn_003838d0 return a value).
+  - **File loader shape**: `if (m->state == 1) { Em e; if (fn_00bc8ac0(m->h) == 6) { if (on) { void* p; u32 z, n..; p = 0;
+    z = 0; fn_00bc8ad0(m->h, &p, &z); ..find, layout, images, text.. } fn_00bc8a50(m->h); m->h = -1; m->state = 2;
+    fn_00bc8b00(m, 2, id, 0, 0, 5); } } return 0;` with `struct Em { ~Em() {} };` (gives the lone `bl _Unwind_Resume`).
+    Out pointers are `void*`, not `u32` (else the store conflicts with the load of the handle); state flags `bool`;
+    the order of the locals decides the stack slots. Layout sizes are in g_011af778 (12 bytes per menu).
+  - An object with a destructor inside a loop body stops GCC's loop pass for that loop (its landing pad's label lies
+    in the loop): invariants then stay in the loop (0080df68, 008dce38).
+  - A local array at an address divisible by 8 but not 16, cleared with `std`, is an array of `u64` (004d0158).
+    A big object that never shares its stack slot with arrays of other scopes contains a union (004f0d9c).
+  - Open: 0080df68 (17 lines: the string's address is loaded before the loop), 008dce38, 00843530 (needs the block
+    order of `if (on && !ready) return 1; if (on) ..`), 004f0d9c 26, 008d9334 8 (only `ble` to a far block), 0069e4a4 4, 00930684 3.
+
 - **Heron, cleanup functions by hand (2026-12-29, 11:45 landing)**
   - **Solved**: 009a3430 009af548 0068ed54 004cab98 002a52f8 003c5eac 0064d5c4 004d9688 008a1f0c 003d45f4 0034cfe8 000d8e00 003d4270 009973e4 00325ffc 00958080
     00941450 0057a924 0093e72c 009364dc 009361a0 002b0bb0 0096e89c 000dd5ac 00568d94 00945134 0094b1b8 004cd0b8 009421c4 0094259c 00941db0.
