@@ -1,0 +1,10 @@
+#include "wkc2.h"
+struct Q { u32 a; u16 b, c; u32 d, e; union { u8 t; u32 w; }; }; struct St { int k0; u16 h4, h6; int k8; float f12; int k16; };
+extern "C" { void* fn_00bc2f30(void*, int, u32); void* fn_00bc2ee0(void*, const void*, u32); }
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) St* stub_000f9420(void* a0, int a1) { St* r; fn_00bc3c80(0); __asm__ __volatile__("" : "=r"(r) : "r"(a0), "r"(a1)); return r; }
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) u8 stub_000faf54(void* a0, Q* a1) { u8 r; fn_00bc3c80(0); __asm__ __volatile__("" : "=r"(r) : "r"(a0), "r"(a1)); return r; }
+static inline bool fail_(void* s, Q* q) { return stub_000faf54(s, q) == 0; }
+struct R5 { u32 a; union { u32 b; struct { u16 h4, h6; }; }; u32 c, d, e; void cl() { __builtin_memset(this, 0, 20); } }; struct GA { char p[108]; void* k108; char p1[16]; void* k128; void* k132; char p2[8]; void* k144; }; extern "C" GA* g_014a54b8; extern "C" int g_014a6300; struct I { u16 h; u32 k; char p[168]; u64 m; char q[8]; }; struct S { char p[839800]; I i; u8 b; }; extern "C" { void fn_000c07d4(void*, u16, u32, int, u32); void* fn_001393ac(void*, void*); int fn_0013b6ac(void*, int, int); void fn_00133390(void*, void*); int fn_0013b4d4(void*, int, int); void* fn_0013b440(void*, int, int); } static inline void cc(R5* p) { __builtin_memset(p, 0, 20); } static inline void er(S* s, R5* p, u32 c) { fn_000c07d4(s, s->i.h, s->i.k, 0, c); p->cl(); } static inline void e0(S* s, u32 c) { fn_000c07d4(s, s->i.h, s->i.k, 0, c); }
+extern "C" void fn_0010003c(S* s, void* id, int e) { R5* p = (R5*)stub_000f9420(s, 41); if (!p) return; if (!e) { void* n = g_014a54b8->k144; void* o = fn_001393ac(n, id); if (o) { int k = fn_0013b6ac(o, 0, 0); switch (k) { case 0: s->b = fn_0013b6ac(o, 12, 0); p->h6 = 2; break; case 410: er(s, p, 4503); break; default: er(s, p, k == 800 ? 4501 : 4503); break; } } else er(s, p, 4503); fn_00133390(n, id); } else er(s, p, 4503); }
