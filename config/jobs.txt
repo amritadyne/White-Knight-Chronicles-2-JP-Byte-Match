@@ -11,6 +11,18 @@
     the lifter's failure-reason counts), so leads are chosen by code bytes
     unlocked rather than by function count.
 
+[~] HAVOK PUSH, 2 to 9 January 2027: the user's top priority for that usage week. (Fern)
+    All of Fern's time goes to 0xc80000-0x1016000 until it is done or the week is used up;
+    no other family first. Open on 29 December: 1,413 functions, 2.91 MB; 171 of them are
+    over 4 KB and hold 1.57 MB, so the big ones can't be left for last. Order:
+    1. Land what is finished (Fern's branch, docs/research/fern_wip/next.md) and close the near misses.
+    2. The functions with a counterpart in fnv_decomp (fnvs.py lists 116), by family, one core for its agents.
+    3. From the first day, at least a third of the time on functions over 2 KB: write them
+       in parts, score each part, and reuse the inlines the family has already settled.
+    4. Then the rest by unmatched bytes. Park a function after a few rounds without a
+       gain, with its best draft on the branch.
+    Write matches, bytes and hours into the history once a day, big functions apart.
+
 [~] Havok, 0xc80000-0x1000000 (taken by Fern, 2026-12-27; once the FIOS library is done; Heron only
     if Fern has stopped). Read docs/research/middleware.md first. In order: the
     copy pairs of tools/research/copies.py up to 512 bytes, the drafts in
