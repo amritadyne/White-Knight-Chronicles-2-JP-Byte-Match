@@ -20,4 +20,7 @@ everything from the repository root.
 - `bws.py MIN MAX SECONDS [ADDR...]`: wraps single conditions in an inline
   `bool` function (block layout), gives `void` callees a return value (order
   of the argument registers) and toggles `throw()`.
+- `stx.py ADDR SECONDS`: for the last one to three lines. Tries every small edit
+  (constant stores through `stc_()`, swapped neighbours, split declarations,
+  swapped operands) singly, in pairs and triples; accepts only a full match.
 - `uni2.py MIN MAX ADDR...`: anonymous unions around single members.
