@@ -1,0 +1,7 @@
+#include "wkc2.h"
+struct MT { u32 m[624]; int i; void sd(u32 s) { m[0] = s; for (i = 1; i < 624; i++) { m[i] = (1812433253U * (m[i - 1] ^ (m[i - 1] >> 30)) + i); m[i] &= 0xffffffffU; } } }; extern MT g_0141d558; inline void sg(u32 s) { g_0141d558.sd(s); }
+struct LK { u32 k[6]; }; struct GM { MT st[16]; u16 h40000[9]; u16 h40018; u8 b40020; LK l[16]; LK all; }; extern GM g_0149b3d8;
+extern const u32 g_0141f4cc[]; inline u32 gr() { MT& q = g_0141d558; u32 y; if (q.i >= 624) { int k; if (q.i == 625) sg(5489); for (k = 0; k < 227; k++) { y = (q.m[k] & 0x80000000) | (q.m[k + 1] & 0x7fffffff); q.m[k] = q.m[k + 397] ^ (y >> 1) ^ g_0141f4cc[y & 1]; } for (; k < 623; k++) { y = (q.m[k] & 0x80000000) | (q.m[k + 1] & 0x7fffffff); q.m[k] = q.m[k - 227] ^ (y >> 1) ^ g_0141f4cc[y & 1]; } y = (q.m[623] & 0x80000000) | (q.m[0] & 0x7fffffff); q.m[623] = q.m[396] ^ (y >> 1) ^ g_0141f4cc[y & 1]; q.i = 0; } y = q.m[q.i++]; y ^= y >> 11; return y; }
+extern "C" static void __attribute__((noinline)) stub_0006f3bc(u16 p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" static void __attribute__((noinline)) stub_0006f6c4(u16 p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" int fn_0006f848(float f) { int n = ((int)(f * 10000.0f) & 7) + 1; for (int i = 0; i < 16; i++) { if (!((g_0149b3d8.h40018 >> (i & 15)) & 1)) continue; stub_0006f3bc(i); for (int j = 0; j < n; j++) gr(); stub_0006f6c4(i); } return 1; }

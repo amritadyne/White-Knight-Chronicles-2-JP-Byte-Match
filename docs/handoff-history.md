@@ -78,6 +78,16 @@ Add a finished session's notes at the top of "Sessions".
   - Two single-bit fields copied with one load and one store of the target byte: read both into locals, then write them (009b1b14).
   - Bytes joined through memory (`stb; stb; lhz`): `u8 c[2]; … *(u16*)c` (00a01b4c; a union gives shifts).
   - `return f(x) & 10` with `li r3,0; and` = an inline helper that returns the value and a mask outside (00a0cef4, still open).
+  - Loop over an array of structs where the fields load from the raw pointer (`lbz r0,20(r31)`) and `ext r29,r31` serves only call arguments: a
+    walking pointer `E* e = s->e; for (i…; i++, e++)` (00045f7c). Several pointers, one per field, each `addi r0,r31,-N; ext`: index the
+    array at every use, `s->b[i].used` (0001c2cc, 0002238c).
+  - Mersenne twister seed: with `m[i] &= 0xffffffff;` as its own statement (Matsumoto's original) the registers fit; it leaves no
+    instruction (0006f4c8, 0006f848). Members of the state struct as inline methods, not `g.m[g.i]`.
+  - Null test with both arms sharing code after it, on a call used only as a truth value: declare the callee `void*` or `int`, not `u32`.
+  - `fn_0105a6e8(a, b)` with the second address computed first: the callee returns `int`, not `void` (0006c11c).
+  - Four copies of one search over arrays of different element types = a template returning the element pointer, `u32` index (00077678).
+  - Intrusive list of the heap at 00081dxx–00085xxx: `struct Li { u32 k0; Nd* hd; Nd* tl; u16 cnt, pw; }`; `rem(x)` clears the node with an
+    inline `clr()`, then `--cnt`, then recomputes `pw` as a power of two and walks the list (00082e9c, 00084994).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 
