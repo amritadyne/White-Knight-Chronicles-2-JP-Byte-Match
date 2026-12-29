@@ -1,0 +1,6 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+extern "C" void fn_00bc4660(u32, int, u32);
+#define T(i, v) fn_00bc4660((u32)g, i, v)
+extern "C" u32 fn_000d25e0(void* g, u32 a, u32 b, bool f) { if ((a & 1) != (b & 1) || f) { if (b & 1) T(9, 1); else T(9, 0); } if ((a & 2) != (b & 2) || f) { if (b & 2) T(2, 1); else T(2, 0); } if ((a & 4) != (b & 4) || f) { if (b & 4) T(13, 1); else T(13, 0); } if ((a & 8) != (b & 8) || f) { if (b & 8) T(1, 1); else T(1, 0); } if ((a & 0xF0) != (b & 0xF0) || f) { if (b & 0x10) T(3, 513); } if ((a & 0xF00) != (b & 0xF00) || f) { if (b & 0x100) { T(24, 0); T(23, 516); } else if (b & 0x200) { T(23, 517); T(24, 0); } } if ((a & 0xF000) != (b & 0xF000) || f) { if (b & 0x1000) { T(29, 32774); T(30, 32774); } } if ((a & 0xF0000) != (b & 0xF0000) || f) { u32 c = b & 0xF0000; if (c == 65536) { T(25, 770); T(26, 771); T(27, 1); T(28, 0); } else if (c == 131072) { T(25, 770); T(26, 1); T(27, 768); T(28, 1); } else if (c == 262144) { T(25, 1); T(26, 0); T(27, 1); T(28, 0); } else if (c == 524288) { T(25, 770); T(26, 771); T(27, 768); T(28, 774); } else if (c == 589824) { T(25, 770); T(26, 771); T(27, 773); T(28, 1); } } if ((a & 0xF00000) != (b & 0xF00000) || f) { if (b & 0x100000) T(12, 0x1010101); else if (b & 0x200000) T(12, 0x10101); } return 0; }
