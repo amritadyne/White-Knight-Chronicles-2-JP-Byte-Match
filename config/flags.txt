@@ -4662,5 +4662,6 @@ src/game/pair_008f3ce4.cpp -O2 -fexceptions
 src/game/pair_001e7254.cpp -O2 -fexceptions
 src/game/pair_001eebcc.cpp -O2 -fexceptions
 src/game/pair_00578cf0.cpp -O2 -fno-tree-dce
+src/game/pair_0068d81c.cpp -O2 -fexceptions
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing
