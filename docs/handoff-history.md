@@ -16,6 +16,23 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, flag words, state handlers and event sends (2026-12-29, 17:00 landing).** Exact now: 001086a8 001079b0
+  00105208 00121bc0 00100b38 000f4408 000f6964 000f6a00 000f76cc 000f83f0 009aca4c.
+  - **`rlwinm r,r,32-n,1,31; rotlwi r,r,n` is a plain mask: `w &= ~(1 << n)`** on a `u32` (`u8` and `u16` too), and
+    `rldicl; rotldi` is the same on a `u64`, for any run of neighbouring bits (`w &= ~(3ull << 29)`). GCC splits an AND
+    whose mask wraps round. A one-bit field set to 0 gives the same code, a wider field gives `rldimi` with a zero.
+    Drafts with invented bitfields are often a flag word: 385 open functions below 0xa1ff20 have the pair.
+  - **A flag word that is read again right after each store is `volatile u32`** with plain masks (`s->w |= 32;
+    if (s->w & 8)`). Volatile *bitfields* use byte accesses instead: `lbz; clrlwi 25; stb` next to `lwz; oris` on the
+    same word is `volatile u32 a:1; u32 b:1;` (0xf6xxx to 0xf8xxx, the session object with its word at 2012).
+  - `rldicl r,r,k,63; cmpwi` on a bit: an `int` getter of a bitfield; from `lbz`: a `u8` getter; with `cmpdi cr0`: `bool`.
+  - *State handlers* (0x100xxx to 0x112xxx): `switch (p->h6)`; the order of the cases in the source doesn't matter, the
+    order of the stores before `return` does: try all orders of `p->h6 = n; p->f12 = 0; p->k8 = ..`.
+  - `VA w = VA();` on a struct that wraps an array zeroes it with `std` at r1 offsets; `memset(&w, 0, sizeof w)` uses `stvx`.
+  - *Event sends* (`fn_005b2410`, 37 callers): `struct Arg { const char* n; int l; int k; union { int i; const void* v; };
+    A16 x; }` with `l = n ? strlen(n) : 0` and `x` copied from `g_014a54cc`. All structure right, but the target stores
+    `l` after the four loads of the copy; ours comes earlier. Not solved: about 40 forms of the copy, constructor and
+    member types tried (best 10 lines left, with an `operator=` that copies the last word first).
 - **Heron, the network manager's request and state functions (2026-12-29, 15:10 landing).** The callers of
   `fn_000f9420` (0xf9xxx to 0x111xxx) share one set of idioms. Exact now: 000fbe64 000fb8b4 000fc920 000fb5e4 000fbc24
   000fb6c8 00105118 00111aa8 000fe42c 00104558 0010f2f8 001016e4 0010003c 000fc83c 00111400 00106224 0010221c 000ff144
