@@ -1,0 +1,12 @@
+#include "wkc2.h"
+struct NW; struct W1 { char p0[72]; struct N72* k72; struct SN* k76; char p1[28]; struct T3* k108; char p2[8]; struct S2* k120; struct W4* k124; NW* k128; char p3[32]; struct KA4* k164; struct NW2* k168; }; extern W1* g_014a54b8;
+struct GG { struct W0* k0; struct HH* k4; struct K8* k8; char p0[8]; struct MG* k20; char p1[8]; struct K32* k32; char p2[8]; struct K44* k44; u32 k48; struct K52* k52; char p3[20]; struct K76* k76; u32 k80; struct K84* k84; u32 k88; struct K92* k92; struct K96* k96; struct K100* k100; struct K104* k104; u32 k108; struct K112* k112; struct K116* k116; struct PM* k120; char p4[12]; struct K136* k136; struct K140* k140; struct K144* k144; struct K148* k148; char p6[8]; struct K160* k160; char p7[12]; struct K176* k176; char p5[8]; struct K188* k188; struct K192* k192; struct K196* k196; char p8[8]; struct K208* k208; u32 k212; struct K216* k216; char p9[28]; struct K248* k248; }; extern GG* g_014fae3c;
+struct P { u32 x, y, z; u32 k12, k16, k20; char z24[28]; char z52[28]; char z80[28]; char z108[8596]; }; struct U { char p[52]; u32 k52, k56, k60; }; struct T { char p[64]; void* k64; }; struct S { u32 k0, k4; T* k8; };
+struct O { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual P* v32();  };
+extern "C" void fn_0037a46c(T*);
+extern "C" O* fn_002e4124(W0*);
+extern "C" U* fn_00450dac(void*);
+extern "C" void fn_00bc2f30(void*, int, u32);
+extern "C" void fn_000368d4(void*, int);
+extern "C" void fn_0036223c(S*, u32);
+extern "C" int fn_0036a95c(S* s) { fn_0037a46c(s->k8); U* u = 0; O* o = fn_002e4124(g_014fae3c->k0); o->v32(); P* p = o->v32(); if (s->k8->k64) u = fn_00450dac(s->k8->k64); if (p) { p->x = 0; p->y = 0; p->z = 0; fn_00bc2f30(p->z108, 0, 8596); if (u) { p->k12 = u->k52; p->k16 = u->k56; p->k20 = u->k60; } else { p->k12 = 0; p->k16 = 0; p->k20 = 0; } fn_000368d4(p->z24, 0); fn_000368d4(p->z52, 0); fn_000368d4(p->z80, 0); } fn_0036223c(s, 5504); return 0; }

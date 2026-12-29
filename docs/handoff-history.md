@@ -202,6 +202,19 @@ Add a finished session's notes at the top of "Sessions".
     pointer in the others; `bool` flags so that the count isn't reloaded (002a4bb0).
   - `for (...) if (a[i] == k) return i;` in an inline whose result is tested gives
     `mr r29,i; addi i,i,1` before the compare (speculative copy of the result).
+  - Save-chunk writers and readers (003a4180-0041cfc8, all `(s, buf, size, u8** cur, u32* used)`):
+    a chunk is `{u16 0xfffe; u8 cmd; u8 pad; u32 len:24; u32 x:8}`, the payload, then `u16 0xfeff`.
+    Plain `-O2`. The trailer is a `union { u16 v; u8 b[2]; }` in the small ones (a plain struct's
+    store is sunk past the size check) and a struct in the composite ones. Writers with an optional
+    payload keep two cursors (`q`, `e`), both moved in the `if`; `h.len += N` in the inline ones;
+    composite ones pass `&q, &l` to the parts and add `l` up. Examples: pair_003c8348, 003a5130, 00400e28, 0041c838 (header fields assigned before `l = 0`),
+    readers in pair_003cab94, 003f07f4, 003f03b0. Open: about 15 readers with one swapped pair of
+    `mr` (`e = d; q = d`: CSE puts the longer-lived copy first), and the composite readers
+    (003b8e80, 003ba0cc, 003ba444, 003babe4, 0040762c share one body: exact but for the first size
+    limit, which the original leaves as a branch, with `-floop-optimize2`).
+  - A state switch whose cases repeat the same body must be written out twice (003886dc, 00388904).
+  - Copying a big member by assignment (`s->d = o->d`), not with a memcpy call (0038e7bc).
+  - A store placed before `mtlr` came from an `extern bool` global (00364714).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 
