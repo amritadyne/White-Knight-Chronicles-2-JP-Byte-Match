@@ -133,3 +133,7 @@
 - `const V2_& q = l; p.a = q.a; p.b = q.b;` (copy through a base-class reference) gives the second copy of the parameter (00d7f3c0).
 - Agent registration records (12 callback pointers and 3 flags on the stack; 00e8750c, 01015438): the order of the member assignments decides the last few stores. The pointers keep one order (0,11,10,2,3,4,5,1); a random search over where the zeros and flags go finds it in under 1,500 tries.
 - A parameter whose class derives from the callee's parameter type gives a second zero-extended copy (01015530).
+- `bl f; lhz r0,8(r3)` without `clrldi r3,r3,32` in between: the callee's parameter is `u32` (not `u8`), the result is kept as `const void*` and read by byte arithmetic with `(short)*(const u16*)((const char*)t + 8)` (00c92df8, like 00cbaa20).
+- A `bl` without a `nop` behind it goes to a function of the same file: 00c93e80 calls 00c92df8 that way, so both are in hk3_00c92df8.cpp. The first is a `noinline` wrapper around an `always_inline` body that the second inlines too.
+- `k = last ? 0 : k->m_4;` at the end of `while (k)` gives `bne exit` and then `bne+ loop` (00c93e80); a `break` gives the second branch without the hint.
+- 00c93b20 (default value of a class member): `if ((hkBool)list) if (list[k] >= 0) {` (the pointer converted to hkBool, nested instead of `&&`), `if (size <= 64) { ...; return OK; } return FAIL;`, and the array index and the size table read as in 00c92df8.

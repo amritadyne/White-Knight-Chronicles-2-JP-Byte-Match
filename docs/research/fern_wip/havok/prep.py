@@ -10,6 +10,9 @@ for f in sorted(os.listdir(S+'/qout')):
     d='src/game/'+f
     if not os.path.exists(d): shutil.copy(S+'/qout/'+f,d)
     if not re.search(r'(?m)^%s\b'%a,sym): add.append('%s %s'%(a,Y[a]))
+for a,y in Y.items(): # multi: several functions in one file
+    f=y.split(':')[0].split('/')[-1]
+    if a not in f and os.path.exists(S+'/qout/'+f) and not re.search(r'(?m)^%s\b'%a,sym): add.append('%s %s'%(a,y))
 if add: open('config/symbols.txt','a').write('\n'.join(add)+'\n')
 fl=open('config/flags.txt').read()
 for g in ("src/game/hk3_00cee480.cpp -O3 -fno-strict-aliasing -fno-exceptions -fno-section-anchors\n","src/game/ehd_*.cpp -O2\n","src/game/hkr_*.cpp -O2 -fno-strict-aliasing -fno-exceptions -fno-section-anchors\n"):

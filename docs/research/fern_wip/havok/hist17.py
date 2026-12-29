@@ -15,7 +15,7 @@ e='''- **Fern, Havok near misses, container destructors and static initialisers 
   About five hours of work (17 of them by midnight, the rest from 18:00 UTC), so about 10 an hour.
   What solved them:
 '''
-ad=sorted(set(re.findall(r'[0-9a-f]{8}',' '.join(os.listdir(S+'/qout')))))
+ad=sorted(set(re.findall(r'[0-9a-f]{8}',' '.join(l.split()[0] for l in open(S+'/qsyms.txt') if l.strip() and os.path.exists(S+'/qout/'+l.split(':')[0].split('/')[-1])))))
 al=[' '.join(ad[i:i+12]) for i in range(0,len(ad),12)]
 e=e.replace('42 functions','%d functions'%len(ad)).replace('ADDRS','\n  '.join(al))+'\n'.join('  '+l for l in add+new)+'\n\n'
 p='docs/handoff-history.md'; h=open(p).read(); m='## Sessions\n\n'
