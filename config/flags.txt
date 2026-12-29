@@ -4593,5 +4593,16 @@ src/game/pair_003a56e8.cpp -O2 -fno-tree-sink
 src/game/pair_003aae5c.cpp -O2 -fno-tree-sink
 src/game/pair_0051b728.cpp -O2 -fexceptions
 src/game/pair_0051b918.cpp -O2 -fexceptions
+src/game/pair_000cd5a0.cpp -O2 -fexceptions
+src/game/pair_001b0a78.cpp -O2 -fexceptions
+src/game/pair_001bb138.cpp -O2 -fexceptions
+src/game/pair_001ef280.cpp -O2 -fexceptions
+src/game/pair_001f0a70.cpp -O2 -fexceptions
+src/game/pair_001f13f0.cpp -O2 -fexceptions
+src/game/pair_00294508.cpp -O2 -fexceptions
+src/game/pair_002946b0.cpp -O2 -fexceptions
+src/game/pair_006134a8.cpp -O2 -fexceptions
+src/game/pair_00613594.cpp -O2 -fexceptions
+src/game/pair_009811f4.cpp -O2 -fexceptions
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing
