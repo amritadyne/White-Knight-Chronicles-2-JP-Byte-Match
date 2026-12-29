@@ -88,6 +88,14 @@ Add a finished session's notes at the top of "Sessions".
   - Four copies of one search over arrays of different element types = a template returning the element pointer, `u32` index (00077678).
   - Intrusive list of the heap at 00081dxx–00085xxx: `struct Li { u32 k0; Nd* hd; Nd* tl; u16 cnt, pw; }`; `rem(x)` clears the node with an
     inline `clr()`, then `--cnt`, then recomputes `pw` as a power of two and walks the list (00082e9c, 00084994).
+  - Container-of through a temporary node (`addi rA,r1,112; addi rB,r1,128; … add r3,p,rA; subf r3,rB,r3`, with the node's constructor and
+    destructor inlined): `Nd t; return (Nd*)((u32)p + (u32)&t - (u32)&t.d);`, and the link must be a member of `Nd`, not its base
+    (00085024; 00082bdc 2 lines). The stubs called on `&t.d` need a "memory" clobber.
+  - Placement new with a landing pad that calls the destructor before the placement delete: the call that can throw is in the constructor's
+    body, `No(const char* n) : d() { clr…; f(&d, n); }` (000858ec).
+  - `fn_00bce97c` (align) is `__attribute__((const))` where a load is not repeated after it (0008426c).
+  - Loop with two flags, "a = r > 0" only on one path: `n += r; if (b) { a = r > 0; … }` (0008405c).
+  - SHA-1 of RFC 3174 matches nearly word for word (00089e50, 00089fa8: the index field is `u32` there); 00089610 is Blowfish's init.
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 

@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct Tk { int ty; const char* b; const char* e; };
+inline bool dg(char c) { return (u8)(c - 48) <= 9; } inline bool od(char c) { return (u8)(c - 48) <= 7; } inline bool hx(char c) { return dg(c) || (u8)(c - 97) <= 5 || (u8)(c - 65) <= 5; }
+extern "C" int fn_0008629c(Tk* t, const char* s) { const char* p = s; if (*p == 43 || *p == 45) p++; if (!dg(*p)) return 0; if (*p == 48) { if ((p[1] == 120 || p[1] == 88) && hx(p[2])) { p += 3; while (hx(*p)) p++; t->ty = 6; t->b = s; t->e = p; return 1; } if (od(p[1])) { p += 2; while (od(*p)) p++; t->ty = 7; t->b = s; t->e = p; return 1; } } p++; t->ty = 5; t->b = s; while (dg(*p)) p++; if (*p == 46) { t->ty = 8; p++; while (dg(*p)) p++; } if (*p == 101 || *p == 69) { if ((p[1] == 43 || p[1] == 45) && dg(p[2])) { t->ty = 8; p += 3; while (dg(*p)) p++; } } t->e = p; return 1; }
