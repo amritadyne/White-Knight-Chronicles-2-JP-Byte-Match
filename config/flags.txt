@@ -4682,5 +4682,10 @@ src/game/pair_0015ab1c.cpp -O2 -fexceptions
 src/game/pair_00286024.cpp -O2 -fno-tree-dominator-opts
 src/game/pair_003a8c94.cpp -O2 -fexceptions -fno-tree-pre
 src/game/pair_00433464.cpp -O2 -fno-tree-copy-prop
+src/game/pair_00142d6c.cpp -O2 -fexceptions
+src/game/pair_002ee7d8.cpp -O2 -fexceptions
+src/game/pair_0031d988.cpp -O2 -fexceptions
+src/game/pair_00328b7c.cpp -O2 -fexceptions
+src/game/pair_0056146c.cpp -O2 -fexceptions
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing

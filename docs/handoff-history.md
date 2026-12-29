@@ -20,8 +20,16 @@ Add a finished session's notes at the top of "Sessions".
   006784e0 007feda8 00933e88 00063cc0 004d7720 008bee28 00173984 0045a310 0081b0c4 0034ec3c 0034d794 00509a2c 008ae26c
   008fb0bc 00405b20 00240a00 003cdb50 00036b00 008e14bc 00820bfc 003e7cec 003c2614 00696218 0019fd48 00360a88 00393a74 0057a40c 002fad74
 003c6bb0 00389d1c 00360558 003359d4 00149114 00497328 003eaf54 /
-  003a8c94 0015ab1c 00433464 00286024 005a3084 00082bdc 00905a58.
+  003a8c94 0015ab1c 00433464 00286024 005a3084 00082bdc 00905a58 0001c420 / 00142d6c 0056146c
+  002ee7d8 0031d988 00328b7c.
   What solved them:
+- **Pooled cache, `clear_used()`**: about 25 open functions inline the routine of the matched
+  `src/game/pair_002000c0.cpp`; as a template over the value type (`Cache<V, K>`, V copied by assignment,
+  `reset()` = key, value, next, at) 0031d988 and 00328b7c matched at the first try. Open with the same body:
+  005191f8 0031cff0 00228078 00234edc 0027274c 001cf23c 000565ac 00056938 00056210 00055e18 00327430 001d4708 003f10d4
+  0005a80c 0005b648 0005af24 00053790 0026b458 001d690c 00511b98 003c072c 001b3d7c 001d9250 001f6c24 0019443c.
+  Sign: `rlwinm r5,r5,1,15,30` before a memset. Toolkit and all open drafts: branch
+  `claude/relaxed-gauss-xskvzs`, `docs/research/heron_wip/README.md`.
 - A sweep that marks each local callee stub `__attribute__((pure))` in turn over all
   open drafts: five exact at once (00433464 00286024 005a3084 00082bdc 00905a58) and
   about 20 much closer (00216af8 58102 -> 10011, 0042a920, 003eb484). `const` adds nothing.
