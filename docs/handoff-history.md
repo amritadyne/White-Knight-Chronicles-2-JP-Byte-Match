@@ -16,6 +16,29 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, sprites, block layout and a small-edit search (2026-12-29, 13:35 landing)**
+  - **Solved**: 0068d81c 0068de6c 004c2bd0 (sprite draws of 1.8 to 2.1 KB) 005bd00c 005b4b50 0057ca60 00342028 003894a8 00389918
+  - **`tools/research/eh/stx.py ADDR SECONDS`** (new): for a draft that differs only in a few registers or in
+    the order of one or two instructions. Tries every small edit (a constant store through `stc_()`,
+    swapped neighbours, split declarations, swapped operands) singly, in pairs and in triples, and
+    accepts only a full match. Takes seconds; run it before any long search.
+  - **Block layout**, what moved a block to the right place:
+    - The type of the tested value: `u32 d = ..; if (d == 0) return 0;` keeps the success path inline
+      where `char* d` did not.
+    - Nested positive `if`s and early `return`s use different copies of a destructor block
+      (001308c0: 170 lines of difference became 26 by nesting).
+    - `cond ? 1.0f : k` as an inline method called at each use gives the duplicated far blocks (005d1b20).
+    - A value both branches need, written in both (`if (on) B; else if (x) A; else B;`), keeps its
+      computation before the branch.
+  - **A return type `u32` over a `bool` variable** gives `clrldi r3,rN,63` at the exit; `bool` gives `extsw`.
+  - **`lfs 16(r9)` with `addi r9,8`** on a table access: the array is in a nested struct. GCC folds the
+    16-byte part of a field offset into the index and leaves the rest (0068de6c).
+  - **`addi r31,r1,128; stfs 4(r31)`** for a local vector: it is a `vector float` written through
+    `(float*)&t`, not a union or a struct of floats (00342028).
+  - **A callee with a hidden result pointer** that is then copied: call it as `void f(R*, ..)` with a named local.
+  - Float members set to zero (`float k; k = 0`) use a separate `li r0,0` from integer and byte zeros.
+  - A local struct filled from a call and then copied into the object sits at an 8-byte slot when it is
+    named (`T t = f(); s->t = t;`), at a 16-byte slot when it is not (002ac090).
 - **Heron, menu file loaders and predicate methods (2026-12-29, 12:35 landing)**
   - **Solved**: 005f1854 005ee9ec 0068bbb4 008c06f4 00803748 00818578 0051767c 0051b31c 008b04ac 00516b90
     001e69a4 001e7a30 004d0158 00219e44 008e1964 008f3ce4 00011ce4 000fa084 001e7254 001e5df0 001eebcc 00827c3c 00578cf0
