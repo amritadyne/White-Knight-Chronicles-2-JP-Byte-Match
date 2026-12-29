@@ -1,0 +1,10 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct W2 { char p[60]; void* k60; }; struct G1 { char p[8]; W2* k8; int z; u8 b16; }; struct G2 { char pad0[72]; void* k72; char pad76[32]; G1* k108; char pad112[8]; void* k120; void* k124; void* k128; char pad132[12]; void* k144;  }; char ckG272[__builtin_offsetof(G2, k72) == 72 ? 1 : -1]; char ckG2108[__builtin_offsetof(G2, k108) == 108 ? 1 : -1]; char ckG2120[__builtin_offsetof(G2, k120) == 120 ? 1 : -1]; char ckG2124[__builtin_offsetof(G2, k124) == 124 ? 1 : -1]; char ckG2128[__builtin_offsetof(G2, k128) == 128 ? 1 : -1]; char ckG2144[__builtin_offsetof(G2, k144) == 144 ? 1 : -1];
+ extern "C" { extern G2* g_014a54b8; }
+struct T { void* k0; }; struct A { int a, b; T** k8; }; struct S { char p[1440]; A a, b; T* k1464; T* k1468; char q[4]; int k1476; char r[6]; u8 b1486, b87; u16 h1488; }; extern "C" { extern void* g_014cbb94[]; void fn_004b7ee4(); void fn_001aaa68(void*); void fn_001aa744(void*); u32 fn_004b3b24(void*); void fn_001ac7a0(void*, float); }
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) void stub_0081f8cc(T* a0, float a1) { fn_00bc3c80(0); __asm__ __volatile__("" : : "r"(a0), "f"(a1)); }
+
+extern "C" int fn_00820bfc(S* s, float f) { if (s->k1476 != 2) return -1; G1* g = g_014a54b8->k108; if (!g) return -2; void* w = g->k8->k60; if (!w) return -3; fn_004b7ee4(); fn_001aaa68(g_014cbb94[0]); A* aa = &s->a; { T** p = aa->k8; for (u32 i = 0; i < s->h1488; i++, p++) if (p) stub_0081f8cc(*p, f); } A* bb = &s->b; { T** p = bb->k8; for (u32 i = 0; i < fn_004b3b24(w); i++, p++) if (p) stub_0081f8cc(*p, f); } if (!s->b1486) { stub_0081f8cc(s->k1464, f); stub_0081f8cc(s->k1468, f); } fn_001aa744(g_014cbb94[0]); { T** p = aa->k8; for (u32 i = 0; i < s->h1488; i++, p++) if (p) fn_001ac7a0((*p)->k0, f); } { T** p = bb->k8; for (u32 i = 0; i < fn_004b3b24(w); i++, p++) if (p) fn_001ac7a0((*p)->k0, f); } if (!s->b1486) { fn_001ac7a0(s->k1464->k0, f); fn_001ac7a0(s->k1468->k0, f); } return 0; }

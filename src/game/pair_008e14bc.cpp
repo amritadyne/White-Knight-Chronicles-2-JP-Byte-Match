@@ -1,0 +1,11 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct W2 { char p[264]; void* k264; }; struct G1 { char p[8]; W2* k8; }; struct G2 { char p[76]; void* k76; char q[28]; G1* k108; void* k112; char r[12]; void* k128; }; extern "C" extern G2* g_014a54b8; struct R { int z; void* k4; }; struct S { char p[272]; char k272[4008]; int k4280, k4284; char q[32]; char z8[8]; int k4328[8]; int k4360; char r[8]; u8 b4372, b73, b4374, b4375, b4376; char t[7]; void *k4384, *k4388, *k4392, *k4396, *k4400, *k4404, *k4408; };
+extern "C" { void fn_00bcb3e0(void*); R* fn_00bc8a10(void*, int); void fn_00bc80e0(void*, void*, int); void fn_00bc8610(void*, int, int); void fn_00bc8620(void*, int, int); void fn_00bc8ff0(void*, int); void fn_00bc8520(void*, const char*, int); void fn_008e5bd0(void*, void*); void fn_008e5070(void*, void*); void fn_008e21f0(void*, void*); void fn_008eb834(void*, void*); void fn_008ea238(void*, void*); void fn_008e3ea4(void*, void*); void fn_008e7bf8(void*, void*); }
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) void stub_008e1048(S* a0) { fn_00bc3c80(0); __asm__ __volatile__("" : : "r"(a0)); }
+
+static inline bool bw(bool b) { return b; }
+static inline void* gd() { W2* w = g_014a54b8->k108->k8; return w ? w->k264 : 0; }
+extern "C" int fn_008e14bc(S* s) { if (s->k4280 != 2) return 0; if (!s->k4284) return 0; s->b4372 = 0; fn_00bcb3e0(g_014a54b8->k128); R* r = fn_00bc8a10(s->k272, s->k4328[s->k4360]); if (r && r->k4) fn_00bc80e0(s->k272, r->k4, 5); void* m = g_014a54b8->k76; if (m) { fn_00bc8610(m, 2, 1); fn_00bc8620(m, 2, 1); } if (g_014a54b8->k112) fn_00bc8ff0(g_014a54b8->k112, 4); if (s->k4384) fn_008e5bd0(s->k4384, s->k272); if (s->k4388) fn_008e5070(s->k4388, s->k272); if (s->k4392) fn_008e21f0(s->k4392, s->k272); if (s->k4396) fn_008eb834(s->k4396, s->k272); if (s->k4400) fn_008ea238(s->k4400, s->k272); if (s->k4404) fn_008e3ea4(s->k4404, s->k272); if (s->k4408) fn_008e7bf8(s->k4408, s->k272); stub_008e1048(s); s->b4374 = 0; s->b4376 = 1; if (s->b4375) s->b4375 = 0; else { W2* w = g_014a54b8->k108->k8; if (w) { void* d = w->k264; if (d) { fn_00bc8520(d, "DisableLiveLog", 0); fn_00bc8520(d, "DisableChat", 0); } } } s->k4284 = 0; return 1; }

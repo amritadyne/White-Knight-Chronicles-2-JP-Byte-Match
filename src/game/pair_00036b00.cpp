@@ -1,0 +1,5 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct O { virtual ~O(); }; struct G { char p[8]; O* k8; char q[8]; u32 k20, k24; O* k28; O* k32; O* k36; O* k40; O* k44; u32 k48; O* k52; O* k56; O* k60; O* k64; int k68, k72; }; extern "C" { extern G g_01498d64; void fn_0006d730(u32); u8 fn_00bc3560(u32); void fn_00bc3570(u32); void fn_00bc3580(u32); void fn_00bc3590(); }
+extern "C" void fn_00036b00() { G* g = &g_01498d64; fn_0006d730(g_01498d64.k20); while (!fn_00bc3560(g_01498d64.k24)) {} fn_00bc3570(g_01498d64.k24); while (!fn_00bc3560(g_01498d64.k24)) {} fn_00bc3580(g_01498d64.k24); delete g_01498d64.k28; delete g_01498d64.k32; delete g_01498d64.k36; delete g_01498d64.k8; if (g_01498d64.k40) { delete g_01498d64.k44; fn_00bc3580(g_01498d64.k48); delete g_01498d64.k52; delete g_01498d64.k40; g_01498d64.k44 = 0; g_01498d64.k48 = 0; g_01498d64.k52 = 0; g_01498d64.k40 = 0; } if (g_01498d64.k56) { delete g_01498d64.k56; g_01498d64.k56 = 0; } delete g_01498d64.k60; delete g_01498d64.k64; fn_00bc3590(); g_01498d64.k68 = 0; g_01498d64.k72 = 0; g_01498d64.k20 = 0; }

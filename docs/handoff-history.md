@@ -17,7 +17,8 @@ Add a finished session's notes at the top of "Sessions".
 ## Sessions
 
 - **Heron, short unwritten game functions in batches (2026-12-29, evening).** Exact now: 003629ec 0044e89c 0057b4a8
-  006784e0 007feda8 00933e88 00063cc0 004d7720 008bee28 00173984 0045a310 0081b0c4 0034ec3c 0034d794 00509a2c 008ae26c.
+  006784e0 007feda8 00933e88 00063cc0 004d7720 008bee28 00173984 0045a310 0081b0c4 0034ec3c 0034d794 00509a2c 008ae26c
+  008fb0bc 00405b20 00240a00 003cdb50 00036b00 008e14bc 00820bfc 003e7cec 003c2614.
   What solved them:
   - `rldicl r,r,k,63; cmpwi; bne B; A…; B…`: `switch (s->bit()) { default: { B } case 0: { A } }` with an `int` bit-field
     getter and the **default case first**. An `if` gives `rlwinm` (006784e0).
@@ -39,6 +40,14 @@ Add a finished session's notes at the top of "Sessions".
   - `stvx` at the last vector first, then 0, 16, ..., with the members around it loaded again = `__builtin_memset` of an element
     (alias set 0), not vector assignments (001a3ee0, near). A copy done with `lfs`/`stfs`/`lvx` member by member = a copy
     constructor written out (0002075c, near).
+  - `if (s->b) s->b = 0; else { .. }` and `if (!s->b) { .. } else s->b = 0;` lay their blocks out differently (008e14bc).
+  - A 16-bit count kept in a register across a call, though the member is read again after others: the callee is **pure**
+    (defined in the same file, so GCC knew). Declare the stub `__attribute__((pure))` (003e7cec).
+  - The same type test chain with equal arms (`3`, `9`, `8`) is a chain of `if`s with gotos into shared arms, not a `switch`,
+    when the compares come in the target's order and not sorted (003e7cec).
+  - `neg; rldicl ..,1,63; cntlzw; srwi 5` = `!(x != k)` through a temporary: `u8 q = st != 4; return q == 0;` (003c2614).
+  - Two copies of a big local in two loops, each with its own stack slot: declare both at the top of the function, last one
+    first (003d3ed8, near).
   - `xoris r0,r,65535; cmpwi r0,-15535` is just `code == 50001` (008de7fc).
 - **Heron, more small game functions (2026-12-29, 19:15 landing).** Exact now: 000c4da0 000df660 000d25e0 004ed66c
   004eda1c 00103438 00118cc4 00308bd4 00301680 0034012c 00340500 002f5c18 004c2a84 003462bc 0098a804 0037a0b8.

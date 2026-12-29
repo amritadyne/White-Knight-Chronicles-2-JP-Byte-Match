@@ -1,0 +1,11 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct W2 { char p[76]; void* k76; }; struct G1 { char p[8]; W2* k8; int z; u8 b16; }; struct G2 { char pad0[72]; void* k72; char pad76[32]; G1* k108; char pad112[8]; void* k120; void* k124; void* k128; char pad132[12]; void* k144;  }; char ckG272[__builtin_offsetof(G2, k72) == 72 ? 1 : -1]; char ckG2108[__builtin_offsetof(G2, k108) == 108 ? 1 : -1]; char ckG2120[__builtin_offsetof(G2, k120) == 120 ? 1 : -1]; char ckG2124[__builtin_offsetof(G2, k124) == 124 ? 1 : -1]; char ckG2128[__builtin_offsetof(G2, k128) == 128 ? 1 : -1]; char ckG2144[__builtin_offsetof(G2, k144) == 144 ? 1 : -1];
+ extern "C" { extern G2* g_014a54b8; }
+struct X { char p[8]; u8 b8, b9; char q[14]; s8 b24; char r[67]; u8 b92; char t[23]; u8 b116; }; struct K { u32 k0; }; struct S { char p[22]; u16 h22; u16* k24; char q[4]; int k32; }; extern "C" X* fn_00469418(void*, u32);
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) K* stub_003e4454(S* a0, u16 a1) { K* r; fn_00bc3c80(0); __asm__ __volatile__("" : "=r"(r) : "r"(a0), "r"(a1)); return r; }
+
+extern "C" K* stub_003e4454(S*, u16) __attribute__((pure));
+extern "C" int fn_003e7cec(S* s, u8 a, u8 b, u8 c, u8 d) { int n = 0; G1* g = g_014a54b8->k108; if (!g) return n; void* m = g->k8->k76; if (!m) return n; u8 fb, fc, fd; int t = s->k32; if (t != 3) { if (t == 9) goto A; if (t != 8) return n; } fb = b != 0; fc = c != 0; fd = 0; goto L; A: fb = b != 0; fc = c != 0; fd = d != 0; L:; for (int i = 0; i < s->h22; i++) { K* q = stub_003e4454(s, s->k24[i]); if (!q) continue; X* x = fn_00469418(m, q->k0); if (!x) continue; if (a == 80) { if ((u8)(x->b8 - 81) > 2) continue; } else if (x->b8 != a) continue; u8 o1 = 1; if (fb) o1 = (x->b9 & ~0x20) == b; u8 o2; if (fc) { u8 t; switch (x->b8) { case 82: if ((x->b9 & ~0x20) == 1) goto no; t = x->b116; goto cc; case 83: t = x->b92; cc: o2 = t == c; break; default: no: o2 = 0; } } else if (fd) o2 = x->b24 == (s8)d; else { if (x->b9 != b) continue; o2 = 1; } if (o1 && o2) n++; } return n; }

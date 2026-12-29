@@ -1,0 +1,9 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct Q { char p[4]; int k4; char q[304]; float f312; char r[972]; u16 h1288; }; struct P { char p[16]; union { struct { u64 a:18, bx:1, c:30, b14:1, d:14; }; struct { u16 zz; u8 a2:2, b27:1, c2:5; }; }; char q[68]; float f92; char r[496]; float f592; Q* k596; u32 g14() const { return b14; } u8 g27() const { return b27; } }; struct O { union { u32 k0; u8 t; }; int z; u32 c:5, d:27; char p[52]; float f64; }; struct GG { void* k0; }; extern "C" { extern struct TF { float z; float f[2]; } g_014dcb38; extern GG* g_014fae3c; float fn_0006e654(float); int fn_002e9830(void*); }
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) int stub_00240610(void* a0, P* a1, int a2, int a3, int a4, int a5) { int r; fn_00bc3c80(0); __asm__ __volatile__("" : "=r"(r) : "r"(a0), "r"(a1), "r"(a2), "r"(a3), "r"(a4), "r"(a5)); return r; }
+
+static inline float ab(float f) { return __builtin_fabsf(f); }
+extern "C" int fn_00240a00(void* a, O* o, P* p, float f, int, int, int, int e, u8 b) { Q* q = p->k596; float y = p->f592; if (q) y = q->f312; float d = f - y; float n = fn_0006e654(d); float m = p->f92; if (b) m = g_014dcb38.f[p->g14()]; if (ab(n) >= m) { u8 r; o->k0 |= 0x2000; o->f64 = f; if (q && e) { d = fn_0006e654(d); if (q->k4 == fn_002e9830(g_014fae3c->k0)) { r = d > 0 ? 16 : 17; o->c = 1; } else { r = d > 0 ? 18 : 19; if (ab(d) >= 1.04719758f) { if (stub_00240610(a, p, 20, 0, 0, 0)) r = 20; } o->c = 0; } } else { o->c = 1; r = p->g27() ? 11 : 4; } if (q) q->h1288 = 0; o->k0 |= 0x2000; o->t = r; return 1; } o->k0 &= ~0x8000; return 0; }
