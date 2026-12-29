@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; u32 k408; char r[76]; float f488; };
+struct S { char p[808]; float r, g, b, a; }; extern "C" { float fn_00bc39b0(float); }
+extern "C" static void __attribute__((noinline)) stub_007def44(S* p0, D* p1, float p2, float p3, float p4, float p5) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4), "r"(p5)); }
+extern "C" void fn_007df010(S* s, D* d, s16 h, int y) { float f = (float)(174 - y) / 174.0f; s->a = 1.0f; float v = f * 0.5f + 0.5f; if (f <= 0.001f) { s->b = v; s->g = v; s->r = v; } float k = (float)h / 410.0f * 6.0f; float fl = fn_00bc39b0(k); float fr = k - fl; float p = v * (1.0f - f); float q = v * (1.0f - f * fr); float z = v * (1.0f - f * (1.0f - fr)); switch ((int)fl) { case 0: s->r = v; s->g = z; s->b = p; break; case 1: s->r = q; s->g = v; s->b = p; break; case 2: s->r = p; s->g = v; s->b = z; break; case 3: s->r = p; s->g = q; s->b = v; break; case 4: s->r = z; s->g = p; s->b = v; break; case 5: s->r = v; s->g = p; s->b = q; break; } stub_007def44(s, d, s->r, s->g, s->b, s->a); }

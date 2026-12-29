@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct O { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual float v28(); virtual u8 v32(); virtual void v36(float); virtual float v40(); virtual float v44(); }; struct S { O* k0; u32 z; float f8; };
+extern "C" int fn_009ab008(S* s) { O* o = s->k0; if (!o) return 0; float f = s->f8; float r; switch (o->v32()) { case 1: if (o->v40() == 0.0f) o->v36(f); { float a = o->v40(); float b = o->v28(); r = b * o->v44() + a; } break; case 2: r = o->v28(); break; default: r = 0.0f; } if (r <= f) { o->v36(0.0f); return 1; } return 2; }
