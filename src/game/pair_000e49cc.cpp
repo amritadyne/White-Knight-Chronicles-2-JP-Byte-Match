@@ -1,0 +1,7 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+extern "C" { int fn_000e95d4(u32); int fn_000e95a0(u32); int fn_000ea480(u32, u32, u32, int); int fn_000ea180(u32, int, u32); u32 fn_000ea390(u32, u32, int); void fn_000ea240(u32, u32, int); extern const char g_011b31d8[], g_011b3290[], g_011c3ec8[], g_011c3e98[], g_011c4028[], g_011c3ff8[]; void fn_000e956c(u32, int); void fn_000e9538(u32); void fn_000e950c(u32, int); void fn_000e94b0(u32); u32 fn_000e6c3c(u32); int fn_00bc4a20(const char*, u64, ...); }
+extern "C" NI void stub_000e41cc(void* a) { __asm__("":::"memory"); }
+extern "C" NI void stub_000e4220(void* a) { __asm__("":::"memory"); }
+struct S { char p[16]; int e; u32 f; void* o; char q[84]; int n; void lk() { fn_000e956c((u32)this, 0); } void ul() { fn_000e9538((u32)this); } void wt() { fn_000e950c((u32)this, 0); } void sg() { fn_000e94b0((u32)this); } bool run() { return (fn_000e6c3c(f) & 1) && e == -5; } }; extern "C" { extern const char g_011c3f18[]; int fn_000e49cc(void*, int k, int e, void* d) { S* s = (S*)d; s->lk(); switch (k) { case 0: s->n++; break; case 1: stub_000e41cc(s->o); break; case 2: fn_00bc4a20(g_011c3f18, (u64)g_011b31d8 + 16, (s64)e); s->e = -2; break; case 3: stub_000e4220(s->o); s->e = 0; break; } s->sg(); s->ul(); return 0; } }

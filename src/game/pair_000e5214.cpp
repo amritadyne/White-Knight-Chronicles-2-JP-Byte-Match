@@ -1,0 +1,4 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct H { char a, b; }; extern "C" { void fn_000e956c(u32, int); void fn_000e9538(u32); void fn_000e950c(u32, int); u32 fn_000e6c3c(u32); } struct S { char p[16]; int e; u32 f; char q[92]; H h; void lk()  { fn_000e956c((u32)this, 0); } void ul()  { fn_000e9538((u32)this); } void wt()  { fn_000e950c((u32)this, 0); } bool run() { return (fn_000e6c3c(f) & 1) && e == -5; } }; extern "C" void fn_000e5214(S* s, H* o) { H* h = &s->h; s->lk(); if (!h->a) h->a = o->a; while (s->run() && !h->a) s->wt(); *o = *h; h->a = 0; s->ul(); }
