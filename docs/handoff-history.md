@@ -16,7 +16,7 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Heron, movie player / monitor lock family (2026-12-29, 18:30 landing).** Exact now: 000e5214 000eb1cc 000eb2a8 000e52f0 000e7be8 000e4b64 000eb5b0 000eb3f0 000e49cc 000e86ec 000e57d0 000eac38 000e5e68 000e5f88 000e2f44 000e7250 00105de0. What solved them:
+- **Heron, movie player / monitor lock family (2026-12-29, 18:30 landing).** Exact now: 000e5214 000eb1cc 000eb2a8 000e52f0 000e7be8 000e4b64 000eb5b0 000eb3f0 000e49cc 000e86ec 000e57d0 000eac38 000e5e68 000e5f88 000e2f44 000e7250 000ea6d0 00105de0 00124db8. What solved them:
   - Lock, wait and signal (000e956c 000e9538 000e950c 000e94b0) are inline methods that pass `(u32)this`; so are calls on sub-objects, `((U*)&s->p[off])->m()`. 000e2f44 is only such calls and matched at the first try.
   - Debug prints: `fn_00bc4a20(fmt, (u64)g_name + N, (u32)r, file, line)`. `beq-`/`bne-` in error checks = `__builtin_expect`.
   - `extern const T g` lets GCC move the loads of `g` across stores. Tool: `build/heron/cst.py` (tries it on each extern of a draft; few gains over all drafts).

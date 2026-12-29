@@ -1,0 +1,7 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct P1 { char p[12]; u8 k12; char p1[9]; bool k22, k23; char p2[2]; u8 k26; char p3; bool k28; }; struct P0_ { char p[9]; bool k9; char p1[2]; u8 k12; char p2[7]; u8 k20, k21; bool k22, k23; char p3[52]; bool k76; }; struct S { int k0; char p[8]; u8 k12; char q[59]; union { P0_* a; P1* b; }; }; struct O { char p[20]; u32 k20, k24, k28; };
+extern "C" void fn_000ea6d0(S* s, bool* a, u8* b, u32* n, u32* q, u32* t, O* o) { u32 x = 1, y = 1, z = 1; if (s->k0 == 1) { P1* p = s->b; switch (p->k12) { case 0: *a = q[0] = 1; break; case 3: *a = 0; *b = 1; *n = 2; break; case 4: *a = 0; *n = 2; *b = 0; break; case 5: *a = 0; *b = 1; *n = 3; break; case 6: *a = 0; *n = 3; *b = 0; break; case 7: q[0] = 2; *a = 1; break; case 8: q[0] = 3; *a = 1; break; }
+if (p->k28) { q[0] = 1; q[1] = 1; q[2] = 1; } else { for (u32 i = 0; i < *n; i++) { q[i] = 3 - *t; *t = (*t + 1) & 1; } } y = !p->k22; x = 1; z = 1; if (p->k23 && (u32)(p->k26 - 4) <= 2) z = 0; }
+else if (s->k0 == 0) { P0_* p = s->a; *a = 1; if (!p->k23) q[0] = 1; else if (!p->k22) q[0] = 2; else q[0] = 3; q[0] = 1; q[1] = 1; q[2] = 1; if (s->k12 == 2) { if (p->k20 == 1 && p->k21 == 2) *b = 1; else *b = 0; } else *b = p->k22; x = !p->k76; y = 1; z = 1; if (p->k9 && (u32)(p->k12 - 4) <= 2) z = 0; } o->k20 = x; o->k24 = y; o->k28 = z; }
