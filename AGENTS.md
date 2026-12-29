@@ -93,6 +93,11 @@ The hard rules below apply to everyone.
   python`). `python3` there is the Microsoft Store stub.
 - **Hand-written code goes in `src/game/`.** Other `src/` directories and
   `config/symbols_{gen,cls,usa}.txt` are regenerated; edits there are lost.
+- **A blocked command stays blocked.** Don't run it again reworded, with another
+  path or through a script. Take a route that doesn't need it (a new folder
+  instead of clearing an old one: leftover temporary files do no harm), carry
+  on, and name the command in your final message. Delete only files you made
+  yourself, by exact path, never through a variable that could be empty.
 - **Report numbers, not impressions.** "19,823 → 19,950 functions match",
   read from `check.py`, not "should help".
 
