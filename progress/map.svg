@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 36.752% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">42,580 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 36.772% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">42,583 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 32.68% matched, 32.68% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="68.77" width="3.90" height="2.31" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -1986,9 +1986,9 @@
 <g><title>gbinCReadMemory_2: 0.00% matched, 0.00% fuzzy, 2,716 bytes</title>
 <rect x="67.14" y="418.46" width="6.67" height="10.93" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMap3MapScene_2: 2.88% matched, 2.88% fuzzy, 3,608 bytes</title>
+<g><title>CMap3MapScene_2: 95.90% matched, 95.90% fuzzy, 3,608 bytes</title>
 <rect x="60.42" y="429.40" width="11.56" height="8.39" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="60.42" y="437.54" width="11.56" height="0.24" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="60.42" y="429.74" width="11.56" height="8.04" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CMap3SkyRenEnd: 100.00% matched, 100.00% fuzzy, 240 bytes</title>
 <rect x="71.98" y="429.40" width="1.83" height="3.52" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
