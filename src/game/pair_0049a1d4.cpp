@@ -1,0 +1,2 @@
+#include "wkc2.h"
+struct P { u32 v; int w; }; extern "C" { u32 fn_00070124(u32, int); u32 fn_0049a1d4(void*, P* t, u32 n) { if (!t) return 0; u32 s = 0; P* p = t; for (u32 i = 0; i < n; i++, p++) s += p->w; u32 r = fn_00070124(s, 0); u32 lo = 0, hi = 0; p = t; for (u32 i = 0; i < n; i++, p++) { hi += p->w; if (lo <= r && r < hi) return p->v; lo = hi; } return t->v; } }

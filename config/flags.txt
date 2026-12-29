@@ -4518,5 +4518,12 @@ src/game/pair_00658ea8.cpp -O2 -fno-tree-ter
 src/game/pair_00878608.cpp -O2 -fno-reorder-blocks -fno-guess-branch-probability
 src/game/pair_00967734.cpp -O2 -fno-tree-sink
 src/game/pair_00987b7c.cpp -O2 -fno-regmove
+src/game/pair_0018c070.cpp -O2 -fno-tree-dominator-opts -fno-rerun-cse-after-loop
+src/game/pair_0052d744.cpp -O2 -fexceptions
+src/game/pair_0052dfcc.cpp -O2 -fexceptions
+src/game/pair_00066f70.cpp -O2 -fexceptions
+src/game/pair_00067b3c.cpp -O2 -fexceptions
+src/game/pair_006d18c8.cpp -O2 -fexceptions
+src/game/pair_006d1ce0.cpp -O2 -fexceptions
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing

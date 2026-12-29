@@ -286,6 +286,17 @@ Add a finished session's notes at the top of "Sessions".
   - 48 bytes cleared with `stvx 32; 16; 0` over one base register = `__builtin_memset(&st, 0, 48)` on an aligned struct (003a9ad8).
   - An `int*`/pointer return instead of `int` changes which branch is laid out first (`a && b` guards, 00528ea8).
   - `li r28,1; blt` = the flag is true for `<` (004aa3bc). An extra `extsw r3,r3` in ours: the original returns void (0018ce70).
+  - **Array-constructor loop that counts down** (`cmpwi rN,-1; mr rM,rN; addi rN,rN,-1; bne`): the element's constructor is split over one more class
+    level. With six or more stores in one constructor GCC rewrites the loop; with the zeroed fields in a base (`struct Z0 { …; Z0() : f0(-1), … {} };
+    struct Z : Z0 {}; struct E : Z { E() { clr(0); } ~E() { clr(1); } };`) it keeps the original's form (0052d744, 006d18c8, 00066f70, 002ae80c; open: 003894a8).
+  - **One `cmpw` with swapped operands in an array-destructor loop**: derive the element once more (`struct E40 : E { E40() {} ~E40() {} };`, 0052d744, 002aeb34).
+    C1 and C2 (or D1 and D2) of one class can differ in just that compare. Try both aliases on each address.
+  - Class with a pointer to itself at 268 (constructor fn_000bf7c0, destructor fn_000bf80c, fn_000bf800 from the destructor): write it with real virtual functions,
+    `struct X : Bs { void* self; X() { self = this; } virtual ~X() { fin(); } virtual void k(); };`. An explicit vtable store comes out in the wrong order.
+  - A landing pad that is missing means the callee cannot throw (stub with an `__asm__` body, or `throw()`); one that is there means it can.
+  - **Transform of points** (00932b88, 00933c60): a vector class with constructor `VC4(float x, y, z, w)` writing through `float*`, used as temporaries.
+  - Copy of a small struct as lwz,stw,lwz,stw = array elements, not named fields (003e6a34).
+  - A zero in its own register beside other zeros: a `float` set to 0 (known; fz.py now tries it on every draft).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 
