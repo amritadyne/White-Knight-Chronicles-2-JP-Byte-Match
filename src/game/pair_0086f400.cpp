@@ -1,0 +1,4 @@
+#include "wkc2.h"
+static inline bool bw_(bool x) { return x; }
+
+struct D { char p[404]; u32 w; }; struct T { char p[148]; u32 a : 6; bool f25 : 1; u32 b : 5; bool f19 : 1, f18 : 1, f17 : 1, f16 : 1; u32 c2 : 16; u32 g25() const { return f25; } u32 g19() const { return f19; } u32 g18() const { return f18; } u32 g17() const { return f17; } u32 g16() const { return f16; } u32 z[125]; u8* k; u16 n; }; extern "C" { u32 fn_00bc8c70(D*, int, int); void fn_00bc8e70(D*, u32, u32, float, float, float, float); void fn_00bc83f0(D*, u32, u32, u32); void fn_0086f400(T* s, D* d) { if (!d) return; u32 w = d->w; for (int i = 0; i < s->n; i++) { u32 id = fn_00bc8c70(d, 11, 100) + i; int k = s->k[i]; if (bw_((k != 2 || s->g25()) )&& (k != 17 || s->g19()) && (k != 12 || !s->g18()) && (k != 15 || s->g17()) && k != 27 && !(k == 21 && !s->g16())) fn_00bc8e70(d, w, id, 1.0f, 1.0f, 1.0f, 1.0f); else fn_00bc83f0(d, w, id, 0x7f7f7fff); } } }

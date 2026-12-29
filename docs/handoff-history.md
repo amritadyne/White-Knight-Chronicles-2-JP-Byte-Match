@@ -18,7 +18,7 @@ Add a finished session's notes at the top of "Sessions".
 
 - **Heron, menu file loaders and predicate methods (2026-12-29, 12:35 landing)**
   - **Solved**: 005f1854 005ee9ec 0068bbb4 008c06f4 00803748 00818578 0051767c 0051b31c 008b04ac 00516b90
-    001e69a4 001e7a30 004d0158 00219e44 008e1964 008f3ce4 00011ce4 000fa084
+    001e69a4 001e7a30 004d0158 00219e44 008e1964 008f3ce4 00011ce4 000fa084 001e7254 001e5df0 001eebcc 00827c3c 00578cf0
   - **Two causes of whole classes of near misses** (search both with `tools/research/eh/bws.py`):
     - **A condition that goes through an inline `bool` method** (`bool on() { return h != -1; }`,
       `bool ready() { return state(h) == 6; }`) is predicted differently from the same comparison
@@ -34,6 +34,10 @@ Add a finished session's notes at the top of "Sessions".
     fn_00bc8b00(m, 2, id, 0, 0, 5); } } return 0;` with `struct Em { ~Em() {} };` (gives the lone `bl _Unwind_Resume`).
     Out pointers are `void*`, not `u32` (else the store conflicts with the load of the handle); state flags `bool`;
     the order of the locals decides the stack slots. Layout sizes are in g_011af778 (12 bytes per menu).
+  - **Inline `memset` of a small struct** (`__builtin_memset(p, 0, 12|28|44)`): the stores come out as last word, first word, second..
+    (`stw 8; stw 0; stw 4`). Field by field zeroes come out in source order. (001ee29c, 001e666c)
+  - **`addi r11,r11,OFF; clrldi r11,r11,32` before a run of stores** (address not folded into the stores): the stores go through
+    a pointer of another type (`*(int*)&d->x = *(int*)&s.x`), or a `vector float v; float* p = (float*)&v;` on the stack.
   - An object with a destructor inside a loop body stops GCC's loop pass for that loop (its landing pad's label lies
     in the loop): invariants then stay in the loop (0080df68, 008dce38).
   - A local array at an address divisible by 8 but not 16, cleared with `std`, is an array of `u64` (004d0158).
