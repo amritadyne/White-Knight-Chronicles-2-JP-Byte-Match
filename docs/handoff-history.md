@@ -16,6 +16,27 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, cleanup functions by hand (2026-12-29, 11:45 landing)**
+  - **Solved**: 009a3430 009af548 0068ed54 004cab98 002a52f8 003c5eac 0064d5c4 004d9688 008a1f0c 003d45f4 0034cfe8 000d8e00 003d4270 009973e4 00325ffc 00958080
+    00941450 0057a924 0093e72c 009364dc 009361a0 002b0bb0 0096e89c 000dd5ac 00568d94 00945134 0094b1b8 004cd0b8 009421c4 0094259c 00941db0.
+  - **Script handle** `HD` (12 bytes): constructors fn_00556538 / 00563dcc (u32, u16) / 00552830 / 00565ed0, destructor fn_00556554, test fn_0055b318.
+  - **Weak handle** `struct Wh { u32* k0; u32 k4; }` of 0093xxxx-0095xxxx: the object is `(Ob*)(*k0 + k4)`, its count `obj->k4->k4`, virtual 1 destroys it. The
+    operand order of `*k0 + k4` against `k4 + *k0` decides the `add`; try both at each place (0094b1b8). Models 0093e72c 009364dc 009361a0 00941450 00945134.
+    Object with an inplace array of 384 handles: 009421c4 (D1), 0094259c (D2), 00941db0 (D0, operator delete through g_0150c410).
+  - **Pointer or `u32` decides the block layout**: GCC predicts pointers non-null. A null test of a pointer member keeps the body inline, one of a `u32` sends it far
+    (003d45f4, 000d8e00, 0064d5c4; the callee's return type in 009aa20c; the parameter in 008935d8).
+  - `if (!m) {find} else {f = 1}` with the common start written in both branches (004ed66c). Positive nested ifs with `int r = 0; ... return r;` (00958080).
+    `if (a) x(); else {long body}` puts the short call behind the epilogue where an early `return` copies the epilogue (00568d94).
+  - `__attribute__((pure))` on a callee explains members kept in registers over a call (0094b1b8). `bool r = f(1) & f(4);` gives `neg; rlwinm` (0058c7e0).
+  - Guard byte of a function-local static: `u8* gb = (u8*)(u32)&g.b; if (!*gb) {...; *gb = 1;}` (004d9688). A setter through a cast pointer keeps stores through
+    the pointer: `((V3*)&u)->set(x, y, z)` (003d4270); `g->k416.st(a, b, c)` gives `addi r8,r30,416` and three stores through it (00945134).
+  - Loops: `long i; i != 40` gives `addi; cmpdi 40` (0034cfe8, 0057a924). `vf4 v = {0,0,0,0}` is made again in each branch, `v = vec_xor(v, v)` stays at the start (009973e4).
+  - `struct S2 { Sb a, b; } z;` as a member keeps the `clrldi` (003c5eac) and, in a constructor, gives the second member's landing pad its own copy of the
+    first member's destructor (00990c40). A lone `bl _Unwind_Resume` pad = an object with an empty destructor in scope (008d9334).
+  - Structs filled for a message: the order of the assignments decides the schedule; `ord.py` style hill climbing over statement orders solved 00568d94 and 000dd5ac.
+  - `void* operator new(__SIZE_TYPE__, mem_pool) throw() __asm__("fn_0002baf8")` avoids stack copies (0068ed54). Zero stores: the last three statements come first.
+  - **Self-pointer class at 268**: `struct X : Bs { void* self; X(void* o) { self = o; } ~X() { fin(); } }` as the first *member* `x(this)`, not as a base (00990c40, 0011803c).
+  - Near: 00990c40 (landing pad order), 00944da0 00098de8 0093afac (3 lines), 00986950, 004ed66c, 0094dc8c 0094d6dc 0094d988 001eef74 008935d8 0099b1f8.
 - **Heron, `throw()` decides functions with cleanup code (2026-12-29, 11:00 landing)**
   - **Solved**: 0046df90 001bb138 000cd5a0 001ef280 002946b0 00294508 009811f4 006134a8 00613594 001b0a78 001f0a70 (1,788 bytes) 001f13f0 (1,776) 000c5f88
     001f62f4 0052f0fc 00985f9c 00096f24 004c6360 005f511c 0057fa48; before those 001394d8 00139988 003a56e8 003aae5c 0049f28c 0051b728 0051b918.

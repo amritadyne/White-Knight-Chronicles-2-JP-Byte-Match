@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 37.323% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">42,677 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 37.352% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">42,683 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 32.68% matched, 32.68% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="68.77" width="3.90" height="2.31" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -3777,9 +3777,9 @@
 <rect x="317.18" y="227.32" width="8.92" height="14.27" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="317.18" y="237.93" width="8.92" height="3.66" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CLensFlare_CPiece: 31.45% matched, 31.45% fuzzy, 9,336 bytes</title>
+<g><title>CLensFlare_CPiece: 34.96% matched, 34.96% fuzzy, 9,336 bytes</title>
 <rect x="326.11" y="182.12" width="16.54" height="15.16" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="326.11" y="192.52" width="16.54" height="4.77" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="326.11" y="191.98" width="16.54" height="5.30" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CLevels: 31.88% matched, 31.88% fuzzy, 2,020 bytes</title>
 <rect x="326.11" y="197.28" width="8.15" height="6.66" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -9143,21 +9143,21 @@
 <g><title>auto_0093fad8: 0.00% matched, 0.00% fuzzy, 5,768 bytes</title>
 <rect x="599.61" y="94.20" width="9.57" height="16.19" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CDioramaWorld_2: 11.89% matched, 11.89% fuzzy, 5,180 bytes</title>
+<g><title>CDioramaWorld_2: 51.04% matched, 51.04% fuzzy, 5,180 bytes</title>
 <rect x="609.17" y="94.20" width="8.59" height="16.19" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="609.17" y="108.47" width="8.59" height="1.93" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="609.17" y="102.12" width="8.59" height="8.27" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CMemRefOffsetObject_3: 21.15% matched, 21.15% fuzzy, 1,248 bytes</title>
+<g><title>CMemRefOffsetObject_3: 100.00% matched, 100.00% fuzzy, 1,248 bytes</title>
 <rect x="599.61" y="110.39" width="2.51" height="13.38" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="599.61" y="120.94" width="2.51" height="2.83" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="599.61" y="110.39" width="2.51" height="13.38" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_00942a7c: 33.91% matched, 33.91% fuzzy, 7,796 bytes</title>
 <rect x="602.11" y="110.39" width="15.65" height="13.38" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="602.11" y="119.23" width="15.65" height="4.54" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>smeRenTexAnime_4: 7.22% matched, 7.22% fuzzy, 33,832 bytes</title>
+<g><title>smeRenTexAnime_4: 12.14% matched, 12.14% fuzzy, 33,832 bytes</title>
 <rect x="617.77" y="94.20" width="30.73" height="29.57" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="617.77" y="121.63" width="30.73" height="2.14" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="617.77" y="120.18" width="30.73" height="3.59" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>CDioramaPartsCollectorNearest_2: 12.56% matched, 12.56% fuzzy, 11,724 bytes</title>
 <rect x="648.49" y="94.20" width="10.65" height="29.57" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
