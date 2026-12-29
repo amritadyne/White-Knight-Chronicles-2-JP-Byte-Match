@@ -4482,5 +4482,7 @@ src/game/pair_0041ec30.cpp -O2 -fno-tree-sink
 src/game/pair_00520334.cpp -O2 -fno-strict-aliasing
 src/game/pair_0054ac78.cpp -O2 -fexceptions
 src/game/pair_00551f80.cpp -O2 -fexceptions
+src/game/pair_0064cd44.cpp -O2 -fno-tree-dce
+src/game/pair_0080ea2c.cpp -O2 -fno-tree-ter
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing
