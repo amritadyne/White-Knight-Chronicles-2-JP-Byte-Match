@@ -30,6 +30,8 @@ Add a finished session's notes at the top of "Sessions".
   0005a80c 0005b648 0005af24 00053790 0026b458 001d690c 00511b98 003c072c 001b3d7c 001d9250 001f6c24 0019443c.
   Sign: `rlwinm r5,r5,1,15,30` before a memset. Toolkit and all open drafts: branch
   `claude/relaxed-gauss-xskvzs`, `docs/research/heron_wip/README.md`.
+  003a8c94 0015ab1c 00433464 00286024 005a3084 00082bdc 00905a58.
+  What solved them:
 - A sweep that marks each local callee stub `__attribute__((pure))` in turn over all
   open drafts: five exact at once (00433464 00286024 005a3084 00082bdc 00905a58) and
   about 20 much closer (00216af8 58102 -> 10011, 0042a920, 003eb484). `const` adds nothing.
