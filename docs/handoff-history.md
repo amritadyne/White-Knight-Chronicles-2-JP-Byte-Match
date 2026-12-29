@@ -16,14 +16,14 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Fern, Havok near misses, container destructors and static initialisers (2026-12-29).** Exact now, 75 functions:
+- **Fern, Havok near misses, container destructors and static initialisers (2026-12-29).** Exact now, 79 functions:
   00c823bc 00c828c8 00c82b7c 00c82f68 00c83538 00c83b94 00c83e30 00c841fc 00c87dd8 00c894f0 00c8af54 00c8c034
-  00c8eb68 00c8efa8 00c90a00 00c92df8 00c93b20 00c93e80 00c95530 00c956a8 00c97770 00c97b60 00ca973c 00cad758
-  00cb6650 00cb6870 00cc3cc0 00cca938 00cdd130 00cee480 00d11f88 00d13dc0 00d24788 00d40198 00d7f3c0 00d820e0
-  00d83a18 00d8dd30 00d957cc 00da0088 00dbcac4 00dbd414 00dd5068 00ddb4b0 00e06e18 00e0a400 00e221c0 00e2df98
-  00e36e28 00e3b438 00e50fb8 00e5d8c8 00e71f80 00e794bc 00e8750c 00edebf0 00ef6988 00f00e70 00f026c8 00f40a7c
-  00f47f64 00f53560 00f55630 00f56bf8 00f57128 00f586f8 00f59718 00f59828 00f8c630 00f93178 00f9c170 00fdf1b0
-  010135dc 01015438 01015530.
+  00c8eb68 00c8efa8 00c90a00 00c92df8 00c93b20 00c93e80 00c95530 00c956a8 00c97770 00c97b60 00ca973c 00ca98e4
+  00ca98f4 00cad758 00cb6650 00cb6870 00cc3cc0 00cca938 00cdd130 00cee480 00d11f88 00d13dc0 00d24788 00d40198
+  00d7f3c0 00d820e0 00d83a18 00d8dd30 00d957cc 00da0088 00dbcac4 00dbd414 00dd5068 00ddb4b0 00e06e18 00e0a400
+  00e221c0 00e2df98 00e36e28 00e3b438 00e50fb8 00e55438 00e5d8c8 00e71f80 00e794bc 00e8750c 00edebf0 00ef6988
+  00f005c8 00f00e70 00f026c8 00f40a7c 00f47f64 00f53560 00f55630 00f56bf8 00f57128 00f586f8 00f59718 00f59828
+  00f8c630 00f93178 00f9c170 00fdf1b0 010135dc 01015438 01015530.
   17 of them by midnight, the rest from 18:00 to 23:15 UTC, so about 11 an hour.
   What solved them:
   - **`-fno-section-anchors` also for the hand-written static initialisers** (00cee480, 00d957cc): two objects defined in one file then each get their own TOC slot. Every class level of the hierarchy has to be there (its dead vtable store still uses up a register), and the instance pointer and the create function must be of the class's type and cast at the call. Open in the same way: 00c897d8 (40 %: a three-column matrix copy, all loads first), 00dfea98 (the first vtable address sits in r26, ours in r0), 00deaac8 00d747c0 00fc569c 00f259b4 00d862f4 (const pointers read at run time).
@@ -93,6 +93,8 @@ Add a finished session's notes at the top of "Sessions".
   - Point velocity with the point by value and the first cross operand by reference (00e50fb8); id test in an inline `bool` member (00e370d0); values loaded up front as `const u8` and the shift done in each ternary arm (00e0a400); byte swap through a union of `u32` and `u8[4]` (00f93178).
   - `mr r31,r4; mr r27,r4` for one parameter: the second use goes through a pointer of another type (00de6380).
   - Transposed-matrix products read columns 1 and 2 through `col(i)`, and a column vector passed twice goes through a `const V4` copy first (00f00e70).
+  - **Element pointers** (`addi r9,r6,20; clrldi r9,r9,32; ... stfs f0,0(r9)`): reads and writes of `m.col(1)(1)` keep the unfolded address when the pointer is used twice (`d(1, 1) *= s(1)`) or is volatile; 25 open functions at 0xa1ff20 and above have it (`zs.py`), 00e55438 solved.
+  - A tail that is duplicated for the second of two objects is an unrolled `for (i = 0; i < 2; i++) { ...; c = &q; }` over a member array (00e55438).
 
 - **Heron, short unwritten game functions in batches (2026-12-29, evening).** Exact now: 003629ec 0044e89c 0057b4a8
   006784e0 007feda8 00933e88 00063cc0 004d7720 008bee28 00173984 0045a310 0081b0c4 0034ec3c 0034d794 00509a2c 008ae26c
