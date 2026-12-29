@@ -4484,5 +4484,24 @@ src/game/pair_0054ac78.cpp -O2 -fexceptions
 src/game/pair_00551f80.cpp -O2 -fexceptions
 src/game/pair_0064cd44.cpp -O2 -fno-tree-dce
 src/game/pair_0080ea2c.cpp -O2 -fno-tree-ter
+src/game/pair_0001e5ec.cpp -O2 -fno-tree-vrp
+src/game/pair_0003fd6c.cpp -O2 -fno-schedule-insns
+src/game/pair_000e2c40.cpp -O2 -fno-tree-fre
+src/game/pair_000eb9e8.cpp -O2 -fno-tree-sink -fno-tree-copyrename
+src/game/pair_00106168.cpp -O2 -fno-schedule-insns
+src/game/pair_001068bc.cpp -O2 -fno-cprop-registers
+src/game/pair_0018ce70.cpp -O2 -fno-strict-aliasing
+src/game/pair_001c4db0.cpp -O2 -fno-if-conversion
+src/game/pair_002344c4.cpp -O2 -fno-rerun-cse-after-loop
+src/game/pair_00268b40.cpp -O2 -fno-tree-fre
+src/game/pair_00296e1c.cpp -O2 -fno-gcse
+src/game/pair_00468c74.cpp -O2 -fno-strict-aliasing
+src/game/pair_0055f2a8.cpp -O2 -fno-rerun-cse-after-loop
+src/game/pair_005c026c.cpp -O2 -fno-tree-ter
+src/game/pair_0062d7ac.cpp -O2 -fno-strict-aliasing
+src/game/pair_00652bd8.cpp -O2 -fno-cse-follow-jumps
+src/game/pair_009719fc.cpp -O2 -floop-optimize2
+src/game/pair_00971a98.cpp -O2 -floop-optimize2
+src/game/pair_00981128.cpp -O2 -floop-optimize2
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing

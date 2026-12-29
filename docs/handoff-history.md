@@ -257,6 +257,23 @@ Add a finished session's notes at the top of "Sessions".
     used twice, and an `if` chain instead of `switch` (004c1968).
   - `sib = r ? r->b : id, r != 0` as separate assignments in `if`/`else` (00610bac); `if (l[0]) { for (p = l; *p; p++) ... }`
     puts the loop's constants after the first test (005f2bc0).
+  - **Late-flag sweep pays** (29 Dec): every open draft once with
+    `-fno-rerun-cse-after-loop`, `-fno-cse-follow-jumps`, `-fno-strict-aliasing`
+    or `-floop-optimize2` on top of its own flags gave 5 exact in 7 minutes and
+    many at 1 or 2 lines. `-fno-rerun-cse-after-loop` leaves the extra index
+    copy of the linked pools (0055f2a8, 002344c4). Then a second pass with 25
+    single `-fno-...` flags over the newer drafts.
+  - Linked pool: element access as `E* g(u32 i) { E* a = e; return a + i; }`
+    and the pool pointer as the function's own parameter give the original's
+    multiplication in every round.
+  - `extern bool g_...` instead of `u8` moves the load of a tested flag
+    (0041a644). `i < s->n()` with an inline getter, or a `const int&`
+    parameter, gives `cmpw i,n` where the field gives `cmpw n,i`.
+  - A pointer field or return value is predicted non-null, an integer is not:
+    the type decides which block comes first (005fb31c, 0063d350).
+  - `cmpw` for two `u8` fields: compare through `int x = a.f, y = b.f`
+    (sort predicate of 004405c0). `(b ? 12 : 9)` is `rlwinm ,30,1,31; rotlwi 2`.
+  - A local struct on an 8-aligned slot has a `u64` member (0082fcb0).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 
