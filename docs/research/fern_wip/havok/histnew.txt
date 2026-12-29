@@ -49,3 +49,9 @@
 - `k = last ? 0 : k->m_4;` at the end of `while (k)` gives `bne exit` and then `bne+ loop` (00c93e80); a `break` gives the second branch without the hint.
 - 00c93b20 (default value of a class member): `if ((hkBool)list) if (list[k] >= 0) {` (the pointer converted to hkBool, nested instead of `&&`), `if (size <= 64) { ...; return OK; } return FAIL;`, and the array index and the size table read as in 00c92df8.
 - Inline assert with a text stream (00d40198): the check is its own inline member that every accessor calls (`np()`, `pl(i)`), so the same line number appears in each copy.
+- **Inline assert functions** (00c97770 00c97b60 00c90a00): the check, its message object and `g_err_01558b94->message(3, id, buf, file, line)` sit in the function itself; 40 or so more are open.
+- **Pool allocator**: `MMx* m = tls_00bdd1b0_0.f_0; FL* q = &m->f[5]; ND* p = q->h; if (p) { q->n--; q->h = p->nx; } else p = (ND*)fn_00c8e418(m, 5, 20); return p;`.
+- **Critical-section list initialiser** (00ca973c): `include/wkc2_lock.h`, attributes set before the node links, and `-fno-section-anchors`.
+- Point velocity with the point by value and the first cross operand by reference (00e50fb8); id test in an inline `bool` member (00e370d0); values loaded up front as `const u8` and the shift done in each ternary arm (00e0a400); byte swap through a union of `u32` and `u8[4]` (00f93178).
+- `mr r31,r4; mr r27,r4` for one parameter: the second use goes through a pointer of another type (00de6380).
+- Transposed-matrix products read columns 1 and 2 through `col(i)`, and a column vector passed twice goes through a `const V4` copy first (00f00e70).

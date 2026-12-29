@@ -1,4 +1,4 @@
-# Fern: next (updated 29 Dec 21:55 UTC)
+# Fern: next (updated 29 Dec 23:30 UTC)
 
 `havok/` = docs/research/fern_wip/havok on this branch; `$S` = the scratch folder. If the scratch folder is gone, copy `havok/*` into a new one and unpack `open_drafts.tar.xz` (hp/, keep/, best/) and `sw_drafts.tar.xz` (sw/, qout/, qsyms.txt) there.
 
@@ -8,6 +8,8 @@
    00cdd130 (s51 4; 15/25: `addi r3,r1,112` kept in a register, operand order of one compare). **Inline asserts** (`tw 31,r1,r1` with a text stream; form in s52 1-3, first or second try each): next 00c8eb68 and 00c8efa8 (twins, 0x43c), 00c90a00, 00d3ad00, 00d3fd58, 00d04b18, then the larger ones with one assert (00ef1658 00ef1c78 00ef22c0 00ceee98 00cef570). 00cb6650 and 00cb6870 (0xb8, lwarx and a system call) belong with 00c972c8.
    Undrafted small ones:, 00f59828, 00f493ec, 00f9e680 (B-spline). Then `opn.py 0xc80000 0x1016000 4000` without the names in hp/ and best/.
 4. **00dbd918** hkpConvexListAgent::processCollision (0x98c), then its base 00db94c0. Reference: fnv_decomp hkpconvexlistagent_rtm_variant.cpp lines 405-940, credit it. Parts to reuse: hk3_00dbedf8 00dbef98 00dbf530 00dbf6ec 00dbff64 00dc0120 00dc0448 00dc0764 (motion, contact event), hk3_00dafa18, hk3_00de7c68.
+   **Evening of the 29th** (`s54.py`, `s56.py`, `s57.py`, edits with `ao.py`): 00fd1b28 (s57 3; 73/125: registers and loop-invariant addresses), 00f04b24 (s57 4; only load order at the quaternion product, `sw/` 64/70), 00db1f28 (s57 6; 44/64, start only), 00dae020 (s57 7; 38/68, stack slots solved), 00e5a6f4 (s57 8; 63/75: identity matrix addresses taken before the second call), 010140ec (s57 9; 83/183), 00f3c390 (s56 3), 00f493ec (s56 4), 00de6380 (s54 5; 7 lines), 00fe2568 (s57 1), 00fe0018 (s54 1).
+   Stack slots come out in reverse order of declaration.
 5. Method that pays: a short hand draft from `v.sh ADDR` with 2-3 rounds of options (scalar functions with calls go fastest, about 10 an hour), then `WALK=1 swp.py` on what is within 10 lines. When only stores into a local struct are out of order, a random search over the assignment order.
 
 Stay off 0xa2a31c-0xac0000, 0xae88ac-0xb8b000, 00b9e8e8 and 00c5a19c.
