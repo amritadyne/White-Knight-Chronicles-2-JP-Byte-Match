@@ -134,7 +134,7 @@ git switch -c my-area                  # on your fork, from an up-to-date main
 # ... match functions in src/game/ ...
 python tools/check.py -v > build/check.log
 tail -1 build/check.log                # the total, for the pull request
-grep "warning:" build/check.log        # must print nothing
+grep "warning:" build/check.log        # must print nothing (wrong constants are listed here too)
 git checkout -- progress               # the check rewrites it: leave it out
 git status                             # only the files you mean to send
 ```
@@ -152,7 +152,7 @@ on functions that didn't match. The maintainer adds that to the project notes,
 so the next person doesn't repeat it.
 
 **Before it is merged,** GitHub checks that every source file compiles and is
-mapped (it has no game files, so it can't check matches), and screens the
+mapped (it has no game files, so it can't check matches or constants), and screens the
 changes for game files and for the files above that don't belong. Try the same
 screening first with `python tools/pr_check.py origin/main HEAD`. Then the
 maintainer runs the full check. A pull request that loses an existing match has to be
