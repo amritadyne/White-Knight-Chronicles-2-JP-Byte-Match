@@ -1,0 +1,8 @@
+#include "wkc2.h"
+extern "C" { int fn_0105af08(void*, int); void fn_0105af28(void*); void* fn_00bc2f30(void*, int, unsigned long); void* fn_00bc2ee0(void*, const void*, unsigned long); char* fn_00bc31f0(char*, const char*); unsigned long fn_00bc2f00(const char*); char* fn_00bc2f10(char*, const char*, unsigned long); int fn_00bc36d0(const char*, const char*, unsigned long); }
+extern "C" static void __attribute__((noinline)) stub_0011d378(void* p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+extern "C" static void __attribute__((noinline)) stub_0011d428(void* p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+struct H2 { u32 a, b; }; struct M { char p[272]; u32 cb, f1, f2, f3, f4; void* s; }; extern "C" { void fn_00bc5440(void*, void*, void*, int, int); int fn_00bc5430(void*, H2, void*); extern char g_013843f0[]; extern char g_013843c8[]; extern char g_013843d0[]; extern char g_01384440[]; }
+struct S { char p[20392]; char lk[756]; H2* k21148; char p1[20]; char k21172[22188]; s8 b43360; };
+#define FF(T, o) (*(T*)((char*)s + (o)))
+extern "C" int fn_00120078(S* s, void* a, u32 n, void* b, int c, u32 cb) { M m; if (!a || n > 65535 || !s->k21148) return 0; fn_00bc2f30(&m, 0, 296); fn_00bc5440(&m, b, a, n, c); m.cb = cb; m.f1 = (u32)g_013843c8; m.f2 = (u32)g_013843d0; m.f3 = (u32)g_01384440; m.f4 = (u32)g_013843f0; m.s = s; int r = fn_0105af08(s->lk, 0); if (r) { stub_0011d428(s, 0, 4407); return 0; } stub_0011d378(s, 0, 4407); r = fn_00bc5430(&m, *s->k21148, s->k21172); fn_0105af28(s->lk); if (r) { stub_0011d428(s, r, 4407); return 0; } s->b43360 = -1; return 1; }

@@ -145,6 +145,25 @@ Add a finished session's notes at the top of "Sessions".
   - `fn_00bce97c` (align) is `__attribute__((const))` where a load is not repeated after it (0008426c).
   - Loop with two flags, "a = r > 0" only on one path: `n += r; if (b) { a = r > 0; … }` (0008405c).
   - SHA-1 of RFC 3174 matches nearly word for word (00089e50, 00089fa8: the index field is `u32` there); 00089610 is Blowfish's init.
+  - 00089e50, 000accb0, 000be618, 000cb8dc, 000da03c, 000df02c, 000ad4e8,
+    000e2534, 000ea480, 00104360, 0010a7cc, 0011f24c, 00120078, 001207fc,
+    00123bbc, 00125398 and their neighbours, by hand:
+    - a chain of `|` terms is evaluated in its own order (000accb0): try the
+      permutations of the terms;
+    - `cmpdi rN,2; bne` with the index multiplied anew = `for (s64 i = 0;
+      i != 2; i++)`; `cmpwi` and a walking pointer = `int` (000cb8dc);
+    - `addi r4,r4,168` after a TOC load (text constants of one file) without a
+      `clrldi`: pass `(u64)g_x + 168` to a `u64` parameter (000e5f88);
+    - `rldicl r0,r9,58,63; cmpwi` on a `u64` bit-field: give it to an inline
+      `int bv(int b)`; tested directly it is `rlwinm; cmpdi` (0010a7cc);
+    - `rldimi r9,r0,63,0; rldicl; rotldi` = a one-bit field followed by a
+      two-bit field set to 0 (0010bafc, still open);
+    - three tests of neighbouring entries with `li r4,0/1/2` between them are a
+      fully unrolled `for (k < 3)` with the whole body and the returns inside
+      (00121e2c, one line left: `li r9,0; std` into a 4-aligned pair);
+    - `x = dt + x` and `x += dt` differ in the operand order of `fadds`
+      (00125398);
+    - TLS: `extern __thread T* p;` with `-ftls-model=local-exec` (000ad4e8).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 
