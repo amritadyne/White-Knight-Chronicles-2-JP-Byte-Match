@@ -1,0 +1,10 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct Sv { u32 t, v; };
+extern "C" { extern int g_011aff30; int fn_000769b4(void*, const char*, int, int, int, int); }
+static inline bool bw(bool x) { return x; }
+struct W2 { int k0; char p[4]; void* k8; char q[28]; void* k40; }; struct G1 { char p[8]; W2* k8; }; struct G2 { char pad0[72]; void* k72; char pad76[32]; G1* k108; char pad112[8]; void* k120; void* k124; void* k128; char pad132[12]; void* k144;  }; char ckG272[__builtin_offsetof(G2, k72) == 72 ? 1 : -1]; char ckG2108[__builtin_offsetof(G2, k108) == 108 ? 1 : -1]; char ckG2120[__builtin_offsetof(G2, k120) == 120 ? 1 : -1]; char ckG2124[__builtin_offsetof(G2, k124) == 124 ? 1 : -1]; char ckG2128[__builtin_offsetof(G2, k128) == 128 ? 1 : -1]; char ckG2144[__builtin_offsetof(G2, k144) == 144 ? 1 : -1];
+ extern "C" { extern G2* g_014a54b8; }
+struct M { const char* k0; const char* k4; u8 b8; }; extern "C" { extern const char g_011d40f8[]; void* fn_00494158(void*); void* fn_004941ac(void*); int fn_0003f9e4(Sv*); const char* fn_0003faac(Sv*); const char** fn_00033138(void*, u32, int); const char* const* fn_000331dc(void*, u32, int); const char* fn_00034814(const void*, int, const char*, int); int fn_00335fa0(void*, M*); }
+extern "C" int fn_0034ec3c(Sv* a, int, void* c) { if (!c) return 0; W2* w = g_014a54b8->k108->k8; void* m = w->k40; if (!m) return 0; Sv* b = a + 1; void* t0 = fn_00494158(m); void* t1 = fn_004941ac(m); void* t2 = w->k8; const char* n = fn_0003faac(a); u32 id; if (b->t == 2) id = fn_000769b4(&g_011aff30, fn_0003faac(b), 0, -1, 0, 0); else if (b->t == 0) id = fn_0003f9e4(b); else id = 0; const char** p; const char* s; if (t0 && (p = fn_00033138(t0, id, 1)) || t1 && (p = fn_00033138(t1, id, 1)) || t2 && (p = fn_00033138(t2, id, 1))) { s = *p; if (!s) s = g_011d40f8; } else { const void* q; if (t0 && (q = fn_000331dc(t0, id, 1)) || t1 && (q = fn_000331dc(t1, id, 1)) || t2 && (q = fn_000331dc(t2, id, 1))) s = fn_00034814(q, 0, g_011d40f8, 0); else s = 0; } M x; x.b8 = 1; x.k4 = s; x.k0 = n; fn_00335fa0(c, &x); return 1; }

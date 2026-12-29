@@ -1,0 +1,5 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct Sv { u32 t, v; }; struct F4 { float a, b, c, d; }; extern "C" { extern void* g_01498f24; int fn_0003f9e4(Sv*); float fn_0003fa18(Sv*); void fn_0004fdbc(void*, u32, u32, F4*, float, u32); void fn_0004fd1c(void*, u32, u32, F4*, F4*, float, u32); }
+extern "C" int fn_00063cc0(Sv* a, int n) { void* w = g_01498f24; if (w) { int x = fn_0003f9e4(a++); int y = fn_0003f9e4(a++); F4 p, q, q2; if (n > 11) { float p0 = fn_0003fa18(a++), p1 = fn_0003fa18(a++), p2 = fn_0003fa18(a++), p3 = fn_0003fa18(a++), q0 = fn_0003fa18(a++), q1 = fn_0003fa18(a++), q2 = fn_0003fa18(a++), q3 = fn_0003fa18(a++), t = fn_0003fa18(a++); int k = fn_0003f9e4(a); p.a = p0; p.b = p1; p.c = p2; p.d = p3; q.a = q0; q.b = q1; q.c = q2; q.d = q3; fn_0004fd1c(w, x, y, &p, &q, t, k); } else { float p0 = fn_0003fa18(a++), p1 = fn_0003fa18(a++), p2 = fn_0003fa18(a++), p3 = fn_0003fa18(a++), t = fn_0003fa18(a++); int k = fn_0003f9e4(a); q2.a = p0; q2.b = p1; q2.c = p2; q2.d = p3; fn_0004fdbc(w, x, y, &q2, t, k); } } return 0; }

@@ -1,0 +1,11 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+#include "wkc2_ppu.h"
+struct W2 { int z; }; struct G1 { char p[8]; W2* k8; }; struct G2 { char p[104]; void* k104; G1* k108; }; extern "C" { extern G2* g_014a54b8; }
+struct C { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual vector float* v7(); virtual void v8(); virtual void v9(); virtual vector float* v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual float v22(); }; struct S { vector float* k0; char p[12]; u16 h16; char q[34]; float f52; char r[20]; u16 h76; };
+extern "C" { C* fn_005376f8(void*, int); }
+#define Z0 (vector float){0,0,0,0}
+static inline float dt(vector float a, vector float b) { vector float t = a; float f; vec_ste(t, 0, &f); return f; }
+static inline vector float nrm(vector float v) { vector float z = Z0; vector float d = vec_madd(v, v, z); vector float x = vec_sld(v, v, 4), y = vec_sld(v, v, 8); d = vec_madd(x, x, d); d = vec_madd(y, y, d); d = vec_splat(d, 0); vector float e = vec_rsqrte(d); vector float g = vec_madd(e, d, z); vector float h = vec_madd(e, (vector float){0.5f,0.5f,0.5f,0.5f}, z); vector float r = vec_madd(vec_nmsub(e, g, (vector float){1,1,1,1}), h, e); r = vec_sel(e, r, vec_cmpeq(r, r)); return vec_madd(v, r, z); }
+extern "C" float fn_004d7720(S* s) { float r = s->f52; if (!g_014a54b8->k104 && !fn_005376f8(0, 0)) return r; { C* c = fn_005376f8(g_014a54b8->k104, 0); vector float p = *c->v7(); vector float t = *c->v10(); vector float n = nrm(vec_sub(t, p)); float m = 1.00000002e+21f; vector float* a = s->k0; vector float* e = a + s->h76; vector float z = Z0; for (; a != e; a++) { vector float x = vec_sld(n, n, 4), y = vec_sld(n, n, 8); vector float d = vec_sub(*a, p); vector float q = vec_madd(n, d, z); q = vec_madd(x, vec_sld(d, d, 4), q); q = vec_madd(y, vec_sld(d, d, 8), q); float f = vec_extract(q, 0); if (m > f) m = f;  } float w = c->v22(); if (w > m) m = w; float k = m / 50.0f; if (s->h16 == 1) k *= 0.5f; if (k < 1.0f) k = 1.0f; r *= k; } return r; }

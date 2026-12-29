@@ -1,0 +1,6 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct Sv { u32 t, v; };
+struct E9 { u8 b0, b1, b2, b3, b4, b5, b6, b7, b8; }; struct E20 { u32 k0, k4; E9* k8; }; struct R { int k0; char p[16]; E20* k20; char q[20]; u32 k44; char r[12]; u32 k60, k64; }; extern "C" { extern R* g_014faaf0; int fn_00041b4c(Sv*); }
+extern "C" int fn_0045a310(Sv* a) { R* r = g_014faaf0; if (!r->k0 || !r->k20 || r->k44 <= r->k60 || r->k20[r->k60].k4 <= r->k64) return 0; u32 i = r->k60, j = r->k64; g_014faaf0->k20[i].k8[j].b0 = fn_00041b4c(a++); g_014faaf0->k20[i].k8[j].b1 = fn_00041b4c(a++); g_014faaf0->k20[i].k8[j].b2 = fn_00041b4c(a++); g_014faaf0->k20[i].k8[j].b3 = fn_00041b4c(a++); g_014faaf0->k20[i].k8[j].b4 = fn_00041b4c(a++); g_014faaf0->k20[i].k8[j].b5 = fn_00041b4c(a++); g_014faaf0->k20[i].k8[j].b6 = fn_00041b4c(a++); g_014faaf0->k20[i].k8[j].b7 = fn_00041b4c(a++); g_014faaf0->k20[i].k8[j].b8 = fn_00041b4c(a); g_014faaf0->k64++; return 1; }

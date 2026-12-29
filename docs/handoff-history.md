@@ -17,7 +17,8 @@ Add a finished session's notes at the top of "Sessions".
 ## Sessions
 
 - **Heron, short unwritten game functions in batches (2026-12-29, evening).** Exact now: 003629ec 0044e89c 0057b4a8
-  006784e0 007feda8 00933e88 00063cc0 004d7720. What solved them:
+  006784e0 007feda8 00933e88 00063cc0 004d7720 008bee28 00173984 0045a310 0081b0c4 0034ec3c 0034d794 00509a2c 008ae26c.
+  What solved them:
   - `rldicl r,r,k,63; cmpwi; bne B; A…; B…`: `switch (s->bit()) { default: { B } case 0: { A } }` with an `int` bit-field
     getter and the **default case first**. An `if` gives `rlwinm` (006784e0).
   - 4-byte ids passed as `struct Id { int v; bool ok() const { return v != -1; } }` by value: plain `cmpwi r4,-1`, no extension.
@@ -31,6 +32,14 @@ Add a finished session's notes at the top of "Sessions".
   - Script command with many arguments: one statement `T pN = f(&a[N]);` each (0044e89c). A global whose TOC slot is
     followed by `addi rX,r9,4` is defined in the file (0057b4a8).
   - An early `return r;` for the "nothing there" case in place of a wrapping `if` moves that block to the end.
+  - The same `rldicl ..,63; cmpwi` with the body far away is a bit getter returning **`u8`** in a plain `if (s->g())` (00173984).
+  - A first call that doesn't extend a pointer parameter again doesn't take it as an argument (00173984, 0081b0c4).
+  - Chained assignment `f->a = f->b = x` stores right to left; swap the two to swap the stores (008bee28, 008ae26c).
+  - `u32 rd(Sv*& a)` that steps the argument pointer inside each arm puts the `addi` where the target has it (0034d794).
+  - `stvx` at the last vector first, then 0, 16, ..., with the members around it loaded again = `__builtin_memset` of an element
+    (alias set 0), not vector assignments (001a3ee0, near). A copy done with `lfs`/`stfs`/`lvx` member by member = a copy
+    constructor written out (0002075c, near).
+  - `xoris r0,r,65535; cmpwi r0,-15535` is just `code == 50001` (008de7fc).
 - **Heron, more small game functions (2026-12-29, 19:15 landing).** Exact now: 000c4da0 000df660 000d25e0 004ed66c
   004eda1c 00103438 00118cc4 00308bd4 00301680 0034012c 00340500 002f5c18 004c2a84 003462bc 0098a804 0037a0b8.
   - **Whether a callee returns something decides the order of the arguments** even when the result is dropped. The
