@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <rect width="960" height="540" fill="#0d1117"/>
-<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 35.974% of code matched</text>
-<text x="12" y="50" fill="#8b949e" font-size="13">42,317 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
+<text x="12" y="28" fill="#e6edf3" font-size="20" font-weight="600">White Knight Chronicles II: 35.994% of code matched</text>
+<text x="12" y="50" fill="#8b949e" font-size="13">42,323 of 51,929 functions compile to identical bytes · 4662 units · each square fills in as its functions match</text>
 <g><title>auto_00010240: 32.68% matched, 32.68% fuzzy, 1,028 bytes</title>
 <rect x="0.00" y="64.00" width="3.90" height="7.08" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="0.00" y="68.77" width="3.90" height="2.31" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
@@ -1668,10 +1668,9 @@
 <g><title>auto_00241bb8: 0.00% matched, 0.00% fuzzy, 4,176 bytes</title>
 <rect x="0.00" y="407.88" width="10.60" height="10.59" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CActManager_CMyMQEx_2: 2.76% matched, 2.76% fuzzy, 148,128 bytes</title>
+<g><title>CActManager_CMyMQEx_2: 3.86% matched, 3.86% fuzzy, 148,128 bytes</title>
 <rect x="10.60" y="357.00" width="64.72" height="61.47" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="10.60" y="416.77" width="64.72" height="0.00" fill="#3b82f6" stroke="#0d1117" stroke-width="1"/>
-<rect x="10.60" y="416.77" width="64.72" height="1.69" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="10.60" y="416.09" width="64.72" height="2.37" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>auto_00266ea8: 15.25% matched, 15.25% fuzzy, 3,568 bytes</title>
 <rect x="75.32" y="302.18" width="3.51" height="27.31" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -1772,12 +1771,13 @@
 <rect x="97.03" y="377.86" width="1.10" height="13.90" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="97.03" y="386.57" width="1.10" height="5.19" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>auto_002861b0: 20.15% matched, 20.15% fuzzy, 2,600 bytes</title>
+<g><title>auto_002861b0: 39.69% matched, 39.69% fuzzy, 2,600 bytes</title>
 <rect x="98.13" y="363.68" width="6.04" height="11.56" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="98.13" y="372.91" width="6.04" height="2.33" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="98.13" y="370.65" width="6.04" height="4.59" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>StateBattle_2: 0.00% matched, 0.00% fuzzy, 2,596 bytes</title>
+<g><title>StateBattle_2: 19.41% matched, 19.41% fuzzy, 2,596 bytes</title>
 <rect x="104.17" y="363.68" width="6.03" height="11.56" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
+<rect x="104.17" y="373.00" width="6.03" height="2.24" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>StatePatrol_2: 25.05% matched, 25.05% fuzzy, 4,392 bytes</title>
 <rect x="110.20" y="363.68" width="10.50" height="11.23" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
@@ -3965,9 +3965,9 @@
 <rect x="270.25" y="241.59" width="30.97" height="3.48" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
 <rect x="270.25" y="243.31" width="30.97" height="1.77" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
-<g><title>CEventMotion: 54.07% matched, 54.07% fuzzy, 65,120 bytes</title>
+<g><title>CEventMotion: 55.09% matched, 55.09% fuzzy, 65,120 bytes</title>
 <rect x="270.25" y="245.07" width="30.97" height="56.47" fill="#30363d" stroke="#0d1117" stroke-width="1"/>
-<rect x="270.25" y="271.01" width="30.97" height="30.53" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
+<rect x="270.25" y="270.43" width="30.97" height="31.11" fill="#22c55e" stroke="#0d1117" stroke-width="1"/>
 </g>
 <g><title>EFREQ_PLAY_EFFECT: 59.07% matched, 59.07% fuzzy, 35,448 bytes</title>
 <rect x="301.22" y="241.59" width="27.27" height="34.91" fill="#30363d" stroke="#0d1117" stroke-width="1"/>

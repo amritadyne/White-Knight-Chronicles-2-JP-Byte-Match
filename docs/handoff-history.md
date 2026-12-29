@@ -182,6 +182,10 @@ Add a finished session's notes at the top of "Sessions".
   - Base plus offset with the base tested as an integer: member `int k20` and
     `return a ? ((AA*)a)->q.at() : 0;` (001e506c).
   - A loop count that ends in `beq` rather than `ble` is `i != n` (00218dac, 00232ff4).
+  - A single flag tested as `rldicl r0,rX,n,63; cmpwi` where a plain `(w >> n) & 1` in a condition gives
+    `rlwinm`: put it in a getter with two returns, `bool fl() const { if ((w >> 19) & 1) return true; return false; }`
+    (00258720). For a byte flag that GCC widens to a `ld`, `int fl() const { return (b16 >> 6) & 1; }`
+    on a `u8` view (00258afc).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 
