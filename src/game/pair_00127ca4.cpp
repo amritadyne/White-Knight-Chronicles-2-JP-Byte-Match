@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct S { char p[4992]; void (*cb)(u32); };
+extern "C" void fn_00127ca4(S* s, int e, u32 d) { u32 r; switch (e) { case 0x80130101: case 0x80130102: case 0x8002aa01: r = 4204; break; case 0x8002aa0a: case 0x8002aa0c: case 0x80130108: case 0x80130182: r = 4205; break; case 0x8002aa09: r = 4206; break; case 0x8002a004: case 0x8002a015: case 0x8002aa03: case 0x8002aa04: case 0x80130103: case 0x80130104: case 0x80130105: case 0x80130106: case 0x80130107: case 0x8013010a: case 0x8013010b: r = 4203; break; case 0x80130183: r = 4207; break; case 0x80130186: r = 4000; break; case 0x80130181: r = 4001; break; default: r = d; } if (s->cb) s->cb(r); }

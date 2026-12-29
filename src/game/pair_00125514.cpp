@@ -1,0 +1,8 @@
+#include "wkc2.h"
+extern "C" { int fn_0105af08(void*, int); void fn_0105af28(void*); void* fn_00bc2f30(void*, int, unsigned long); void* fn_00bc2ee0(void*, const void*, unsigned long); char* fn_00bc31f0(char*, const char*); unsigned long fn_00bc2f00(const char*); char* fn_00bc2f10(char*, const char*, unsigned long); int fn_00bc36d0(const char*, const char*, unsigned long); }
+extern "C" static void __attribute__((noinline)) stub_0011d378(void* p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" static void __attribute__((noinline)) stub_0011d428(void* p0, int p1, int p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+inline void slp(u64 us) { register u64 a3 __asm__("3") = us; register u64 nn __asm__("11") = 141; __asm__ __volatile__("sc" : "+r"(a3), "+r"(nn) : : "r0","r4","r5","r6","r7","r8","r9","r10","r12","lr","ctr","xer","cr0","cr1","cr5","cr6","cr7","memory"); }
+struct L { char p[2012]; u32 r : 30; u32 f1 : 1; u32 f0 : 1; }; struct S { char p[556]; u8 b556; u8 q[3]; int k560; char p1[19828]; char lk[33]; u8 b20425; char p2[746]; char k21172[44]; L k21216; char p3[20128]; s8 b43360; char p4[27]; void (*k43388)(); };
+extern "C" { int fn_00bc5610(int); void fn_000f7930(L*, float); int fn_00bc55f0(u32, void*); }
+extern "C" void fn_00125514(S* s) { slp(30000); if (!(s->b20425 & 16)) return; if (fn_0105af08(s->lk, 0)) return; if (s->b556) { s->b556 = 0; if (s->b43360) { stub_0011d378(s); if (fn_00bc55f0(s->k560, s->k21172)) { s->b43360 = 0; if (s->k43388) s->k43388(); } } } L* l = &s->k21216; int r; if (!l->f0) r = fn_00bc5610(1); else r = fn_00bc5610(0); if (r) { stub_0011d428(s, r, 4405); s->b556 = 1; s->k560 = 4; fn_0105af28(s->lk); return; } fn_000f7930(l, 0.0333999991f); fn_0105af28(s->lk); }

@@ -1,0 +1,6 @@
+#include "wkc2.h"
+struct AG { u32 a, b; }; struct QQ { u32 b; u32* p; void* at() { return (void*)(*p + b); } }; struct AA { u32 a; QQ q; };
+extern "C" { int fn_00041b4c(AG*); float fn_00041b94(AG*); const char* fn_00041bd0(AG*); u32 fn_00bc37b0(const char*); u32 fn_00bc4e30(void*, u32); u32 fn_00bc4e40(void*); }
+struct RH { int k0; void* bs() { return k0 ? ((AA*)k0)->q.at() : 0; } };
+struct X { char p[160]; float a, b, c; }; struct Y { X* p; }; struct W { char p[15]; u8 k15; u32 z; float k20, k24, k28; void sv(float z) { int c = -1; u32 k = 0; if (z < 0 || (k = (u32)(z * 127.0f)) <= 255) c = k; k15 = c; } void s2(float z) { u32 c; if (z < 0) c = 0xffffffff; else { c = (u32)(z * 127.0f); if (c > 255) c = 0xffffffff; } k15 = c; } u32 z2[3]; u32 k44; }; struct GG { char p[40]; Y* k40; u32 z[4]; W* k60; }; struct TG { GG* g; }; extern TG g_014dc254;
+extern "C" int fn_001e4ca4(AG* a, int n) { if (n <= 0) return 1; float x; if (a->a == 2) x = fn_00041b94(a++); else x = fn_00041b4c(a++); float y = x; float z = 0; if (n != 1) { y = fn_00041b94(a++); if (n != 2) z = fn_00041b94(a); } GG* g = g_014dc254.g; if (g->k40 && g->k40->p) { X* o = g->k40->p; o->a = x; o->c = y; } W* w = g->k60; w->k20 = x; w->k28 = y; w->sv(z); w->k44 |= 0x80000000; return 0; }

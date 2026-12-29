@@ -164,6 +164,24 @@ Add a finished session's notes at the top of "Sessions".
     - `x = dt + x` and `x += dt` differ in the operand order of `fadds`
       (00125398);
     - TLS: `extern __thread T* p;` with `-ftls-model=local-exec` (000ad4e8).
+  - **Sorted-table lookup, about 80 functions below 0xa1ff20 (~100 KB).** A pool of records behind
+    a u16 index sorted by key; the binary search is inlined everywhere. Working examples:
+    `src/game/pair_001f1ae0.cpp`, `pair_0031c958.cpp`, `pair_004f76c8.cpp`. Record = the item, then
+    `{ u32 key; u16 flags; u16 own_index; }`; `at(i)` is `i ? *d + (i - 1) : 0`; `find` checks `at(hd)`,
+    searches, walks back to the first equal key and returns `at(index[i])`. The key compare is
+    `if (k < e->key) { if (m <= 0) break; hi = m - 1; } else lo = m + 1;` with an `int m`.
+    Callers that hand out the record write `e ? &e->first : 0`. The next record with the same key goes
+    through `own_index` (00268cd4, 00272068: still 2 and 25 lines off).
+  - The last `cmplw a,b` / `add r9,x,y` operand swaps in those functions follow GCC's temporary
+    numbering, not the search: random neutral rewrites of the small inlines (`at`, `ix`, `idx`, the
+    caller's `e ? e->p : 0`) fixed 004f76c8 after about 30 tries.
+  - Two u32 fields cleared with one `std`: `__builtin_memset(&c, 0, 8)` (00123248). Top bit of a u64:
+    `(u32)(w >> 63)` gives `rldicl; cmpdi` (001a17b4, 001a7be4). A u16 flag cleared with
+    `rlwinm 27; rotlwi 5` is a plain `k &= ~16`, no bit field (001e529c). Order of `case`s decides the
+    block order behind a jump table (0013e0d0, 001dbf40).
+  - Base plus offset with the base tested as an integer: member `int k20` and
+    `return a ? ((AA*)a)->q.at() : 0;` (001e506c).
+  - A loop count that ends in `beq` rather than `ble` is `i != n` (00218dac, 00232ff4).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 
