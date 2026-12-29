@@ -18,8 +18,26 @@ Add a finished session's notes at the top of "Sessions".
 
 - **Heron, short unwritten game functions in batches (2026-12-29, evening).** Exact now: 003629ec 0044e89c 0057b4a8
   006784e0 007feda8 00933e88 00063cc0 004d7720 008bee28 00173984 0045a310 0081b0c4 0034ec3c 0034d794 00509a2c 008ae26c
-  008fb0bc 00405b20 00240a00 003cdb50 00036b00 008e14bc 00820bfc 003e7cec 003c2614 00696218 0019fd48 00360a88 00393a74 0057a40c 002fad74.
+  008fb0bc 00405b20 00240a00 003cdb50 00036b00 008e14bc 00820bfc 003e7cec 003c2614 00696218 0019fd48 00360a88 00393a74 0057a40c 002fad74
+003c6bb0 00389d1c 00360558 003359d4 00149114 00497328 003eaf54.
   What solved them:
+- **Pure same-file helpers.** The original compiler sees that a small helper in
+  the same file only reads memory and keeps values in registers across its
+  calls. A draft that calls a stub must say so: `__attribute__((pure))` on the
+  stub's declaration (003eaf54: 104 differing lines to 20 at once, 00288a80:
+  118 to 34). Sign: we reload a member after a local call, the original does not.
+- **`bool x:1`** in a flag word with `u64` neighbours gives `rldicl r,r,1,63;
+  cmpdi cr0`; `u64 x:1` at the top bit gives a sign test (`bge`).
+- Save-chunk readers: `u8* y = (u8*)((u32)e + 2);` fixes the order of the two
+  cursor copies (003c6bb0, 00389d1c).
+- Script arguments that test type 2 before 0 (00360558); a pool passed by value
+  to `fn_0002b9a0` and 16-byte structs returned by inline makers (003359d4);
+  `return 1` after the if-chain so that "not found" also succeeds (00497328).
+- `-fno-ivopts` where every member of a list element is reached from one
+  pointer (00495114, open); `-fno-loop-optimize` where multiplications stay in
+  the loop (009b213c, 003ba0cc, open).
+- Tests of one value in unsorted order (`== 3`, `== 9`, `== 8`) are an inline
+  predicate with one `return` per value; `||` sorts or merges them.
 - Save-data chunk readers (`int f(T*, u8* buf, u32 size, u8** cur, u32* used)`, about 45 open: 003ba0cc 003e59f8
   003c6bb0 003aa7cc ...): `__builtin_memset`/`__builtin_memcpy`, not the library calls (argument order), and
   `-O2 -fno-tree-sink` when `li -257` comes before the compare. Composite ones (003ba0cc 003ba444 003babe4 0040762c):

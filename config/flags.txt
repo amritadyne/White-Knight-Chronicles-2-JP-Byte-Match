@@ -4670,5 +4670,12 @@ src/game/pair_00342028.cpp -O2 -fexceptions
 src/game/pair_00389918.cpp -O2 -fexceptions
 src/game/pair_00105de0.cpp -O2 -fno-tree-dce
 src/game/pair_008ae26c.cpp -O2 -fno-exceptions
+src/game/pair_00149114.cpp -O2 -fno-exceptions
+src/game/pair_003359d4.cpp -O2 -fno-exceptions
+src/game/pair_00360558.cpp -O2 -fexceptions
+src/game/pair_00389d1c.cpp -O2 -fno-tree-sink -fno-cse-skip-blocks
+src/game/pair_003c6bb0.cpp -O2 -fno-tree-sink -fno-cse-skip-blocks
+src/game/pair_003eaf54.cpp -O2 -fexceptions
+src/game/pair_00497328.cpp -O2 -fexceptions
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing
