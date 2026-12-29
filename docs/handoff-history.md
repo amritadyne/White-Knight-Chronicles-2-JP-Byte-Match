@@ -16,6 +16,76 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, Havok near misses, container destructors and static initialisers (2026-12-29).** Exact now, 59 functions:
+  00c823bc 00c828c8 00c82b7c 00c82f68 00c83538 00c83b94 00c83e30 00c841fc 00c87dd8 00c894f0 00c8af54 00c8c034
+  00c92df8 00c93b20 00c93e80 00c95530 00c956a8 00c97770 00c97b60 00cc3cc0 00cca938 00cee480 00d11f88 00d13dc0
+  00d24788 00d40198 00d7f3c0 00d820e0 00d83a18 00d8dd30 00d957cc 00da0088 00dbcac4 00dbd414 00dd5068 00ddb4b0
+  00e221c0 00e2df98 00e36e28 00e3b438 00e5d8c8 00e71f80 00e794bc 00e8750c 00edebf0 00ef6988 00f026c8 00f40a7c
+  00f53560 00f55630 00f56bf8 00f57128 00f586f8 00f59718 00f8c630 00f9c170 010135dc 01015438 01015530.
+  About five hours of work (17 of them by midnight, the rest from 18:00 UTC), so about 10 an hour.
+  What solved them:
+  - **`-fno-section-anchors` also for the hand-written static initialisers** (00cee480, 00d957cc): two objects defined in one file then each get their own TOC slot. Every class level of the hierarchy has to be there (its dead vtable store still uses up a register), and the instance pointer and the create function must be of the class's type and cast at the call. Open in the same way: 00c897d8 (40 %: a three-column matrix copy, all loads first), 00dfea98 (the first vtable address sits in r26, ours in r0), 00deaac8 00d747c0 00fc569c 00f259b4 00d862f4 (const pointers read at run time).
+  - **Container destructors in one go**: `docs/research/fern_wip/ehd.py ADDR...` reads the offsets, element sizes and shared element types from the listing and writes the file; 8 of 8 matched (00c823bc 00c828c8 00c82b7c 00c82f68 00c83538 00c83b94 00c83e30 00c841fc).
+  - Pointer-typed member instead of `u32` in a null test changes the branch prediction (00d114a8).
+  - `T& r = d[n]; n++; return r;` is the right expandOne (00edebf0).
+  - Member-wise `operator=` that loads everything into locals and then stores gives the batched `lwz`/`stw` copies (00ef67e8, 00ee32a0).
+  - `__asm__("" : "+r"(v))` after a computation stops GCC from sinking it (00d8dd30).
+  - Shape collection containers: multiple inheritance (`struct Sc : Shape, Container`, both with a vtable) gives the second `this` (00d7ddc0).
+  - A loop with the action inside (`for ... if (match) { ...; return; }`) and event and result in one local struct (00e6cac0).
+  - `x += a; x += b + c; x += d;`: separate statements decide how the sums associate (00f8c630).
+  - `swp.py` with `WALK=1` (annealing over small source changes, 60 s per function) on drafts within about 10 lines solves roughly one in five; it can change a prototype so that the definition loses its asm name, so make both identical before queueing.
+  - a member vector used through one const& with 3+ uses keeps its own address (addi; lvx 0): 00ff1ca0. long loop counter (distinct 32-bit type) keeps the doloop guard (li 1; mtctr; b): 00e61ed8. n++ under if (a==b) gives the branch-free add: 00e67418.
+  - vsldoi vA,vB,vB,0 is this compiler's vector register move, not a vec_sld in the source (00d8b37c, 00d93b88).
+  - 00d8b37c (AABB of two transformed points): the transform is copied through references to the target's rows (all four loads, then four stores), the points are transformed in a counted-down loop (unrolled late, so its stores to the local array stay), rows are taken as const& before the loop, and the two results go through one multi-use reference each. The order in which vec_madd's arguments are evaluated shows: name the splat first (00d93b88).
+  - vec_ld(0,&x) and a plain vector load of the same address are not merged at tree level: use it where the target loads one vector twice (00f03e80).
+  - a global read through a non-const extern (constants table) is ordered after stores: a 60-line diff collapsed to 6 by dropping const (00fe5938).
+  - a value read through a const& several times (cse'd later) shifts live lengths by an instruction and settles the register order: use it when only colours differ after the schedule is right (00fe5938).
+  - matrix columns reached through a `col(i)` accessor (`return (&a)[i]`) plus methods on the vector (`setRotatedDir`, `setCross` taking const&) give the zero-extended shared column pointers (00decc38).
+  - the cross product is a method reading its operands afresh each time: `void sc(const V& a, const V& b) { q = vec_nmsub(perm(a.q,a.q,pb), perm(b.q,b.q,pa), vec_madd(perm(a.q,a.q,pa), perm(b.q,b.q,pb), ZERO())); }` (00decc38); rewriting inline helpers on V4 values as methods on a vector struct fixes operand order and colours.
+  - pm.py: a vector struct whose methods (sub, add, crs, dot3, eq3 ...) read operands through const& gives most vector functions almost at first try (00c894f0 8 lines, first draft).
+  - vector masks (sign mask, permute patterns, select masks) are literal constants in the source (`const U4 z = {0x80000000,...}` in an inline function), not extern globals: both load through the TOC, but the literal takes the right register and place (00c8a870 16 lines -> 0). lit.py converts a draft.
+  - cross product in Havok inline: `const V4 X = vec_madd(perm(a,pa), perm(b,pb), 0); q = vec_nmsub(perm(a,pb), perm(b,pa), X);` with X named and nothing else (00c894f0); crv.py tries every naming.
+  - `x == 0.0f` / `x < 0.0f` in the source gives the integer-0-stored-then-loaded zero (stw 0; lfs) in these files, no union needed (00d9fc18).
+  - element address registers swapped (index in r0 vs r9, base+index into the base register): write the access as a pointer stepped to the element, `T* p = m_d; p += i; T& e = *p;` (00f819d0). ixp.py tries it at every subscript.
+  - a mask table is a struct with the array inside (`struct Tb { U4 v[16]; }; extern const Tb t;` then t.v[14]) or an array: they place the index constant differently (00cc0ca4).
+  - transpose of a matrix is a method `M3::tr(const M3& m)` writing through this->a, col(1), col(2) and reading m, m.b, m.c (00cc0ca4, 23 -> 0): write set-functions as methods of the target object, not on a local.
+  - 4-float set: `inline void setf(float x, float y, float z, float w = 0.0f) { UF u; u.f[0] = x; … u.i[3] = 0; q = u.q; }` called as o.setf(a.at(i), c1.at(i), c2.at(i)) (00cc0904, 65 -> 6). By-value float params fix the load order.
+  - hidden-return vector written through the zero-extended pointer (zx r9,r3 used for the store and copied back to r3): `SR r; vec_st(x, 0, &r.v); return r;` (00cc0904).
+  - the 0.5 vector (g_0120e230) is a NON-const extern global (`extern V4 half;`): reloaded after every store (00d86e08); the masks are literals. Centre and half extents of a box are methods of the box writing to a W& (`r.q = vec_madd(half, vec_add(a.q, b.q), 0)`).
+  - rewriting an old draft in the pm.py method style (const& operands, col(i)) is worth more than any variant search: 00d8e9e8 47 -> 0 at the first run, 00cc09dc 31 -> 0, 00f819d0 86 -> 0, 00d86e08 60 -> 0.
+  - array pushBack of floats: `int k = n; d[k] = t; n = k + 1;` (size stored after the element; 00e58398). First matrix column read directly (a.r.a), the others through a reference (x.col(1)) (00da05d0).
+  - nibble fields: `const u8 x = b & 15, y = b >> 4;` (u8 locals) gives rldicl ..,60,60; the 0.5 vector is const there (hfx.py tries the kinds). dot4 of a quaternion: e = d + sld(d,8); e + sld(e,4); dot3: e + sld(d,4).
+  - **vector constants with an address (0.5, 1.0) are plain arrays read through a cast**: `extern const float hf_[4]; … (*(const W*)hf_)` (or u32[4]): it changes when they are reloaded and the vector registers (00d802f0 10 -> 0). A direct `extern const V4` is treated differently.
+  - the kind of a vector constant differs per file (extern const V4 / extern V4 / float array through a cast / literal from an inline / static const) and moves loads and registers a lot: 00ded3d8 144 -> 0 with both as `extern const V4`. vck.py tries every combination; run it on each vector draft before anything else.
+  - only stack slots differ: write one of the inlined helpers out in place (its block level decides the slot order) (00fd1408, 94 -> 0; const W copies of the two operands before, lerp as a function for one branch and written out in the other). rsd.py: random start + coordinate descent over lists of alternatives.
+  - **fabs is the intrinsic/inline asm** (`__asm__("fabs %0,%1" : "=f"(y) : "f"(x))`; the double form adds frsp): then each absolute value is computed at once and not sunk into the branches (00e58728 17 -> 1). Try it wherever fabs sits before its branch.
+  - after a vector draft is down to an add operand or a register, run crf.py: `isq(const V4& l)` closed 00e58728.
+  - the original isq (inverse square root) is probably `const V4 z = ZERO(); r = rsqrte(l); rr = madd(r,r,z); h = madd(r,half,z); e = madd(nmsub(l,rr,one),h,r); return sel(e, z, cmpeq(z,l));` with every step named (00d928d8 12 -> 0). isv.py tries the forms.
+  - complete unrolling: 3 repeated blocks over cols 0..2 can be `for (i<3)` (−O3 peels small constant loops wholly); first copy has other registers (00fd7ed0 19 -> 0). hkBool = struct{char b; ctor(int)}, `r.b = r.b && t.b`.
+  - jacobian builders (00ff17ac 0): results are written with `o.a.q = xa.q` (no W operator= on the member) so the member keeps the base register + index; rt/crs into locals xa/ca, helper takes bodies by reference. r1.py.
+  - hash insert with a string key (00fce0c8, 3 wrong + one more register -> 0): the key is an INTEGER parameter (u32) in the map, hashed by address arithmetic on it and stored as u32; only strcmp's argument is a cast (const char*)key, and that cast is the extra 'mr' outside the loop. An extra copy of a parameter = a conversion between integer and pointer hoisted by LIM.
+  - 00fe06b8: `-fno-tree-dominator-opts` gives 91 %, sixteen empty asm statements between the table lookup and the call leave 14 lines: the original loop holds about 14 more RTL instructions that vanish later, and something there stops jump threading. Not: argument casts, storage arrays with references, an accessor class for the second result pointer, function pointer in a variable, a call per branch.
+  - **`operator[](int)` instead of `o.d[w]` with a `u8 w`** (00f55630): the `(int)w` of the inline operator is shared with the loop test and fixes the operand order of the compare.
+  - **`int w` against a `u32` count** (00f563d8, 0/2 left: `li r10,0; li r26,0` the other way round): `(u32)w != (u32)n` makes PRE keep the cast as a second loop variable (`mr r10,r26` at the end of the loop), which also stops ivopts from strength-reducing `o[w]`.
+  - `lwzu r9,64(r29)` for a second use of `in.m_64`: a small pointer struct with `operator->` (address of the member kept) (00dbd414, sister of 00dbd188: GM -> GN -> GS with the floats in GS; in the swapped case the caller sets the floats after `new GM`).
+  - **fabs as inline asm swept over all 18 open drafts that use it: 6 matches** (00da0088 00ef6988 00c8c034 00f53560 00c8af54 00c894f0; 00cc0700 68 -> 78 %, 00f5c728 80 -> 94 %). The builtin lets the scheduler move the constant load after the subtraction; the asm does not. `fsw.py`.
+  - **`operator[](int)` on the array wrapper instead of `.d[i]`** with a `u8` loop variable compared without a cast: 00f59718, 00f55630.
+  - A scan of all saved drafts found three that had matched long ago and were never queued: 00d83a18 00e794bc 00cca938 (`scan.py`).
+  - **Pointer parameter handed on in a loop** (00dd5068): `mr r27,r4` in front of the loop, where ours has `clrldi r27,r4,32`, is a cast between pointer and integer at the call (`fn(i, (u32)&s, ..)` with a `u32` callee parameter, or the reverse). A parameter handed on in straight-line code with no `clrldi` at all is 64 bits wide or a one-word struct by value (00ddb4b0). Test file with all sixteen type pairs: pointer, reference, u32, int, long and enum all extend.
+  - isFixed() as an inline function (static inline bool fx(int x){return x==5;}) puts the body on the fallthrough path (plain bne to the exit): 00e86520, 00df5210; an open-coded == 5 is predicted false.
+  - a struct aligned(16) with a non-POD member set (own constructor) is copied by its size without the tail padding (36 of 48 bytes: lvx, lvx, lwz): 00e3b438.
+  - Template container destructors with EH (00c83b94, 00c828c8, plain -O2): the base destructor must be defined in the same file (tail call, no nop), and the element types decide the schedule: the pointer stores of two neighbouring containers are only ordered when both have the same element type (type-based aliasing), so give each container its own element struct.- `back()` (and any repeated use of a member array) through `Ar<T>& v = m_56;` gives `addi r11,r3,56; lwz 4(r11)`; direct member access folds the offsets (00f40a7c, 00e5d8c8).
+  - An index that is only needed in the loop but summed after it (`b += t`): `w[b++]` in the loop puts the sum right behind the inner loop (00d820e0).
+  - A recursive member function inlined into itself several times (00d13dc0, four copies): it has to be declared `inline __attribute__((used))`; without `inline` GCC keeps the plain recursive call.
+  - `const V2_& q = l; p.a = q.a; p.b = q.b;` (copy through a base-class reference) gives the second copy of the parameter (00d7f3c0).
+  - Agent registration records (12 callback pointers and 3 flags on the stack; 00e8750c, 01015438): the order of the member assignments decides the last few stores. The pointers keep one order (0,11,10,2,3,4,5,1); a random search over where the zeros and flags go finds it in under 1,500 tries.
+  - A parameter whose class derives from the callee's parameter type gives a second zero-extended copy (01015530).
+  - `bl f; lhz r0,8(r3)` without `clrldi r3,r3,32` in between: the callee's parameter is `u32` (not `u8`), the result is kept as `const void*` and read by byte arithmetic with `(short)*(const u16*)((const char*)t + 8)` (00c92df8, like 00cbaa20).
+  - A `bl` without a `nop` behind it goes to a function of the same file: 00c93e80 calls 00c92df8 that way, so both are in hk3_00c92df8.cpp. The first is a `noinline` wrapper around an `always_inline` body that the second inlines too.
+  - `k = last ? 0 : k->m_4;` at the end of `while (k)` gives `bne exit` and then `bne+ loop` (00c93e80); a `break` gives the second branch without the hint.
+  - 00c93b20 (default value of a class member): `if ((hkBool)list) if (list[k] >= 0) {` (the pointer converted to hkBool, nested instead of `&&`), `if (size <= 64) { ...; return OK; } return FAIL;`, and the array index and the size table read as in 00c92df8.
+  - Inline assert with a text stream (00d40198): the check is its own inline member that every accessor calls (`np()`, `pl(i)`), so the same line number appears in each copy.
+
 - **Heron, short unwritten game functions in batches (2026-12-29, evening).** Exact now: 003629ec 0044e89c 0057b4a8
   006784e0 007feda8 00933e88 00063cc0 004d7720 008bee28 00173984 0045a310 0081b0c4 0034ec3c 0034d794 00509a2c 008ae26c
   008fb0bc 00405b20 00240a00 003cdb50 00036b00 008e14bc 00820bfc 003e7cec 003c2614 00696218 0019fd48 00360a88 00393a74 0057a40c 002fad74
