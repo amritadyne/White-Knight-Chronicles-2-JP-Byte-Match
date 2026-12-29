@@ -19,8 +19,19 @@ Add a finished session's notes at the top of "Sessions".
 - **Heron, short unwritten game functions in batches (2026-12-29, evening).** Exact now: 003629ec 0044e89c 0057b4a8
   006784e0 007feda8 00933e88 00063cc0 004d7720 008bee28 00173984 0045a310 0081b0c4 0034ec3c 0034d794 00509a2c 008ae26c
   008fb0bc 00405b20 00240a00 003cdb50 00036b00 008e14bc 00820bfc 003e7cec 003c2614 00696218 0019fd48 00360a88 00393a74 0057a40c 002fad74
-003c6bb0 00389d1c 00360558 003359d4 00149114 00497328 003eaf54.
+003c6bb0 00389d1c 00360558 003359d4 00149114 00497328 003eaf54 /
+  003a8c94 0015ab1c 00433464 00286024 005a3084 00082bdc 00905a58.
   What solved them:
+- A sweep that marks each local callee stub `__attribute__((pure))` in turn over all
+  open drafts: five exact at once (00433464 00286024 005a3084 00082bdc 00905a58) and
+  about 20 much closer (00216af8 58102 -> 10011, 0042a920, 003eb484). `const` adds nothing.
+- Comparing a member of pointer type with 0 moves the `if` body out of line; the same
+  member as `u32` keeps it in line (005bb5f4).
+- `for (u32 i = 0; i != n; i++)` gives the 64-bit counter with `cmpdi` (0015ab1c, 00142d6c).
+- `__builtin_memcmp(p + 3, ":", 1)` is the byte test with its own address (0013ad7c).
+- A `switch`'s invariant compares reused after the loop: the code after the loop is
+  inside it, in the exit test (`for (;;) { if (n <= i) { ...; return } ... }`, 008205f4).
+- Flag words: `rlwinm r,r,32-n,1,31; rotlwi r,r,n` clears LSB bit n-1.
 - **Pure same-file helpers.** The original compiler sees that a small helper in
   the same file only reads memory and keeps values in registers across its
   calls. A draft that calls a stub must say so: `__attribute__((pure))` on the
