@@ -17,7 +17,6 @@ int fn_0014f148(u32, int);
 void fn_001515f0(u32, int);
 int fn_00154a38(u32, int);
 int fn_00bc3920(void*, u16, void*);
-int fn_00bc3930(void*, u16);
 int fn_00bc3940(void*, u16);
 void* fn_00bc3950(void*, int);
 
@@ -41,28 +40,6 @@ int fn_00074fc0(int a0, void* a1) {
         v1 = (int)(0);
     }
     return (int)(v1);
-}
-
-struct unk_00075014_gm77e8;
-struct unk_00075014_gm77e8_0;
-struct unk_00075014_gm77e8 {
-    unk_00075014_gm77e8_0* f_0;
-};
-struct unk_00075014_gm77e8_0 {
-    char pad_0[64];
-    u32 f_40;
-};
-extern unk_00075014_gm77e8 g_00075014_0;
-void* fn_00075014(int a0) {
-    int t0;
-    int v0;
-    if ((int)((&g_00075014_0)->f_0->f_40) != (int)(0)) {
-        t0 = fn_00bc3930((void*)((&g_00075014_0)->f_0->f_40), (u16)((u16)a0));
-        v0 = (int)(t0);
-    } else {
-        v0 = (int)(-1);
-    }
-    return (void*)(v0);
 }
 
 struct unk_00075060_gm77e8;

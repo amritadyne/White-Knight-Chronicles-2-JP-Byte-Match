@@ -16,6 +16,23 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Heron, more small game functions (2026-12-29, 19:15 landing).** Exact now: 000c4da0 000df660 000d25e0 004ed66c
+  004eda1c 00103438 00118cc4 00308bd4 00301680 0034012c 00340500 002f5c18 004c2a84 003462bc 0098a804 0037a0b8.
+  - **Whether a callee returns something decides the order of the arguments** even when the result is dropped. The
+    script `tools/research/eh/rv2.py MIN MAX ADDR...` tries `void` and `int` for every callee of a draft; it solved
+    004ed66c, 00103438 and part of 00118cc4. Run it on every fresh draft.
+  - A date object returned by value with an empty destructor (`struct Dt { u32 a[3]; ~Dt() {} }; Dt fn_0007b9c8(u64);`)
+    shares stack slots, and a loop that holds it gets no RTL loop optimisation (no invariants moved out), other loops do.
+  - `switch (s->bit()) { case 0: ...; default: ... }` on a bit getter gives `rldicl ..,63; cmpwi` where `if` gives
+    `rlwinm` (00681ebc, two registers left).
+  - A vector element read as `stvewx vN,r1,rX; lfsx fN,r1,rX` is `vec_extract(v, i)` of `wkc2_ppu.h`; do the arithmetic
+    on the splats first where the target has `vspltw ..; vsubfp` (0037a0b8).
+  - A vector filled through `float& operator[](int i) { return ((float*)this)[i]; }` keeps the pointer (`addi; clrldi;
+    stfs n(rX)`); a union gives `stfs n(r1)`. Two such locals share a slot unless declared at the top of the function.
+  - A struct copied by assignment (8,596 bytes, 00509ce8) is a `memcpy` call without `clrldi` on its arguments.
+  - `for (i = 0; i != n; i++)` after a null test on `n` avoids the second `ble` (005c9f18).
+  - Near: 005c9f18 (registers), 005ceb14 (one `fadds` operand order), 002786f8 (one `mr`), 004b4020, 0060bbdc, 002a4748,
+    00546cec, 00992f5c, 008ad134, 00509ce8, 00959648, 008f9120, 0010f794, 000d3a10, 00342a5c.
 - **Heron, movie player / monitor lock family (2026-12-29, 18:30 landing).** Exact now: 000e5214 000eb1cc 000eb2a8 000e52f0 000e7be8 000e4b64 000eb5b0 000eb3f0 000e49cc 000e86ec 000e57d0 000eac38 000e5e68 000e5f88 000e2f44 000e7250 000ea6d0 00105de0 00124db8. What solved them:
   - Lock, wait and signal (000e956c 000e9538 000e950c 000e94b0) are inline methods that pass `(u32)this`; so are calls on sub-objects, `((U*)&s->p[off])->m()`. 000e2f44 is only such calls and matched at the first try.
   - Debug prints: `fn_00bc4a20(fmt, (u64)g_name + N, (u32)r, file, line)`. `beq-`/`bne-` in error checks = `__builtin_expect`.

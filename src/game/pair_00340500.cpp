@@ -1,0 +1,7 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct VC { vector float v; float& operator[](int i) { return ((float*)this)[i]; } void set(float a, float b, float c) { float* f = (float*)this; f[0] = a; f[1] = b; f[2] = c; } };
+struct Sv { u32 t, v; }; extern "C" { float fn_0003fa18(Sv*); int fn_0003f9e4(Sv*); }
+struct G { char p[104]; void* k104; }; struct E3 { float a, b, c; }; struct E4 { VC v; float a, b; }; extern "C" { extern G* g_014a54b8; int fn_00537724(void*, int); void* fn_005376f8(void*, int); void* fn_00bc3e60(void*, void*, void*, int); extern char g_0135d298[], g_0135d6e0[]; void fn_0053e614(void*, E3*); void fn_0053e6fc(void*, E4*); }
+extern "C" int fn_00340500(Sv* a, int n) { void* m = g_014a54b8->k104; if (fn_00537724(m, 0) != 15) return 0; void* q = fn_005376f8(m, 0); void* o = 0; if (q) o = fn_00bc3e60(q, g_0135d298, g_0135d6e0, 0); Sv* p = a; switch (fn_0003f9e4(p++)) { case 2: { float x = fn_0003fa18(p++); float y = fn_0003fa18(p++); float z = fn_0003fa18(p++); float w = fn_0003fa18(p++); float t = 0.1f; if (n > 5) t = fn_0003fa18(p); VC v; v.set(x, y, z); E4 e; e.v.v = v.v; e.a = w; e.b = t; fn_0053e6fc(o, &e); break; } case 3: { float x = fn_0003fa18(p++); float y = fn_0003fa18(p++); float t = 0.1f; if (n > 3) t = fn_0003fa18(p); E3 e; e.a = x; e.b = y; e.c = t; fn_0053e614(o, &e); break; } } return 1; }

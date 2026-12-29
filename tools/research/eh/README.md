@@ -17,6 +17,8 @@ everything from the repository root.
   processes): random search over unions, constants passed by reference,
   statement order, member types and `throw()`. `clean.py ADDR...` then removes
   what the search added without need.
+- `rv2.py MIN MAX [ADDR...]`: tries `void` and `int` as the return type of every
+  callee whose result is dropped; it changes the order of the arguments.
 - `bws.py MIN MAX SECONDS [ADDR...]`: wraps single conditions in an inline
   `bool` function (block layout), gives `void` callees a return value (order
   of the argument registers) and toggles `throw()`.
