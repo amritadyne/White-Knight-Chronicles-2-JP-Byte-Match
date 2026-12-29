@@ -297,6 +297,9 @@ Add a finished session's notes at the top of "Sessions".
   - **Transform of points** (00932b88, 00933c60): a vector class with constructor `VC4(float x, y, z, w)` writing through `float*`, used as temporaries.
   - Copy of a small struct as lwz,stw,lwz,stw = array elements, not named fields (003e6a34).
   - A zero in its own register beside other zeros: a `float` set to 0 (known; fz.py now tries it on every draft).
+  - **Saved thread-pointer base** (`addis r29,r13,0` kept across calls): plain `extern __thread` (initial-exec, relaxed by the linker), not `local-exec`.
+    `tpl.py -d` now shows the relaxed pairs as equal, as check.py does. Family with vtable base 01368068: about 20 open functions (000affa0, 000aad7c, 000a838c, 000a10dc ...).
+  - Two locals in swapped stack slots: GCC sorts small aggregates by size, so the higher one is the larger or the more aligned (000affa0).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 

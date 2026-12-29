@@ -114,7 +114,15 @@ def show(path_obj, name, a):
         t = re.sub(r'\s*#.*', '', x[1]).strip()
         t = re.sub(r'-?\d+\(r2\).*', 'TOC', t)
         return re.sub(r'\s+', ' ', re.sub(r'^(b\S*)(\s+cr\d,|\s+)?(0x)?[0-9a-f]*( <.*)?$', r'\1 \2', t)).strip(' ,')
-    L, M = [n(x) for x in A], [n(x) for x in B]
+    ha = set(re.findall(r'addis\s+(r\d+),r13,', '\n'.join(x[1] for x in A)))    # initial-exec TLS, relaxed by the linker (check.py: relax_tls)
+    def tls(x, ours):
+        t = x[1]
+        if ours and 'GOT_TPREL' in t: t = re.sub(r'(?:lwz|ld)\s+(r\d+),.*', r'addis \1,r13,0', t)
+        if ours and '<TLS' in t: t = re.sub(r'add\s+(r\d+),(r\d+),r13.*', r'addi \1,\2,TLS', t)
+        m = None if ours else re.match(r'\s*addi\s+(r\d+),(r\d+),-(\d+)', t)
+        if m and m[2] in ha and int(m[3]) > 20000: t = f'addi {m[1]},{m[2]},TLS'
+        return (x[0], t)
+    L, M = [n(tls(x, 0)) for x in A], [n(tls(x, 1)) for x in B]
     L = ['nop' if x == 'ld r2,40(r1)' and L[i - 1] == 'bl' else x for i, x in enumerate(L)]     # a linker stub was called
     for op, i, j, k, l in SequenceMatcher(None, L, M, autojunk=False).get_opcodes():
         if op == 'equal':
