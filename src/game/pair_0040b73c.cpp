@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct S { char p[128]; u32 k128; char q[2472]; u32 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1, b8 : 1, b9 : 1, b10 : 1, b11 : 1; u32 z : 20; }; struct G2 { char p[276]; u16 k276; }; struct G1 { G2* a; }; extern G1* g_014fae3c;
+static inline bool rg(u32 k, u32 a, u32 b) { return k >= a && k <= b; }
+extern "C" int fn_0040b73c(S* s) { s->b0 = 0; s->b1 = 0; s->b2 = 0; s->b3 = 0; s->b4 = 0; s->b5 = 0; s->b6 = 0; s->b7 = 0; s->b8 = 0; s->b9 = 0; s->b10 = 0; s->b11 = 0;
+ if (s->k128 <= 1 || s->k128 == 8) s->b0 = 1; if ((s->k128 >= 2 && s->k128 <= 4) || s->k128 == 7) s->b1 = 1; if (s->k128 == 4) s->b2 = 1; if ((s->k128 >= 2 && s->k128 <= 3)) s->b3 = 1; if (s->k128 == 7) s->b4 = 1; else if (s->k128 == 8) s->b5 = 1; else if (s->k128 == 6) s->b6 = 1; else if (s->k128 == 5) s->b7 = 1; if ((s->k128 >= 2 && s->k128 <= 5)) s->b8 = 1; if (s->k128 <= 1 || s->k128 == 6 || s->k128 == 7 || s->k128 == 8) s->b9 = 1; if ((s->k128 >= 2 && s->k128 <= 5)) s->b10 = 1;  G2* g = g_014fae3c->a; if (g && (g->k276 == 339 || g->k276 == 340)) { s->b7 = 0; s->b11 = 1; } return 1; }

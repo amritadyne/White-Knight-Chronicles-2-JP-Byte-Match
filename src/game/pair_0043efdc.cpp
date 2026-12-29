@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct Rec { u32 k, a, b, c; }; struct TT { u32 k, a, b, c; char z[36]; };
+extern "C" int fn_0043efdc(void* z, Rec* a, int n) {  TT t, t2; int lo = 0; int hi = n - 1; u8 sw; do { sw = 0; { int l = hi; Rec* p = &a[lo]; Rec* q = p + 1; for (int i = lo + 1; i <= l; i++) { if (p->k >= q->k) { __builtin_memcpy(&t, &*p, 16); __builtin_memcpy(&*p, &*q, 16); __builtin_memcpy(&*q, &t, 16); sw = 1; } p = q; q++; } } if (!sw) break; hi--; sw = 0; { Rec* p = &a[hi]; Rec* q = p - 1; for (int j = hi - 1; j >= lo; j--) { if (q->k >= p->k) { __builtin_memcpy(&t2, &*q, 16); __builtin_memcpy(&*q, &*p, 16); __builtin_memcpy(&*p, &t2, 16); sw = 1; } p = q; q--; } } lo++; } while (sw); return 1; }

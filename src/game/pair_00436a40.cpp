@@ -1,0 +1,4 @@
+#include "wkc2.h"
+struct Rec { u32 k, a, b; }; struct TT { Rec r; u32 z; };
+struct G { u32 k0; int k4; char p[56]; Rec* k64; int k68; int k72; }; extern G* g_014faa54;
+extern "C" int fn_00436a40() {  TT t, t2; int lo = 0; int hi = g_014faa54->k72 - 1; u8 sw; do { sw = 0; { int l = hi; Rec* p = &g_014faa54->k64[lo]; Rec* q = p + 1; for (int i = lo + 1; i <= l; i++) { if (p->k >= q->k) { __builtin_memcpy(&t, &*p, sizeof(Rec)); __builtin_memcpy(&*p, &*q, sizeof(Rec)); __builtin_memcpy(&*q, &t, sizeof(Rec)); sw = 1; } p = q; q++; } } if (!sw) break; hi--; sw = 0; { Rec* p = &g_014faa54->k64[hi]; Rec* q = p - 1; for (int j = hi - 1; j >= lo; j--) { if (q->k >= p->k) { __builtin_memcpy(&t2, &*q, sizeof(Rec)); __builtin_memcpy(&*q, &*p, sizeof(Rec)); __builtin_memcpy(&*p, &t2, sizeof(Rec)); sw = 1; } p = q; q--; } } lo++; } while (sw); g_014faa54->k4 = 0; return 1; }

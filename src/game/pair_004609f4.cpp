@@ -1,0 +1,6 @@
+#include "wkc2.h"
+struct Sv { u32 t, v; }; extern "C" u32 fn_00041b4c(Sv*); extern "C" const char* fn_00041bd0(Sv*); extern "C" void* fn_0037a39c(void*, int); extern "C" void* fn_0037a3c4(void*, int); extern "C" u8 fn_0037a360(void*); extern "C" void* fn_00031c3c(void*, u32, int, int); extern "C" void* fn_00bc2f30(void*, int, u32); extern "C" u32 fn_000769b4(struct Hs*, const char*, int, int, int, int); extern struct Hs g_011aff30;
+struct Hh { s16 a, b; }; struct G { u32 st; }; extern G* g_014fab20;
+struct R { char p[58]; Hh k58; char q[16]; u8 k78; char r[5]; u8 k84; char s[17]; Hh k102; char t[18]; u8 k124; };
+extern "C" static R* __attribute__((noinline)) stub_0045e7bc(G* p0) { R* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" bool fn_004609f4(Sv* a, int n) { R* r = stub_0045e7bc(g_014fab20); if (!r) return false; s16 u = fn_00041b4c(a++); s16 v = fn_00041b4c(a++); u8 y = fn_00041b4c(a++); u8 z = 0; if (n > 3) z = fn_00041b4c(a); Hh* h = 0; u8* p = 0; u8* q = 0; switch (g_014fab20->st) { case 5: case 6: h = &r->k58; p = &r->k78; break; case 7: h = &r->k102; p = &r->k124; break; } if (g_014fab20->st == 5) q = &r->k84; if (h) { h->a = u; h->b = v; } if (p) *p = y; if (q) *q = z; return true; }

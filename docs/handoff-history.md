@@ -215,6 +215,17 @@ Add a finished session's notes at the top of "Sessions".
   - A state switch whose cases repeat the same body must be written out twice (003886dc, 00388904).
   - Copying a big member by assignment (`s->d = o->d`), not with a memcpy call (0038e7bc).
   - A store placed before `mtlr` came from an `extern bool` global (00364714).
+  - **Same-file callees that write no global memory are seen as pure:** GCC (ipa-pure-const) then keeps loaded
+    fields across the call. If our code reloads a field after a local call and the original doesn't, write the stub
+    with `__attribute__((noinline, pure))` and a plain (not volatile) asm (003eeb8c 003ee788 003fd62c).
+  - 2-bit arrays: `((i & 15) ^ 15) << 1`, bits: `1 << ((id & 31) ^ 31)`; with a minus GCC emits `not` (003e8e44).
+  - Two copies of `this` (or of an argument) mean the second half sits in an inline method (003cbd10 003b6800).
+  - `union { u64 a; u8 ab[8]; }` keeps a u64 store in place (003c7894); struct members of 164 bytes are assigned, not
+    copied by a memcpy call (003f6a50).
+  - Script commands of 0043xxxx-0049xxxx: `u16`/`u8` flags in a run of `|| k == n` tests need the field read again in each
+    `if` and a `k <= 1 ||` for ranges (0040b73c); a function returning a big struct by value shows as every access
+    through a 32-bit-extended r3 (003fda94); cocktail sorts whose temporary is larger than the record: a struct with
+    padding for it (0043efdc 16 in 52, 00436a40 12 in 16 bytes).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 

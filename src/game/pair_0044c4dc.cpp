@@ -1,0 +1,6 @@
+#include "wkc2.h"
+struct Sv { u32 t, v; }; extern "C" u32 fn_00041b4c(Sv*); extern "C" const char* fn_00041bd0(Sv*); extern "C" void* fn_0037a39c(void*, int); extern "C" void* fn_0037a3c4(void*, int); extern "C" u8 fn_0037a360(void*); extern "C" void* fn_00031c3c(void*, u32, int, int); extern "C" void* fn_00bc2f30(void*, int, u32); extern "C" u32 fn_000769b4(struct Hs*, const char*, int, int, int, int); extern struct Hs g_011aff30;
+struct R { u32 a, b, c, d; u16 e; u8 f, g; char p[40]; }; struct Set { u32 z; R* r; u32 y; }; struct Mg { char p[4]; u16 cur, k6; bool b; char r[43]; int n; Set* s; char t[8]; int n2; Set* s2; }; extern Mg* g_014faad8;
+extern "C" static void __attribute__((noinline)) stub_00449868(Mg* p0, u32 p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+extern "C" static void __attribute__((noinline)) stub_0044993c(Mg* p0, u32 p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+extern "C" int fn_0044c4dc(Sv* a) { Mg* m = g_014faad8; Set* s = m->b ? &m->s2[m->n2] : &m->s[m->n]; R* r = &s->r[m->cur]; u32 a0 = fn_00041b4c(a++); u32 a1 = fn_00041b4c(a++); u32 a2 = fn_00041b4c(a++); u32 a3 = fn_00041b4c(a++); u32 a4 = fn_00041b4c(a++); u32 a5 = fn_00041b4c(a++); u32 a6 = fn_00041b4c(a); r->a = a0; r->b = a1; r->c = a2; r->f = a3; r->g = a4; r->e = a5; r->d = a6; stub_00449868(g_014faad8, a2); stub_0044993c(g_014faad8, a6); return 1; }
