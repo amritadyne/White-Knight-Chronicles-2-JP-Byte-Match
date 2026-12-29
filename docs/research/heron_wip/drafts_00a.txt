@@ -1,0 +1,356 @@
+//==== 00a00dd8
+// for: 00a00dd8
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+struct N { char p[36]; N* nx; }; struct S { char p[40]; N* h; }; extern "C" { void fn_00a00dd8(S* s, N* n) { N* p = s->h; if (!p) return; __typeof__(p->nx) hx0_ = p->nx;  if (n == p) s->h = hx0_; else { N* q = p->nx; while (q) { if (n == q) { p->nx = n->nx; return; } p = q; q = q->nx; } } } }
+//==== 00a0128c
+// for: 00a0128c
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+struct E { int k; union { u32 i; float f; void* p; }; }; extern "C" { void fn_009c2094(void*, long long); void fn_009c1e7c(void*, float); void fn_009c1f80(void*, void*); void fn_009c2198(void*, void*, int); void fn_009c1d7c(int p0, int p1); void fn_00a0128c(void* m, E* e, int n) { for (int i = 0; i < n; i++, e++) { switch (e->k) { case 0: fn_009c2094(m, 0); break; case 1: fn_009c2094(m, e->i); break; case 2: fn_009c1e7c(m, e->f); break; case 3: fn_009c1f80(m, e->p); break; case 4: fn_009c2198(m, e->p, -1); break; case 5: fn_009c1d7c((int)(m), (int)(e->p)); break; } } } }
+//==== 00a02068
+// for: 00a02068
+// flags: -O2 -fno-peephole2
+//BODY
+// game
+#include "wkc2.h"
+enum ER { R0, R1, R2, R3, R4, R5, R6 }; struct S { void* a; }; extern "C" int fn_009c86a0(void*, int); extern "C" static u8 __attribute__((noinline)) stub_00a00d5c(S* p0, int p1) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } extern "C" static int __attribute__((noinline, pure)) stub_00a00d78(S* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } extern "C" { ER fn_00a02068(S* s, int a) { if (!stub_00a00d5c(s, a)) return R0; ER r; switch (fn_009c86a0(s->a, stub_00a00d78(s, a))) { case 0x5000004: r = R2; break; case 0x8000010: r = R4; break; case 0x8000040: r = R6; break; case 0x1000008: r = R3; break; case 0x5000002: r = R1; break; default: r = R0; } return r; } }
+//==== 00a02910
+// for: 00a02910
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+struct PI { void* p; operator u32() const { return (u32)p; } void operator=(u32 x) { p = (void*)x; } };
+struct WW; struct W { char z[404]; void* v; }; struct S; struct S3; struct unk_00a02910_a3; struct S { u32 a0; }; struct S3 { PI a0; u32 a4; };
+struct unk_00a02910_a3 { u32 f_0; u32 f_4; }; 
+extern "C" {
+int fn_009c86a0(u32, int); int fn_009c8068(); void fn_009c2094(u32, int); int fn_009c6f90(u32, int); int fn_009c03e4(u32, int); int fn_009c83a8(u32, int, u32); int fn_009c8260(u32, int, u32); int fn_009c50cc(u32, int, u32); int fn_009c5218(u32, int, u32); int fn_009c82f0(u32, int, u32);
+static int __attribute__((noinline)) stub_00a00d5c(S* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } static int __attribute__((noinline)) stub_00a00d78(S* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
+void fn_00a02910(S* s, int a1, u32 a2, S3* a3) { int t0; int t1; int t2; int t3; int t6; u32 v0; u32 v1; u32 v2; u32 v3; u32 v4; a3->a0 = 0; a3->a4 = 0; t0 = (int)(stub_00a00d5c(s, (int)(a1))); if ((t0 & 0xff) == 0) { return; } t1 = (int)(stub_00a00d78(s, (int)(a1))); t2 = (int)(fn_009c86a0((u32)(s->a0), (int)(t1))); if ((t2 ^ 0x8000000) != 64) { return; } t3 = (int)(fn_009c8068()); if (t3 <= a2) { return; } fn_009c2094((u32)(s->a0), (int)(a2)); fn_009c6f90((u32)(s->a0), (int)(t1)); t6 = (int)(fn_009c86a0((u32)(s->a0), -1)); if (t6 != 83886084) { if (t6 <= 83886084) { if ((t6 ^ 0x1000000) != 8) { if ((t6 ^ 0x5000000) != 2) { a3->a4 = 0; a3->a0 = 0; goto done_; } v0 = (u32)(s->a0); a3->a0 = 1; fn_009c83a8((u32)(v0), -1, (u32)((char*)a3 + 4)); goto done_; } v1 = (u32)(s->a0); a3->a0 = 3; fn_009c8260((u32)(v1), -1, (u32)((char*)a3 + 4)); goto done_; } if ((t6 ^ 0x8000000) != 16) { if (t6 != t2) { __builtin_memset(&a3->a4, 0, (char*)(&a3->a0 + 1) - (char*)&a3->a4); goto done_; } v2 = (u32)(s->a0); a3->a0 = 6; fn_009c50cc((u32)(v2), -1, (u32)((char*)a3 + 4)); goto done_; } v3 = (u32)(s->a0); a3->a0 = 4; fn_009c5218((u32)(v3), -1, (u32)((char*)a3 + 4)); goto done_; } v4 = (u32)(s->a0); a3->a0 = 2; fn_009c82f0((u32)(v4), -1, (u32)((char*)a3 + 4)); done_: { fn_009c03e4((u32)(s->a0), 1); return; } }
+}
+//==== 00a0b588
+// for: 00a0b588
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+struct N { char p[84]; N* nx; }; struct G { char p[292]; N* h; }; extern "C" extern G* g_00a0b588_0; extern "C" static N* __attribute__((noinline)) stub_00a0b4ac(int p0) { N* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+
+extern "C" {
+int fn_00a0b588(int a) { N* t = stub_00a0b4ac(a); if (!t) return 0; G* g = g_00a0b588_0; if (!g->h) { g->h = t; t->nx = 0; } N* p = g->h; if (!p) return 0; for (;;) { if (t == p) return 0; if (!p->nx) break; p = p->nx; } p->nx = t; t->nx = 0; return 0; }
+}
+//==== 00a0c6c4
+// for: 00a0c6c4
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+
+extern "C" { static int __attribute__((noinline,pure)) stub_00a0b4ac_2(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } static void* __attribute__((noinline,pure)) stub_00a0b4ac(int p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } static int __attribute__((noinline,pure)) stub_00a0b4e4(int p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } void* fn_00a13908(void*, int); void fn_00a349dc(void*); struct unk_00a0c6c4_l; struct unk_00a0c6c4_gm2c3c; struct unk_00a0c6c4_l { union { u32 v_u32; void* v_voidp; } f_0; char pad_end[20]; }; struct unk_00a0c6c4_gm2c3c { char pad_0[304]; u32 f_130; char pad_134[36]; u32 f_158; u32 f_15c; char pad_160[20]; u32 f_174; }; extern unk_00a0c6c4_gm2c3c  volatile g_00a0c6c4_0;
+u32 fn_00a0c6c4(u32 a0) { void* t0; int t1; void* t3; void* t19; void* t21; int t38; void* t40; unk_00a0c6c4_l l; u32 v0; u32 v2; if ((int)((&g_00a0c6c4_0)->f_130) != (int)(0)) { v0 = (u32)((&g_00a0c6c4_0)->f_130); t0 = stub_00a0b4ac((int)((int)a0)); if ((int)(t0) != (int)(0)) { l.f_0.v_voidp = (void*)(t0); if ((u32)(FIELD(u32, t0, 16)) > (u32)(255)) { t1 = stub_00a0b4ac_2((int)((int)a0)); if ((int)(t1) != (int)(0)) { l.f_0.v_u32 = (u32)(t1); stub_00a0b4e4((int)((int)a0)); FIELD(u32, l.f_0.v_u32, 4) = (u32)(1); t3 = fn_00a13908((void*)(v0), (int)((int)FIELD(u32, l.f_0.v_u32, 16))); if ((int)(t3) != (int)(0)) { if ((int)(a0) < (int)(FIELD(u32, t3, 8))) { FIELD(u32, l.f_0.v_u32, 4) = (u32)(0); fn_00a349dc((void*)((char*)l.f_0.v_u32 + 40)); fn_00a349dc((void*)(l.f_0.v_u32 + 36)); fn_00a349dc((void*)(l.f_0.v_u32 + 68)); fn_00a349dc((void*)(l.f_0.v_u32 + 72)); fn_00a349dc((void*)((u32)((&l)) & 0xfffffff0)); FIELD(u32, (int)((u32)(a0) << 2) + (int)((&g_00a0c6c4_0)->f_174), 0) = (u32)(0); return (u32)((u32)(0) & (u32)(10)); } if ((int)((int)(FIELD(u32, t3, 8)) + (int)(FIELD(u32, t3, 12))) <= (int)(a0)) { FIELD(u32, l.f_0.v_u32, 4) = (u32)(0); fn_00a349dc((void*)((char*)l.f_0.v_u32 + 40)); fn_00a349dc((void*)(l.f_0.v_u32 + 36)); fn_00a349dc((void*)(l.f_0.v_u32 + 68)); fn_00a349dc((void*)(l.f_0.v_u32 + 72)); fn_00a349dc((void*)((u32)((&l)) & 0xfffffff0)); FIELD(u32, (int)((u32)(a0) << 2) + (int)((&g_00a0c6c4_0)->f_174), 0) = (u32)(0); return (u32)((u32)(0) & (u32)(10)); } } fn_00a349dc((void*)(l.f_0.v_u32 + 40)); fn_00a349dc((void*)(l.f_0.v_u32 + 36)); fn_00a349dc((void*)(l.f_0.v_u32 + 68)); fn_00a349dc((void*)(l.f_0.v_u32 + 72)); fn_00a349dc((void*)((u32)((&l)) & 0xfffffff0)); FIELD(u32, (int)((u32)(a0) << 2) + (int)((&g_00a0c6c4_0)->f_174), 0) = (u32)(0); return (u32)((u32)(0) & (u32)(10)); } } else { v2 = (u32)(FIELD(u32, t0, 16)); t19 = stub_00a0b4ac((int)((int)a0)); if ((int)(t19) != (int)(0)) { if ((int)(FIELD(u32, (int)((u32)(FIELD(u8, t19, 8)) << 2) + (int)((&g_00a0c6c4_0)->f_158), 0)) == (int)(0)) { l.f_0.v_voidp = (void*)(t19); stub_00a0b4e4((int)((int)a0)); FIELD(u32, l.f_0.v_u32, 4) = (u32)(1); t21 = fn_00a13908((void*)(v0), (int)((int)FIELD(u32, l.f_0.v_u32, 16))); if ((int)(t21) != (int)(0)) { if ((int)(a0) < (int)(FIELD(u32, t21, 8))) { FIELD(u32, l.f_0.v_u32, 4) = (u32)(0); fn_00a349dc((void*)((char*)l.f_0.v_u32 + 40)); fn_00a349dc((void*)(l.f_0.v_u32 + 36)); fn_00a349dc((void*)(l.f_0.v_u32 + 68)); fn_00a349dc((void*)(l.f_0.v_u32 + 72)); fn_00a349dc((void*)((u32)((&l)) & 0xfffffff0)); FIELD(u32, (int)((u32)(a0) << 2) + (int)((&g_00a0c6c4_0)->f_174), 0) = (u32)(0); return (u32)((u32)(0) & (u32)(10)); } if ((int)((int)(FIELD(u32, t21, 8)) + (int)(FIELD(u32, t21, 12))) <= (int)(a0)) { FIELD(u32, l.f_0.v_u32, 4) = (u32)(0); fn_00a349dc((void*)((char*)l.f_0.v_u32 + 40)); fn_00a349dc((void*)(l.f_0.v_u32 + 36)); fn_00a349dc((void*)(l.f_0.v_u32 + 68)); fn_00a349dc((void*)(l.f_0.v_u32 + 72)); fn_00a349dc((void*)((u32)((&l)) & 0xfffffff0)); FIELD(u32, (int)((u32)(a0) << 2) + (int)((&g_00a0c6c4_0)->f_174), 0) = (u32)(0); return (u32)((u32)(0) & (u32)(10)); } } fn_00a349dc((void*)(l.f_0.v_u32 + 40)); fn_00a349dc((void*)(l.f_0.v_u32 + 36)); fn_00a349dc((void*)(l.f_0.v_u32 + 68)); fn_00a349dc((void*)(l.f_0.v_u32 + 72)); fn_00a349dc((void*)((u32)((&l)) & 0xfffffff0)); FIELD(u32, (int)((u32)(a0) << 2) + (int)((&g_00a0c6c4_0)->f_174), 0) = (u32)(0); return (u32)((u32)(0) & (u32)(10)); } ((void (*)(int, int))(FIELD(u32, (int)((u32)(FIELD(u8, t19, 8)) << 2) + (int)((&g_00a0c6c4_0)->f_158), 0)))((int)((int)v2), (int)((int)a0)); t38 = stub_00a0b4ac_2((int)((int)a0)); if ((int)(t38) != (int)(0)) { l.f_0.v_u32 = (u32)(t38); stub_00a0b4e4((int)((int)a0)); FIELD(u32, l.f_0.v_u32, 4) = (u32)(1); t40 = fn_00a13908((void*)(v0), (int)((int)FIELD(u32, l.f_0.v_u32, 16))); if ((int)(t40) != (int)(0)) { if ((int)(a0) < (int)(FIELD(u32, t40, 8))) { FIELD(u32, l.f_0.v_u32, 4) = (u32)(0); fn_00a349dc((void*)((char*)l.f_0.v_u32 + 40)); fn_00a349dc((void*)(l.f_0.v_u32 + 36)); fn_00a349dc((void*)(l.f_0.v_u32 + 68)); fn_00a349dc((void*)(l.f_0.v_u32 + 72)); fn_00a349dc((void*)((u32)((&l)) & 0xfffffff0)); FIELD(u32, (int)((u32)(a0) << 2) + (int)((&g_00a0c6c4_0)->f_174), 0) = (u32)(0); return (u32)((u32)(0) & (u32)(10)); } if ((int)((int)(FIELD(u32, t40, 8)) + (int)(FIELD(u32, t40, 12))) <= (int)(a0)) { FIELD(u32, l.f_0.v_u32, 4) = (u32)(0); fn_00a349dc((void*)((char*)l.f_0.v_u32 + 40)); fn_00a349dc((void*)(l.f_0.v_u32 + 36)); fn_00a349dc((void*)(l.f_0.v_u32 + 68)); fn_00a349dc((void*)(l.f_0.v_u32 + 72)); fn_00a349dc((void*)((u32)((&l)) & 0xfffffff0)); FIELD(u32, (int)((u32)(a0) << 2) + (int)((&g_00a0c6c4_0)->f_174), 0) = (u32)(0); return (u32)((u32)(0) & (u32)(10)); } } fn_00a349dc((void*)(l.f_0.v_u32 + 40)); fn_00a349dc((void*)(l.f_0.v_u32 + 36)); fn_00a349dc((void*)(l.f_0.v_u32 + 68)); fn_00a349dc((void*)(l.f_0.v_u32 + 72)); fn_00a349dc((void*)((u32)((&l)) & 0xfffffff0)); FIELD(u32, (int)((u32)(a0) << 2) + (int)((&g_00a0c6c4_0)->f_174), 0) = (u32)(0); return (u32)((u32)(0) & (u32)(10)); } return (u32)((u32)(0) & (u32)(10)); } } return (u32)((u32)(0) & (u32)(10)); } } return (u32)((u32)(10) & (u32)(10)); } }
+//==== 00a0cef4
+// for: 00a0cef4
+// flags: -O2 -fno-schedule-insns
+//BODY
+// game
+#include "wkc2.h"
+struct R { char p[12]; int k12, k16; }; struct C { char p[1028]; int k1028; }; struct M { char p[304]; C* k304; }; extern M g_0152e070; struct GX { char p[248]; u32 k248; }; extern GX* g_01531660; struct Pk { C* a; u8 b; int c, d; char p[36]; int k52, k56; char q[12]; u16* k72; }; extern "C" { void* fn_00bc80a0(void*, int, int); int fn_00a343e4(Pk*, void*, int); }
+extern "C" static R* __attribute__((noinline)) stub_00a0b4ac(int p0) { R* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" static void __attribute__((noinline)) stub_00a0c6c4(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+inline int ck(int n) { C* c = g_0152e070.k304; if (!c) return 10; R* r = stub_00a0b4ac(n); if (!r) return 10; if (r->k12 == c->k1028 || r->k16 == c->k1028) { if ((u32)n < g_01531660->k248) ; else return 0; u16 h = n; char buf[40]; Pk k; fn_00bc80a0(&k, 0, 76); k.b = 80; k.a = g_0152e070.k304; k.d = -1; k.c = 10; k.k52 = 256; k.k56 = 2; k.k72 = &h; if (fn_00a343e4(&k, buf, 0)) return 0; } stub_00a0c6c4(n); return 0; }
+extern "C" int fn_00a0cef4(int n) { return ck(n) & 10; }
+//==== 00a0d074
+// for: 00a0d074
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+enum ZE1_ { ZE1__a = -2147483647 - 1, ZE1__b = 0x7fffffff };
+
+enum ZE0_ { ZE0__a = 0, ZE0__b = 0xffffffffu };
+
+struct WW; typedef int LT; struct W { char z[404]; void* v; }; struct S; struct unk_00a0d074_gm2c3c; struct unk_00a0d074_gm2c40; struct unk_00a0d074_gm2b48; struct unk_00a0d074_a0_400; struct unk_00a0d074_gm2c40_0; struct unk_00a0d074_gm2b48_0; struct S { char z0[1024]; unk_00a0d074_a0_400* a1024; u32 a1028; char z1032[52]; u32 a1084; };
+struct unk_00a0d074_gm2c3c { char pad_0[280]; u32 f_118; char pad_11c[12]; u32 f_128; char pad_12c[4]; u32 f_130; char pad_134[4]; u32 f_138; u32 f_13c; }; struct unk_00a0d074_gm2c40 { unk_00a0d074_gm2c40_0* volatile f_0; }; struct unk_00a0d074_gm2b48 { unk_00a0d074_gm2b48_0* f_0; }; struct unk_00a0d074_a0_400 { char pad_0[12]; u32 f_c; u32 f_10; u32 f_14; }; struct unk_00a0d074_gm2c40_0 { char pad_0[260]; u32 f_104; char pad_108[20]; u32 f_11c; u32 f_120; char pad_124[28]; ZE0_ f_140; u32 f_144; u32 f_148; u32 f_14c; }; struct unk_00a0d074_gm2b48_0 { char pad_0[4232]; u32 f_1088; }; struct unk_00a0d074_l { u8 f_0; char pad_1[51]; void* f_34; u8 f_38; char pad_39[3]; u32 f_3c; u32 f_40; char pad_44[36]; u32 f_68; u32 f_6c; char pad_70[12]; void* f_7c; }; extern unk_00a0d074_gm2c3c g_00a0d074_0; extern unk_00a0d074_gm2c40  const g_00a0d074_1; extern unk_00a0d074_gm2b48  volatile g_00a0d074_2;
+extern "C" {
+void fn_00a2f1a8(S*, int); int fn_00a2f928(int); void fn_00bc80a0(void*, int, int); int fn_00a343e4(void*, u32, int); int fn_00a349dc(u32); int fn_00a3c7d0(u32); void fn_00a13bc4(S*); int fn_00a376f0(S*, int, int);
+static int __attribute__((noinline,pure)) stub_00a0c904() { int r; __asm__ volatile ("" : "=r"(r) : ); return r; } static int __attribute__((noinline)) stub_00a0b7e4(u32 p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } static int __attribute__((noinline)) stub_00a0b494() { int r; __asm__ volatile ("" : "=r"(r) : ); return r; }
+u32 fn_00a0d074(S* s) { unk_00a0d074_l l; u32 v0; LT v11; ZE1_ v12; u32 v26; u32 v44; u32 v85; if (s != 0) { if (int(g_00a0d074_0.f_130) != 0) { fn_00a2f1a8(s, 0); l.f_0 = fn_00a2f928((int)(s->a1028)); fn_00bc80a0((void*)(&l.f_34), 0, 76); l.f_38 = 80; l.f_40 = -1; l.f_68 = s->a1084; l.f_3c = 18; l.f_6c = 1; l.f_34 = s; l.f_7c = &l; fn_00a343e4((void*)(&l.f_34), (u32)((char*)&l + 4), 0); if (int(g_00a0d074_0.f_128) == 0) { stub_00a0c904(); fn_00a13bc4(s); g_00a0d074_0.f_130 = 0; g_00a0d074_1.f_0->f_120 = 0; g_00a0d074_1.f_0->f_11c = 0; if (s->a1024 != 0) { s->a1024->f_14 = 0; s->a1024->f_c = 2; s->a1024->f_10 = 0; fn_00a376f0(s, -1, 0); if (int(g_00a0d074_2.f_0->f_1088) != 0) { v85 = (u32)(u32(g_00a0d074_2.f_0->f_1088)); do { stub_00a0b7e4((u32)(v85), 256); FIELD(u32, v85, 1248) = 0; FIELD(u32, v85, 1252) = 0; FIELD(u32, v85, 1256) = 0; FIELD(u32, v85, 1260) = 0; v85 = (u32)(FIELD(u32, v85, 1308)); } while (v85 != 0); } stub_00a0b494(); g_00a0d074_0.f_13c = 0; g_00a0d074_0.f_118 = 0; g_00a0d074_1.f_0->f_14c = 0; g_00a0d074_0.f_138 = 0; g_00a0d074_1.f_0->f_140 = (ZE0_)(0); g_00a0d074_1.f_0->f_144 = 0; g_00a0d074_1.f_0->f_148 = 0; return (0 & 0xf); } return (3 & 0xf); } if (int(g_00a0d074_1.f_0->f_104) != 0) { v0 = (u32)(u32(g_00a0d074_1.f_0->f_104)); v11 = (int)(0); v12 = (ZE1_)((int)(0)); do { if (int(FIELD(u32, v12 + int(g_00a0d074_0.f_128), 16)) != 0) { fn_00a349dc((u32)((char*)(v12 + int(g_00a0d074_0.f_128)) + 16)); v26 = (u32)(u32(g_00a0d074_0.f_128)); } else { v26 = (u32)(u32(g_00a0d074_0.f_128)); } if (((v12 + v26) + 44) != 0) { fn_00a3c7d0((u32)((v12 + v26) + 44)); } v0 = (u32)(u32(g_00a0d074_1.f_0->f_104)); v11 = (int)(v11 + 1); v12 = (ZE1_)((int)(v12 + 72)); } while (v0 > v11); } stub_00a0c904(); fn_00a13bc4(s); g_00a0d074_0.f_130 = 0; g_00a0d074_1.f_0->f_120 = 0; g_00a0d074_1.f_0->f_11c = 0; if (s->a1024 != 0) { s->a1024->f_14 = 0; s->a1024->f_c = 2; s->a1024->f_10 = 0; fn_00a376f0(s, -1, 0); if (int(g_00a0d074_2.f_0->f_1088) != 0) { v44 = (u32)(u32(g_00a0d074_2.f_0->f_1088)); do { stub_00a0b7e4((u32)(v44), 256); FIELD(u32, v44, 1248) = 0; FIELD(u32, v44, 1252) = 0; FIELD(u32, v44, 1256) = 0; FIELD(u32, v44, 1260) = 0; v44 = (u32)(FIELD(u32, v44, 1308)); } while (v44 != 0); } stub_00a0b494(); g_00a0d074_0.f_13c = 0; g_00a0d074_0.f_118 = 0; g_00a0d074_1.f_0->f_14c = 0; g_00a0d074_0.f_138 = 0; g_00a0d074_1.f_0->f_140 = (ZE0_)(0); g_00a0d074_1.f_0->f_144 = 0; g_00a0d074_1.f_0->f_148 = 0; return (0 & 0xf); } return (3 & 0xf); } return (15 & 0xf); } return (3 & 0xf); }
+}
+//==== 00a0eb84
+// for: 00a0eb84
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+struct G1 { char p[260]; u32 n; }; struct G2 { char p[304]; char* o; }; struct R { char p[12]; u32 id; void* q; char z[24]; char m[16]; u32 n; }; extern "C" static int __attribute__((noinline)) stub_00a0eac4(u32* p0, int p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; } extern "C" static R* __attribute__((noinline)) stub_00a0e9c0(u32 p0) { R* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } extern "C" { extern G1* g_01531660; extern G2 g_0152e070; int fn_00a3c25c(char*, char*, int); void fn_00a3c544(char*, int); void fn_00bc8580(void*, u32, u32); u32 fn_00a0eb84(u32 a, char* b, int c) { u32 n = 0; if (a >= g_01531660->n || !b || c <= 0) return 3; int r = stub_00a0eac4(&n, a); if (r) return r; if (c > (int)n) return 26; R* o = stub_00a0e9c0(a); if (!o) return 3; char* w = g_0152e070.o; if (!w) return 10; if (o->id != *(u32*)(w + 1028)) return 11; if (fn_00a3c25c(o->m, b, c)) return 26; fn_00a3c544(o->m, 1); fn_00bc8580(o->q, *(u32*)(o->m + 16), *(u32*)(o->m + 8)); return r; } }
+//==== 00a0f314
+// for: 00a0f314
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+enum ZE0_ { ZE0__a = -2147483647 - 1, ZE0__b = 0x7fffffff };
+
+
+extern "C" { static void* __attribute__((noinline)) stub_00a0b4ac(int p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } static float __attribute__((noinline)) stub_00a0f27c(void* p0) { float r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } int fn_00a13908(void*, int); int fn_00a13968(void*, int); int fn_00a13cc0(void*, int); int fn_00a2f5f0(void*, int); struct unk_00a0f314_l; struct unk_00a0f314_gm2b48; struct unk_00a0f314_gm2c40; struct unk_00a0f314_gm2b48_0; struct unk_00a0f314_gm2c40_0; struct unk_00a0f314_l { u32 f_0; void* f_4; u32 f_8; u32 f_c; }; struct unk_00a0f314_gm2b48 { unk_00a0f314_gm2b48_0* f_0; }; struct unk_00a0f314_gm2c40 { unk_00a0f314_gm2c40_0* f_0; }; struct unk_00a0f314_gm2b48_0 { char pad_0[4]; u32 f_4; }; struct unk_00a0f314_gm2c40_0 { char pad_0[248]; u32 f_f8; }; struct unk_00a0f314_a0 { char pad_0[1028]; u32 f_404; }; extern unk_00a0f314_gm2b48 g_00a0f314_0; extern unk_00a0f314_gm2c40  volatile g_00a0f314_1;
+void fn_00a0f314(unk_00a0f314_a0* a0, u32 a1, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) { ZE0_ t0; int t1; int t2; float t3; void* t4; int t5; int t6; unk_00a0f314_l l; int v1; unk_00a0f314_gm2c40_0* v2; int v14; void* v40; if ((u32)(a1) <= (u32)(255)) { if ((int)(a0) != (int)(0)) { t0 = (ZE0_)(fn_00a13908((void*)(a0), (int)((int)a1))); if ((int)(t0) == (int)(0)) { t1 = fn_00a13cc0((void*)(a0), (int)((int)a1)); v1 = (int)(t1); } else { v1 = (int)(t0); } t2 = fn_00a2f5f0((void*)(a0), (int)((int)a1)); if ((int)(t2) != (int)(0)) { FIELD(u32, v1, 0) = (u32)((&g_00a0f314_0)->f_0->f_4); t3 = stub_00a0f27c((void*)(v1)); if ((int)((&g_00a0f314_1)->f_0->f_f8) != (int)(0)) { v2 = (unk_00a0f314_gm2c40_0*)((&g_00a0f314_1)->f_0); v14 = (int)(0); for (;;) { t4 = stub_00a0b4ac((int)(v14)); if ((int)(t4) != (int)(0)) { if ((int)(FIELD(u32, t4, 16)) != (int)(a0->f_404)) { if ((int)(FIELD(u32, t4, 12)) != (int)(a0->f_404)) { } else { FIELD(u32, (int)((u32)(a1) << 2) + (int)(FIELD(u32, t4, 68)), 0) = (u32)(0); if ((u32)(v2->f_f8) <= (u32)(v14 + 1)) { v14 = (int)(v14 + 1); break; } } } else { FIELD(u32, (int)((u32)(a1) << 2) + (int)(FIELD(u32, t4, 68)), 0) = (u32)(0); if ((u32)(v2->f_f8) <= (u32)(v14 + 1)) { v14 = (int)(v14 + 1); break; } } } if ((u32)(v2->f_f8) <= (u32)(v14 + 1)) { v14 = (int)(v14 + 1); break; } v14 = (int)(v14 + 1); } v40 = (void*)(v2); } else { v40 = (void*)((&g_00a0f314_1)->f_0); } if ((int)(FIELD(u32, v40, 320)) != (int)(0)) { l.f_4 = (void*)(a0); l.f_0 = (u32)(0); l.f_8 = (u32)(a1); l.f_c = (u32)(FIELD(u32, v40, 324)); t5 = ((int (*)(void*))(FIELD(u32, v40, 320)))((void*)((&l))); } t6 = fn_00a13968((void*)(a0), (int)((int)a1)); } } } } }
+//==== 00a10bd4
+// for: 00a10bd4
+// flags: -O2 -fno-cse-follow-jumps -fno-gcse
+//BODY
+// game
+#include "wkc2.h"
+struct R { u32 a, b; int k8, k12; }; struct C { char p[1084]; int k1084; }; struct GX { char p[248]; u32 k248; char q[52]; C* k304; char r[64]; int* k372; }; extern GX* const g_01531660; extern "C" R* fn_00a13908(C*, int);
+extern "C" int fn_00a10bd4(u32 n) { if (n >= g_01531660->k248) return -1; C* c = g_01531660->k304; int i = 0; if (!c) return -1; for (;;) { int j = 0; while (j < c->k1084) { R* r = fn_00a13908(c, j); if (r && r->k8 <= (int)i && r->k8 + r->k12 > (int)i) goto nx; j++; } if (g_01531660->k372[i]) { nx: i++; } else { u32 e = i + n; int k; for (k = i + 1; k < (int)e; k++) if (g_01531660->k372[k]) goto fd; return i; fd: i = k; } if (g_01531660->k248 - n < (u32)i) return -1; } }
+//==== 00a10d60
+// for: 00a10d60
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+struct M { u8 k, y; u16 a, b, c, d, e; char p[8]; char q[4]; }; struct E { int a0, a4, a8, a12, a16, a20; char q[4]; }; struct H { u32 z[3]; int k; }; struct S { char p[1024]; H* h; }; extern "C" { E* fn_00a13908(S*, int); E* fn_00a13cc0(S*, int); void fn_00bc87a0(void*, const void*); void fn_00a0f314(S*, int); }
+extern "C" {
+int fn_00a10d60(S* s, u32 x, u32 y, const M* m) { if (!s) return 32; H* h = s->h; if (!h || (h->k != 4 && h->k != 5)) return 32; int k = m->k; if (k > 255u) return 32; E* e = fn_00a13908(s, k); if (!e) { e = fn_00a13cc0(s, k); if (!e) return 32; } e->a20 = m->e; e->a4 = m->a; e->a8 = m->b; e->a20 = m->e; e->a12 = m->c; e->a16 = m->d; e->a20 = m->e; fn_00bc87a0(e->q, m->q); if (e->a0 == 0) fn_00a0f314(s, k); return 32; }
+}
+//==== 00a10eac
+// for: 00a10eac
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+struct M; struct Ev { int a; u32 b; }; struct GT { char p[284]; int k284; char q[20]; int k308; void (*k312)(Ev*); u32 k316; }; extern GT* g_01531660; struct T { u32 k0, k4; }; extern T* g_014313c0; struct X { char p[12]; int k12; }; struct R { u32 k0, k4; int k8; int k12; int k16; }; struct M { char p[1024]; X* k1024; int k1028; }; struct A { u16 a, b; };
+extern "C" R* fn_00a13908(M*, int);
+extern "C" void fn_00a376f0(M*, int, int);
+extern "C" int fn_00a0b7e4(M*, int);
+extern "C" void fn_00a2f1a8(M*, int);
+extern "C" void fn_00a0f4d4(M*, int);
+extern "C" void fn_00a0d074(M*);
+
+extern "C" int fn_00a10eac(M* m, int z, u32 n, A* a) { if (m && n <= 255) { if (g_01531660->k284) return 4; int id = m->k1028; if (id != 256) { R* r = fn_00a13908(m, id); if (r) { if (g_01531660->k308 == 1) { fn_00a0d074(m); if (g_01531660->k312) { Ev e; e.b = g_01531660->k316; e.a = 9; g_01531660->k312(&e); g_01531660->k316 = 0; g_01531660->k312 = 0; } return 4; } if (m->k1024) { m->k1024->k12 = 4; fn_00a376f0(m, -1, 0); fn_00a0b7e4(m, n); g_01531660->k284 = 1; r->k0 = g_014313c0->k4; r->k8 = a->a; r->k16 = a->b; fn_00a2f1a8(m, 1); fn_00a0f4d4(m, id); return 4; } } } } return -1; }
+//==== 00a11504
+// for: 00a11504
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+struct Q { u32 z[3]; int t; }; struct E { u32 z[3]; u32 a, b, c; u32 y[2]; u32 h; }; struct X { Q* t[257]; u32 i; }; struct P { u8 a, b; u16 c, d; }; extern "C" { E* fn_00a2f5f0(X*, u8); void fn_00a376f0(X*, u8, int); } extern "C" static void __attribute__((noinline)) stub_00a111a0(X* p0, u8 p1, u16 p2, u16 p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
+
+extern "C" {
+s8 fn_00a11504(X* x, int u, u32 n, P* p) { if (!x || n > 255) return (s8)(-1); E* e = fn_00a2f5f0(x, p->b); if (!e || !e->h) return (s8)(-1); e->b = p->c; e->a = p->a; u32 i = x->i; e->c = p->d; if (i == 256) return (s8)(-1); fn_00a376f0(x, p->b, 1); if (x->t[i]->t == 5) stub_00a111a0(x, p->b, p->c, p->d); return (s8)(6); }
+}
+//==== 00a115f4
+// for: 00a115f4
+// flags: -O2 -fexceptions
+//BODY
+// game
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct M { int a; void* b; }; struct G { char p[284]; int k284; char q[20]; int k308; void (*k312)(M*); void* k316; }; struct Q { char p[8]; int k8, z, k16; }; struct P { char p[12]; u32 k12; u32 k16, k20; int k24, k28, k32; }; struct S { P* a[256]; u32 z; int k1028; char q[48]; int k1080; }; extern "C" { extern G* g_01531660; P* fn_00a2f5f0(S*, int); Q* fn_00a13908(S*, int); void fn_00a376f0(S*, int, int); void fn_00a0b7e4(S*, int); void fn_00a2f1a8(S*, int); void fn_00a0f4d4(S*, int); }
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) void stub_00a111a0(S* a0, int a1, u32 a2, u32 a3) { fn_00bc3c80(0); __asm__ __volatile__("" : : "r"(a0), "r"(a1), "r"(a2), "r"(a3)); }
+
+extern "C" void fn_00a115f4(S* s) { if (!s || s->k1080) return; if ((u32)(g_01531660->k308 - 1) > 1) return; int ii = 0; int n = 0; int l = 256; for (; ii < 256; ii++) { P* p = fn_00a2f5f0(s, ii); if (!p || !p->k32) continue; if (!p->k12) return; if (!p->k24 && p->k12 <= 3) return; if (p->k12 == 5) return; if (p->k12 == 3) { if (l == 256) l = ii; } else n += p->k12 == 4; } if (n) return; if (s->k1028 != l) return; Q* q = fn_00a13908(s, l); if (!q) { s->a[l]->k12 = 2; fn_00a376f0(s, -1, 0); if (g_01531660->k312) { M m; m.a = 20; m.b = g_01531660->k316; g_01531660->k312(&m); g_01531660->k312 = 0; g_01531660->k316 = 0; return; } } s->a[l]->k12 = 5; s->a[l]->k28 = 1; fn_00a0b7e4(s, l); fn_00a376f0(s, -1, 0); q->k8 = 0; q->k16 = 0; g_01531660->k284 = 1; fn_00a2f1a8(s, 1); fn_00a0f4d4(s, l); if (g_01531660->k312) { M m; m.a = 0; m.b = g_01531660->k316; g_01531660->k312(&m); g_01531660->k312 = 0; g_01531660->k316 = 0; } for (s64 i = 0; i != 256; i++) { int j = i; P* p = fn_00a2f5f0(s, j); if (!p || !p->k32) continue; if (p->k12 != 3 || l == j) continue; stub_00a111a0(s, j, p->k16, p->k20); } }
+//==== 00a118ec
+// for: 00a118ec
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+typedef void (*CB)(int, u8); struct GX { char p[368]; CB* k368; }; extern GX* g_01531660; struct P { u8 b0, b1, b2, b3; char p[12]; char* k16; u32 k20; char q[20]; char k44[4]; }; extern "C" { P* fn_00a0e9c0(u8); void fn_00a349dc(char**); void fn_00a3c7d0(char*); }
+extern "C" int fn_00a118ec(void* a, int, int x, u8* id) { if (!a) return -1; P* p = fn_00a0e9c0(*id); if (p && p->b0 == 2) { CB f = g_01531660->k368[p->b3]; if (f) f(x, *id); p->b0 = 1; if (p->b2) { fn_00a349dc(&p->k16); fn_00a3c7d0(p->k44); p->k16 = 0; p->k20 = 0; } } return 1; }
+//==== 00a11fb0
+// for: 00a11fb0
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+enum ZE0_ { ZE0__a = 0, ZE0__b = 0xffffffffu };
+
+
+extern "C" { void* fn_00a0b4ac(u16); int fn_00a0b588(u16); int fn_00a0b714(int, u16, int); struct unk_00a11fb0_gm2b28; struct unk_00a11fb0_gm2b28_0; struct unk_00a11fb0_gm2b28 { unk_00a11fb0_gm2b28_0* f_0; }; struct unk_00a11fb0_gm2b28_0 { char pad_0[304]; u32 f_130; }; struct unk_00a11fb0_a0 { char pad_0[1028]; u32 f_404; char pad_408[216]; u32 f_4e0; ZE0_ f_4e4; }; struct unk_00a11fb0_a3 { u8 f_0; char pad_1[3]; u32 f_4; u8 f_8; char pad_9[1]; u16 f_a; }; extern unk_00a11fb0_gm2b28 g_00a11fb0_0;
+int fn_00a11fb0(unk_00a11fb0_a0* a0, int a1, int a2, unk_00a11fb0_a3* __restrict__ a3) { void* t1; void* t6; char l[24] __attribute__((aligned(8))); u8 v0; if ((int)(a0->f_4e0) != (int)(0)) { if ((int)(a3->f_8) != (int)(1)) { FIELD(vec, &l, 0) = (vector float){0, 0, 0, 0}; FIELD(u32, &l, 0) = (u32)((&g_00a11fb0_0)->f_0->f_130); FIELD(u32, &l, 8) = (u32)(a3->f_a); FIELD(u32, &l, 4) = (u32)(a3->f_0); FIELD(u32, &l, 16) = (u32)(a0->f_4e4); FIELD(u32, &l, 12) = (u32)(a3->f_8); FIELD(u32, &l, 20) = (u32)(a3->f_4); ((void (*)(void*))(a0->f_4e0))((void*)((&l))); return (int)(12); } t1 = fn_00a0b4ac((u16)(a3->f_a)); if ((int)(t1) != (int)(0)) { u32 kk1329 = a3->f_0; FIELD(u32, t1, 12) = (u32)(a3->f_0); if ((int)(a0->f_404) != (int)(kk1329)) { FIELD(vec, &l, 0) = (vector float){0, 0, 0, 0}; FIELD(u32, &l, 0) = (u32)((&g_00a11fb0_0)->f_0->f_130); FIELD(u32, &l, 8) = (u32)(a3->f_a); FIELD(u32, &l, 4) = (u32)(a3->f_0); FIELD(u32, &l, 16) = (u32)(a0->f_4e4); FIELD(u32, &l, 12) = (u32)(a3->f_8); FIELD(u32, &l, 20) = (u32)(a3->f_4); ((void (*)(void*))(a0->f_4e0))((void*)((&l))); return (int)(12); } fn_00a0b588((u16)(a3->f_a)); FIELD(vec, &l, 0) = (vector float){0, 0, 0, 0}; FIELD(u32, &l, 0) = (u32)((&g_00a11fb0_0)->f_0->f_130); FIELD(u32, &l, 8) = (u32)(a3->f_a); FIELD(u32, &l, 4) = (u32)(a3->f_0); FIELD(u32, &l, 16) = (u32)(a0->f_4e4); u64 kk2005 = a3->f_4; FIELD(u32, &l, 12) = (u32)(a3->f_8); FIELD(u32, &l, 20) = (u32)(kk2005); ((void (*)(void*))(a0->f_4e0))((void*)((&l))); return (int)(12); } FIELD(vec, &l, 0) = (vector float){0, 0, 0, 0}; FIELD(u32, &l, 0) = (u32)((&g_00a11fb0_0)->f_0->f_130); FIELD(u32, &l, 8) = (u32)(a3->f_a); FIELD(u32, &l, 4) = (u32)(a3->f_0); FIELD(u32, &l, 16) = (u32)(a0->f_4e4); FIELD(u32, &l, 12) = (u32)(a3->f_8); FIELD(u32, &l, 20) = (u32)(a3->f_4); ((void (*)(void*))(a0->f_4e0))((void*)((&l))); return (int)(12); } if ((int)(a3->f_8) != (int)(1)) { return (int)(12); } v0 = (u8)(a3->f_0); t6 = fn_00a0b4ac((u16)(a3->f_a)); if ((int)(t6) == (int)(0)) { return (int)(12); } FIELD(u32, t6, 12) = (u32)((u32)(v0) & 0xff); if ((int)(a0->f_404) != (int)((u32)(v0) & 0xff)) { fn_00a0b714((int)((int)FIELD(u32, t6, 12)), (u16)(a3->f_a), (int)(-2)); return (int)(12); } fn_00a0b588((u16)(a3->f_a)); fn_00a0b714((int)((int)FIELD(u32, t6, 12)), (u16)(a3->f_a), (int)(-2)); return (int)(12); } }
+//==== 00a13484
+// for: 00a13484
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+enum ZE0_ { ZE0__a = 0, ZE0__b = 0xffffffffu };
+
+struct K { ZE0_ a; u32 b; }; struct G { char p[252]; u32 mx; char q[16]; u32 n; char r[76]; K* t; }; extern "C" extern G* g_00a13484_0;
+extern "C" {
+u32 fn_00a13484(u64 q, K* o) { K* s = (K*)q; u32 r = 3; if (q && o) { u32 a = s->a; if (a) { r = 17; G* g = g_00a13484_0; u32 n = g->n; if (n < g->mx) { o->a = (ZE0_)(n); o->b = 0; g->n = n + 1; g->t[n].a = (ZE0_)(a); g->t[n].b = s->b; r = 0; } } } return r & 19; }
+}
+//==== 00a13580
+// for: 00a13580
+// flags: -O2 -fno-if-conversion
+//BODY
+// game
+#include "wkc2.h"
+template<class T> struct IL { u32 v; IL() {} IL(T* p) : v((u32)p) {} operator T*() const { return (T*)v; } T* operator->() const { return (T*)v; } void operator=(T* p) { v = (u32)p; } T* operator++() { v += sizeof(T); return (T*)v; } T* operator++(int) { u32 o = v; v += sizeof(T); return (T*)o; } void operator+=(int n) { v += n * sizeof(T); } };
+struct G { char p[256]; u32 mx; char q[16]; u32 n; char r[84]; u32* a; u32* b; }; extern "C" extern G* g_00a13580_0;
+extern "C" {
+u32 fn_00a13580(u32 s_, u32 a, u32 b) { IL<u32> s((u32*)s_); u32 r = 20; G* g = g_00a13580_0; if (g->n < g->mx) { r = 3; if (s) { *s = -1; *s = g->n; *s = g->n; *s = -1; *s = -1; *s = -1; *s = g->n; g->a[g->n] = a; g->b[g->n] = b; g->n++; r = 0; } } return r & 23; }
+}
+//==== 00a135f8
+// for: 00a135f8
+// flags: -O2 -fno-guess-branch-probability
+//BODY
+// game
+#include "wkc2.h"
+struct E { u32 k0; u32 k4; u32 k8; int k12; char p[28]; }; struct R { int k0; u32 k4; char nm[32]; E** k40; u32* k44; }; struct GX { char p[240]; u32 k240, k244; char q[16]; int k264; char r[88]; E* k356; R* k360; }; extern GX* g_01531660; struct L { int n; u32* a; }; extern L g_0152f7c8; extern "C" { char* fn_00bc8af0(char*, const char*, unsigned long); void fn_00a3fc2c(u32**); }
+extern "C" static void __attribute__((noinline)) stub_00a1330c(R* p0, R* p1, u32 p2) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2)); }
+inline int ck(u32 id, const char* nm, int k) { if (!nm) return 1; if (k <= 0) return 1; if (g_01531660->k240 <= id) return 10; R* r = &g_01531660->k360[id]; if (!r) return 1; if (r->k4 != 0) return 10; r->k0 = k; fn_00bc8af0(r->nm, nm, 32); int n = g_0152f7c8.n; for (int i = 0; i != n; i++) { E* e = &g_01531660->k356[g_0152f7c8.a[i]]; if (!e) continue; if (e->k12 > 15) { for (u32 j = 0; j < e->k8; j++) stub_00a1330c(r, &g_01531660->k360[e->k12 - 16], e->k0); continue; } if (g_01531660->k244 <= r->k4) return 10; r->k44[r->k4] = e->k0; r->k40[r->k4++] = e; } fn_00a3fc2c(&g_0152f7c8.a); if (g_01531660->k264 <= (int)id) g_01531660->k264 = id + 1; return 0; }
+extern "C" int fn_00a135f8(u32 id, const char* nm, int k) { return ck(id, nm, k) & 11; }
+//==== 00a13da4
+// for: 00a13da4
+// flags: -O2 -fno-guess-branch-probability
+//BODY
+// game
+#include "wkc2.h"
+typedef void (*Fp)(); struct TT { Fp f[27]; }; extern "C" { extern TT g_0152f7d8; extern TT* g_0153165c; void fn_00a15104(); void fn_00a15088(); void fn_00a14c64(); void fn_00a14768(); void fn_00a14644(); void fn_00a1457c(); void fn_00a144a4(); void fn_00a14400(); void fn_00a14378(); void fn_00a14a50(); void fn_00a14268(); void fn_00a141e8(); void fn_00a14858(); void fn_00a14188(); void fn_00a13fb8(); void fn_00a14130(); void fn_00a13fe4(); void fn_00a14094(); void fn_00a140c4(); void fn_00a13fb0(); void fn_00a141d8(); void fn_00a13f64(); void fn_00a13f84(); void fn_00a15200(); void fn_00a151d0(); void fn_00a15194(); void fn_00a1409c();  void fn_00a13da4() {  g_0152f7d8.f[0] = fn_00a15104; g_0152f7d8.f[1] = fn_00a15088; g_0152f7d8.f[2] = fn_00a14c64; g_0152f7d8.f[3] = fn_00a14768; g_0152f7d8.f[4] = fn_00a14644; g_0152f7d8.f[5] = fn_00a1457c; g_0152f7d8.f[6] = fn_00a144a4; g_0152f7d8.f[7] = fn_00a14400; g_0152f7d8.f[8] = fn_00a14378; g_0152f7d8.f[9] = fn_00a14a50; g_0152f7d8.f[10] = fn_00a14268; g_0152f7d8.f[11] = fn_00a141e8; g_0152f7d8.f[12] = fn_00a14858; g_0152f7d8.f[13] = fn_00a14188; g_0152f7d8.f[14] = fn_00a13fb8; g_0152f7d8.f[15] = fn_00a14130; g_0152f7d8.f[16] = fn_00a13fe4; g_0152f7d8.f[17] = fn_00a14094; g_0152f7d8.f[18] = fn_00a140c4; g_0152f7d8.f[19] = fn_00a13fb0; g_0152f7d8.f[20] = fn_00a141d8; g_0152f7d8.f[21] = fn_00a13f64; g_0152f7d8.f[22] = fn_00a13f84; g_0152f7d8.f[23] = fn_00a15200; g_0152f7d8.f[24] = fn_00a151d0; g_0152f7d8.f[25] = fn_00a15194; g_0152f7d8.f[26] = fn_00a1409c; g_0153165c = &g_0152f7d8; } }
+//==== 00a13f14
+// for: 00a13f14
+// flags: -O2 -fno-guess-branch-probability
+//BODY
+// game
+#include "wkc2.h"
+struct E { int z[3]; }; struct G { char p[108]; E e[256]; }; extern "C" { extern G g_00a13f14_0; u32 fn_00a13f14(int* p) { int e = 0; int i = *p + 257; if ((u32)(i - 1) > 254) { *p = -1; e = 2; } else *p = g_00a13f14_0.e[i].z[0]; return e & 2; } }
+//==== 00a13fe4
+// for: 00a13fe4
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+struct E { u32 k, a, b; }; struct G { char p[3200]; E e[300]; }; struct Go { E z[257]; }; struct Gi { char p[116]; E e[600]; }; extern "C" extern Gi g_00a13fe4_0; extern "C" static u32 __attribute__((noinline)) stub_00a13f14(int* p0) { u32 r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } extern "C" { u32 fn_00a13fe4(int i, u32* o) { if (i == -1 || i == 0) return 2; if (i >= 0) return 2; int k = i; u32 r = stub_00a13f14(&i); if (r) return r; if (i == -1) return 2; *o = g_00a13fe4_0.e[k].k; return 0; } } 
+//==== 00a14400
+// for: 00a14400
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+struct G { char p[3180]; int on; }; struct C4 { u32 a; s32 b; }; extern "C" { extern G g_00a14400_0; u32 fn_00a152bc(int, void*, u32, void*, void*); }
+extern "C" {
+u32 fn_00a14400(int s, C4 a, void* b, void* c, u32* d) { if (g_00a14400_0.on != 1) return 5; if (s >= 0 && c && d && b) { *d = 0; return fn_00a152bc(s, c, a.a, b, d); } return 2; }
+}
+//==== 00a1457c
+// for: 00a1457c
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+struct K { u32 a; }; extern "C" { extern struct { char p[3180]; int st; } g_00a1457c_0; int fn_00a157c8(int, u32, u32, u32, u32, u32*); }
+extern "C" {
+int fn_00a1457c(int h, K a, u32 b, u32 c, u32 d, u32* o) { if (g_00a1457c_0.st != 1) return 5; if (h < 0 || !o || !b) return 2; u32 t = 0; *o = 0; if (!c) return 2; int r = fn_00a157c8(h, c, d, a.a, b, &t); if (r) return r; *o = t; return r; }
+}
+//==== 00a14768
+// for: 00a14768
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+struct E { int a, b, c; }; struct G { char p[108]; E e[256]; int on; }; extern "C" { extern G g_0152f7d8; void fn_00a16648(int); void fn_00a14768(int k) { if (k == 0 || k == -1) return; if (!g_0152f7d8.on) return; if (k > 0) { fn_00a16648(k); return; } if ((u32)(k + 256) <= 254) { k += 257; if (g_0152f7d8.e[k].a != -257) fn_00a16648(g_0152f7d8.e[k].a); g_0152f7d8.e[k].a = -1; int f = 0; for (int i = 1; i < 256; i++) if (g_0152f7d8.e[i].a != -1) f = 1; if (!f) { fn_00a16648(g_0152f7d8.e[0].a); g_0152f7d8.e[0].a = -1; } } } }
+//==== 00a14858
+// for: 00a14858
+// flags: -O2 -fno-schedule-insns
+//BODY
+// game
+#include "wkc2.h"
+struct Nd { int a, b, c; }; struct M { char p[108]; int k108; Nd n[1]; char q[3056]; int k3180; }; extern M g_0152f7d8; struct Lw { union { int a, b, c; u8 zu3085; }; }; extern "C" { int fn_00a165f8(int, int*); void fn_00a15e00(int, int*, Lw*); int fn_00a16620(int, int); int fn_00a15ed8(int, int); }
+extern "C" static u32 stub_00a13f14(int* p0) __attribute__((pure));
+extern "C" static u32 __attribute__((noinline)) stub_00a13f14(int* p0) { u32 r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" static void __attribute__((noinline)) stub_00a14768(int p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" u32 fn_00a14858(int h, int* o) { u32 r = 5; if (g_0152f7d8.k3180 != 1) return r; int i = h;  if ((u32)(h + 1) <= 1 || !o) return 2; *o = 0; int x = h; int v = 0; if (h < 0) { r = stub_00a13f14(&h); if (r) return r; x = h; if (x == -257) { Lw w; w.c = 0; w.a = 0; w.b = 0; int* p = (int*)((char*)&g_0152f7d8 + (i + 257) * 12 + 108); fn_00a15e00(g_0152f7d8.k108, p, &w); if (*p == -1) { *p = x; *o = 0; return r; } h = *p; r = fn_00a16620(*p, 1); if (r || (r = fn_00a15ed8(h, 1)) != 0) { stub_00a14768(h); return r; } x = h; } } r = fn_00a165f8(x, &v); if (r == 0 || r == 53006) { *o = v; return 0; } return r; }
+//==== 00a14a50
+// for: 00a14a50
+// flags: -O2 -fno-tree-dominator-opts
+//BODY
+// game
+#include "wkc2.h"
+struct PI { void* p; operator u32() const { return (u32)p; } void operator=(u32 x) { p = (void*)x; } };
+
+extern "C" { static void* __attribute__((noinline,pure)) stub_00a13f14(void* p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } static void __attribute__((noinline)) stub_00a14768(int p0) { __asm__ volatile ("" : : "r"(p0)); } void* fn_00a15cac(int, void*, void*, void*); int fn_00a15e00(int, void*); int fn_00a15ed8(int, int); int fn_00a16620(int, int); struct unk_00a14a50_l; struct unk_00a14a50_gm2b08; struct unk_00a14a50_l { u32 f_0; void* f_4; void* f_8; void* f_c; char pad_10[112]; PI f_80; }; struct unk_00a14a50_gm2b08 { char pad_0[108]; u32 f_6c; char pad_70[3068]; u32 f_c6c; }; extern unk_00a14a50_gm2b08 g_00a14a50_0;
+void* fn_00a14a50(u32 a0, void* a1, void* a2, void* a3) { void* t0; void* t1; void* t2; int t4; int t5; void* t6; unk_00a14a50_l l; int v0; int v2; u32 v3; int v6; int v8; l.f_80 = (u32)(a0); if ((int)((&g_00a14a50_0)->f_c6c) == (int)(1)) { if ((u32)(a0 + 1) > (u32)(1)) { if ((int)(a1) != (int)(0)) { if ((int)(a3) != (int)(0)) { l.f_0 = (u32)(0); if ((int)(a0) >= (int)(0)) { t0 = fn_00a15cac((int)((int)a0), (void*)(a1), (void*)(a2), (void*)((&l))); if ((int)(t0) == (int)(0)) { if ((int)(l.f_0) != (int)(0)) { FIELD(u32, a3, 0) = (u32)(l.f_0); v0 = (int)(0); } else { v0 = (int)(50006); } return (void*)(v0); } if ((int)(t0) != (int)(53006)) { return (void*)(t0); } FIELD(u32, a3, 0) = (u32)(l.f_0); return (void*)(0); } t1 = stub_00a13f14((void*)((&l.f_80))); if ((int)(t1) != (int)(0)) { return (void*)(t1); } if ((int)(l.f_80) != (int)(-257)) { t2 = fn_00a15cac((int)((int)l.f_80), (void*)(a1), (void*)(a2), (void*)((&l))); if ((int)(t2) == (int)(0)) { if ((int)(l.f_0) != (int)(0)) { FIELD(u32, a3, 0) = (u32)(l.f_0); v2 = (int)(0); } else { v2 = (int)(50006); } return (void*)(v2); } if ((int)(t2) != (int)(53006)) { return (void*)(t2); } FIELD(u32, a3, 0) = (u32)(l.f_0); return (void*)(0); } l.f_c = (void*)(t1); l.f_4 = (void*)(t1); l.f_8 = (void*)(t1); v3 = (u32)(l.f_80); fn_00a15e00((int)((int)(&g_00a14a50_0)->f_6c), (void*)((char*)(&(&g_00a14a50_0)->f_6c) + (int)((u32)(a0 + 257) * 12))); if ((int)(FIELD(u32, (char*)(&g_00a14a50_0) + (int)((u32)(a0 + 257) * 12), 108)) == (int)(-1)) { FIELD(u32, (char*)(&g_00a14a50_0) + (int)((u32)(a0 + 257) * 12), 108) = (u32)(v3); FIELD(void*, a3, 0) = (void*)(t1); return (void*)(t1); } l.f_80 = (u32)(FIELD(u32, (char*)(&g_00a14a50_0) + (int)((u32)(a0 + 257) * 12), 108)); t4 = fn_00a16620((int)((int)FIELD(u32, (char*)(&g_00a14a50_0) + (int)((u32)(a0 + 257) * 12), 108)), (int)(1)); if ((int)(t4) == (int)(0)) { t5 = fn_00a15ed8((int)((int)l.f_80), (int)(1)); if ((int)(t5) == (int)(0)) { t6 = fn_00a15cac((int)((int)l.f_80), (void*)(a1), (void*)(a2), (void*)((&l))); if ((int)(t6) != (int)(0)) { if ((int)(t6) != (int)(53006)) { return (void*)(t6); } FIELD(u32, a3, 0) = (u32)(l.f_0); return (void*)(0); } if ((int)(l.f_0) != (int)(0)) { FIELD(u32, a3, 0) = (u32)(l.f_0); v6 = (int)(0); } else { v6 = (int)(50006); } return (void*)(v6); } v8 = (int)(t5); } else { v8 = (int)(t4); } stub_00a14768((int)((int)l.f_80)); return (void*)(v8); } return (void*)(2); } else { return (void*)(2); } } else { return (void*)(2); } } return (void*)(5); } }
+//==== 00a1545c
+// for: 00a1545c
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+struct B { char p[20]; char n[32]; char r[1996]; }; struct N { char n[32]; }; struct IN { u8 a[4]; u16 b, c; char r[24]; }; extern "C" { int fn_010583e8(int, void*, u32, int, void*, int*); int fn_00a16758(); int fn_00a1545c(int k, u32* a, u32* b, u32* c) { *a = 0; if (!b) return 2; *(u32*)b = 0; if (!c) return 2; *c = 0; int l = 16; u32 ad[4]; char p[2048]; int r = fn_010583e8(k, p, 2048, 0, ad, &l); if (r == -1) return fn_00a16758(); if (r != 52) return 0; IN h; *(N*)&h = *(N*)(p + 20); if (h.a[0] != 0 || h.b != 43981) return 0; *c = h.c; *a = ad[1]; *(u32*)b = 1; return 0; } }
+//==== 00a156b0
+// for: 00a156b0
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+extern "C" { int fn_01058508(int, void*, int, int, void*, int); int fn_00a16758(); int fn_00a156b0(int s, u32 a, int* o, u16 id) { if (!o) return 2; *o = 0; if (a == 0) return 2; struct { u8 l, f; u16 p; u32 a; u32 z[2]; } ad; struct { u8 t, c; u16 k; u16 n, s; char d[24]; } h; ad.f = 2; ad.a = a; __builtin_memset(&h, 0, 32); h.t = 8; h.n = 0xabcd; h.s = id; int m = 0; u16* p = (u16*)&h; for (int i = 0; i < 16; i++) m += *p++; m = (m >> 16) + (m & 0xffff); m += m >> 16; h.k = ~m; if (fn_01058508(s, &h, 32, 0, &ad, 16) == -1) return fn_00a16758(); *o = 1; return 0; } }
+//==== 00a157c8
+// for: 00a157c8
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+extern "C" { int fn_01058508(int, void*, u32, int, void*, u32); u32 fn_00a16758(); } struct Sa { u8 l, f; u16 p; u32 a; u32 z[2]; } __attribute__((aligned(16))); 
+extern "C" {
+u32 fn_00a157c8(int s, void* b, u32 n, u32 a, u32 p_, int* o) { u16 p = p_; if (!b || !o) return 2; if (!n) { *o = n; return 0; } Sa t; t.f = 2; t.a = a; t.p = p; int r = fn_01058508(s, b, n, 0, &t, 16); if (r == -1) { *o = 0; return fn_00a16758(); } *o = r; return 0; }
+}
+//==== 00a1617c
+// for: 00a1617c
+// flags: -O2 -fno-tree-dce
+//BODY
+// game
+#include "wkc2.h"
+struct A { u8 l, f; u16 p; float a; char z[8]; }; extern "C" { int fn_01058588(int, const A*, u32); int fn_010583c8(int, A*, u32*); void* fn_00a16758() __attribute__((pure)); void* fn_00a1617c(int s, int* p) { A a;  __builtin_memset(&a, 0, 16); a.f = 2; a.f = 2; a.p = *p; a.a = 0; a.f = 2; a.a = 0; a.p = *p; if (fn_01058588(s, &a, 16)) return fn_00a16758(); switch ((int)(*p)) { case 0:  A b; u32 n __attribute__((aligned(16))) = 16; if (fn_010583c8(s, &b, &n)) return fn_00a16758(); *p = b.p;  break; } return 0;  } }
+//==== 00a16b48
+// for: 00a16b48
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+struct PI { void* p; operator u32() const { return (u32)p; } void operator=(u32 x) { p = (void*)x; } };
+
+extern "C" { static void* __attribute__((noinline,pure)) stub_00a16758(void) { void* r; __asm__ volatile ("" : "=r"(r)); return r; } void fn_00bc8580(void*, u32, u32); int fn_01058508(int, void*, void*, int, u32, int, u32); int fn_01058608(int, void*, void*, int); struct unk_00a16b48_l; struct unk_00a16b48_l { char pad_0[1]; u8 f_1; u16 f_2; u32 f_4; }; struct unk_00a16b48_a1 { char pad_0[64]; PI f_40; u32 f_44; }; struct unk_00a16b48_a4 { u32 f_0; };
+void* fn_00a16b48(u32 a0, unk_00a16b48_a1* a1, int a2, int a3, unk_00a16b48_a4* a4, vector float q0, vector float q1, vector float q2, vector float q3, vector float q4, vector float q5, vector float q6, vector float q7, vector float q8, vector float q9, vector float q10, vector float q11) { int t1; void* t2; int t3; void* t4; unk_00a16b48_l l; void* v0; u32 v1; u32 v2; u32 v9; int v13; int v14; int v16; u32 v35; int v36; a4->f_0 = (u32)(0); v0 = __builtin_alloca(a1->f_40); v1 = (u32)(a1->f_40); if ((int)(a1->f_44) > (int)(0)) { v2 = (u32)(a1->f_44); v9 = (u32)(v1); v13 = (int)(0); v14 = (int)(0); v16 = (int)(0); do { fn_00bc8580((void*)((int)(v0) + (int)(v13)), (u32)(FIELD(u32, (char*)a1 + (int)(v16), 0)), (u32)(FIELD(u32, (char*)a1 + (int)(v16), 4))); v2 = (u32)(a1->f_44); v9 = (u32)(FIELD(u32, (char*)a1 + (int)(v16), 4)); v13 = (int)((int)(v13) + (int)(FIELD(u32, (char*)a1 + (int)(v16), 4))); v14 = (int)(v14 + 1); v16 = (int)(v16 + 8); } while ((int)(v2) > (int)(v14)); v35 = (u32)(v9); v36 = (int)(v13); } else { v35 = (u32)(v1); v36 = (int)(0); } if ((int)(a2) != (int)(0)) { if ((int)(a3) == (int)(0)) { } else { l.f_1 = (u8)(2); l.f_4 = (u32)(a2); l.f_2 = (u16)(a3); t1 = fn_01058508((int)((int)a0), (void*)(v0), (void*)(v36), (int)(0), (u32)((u32)((&l)) & 0xfffffff0), (int)(16), (u32)(v35)); if ((int)(t1) >= (int)(0)) { a4->f_0 = (u32)(t1); return (void*)(0); } t2 = stub_00a16758(); return (void*)(t2); } } t3 = fn_01058608((int)((int)a0), (void*)(v0), (void*)(v36), (int)(0)); if ((int)(t3) >= (int)(0)) { a4->f_0 = (u32)(t3); return (void*)(0); } t4 = stub_00a16758(); return (void*)(t4); } }
+//==== 00a16ce4
+// for: 00a16ce4
+// flags: -O2 -fno-tree-ch
+//BODY
+// game
+#include "wkc2.h"
+extern "C" { void* fn_00bc80a0(void*, int, unsigned long); int fn_01058708(int, u32*); int fn_01058568(u32*, u32*); }
+extern "C" static u32 __attribute__((noinline)) stub_00a16758() { u32 r; __asm__ volatile ("" : "=r"(r) : ); return r; }
+struct E { u32 a, b; };
+extern "C" u32 fn_00a16ce4(E* e, u32 n, u32* c) { u32 v; u32 k[67]; if (!e || !c) return 2; *c = 0; fn_00bc80a0(e, 0, n * 8); if (*c < n) { if (fn_01058708(19, (u32*)k) < 0 || !fn_01058568((u32*)k, &v)) return stub_00a16758(); e[*c].a = v; ++*c; while (*c < n) { if (fn_01058708(20, (u32*)k) < 0 || !fn_01058568((u32*)k, &v)) return stub_00a16758(); e[*c].a = v; ++*c; } } return 0; }
+//==== 00a1708c
+// for: 00a1708c
+// flags: -O2
+//BODY
+// game
+#include "wkc2.h"
+extern "C" { int fn_01058708(int, void*); int fn_01058568(void*, u32*); } extern "C" static u32 __attribute__((noinline)) stub_00a16758() { u32 r; __asm__ volatile ("" : "=r"(r) : ); return r; }
+
+extern "C" {
+u32 fn_00a1708c(u32* r) { *r = 0; u32 v; char b[280]; if (fn_01058708(16, b) < 0) return stub_00a16758(); if (fn_01058568(b, &v)) *r = v; return 0; }
+}
+//==== 00a171bc
+// for: 00a171bc
+// flags: -O2 -fno-tree-loop-optimize
+//BODY
+// game
+#include "wkc2.h"
+struct E8 { int id; u8 p[2]; u16 f; }; extern "C" static void* __attribute__((noinline)) stub_00a1712c(E8* p0, u32 p1, int p2, int* p3) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); return r; } extern "C" { int fn_01058628(int, void*, int, int); void* fn_00a171bc(E8* e, int n, int t, int* o) { if (e && o) { int c; char bf[16]; void* r = stub_00a1712c(e, n, t, &c); if (r) { *o = 0; return r; } if (c != 0) { c = 0; for (int i = 0; i != n; i++) { E8* p = (E8*)((u32)e + i * 8); int a = p->f & 0x18; int b = p->f & 4; if (a) { p->f = 1; c++; } else if (b) { if (fn_01058628(p->id, bf, 1, 2) > 0) p->f = 0; else { p->f = 1; c++; } } } *o = c; return r; } *o = 0; return r; } return (void*)2; } }
+//==== 00a17604
+// for: 00a17604
+// flags: -O0
+//BODY
+// game
+#include "wkc2.h"
+struct In { u32 a, b, c; const char* k12; }; struct W { char p[152]; u32 a, b, c; char k164[64]; char k228[4]; }; extern W* g_01534420; extern "C" { void fn_00a177b0(); void fn_00a1c7e0(); void* memcpy(void*, const void*, unsigned long) __asm__("fn_00bc8580"); struct B128 { char b[128]; }; void fn_00a1803c(void*, void*); }
+enum Er { E0, E1, E2, E3 = 0x80000000 }; extern "C" Er fn_00a17604(In* p) { if (!p) return (Er)3; if (!p->a) return (Er)1; if (!p->b) return (Er)1; if (!p->c) return (Er)1; fn_00a177b0(); fn_00a1c7e0(); g_01534420->a = p->a; g_01534420->b = p->b; g_01534420->c = p->c; if (p->k12) *(B128*)g_01534420->k164 = *(const B128*)p->k12; else fn_00a1803c(g_01534420->k164, g_01534420->k228); return (Er)0; }

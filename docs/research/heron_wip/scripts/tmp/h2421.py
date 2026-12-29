@@ -1,0 +1,14 @@
+exec(open('build/heron/wt3.py').read())
+import re,itertools,sys
+s=open('/tmp/claude-0/z0_00116150.cpp').read()
+s=re.sub(r'Arg\(const char\* s\) \{.*?: 0; \}','Arg() {} Arg(const char* s) { @@C } Arg(const char* s, @@V p) { @@C @@P } Arg(const char* s, @@V p, int kk, A16 g) { @@C @@R } Arg(const char* s, @@V p, int kk, const A16& g) { @@C @@R } ',s,count=1)
+s=s.replace('int l; int k; int v; A16 x;','@@l l; @@k k; @@v A16 x;').replace('struct A16 { u32 a, b, c, d; }','struct A16 { @@F }').replace('int fn_00bc2f00(','@@m fn_00bc2f00(')
+s=re.sub(r'Arg a\((fn_005b2308\(m, \d+u\))\);.*?a\.x = g_014a54cc;',lambda m:'@@Z'.replace('NNN',m.group(1)),s); nm=re.search(r'fn_005b2308\(m, \d+u\)',open('/tmp/claude-0/z0_00116150.cpp').read()).group(0)
+s=s[s.index('#include'):]
+Z=['Arg a(NNN); '+' '.join(q) for q in itertools.permutations(['a.k = 0;','a.v = v;','a.x = g_014a54cc;'])]+['Arg a(NNN, v);','Arg a(NNN, v, 0, g_014a54cc);','Arg a = Arg(NNN, v);','Arg a; a = Arg(NNN, v);','const char* nn = NNN; Arg a(nn, v);','A16 z = g_014a54cc; Arg a(NNN); a.v = v; a.k = 0; a.x = z;']
+LD=[' '.join('u32 w%s = g_014a54cc.%s;'%(x,x) for x in q) for q in itertools.permutations('abcd')]
+Z=Z[:6]+['Arg a(NNN); '+l+st for l in LD for st in ('a.v = v; a.k = 0; a.x.a = wa; a.x.b = wb; a.x.c = wc; a.x.d = wd;','a.k = 0; a.v = v; a.x.a = wa; a.x.b = wb; a.x.c = wc; a.x.d = wd;')]+['Arg a(NNN); a.v = v; a.k = 0; '+l+st for l in LD for st in ('a.x.a = wa; a.x.b = wb; a.x.c = wc; a.x.d = wd;',)]
+Z=[z.replace('NNN',nm) for z in Z]
+P=[' '.join(q) for q in itertools.permutations(['k = 0;','v = p;','x = g_014a54cc;'])]
+R=[' '.join(q) for q in itertools.permutations(['k = kk;','v = p;','x = g;'])]
+W('00116150',s,flags='-O2',alts=[('@@Z',Z),('@@C',['v = 0; n = s; l = s ? fn_00bc2f00(s) : 0;','n = s; v = 0; l = s ? fn_00bc2f00(s) : 0;','n = s; v = 0; int t = 0; if (s) t = fn_00bc2f00(s); l = t;','n = s; v = 0; l = 0; if (s) l = fn_00bc2f00(s);']),('@@V',['int','u32']),('@@P',P),('@@R',R),('@@l',['int','u32','s64' if 0 else 'long' if 0 else 'unsigned']),('@@k',['int','u32','enum { ka, kb, kc }' if 0 else 'unsigned']),('@@v',['int v;','union { int v; const void* q; };','union { int v; float f; };','u32 v;']),('@@m',['int','u32']),('@@F',['A16() {} '+t+' a, b, c, d; void operator=(const A16& o) { '+' '.join('%s = o.%s;'%(x,x) for x in q)+' } A16(const A16& o) { *this = o; }' for t in ('u32','int') for q in itertools.permutations('abcd')]+['A16() {} u32 a, b, c, d; void operator=(const A16& o) { u32 w = o.d, x = o.a, y = o.b, z = o.c; a = x; b = y; c = z; d = w; }','A16() {} u32 a, b, c, d; void st(u32 x, u32 y, u32 z, u32 w) { a = x; b = y; c = z; d = w; } void operator=(const A16& o) { st(o.a, o.b, o.c, o.d); }','A16() {} union { struct { u32 a, b, c, d; }; u32 q[4]; }; void operator=(const A16& o) { st(o.a, o.b, o.c, o.d); } void st(u32 x, u32 y, u32 z, u32 w) { a = x; b = y; c = z; d = w; }'])],mx=400,show=40)
