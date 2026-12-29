@@ -1,0 +1,8 @@
+#include "wkc2.h"
+struct HD { u32 k0, k4, k8; HD() __asm__("fn_00556538"); ~HD() __asm__("fn_00556554"); u8 ok() __asm__("fn_0055b318"); u16 id() __asm__("fn_00559934"); };
+struct A8 { char q[84]; void* k84; char q2[180]; void* k268; void* k272; }; struct A7 { u32 a, b; A8* k8; }; struct A6 { char q[80]; void* k80; char q2[24]; A7* k108; void* k112; }; extern A6* g_014a54b8;
+struct Tg;extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) u8 stub_0064cbd0(void* a0, void* a1, HD* a2) { u8 r; fn_00bc3c80(0); __asm__ __volatile__("" : "=r"(r) : "r"(a0), "r"(a1), "r"(a2)); return r; }
+struct E { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void* v7(int); }; struct S { char q[356]; int k356; char r[6]; u16 h366; char t[20]; u16 h388; };
+struct Ts { u32 p; }; extern "C" { E* fn_003fd62c(void*, u16, int, int); void* fn_0054bb50(); u16 fn_00189f14(void*); void fn_00563c90(void*, HD*, u16); void* fn_00558084(HD*); u8 fn_005c8f8c(void*, u8); void* fn_003bd464(E*, u32, int, int, int, int, int); Ts fn_0042d104(void*, void*, int); }
+extern "C" int fn_0064d5c4(S* s, u32 n) { A7* y = g_014a54b8->k108; if (!y) return 0; A8* x = y->k8; if (!x) return 0; void* m = x->k272; if (!m) return 0; void* w = x->k84; if (!w) return 0; E* e = fn_003fd62c(m, s->h366, 0, 0); if (!e) return 0; void* c = fn_0054bb50(); HD h; fn_00563c90(c, &h, fn_00189f14(e->v7(0))); if (!h.ok()) return 0; u32 d = s->h388 - s->k356; bool f = d > n; if (fn_005c8f8c(fn_00558084(&h), ((u8)f + 5) % 16)) return 0; void* o; if (f) o = fn_003bd464(e, n, 8, 0, 1, 0, 1); else o = fn_003bd464(e, n - d, 7, 0, 1, 0, 1);  Ts t = fn_0042d104(w, o, 0); return t.p ? stub_0064cbd0(s, &t, &h) : 0; }

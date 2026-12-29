@@ -1,0 +1,10 @@
+#include "wkc2.h"
+struct N1; extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) void stub_0099d7d0(void* a0, int a1, int a2) { fn_00bc3c80(0); __asm__ __volatile__("" : : "r"(a0), "r"(a1), "r"(a2)); }
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) u8 stub_009a0a64(void* a0, const char* a1) { u8 r; fn_00bc3c80(0); __asm__ __volatile__("" : "=r"(r) : "r"(a0), "r"(a1)); return r; }
+struct Pl; extern "C" { void fn_01056574(void*); extern void* g_01365638[]; extern void* g_013654d0[]; extern char g_011aff30[]; void* fn_009aa764(u32, Pl*) throw(); void fn_009aa4b8(void*, int); void fn_009aa610(void*, int); void fn_009aa4c8(void*); void fn_00bcd3b0(void*, Pl*); const char* fn_00bca9a0(void*); u32 fn_00bc86f0(char*, const char*, int, int, int, int); void fn_009aaa08(void*, void*); }
+struct Nb { virtual ~Nb(); virtual void v2(int); u32 k4, k8; Nb(int a) { fn_009aa4b8(this, a); } void* operator new(__SIZE_TYPE__ n, Pl* p) throw() { return fn_009aa764(n, p); } void operator delete(void* p, Pl* q) { fn_00bcd3b0(p, q); } void operator delete(void* p) { fn_01056574(p); } }; inline Nb::~Nb() { fn_009aa4c8(this); }
+struct N1 : Nb { u32 k12, k16; u8 k20; void set(u32 a, u32 b) { k16 = a; k12 = b; } void set2(u32 a, u32 b) { k12 = b; k16 = a; } N1() : Nb(0) { fn_009aa610(this, 5); } virtual ~N1(); virtual void v2(int); };
+struct G1 { char q[68]; Pl* k68; char r[4]; u8 k76; }; struct G { char q[12]; G1* k12; char r[8]; void* k24; }; extern G g_0152ddd8;
+struct Sv { u32 t, v; }; extern "C" int fn_009a3430(Sv* s, int n) { Pl* pl = g_0152ddd8.k12->k68; if (!g_0152ddd8.k24) return 0; N1* p = new (pl) N1; if (!p) { g_0152ddd8.k12->k76 = 8; return 0; } stub_0099d7d0(g_0152ddd8.k12, 40, 0); const char* c = 0; const char* a = fn_00bca9a0(s++); const char* b = fn_00bca9a0(s++); if (n > 2) c = fn_00bca9a0(s++); u32 h1 = fn_00bc86f0(g_011aff30, a, 0, -1, 0, 0); u32 h2 = fn_00bc86f0(g_011aff30, c, 0, -1, 0, 0); u8 k = stub_009a0a64(g_0152ddd8.k12, b); p->v2(5); p->k20 = k; p->k12 = h2; p->k16 = h1; fn_009aaa08(g_0152ddd8.k24, p); return 1; }

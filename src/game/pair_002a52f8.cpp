@@ -1,0 +1,5 @@
+#include "wkc2.h"
+struct HD { u32 k0, k4, k8; HD() __asm__("fn_00556538"); ~HD() __asm__("fn_00556554"); u8 ok() __asm__("fn_0055b318"); u16 id() __asm__("fn_00559934"); };
+struct H4 { u32 a; u16 h4; }; struct X { char q[60]; int k60; void* k64; }; struct K0 { char q[8]; u32 k8; }; struct S { K0* k0; };
+extern "C" { void* fn_002802a4(void*, int); H4* fn_00189e78(u16); void* fn_0054bb50(); void fn_00563c90(void*, HD*, u16); int fn_00560cfc(void*, u16*, u32*, HD*, HD*); u16 fn_0018a05c(u16, int); }
+extern "C" int fn_002a52f8(S* s, u32* out, int n, X* x, int b) { void* t = x->k64; int a = x->k60; if (fn_002802a4(t, a) && fn_002802a4(t, b)) { H4* p = fn_00189e78(a); H4* q = fn_00189e78(b); void* m = fn_0054bb50(); HD h1, h2; fn_00563c90(m, &h1, p->h4); fn_00563c90(m, &h2, q->h4); if (!h1.ok() || !h1.ok()) return 0; u16 v[40]; u32 z = s->k0->k8; int c = fn_00560cfc(m, v, &z, &h1, &h2); int r = 0; for (int i = 0; i != c; i++) { if (v[i]) { if (r >= n) break; if (out) out[r] = fn_0018a05c(v[i], 0); r++; } }  return r; } return 0; }
