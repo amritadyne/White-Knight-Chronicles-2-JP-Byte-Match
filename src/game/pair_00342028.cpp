@@ -1,0 +1,8 @@
+#include "wkc2.h"
+struct HD { u32 k0, k4, k8; HD() __asm__("fn_00556538"); ~HD() __asm__("fn_00556554"); u8 ok() __asm__("fn_0055b318"); u16 id() __asm__("fn_00559934"); };
+
+struct Sv { u32 t, v; }; union Q4 { vector float v; struct { float x, y, z, w; }; float f[4]; }; struct QT { float x, y, z, w; QT() {} QT(float a, float b, float c) { x = a; y = b; z = c; } void set(float a, float b, float c) { x = a; y = b; z = c; } } __attribute__((aligned(16))); struct RV { vector float v; };
+extern "C" { int fn_0003f9e4(Sv*); int fn_0003faac(Sv*); float fn_0003fa18(Sv*); u16 fn_00189f14(u32); void* fn_0054bb50(); u8 fn_00563c90(void*, HD*, u16); RV fn_00559258(HD*); float fn_00bc2f20(float, float); void fn_00558da8(HD*, void*); void fn_00558d40(HD*, float); void fn_00558e18(HD*, float); void fn_00558cd0(HD*, int); }
+template <class A_, class B_> static inline void stc_(A_& d, B_ v) { d = v; }
+extern "C" int fn_00342028(Sv* a, int n) { Sv* p = a; int id = fn_0003f9e4(p++); int s = fn_0003faac(p++); float r = 0.0f; bool on = false; float x = fn_0003fa18(p++); float y = fn_0003fa18(p++); float z = fn_0003fa18(p); if (n > 5) { r = fn_0003fa18(p + 1); on = true; }
+u16 h = fn_00189f14(id); void* m = fn_0054bb50(); if (!m || !h) return 0; HD hd; fn_00563c90(m, &hd, h); vector float c = fn_00559258(&hd).v; vector float t; float* q = (float*)&t; q[0] = x; q[1] = y; q[2] = z; if (!on) r = fn_00bc2f20(x - __builtin_vec_ext_v4sf(c, 0), z - __builtin_vec_ext_v4sf(c, 2)); fn_00558da8(&hd, &t); fn_00558d40(&hd, r); fn_00558e18(&hd, 1.0f); if (s) fn_00558cd0(&hd, 2); else fn_00558cd0(&hd, 1); return 1; }
