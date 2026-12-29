@@ -1,0 +1,20 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct VC { vector float v; float& operator[](int i) { return ((float*)this)[i]; } void set(float a, float b, float c) { float* f = (float*)this; f[0] = a; f[1] = b; f[2] = c; } };
+struct Dt { int a; void* p; }; struct A2 { void* k; float f; }; struct In3 { int a; float b; int c; };
+struct O { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual Dt* v30(int, int); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); virtual void v69(); virtual void v70(); virtual void v71(); virtual void v72(); virtual void v73(); virtual void v74(); virtual void v75(); virtual void v76(); virtual void v77(); virtual void v78(); virtual void v79(); virtual void v80(); virtual void v81(); virtual void v82(); virtual void v83(); virtual void v84(VC*); virtual void v85(); virtual void v86(); virtual void v87(In3*); };
+struct Ob { char p[208]; vector float v208; char q[312-224]; float f312; }; struct G { char p[4]; void* k4; char q[156]; void* k164; }; struct S; struct Kx { char p[40]; int k40; }; struct T32 { char p[32]; int k32; };
+struct G2 { char p[108]; struct G3 { char p[8]; void* k8; }* k108; };extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) O* stub_002e4124(S* a0) { O* r; fn_00bc3c80(0); __asm__ __volatile__("" : "=r"(r) : "r"(a0)); return r; }
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) void* stub_002e9830(S* a0) { void* r; fn_00bc3c80(0); __asm__ __volatile__("" : "=r"(r) : "r"(a0)); return r; }
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) void stub_0030143c(S* a0) { fn_00bc3c80(0); __asm__ __volatile__("" : : "r"(a0)); }
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) void stub_002e26a8(S* a0, int a1) { fn_00bc3c80(0); __asm__ __volatile__("" : : "r"(a0), "r"(a1)); }
+extern "C" void fn_00bc3c80(void*);
+extern "C" __attribute__((noinline)) void stub_002ef054(S* a0, int a1) { fn_00bc3c80(0); __asm__ __volatile__("" : : "r"(a0), "r"(a1)); }
+
+extern "C" { extern G* g_014fae3c; extern G2* g_014a54b8; Ob* fn_001684d8(void*, void*); u8 fn_00bc6840(void*); void* fn_0037a3ec(void*); T32* fn_003ce278(void*); }
+extern "C" void fn_00301680(S* s) { O* o = stub_002e4124(s); Ob* b = fn_001684d8(g_014fae3c->k4, stub_002e9830(s)); if (b && o) { VC v; v.v = b->v208; VC n; n.set(0, b->f312, 0); o->v84(&v); o->v87(&(In3&)n); } void* k = g_014fae3c->k164; stub_0030143c(s); Dt* d = o->v30(0, 0); if (fn_00bc6840(k)) { if (d) { Kx* q = (Kx*)d->p; if (q) { stub_002e26a8(s, q->k40); stub_002ef054(s, q->k40); } } } else { int t = 4; void* z = fn_0037a3ec(g_014a54b8->k108->k8); if (z) { T32* y = fn_003ce278(z); if (y) t = y->k32; } stub_002e26a8(s, t); stub_002ef054(s, t); } }

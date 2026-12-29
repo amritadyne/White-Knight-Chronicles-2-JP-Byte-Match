@@ -1,0 +1,7 @@
+#include "wkc2.h"
+typedef unsigned long long u64; typedef long long s64;
+#define NI __attribute__((noinline))
+struct Sv { u32 t, v; }; extern "C" { float fn_0003fa18(Sv*); int fn_0003f9e4(Sv*); }
+struct R { int a; void* k4; u32 k8; int c; u32 k16; }; struct R2 { int a, b; u32 k8; }; struct A2 { char p[36]; void* k36; void* k40; char q[3462-44]; u8 b3462; }; struct G2 { char p[108]; struct A1 { char p[8]; A2* k8; }* k108; };
+extern "C" { extern G2* g_014a54b8; void fn_0037cdfc(A2*); void fn_003864a4(A2*); int fn_00495114(void*); void fn_0003fab4(Sv*, int); R2* fn_00481734(void*, u32); int fn_004964e8(void*, R**, u32, int, int, int); void fn_0037e658(A2*); void fn_00383f18(A2*); void* memset(void*, int, __SIZE_TYPE__) __asm__("fn_00bc2f30"); }
+extern "C" int fn_003462bc(Sv* a) { Sv* p = a + 1; A2* m = g_014a54b8->k108->k8; switch (fn_0003f9e4(a)) { case 1: fn_0037e658(m); fn_00383f18(m); break; case 2: { fn_003864a4(m); int r = 0; if (m->b3462) { if (m->k40) fn_00495114(m->k40); r = 1; } fn_0003fab4(p, r); break; } case 3: { u32 id = fn_0003f9e4(p); int r = 0; R2* q = fn_00481734(m->k36, id); void* w40; if (q && (w40 = m->k40)) { R* b[64]; memset(b, 0, 256); int n = fn_004964e8(w40, b, q->k8, 1, 0, 1); if (n > 0) for (R** e = b; e < b + n; e++) if ((*e)->k16 == id && (*e)->k8 <= 1) { r = (int)(*e)->k4; break; } } fn_0003fab4(p + 1, r); break; } case 4: fn_0037cdfc(m); break; } return 1; }
