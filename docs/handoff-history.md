@@ -16,6 +16,55 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Fern, Havok collision agents after fnv_decomp (2026-12-29, 00:00 landing)**
+  - **What**: 33 functions, about 37 kB, written from the listing beside the public fnv_decomp source (credited in each file), 15 an hour: 00d8a9a8 00dba4f0 00dba9b0 00dbae60 00dbc56c 00dbc80c 00dbef98 00dc0448 00dc13fc 00dc1a50 00dc1f60 00dc2200 00dc25ac 00dc2e50 00dc30d8 00dc35d8 00dc3a90 00dc3d38 00dc3fb0 00dc4640 00dc48c8 00dcee20 00dcf290 00dcf7b4 00dd1798 00dd2028 00dd2258 00dd2564 00dd2acc 00dfc2c8 00f54800. Plus the vehicle batching managers 00f55ff8 and 00f55ae0 (no source in the reference).
+  - open: 00fe06b8 hkCpuPairLinearCastJob (s25 c, 42/64): structure right only with an empty asm between the table lookup and `c.r2 ? &g : 0` (it
+    stops the jump threading), so some removed statement stands there in the original.
+  - bounding-volume agent linear cast 00dcf290 (1,316 bytes, first run, s26.py 1): `Bo n; n.p = &a; n.m = a.m; n.s = ..; n.k = -1;` member by member,
+    dispatch function fetched before the collector is built.
+  - 00dcf7b4 (1,480 bytes, s26 2): agent member version: derived class calls `Ab::lc(b, a, ...)` of the base inline; no inner braces around the timed
+    block. 00dcee20 (processCollision flipped, s26 3) parked at 38/230: original keeps a second copy of the input pointer (r27) for the new-agent call
+    and spills this.
+  - transform agent flipped processCollision 00dd1798 (1,064 bytes, s26 4, on top of 00dd14a4): the out structure held through three references made
+    before the inline base call (`Cp2*& ff = o.ff; float& rt = o.t; Px* const oq = (Px*)(u32)&oo;`), loop `for (; st < oq->ff; st++) st->fl();`; the
+    contact normal flipped by a helper taking `V4*`; feature-point flip with `const u8 na = a, nb = b; k = nb + na - 1`. Same form brings 00dcee20 to
+    16/106.
+  - transform agent flipped linear casts 00dd2028 00dd2258 (first run, s26 5 6): only the 64-byte transform is built, `Tf4 m; tmul(m, *a.m, s->tf); Bo
+    n; n.p = &a; n.m = &m; n.s = s->ch; n.k = 0;`.
+  - **Upcast makes the copy**: a Havok function that takes `const Derived& in` and passes it on as `const Base&` (hkpProcessCollisionInput ->
+    hkpCollisionInput) holds a second register for the base pointer (`mr r27,r18` before the first call). Write the two types and cast at each call
+    (`bv->gp(n, b, (const Cx&)i, f)` and the create call), 00dcee20 went from 16 wrong to 0. The same for the output parameter: one type everywhere
+    removes our extra copy.
+  - `*(const V*)((const char*)s + 32 + k * 16)` instead of `s->s[k]` moves the array base into the induction pointer: solved the last register swap of
+    00dc2200/00dc13fc/00dc25ac.
+  - Flipped linear cast (00dc35d8 member, 00dc30d8 static): `Li i2; i2 = in; ng(i2.path, in.path); FL f(c, in.path); if (st) { FL g(*st, in.path);
+    mlc(b, a, i2, f, &g); } else mlc(b, a, i2, f, 0);` with Li derived from the 144-byte input (assignment is then a 172-byte memcpy).
+  - create call: manager argument before the dispatcher (`gv(a, b, in, mg, (const Dp*)i.z[0])`).
+  - `pa` is a macro in the preamble: a member called `pa` silently becomes a call.
+  - **Accessor on a local object**: `if (x.dh())` (inline member returning `h.a != 0`) instead of `if (x.h.a)` gives the object's address one more
+    reference before it is folded, which raises its allocation priority: solved the r16/r17 swap of 00dbef98 and 00dc0448. Try it whenever a local's
+    address register and another register are swapped.
+  - **Success inside, failure shared at the end** (00d8a9a8, `if (ok) { for (...) {...} } fa: tm("Et"); return false;` with every failure a `goto
+    fa`): when the loop's failure exits return from inside the loop, GCC's old loop pass hoists the invariants (TLS address, stack addresses,
+    constants); with one shared exit behind the loop, block layout moves the loop so that pass leaves it alone. Quick test for this case: compile the
+    draft with `-fno-loop-optimize`; a jump to near 100 % means "find the block order", not "find the statement". The last swapped `fcmpu` went away
+    with `for (j = 0; j < 3; j++) { const int i = 2 - j; ...` instead of counting down.
+  - Motion-state copy: plain `struct HV { V4 v; }` without constructors, transform copied through pointers x, y, z, w, the state struct's implicit
+    copy. The second collector's scope closes before the final `ad(h)`.
+  - **`const` member function = a second copy of `this`** (00f55ff8, `mr r8,r3` with `addi r23,r8,8` beside `lhz r0,20(r3)`): in a const member, or for an ordinary pointer parameter, GCC keeps the incoming register and the variable as two registers; in a non-const member there is one. Also needed: the field read through the other register belongs to the derived class (`struct Vm : Vb { u16 nw; ... }`). `cpy.py` lists functions with that shape. `const Cd* c = t.c` (a type that differs from the source's) gives a second copy of a pointer the same way, and `const long m = a < b ? a : b;` for ints.
+  - Two loads issued in the wrong order in one block: the one whose base register dies there goes first; keep the base alive (evaluate both sizes before) and put the other statement first.
+  - **SSA numbers are recycled, so a compare's operand order can depend on far-away dead temporaries** (00f55ae0: `cmpw i,m` or `cmpw m,i` in the loop end). There the timer helper with `int v` instead of `u32 v` (one conversion less) in both the timers before and after the loop gave the original order. When only one compare or add has its operands swapped, vary the inline helpers near the end of the function first.
+  - **Which argument copy gets the volatile register** (swap of `mr r12,r4` / `mr r18,r5` with 0 wrong; 00dbae60, 00dba4f0): GCC numbers the
+    zero-extensions of the parameters by first use, and the first one is computed first and gets the volatile copy. Read the parameters in the other
+    order (`sa = a.s; sb = b.s; ...; cp = &a.m->c3;` instead of `sb` first).
+  - **Symmetric agents** (00dba4f0, `As : Ah`, processCollision with the bodies swapped and the new contacts flipped): the contact start pointer is
+    read through an inline accessor (`&o.gt()`, base class), the old toi through a pointer, the loop end through `const Ou* d = &o`; each class level
+    of the output parameter is its own register copy. Flipping a contact stores with `*(V4*)((char*)o + k)`, k = 16 passed as an argument. `sig5f.py`
+    + `SIGF=` in so.py prints which copy each step uses, which finds the right combination much faster than the score.
+  - Virtual step functions with a new/delete pair: `s->~Sem(); mem->free(s);` without the null test of `delete s` (00f54800).
+  - Mesh contact managers 00dbc56c / 00dbc80c: `const int e = c->nb + c->na;` read before the key; failure as a return inside the loop, shared by GCC.
+  - 00dba9b0: `const float& rb = sb->r;`, the radius sum written as an inline call twice, distance computed before the position.
+  - Tool: `nlo.sh` compiles every draft with one optimisation pass off; a jump names the pass that has to be avoided. Open that way: 00fe06b8 (dominator pass, 0 to 89 %), 00e3b6d8 (dominator, 18 to 74 %), 00fe5430 (tree loops), 00eb7780 (PRE).
 - **Heron, menu functions by hand, sixth part (2026-12-28, evening): 42,009 -> 42,052 on the branch**
   - **Fields of a pair of points are arrays.** Loops over the 76-byte list items (`fn_00046278` initialises one) stayed at 60-80 % with four
     `s16` fields at 56/58/60/62 in every loop form, and are exact with `u16 m[4]`: GCC then walks two extra pointers (+58, +62). Solved 006edeac 0074c2ec 007816a0
