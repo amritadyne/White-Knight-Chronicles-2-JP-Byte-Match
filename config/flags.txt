@@ -4503,5 +4503,20 @@ src/game/pair_00652bd8.cpp -O2 -fno-cse-follow-jumps
 src/game/pair_009719fc.cpp -O2 -floop-optimize2
 src/game/pair_00971a98.cpp -O2 -floop-optimize2
 src/game/pair_00981128.cpp -O2 -floop-optimize2
+src/game/pair_002bb674.cpp -O2 -fexceptions -fno-tree-fre
+src/game/pair_003aca0c.cpp -O2 -fno-tree-dce
+src/game/pair_003fba68.cpp -O2 -fno-tree-vrp
+src/game/pair_00415bf0.cpp -O2 -fno-tree-pre
+src/game/pair_0048060c.cpp -O2 -fno-tree-vrp
+src/game/pair_004f901c.cpp -O2 -fno-tree-fre
+src/game/pair_005c44b8.cpp -O2 -fno-cprop-registers
+src/game/pair_005dafe0.cpp -O2 -fno-guess-branch-probability
+src/game/pair_006471e0.cpp -O2 -fno-tree-dce
+src/game/pair_00653bc0.cpp -O2 -fno-if-conversion
+src/game/pair_00653d0c.cpp -O2 -fno-if-conversion
+src/game/pair_00658ea8.cpp -O2 -fno-tree-ter
+src/game/pair_00878608.cpp -O2 -fno-reorder-blocks -fno-guess-branch-probability
+src/game/pair_00967734.cpp -O2 -fno-tree-sink
+src/game/pair_00987b7c.cpp -O2 -fno-regmove
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing

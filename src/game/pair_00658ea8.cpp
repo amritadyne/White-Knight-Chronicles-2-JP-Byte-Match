@@ -1,0 +1,7 @@
+#include "wkc2.h"
+struct W { char z[404]; void* v; }; struct S { char z0[36]; u32 a36; char z1[140]; char a[128]; char b[256]; u16 a564, a566; u32 a568; char z572[4]; bool a576, a577, a578, a579, a580; };
+struct Sz { s16 w, h; }; extern const Sz g_00658ea8_0; extern const float g_00658ea8_1;
+extern "C" { void fn_0004f698(W*, void*, int, int, u16*, u16*); void fn_0004fb3c(W*, void*, int, float, float, float, int); void fn_0004dfc8(W*, void*, int, int, int); void* fn_00bc2f30(void*, int, u32); char* fn_00bc31f0(char*, const char*); const char* fn_005ecfa8(u32); int fn_0004ee0c(W*, void*, int, int, const char*, u32);
+static int __attribute__((noinline)) stub_00657600(S* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; } static void __attribute__((noinline)) stub_00658da8(S* p0, W* p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+int fn_00658ea8(S* s, int, W* w) { if (w) { u16 x, y; void* v = w->v; s->a577 = 1; s->a578 = 0; s->a580 = 0; s->a579 = 0; s->a576 = 0; stub_00657600(s); fn_0004f698(w, v, 98, 0, &x, &y); s->a564 = x / 2 - x + g_00658ea8_0.w / 2 - x / 4; s->a566 = -y / 2 + g_00658ea8_0.w / 2 - y / 4;  s->a568 = 0; fn_0004fb3c(w, v, 905, 0.3f, 2.0f, g_00658ea8_1, 4); fn_0004dfc8(w, v, 905, 1, 1); fn_00bc2f30(s->a, 0, 128); fn_00bc31f0(s->a, fn_005ecfa8(s->a36)); fn_0004ee0c(w, v, 906, 0, s->a, 268435968); stub_00658da8(s, w); fn_00bc2f30(s->b, 0, 256); } return 2; }
+}

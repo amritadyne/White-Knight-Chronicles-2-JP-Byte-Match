@@ -274,6 +274,18 @@ Add a finished session's notes at the top of "Sessions".
   - `cmpw` for two `u8` fields: compare through `int x = a.f, y = b.f`
     (sort predicate of 004405c0). `(b ? 12 : 9)` is `rlwinm ,30,1,31; rotlwi 2`.
   - A local struct on an 8-aligned slot has a `u64` member (0082fcb0).
+  - **Shared cache class** (`src/game/x2_0022fb8c.cpp`): nine functions from its `clear()` (001ca100 0004d484 0005dd60 002000c0 002003a8 00200690
+    00516798 00517270 0050f724). `u16 index(const cache_entry* e) { u16 i; if (e == 0) i = 0; else ...; return i; }` removes the threaded zero
+    block; the value type (`u32` or a pointer) decides the order of `key=0`/`value=none`. In 0050f724 (6,760 bytes, nine caches in a row) the list
+    is cleared field by field (`first`, `last`, `count`), not by a method.
+  - `li r10,1; extsw r3,r10` with the store of the last call's result in between: `return inl(a, n) != 0;` over an inline function (004b05f4 004b0d24
+    004b098c). A script-argument reader `u32 hs(Sv*& a)` that does `a++` in both branches gives their `clrldi r3,r29; addi r29,r29,8`.
+  - 32 `stb` in a row = `__builtin_memset` of a `char[32]` whose address is not known to be aligned (005dcf18 005dd258, two-valued enum return).
+  - `lwz; clrldi 56` instead of `lbz`, or a field loaded twice = the field is **volatile** (000fxxxx asset cache, 2012 and 20928).
+  - Array offsets split into a multiple of 16 plus 0-15 (`addi r9,r9,80; lbz 14`) = separate `u8 a[30], b[30], ...` members (003ed07c).
+  - 48 bytes cleared with `stvx 32; 16; 0` over one base register = `__builtin_memset(&st, 0, 48)` on an aligned struct (003a9ad8).
+  - An `int*`/pointer return instead of `int` changes which branch is laid out first (`a && b` guards, 00528ea8).
+  - `li r28,1; blt` = the flag is true for `<` (004aa3bc). An extra `extsw r3,r3` in ours: the original returns void (0018ce70).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 
