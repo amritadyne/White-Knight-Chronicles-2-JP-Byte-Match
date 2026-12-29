@@ -1,0 +1,7 @@
+#include "wkc2.h"
+struct Sv { u32 t, v; }; extern "C" u32 fn_00041b4c(Sv*); extern "C" float fn_00041b94(Sv*); extern "C" const char* fn_00041bd0(Sv*); extern "C" void* fn_0037a39c(void*, int); extern "C" void* fn_0037a3c4(void*, int); extern "C" u8 fn_0037a360(void*); extern "C" void* fn_00031c3c(void*, u32, int, int); extern "C" void* fn_00bc2f30(void*, int, u32); extern "C" u32 fn_000769b4(struct Hs*, const char*, int, int, int, int); extern struct Hs g_011aff30;
+struct E { union { struct { u32 a, b, k8; }; u32 zv_[3]; }; char p[12]; float k24, k28; char q[8]; u8 k40; char r[11]; }; struct G; extern G* g_014fada4;
+extern "C" static u8 __attribute__((noinline)) stub_0049d30c(G* p0) { u8 r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" static E* __attribute__((noinline)) stub_0049d6c4(G* p0) { E* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" static int __attribute__((noinline)) stub_0049d5d4(G* p0) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
+extern "C" bool fn_0049f28c(Sv* a, int n) { G* g = g_014fada4; if (!stub_0049d30c(g)) return false; E* e = stub_0049d6c4(g); e += stub_0049d5d4(g); float r = 0.0f; float h = 0.0f; u32 x = fn_00041b4c(a++); u32 y = fn_00041b4c(a++); if (n > 2) r = fn_00041b94(a++); if (n > 3) h = fn_00041b94(a); if (r <= 0.0f) r = 30.0f; if (h <= 0.0f) h = 40.0f; e->k40 = x; e->k8 = y; e->k24 = r * r; e->k28 = h; return true; }
