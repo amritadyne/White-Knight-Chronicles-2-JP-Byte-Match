@@ -40,13 +40,6 @@ int fn_00be8408(unk_00be8408_a0* a0) {
     return (int)((int)((u32)(__builtin_abs((int)(a0->f_0)) + -1) >> 31));
 }
 
-struct unk_00be8428_a0 {
-    u32 f_0;
-};
-int fn_00be8428(unk_00be8428_a0* a0) {
-    return (int)((int)((u32)(__builtin_abs((int)(a0->f_0)) + -1) >> 31));
-}
-
 struct unk_00be8448_a0 {
     u32 f_0;
 };

@@ -4586,5 +4586,6 @@ src/game/pair_001ea3e4.cpp -O2 -fexceptions
 src/game/pair_001eabb4.cpp -O2 -fexceptions
 src/game/pair_002c1e84.cpp -O2 -fno-expensive-optimizations -fno-strict-aliasing
 src/game/pair_002d6740.cpp -O2 -fexceptions
+src/game/pair_001ebca0.cpp -O2 -fexceptions
 src/init/init_002b1930.cpp -O2 -fno-exceptions
 src/init/init_008a49c8.cpp -O2 -fno-strict-aliasing
