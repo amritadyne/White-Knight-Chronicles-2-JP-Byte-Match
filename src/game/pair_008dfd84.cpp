@@ -1,0 +1,9 @@
+#include "wkc2.h"
+struct V8; struct M { char p[4372]; bool k4372; }; struct S { char p[268]; M* m; }; struct E { u32 z; u32 k4; u32 k8; int k12; }; struct T1 { int z; }; struct T3 { char p[8]; T1* k8; }; struct G { char p[72]; void* k72; char q[32]; T3* k108; void* k112; char q1[4]; void* k120; char q2[20]; void* k144; }; extern G* g_014a54b8; extern "C" { void fn_00bc8b00(M*, int, int, int, int, int); void* fn_00bcb3f0(void*, u32); }
+extern "C" static void __attribute__((noinline)) stub_008df090(M* p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" static void __attribute__((noinline)) stub_008dfcdc(M* p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" static void __attribute__((noinline)) stub_008dedd0(M* p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" static void __attribute__((noinline)) stub_008dfc3c(M* p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" static void __attribute__((noinline)) stub_008df144(M* p0) { __asm__ volatile ("" : : "r"(p0)); }
+extern "C" static void __attribute__((noinline)) stub_008de7fc(M* p0, void* p1, u32 p2, u32 p3) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3)); }
+extern "C" int fn_008dfd84(S* s, E* e) { int k = e->k4; if (k == 881) { stub_008dedd0(s->m); s->m->k4372 = 0; } else if (k == 891) { stub_008df090(s->m); stub_008dfc3c(s->m); M* m = s->m; m->k4372 = 0; fn_00bc8b00(m, 2, 892, 0, 0, 5); } else if (k == 1008 || k == 1009 || k == 1014 || k == 1015 || k == 1019 || k == 1007 || k == 1012) { stub_008df090(s->m); } else if (k == 1003) { stub_008df144(s->m); } else if (k == 930) { stub_008df090(s->m); stub_008dfcdc(s->m); M* m = s->m; m->k4372 = 0; fn_00bc8b00(m, 2, 931, 0, 0, 5); } if (e->k12) return 0; void* v = fn_00bcb3f0(g_014a54b8->k144, e->k8); if (v) stub_008de7fc(s->m, v, e->k8, e->k4); return 0; }

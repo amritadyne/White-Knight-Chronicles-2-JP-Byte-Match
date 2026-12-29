@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct D { char p[404]; u32 w; char q4[80]; float f488; }; extern const float g_011af8d8; struct S { char p[116]; u32 k116, k120, k124; char q[124]; int k252; }; extern "C" { u8 fn_0004ff0c(D*, u32, u32); void fn_0004fbe4(D*, u32, u32, float, float, int); }
+extern "C" int fn_007f7f48(S* s, void*, D* d) { if (!d) return 1; u32 w = d->w; if (!fn_0004ff0c(d, w, s->k116) && s->k252 == 0) { s->k252 = 4; return 4; } if (s->k252 == 4) { float f = g_011af8d8; fn_0004fbe4(d, w, 29, 0.0f, f, 4); fn_0004fbe4(d, w, 36, 0.0f, f, 4); fn_0004fbe4(d, w, s->k120, 0.0f, f, 4); fn_0004fbe4(d, w, s->k124, 0.0f, f, 4); s->k252 = 5; return 4; } if (!fn_0004ff0c(d, w, 29) && s->k252 == 5) return 5; return 4; }

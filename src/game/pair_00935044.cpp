@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct Hv { u32 off; u32* b; }; struct P0 { u32 k0; }; struct P1 { P0* k0; }; struct O { u32 z; P1* k4; P1* k8; }; struct R { char p[44]; char* k44; }; struct S { char p[16]; void* k16; }; extern "C" { O* fn_00bcbd30(void*); u32 fn_00bcbd40(O*); u16 fn_00bcbd50(char*); R* fn_00bcbd60(void*, u16); u16 fn_00b60a50(u32, void*); }
+extern "C" int fn_00935044(S* s, u16 i, void* x) { O* o = fn_00bcbd30(s->k16); if (i >= fn_00bcbd40(o)) return (u16)-1; u32 of = ((u32*)o->k8->k0->k0)[i]; R* r = fn_00bcbd60(s->k16, fn_00bcbd50((char*)o->k4->k0->k0 + of)); u32 v = 0; if (r->k44) { Hv* h = (Hv*)(r->k44 + 4); v = *h->b + h->off; } return fn_00b60a50(v, x); }

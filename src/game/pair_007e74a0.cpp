@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct D; struct R { char p[12]; int k12; }; extern "C" { int fn_0004cd90(D*, u32, u32); void fn_0004cffc(D*, u32, u32, int); void fn_0004f274(D*, u32, u32, u32, int); R* fn_0004ee78(D*, u32, u32, u32); void fn_0004ea9c(D*, u32, u32, u32, int); }
+extern "C" int fn_007e74a0(D* d, u32 w, u32 id, s16 n, int v, u8 f) { if (!d) return 0; s16 p = 1; for (int i = 1; i < n; i++) p *= 10; int m = fn_0004cd90(d, w, id); fn_0004cffc(d, w, id, 0); bool seen = 0; s16 k = 0; int c = 0; while (1) { int g = v / p; fn_0004f274(d, w, id, k, 2); R* r = fn_0004ee78(d, w, id, k); if (r) r->k12 = (s16)g; if (f || (s16)g || seen) { fn_0004ea9c(d, w, id, k, 1); k = ++c; } p /= 10;  if (p <= 0) break; if (m <= k) break; if ((s16)g) seen = 1; } return (s16)k; }

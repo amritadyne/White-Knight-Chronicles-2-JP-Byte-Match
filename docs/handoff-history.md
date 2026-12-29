@@ -56,6 +56,21 @@ Add a finished session's notes at the top of "Sessions".
   - `if (e && n) { for (int i = 0; i != n; i++, e++) ... }` without an early return keeps `n`'s compare in cr4 (0081c8bc).
   - `new (tagfn(16)) T` where `operator new(size_t, TG)` takes the 12-byte tag struct by value (00816d14).
   - Alias sets decide store order: fields of different types (int, enum, `void*`) let stores pass each other (00303fe4).
+  - **`lhz r10; clrlwi r0,r10,16; cmpwi r0,…` (a loaded `u16` masked again before each group of compares)** = an inline
+    helper that takes it as `const u16&` (`inline bool isA(const u16& k)`); a plain `u16` local drops the mask (007f67f0, 007f5cc4).
+  - **`clrldi r3,r3,32` before a call placed one or two instructions too early** = that callee, or the virtual, is
+    declared `void` and returns `int` (008adcb4, 008ad9d0, 00965684, 00965974, 0096755c). Try it before register work.
+  - An index passed as `clrldi rN,rI,32` (not `extsw`) = the callee's parameter is `u32` (007fbd68, 007e74a0).
+  - `cmpwi r3,0` kept after `addi r3,r3,900` = the address went through `(char*)e + 900`; `&e->p[900]` loses the test (0096755c).
+  - `addi r9,n,-1; mulli; add` for the last element = `at(n - 1)` through an inline `at(int i)`; written directly GCC
+    folds it to `n * size + a - size` (00964dcc).
+  - `z == 6 || z == 5 || z == 7` becomes a range test; one compare each = `if (z == 6) return 1; if (z == 5) return 1; …`
+    in an inline (008a22ac), or `case` labels for the sorted form.
+  - A const table walked from an immediate first value: `int v = 241; const int* q = tab; do { … v = *++q; } while (v);` (008a2884).
+  - `add` with swapped operands: `((S*)(i + (char*)s))->on[0]` (00858930).
+  - `fctidz; stfd` = a cast to `s64`; `fctiwz` = to `int` or `u32` (008c9200).
+  - A 9th argument is a `std` to 112(r1): fn_00bc8650 has nine (008cad38). `u32 k = flag; if (!flag) …` reading the
+    bit-field twice against once decides `mr r28,r0` (009285ac).
   - Constructors of the 0135dbe0 family: zeroing 16 or 9 words by hand in an inline `clr()` (not `memset`) gives `stwu 0; stw 60; 4; 8 ...`. Still open: 005e3250/005e341c .11, 006134a8, 006779c4, 00678e6c,
     00677aac .04, 0060b09c, 006847b8, 0067a6e4/0067a820.
 

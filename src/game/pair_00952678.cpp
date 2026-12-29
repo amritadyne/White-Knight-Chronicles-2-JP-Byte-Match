@@ -1,0 +1,3 @@
+#include "wkc2.h"
+struct W { char p[276]; u16 h276; }; struct GS { W* k0; }; extern GS* g_014fae3c; struct M; struct S { char p[268]; M* m; }; struct E { u32 z; int k4; }; extern "C" { u8 fn_00bc91d0(W*); void fn_00951224(M*); void fn_0095023c(M*); void fn_00950620(M*); void fn_00bc8b00(S*, int, int, int, int, int); }
+extern "C" int fn_00952678(S* s, E* e) { W* w = g_014fae3c->k0; u16 id = w->h276 - 329; bool ok = 0; if (id <= 1 || fn_00bc91d0(w)) ok = 1; switch (e->k4) { case 841: if (ok) fn_00950620(s->m); break; case 842: if (ok) fn_00951224(s->m); break; case 843: if (ok) fn_0095023c(s->m); fn_00bc8b00(s, 2, 844, 0, 0, 5); break; } return 0; }
