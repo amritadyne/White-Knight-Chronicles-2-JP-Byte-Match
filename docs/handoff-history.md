@@ -16,23 +16,26 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Fern, Havok near misses, container destructors and static initialisers (2026-12-29).** Exact now, 177 functions:
+- **Fern, Havok near misses, container destructors and static initialisers (2026-12-29).** Exact now, 209 functions:
   00c823bc 00c828c8 00c82b7c 00c82f68 00c83538 00c83b94 00c83e30 00c841fc 00c86da8 00c87920 00c87aa0 00c87c1c
   00c87dd8 00c87e9c 00c87f80 00c889d8 00c88b88 00c894f0 00c8af54 00c8c034 00c8eb68 00c8efa8 00c90a00 00c92df8
   00c93b20 00c93e80 00c951a8 00c95530 00c956a8 00c95820 00c95d40 00c97770 00c97b60 00c994e0 00c99bd0 00c9a080
   00c9b378 00c9c6c0 00c9cb48 00c9cf20 00c9d288 00c9f2d8 00ca0ad0 00ca0d50 00ca1db8 00ca38bc 00ca59ec 00ca5d00
-  00ca6398 00ca74d8 00ca973c 00ca98e4 00ca98f4 00cad758 00cb6650 00cb6870 00cc0188 00cc3cc0 00cca938 00cda338
-  00cda390 00cda5ac 00cdd130 00cee480 00cee780 00cf32e0 00cf8550 00d11f88 00d13dc0 00d15d30 00d15fa0 00d164bc
-  00d16914 00d171f0 00d17248 00d173d8 00d174d8 00d1c410 00d24788 00d39ae0 00d40198 00d512d0 00d7f3c0 00d81e54
-  00d820e0 00d83a18 00d891b0 00d8946c 00d8dd30 00d957cc 00da0088 00dae020 00db7650 00dbcac4 00dbd414 00dd5068
-  00ddb4b0 00de1270 00e06e18 00e0a400 00e221c0 00e22490 00e228b8 00e2df98 00e36e28 00e3b220 00e3b438 00e3c220
-  00e50fb8 00e512d0 00e55248 00e55438 00e5d8c8 00e71f80 00e794bc 00e81c60 00e8750c 00eb1068 00edebf0 00ee09b0
-  00ef67e8 00ef6988 00ef7438 00f005c8 00f00e70 00f026c8 00f05260 00f05340 00f0599c 00f2cb08 00f40a7c 00f47f64
-  00f53560 00f55630 00f56bf8 00f57128 00f586f8 00f59718 00f59828 00f7d490 00f8c630 00f93178 00f9bb70 00f9bbb8
-  00f9c170 00f9e3a8 00fcdf14 00fcdf68 00fce688 00fce734 00fce7d0 00fce818 00fce8b4 00fce8fc 00fce958 00fce9b4
-  00fcea50 00fceaec 00fceb08 00fcec28 00fcec58 00fcedb0 00fcef54 00fcf3c8 00fcf5c8 00fcf828 00fcfdb8 00fd0250
-  00fd11b8 00fd1b28 00fdf1b0 00feb578 00feb9a0 010135dc 010148d0 01015438 01015530.
-  17 of them by midnight on the 28th, the rest from 18:00 on the 29th to 00:50 UTC, so about 18 an hour; 40 from 23:45 to 00:50 alone (the 4x4 matrix file). Then 11 until 02:05 (13 written), and 45 between 02:05 and 03:15 with the grid method on the base library (strings, streams, reflection, start-up), the best stretch so far.
+  00ca6398 00ca6bf0 00ca74d8 00ca973c 00ca98e4 00ca98f4 00ca9c70 00caa088 00cad758 00cb6650 00cb6870 00cbae38
+  00cc0188 00cc2f50 00cc2fe8 00cc3194 00cc3cc0 00cc43a0 00cc4ca8 00cca510 00cca938 00ccd518 00cd8284 00cd8324
+  00cd9638 00cda338 00cda390 00cda5ac 00cdc0b0 00cdca18 00cdd130 00cde2c8 00cde9a0 00cdeba0 00cee480 00cee780
+  00ceee98 00cf32e0 00cf8550 00cf8840 00cf8c90 00cf92f8 00d046cc 00d11f88 00d13dc0 00d156d8 00d15d30 00d15fa0
+  00d164bc 00d16914 00d171f0 00d17248 00d173d8 00d174d8 00d1c410 00d24788 00d39ae0 00d40198 00d512d0 00d7f3c0
+  00d81e54 00d820e0 00d83a18 00d891b0 00d8946c 00d8dd30 00d957cc 00da0088 00dae020 00db7650 00dbcac4 00dbd414
+  00dd5068 00ddb4b0 00de1270 00decd68 00e06e18 00e0a400 00e221c0 00e22490 00e228b8 00e2df98 00e36e28 00e3b220
+  00e3b438 00e3c220 00e50fb8 00e512d0 00e55248 00e55438 00e5d8c8 00e71f80 00e794bc 00e81c60 00e8750c 00eb1068
+  00edebf0 00ee09b0 00ef67e8 00ef6988 00ef7438 00f005c8 00f00e70 00f026c8 00f05260 00f05340 00f0599c 00f05c08
+  00f2b518 00f2b768 00f2b9e0 00f2cb08 00f2df68 00f40a7c 00f47f64 00f53560 00f55630 00f56bf8 00f57128 00f586f8
+  00f59718 00f59828 00f7d490 00f8c630 00f93178 00f9bb70 00f9bbb8 00f9c170 00f9e3a8 00fcdf14 00fcdf68 00fce688
+  00fce734 00fce7d0 00fce818 00fce8b4 00fce8fc 00fce958 00fce9b4 00fcea50 00fceaec 00fceb08 00fcec28 00fcec58
+  00fcedb0 00fcef54 00fcf3c8 00fcf5c8 00fcf828 00fcfdb8 00fd0250 00fd11b8 00fd1b28 00fd2448 00fdf1b0 00feb578
+  00feb9a0 010135dc 010148d0 01015438 01015530.
+  17 of them by midnight on the 28th, the rest from 18:00 on the 29th to 00:50 UTC, so about 18 an hour; 40 from 23:45 to 00:50 alone (the 4x4 matrix file). Then 11 until 02:05 (13 written), and 45 between 02:05 and 03:15 with the grid method on the base library (strings, streams, reflection, start-up), then 35 more by 04:30 (class-member walkers, statistics trees, self-recursive functions written one inline level at a time).
   What solved them:
   - **`-fno-section-anchors` also for the hand-written static initialisers** (00cee480, 00d957cc): two objects defined in one file then each get their own TOC slot. Every class level of the hierarchy has to be there (its dead vtable store still uses up a register), and the instance pointer and the create function must be of the class's type and cast at the call. Open in the same way: 00c897d8 (40 %: a three-column matrix copy, all loads first), 00dfea98 (the first vtable address sits in r26, ours in r0), 00deaac8 00d747c0 00fc569c 00f259b4 00d862f4 (const pointers read at run time).
   - **Container destructors in one go**: `docs/research/fern_wip/ehd.py ADDR...` reads the offsets, element sizes and shared element types from the listing and writes the file; 8 of 8 matched (00c823bc 00c828c8 00c82b7c 00c82f68 00c83538 00c83b94 00c83e30 00c841fc).
@@ -138,6 +141,31 @@ Add a finished session's notes at the top of "Sessions".
   - an inlined "reserve if too small" that tests the raw member (`(a.c & 0x3fffffff) < k`) and passes `&a` keeps `this` in its own register; through `cap()` members it shares one (00c9b378, 00c889d8)
   - a string-returning helper pattern for the archive writer (00c9f2d8), its siblings 00ca0ad0 00ca0d50 00ca1db8 solved by the loop form `int i = 0; for (; i < h; i++)` with `const int q = k; memcpy(b, cur, q)`
   - parked: 00c96180 (two registers in the first of two inlined copies of 00c951a8), 00ca7688 (order of the last stores), 00c867d0, 00c88f90 (one operand order), 00c88058 (draft, 161)
+  - hkPadSpu copies as two 8-byte loads and stores when the padding is `char pad[12]` behind the pointer in an aligned(16) struct with a constructor from T; with u32 padding or none GCC copies the word only (00cc2fe8)
+  - two identical constructors next to each other are GCC's C2 and C1 copies of one source constructor: write it once, map both (00ca48ec/00ca49cc, 00cd8284/00cd8324)
+  - parked: 00cc0244/00cc0df0 (matrix inverse, one scheduling slot), 00ca48ec/00ca49cc (stdio reader constructors, order of the stores), 00ca9c70/00caa088 (stream player constructors; the TLS address inside the loop is not hoisted in the original)
+  - a recursive function whose first levels are unrolled into itself is just `inline` (with `__attribute__((used))`): 00cd9638, 0x3c8 bytes from one line
+  - the depth of recursive inlining follows the size of the body before dead code goes: the tree destructor 00cca510 needs `setSize(0)` with its reserve branch in the array destructor to stop at three levels. od.sh shows `lwz X(r2)` for a spilled TLS address where the linker writes addis: not a difference, try.py knows
+  - walkers over class members (00cdeba0 and family): `switch` on an enum without negative values gives cmplwi/cmpwi as the original; an `int` or `u8` switch adds a second compare; the array loop is `for (int j = n - 1; j >= 0; j--)` with `q += size()` last
+  - prod.py/od.sh ignore the `nop` after a call: a function that is inlined into its own neighbours and called without `nop` is `static inline` (00cde9a0 in 00cdeba0); always finish with try.py
+  - a loop whose set-up runs before its first test (`bge loop; b out`) is `lx: if (j >= 0) { ...; goto lx; }`, not a `for` (00cdc0b0, case 27)
+  - a counting loop with `if (!x) continue;` instead of `if (x) { ... }` lays the unrolled bodies out of line (00ccd518)
+  - `(int)find(k) <= hm` with a u32-returning find keeps the compare operands in call-first order (00cf8840)
+  - two structs with the same layout but different types matter: GCC reorders a load of `v.c` over a store to `q.o` when both are fields of the same struct type; if the original keeps store before load, the types differ (00ceee98)
+  - `add rD,offset,base` (base second) in an element loop means the base is an integer (u32), not a pointer; that also moves scratch registers elsewhere (00ceee98)
+  - in a switch of inlined loops the order of the `case`s changes spill slots and registers though the block layout stays the same: try the permutations (00cde2c8: case 28 first)
+  - the depth of a recursive inline also counts code that folds away later: the size-to-row chain of the thread-memory allocator (`n <= 16 ? 1 : ...`) lowers it by one level (00f2df68)
+  - a loop where cheap invariants (`li r,0`, the low half of a TLS address) stay inside: the source has a basic asm (`__asm__("")`, a separator macro) in the body, which turns the old loop optimiser's moves off. Try it wherever ours hoists and the original does not (00ca9c70, 00caa088, 00f2df68)
+  - the same thread-local declared twice under two C++ names is two symbols to CSE/PRE: use one declaration (00f2b9e0)
+  - destructor triplets: GCC emits D2, D1, D0 in this order; one source file gives all three (00f2b518/00f2b768/00f2b9e0)
+  - self-recursive walker: write each inlined level as its own static inline, so each level can have its own loop form; __builtin_expect only on the real call (00cbae38)
+  - register swap with equal ops: hoist the declaration of a later local (`int a;` before `int k = ..`), pseudo numbers break ties in the allocator (00d046cc); sweep = dcl.py
+  - plain recursion with (Nd*, int, float) argument order gives the 9 inlined levels of 00cc4ca8 at once: try the straight source before any grid
+  - a base index used after a loop: `pd(k++)` in the first use plus a `const int m = a + b` for the loop keeps the copy (00cc43a0)
+  - integer addressing of an array element, `*(T**)((u32)i * 4 + (u32)a.data)`, fixes the operand order of the add in virtual destructors that walk a list (00f2b518)
+  - a `void*` element type (`(Array<void*>&)m`) removes a second copy of the pushed pointer (00f2b2a0, still open)
+  - `cmpwi` on a u16 = enum with a negative enumerator; accessor object of 8 vs 4 bytes is read from the frame layout (00cde2c8); an untyped parameter with a cast at the use removes a hoisted extension (00cf8c90)
+  - two range tests that GCC should have folded into one, then a block laid out of line: `hkBool(t == 5) || hkBool(t == 4)`, two hkBool getters joined, not a plain `||` (00f05c08)
 
 - **Heron, short unwritten game functions in batches (2026-12-29, evening).** Exact now: 003629ec 0044e89c 0057b4a8
   006784e0 007feda8 00933e88 00063cc0 004d7720 008bee28 00173984 0045a310 0081b0c4 0034ec3c 0034d794 00509a2c 008ae26c
