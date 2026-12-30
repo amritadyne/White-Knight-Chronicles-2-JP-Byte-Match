@@ -11,7 +11,6 @@ void* fn_00fcdc58(int, int);
 int fn_00fcddf8_2(int, int, void*);
 void fn_01057624(u32, int);
 void* fn_01057634(u32, int, int);
-void fn_01057654(int, int);
 
 struct unk_00fcc8e0_a0_0;
 struct unk_00fcc8e0_a0_0 {
@@ -142,10 +141,6 @@ u32 fn_00fcde80(int a0, int a1, int a2) {
     l.f_0 = (u32)(a2);
     fn_00fcddf8_2((int)(a0), (int)(a1), (void*)((&l)));
     return (u32)(l.f_0);
-}
-
-void fn_00fcec28(int a0, int a1) {
-    fn_01057654((int)(a1), (int)(a0));
 }
 
 }
