@@ -96,3 +96,26 @@
 - two identical constructors next to each other are GCC's C2 and C1 copies of one source constructor: write it once, map both (00ca48ec/00ca49cc, 00cd8284/00cd8324)
 - parked: 00cc0244/00cc0df0 (matrix inverse, one scheduling slot), 00ca48ec/00ca49cc (stdio reader constructors, order of the stores), 00ca9c70/00caa088 (stream player constructors; the TLS address inside the loop is not hoisted in the original)
 - a recursive function whose first levels are unrolled into itself is just `inline` (with `__attribute__((used))`): 00cd9638, 0x3c8 bytes from one line
+- the depth of recursive inlining follows the size of the body before dead code goes: the tree destructor 00cca510 needs `setSize(0)` with its reserve branch in the array destructor to stop at three levels. od.sh shows `lwz X(r2)` for a spilled TLS address where the linker writes addis: not a difference, try.py knows
+- walkers over class members (00cdeba0 and family): `switch` on an enum without negative values gives cmplwi/cmpwi as the original; an `int` or `u8` switch adds a second compare; the array loop is `for (int j = n - 1; j >= 0; j--)` with `q += size()` last
+- prod.py/od.sh ignore the `nop` after a call: a function that is inlined into its own neighbours and called without `nop` is `static inline` (00cde9a0 in 00cdeba0); always finish with try.py
+- a loop whose set-up runs before its first test (`bge loop; b out`) is `lx: if (j >= 0) { ...; goto lx; }`, not a `for` (00cdc0b0, case 27)
+- a counting loop with `if (!x) continue;` instead of `if (x) { ... }` lays the unrolled bodies out of line (00ccd518)
+- `(int)find(k) <= hm` with a u32-returning find keeps the compare operands in call-first order (00cf8840)
+- two structs with the same layout but different types matter: GCC reorders a load of `v.c` over a store to `q.o` when both are fields of the same struct type; if the original keeps store before load, the types differ (00ceee98)
+- `add rD,offset,base` (base second) in an element loop means the base is an integer (u32), not a pointer; that also moves scratch registers elsewhere (00ceee98)
+- in a switch of inlined loops the order of the `case`s changes spill slots and registers though the block layout stays the same: try the permutations (00cde2c8: case 28 first)
+- the depth of a recursive inline also counts code that folds away later: the size-to-row chain of the thread-memory allocator (`n <= 16 ? 1 : ...`) lowers it by one level (00f2df68)
+- a loop where cheap invariants (`li r,0`, the low half of a TLS address) stay inside: the source has a basic asm (`__asm__("")`, a separator macro) in the body, which turns the old loop optimiser's moves off. Try it wherever ours hoists and the original does not (00ca9c70, 00caa088, 00f2df68)
+- the same thread-local declared twice under two C++ names is two symbols to CSE/PRE: use one declaration (00f2b9e0)
+- destructor triplets: GCC emits D2, D1, D0 in this order; one source file gives all three (00f2b518/00f2b768/00f2b9e0)
+- self-recursive walker: write each inlined level as its own static inline, so each level can have its own loop form; __builtin_expect only on the real call (00cbae38)
+- register swap with equal ops: hoist the declaration of a later local (`int a;` before `int k = ..`), pseudo numbers break ties in the allocator (00d046cc); sweep = dcl.py
+- plain recursion with (Nd*, int, float) argument order gives the 9 inlined levels of 00cc4ca8 at once: try the straight source before any grid
+- a base index used after a loop: `pd(k++)` in the first use plus a `const int m = a + b` for the loop keeps the copy (00cc43a0)
+- integer addressing of an array element, `*(T**)((u32)i * 4 + (u32)a.data)`, fixes the operand order of the add in virtual destructors that walk a list (00f2b518)
+- a `void*` element type (`(Array<void*>&)m`) removes a second copy of the pushed pointer (00f2b2a0, still open)
+- `cmpwi` on a u16 = enum with a negative enumerator; accessor object of 8 vs 4 bytes is read from the frame layout (00cde2c8); an untyped parameter with a cast at the use removes a hoisted extension (00cf8c90)
+- two range tests that GCC should have folded into one, then a block laid out of line: `hkBool(t == 5) || hkBool(t == 4)`, two hkBool getters joined, not a plain `||` (00f05c08)
+- sret temporaries of a small bool class numbered in the wrong order: give the class NO user copy constructor (00ee1f48)
+- quicksort with a callback (00ee1f48, 00ee2568): five levels written out, `const int e = h` per level fixes compare order, and naming `&p[j]` in one level fixes its registers
