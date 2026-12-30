@@ -55,3 +55,9 @@
 - Point velocity with the point by value and the first cross operand by reference (00e50fb8); id test in an inline `bool` member (00e370d0); values loaded up front as `const u8` and the shift done in each ternary arm (00e0a400); byte swap through a union of `u32` and `u8[4]` (00f93178).
 - `mr r31,r4; mr r27,r4` for one parameter: the second use goes through a pointer of another type (00de6380).
 - Transposed-matrix products read columns 1 and 2 through `col(i)`, and a column vector passed twice goes through a `const V4` copy first (00f00e70).
+- **Element pointers** (`addi r9,r6,20; clrldi r9,r9,32; ... stfs f0,0(r9)`): reads and writes of `m.col(1)(1)` keep the unfolded address when the pointer is used twice (`d(1, 1) *= s(1)`) or is volatile; 25 open functions at 0xa1ff20 and above have it (`zs.py`), 00e55438 solved.
+- A tail that is duplicated for the second of two objects is an unrolled `for (i = 0; i < 2; i++) { ...; c = &q; }` over a member array (00e55438).
+- identical bodies per axis whose compares come out with mixed operand order (`fcmpu e,best; ble` next to `fcmpu best,e; bge`): the source is a loop over 3 that GCC peeled completely, not three copies (00feb9a0)
+- a stack object reached through a pointer register (`addi r11,r1,176` then `r11`-relative stores): a char buffer cast to the type, passed by reference to an inline setter (00d8946c)
+- quicksort whose swap goes through references, comparator taking `const float&`; a `cmpwi` on a u16 type field = an enum with a negative enumerator (00ef7438 and neighbours)
+- transform copied to the stack once per body and reloaded for each vertex: `t.c0 = s->c0` member by member, and the vertices reached through a local `W* w = q` (00db7650)
