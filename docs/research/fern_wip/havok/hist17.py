@@ -12,7 +12,7 @@ add='''- **`-fno-section-anchors` also for the hand-written static initialisers*
 - `swp.py` with `WALK=1` (annealing over small source changes, 60 s per function) on drafts within about 10 lines solves roughly one in five; it can change a prototype so that the definition loses its asm name, so make both identical before queueing.'''.split('\n')
 e='''- **Fern, Havok near misses, container destructors and static initialisers (2026-12-29).** Exact now, 42 functions:
   ADDRS.
-  17 of them by midnight, the rest from 18:00 to 23:15 UTC, so about 11 an hour.
+  17 of them by midnight on the 28th, the rest from 18:00 on the 29th to 00:50 UTC, so about 18 an hour; 40 from 23:45 to 00:50 alone (the 4x4 matrix file).
   What solved them:
 '''
 ad=sorted(set(re.findall(r'[0-9a-f]{8}',' '.join(l.split()[0] for l in open(S+'/qsyms.txt') if l.strip() and os.path.exists(S+'/qout/'+l.split(':')[0].split('/')[-1])))))
