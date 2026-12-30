@@ -152,3 +152,18 @@
 - a field written and read back at once (`pa = c; mo = pa->mo;`) as a setter drops a clrldi (00e7abb0, not exact yet)
 - array insert: `const int e = i + 1;` before the reserve keeps both index shifts (00e81728)
 - three `if (flag)` in a row that the original tests one by one: something the tree passes cannot see through stands between them; a float field assigned to itself does it (00d780b8). `a.en = a.e = 0` (bool field first) shares one zero
+- a switch on a byte through an enum whose range is 0..255 (`enum CB { b0, b255 = 255 }; const CB m = (CB)(int)e->cm;`) drops an `extsb` (00e81f58)
+- setIdentity through a member getter `T& gc(int i) { return (&a)[i]; }` called per use, not a local pointer (00ded5d0, 00ded964)
+- frame slots show scopes: r shares the first error buffer only when it is declared in a block after both error tests (`Vv p, q; E1 E2 { Qt r; { Mo* m[3]; ... } }`, 00f42038); a class element pointer `T* const q_ = &arr.expandOne(); T& q = *q_` swaps two registers (00f2a4f0)
+- found flag plus break in nested search loops (bool fd; ... { fd = true; break; } } if (fd) return OK;): keeps the exit code inside the loop region: dtors hoisted, success laid out before failure (00f41398)
+- a found flag also in the inner loop condition (j < n && rs != OK) and "if (rs != OK) sd = ot;" at the end: fixes loop region, compare order and spill slot order (00f41398)
+- byte offsets from an integer copy of the pointer (u32 q = (u32)e; f((void*)(q + 4))) keep addi+clrldi instead of folding into the load (00f426c0)
+- u16& q = v[j]; f(&q); in a loop keeps v computed before the guard, v++ sinks it (00f426c0)
+- count computed before the array address (const int k = nv(); then v = vt()) swaps r0/r9 roles around an inlined loop (00f426c0)
+- when only one commutative add is flipped, a small unrelated change later in the same function (extra temporary, inline call) shifts GCC's numbering and flips it (00f426c0)
+- const Pi& c = i; alias of a parameter gives an extra register copy (00e81728); const u16 pp = i.p32; early (00d780b8); getter s.nb() in loop conditions keeps a separate parameter copy (00e83010)
+- order of equal-size locals in the frame depends on where the other locals are declared (00f41398); e ^ a ^ b is left to right; a switch operand through a getter drops the extsb (00f426c0)
+- same inlined switch in two callers but its case blocks in another order: permute the source order of the cases (00f431c0)
+- ivopts gives a separate pointer to an address only when it is used as memory twice (load and store) through a plain pointer; array-member addresses (&e[j].b[1]) stay offsets of the first pointer (00f43d50)
+- register ties (same truncated priority) go to the lower pseudo number: a named reference (Ar<Su*>& T = tr.t) moves an address after the other locals (00f43d50); prio.py computes the priorities
+- splitting an inlined loop into its natural inline helpers (init(track, index&, sub&) and one per sector) changes the pseudo numbers and with them register ties (00f43d50)
