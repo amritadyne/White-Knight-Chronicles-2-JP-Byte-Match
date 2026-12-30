@@ -8,5 +8,5 @@ struct Nd;
 template <class T> struct Ar { T* d; int n; int c; int sz() const { return n; } T& operator[](int i) { return d[i]; } int cap() const { return c & 0x3fffffff; } void clear() { setSize(0); } void setSize(int k) { if (cap() < k) { const int q = 2 * cap(); rs(k < q ? q : k); } n = k; } void rs(int k) __asm__("fn_00c86700"); ~Ar() { clear(); if ((c & 0x80000000) == 0) TM->dc(d, cap() * sizeof(T), 24); } };
 struct Nd { u32 z[12]; Ar<Nd*> ch; __attribute__((used)) inline ~Nd(); void operator delete(void* p) { Tk_00cca510& m = *TM; m.fe(5, p, 28); } };
 __attribute__((used)) inline Nd::~Nd() { for (int i = 0; i < ch.sz(); i++) { if (ch[i]) delete ch[i]; } }
-void stub_u(Nd* n) { n->~Nd(); }
+extern "C" void stub_00cca510(Nd* n) { n->~Nd(); }
 // as ._ZN2NdD1Ev 00cca510

@@ -4877,3 +4877,5 @@
 00caa088 src/game/hk3_00ca9c70.cpp:._ZN11SP_00ca9c70C1ERK11CI_00ca9c70
 00f2b768 src/game/hk3_00f2b518.cpp:._ZN1XD1Ev
 00f2b9e0 src/game/hk3_00f2b518.cpp:._ZN1XD0Ev
+00e2e1e0 src/game/hk3_00e2e1e0.cpp:.xg
+00ee1f48 src/game/hk3_00ee1f48.cpp:.xg
