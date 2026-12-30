@@ -16,19 +16,23 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Fern, Havok near misses, container destructors and static initialisers (2026-12-29).** Exact now, 132 functions:
-  00c823bc 00c828c8 00c82b7c 00c82f68 00c83538 00c83b94 00c83e30 00c841fc 00c87dd8 00c894f0 00c8af54 00c8c034
-  00c8eb68 00c8efa8 00c90a00 00c92df8 00c93b20 00c93e80 00c95530 00c956a8 00c97770 00c97b60 00ca973c 00ca98e4
-  00ca98f4 00cad758 00cb6650 00cb6870 00cc0188 00cc3cc0 00cca938 00cdd130 00cee480 00d11f88 00d13dc0 00d24788
-  00d39ae0 00d40198 00d512d0 00d7f3c0 00d81e54 00d820e0 00d83a18 00d891b0 00d8946c 00d8dd30 00d957cc 00da0088
-  00dae020 00db7650 00dbcac4 00dbd414 00dd5068 00ddb4b0 00de1270 00e06e18 00e0a400 00e221c0 00e22490 00e228b8
-  00e2df98 00e36e28 00e3b220 00e3b438 00e3c220 00e50fb8 00e512d0 00e55248 00e55438 00e5d8c8 00e71f80 00e794bc
-  00e81c60 00e8750c 00eb1068 00edebf0 00ee09b0 00ef6988 00ef7438 00f005c8 00f00e70 00f026c8 00f05260 00f05340
-  00f0599c 00f2cb08 00f40a7c 00f47f64 00f53560 00f55630 00f56bf8 00f57128 00f586f8 00f59718 00f59828 00f8c630
-  00f93178 00f9bb70 00f9bbb8 00f9c170 00f9e3a8 00fcdf14 00fcdf68 00fce688 00fce734 00fce7d0 00fce818 00fce8b4
-  00fce8fc 00fce958 00fce9b4 00fcea50 00fceaec 00fceb08 00fcec28 00fcec58 00fcedb0 00fcef54 00fcf3c8 00fcf5c8
-  00fcf828 00fcfdb8 00fd0250 00fd11b8 00fd1b28 00fdf1b0 00feb578 00feb9a0 010135dc 010148d0 01015438 01015530.
-  17 of them by midnight on the 28th, the rest from 18:00 on the 29th to 00:50 UTC, so about 18 an hour; 40 from 23:45 to 00:50 alone (the 4x4 matrix file). Then 13 until 02:05.
+- **Fern, Havok near misses, container destructors and static initialisers (2026-12-29).** Exact now, 177 functions:
+  00c823bc 00c828c8 00c82b7c 00c82f68 00c83538 00c83b94 00c83e30 00c841fc 00c86da8 00c87920 00c87aa0 00c87c1c
+  00c87dd8 00c87e9c 00c87f80 00c889d8 00c88b88 00c894f0 00c8af54 00c8c034 00c8eb68 00c8efa8 00c90a00 00c92df8
+  00c93b20 00c93e80 00c951a8 00c95530 00c956a8 00c95820 00c95d40 00c97770 00c97b60 00c994e0 00c99bd0 00c9a080
+  00c9b378 00c9c6c0 00c9cb48 00c9cf20 00c9d288 00c9f2d8 00ca0ad0 00ca0d50 00ca1db8 00ca38bc 00ca59ec 00ca5d00
+  00ca6398 00ca74d8 00ca973c 00ca98e4 00ca98f4 00cad758 00cb6650 00cb6870 00cc0188 00cc3cc0 00cca938 00cda338
+  00cda390 00cda5ac 00cdd130 00cee480 00cee780 00cf32e0 00cf8550 00d11f88 00d13dc0 00d15d30 00d15fa0 00d164bc
+  00d16914 00d171f0 00d17248 00d173d8 00d174d8 00d1c410 00d24788 00d39ae0 00d40198 00d512d0 00d7f3c0 00d81e54
+  00d820e0 00d83a18 00d891b0 00d8946c 00d8dd30 00d957cc 00da0088 00dae020 00db7650 00dbcac4 00dbd414 00dd5068
+  00ddb4b0 00de1270 00e06e18 00e0a400 00e221c0 00e22490 00e228b8 00e2df98 00e36e28 00e3b220 00e3b438 00e3c220
+  00e50fb8 00e512d0 00e55248 00e55438 00e5d8c8 00e71f80 00e794bc 00e81c60 00e8750c 00eb1068 00edebf0 00ee09b0
+  00ef67e8 00ef6988 00ef7438 00f005c8 00f00e70 00f026c8 00f05260 00f05340 00f0599c 00f2cb08 00f40a7c 00f47f64
+  00f53560 00f55630 00f56bf8 00f57128 00f586f8 00f59718 00f59828 00f7d490 00f8c630 00f93178 00f9bb70 00f9bbb8
+  00f9c170 00f9e3a8 00fcdf14 00fcdf68 00fce688 00fce734 00fce7d0 00fce818 00fce8b4 00fce8fc 00fce958 00fce9b4
+  00fcea50 00fceaec 00fceb08 00fcec28 00fcec58 00fcedb0 00fcef54 00fcf3c8 00fcf5c8 00fcf828 00fcfdb8 00fd0250
+  00fd11b8 00fd1b28 00fdf1b0 00feb578 00feb9a0 010135dc 010148d0 01015438 01015530.
+  17 of them by midnight on the 28th, the rest from 18:00 on the 29th to 00:50 UTC, so about 18 an hour; 40 from 23:45 to 00:50 alone (the 4x4 matrix file). Then 11 until 02:05 (13 written), and 45 between 02:05 and 03:15 with the grid method on the base library (strings, streams, reflection, start-up), the best stretch so far.
   What solved them:
   - **`-fno-section-anchors` also for the hand-written static initialisers** (00cee480, 00d957cc): two objects defined in one file then each get their own TOC slot. Every class level of the hierarchy has to be there (its dead vtable store still uses up a register), and the instance pointer and the create function must be of the class's type and cast at the call. Open in the same way: 00c897d8 (40 %: a three-column matrix copy, all loads first), 00dfea98 (the first vtable address sits in r26, ours in r0), 00deaac8 00d747c0 00fc569c 00f259b4 00d862f4 (const pointers read at run time).
   - **Container destructors in one go**: `docs/research/fern_wip/ehd.py ADDR...` reads the offsets, element sizes and shared element types from the listing and writes the file; 8 of 8 matched (00c823bc 00c828c8 00c82b7c 00c82f68 00c83538 00c83b94 00c83e30 00c841fc).
@@ -115,6 +119,25 @@ Add a finished session's notes at the top of "Sessions".
   - byte swaps through `inline sw1(u8& a, u8& b)` on a `u8* p` (00f9bbb8 00f9bb70); `extsw` before a size argument: the callee takes `int`, and an inline `dt<T>(T* p, int n)` keeps the product from being folded (00fcdf14 00fcdf68)
   - vector sums: write the statement that finishes later first (`z.add(z, rr); x.add(x, y);`) when two `vaddfp` are swapped (00d81e54 00de1270)
   - open and why: 00ca0ad0 00ca0d50 00ca1db8 (inlined generic archive writer with the switch on the element size, od 0, three registers rotate); 00e7281c 00e729c8 00e73644 00e7348c (constraint kit, load of the old size scheduled later); 00ef67e8 (operands of one compare); 00f2d330 (same body as 00f2cb08, register of the loop variable)
+  - **grid of equal sources** (prod.py + a small generator: every combination of loop form, declaration order, helper signature and return type, 200 to 4,000 variants at 40 a second): solved what single edits and walks had not: 00ef67e8 (`const void* q = c->bd(); if (q == b)`), 00f7d490 (members through `o[i]`/`a[i]` instead of references), 00c9cf20, 00c9cb48 (`while (true) { n = read(); if (n == 0) return; }` instead of a comma condition)
+  - **0 to 60 empty classes in front** (`struct stub_Ck { virtual ~stub_Ck(); }; stub_Ck::~stub_Ck() {}`) change the order of spilled constants' stack slots (00d1c410, 43 of them; nothing else moved it)
+  - float loads that differ in kind (`lfs` against `lfd`): read the constant first. 00c9c6c0 and 00c9d288 return -1.0 on failure, not 0
+  - serialisation area: the string map's constructor takes an empty struct by value (`struct Em {}; Sm(Em t = Em())`: stray `mr r4,rX` before the call; 00d15d30 00d15fa0 00d173d8 00d174d8 00d164bc); name/value tables walked by index give `addi rN,rP,8` + `mr` (00d173d8 00cf8550); a constructor inlined one level down (`struct Dw { Ax a; Pm m; int k; Dw() : k(-1) {} }; struct Dv : Dw { Dv(); };`) stores the first member through `clrldi r9,r3,32` (00d16914 00d171f0)
+  - **`strlen` (00bc8710) is `__attribute__((pure))`**: a length read before the call stays live across it, or is read after it, as in the original (00c87e9c 00c87c1c). hkString's concatenations are one shape: `const int l = len(); const int k = strlen(s); setSize(l + k + 1); memcpy(d + l, s, k + 1);`
+  - two copies of `this` (`mr r30,r4; mr r28,r4`): some of the steps are inline helpers taking the member array by reference (00c87aa0: allocation, memcpy and the final constructor, not the loop); a 31-variant grid over which steps are helpers finds it
+  - a loop pointer over a `char` buffer declared `char* p` and not `const char* p` starts from its own copy instead of sharing the buffer's address (00cda390, 4 operations)
+  - hkString family (00c86da8 00c87920 00c87aa0 00c87c1c 00c87e9c 00c87f80 00c88b88): `strstr` (00bc9350) is *not* pure, `strlen` is; find-all is `while (p) { found = true; r.pushBack(p - h); p = all ? strstr(p + k, n) : 0; }` with `d[n++] = x` in pushBack; 00c88f90 (returning form) is one operand order away (`add r9,r9,r0`), the same helper matches in 00c88b88
+  - a file whose loop labels need padding nops can depend on its start address modulo 16: 00ca74d8 matches only behind 00ca6398 in the same file (the original's order); `always_inline` keeps the callee inlined
+  - the first `const u8* q = p` copy is not there: 00ca6398 steps the `const void*` parameter itself and has `int& left = n`
+  - socket listen (00ca59ec): the address goes through a cast to the generic address struct, which turns the pointer's zero extension into `rlwinm …,0,0,29`
+  - explicit double call copies from `m.in(n ? n : c->nm(), c)` (00cee780); function-scope unions named (00dae020); hkArray growth `e1() = x` against `d[n++] = x` decide store order
+  - guard clauses in the base start-up (00c9a080): two parameter checks written *nested* (`if (a) { init(a); if (b) {…} else {…} } else {…}`) and in sequence give the same operations with another register for the first parameter
+  - which side a `cmpw` puts first after inlining follows the temporaries' creation order: flag tests through an accessor (`bool fl(int m) const { return (flags & m) != 0; }`) and `if (a < r) a = r` fixed the last comparison of the recursive 00c95d40 (hkClassMember::getAlignment, `inline` keyword needed so it is inlined into itself twice)
+  - the base library's own files match quickly from the known Havok API once the String helpers are right: 00c951a8 (type from name) 00c994e0 (singletons) 00c9a080 (init) 00c99bd0 (quit) 00ca5d00 (accept) 00c889d8 (printf)
+  - hkBool returned by value: without a user copy constructor the result lives in a stack temporary *behind* the strings, with one it is a named slot in front of them (00c9b378: 0 registers but all slots)
+  - an inlined "reserve if too small" that tests the raw member (`(a.c & 0x3fffffff) < k`) and passes `&a` keeps `this` in its own register; through `cap()` members it shares one (00c9b378, 00c889d8)
+  - a string-returning helper pattern for the archive writer (00c9f2d8), its siblings 00ca0ad0 00ca0d50 00ca1db8 solved by the loop form `int i = 0; for (; i < h; i++)` with `const int q = k; memcpy(b, cur, q)`
+  - parked: 00c96180 (two registers in the first of two inlined copies of 00c951a8), 00ca7688 (order of the last stores), 00c867d0, 00c88f90 (one operand order), 00c88058 (draft, 161)
 
 - **Heron, short unwritten game functions in batches (2026-12-29, evening).** Exact now: 003629ec 0044e89c 0057b4a8
   006784e0 007feda8 00933e88 00063cc0 004d7720 008bee28 00173984 0045a310 0081b0c4 0034ec3c 0034d794 00509a2c 008ae26c

@@ -1,0 +1,13 @@
+// The member type a type name stands for: prefixes first, then the table of basic types.
+#include "wkc2.h"
+struct Memory { void* allocateChunk(int n, int cls) __asm__("fn_00c8f588"); void deallocateChunk(void* p, int n, int cls) __asm__("fn_00c8f930"); };
+extern __thread Memory* hkThreadMemory__s_threadMemoryInstance;
+#define TM hkThreadMemory__s_threadMemoryInstance
+extern "C" { void fn_00c86700(void* a, int n, int size); int fn_00c86adc(const char* s); int fn_00c86ff0(const char* a, const char* b, int n); int fn_00c8701c(const char* a, const char* b); const char* fn_00c86d54(const char* s, int c); const char* fn_00c86d7c(const char* s, int c); void* fn_00c86d2c(void* d, const void* s, int n); }
+static inline int mn(int a, int b) { return a < b ? a : b; } static inline void mc(void* d, const void* s, int n) { fn_00c86d2c(d, s, n); } static inline void mc2(char* d, const char* s, int n) { fn_00c86d2c(d, s, n); }
+struct CharArray { char* d; int n; int c; CharArray() : d(0), n(0), c(0x80000000) {} CharArray(int k) : d(0), n(0), c(0x80000000) { setSize(k); } ~CharArray() { if (c >= 0) TM->deallocateChunk(d, c & 0x3fffffff, 24); } int cap() const { return c & 0x3fffffff; } int sz() const { return n; } void reserve(int k) { if (cap() < k) { const int q = 2 * cap(); fn_00c86700(this, k < q ? q : k, 1); } } void setSize(int k) { reserve(k); n = k; } };
+struct String { CharArray a; int len() const { return a.n - 1; } String(const char* s) { if (s) { const int k = fn_00c86adc(s) + 1; a.setSize(k); fn_00c86d2c(a.d, s, k); } else { a.setSize(1); a.d[0] = 0; } } String(const char* s, int k) { a.setSize(k + 1); fn_00c86d2c(a.d, s, k); a.d[k] = 0; } String& operator=(const String& o) { const int k = o.a.sz(); a.setSize(k); fn_00c86d2c(a.d, o.a.d, k); return *this; } String sub(int f, int k) const { int r = len() - f; if (k < r) r = k; return String(a.d + f, r); } };
+struct Ty { const char* name; int size; int align; }; extern const Ty g_0155752c[34];
+u32 type(const char* s) __asm__("xg");
+u32 type(const char* s) { if (fn_00c86ff0(s, "enum ", 5) == 0) return 24; if (fn_00c86ff0(s, "flags ", 6) == 0) return 31; if (fn_00c86ff0(s, "hkArray<", 8) == 0) return 22; if (fn_00c86ff0(s, "hkSimpleArray<", 14) == 0) return 26; if (fn_00c86ff0(s, "char*", 5) == 0) return 29; if (fn_00c86ff0(s, "hkStringPtr", 11) == 0) return 33; const char* p = fn_00c86d54(s, '*'); if (p && p[1] == 0) return 20; String t(s); p = fn_00c86d7c(s, '['); if (p) { const int z = p - s; t = t.sub(0, z); } for (int i = 0; i < 34; i++) { if (fn_00c8701c(t.a.d, g_0155752c[i].name) == 0) return i; } return 0; }
+// as .xg 00c951a8
