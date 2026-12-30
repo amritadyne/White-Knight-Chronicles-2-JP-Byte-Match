@@ -4934,3 +4934,5 @@
 00f426c0 src/game/hk3_00f426c0.cpp:.xg
 00ded964 src/game/hk3_00ded5d0.cpp:._ZN2CsC2Ev
 00f431c0 src/game/hk3_00f426c0.cpp:.tg
+00e29a98 src/game/hk3_00e29a98.cpp:.xg
+00f43d50 src/game/hk3_00f426c0.cpp:.mg

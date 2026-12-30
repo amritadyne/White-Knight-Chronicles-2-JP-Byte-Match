@@ -16,7 +16,7 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Fern, Havok near misses, container destructors and static initialisers (2026-12-29).** Exact now, 266 functions:
+- **Fern, Havok near misses, container destructors and static initialisers (2026-12-29).** Exact now, 268 functions:
   00c823bc 00c828c8 00c82b7c 00c82f68 00c83538 00c83b94 00c83e30 00c841fc 00c86da8 00c87920 00c87aa0 00c87c1c
   00c87dd8 00c87e9c 00c87f80 00c889d8 00c88b88 00c894f0 00c8af54 00c8c034 00c8eb68 00c8efa8 00c90a00 00c92df8
   00c93b20 00c93e80 00c951a8 00c95530 00c956a8 00c95820 00c95d40 00c97770 00c97b60 00c994e0 00c99864 00c99bd0
@@ -29,18 +29,18 @@ Add a finished session's notes at the top of "Sessions".
   00d1c410 00d24788 00d39ae0 00d40198 00d512d0 00d780b8 00d78e08 00d79500 00d79b20 00d7f3c0 00d81e54 00d820e0
   00d83a18 00d891b0 00d8946c 00d8dd30 00d957cc 00da0088 00da51e8 00da8920 00dae020 00db564c 00db59c8 00db7650
   00dbcac4 00dbd414 00dd4f08 00dd5068 00ddb038 00ddb4b0 00de1270 00decd68 00ded5d0 00ded964 00df1118 00df19e8
-  00e06e18 00e08aa8 00e0a400 00e20e98 00e2147c 00e221c0 00e22490 00e228b8 00e23170 00e2ace0 00e2df98 00e2e1e0
-  00e30ce8 00e31394 00e36e28 00e3b220 00e3b438 00e3c220 00e50fb8 00e512d0 00e55248 00e55438 00e5d8c8 00e655ec
-  00e6c9c0 00e6dad0 00e70620 00e71f80 00e794bc 00e81c60 00e81f58 00e824c8 00e8750c 00eb1068 00edebf0 00edeea8
-  00edf3e0 00edfb88 00ee09b0 00ee1f48 00ee2568 00ee4e18 00ee5b08 00ef67e8 00ef6988 00ef7438 00ef7c78 00f005c8
-  00f00e70 00f026c8 00f02d88 00f05260 00f05340 00f0599c 00f05c08 00f2a4f0 00f2b518 00f2b768 00f2b9e0 00f2cb08
-  00f2df68 00f40a7c 00f41398 00f42038 00f426c0 00f431c0 00f47f64 00f4a8c0 00f53560 00f55630 00f56bf8 00f57128
-  00f586f8 00f59718 00f59828 00f71ec0 00f7d490 00f7eb40 00f8c630 00f8c918 00f93178 00f9bb70 00f9bbb8 00f9c170
-  00f9e3a8 00fcbdf8 00fcdf14 00fcdf68 00fce688 00fce734 00fce7d0 00fce818 00fce8b4 00fce8fc 00fce958 00fce9b4
-  00fcea50 00fceaec 00fceb08 00fcec28 00fcec58 00fcedb0 00fcef54 00fcf3c8 00fcf5c8 00fcf828 00fcfdb8 00fd0250
-  00fd11b8 00fd1b28 00fd2448 00fdeae8 00fdf1b0 00feb578 00feb9a0 010135dc 01013e88 01014678 010147a8 010148d0
-  01015438 01015530.
-  17 of them by midnight on the 28th, the rest from 18:00 on the 29th to 00:50 UTC, so about 18 an hour; 40 from 23:45 to 00:50 alone (the 4x4 matrix file). Then 11 until 02:05 (13 written), and 45 between 02:05 and 03:15 with the grid method on the base library (strings, streams, reflection, start-up), then 35 more by 04:30 (class-member walkers, statistics trees, self-recursive functions written one inline level at a time). From 04:30 to 06:06 another 33, among them the world and island statistics (4.6 KB), a vehicle clone and four pairs of large constructors. From 06:25 to 07:23 another 12, of which 5 KB is one start-up function (timer colours) and the rest agent, world and serialization code. From 07:36 to 08:30 another 10 (20 KB): the agent tracks' destroy and append code, the dispatcher's quality set-up, finding and building powered chains, and the byte swaps of agent entries and tracks (5.7 KB).
+  00e06e18 00e08aa8 00e0a400 00e20e98 00e2147c 00e221c0 00e22490 00e228b8 00e23170 00e29a98 00e2ace0 00e2df98
+  00e2e1e0 00e30ce8 00e31394 00e36e28 00e3b220 00e3b438 00e3c220 00e50fb8 00e512d0 00e55248 00e55438 00e5d8c8
+  00e655ec 00e6c9c0 00e6dad0 00e70620 00e71f80 00e794bc 00e81c60 00e81f58 00e824c8 00e8750c 00eb1068 00edebf0
+  00edeea8 00edf3e0 00edfb88 00ee09b0 00ee1f48 00ee2568 00ee4e18 00ee5b08 00ef67e8 00ef6988 00ef7438 00ef7c78
+  00f005c8 00f00e70 00f026c8 00f02d88 00f05260 00f05340 00f0599c 00f05c08 00f2a4f0 00f2b518 00f2b768 00f2b9e0
+  00f2cb08 00f2df68 00f40a7c 00f41398 00f42038 00f426c0 00f431c0 00f43d50 00f47f64 00f4a8c0 00f53560 00f55630
+  00f56bf8 00f57128 00f586f8 00f59718 00f59828 00f71ec0 00f7d490 00f7eb40 00f8c630 00f8c918 00f93178 00f9bb70
+  00f9bbb8 00f9c170 00f9e3a8 00fcbdf8 00fcdf14 00fcdf68 00fce688 00fce734 00fce7d0 00fce818 00fce8b4 00fce8fc
+  00fce958 00fce9b4 00fcea50 00fceaec 00fceb08 00fcec28 00fcec58 00fcedb0 00fcef54 00fcf3c8 00fcf5c8 00fcf828
+  00fcfdb8 00fd0250 00fd11b8 00fd1b28 00fd2448 00fdeae8 00fdf1b0 00feb578 00feb9a0 010135dc 01013e88 01014678
+  010147a8 010148d0 01015438 01015530.
+  17 of them by midnight on the 28th, the rest from 18:00 on the 29th to 00:50 UTC, so about 18 an hour; 40 from 23:45 to 00:50 alone (the 4x4 matrix file). Then 11 until 02:05 (13 written), and 45 between 02:05 and 03:15 with the grid method on the base library (strings, streams, reflection, start-up), then 35 more by 04:30 (class-member walkers, statistics trees, self-recursive functions written one inline level at a time). From 04:30 to 06:06 another 33, among them the world and island statistics (4.6 KB), a vehicle clone and four pairs of large constructors. From 06:25 to 07:23 another 12, of which 5 KB is one start-up function (timer colours) and the rest agent, world and serialization code. From 07:36 to 08:30 another 12 (24 KB): the agent tracks' destroy and append code, the dispatcher's quality set-up, finding and building powered chains, and the byte swaps of agent entries, tracks and contact entries (8.5 KB).
   What solved them:
   - **`-fno-section-anchors` also for the hand-written static initialisers** (00cee480, 00d957cc): two objects defined in one file then each get their own TOC slot. Every class level of the hierarchy has to be there (its dead vtable store still uses up a register), and the instance pointer and the create function must be of the class's type and cast at the call. Open in the same way: 00c897d8 (40 %: a three-column matrix copy, all loads first), 00dfea98 (the first vtable address sits in r26, ours in r0), 00deaac8 00d747c0 00fc569c 00f259b4 00d862f4 (const pointers read at run time).
   - **Container destructors in one go**: `docs/research/fern_wip/ehd.py ADDR...` reads the offsets, element sizes and shared element types from the listing and writes the file; 8 of 8 matched (00c823bc 00c828c8 00c82b7c 00c82f68 00c83538 00c83b94 00c83e30 00c841fc).
@@ -218,6 +218,10 @@ Add a finished session's notes at the top of "Sessions".
   - const Pi& c = i; alias of a parameter gives an extra register copy (00e81728); const u16 pp = i.p32; early (00d780b8); getter s.nb() in loop conditions keeps a separate parameter copy (00e83010)
   - order of equal-size locals in the frame depends on where the other locals are declared (00f41398); e ^ a ^ b is left to right; a switch operand through a getter drops the extsb (00f426c0)
   - same inlined switch in two callers but its case blocks in another order: permute the source order of the cases (00f431c0)
+  - ivopts gives a separate pointer to an address only when it is used as memory twice (load and store) through a plain pointer; array-member addresses (&e[j].b[1]) stay offsets of the first pointer (00f43d50)
+  - register ties (same truncated priority) go to the lower pseudo number: a named reference (Ar<Su*>& T = tr.t) moves an address after the other locals (00f43d50); prio.py computes the priorities
+  - splitting an inlined loop into its natural inline helpers (init(track, index&, sub&) and one per sector) changes the pseudo numbers and with them register ties (00f43d50)
+  - address computed as an integer ((Bg*)((u32)b + 16))->in((void*)((u32)b + 32), n): the pseudo loses its pointer class and may take r0 (00e29a98)
 
 - **Heron, short unwritten game functions in batches (2026-12-29, evening).** Exact now: 003629ec 0044e89c 0057b4a8
   006784e0 007feda8 00933e88 00063cc0 004d7720 008bee28 00173984 0045a310 0081b0c4 0034ec3c 0034d794 00509a2c 008ae26c
