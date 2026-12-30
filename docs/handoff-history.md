@@ -16,29 +16,30 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
-- **Fern, Havok near misses, container destructors and static initialisers (2026-12-29).** Exact now, 244 functions:
+- **Fern, Havok near misses, container destructors and static initialisers (2026-12-29).** Exact now, 256 functions:
   00c823bc 00c828c8 00c82b7c 00c82f68 00c83538 00c83b94 00c83e30 00c841fc 00c86da8 00c87920 00c87aa0 00c87c1c
   00c87dd8 00c87e9c 00c87f80 00c889d8 00c88b88 00c894f0 00c8af54 00c8c034 00c8eb68 00c8efa8 00c90a00 00c92df8
   00c93b20 00c93e80 00c951a8 00c95530 00c956a8 00c95820 00c95d40 00c97770 00c97b60 00c994e0 00c99864 00c99bd0
   00c9a080 00c9b378 00c9c6c0 00c9cb48 00c9cf20 00c9d288 00c9f2d8 00ca0ad0 00ca0d50 00ca1db8 00ca38bc 00ca59ec
   00ca5d00 00ca6398 00ca6bf0 00ca74d8 00ca973c 00ca98e4 00ca98f4 00ca9c70 00caa088 00cad758 00cb6650 00cb6870
-  00cbae38 00cc0188 00cc2f50 00cc2fe8 00cc3194 00cc3cc0 00cc3f28 00cc43a0 00cc4ca8 00cca510 00cca938 00ccd518
-  00cd8284 00cd8324 00cd9638 00cda338 00cda390 00cda5ac 00cdc0b0 00cdca18 00cdd130 00cde2c8 00cde9a0 00cdeba0
-  00cee480 00cee780 00ceee98 00cf32e0 00cf8550 00cf8840 00cf8c90 00cf92f8 00d046cc 00d11f88 00d138d8 00d13dc0
-  00d156d8 00d15d30 00d15fa0 00d164bc 00d16914 00d16af8 00d171f0 00d17248 00d173d8 00d174d8 00d1c410 00d24788
-  00d39ae0 00d40198 00d512d0 00d79500 00d79b20 00d7f3c0 00d81e54 00d820e0 00d83a18 00d891b0 00d8946c 00d8dd30
-  00d957cc 00da0088 00da51e8 00da8920 00dae020 00db564c 00db59c8 00db7650 00dbcac4 00dbd414 00dd4f08 00dd5068
-  00ddb038 00ddb4b0 00de1270 00decd68 00df1118 00e06e18 00e08aa8 00e0a400 00e20e98 00e2147c 00e221c0 00e22490
-  00e228b8 00e2df98 00e2e1e0 00e30ce8 00e31394 00e36e28 00e3b220 00e3b438 00e3c220 00e50fb8 00e512d0 00e55248
-  00e55438 00e5d8c8 00e655ec 00e6c9c0 00e6dad0 00e70620 00e71f80 00e794bc 00e81c60 00e8750c 00eb1068 00edebf0
-  00edeea8 00ee09b0 00ee1f48 00ee2568 00ef67e8 00ef6988 00ef7438 00f005c8 00f00e70 00f026c8 00f05260 00f05340
+  00cbae38 00cc0188 00cc2f50 00cc2fe8 00cc3194 00cc3cc0 00cc3f28 00cc43a0 00cc4ca8 00cc5fe0 00cca510 00cca938
+  00ccd518 00cd8284 00cd8324 00cd9638 00cda338 00cda390 00cda5ac 00cdc0b0 00cdca18 00cdd130 00cde2c8 00cde9a0
+  00cdeba0 00cee480 00cee780 00ceee98 00cf32e0 00cf8550 00cf8840 00cf8c90 00cf92f8 00d046cc 00d11f88 00d138d8
+  00d13dc0 00d14dec 00d156d8 00d15d30 00d15fa0 00d164bc 00d16914 00d16af8 00d171f0 00d17248 00d173d8 00d174d8
+  00d1c410 00d24788 00d39ae0 00d40198 00d512d0 00d78e08 00d79500 00d79b20 00d7f3c0 00d81e54 00d820e0 00d83a18
+  00d891b0 00d8946c 00d8dd30 00d957cc 00da0088 00da51e8 00da8920 00dae020 00db564c 00db59c8 00db7650 00dbcac4
+  00dbd414 00dd4f08 00dd5068 00ddb038 00ddb4b0 00de1270 00decd68 00df1118 00df19e8 00e06e18 00e08aa8 00e0a400
+  00e20e98 00e2147c 00e221c0 00e22490 00e228b8 00e23170 00e2ace0 00e2df98 00e2e1e0 00e30ce8 00e31394 00e36e28
+  00e3b220 00e3b438 00e3c220 00e50fb8 00e512d0 00e55248 00e55438 00e5d8c8 00e655ec 00e6c9c0 00e6dad0 00e70620
+  00e71f80 00e794bc 00e81c60 00e8750c 00eb1068 00edebf0 00edeea8 00edf3e0 00edfb88 00ee09b0 00ee1f48 00ee2568
+  00ee4e18 00ee5b08 00ef67e8 00ef6988 00ef7438 00ef7c78 00f005c8 00f00e70 00f026c8 00f02d88 00f05260 00f05340
   00f0599c 00f05c08 00f2b518 00f2b768 00f2b9e0 00f2cb08 00f2df68 00f40a7c 00f47f64 00f4a8c0 00f53560 00f55630
   00f56bf8 00f57128 00f586f8 00f59718 00f59828 00f71ec0 00f7d490 00f7eb40 00f8c630 00f8c918 00f93178 00f9bb70
   00f9bbb8 00f9c170 00f9e3a8 00fcbdf8 00fcdf14 00fcdf68 00fce688 00fce734 00fce7d0 00fce818 00fce8b4 00fce8fc
   00fce958 00fce9b4 00fcea50 00fceaec 00fceb08 00fcec28 00fcec58 00fcedb0 00fcef54 00fcf3c8 00fcf5c8 00fcf828
   00fcfdb8 00fd0250 00fd11b8 00fd1b28 00fd2448 00fdeae8 00fdf1b0 00feb578 00feb9a0 010135dc 01013e88 01014678
   010147a8 010148d0 01015438 01015530.
-  17 of them by midnight on the 28th, the rest from 18:00 on the 29th to 00:50 UTC, so about 18 an hour; 40 from 23:45 to 00:50 alone (the 4x4 matrix file). Then 11 until 02:05 (13 written), and 45 between 02:05 and 03:15 with the grid method on the base library (strings, streams, reflection, start-up), then 35 more by 04:30 (class-member walkers, statistics trees, self-recursive functions written one inline level at a time). From 04:30 to 06:06 another 33, among them the world and island statistics (4.6 KB), a vehicle clone and four pairs of large constructors.
+  17 of them by midnight on the 28th, the rest from 18:00 on the 29th to 00:50 UTC, so about 18 an hour; 40 from 23:45 to 00:50 alone (the 4x4 matrix file). Then 11 until 02:05 (13 written), and 45 between 02:05 and 03:15 with the grid method on the base library (strings, streams, reflection, start-up), then 35 more by 04:30 (class-member walkers, statistics trees, self-recursive functions written one inline level at a time). From 04:30 to 06:06 another 33, among them the world and island statistics (4.6 KB), a vehicle clone and four pairs of large constructors. From 06:25 to 07:23 another 12, of which 5 KB is one start-up function (timer colours) and the rest agent, world and serialization code.
   What solved them:
   - **`-fno-section-anchors` also for the hand-written static initialisers** (00cee480, 00d957cc): two objects defined in one file then each get their own TOC slot. Every class level of the hierarchy has to be there (its dead vtable store still uses up a register), and the instance pointer and the create function must be of the class's type and cast at the call. Open in the same way: 00c897d8 (40 %: a three-column matrix copy, all loads first), 00dfea98 (the first vtable address sits in r26, ours in r0), 00deaac8 00d747c0 00fc569c 00f259b4 00d862f4 (const pointers read at run time).
   - **Container destructors in one go**: `docs/research/fern_wip/ehd.py ADDR...` reads the offsets, element sizes and shared element types from the listing and writes the file; 8 of 8 matched (00c823bc 00c828c8 00c82b7c 00c82f68 00c83538 00c83b94 00c83e30 00c841fc).
@@ -181,6 +182,28 @@ Add a finished session's notes at the top of "Sessions".
   - Landing of 06:06 UTC: an inline int test function keeps the `==` branch first (00e655ec); Havok's float maximum is the literal `3.40282e+38f`; temporaries as arrays declared at the top of the function fix the slot order (00dd4f08); a one-past-the-end return needs `(T*)((u32)&k + 32)` (01014678); a dispatcher call goes through an inline returning a function pointer (00da51e8); an array reference before or after the container call moves the reload (00da8920); hkBool with and without a copy constructor are different classes to GCC, try both; the bitfield's following word is `((const u32*)&b)[q + b.o + 1]` (00ddb038); `expandBy` as `const int o = n; n += k; return d + o;` with the result in a local (00cc3f28).
   - `s[i]` through a reference declared before the clone's own reference gives base + offset for one array and offset + base for the other (00d16af8).
   - Eight or seven explicit inline levels reproduce GCC's recursive inlining of the sort exactly (`lvd.py` rewrites one level at a time).
+  - A struct made of several 16-byte sub-structs with more than a few fields (`struct K { u8 y[16]; }`) copies with one `ld` pair each; one 96-byte struct goes through memcpy, u32 fields through `lwz`. The hkpCollisionInput copy is two of them, then one with the tolerance first, then three (00ef7c78)
+  - An array member in a stack object (`u32 k[2]`) stops GCC tracking its fields one by one, so the base class's vtable store survives to RTL and its address stays in a register until the destructor (00df19e8)
+  - Three inline class levels between the shape base and the sphere, each with an empty virtual destructor, give the last block the register it needs (00df19e8)
+  - **Inline function called with a derived object where it takes the base class**: the upcast makes a second, zero-extended copy of the pointer (callee uses it, caller keeps the raw one). `if (!out.isEmpty())` instead of `!=` moves the call out of line; a smart-pointer member (`operator->`) is loaded again after a store to the same object (00e23170)
+  - Two zeros in separate registers (`li r24,0` and `li r20,0`): one of the zeroed members is a float (00edf3e0)
+  - An inlined `bool pp()` tested by the caller threads jumps into the loop: loop.c then says 'ignored due to multiple entry points' and hoists nothing. Write the early return directly in the loop (00ee4e18)
+  - hkLocalArray stack alloc: 'mr r9,r3' kept when the inlined allocator returns void* (al(n) and char* r converted at return) (00ee53b0)
+  - hkArray expandOne: `const int k = n; n = k + 1; return d[k];` gives r9 reused for the count (00ee53b0)
+  - Smart-pointer field written and read back (`in.f = &d->r[t]; in.q = in.f->q;` with PV::operator=/operator->): keeps the field address as its own pointer (hoisted out of loops) and gives `add r11(base),r11,r9(offset)` (00ee53b0, 00ee5b08, 00ee4e18)
+  - z register order in entry-processing functions: `o.rs(); in.f = ..; in.q = in.f->q;` in the caller, only the process call inside `pp(En&,In&,Ou&)` (00ee5b08)
+  - hkPointerMap iteration: Iterator is an opaque type (Dy* or u32) cast from the base map's int; outer class wraps the base methods (00edfb88)
+  - Argument set-up order (li r5 before mr r3): the callee returns a value (bool) that is ignored; void swaps the two (00edfb88, fn_00cb92e4)
+  - sched1 tie rule: an insn that ends a register's life goes first (REG_WEIGHT), then source order; two stores of one zero scheduled apart = one shared pseudo
+  - hkpFixedSizePhysicsCommandQueue: relative start pointer (Rp: o = p - this), base ctor (p, cap)
+  - arrays after a header: '(T**)(this + 1)' (not a member array) keeps loop pointers raw, no clrldi (00e29a98)
+  - a ctor'd value assigned into an element field (e.a = Ac(p, m)) is a function-level temporary: own stack slot, not shared with nested buffers (00d14dec)
+  - a loop pair (int i; Ty k) with 'i++; k = (Ty)i;' at the end leaves two counters set to 0 and an mr in the latch (00d78e08); three 512-byte frame slots for four message buffers = one buffer declared in the loop body, one in the inner block
+  - implicit operator= of a struct of structs: a member with a base class or tail padding is copied by its as-base size (u16+u8 = lhz+lbz through a pointer); a trivially copied {u16,u8,u8,float} last member goes field by field off the outer pointer; vectors copy load/store by pair with `const V4 z = o.q; q = z;` (00f02d88)
+  - a priority byte read before `new` = `const u8 pr = c->pr;` first; a result pointer declared before the switch gives `mr r24,r11` (00f02d88)
+  - `d[n++] = t` in a pushBack, not `d[n] = t; n++` (00e2ace0, 00cc5fe0: 5 KB of one-line pushes at the first try)
+  - a field written and read back at once (`pa = c; mo = pa->mo;`) as a setter drops a clrldi (00e7abb0, not exact yet)
+  - array insert: `const int e = i + 1;` before the reserve keeps both index shifts (00e81728)
 
 - **Heron, short unwritten game functions in batches (2026-12-29, evening).** Exact now: 003629ec 0044e89c 0057b4a8
   006784e0 007feda8 00933e88 00063cc0 004d7720 008bee28 00173984 0045a310 0081b0c4 0034ec3c 0034d794 00509a2c 008ae26c
