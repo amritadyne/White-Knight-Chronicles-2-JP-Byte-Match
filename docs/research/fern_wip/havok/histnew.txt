@@ -133,3 +133,22 @@
 - An array member in a stack object (`u32 k[2]`) stops GCC tracking its fields one by one, so the base class's vtable store survives to RTL and its address stays in a register until the destructor (00df19e8)
 - Three inline class levels between the shape base and the sphere, each with an empty virtual destructor, give the last block the register it needs (00df19e8)
 - **Inline function called with a derived object where it takes the base class**: the upcast makes a second, zero-extended copy of the pointer (callee uses it, caller keeps the raw one). `if (!out.isEmpty())` instead of `!=` moves the call out of line; a smart-pointer member (`operator->`) is loaded again after a store to the same object (00e23170)
+- Two zeros in separate registers (`li r24,0` and `li r20,0`): one of the zeroed members is a float (00edf3e0)
+- An inlined `bool pp()` tested by the caller threads jumps into the loop: loop.c then says 'ignored due to multiple entry points' and hoists nothing. Write the early return directly in the loop (00ee4e18)
+- hkLocalArray stack alloc: 'mr r9,r3' kept when the inlined allocator returns void* (al(n) and char* r converted at return) (00ee53b0)
+- hkArray expandOne: `const int k = n; n = k + 1; return d[k];` gives r9 reused for the count (00ee53b0)
+- Smart-pointer field written and read back (`in.f = &d->r[t]; in.q = in.f->q;` with PV::operator=/operator->): keeps the field address as its own pointer (hoisted out of loops) and gives `add r11(base),r11,r9(offset)` (00ee53b0, 00ee5b08, 00ee4e18)
+- z register order in entry-processing functions: `o.rs(); in.f = ..; in.q = in.f->q;` in the caller, only the process call inside `pp(En&,In&,Ou&)` (00ee5b08)
+- hkPointerMap iteration: Iterator is an opaque type (Dy* or u32) cast from the base map's int; outer class wraps the base methods (00edfb88)
+- Argument set-up order (li r5 before mr r3): the callee returns a value (bool) that is ignored; void swaps the two (00edfb88, fn_00cb92e4)
+- sched1 tie rule: an insn that ends a register's life goes first (REG_WEIGHT), then source order; two stores of one zero scheduled apart = one shared pseudo
+- hkpFixedSizePhysicsCommandQueue: relative start pointer (Rp: o = p - this), base ctor (p, cap)
+- arrays after a header: '(T**)(this + 1)' (not a member array) keeps loop pointers raw, no clrldi (00e29a98)
+- a ctor'd value assigned into an element field (e.a = Ac(p, m)) is a function-level temporary: own stack slot, not shared with nested buffers (00d14dec)
+- a loop pair (int i; Ty k) with 'i++; k = (Ty)i;' at the end leaves two counters set to 0 and an mr in the latch (00d78e08); three 512-byte frame slots for four message buffers = one buffer declared in the loop body, one in the inner block
+- implicit operator= of a struct of structs: a member with a base class or tail padding is copied by its as-base size (u16+u8 = lhz+lbz through a pointer); a trivially copied {u16,u8,u8,float} last member goes field by field off the outer pointer; vectors copy load/store by pair with `const V4 z = o.q; q = z;` (00f02d88)
+- a priority byte read before `new` = `const u8 pr = c->pr;` first; a result pointer declared before the switch gives `mr r24,r11` (00f02d88)
+- `d[n++] = t` in a pushBack, not `d[n] = t; n++` (00e2ace0, 00cc5fe0: 5 KB of one-line pushes at the first try)
+- a field written and read back at once (`pa = c; mo = pa->mo;`) as a setter drops a clrldi (00e7abb0, not exact yet)
+- array insert: `const int e = i + 1;` before the reserve keeps both index shifts (00e81728)
+- three `if (flag)` in a row that the original tests one by one: something the tree passes cannot see through stands between them; a float field assigned to itself does it (00d780b8). `a.en = a.e = 0` (bool field first) shares one zero
