@@ -167,3 +167,4 @@
 - ivopts gives a separate pointer to an address only when it is used as memory twice (load and store) through a plain pointer; array-member addresses (&e[j].b[1]) stay offsets of the first pointer (00f43d50)
 - register ties (same truncated priority) go to the lower pseudo number: a named reference (Ar<Su*>& T = tr.t) moves an address after the other locals (00f43d50); prio.py computes the priorities
 - splitting an inlined loop into its natural inline helpers (init(track, index&, sub&) and one per sector) changes the pseudo numbers and with them register ties (00f43d50)
+- address computed as an integer ((Bg*)((u32)b + 16))->in((void*)((u32)b + 32), n): the pseudo loses its pointer class and may take r0 (00e29a98)
