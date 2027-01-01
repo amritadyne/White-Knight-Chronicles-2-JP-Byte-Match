@@ -10,7 +10,7 @@ int fn_01058448(int, u16, int, u32, u32);
 
 int fn_01058528(int, int, int);
 
-int fn_01058608(int, void*, void*, int);
+int fn_01058628(int, void*, void*, int);
 
 struct unk_00a1592c_a0 {
     u32 f_0;
@@ -38,7 +38,7 @@ u32 fn_00a15cac(u32 a0, int a1, int a2, void* a3) {
         FIELD(void*, a3, 0) = (void*)(a2);
         return (u32)(0);
     }
-    t0 = fn_01058608((int)((int)a0), (void*)(a1), (void*)(a2), (int)(0));
+    t0 = fn_01058628((int)((int)a0), (void*)(a1), (void*)(a2), (int)(0));
     if (((int)(t0) >= (int)(0))) {
         FIELD(u32, a3, 0) = (u32)(t0);
         return (u32)(0);

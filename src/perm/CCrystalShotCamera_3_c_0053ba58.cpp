@@ -4,7 +4,7 @@
 
 extern "C" {
 
-static void __attribute__((noinline)) stub_00538878(void* p0, float p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
+static void __attribute__((noinline)) stub_0053ac68(void* p0, float p1) { __asm__ volatile ("" : : "r"(p0), "r"(p1)); }
 
 float fn_00bc65c0(float, float);
 
@@ -12,10 +12,10 @@ void fn_0053ba58(void* a0, float f0) {
     float t1;
     int v11;
     for (v11 = 0; (u32)(v11) < (u32)((int)((u32)(f0 / 0.03333333507180214f))); v11++) {
-        stub_00538878((void*)(a0), (float)(0.03333333507180214f));
+        stub_0053ac68((void*)(a0), (float)(0.03333333507180214f));
     }
     t1 = fn_00bc65c0((float)(f0), (float)(0.03333333507180214f));
-    stub_00538878((void*)(a0), (float)(t1));
+    stub_0053ac68((void*)(a0), (float)(t1));
 }
 
 }

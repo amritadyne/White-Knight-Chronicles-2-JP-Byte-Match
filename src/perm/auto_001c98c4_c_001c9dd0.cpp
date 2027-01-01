@@ -17,12 +17,12 @@ struct Object {
 };
 extern "C" {
 
-int fn_001cfc48(Member*, u32, u32);
+int fn_001cfc5c(Member*, u32, u32);
 
 int fn_001c9dd0(Object* a) {
     Member* m = &a->parent->member;
     if (m->used) {
-        fn_001cfc48(m, a->f_18, a->f_1c);
+        fn_001cfc5c(m, a->f_18, a->f_1c);
         return 1;
     }
     return 0;

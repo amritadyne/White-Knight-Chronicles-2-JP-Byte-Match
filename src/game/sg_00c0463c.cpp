@@ -33,7 +33,7 @@ template <int N> struct Ref {
     }
 };
 typedef Ref<1> resource_ref;
-extern "C" bool fn_00bffb5c(cache_00c0463c* s, int id, u32 n, resource_ref value, bool grow);
+extern "C" bool fn_00c0400c(cache_00c0463c* s, int id, u32 n, resource_ref value, bool grow);
 extern "C" {
 } int f_00c0463c(cache_00c0463c* s, u32 key, resource_ref* v); extern "C" {
 mem_group_00c0463c* fn_0002b45c(int id);
@@ -124,7 +124,7 @@ struct cache_00c0463c {
         if (n < used.count) n = used.count;
         cache_entry_00c0463c* base = block != 0 ? block->base : 0;
         u16 first = used.first;
-        if (!fn_00bffb5c(this, group, n, none, grows)) return;
+        if (!fn_00c0400c(this, group, n, none, grows)) return;
         if (n == 0) return;
         cache_entry_00c0463c* e = entry_of(base, first); while (e != 0) { f_00c0463c(this, e->key, &e->value); e->value = none; if (e->next == 0) break; e = &base[e->next - 1]; }
         if (base != 0) fn_0002b8ec(mem_pool_00c0463c(group), base, bytes(old) & ~1);

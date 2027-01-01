@@ -16,7 +16,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check
 from check import compare, compile_all, reloc_masks
-from common import ROOT, Object, Original, load_functions
+from common import ROOT, Object, Original, load_functions, load_symbols
+from calls import Calls, call_message
 from constants import Constants, message
 from diff import instructions, objdump
 
@@ -35,7 +36,7 @@ def main():
     if isinstance(result, str):
         raise SystemExit(result)
     orig, functions = Original(), load_functions()
-    constants = Constants(orig)
+    constants, calls = Constants(orig), Calls(orig, load_symbols())
     obj = Object(result)
     alias = {s: int(a, 16) for s, a in re.findall(r'^// as (\S+) ([0-9a-f]{8})$', src.read_text(), re.M)}
     for name, section, start, size in obj.functions():
@@ -50,6 +51,8 @@ def main():
         if exact:
             for d in constants.differences(obj, section, start, size, address, functions[address]):
                 print(f'  wrong constant: {message(address, d)}')
+            for d in calls.differences(obj, src.as_posix(), section, start, size, address, functions[address]):
+                print(f'  wrong callee: {call_message(address, d)}')
         if '-d' in sys.argv and not exact:
             a = instructions(objdump(['-D', f'--start-address={address:#x}',
                                       f'--stop-address={address + functions[address]:#x}', 'orig/EBOOT.elf']))

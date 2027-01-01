@@ -16,12 +16,12 @@ static void* __attribute__((noinline)) stub_003ea758_2(int p0) { void* r; __asm_
 
 static void* __attribute__((noinline)) stub_003ea758(void* p0) { void* r; __asm__ volatile ("" : "=r"(r) : "r"(p0)); return r; }
 
-static void __attribute__((noinline)) stub_003eaf54(int p0, int p1, int p2, int p3, int p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
+static void __attribute__((noinline)) stub_00a41c3c(int p0, int p1, int p2, int p3, int p4) { __asm__ volatile ("" : : "r"(p0), "r"(p1), "r"(p2), "r"(p3), "r"(p4)); }
 
 static int __attribute__((noinline)) stub_003eb6a4(int p0, int p1, int p2) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1), "r"(p2)); return r; }
 
 void fn_00a41c50(int a0, int a1, int a2) {
-    stub_003eaf54((int)(a0), (int)(a1), (int)(a2), (int)(0), (int)(0));
+    stub_00a41c3c((int)(a0), (int)(a1), (int)(a2), (int)(0), (int)(0));
 }
 
 }

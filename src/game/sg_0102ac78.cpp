@@ -4,7 +4,7 @@
 typedef __SIZE_TYPE__ sz;
 extern "C" { void fn_00b97664(int); void fn_00b975e8(int); int fn_00b9020c(void*); }
 struct Nt_0102ac78 {};
-extern "C" { void* fn_00bb3234(__SIZE_TYPE__) throw(); int fn_00bbe56c(void*); int fn_00bbf984(char, void*); int fn_00bbeee4(void*); int fn_00b90660(char, void*); int fn_00bbea7c(u16, void*); u32 fn_00b90a28(const void*, u32, u32, void*); }
+extern "C" { void* fn_00bb3234(__SIZE_TYPE__) throw(); int fn_00bbe56c(void*); int fn_00bbe750(void*); int fn_00bbf984(char, void*); int fn_00bbeee4(void*); int fn_00b90660(char, void*); int fn_00bbea7c(u16, void*); u32 fn_00b90a28(const void*, u32, u32, void*); }
 inline void* operator new(__SIZE_TYPE__ n, const Nt_0102ac78&) throw() { return fn_00bb3234(n); }
 
 inline void* operator new(__SIZE_TYPE__, void* p) throw() { return p; }
@@ -32,7 +32,7 @@ template <class E> struct Sb_0102ac78 { virtual ~Sb_0102ac78() { delete loc; } v
 template <class E> struct Fb_0102ac78 : Sb_0102ac78<E> { Cx_0102ac78<E>* cvt; E mc; bool wr; Mb_0102ac78 st; bool cl; Fi_0102ac78* fi;
   Fb_0102ac78(Un_0102ac78 u) : Sb_0102ac78<E>(u) {} explicit Fb_0102ac78(Fi_0102ac78* f) : Sb_0102ac78<E>() { ini(f, 0); } virtual ~Fb_0102ac78() { if (cl) close(); }
   E* gptr() const { return *this->ign; } E* egptr() const { return *this->igc; }
-  static bool putc(E c, Fi_0102ac78* f) { return fn_00bbea7c(c, f) != -1; } static bool getc(E& c, Fi_0102ac78* f) { int m = fn_00bbe56c(f); if (m == -1) return false; else { c = (E)m; return true; } } static int toi(const E& c) { return c; } void rback() { if (gptr() == &mc) this->setg(&mc, &mc + 1, &mc + 1); }
+  static bool putc(E c, Fi_0102ac78* f) { return fn_00bbea7c(c, f) != -1; } static bool getc(E& c, Fi_0102ac78* f) { int m = fn_00bbe750(f); if (m == -1) return false; else { c = (E)m; return true; } } static int toi(const E& c) { return c; } void rback() { if (gptr() == &mc) this->setg(&mc, &mc + 1, &mc + 1); }
   Ps_0102ac78 seekoff(int off, int way, int); Ps_0102ac78 seekpos(Ps_0102ac78 p, int);
   bool endw(); static bool eqi(const int& a, const int& b) { return a == b; } virtual int v4(int c); virtual int v8();
   Fb_0102ac78* close() { Fb_0102ac78* r; if (fi == 0) r = 0; else { r = this; if (!endw()) r = 0; if (fn_00b9020c(fi) != 0) r = 0; } ini(0, 2); return r; }

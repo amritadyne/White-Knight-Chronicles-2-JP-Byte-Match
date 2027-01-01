@@ -25,7 +25,7 @@ struct locale_00bb0aa8 {
     ~locale_00bb0aa8() throw() { if (_Ptr != 0) delete _Ptr->_Decref(); }
     static void operator delete(void* p) { fn_00bada68(p); }
 };
-struct Node_00bb0aa8 { Node_00bb0aa8* n; facet_00bb0aa8* p; Node_00bb0aa8(Node_00bb0aa8* a, facet_00bb0aa8* b) : n(a), p(b) {} ~Node_00bb0aa8()  { delete p->_Decref(); } static void operator delete(void* p) { fn_00bada68(p); } static void* operator new(__SIZE_TYPE__ n) throw() __asm__("fn_00b900b0"); };
-extern Node_00bb0aa8* g_01552cc0_; extern "C" int fn_00bb3234(void (*)()) ; extern "C" void fn_00bb0c8c();
-extern "C" void fn_00bb0aa8(facet_00bb0aa8* p) { if (g_01552cc0_ == 0) fn_00bb3234(&fn_00bb0c8c); g_01552cc0_ = new Node_00bb0aa8(g_01552cc0_, p); }
+struct Node_00bb0aa8 { Node_00bb0aa8* n; facet_00bb0aa8* p; Node_00bb0aa8(Node_00bb0aa8* a, facet_00bb0aa8* b) : n(a), p(b) {} ~Node_00bb0aa8()  { delete p->_Decref(); } static void operator delete(void* p) { fn_00bada68(p); } static void* operator new(__SIZE_TYPE__ n) throw() __asm__("fn_00bb3234"); };
+extern Node_00bb0aa8* g_01552cc0_; extern "C" int fn_00b900b0(void (*)()) ; extern "C" void fn_00bb0c8c();
+extern "C" void fn_00bb0aa8(facet_00bb0aa8* p) { if (g_01552cc0_ == 0) fn_00b900b0(&fn_00bb0c8c); g_01552cc0_ = new Node_00bb0aa8(g_01552cc0_, p); }
 // as .fn_00bb0aa8 00bb0aa8

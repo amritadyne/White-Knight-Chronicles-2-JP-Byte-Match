@@ -4,7 +4,7 @@
 
 extern "C" {
 
-int fn_0105af28(void);
+int fn_0105af08(void);
 
 struct unk_00b790cc_a0 {
     u32 f_0;
@@ -12,7 +12,7 @@ struct unk_00b790cc_a0 {
 
 int fn_00b792e4(void) {
     int t0;
-    t0 = fn_0105af28();
+    t0 = fn_0105af08();
     return (int)((long long)((unsigned long long)((u32)(-__builtin_abs((int)(t0))) >> 31) << 63) >> 63);
 }
 

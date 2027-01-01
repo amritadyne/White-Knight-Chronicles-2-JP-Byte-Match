@@ -4,7 +4,7 @@
 
 extern "C" {
 
-void* fn_004865cc(u32, void*);
+void* fn_0047ff58(u32, void*);
 
 struct unk_0031b9ac_gm1e50;
 
@@ -48,7 +48,7 @@ u32 fn_0031b9ac(unk_0031b9ac_a0* a0, int a1) {
     if ((int)((&g_0031b9ac_0)->f_0->f_6c->f_10) == (int)(0)) {
         return (u32)(0);
     }
-    t0 = fn_004865cc((u32)((&g_0031b9ac_0)->f_0->f_6c->f_8->f_24), (void*)(a1));
+    t0 = fn_0047ff58((u32)((&g_0031b9ac_0)->f_0->f_6c->f_8->f_24), (void*)(a1));
     if ((int)(t0) == (int)(0)) {
         return (u32)(0);
     }

@@ -16,6 +16,15 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Warden, audit and the call check (2027-01-01).** `tools/calls.py` compares each call's target with the
+  original's through the linker stubs; `check.py` and `try.py` report a difference (it replaces
+  `tools/research/callees.py`). 189 calls in 122 matched functions named another function; all corrected, no match lost.
+  123 came from swapped lines in `config/symbols.txt`: the D1/D2 or C1/C2 copies of SQRefCounted, SQTable, RefTable,
+  SQLexer, StringTable, SQSharedState, SQInstance, SQFuncState and hkpSphereShape. The rest were copies of a solved
+  function that kept its callee's name (pair_, sg_, auto_*_c_). Not checkable: callees with no address in their name,
+  about 9,300 calls. Names in `src/usa/` hold USA addresses and are skipped. `src/game/o3_00b2f1c4.cpp` went: it repeated
+  o3_00b2efd8.cpp. `check.py` with everything cached went from 110 s to 15 s: `flags_finder` in `tools/common.py`
+  looks flag patterns up by name instead of trying all 4,666 on every file.
 - **Fern, Havok near misses, container destructors and static initialisers (2026-12-29).** Exact now, 268 functions:
   00c823bc 00c828c8 00c82b7c 00c82f68 00c83538 00c83b94 00c83e30 00c841fc 00c86da8 00c87920 00c87aa0 00c87c1c
   00c87dd8 00c87e9c 00c87f80 00c889d8 00c88b88 00c894f0 00c8af54 00c8c034 00c8eb68 00c8efa8 00c90a00 00c92df8

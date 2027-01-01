@@ -26,12 +26,12 @@ extern "C" {
 
 void fn_0004dfc8(Flags*, u32, int, int, bool);
 
-Info* fn_006ab988(Owner*);
+Info* fn_006ab978(Owner*);
 
 void fn_00724620(Screen* a, Element* b) {
     Owner* o = a->owner;
     u32 id = b->id;
-    fn_0004dfc8(&o->flags, id, 1046, 1, fn_006ab988(o)->count > 6);
+    fn_0004dfc8(&o->flags, id, 1046, 1, fn_006ab978(o)->count > 6);
     fn_0004dfc8(&o->flags, id, 1041, 1, a->count > 1);
 }
 

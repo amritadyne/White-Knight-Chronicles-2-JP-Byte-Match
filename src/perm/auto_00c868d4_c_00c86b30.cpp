@@ -6,13 +6,13 @@ extern "C" {
 
 void fn_00bc8580(int, int, void*);
 
-void fn_00bc96b0(int, int, void*);
+void fn_00b9c180(int, int, void*);
 
 int fn_010569e4(int, void*, int, int);
 
 void fn_00c86b30(int a0, int a1, int a2_) {
     void* a2 = (void*)a2_;
-    fn_00bc96b0((int)(a0), (int)(a1), (void*)(a2));
+    fn_00b9c180((int)(a0), (int)(a1), (void*)(a2));
 }
 
 }

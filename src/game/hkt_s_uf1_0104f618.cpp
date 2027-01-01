@@ -11,7 +11,7 @@ extern u32 idcnt;
 struct Id { u32 id; operator u32() { if (id == 0) { Lk l(0); if (id == 0) id = ++idcnt; } return id; } };
 extern Id id_0104f618; extern const Fb* ps_0104f618;
 struct B0 : Fb { B0(u32 r) : Fb(r) {} virtual ~B0() {} };
-struct Mp_0104f618 : B0 { int x[8]; char m_40; int y[2]; void in(const Li& l) __asm__("fn_01031c64"); Mp_0104f618(u32 r, bool i) : B0(r), m_40(i) { Li l("C"); in(l); } virtual ~Mp_0104f618() {} };
+struct Mp_0104f618 : B0 { int x[8]; char m_40; int y[2]; void in(const Li& l) __asm__("fn_0104a720"); Mp_0104f618(u32 r, bool i) : B0(r), m_40(i) { Li l("C"); in(l); } virtual ~Mp_0104f618() {} };
 typedef Mp_0104f618 M1;
 struct Fc_0104f618 : M1 { Fc_0104f618(u32 r = 0) : M1(r, true) {} virtual ~Fc_0104f618() {} };
 static inline int gc_0104f618(const Fb** p) { if (p != 0 && *p == 0) *p = new Fc_0104f618; return 4; }

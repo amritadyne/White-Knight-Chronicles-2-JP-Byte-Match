@@ -36,6 +36,7 @@ extern "C" void fn_00e01cd0(void* p);
 struct AR_00e000e0 { int* d; int n; int cap; void cad() { if (n == 0) { if (cap >= 0) fn_00c8f930(tls_r.f_0, d, (cap & 0x3fffffff) * 4, 24); d = 0; n = 0; cap = (cap & 0x40000000) | 0x80000000; } } };
 struct S_00e000e0 { char p[192]; AR_00e000e0 a; };
 extern "C" void fn_00e000e0(S_00e000e0* s) { s->a.cad(); fn_00e01cd0(s); }
+extern "C" void fn_00e02e5c(void* p);
 struct AR_00e03dd4 { int* d; int n; int cap; void cad() { if (n == 0) { if (cap >= 0) fn_00c8f930(tls_r.f_0, d, (cap & 0x3fffffff) * 4, 24); d = 0; n = 0; cap = (cap & 0x40000000) | 0x80000000; } } };
 struct S_00e03dd4 { char p[336]; AR_00e03dd4 a; };
-extern "C" void fn_00e03dd4(S_00e03dd4* s) { s->a.cad(); fn_00e01cd0(s); }
+extern "C" void fn_00e03dd4(S_00e03dd4* s) { s->a.cad(); fn_00e02e5c(s); }

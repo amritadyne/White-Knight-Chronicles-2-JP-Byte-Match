@@ -1,6 +1,8 @@
 """Shared helpers: project paths, configuration, the original EBOOT and ELF objects."""
+import fnmatch
 import hashlib
 import os
+import re
 import struct
 import subprocess
 from pathlib import Path
@@ -50,6 +52,24 @@ def load_functions():
             if int(a, 16) not in stubs:
                 out[int(a, 16)] = int(s, 16)
     return out
+
+
+def flags_finder(overrides, default):
+    """rel path -> its flags: the first pattern of load_flags() that fits, as
+    trying each in turn would give, but trying only patterns whose last part
+    starts like a part of the path (4,600 patterns on each of 20,000 files
+    took minutes)."""
+    starts = {}
+    for n, (pattern, flags) in enumerate(overrides):
+        start = re.split(r'[*?[]', pattern.rsplit('/', 1)[-1].lower())[0]
+        starts.setdefault(start, []).append((n, pattern, flags))
+    lengths = sorted({len(start) for start in starts})
+
+    def find(rel):
+        begins = {part[:n] for part in rel.lower().split('/') for n in lengths if n <= len(part)}
+        fits = [(n, flags) for b in begins for n, pattern, flags in starts.get(b, ()) if fnmatch.fnmatch(rel, pattern)]
+        return min(fits, key=lambda x: x[0])[1] if fits else default
+    return find
 
 
 def load_flags():

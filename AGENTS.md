@@ -253,6 +253,9 @@ function after a fair number of attempts and note what was tried in
   "loads X, the original Y" means a match has a wrong float, string or
   address: correct the source. Add to `config/constants_known.txt` only for a
   table of game data that has to stay a placeholder.
+  "calls X, the original Y" means the match names the wrong function: a call's
+  target isn't in the bytes, so correct the name (or its line in
+  `config/symbols.txt`, when a constructor's or destructor's two copies are swapped).
   `tools/hooks/pre-push` runs that check on every push to main and refuses one
   that would fail. `agent_start.sh` turns it on; otherwise run
   `git config core.hooksPath tools/hooks`. Never skip it with `--no-verify`.

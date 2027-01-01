@@ -6,11 +6,11 @@ extern "C" {
 
 static int __attribute__((noinline)) stub_0055f154(void* p0, void* p1) { int r; __asm__ volatile ("" : "=r"(r) : "r"(p0), "r"(p1)); return r; }
 
-void fn_005a9b2c(int, void*, int, int);
+void fn_005aa154(int, void*, int, int);
 
-float fn_005c0658(void*);
+float fn_005c0618(void*);
 
-void* fn_005c0668(void*);
+void* fn_005c0628(void*);
 
 struct unk_0056112c_a2 {
     u8 f_0;
@@ -23,14 +23,14 @@ void fn_0056112c(int a0, void* a1, unk_0056112c_a2* a2, int a3, void* a4) {
     void* t1;
     int t2;
     float t3;
-    fn_005a9b2c((int)(a0), (void*)(a2), (int)(a3), (int)(0));
+    fn_005aa154((int)(a0), (void*)(a2), (int)(a3), (int)(0));
     if ((int)(a4) != (int)(0)) {
-        t1 = fn_005c0668((void*)(a4));
+        t1 = fn_005c0628((void*)(a4));
         t2 = stub_0055f154((void*)(a1), (void*)(t1));
         if ((int)((u32)(t2) & 0xff) == (int)(0)) {
             return;
         }
-        t3 = fn_005c0658((void*)(a4));
+        t3 = fn_005c0618((void*)(a4));
         a2->f_4 = t3;
         a2->f_0 = (u8)((!(!(t3 >= 1.0f))) ? 1 : 0);
         return;

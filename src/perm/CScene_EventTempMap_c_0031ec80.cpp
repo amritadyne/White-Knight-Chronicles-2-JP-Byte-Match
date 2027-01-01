@@ -4,7 +4,7 @@
 
 extern "C" {
 
-struct unk_0031ec80_vc0* fn_002e4124(u32, int);
+struct unk_0031ec80_vc0* fn_002e3f84(u32, int);
 
 struct unk_0031ec80_a0 {
     char pad_0[4];
@@ -75,7 +75,7 @@ void* fn_0031ec80(unk_0031ec80_a0* a0, int a1, void* a2) {
     unk_0031ec80_vc0* t0;
     int t1;
     int v0;
-    t0 = fn_002e4124((u32)(a0->f_4), (int)(a1));
+    t0 = fn_002e3f84((u32)(a0->f_4), (int)(a1));
     if ((int)(t0) != (int)(0)) {
         t1 = t0->vf56((int)(a1), (void*)(a2));
         v0 = (int)(t1);

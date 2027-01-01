@@ -134,7 +134,7 @@ Grep the history for an address before you start on it.
   replaces it (it cost matches on main once). Grep for the name first.
 - After changing what `lift.py` writes, run `hkgen.py` and check that nothing
   in `src/hk/` was deleted: the generators parse the lifter's text.
-- Wrong callees still match: run `tools/research/callees.py` (6 left). Wrong constants (floats, strings, addresses) are a `warning:` in `check.py` and stop a landing; `try.py` shows them too. Old ones: `config/constants_known.txt`.
+- Wrong callees and wrong constants (floats, strings, addresses) still match, but are a `warning:` in `check.py` and stop a landing; `try.py` shows them too. Old constants: `config/constants_known.txt`.
 - Compare matched **sets**, not totals: `tools/research/lost.sh`, or
   `matchset.py` when one address has two results (check.py keeps the last).
 - Extra typedefs in `include/wkc2.h` change operand order elsewhere; use a

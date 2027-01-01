@@ -6,7 +6,7 @@ extern "C" {
 
 u32 fn_00a2e6f8(void*);
 
-u32 fn_00a306f0(void*);
+u32 fn_00a32148(void*);
 
 u32 fn_00a31654(void*, void*);
 
@@ -75,7 +75,7 @@ u32 fn_00a2ba70(void* a0) {
         if ((int)(t1) != (int)(0)) {
             return (u32)(t1);
         }
-        t2 = fn_00a306f0((void*)(a0));
+        t2 = fn_00a32148((void*)(a0));
         t3 = fn_00a40970((void*)((char*)(&g_00a2ba70_1)->f_0 + 28), (int)(0));
         t4 = fn_00a2e6f8((void*)(t3));
         if ((u32)(t4) == (u32)(0)) {

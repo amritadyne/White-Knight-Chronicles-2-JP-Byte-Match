@@ -11,9 +11,9 @@ functions (REL24/REL14) and 16-bit address/TOC offsets (ADDR16*, TOC16*).
 A call the original makes through a TOC-switching stub keeps its TOC
 restore (ld r2,40(r1)) where the object has the linker's placeholder nop.
 What a match loads through the TOC (floats, strings, addresses) is compared
-by tools/constants.py: a wrong value is a `warning:`, and nothing lands with one.
+by tools/constants.py, and which functions it calls by tools/calls.py: a
+difference is a `warning:`, and nothing lands with one.
 """
-import fnmatch
 import hashlib
 import io
 import json
@@ -28,8 +28,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import JOBS
+from calls import Calls, call_message
 from constants import PLACEHOLDERS, Constants, message
-from common import (BUILD, CFLAGS, COMPILER, ROOT, Object, Original, load_flags, load_functions,
+from common import (BUILD, CFLAGS, COMPILER, ROOT, Object, Original, flags_finder, load_flags, load_functions,
                     load_symbols, load_units)
 
 REL24 = {10}                                   # R_PPC64_REL24
@@ -354,7 +355,7 @@ def compile_all(sources, flags_of=None, texts=None, remember=True):
     not a key file per object: opening files is slow on Windows."""
     BUILD.mkdir(exist_ok=True)
     jobs, results, keys, made_dirs = [], {}, {}, set()
-    overrides = load_flags()
+    flags_at = flags_finder(load_flags(), CFLAGS)
     common_key = _headers_digest() + _compiler_digest() if remember else ''
     cache = _load_cache() if remember else {}
     for src in sources:
@@ -363,7 +364,7 @@ def compile_all(sources, flags_of=None, texts=None, remember=True):
             obj.parent.mkdir(parents=True, exist_ok=True)
             made_dirs.add(obj.parent)
         rel = src.relative_to(ROOT).as_posix()
-        flags = (flags_of or {}).get(src) or next((f for pattern, f in overrides if fnmatch.fnmatch(rel, pattern)), CFLAGS)
+        flags = (flags_of or {}).get(src) or flags_at(rel)
         results[src] = obj
         if not remember:                  # the caller clears its object folder first
             jobs.append((rel, obj.relative_to(ROOT).as_posix(), flags))
@@ -468,7 +469,8 @@ def main():
     sources = sorted(p for ext in ('*.c', '*.cpp') for p in (ROOT / 'src').rglob(ext))
     compiled = compile_all(sources)
     constants = None if compile_only else Constants(orig)
-    results, problems, wrong = {}, [], []
+    calls = None if compile_only else Calls(orig, symbols)
+    results, problems, wrong, callees = {}, [], [], []
     for src, obj_path in compiled.items():
         if isinstance(obj_path, str):
             problems.append(f'{src.relative_to(ROOT)}: compile failed\n{obj_path}')
@@ -510,6 +512,9 @@ def main():
             ours = obj.section_bytes(section)[start:start + size]
             theirs = orig.read(address, functions[address])
             fuzzy, exact = compare(ours, theirs, reloc_masks(obj, section, start, size))
+            if exact:
+                callees += [f'{rel}: {call_message(address, d)}'
+                            for d in calls.differences(obj, rel, section, start, size, address, functions[address])]
             if exact and not rel.startswith(PLACEHOLDERS):
                 wrong += [f'{rel}: {message(address, d)}'
                           for d in constants.differences(obj, section, start, size, address, functions[address])]
@@ -574,8 +579,10 @@ def main():
           f"({m['matchedCodePercent']:.4f}% of code, fuzzy {m['fuzzyMatchPercent']:.4f}%)")
     for p in problems:
         print('warning:', p)
-    for p in wrong:
+    for p in callees + wrong:
         print('warning:', p)
+    if callees:
+        print(f'{len(callees)} wrong callees: the instructions match but they call another function, so correct the name in the source')
     if wrong:
         print(f'{len(wrong)} wrong constants: the instructions match but not the values, so correct them in the source')
     for address, offset, ours in sorted(constants.known - constants.seen):

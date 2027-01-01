@@ -10,8 +10,8 @@ template <class T_00b1793c_00b1793c> struct Pn_00b1793c_00b1793c { T_00b1793c_00
 template <int K> struct Kt_00b1793c_00b1793c { char c[K]; };
 struct Bf_00b1793c_00b1793c { u32 n; char* p; Bf_00b1793c_00b1793c() : n(0), p(0) {} static char* dup(const char* s, u32& n) { if (!s) return 0; int m = fn_00bc8710(s) + 1; char* q = (char*)fn_00b2e4dc(m, 8); if (!q) return 0; n = m; fn_00bc87a0(q, s); return q; } Bf_00b1793c_00b1793c(const char* s) : n(0) { p = dup(s, n); } ~Bf_00b1793c_00b1793c() { char* q = p; u32 m = n; if (q && m) fn_00b2e380(q, m); p = 0; n = 0; } };
 struct Rd_00b1793c_00b1793c { virtual void v0(); virtual void v1(); virtual void v2(); virtual bool nx(int); virtual void en(); virtual void lv(); virtual int kd(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual const char* st(); virtual int v15(); virtual int v16(); virtual int v17(); };
-extern "C" void fn_00c701d4(void*, Bf_00b1793c_00b1793c*);
+extern "C" void fn_00c6ffa0(void*, Bf_00b1793c_00b1793c*);
 static inline Bf_00b1793c_00b1793c* ad(const Bf_00b1793c_00b1793c& b) { return (Bf_00b1793c_00b1793c*)&b; }
 struct T_00b1793c_00b1793c { char x[28]; int l; };
-void f_00b1793c(int, Rd_00b1793c_00b1793c* r, T_00b1793c_00b1793c* t) { r->en(); while (r->nx(0)) { switch (r->kd()) { case 51: { fn_00c701d4(&t->l, ad(Bf_00b1793c_00b1793c(r->st()))); break; } } } r->lv(); }
+void f_00b1793c(int, Rd_00b1793c_00b1793c* r, T_00b1793c_00b1793c* t) { r->en(); while (r->nx(0)) { switch (r->kd()) { case 51: { fn_00c6ffa0(&t->l, ad(Bf_00b1793c_00b1793c(r->st()))); break; } } } r->lv(); }
 // as ._Z10f_00b1793ciP20Rd_00b1793c_00b1793cP19T_00b1793c_00b1793c 00b1793c

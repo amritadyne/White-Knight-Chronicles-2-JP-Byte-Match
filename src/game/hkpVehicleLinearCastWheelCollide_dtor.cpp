@@ -9,9 +9,9 @@ struct hkBaseObject { virtual ~hkBaseObject() {} };
 struct hkReferencedObject : hkBaseObject { u16 size, count; virtual ~hkReferencedObject() {} void operator delete(void* p) { fn_00c8f930(hkThreadMemory__s_threadMemory, p, ((hkReferencedObject*)p)->size, 11); } void removeReference() const { fn_00c922e8(this); } };
 
 template <class T> struct hkArray { T* d; int n; int cap; T& operator[](int i) { return d[i]; } ~hkArray() { if (cap >= 0) fn_00c8f930(hkThreadMemory__s_threadMemory, d, (cap & 0x3fffffff) * sizeof(T), 24); } };
-struct hkpPhantomOverlapListener { virtual void a(); }; struct hkpPhantom : hkReferencedObject {}; extern "C" void fn_00e02ed4(hkpPhantom*, hkpPhantomOverlapListener*);
+struct hkpPhantomOverlapListener { virtual void a(); }; struct hkpPhantom : hkReferencedObject {}; extern "C" void fn_00e01870(hkpPhantom*, hkpPhantomOverlapListener*);
 struct unk_00f470c8_a0 : hkReferencedObject, hkpPhantomOverlapListener { virtual ~unk_00f470c8_a0(); };
 struct WheelState { hkpPhantom* phantom; const hkReferencedObject* shape; int z[22]; };
 struct hkpVehicleWheelCollide : hkReferencedObject { int used, type; virtual ~hkpVehicleWheelCollide() {} };
 struct hkpVehicleLinearCastWheelCollide : hkpVehicleWheelCollide { hkArray<WheelState> wheelStates; unk_00f470c8_a0 reject; virtual ~hkpVehicleLinearCastWheelCollide(); };
-hkpVehicleLinearCastWheelCollide::~hkpVehicleLinearCastWheelCollide() { hkArray<WheelState>& a = wheelStates; int n = a.n; for (int i = 0; i < n; i++) { WheelState& w = a[i]; w.shape->removeReference(); hkpPhantom* p = w.phantom; if (size != 0 && p->size != 0) fn_00e02ed4(p, &reject); p->removeReference(); } }
+hkpVehicleLinearCastWheelCollide::~hkpVehicleLinearCastWheelCollide() { hkArray<WheelState>& a = wheelStates; int n = a.n; for (int i = 0; i < n; i++) { WheelState& w = a[i]; w.shape->removeReference(); hkpPhantom* p = w.phantom; if (size != 0 && p->size != 0) fn_00e01870(p, &reject); p->removeReference(); } }

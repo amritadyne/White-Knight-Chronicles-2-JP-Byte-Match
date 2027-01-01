@@ -8,7 +8,7 @@ u32 fn_00a2e6f8(void*);
 
 u32 fn_00a306f0(void*);
 
-u32 fn_00a31654(void*, void*);
+u32 fn_00a3035c(void*, void*);
 
 void* fn_00a40970(void*, int);
 
@@ -75,7 +75,7 @@ u32 fn_00a29e48(void* a0, void* a1) {
         if ((int)(t1) != (int)(0)) {
             return (u32)(t1);
         }
-        t2 = fn_00a31654((void*)(a0), (void*)(a1));
+        t2 = fn_00a3035c((void*)(a0), (void*)(a1));
         t3 = fn_00a40970((void*)((char*)(&g_00a29e48_1)->f_0 + 28), (int)(0));
         t4 = fn_00a2e6f8((void*)(t3));
         if ((u32)(t4) == (u32)(0)) {
