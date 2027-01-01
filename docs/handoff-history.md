@@ -16,6 +16,19 @@ Add a finished session's notes at the top of "Sessions".
 
 ## Sessions
 
+- **Warden, the 279 wrong constants (2027-01-01).** `config/constants_known.txt` is empty: all 279 in 172 functions
+  corrected, no match lost. `tools/constants.py` now also compares whole tables (only the first 16 bytes before), pointers
+  in tables (g_ and fn_ names), anchors by the table's own name, and what a function reads at a distance from an address
+  it loaded. That found two strings hidden behind a filler: 006c93e0 "territory_name_", 006ca96c "theme_name_".
+  - A table whose first entry GCC folds into the code (`if (k == 0)` before the loop) must be defined in the file
+    with its values: `extern` doesn't match (001ce1e4, 00925360, 009ba87c). Its `013c....` pointers are
+    function descriptors: write `fn_...`, since a null test on them folds only then.
+  - Two copies of a constructor (C1/C2) that load different addresses load one vector literal, stored once per copy
+    (0052efd0, 00536fd4): write the literal, not a global.
+  - 00bdd4ac and 00bdd59c run with two TOC bases; their strings are right for 013f9688. 00c3108c and nine others are `_Xlen`
+    (length_error), not `_Xran`.
+  - Placeholders left, named by address: g_011b78b8, g_011ba518, g_011bcd5c, g_011bd1b0, g_011b1bd0, g_011b3290,
+    g_011b4de8, g_011ba338.
 - **Warden, audit and the call check (2027-01-01).** `tools/calls.py` compares each call's target with the
   original's through the linker stubs; `check.py` and `try.py` report a difference (it replaces
   `tools/research/callees.py`). 189 calls in 122 matched functions named another function; all corrected, no match lost.

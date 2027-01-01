@@ -39,5 +39,5 @@ struct hkErrStream_00d3c050 : hkOstream_00d3c050 { hkErrStream_00d3c050(char* b,
 struct hkError_00d3c050 : hkReferencedObject_00d3c050 { virtual int message(int t, int id, const char* d, const char* f, int l); }; extern hkError_00d3c050* g_err_01558b94;
 #define HK_W(T_,ID,TXT,F,L) { char buf[512]; hkErrStream_00d3c050 os(buf, 512); os << TXT; if (g_err_01558b94->message(T_, ID, buf, F, L)) { __asm__ volatile("tw 31,1,1"); } }
 struct Ed_00d3c050 { char z[68]; int m_i; }; struct Im_00d3c050 { char z[400]; int m_400; hkBool_00d3c050 m_404, m_405; }; struct H_00d3c050 { u32 a, b; Im_00d3c050* m_8; int f(const Ed_00d3c050& e); };
-int H_00d3c050::f(const Ed_00d3c050& e) { Im_00d3c050* p = m_8; if (!p->m_405) HK_W(3, 0xe0e7, "No index available (" << p->m_400 << ").", "GeometryProcessing/ConvexHull/hkgpConvexHull.cpp", 314) return e.m_i; }
+int H_00d3c050::f(const Ed_00d3c050& e) { Im_00d3c050* p = m_8; if (!p->m_405) HK_W(3, 0xe0e7, "No index available (" << p->m_400 << ")", "GeometryProcessing/ConvexHull/hkgpConvexHull.cpp", 314) return e.m_i; }
 // as ._ZN10H_00d3c0501fERK11Ed_00d3c050 00d3c050

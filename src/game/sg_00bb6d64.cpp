@@ -14,7 +14,7 @@ extern "C" void fn_00b900b0(void (*)()) throw(); extern "C" void* fn_00ba0ff8(sz
 namespace std { struct bad_alloc : exception { bad_alloc() throw() {} virtual ~bad_alloc() throw(); virtual const char* what() const throw(); }; }
 static inline void nm2_loc() { static const std::bad_alloc nomem; throw nomem; }
 static inline void nm_loc() { static const std::bad_alloc nomem; throw nomem; }
-extern Li_loc* g_01552cc4;
+extern Li_loc* g_01552cd4;
 struct Lv_loc { u32 z[21]; };
 struct Lf_loc {
   Lk_loc l; Lv_loc v; Ss o, n;
@@ -60,6 +60,6 @@ static inline const Cc_loc& ue_loc(const Lc_loc& c) {
 extern "C" const Pu_loc& fn_00bce350(const Lc_loc&);
 Li_loc* f_loc(const Lf_loc& i, int c, Li_loc* p, const Lc_loc* l) { if (((1 << Ct_loc::cat()) >> 1 & c) != 0) { if (l == 0) Li_loc::add(p, new Ct_loc(i), g_01552cc8); else Li_loc::add(p, (Fc_loc*)&uf_loc<Ct_loc>(*l, g_01552cc8, g_01557128), g_01552cc8); } if ((c & 8) != 0) { if (l == 0) Li_loc::add(p, new Ng_loc(i), g_0157f540); else Li_loc::add(p, (Fc_loc*)&uf_loc<Ng_loc>(*l, g_0157f540, g_0157f544), g_0157f540); if (l == 0) Li_loc::add(p, new Np_loc(i), g_01557118); else Li_loc::add(p, (Fc_loc*)&uf_loc<Np_loc>(*l, g_01557118, g_01557120), g_01557118); if (l == 0) Li_loc::add(p, new Pu_loc(i), g_0155711c); else Li_loc::add(p, (Fc_loc*)&fn_00bce350(*l), g_0155711c); } if ((c & 2) != 0) { if (l == 0) Li_loc::add(p, new Cc_loc(i), g_0157f46c); else Li_loc::add(p, (Fc_loc*)&ue_loc(*l), g_0157f46c); } fn_00bbacec(i, c, p, l); fn_00bb5750(i, c, p, l); p->m_c = (int)p->m_c | c; p->m_nm.assign(Sc_loc(i.n), 0, (u32)-1); return p; }
 Lf_loc::Lf_loc(int c, const char* q) : l(0), v(*fn_00bbe51c()) { o.assign(fn_00bbece4(63, 0)); add(this, c, q); }
-Li_loc::Li_loc(const Li_loc& r) : Fc_loc(1), m_v(0), m_n(r.m_n), m_c(r.m_c), m_x(r.m_x), m_nm(r.m_nm, Ss::Cpy()) { if (&r == g_01552cc4) { Lf_loc i("C"); f_loc(i, 63, this, 0); } else { Lk_loc l(0); if (0 < m_n) { m_v = (Fc_loc**)fn_00ba0ff8(m_n * 4); if (m_v == 0) nm2_loc(); for (sz n = m_n; 0 < n; ) { --n; Fc_loc* f = r.m_v[n]; m_v[n] = f; if (f != 0) f->inc(); } } } }
+Li_loc::Li_loc(const Li_loc& r) : Fc_loc(1), m_v(0), m_n(r.m_n), m_c(r.m_c), m_x(r.m_x), m_nm(r.m_nm, Ss::Cpy()) { if (&r == g_01552cd4) { Lf_loc i("C"); f_loc(i, 63, this, 0); } else { Lk_loc l(0); if (0 < m_n) { m_v = (Fc_loc**)fn_00ba0ff8(m_n * 4); if (m_v == 0) nm2_loc(); for (sz n = m_n; 0 < n; ) { --n; Fc_loc* f = r.m_v[n]; m_v[n] = f; if (f != 0) f->inc(); } } } }
 Lc_loc& Lc_loc::add(Fc_loc* f, sz id, sz c) { if (1 < p->m_r) { p->dec(); p = new Li_loc(*p); } Li_loc::add(p, f, id); if (c != 0) p->m_nm.assign("*"); return *this; }
 Lc_loc::Lc_loc(const Lc_loc& a, const Lc_loc& b, int c) : p(new Li_loc(*a.p)) { try { Lf_loc i(a.p->m_c, a.p->m_nm.my()); f_loc(*Lf_loc::add(&i, b.p->m_c & c, b.p->m_nm.my()), c, p, &b); } catch (...) { delete p->dec(); throw; } }

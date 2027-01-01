@@ -30,10 +30,3 @@
     files (tools/hkrefl.py --dry -v). Solve families, not single functions;
     1 KB and more is fine in a family, leave single ones that big for later. After about 3 hours, write matches per hour
     next to FIOS's in the history, so the coordinator can compare.
-
-[ ] Wrong constants in old matches: config/constants_known.txt lists 279 in about
-    135 files of src/game (found 2026-12-29). Fern takes those at 0xa1ff20 and
-    above, Heron those below. Correct the value and delete the line; check.py
-    prints the original's value for a line you remove. Leave tables of game data
-    that are placeholders on purpose, and don't copy those in. Do it beside other
-    work, before the next long family: most are one number or one string.

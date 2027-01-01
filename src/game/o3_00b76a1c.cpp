@@ -6,5 +6,5 @@ extern char co[] __asm__("lbl_01552ac0");
 extern "C" void* fn_00bc8580(void*, const void*, u32);
 struct Ct_00b76a1c { u32 beg, end, cur; }; struct Ob_00b76a1c { u32 z[5]; Ct_00b76a1c* c; inline u32 b() const { return c->beg; } inline u32 rem() const { return c->end - c->beg; } inline u32 use() const { return c->cur - c->beg; } };
 struct Ob_tw_00b76a1c : Ob_00b76a1c {};
-void f_00b76a1c(Ob_tw_00b76a1c* d, Ob_00b76a1c* s) { u32 n = s->use(); Ob_00b76a1c* d_q = d; if ((d->rem()) >= n) { fn_00bc8580((void*)(d_q->c->beg), (void*)(s->c->beg), n); return; } ASS("m_EQ", "d:/project", 29); for (;;) {} }
+void f_00b76a1c(Ob_tw_00b76a1c* d, Ob_00b76a1c* s) { u32 n = s->use(); Ob_00b76a1c* d_q = d; if ((d->rem()) >= n) { fn_00bc8580((void*)(d_q->c->beg), (void*)(s->c->beg), n); return; } ASS("GetSize() >= p_cmd->GetUsedSize()", "d:/project/PS3/lv5lib/level5_lib310/engine/build_mxlib/mxlib/source/mx_command.cpp", 29); for (;;) {} }
 // as ._Z10f_00b76a1cP14Ob_tw_00b76a1cP11Ob_00b76a1c 00b76a1c

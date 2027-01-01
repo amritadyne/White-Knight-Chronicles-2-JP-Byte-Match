@@ -36,8 +36,8 @@ struct SO { void init(void* t) __asm__("fn_00e551d4"); };
 struct A_00e65768 : hkReferencedObject { A_00e65768() {} virtual ~A_00e65768(); };
 struct A2_00e65768 : hkReferencedObject { int m_8; A2_00e65768() : m_8(0) {} virtual ~A2_00e65768(); };
 struct B_00e65768 : A2_00e65768 { RO* m_12; u16 m_16; int m_x20, m_x24; float m_28; B_00e65768(RO* o); virtual ~B_00e65768(); };
-B_00e65768::B_00e65768(RO* o) : m_12(o), m_16(1), m_28(0.1f) { o->addReference();  ((SO*)&m_16)->init(this); }
+B_00e65768::B_00e65768(RO* o) : m_12(o), m_16(1), m_28(0.01f) { o->addReference();  ((SO*)&m_16)->init(this); }
 struct A_00e657f8 : hkReferencedObject { A_00e657f8() {} virtual ~A_00e657f8(); };
 struct A2_00e657f8 : hkReferencedObject { int m_8; A2_00e657f8() : m_8(0) {} virtual ~A2_00e657f8(); };
 struct B_00e657f8 : A2_00e657f8 { RO* m_12; u16 m_16; int m_x20, m_x24; float m_28; B_00e657f8(RO* o); virtual ~B_00e657f8(); };
-B_00e657f8::B_00e657f8(RO* o) : m_12(o), m_16(1), m_28(0.1f) { o->addReference();  ((SO*)&m_16)->init(this); }
+B_00e657f8::B_00e657f8(RO* o) : m_12(o), m_16(1), m_28(0.01f) { o->addReference();  ((SO*)&m_16)->init(this); }

@@ -32,7 +32,11 @@ int sys_lwmutex_lock(void *, u64);
 int sys_lwmutex_unlock(void *);
 void fn_00b9abf4(const char *, const char *);
 #undef assert
-#define assert(x) ((x) ? (void)0 : fn_00b9abf4("dlmalloc: " #x, __func__))
+/* The messages name the line of Sony's malloc_lv2.c: each #line below gives the one that the statement after it had there. */
+#define ASSERT_TEXT(line, x) "/home/kanee/svnwork/ps3-svn/svn/sys/trunk/dinkumware/dinkum-pu/source/sys/lv2/malloc_lv2.c:" #line " " x
+#define ASSERT_AT(line, x) ASSERT_TEXT(line, x)
+#define assert(x) ((x) ? (void)0 : fn_00b9abf4(ASSERT_AT(__LINE__, #x), __func__))
+void mspace_free(void *, void *) __asm__("fn_00b9dac4");
 /* --- Checks: 1 on failure --- */
 msegmentptr fn_00b9c634(mstate m, char *addr) {
     msegmentptr sp = &m->seg;
@@ -309,7 +313,7 @@ void fn_00ba0d44(void *m) {
             sc352(352, (u32)&mi);
             lim = g_011bf428_;
             if ((mi.avail >> 20) < lim) {
-                char buf[] = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx";
+                char buf[] = "WARNING : `_malloc_limit' is ignored (maybe too large).\n";
                 unsigned n;
                 sc403(403, 1, (u32)buf, 57, (u32)&n);
                 mparams.limit = r;
@@ -599,7 +603,7 @@ static int sys_trim(mstate m, size_t pad) {
 #undef internal_malloc
 #define internal_malloc fn_00b9e8e8
 #undef internal_free
-#define internal_free fn_00b9dac4
+#define internal_free mspace_free
 #undef CORRUPTION_ERROR_ACTION
 #define CORRUPTION_ERROR_ACTION(m) abort()
 void internal_free(mspace, void *);
@@ -975,7 +979,7 @@ void *fn_00b9e8e8(mspace msp, size_t bytes) {
 
 #undef POSTACTION
 #define POSTACTION(M) fn_00b9d070(M, 0, (size_t) - 1, 0, (size_t)mem)
-void fn_00b9dac4(mspace msp, void *mem) {
+void mspace_free(mspace msp, void *mem) {
     if (mem != 0) {
         mchunkptr p = mem2chunk(mem);
         mstate fm = (mstate)msp;
@@ -1001,6 +1005,7 @@ void fn_00b9dac4(mspace msp, void *mem) {
                         p = prev;
                         if (RTCHECK(ok_address(fm, prev))) {
                             if (p != fm->dv) {
+#line 3322
                                 unlink_chunk(fm, p, prevsize);
                             } else {
                                 size_t nh = next->head;
@@ -1035,6 +1040,7 @@ void fn_00b9dac4(mspace msp, void *mem) {
                         } else {
                             size_t nsize = chunksize(next);
                             psize += nsize;
+#line 3358
                             unlink_chunk(fm, next, nsize);
                             set_size_and_pinuse_of_free_chunk(p, psize);
                             if (p == fm->dv) {
@@ -1044,6 +1050,7 @@ void fn_00b9dac4(mspace msp, void *mem) {
                         }
                     } else
                         set_free_with_pinuse(p, psize, next);
+#line 3368
                     insert_chunk(fm, p, psize);
                     check_free_chunk(fm, p);
                     goto postaction;
@@ -1107,6 +1114,7 @@ void *fn_00ba043c(mstate m, size_t alignment, size_t bytes) {
                     trailer = chunk2mem(remainder);
                 }
             }
+#line 3004
             assert(chunksize(p) >= nb);
             assert((((size_t)(chunk2mem(p))) % alignment) == 0);
             check_inuse_chunk(m, p);

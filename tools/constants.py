@@ -6,8 +6,10 @@ difference; tools/try.py does so for a draft that matches.
 
 Compared: floats and other values, strings and tables in .rodata, and the
 address of a global named by its address (g_, lbl_, dat_, data_, str_). A
-global with any other name can't be checked. Differences that are meant to stay (tables of game
-data left as placeholders) are listed in config/constants_known.txt.
+global with any other name can't be checked. A big table whose contents stay out
+of the source is named that way too (`static const u32 g_011b78b8[304] = {..}`): only its
+address counts then. What a function reads at a distance from an address it loaded
+(strings and tables behind such a one) is compared as well. Differences that are meant to stay are listed in config/constants_known.txt.
 """
 import re
 import struct
@@ -19,6 +21,8 @@ from common import OPD, ROOT
 NOP, TOC_RESTORE = 0x60000000, 0xE8410028
 TOC16 = {47, 63}                                # R_PPC64_TOC16, TOC16_DS
 PLACEHOLDERS = ('src/gen/', 'src/init/', 'src/hkrefl/', 'src/hkcls/')   # generators that write stand-in names and strings
+FUNCTION = re.compile(r'fn_([0-9a-f]{8})$')
+LOADS = {32: 4, 34: 1, 40: 2, 42: 2, 48: 4, 50: 8, 58: 8}   # lwz lbz lhz lha lfs lfd ld: bytes read
 KNOWN = ROOT / 'config' / 'constants_known.txt'
 NAMED = re.compile(r'(?:lbl|g|dat|data|str)_([0-9a-f]{8})$')
 
@@ -101,6 +105,12 @@ class Constants:
             at = (w & 0xFFFF) - ((w & 0x8000) << 1)
             if w >> 26 == 58:
                 at &= ~3
+            for n, mine, real in self.reads(obj, ours, i, slots.get(s['value'] + addend), bases, at):
+                key = address, 4 * where.get(n, j), mine
+                if key in self.known:
+                    self.seen.add(key)
+                else:
+                    out.append((key[1], mine, real))
             found = None
             for base in bases:
                 result = self.slot(obj, toc, s['value'] + addend, slots, base + at, w)
@@ -112,6 +122,39 @@ class Constants:
                 self.seen.add((address, 4 * j, found[0]))
             elif found:
                 out.append((4 * j, *found))
+        return out
+
+    def reads(self, obj, ours, i, slot, bases, at):
+        """[(our instruction, ours, original)] for loads off the register that
+        instruction i fills with a .rodata address, until something overwrites it."""
+        if slot is None:
+            return []
+        _, _, symbol, addend = slot
+        s = obj.symbols[symbol]
+        index = s['section']
+        if ours[i] >> 26 != 32 or not 0 < index < 0xFF00 or not obj.sections[index]['name'].startswith('.rodata'):
+            return []
+        register, out = ours[i] >> 21 & 31, []
+        pointers = [o for o, *_ in relocations(obj, index)]
+        for n in range(i + 1, len(ours)):
+            w = ours[n]
+            op, size = w >> 26, LOADS.get(w >> 26)
+            k = (w & 0xFFFF) - ((w & 0x8000) << 1)
+            if op == 58:
+                k &= ~3
+            if size and w >> 16 & 31 == register and k > 0:
+                place = s['value'] + addend + k
+                raw = data(obj, index, place, size)
+                real = []
+                for base in bases:
+                    try:
+                        real.append(self.orig.read(self.word(base + at) + k, size))
+                    except (ValueError, TypeError):
+                        pass
+                if len(raw) == size and real and raw not in real and not any(place - 4 < o < place + size for o in pointers):
+                    out.append((n, show(raw), show(real[0])))
+            if (op in LOADS and op < 48 or op in (14, 15, 58)) and w >> 21 & 31 == register or op in (20, 21, 24, 28, 30, 31) and w >> 16 & 31 == register:
+                break
         return out
 
     def slot(self, obj, toc, k, slots, place, insn):
@@ -126,23 +169,40 @@ class Constants:
             return None if raw == real else (show(raw), show(real))
         _, _, symbol, addend = slots[k]
         s = obj.symbols[symbol]
-        name = NAMED.match(s['name'])
+        name = NAMED.match(s['name']) or next(  # an anchor: the table's own name, if it has one at this place
+            (m for x in obj.symbols if x['section'] == s['section'] and x['value'] == s['value'] + addend
+             and 0 < x['section'] < 0xFF00 and (m := NAMED.match(x['name']))), None)
         if name:
-            mine = int(name[1], 16) + addend
+            mine = int(name[1], 16) + (addend if name.string == s['name'] else 0)
             return None if mine == value else (f'{mine:08x}', f'{value:08x}')
         index = s['section']
-        if not 0 < index < 0xFF00 or not obj.sections[index]['name'].startswith('.rodata'):
+        if not 0 < index < 0xFF00 or not obj.sections[index]['name'].startswith(('.rodata', '.data.rel.ro')):
             return None
         at = s['value'] + addend
         used = [obj.symbols[r[2]]['value'] + r[3] for r in slots.values() if obj.symbols[r[2]]['section'] == index]
         end = min([x for x in used + [x['value'] for x in obj.symbols if x['section'] == index] if x > at]
                   + [obj.sections[index]['size']])
         raw = data(obj, index, at, end - at)
+        for o, kind, symbol, more in relocations(obj, index):    # pointers in a table
+            if at <= o < end and kind == 1:          # R_PPC64_ADDR32
+                m = NAMED.match(obj.symbols[symbol]['name'])
+                if f := FUNCTION.match(obj.symbols[symbol]['name']):     # its descriptor: the code's address is in there
+                    real = self.word(value + o - at)
+                    right = real is not None and self.word(real) == int(f[1], 16)
+                    raw = raw[:o - at] + struct.pack('>I', real if right else int(f[1], 16)) + raw[o - at + 4:]
+                    continue
+                if not m:                            # to something without an address in its name: compare up to it
+                    raw = raw[:o - at]
+                    break
+                raw = raw[:o - at] + struct.pack('>I', int(m[1], 16) + more) + raw[o - at + 4:]
+        if not raw:
+            return None
         text = b'\0' if raw[:1] == b'\0' and '.str' in obj.sections[index]['name'] else printable(raw)
         if text:
             raw = text
         else:
-            raw = raw[:16 if len(raw) >= 16 else 8 if len(raw) >= 8 else 4]
+            whole = max([x['size'] for x in obj.symbols if x['section'] == index and x['value'] == at and x['type'] == 1], default=0)
+            raw = raw[:whole or (16 if len(raw) >= 16 else 8 if len(raw) >= 8 else 4)]      # a table, or a constant without a name
         try:
             real = self.orig.read(value, len(raw))
         except ValueError:
@@ -154,6 +214,9 @@ class Constants:
                 real = printable(self.orig.read(value, 256)) or real
             except ValueError:
                 pass
+        if not text and len(raw) > 16 and len(real) == len(raw):     # a table: the 16 bytes from the first wrong word
+            n = next(n for n in range(0, len(raw), 4) if raw[n:n + 4] != real[n:n + 4])
+            raw, real, value = raw[n:n + 16], real[n:n + 16], value + n
         return show(raw), f'{show(real)} at {value:08x}'
 
 

@@ -1,3 +1,4 @@
 #include "wkc2.h"
-struct K { int k; u32 v; }; const K ta[3] = {{0, 1}, {2, 3}, {19, 1}};
-extern "C" u32 fn_001ce1e4(int k) { for (u16 i = 0; ta[i].k != 19; i++) if (ta[i].k == k) return ta[i].v; return 0; }
+extern "C" const char g_011ca1b0[], g_011ca1c0[], g_011ca1d0[], g_011ca1e0[], g_011ca1f0[], g_011ca200[], g_011ca210[], g_011ca220[], g_011ca230[], g_011ca240[], g_011ca250[], g_011ca260[], g_011ca270[], g_011ca280[], g_011ca290[], g_011ca2a0[], g_011ca2b0[], g_011ca2c0[], g_011ca2d8[];
+struct K { int k; const char* v; }; const K ta[] = {{0, g_011ca1b0}, {1, g_011ca1c0}, {2, g_011ca1d0}, {3, g_011ca1e0}, {4, g_011ca1f0}, {5, g_011ca200}, {6, g_011ca210}, {7, g_011ca220}, {8, g_011ca230}, {10, g_011ca240}, {9, g_011ca250}, {11, g_011ca260}, {12, g_011ca270}, {13, g_011ca280}, {14, g_011ca290}, {15, g_011ca2a0}, {16, g_011ca2b0}, {17, g_011ca2c0}, {18, g_011ca2d8}, {19, 0}};
+extern "C" u32 fn_001ce1e4(int k) { for (u16 i = 0; ta[i].k != 19; i++) if (ta[i].k == k) return (u32)ta[i].v; return 0; }

@@ -39,5 +39,5 @@ struct hkErrStream_00d390cc : hkOstream_00d390cc { hkErrStream_00d390cc(char* b,
 struct hkError_00d390cc : hkReferencedObject_00d390cc { virtual int message(int t, int id, const char* d, const char* f, int l); }; extern hkError_00d390cc* g_err_01558b94;
 #define HK_W(T_,ID,TXT,F,L) { char buf[512]; hkErrStream_00d390cc os(buf, 512); os << TXT; if (g_err_01558b94->message(T_, ID, buf, F, L)) { __asm__ volatile("tw 31,1,1"); } }
 struct Vx_00d390cc { float x; }; struct Im_00d390cc { char z[304]; Vx_00d390cc m_v; char y[92]; int m_400; hkBool_00d390cc m_404, m_405; }; struct H_00d390cc { u32 a, b; Im_00d390cc* m_8; const Vx_00d390cc& f(); };
-const Vx_00d390cc& H_00d390cc::f() { Im_00d390cc* p = m_8; if (!p->m_404) HK_W(3, 0xe0e8, "No mass properties available (" << p->m_400 << ").", "GeometryProcessing/ConvexHull/hkgpConvexHull.cpp", 320) return m_8->m_v; }
+const Vx_00d390cc& H_00d390cc::f() { Im_00d390cc* p = m_8; if (!p->m_404) HK_W(3, 0xe0e8, "No mass properties available (" << p->m_400 << ")", "GeometryProcessing/ConvexHull/hkgpConvexHull.cpp", 320) return m_8->m_v; }
 // as ._ZN10H_00d390cc1fEv 00d390cc

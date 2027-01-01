@@ -8,5 +8,5 @@ struct Ct_00b7b244 { u32* beg; u32* end; u32* cur; int (*cb)(Ct_00b7b244*, u32);
 struct Ob_00b7b244 { u32 z[5]; Ct_00b7b244* c; };
 extern "C" u32 fn_00b76758(Ob_00b7b244*);
 static inline void ret(Ct_00b7b244* c) { if (c->cur + 1 > c->end) { if (c->cb(c, 1) != 0) return; } { c->cur[0] = 0x20000; c->cur++; } }
-void f_00b7b244(void* a, Ob_00b7b244* o) { ret(o->c); if (!(fn_00b76758(o) > 256)) { ASS("pCmd->GetRemainSize() > 256", "d:/project", 2010); for (;;) {} } }
+void f_00b7b244(void* a, Ob_00b7b244* o) { ret(o->c); if (!(fn_00b76758(o) > 256)) { ASS("pCmd->GetRemainSize() > 256", "d:/project/PS3/lv5lib/level5_lib310/engine/build_mxlib/mxlib/source/mx_renderengine.cpp", 2010); for (;;) {} } }
 // as ._Z10f_00b7b244PvP11Ob_00b7b244 00b7b244

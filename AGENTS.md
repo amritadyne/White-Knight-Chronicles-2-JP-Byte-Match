@@ -251,8 +251,9 @@ function after a fair number of attempts and note what was tried in
   maintainer gets an email. "is not in config/symbols.txt" means: map the
   function if the original has it, or name a placeholder `stub_...`.
   "loads X, the original Y" means a match has a wrong float, string or
-  address: correct the source. Add to `config/constants_known.txt` only for a
-  table of game data that has to stay a placeholder.
+  address: correct the source. A small lookup table gets
+  its real values; a big table of game data stays out, as a placeholder named
+  by its address (`static const u32 g_011b78b8[304]`), which is then all that is compared.
   "calls X, the original Y" means the match names the wrong function: a call's
   target isn't in the bytes, so correct the name (or its line in
   `config/symbols.txt`, when a constructor's or destructor's two copies are swapped).

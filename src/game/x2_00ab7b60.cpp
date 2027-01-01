@@ -4,5 +4,5 @@ struct stub_RB_00ab7b60 { stub_RB_00ab7b60(int) __attribute__((noinline)); virtu
 stub_RB_00ab7b60::stub_RB_00ab7b60(int) { __asm__ volatile ("" : : : "memory"); }
 __attribute__((noinline)) stub_RB_00ab7b60::~stub_RB_00ab7b60() { __asm__ volatile ("" : : : "memory"); }
 void stub_RB_00ab7b60::nm(const char*) { __asm__ volatile ("" : : : "memory"); }
-RC_00ab7b60::RC_00ab7b60(int a) : stub_RB_00ab7b60(a) { u32 n = m_224 * m_220; m_272 = g_0141c5d8_.m_8->v0((void*)n, 0x100c010c, 0, 0); if (__builtin_expect(m_272 == 0, 0)) { fn_00adea8c("ramcache(%lux%lu) failed to initialize: couldn't allocate %u bytes\n", m_224, m_220, n); m_216 = 1; } }
+RC_00ab7b60::RC_00ab7b60(int a) : stub_RB_00ab7b60(a) { u32 n = m_224 * m_220; m_272 = g_0141c5d8_.m_8->v0((void*)n, 0x100c010c, 0, 0); if (__builtin_expect(m_272 == 0, 0)) { fn_00adea8c("ramcache(%lux%lu) failed to initialize: couldn't allocate %lu bytes for RAM cache\n", m_224, m_220, n); m_216 = 1; } }
 // as ._ZN11RC_00ab7b60C1Ei 00ab7b60

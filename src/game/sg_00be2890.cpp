@@ -8,4 +8,4 @@ struct R : Ref<1> { R(RefBlock<1>* q) { p = q; if (q) q->addref(); }
     RefItem& it(int i) const { return p->e[i]; }
     u32 at(int i) const { RefItem& t = p->e[i]; return *(u32*)t.a.p + t.k; }
 };
-extern "C" R fn_00be2890(void* x, const void* s, u32 n) { R r(fn_00be2840(x, n)); void* d = (void*)r.at(0); fn_00bc4b40(d, s, (n + 15) & ~15); fn_010566f4(d, n, 16, "f", 160); return r; }
+extern "C" R fn_00be2890(void* x, const void* s, u32 n) { R r(fn_00be2840(x, n)); void* d = (void*)r.at(0); fn_00bc4b40(d, s, (n + 15) & ~15); fn_010566f4(d, n, 16, "ask", 160); return r; }

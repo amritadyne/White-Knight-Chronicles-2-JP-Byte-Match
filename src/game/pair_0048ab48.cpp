@@ -1,14 +1,14 @@
 #include "wkc2.h"
 struct Ob { bool a, b1, b2, c; int id; bool f; void* k; };
 extern "C" { extern u32 g_any; extern struct Gs { char p[180]; Ob* o; } gs_0048ab48; int fn_0037a360(void*); void* fn_0037a3c4(void*, int); int fn_00038f84(void*); int fn_000394a4(void*, void*); int fn_00038fc0(void*, void*, int); int fn_0003928c(void*, void*); int fn_00039a08(void*); int __attribute__((noinline)) stub_00488114(Ob* a) { g_any++; return g_any; }
-extern char str_0048ab48[];
+extern char str_0142be64[];
 int fn_0048ab48(Ob* o, void* b, void* c, u32 d) {  if (!b || !c || !d) return 0; if (!(fn_0037a360(b) & 0xff)) return 0; char s[2096] __attribute__((aligned(8))); stub_00488114(o);
 o->id = -1;
 o->a = false;
 o->b1 = false;
 o->b2 = false;
 o->f = false;
-o->k = b; gs_0048ab48.o = o; fn_00038f84(s); fn_000394a4(s, (void*)str_0048ab48); fn_00038fc0(s, c, d); fn_0003928c(s, fn_0037a3c4(b, 1)); fn_00039a08(s);
+o->k = b; gs_0048ab48.o = o; fn_00038f84(s); fn_000394a4(s, (void*)str_0142be64); fn_00038fc0(s, c, d); fn_0003928c(s, fn_0037a3c4(b, 1)); fn_00039a08(s);
 gs_0048ab48.o = 0;
 return 1; }
 }

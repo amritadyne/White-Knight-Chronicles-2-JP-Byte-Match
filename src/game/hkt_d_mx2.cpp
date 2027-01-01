@@ -36,7 +36,7 @@ typedef __vector float V4;
 static inline float mx(float a, float b) { return FS(a - b, a, b); }
 struct F4_00dfdf1c { float f[4]; void set(float v) { f[0] = v; f[1] = v; f[2] = v; } };
 struct S_00dfdf1c { char p[192]; F4_00dfdf1c v; };
-extern "C" void fn_00dfdf1c(S_00dfdf1c* s, const float* m) { float v = mx(mx(m[0], m[5]), m[10]); float r = v > 0.1f ? 1.0f / v : 0.1f; s->v.set(r); }
+extern "C" void fn_00dfdf1c(S_00dfdf1c* s, const float* m) { float v = mx(mx(m[0], m[5]), m[10]); float r = v > 0.0f ? 1.0f / v : 0.0f; s->v.set(r); }
 struct F4_00dfecf0 { float f[4]; void set(float v) { f[0] = v; f[1] = v; f[2] = v; } };
 struct S_00dfecf0 { char p[192]; F4_00dfecf0 v; };
-extern "C" void fn_00dfecf0(S_00dfecf0* s, const float* m) { float v = mx(mx(m[0], m[5]), m[10]); float r = v > 0.1f ? 1.0f / v : 0.1f; s->v.set(r); }
+extern "C" void fn_00dfecf0(S_00dfecf0* s, const float* m) { float v = mx(mx(m[0], m[5]), m[10]); float r = v > 0.0f ? 1.0f / v : 0.0f; s->v.set(r); }

@@ -2964,7 +2964,7 @@
 00f75e18 src/hkrefl/refl_00f75e18.cpp:._Z41__static_initialization_and_destruction_0ii
 00c8ab28 src/game/hkt_sing_00c8ab28.cpp:._Z41__static_initialization_and_destruction_0ii
 00c916b8 src/game/hkt_sing_00c916b8.cpp:._Z41__static_initialization_and_destruction_0ii
-00c8ab74 src/game/hkt_sing_00c8ab28.cpp:._GLOBAL__I_g_00c8ab28
+00c8ab74 src/game/hkt_sing_00c8ab28.cpp:._GLOBAL__I_g_01557230
 00c91734 src/game/hkt_sing_00c916b8.cpp:._GLOBAL__I_TI_00c916b8
 00c8c0e8 ._Z10f_00c8c0e8f
 00c8c8c8 ._Z10f_00c8c8c8f

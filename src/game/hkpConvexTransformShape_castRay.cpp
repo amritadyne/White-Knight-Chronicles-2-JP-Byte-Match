@@ -6,8 +6,8 @@
 extern __thread hk_mon_stream* hkMonitorStream__m_instance;
 extern const char S1[], S2[];
 #define ZERO (vector float){0.0f, 0.0f, 0.0f, 0.0f}
-#define ROW1 (vector unsigned char){0, 1, 2, 3, 4, 5, 6, 7, 20, 21, 22, 23, 24, 25, 26, 27}
-#define ROW2 (vector unsigned char){0, 1, 2, 3, 4, 5, 6, 7, 24, 25, 26, 27, 28, 29, 30, 31}
+#define ROW1 (vector unsigned char){8, 9, 10, 11, 20, 21, 22, 23, 12, 13, 14, 15, 0, 0, 0, 0}
+#define ROW2 (vector unsigned char){0, 1, 2, 3, 24, 25, 26, 27, 4, 5, 6, 7, 0, 0, 0, 0}
 struct hkBool { char v; operator bool() const { return v != 0; } };
 struct hkRotation; struct hkTransform;
 struct hkVector4 { vector float v; float& operator()(int i) { return ((float*)&v)[i]; }

@@ -26,4 +26,4 @@ struct hkpFirstPersonGun : hkReferencedObject {
     virtual void own();
 };
 struct hkpWorld;
-hkpFirstPersonGun::hkpFirstPersonGun() : m_type(0), m_name("FirstPersonGun"), m_keyboardKey(113) {}
+hkpFirstPersonGun::hkpFirstPersonGun() : m_type(0), m_name(""), m_keyboardKey(113) {}

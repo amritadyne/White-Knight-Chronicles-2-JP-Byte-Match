@@ -52,10 +52,10 @@ struct hkpGravityGun : hkpFirstPersonGun {
     virtual void own2();
 };
 hkpGravityGun::hkpGravityGun()
-    : m_maxNumObjectsPicked(10), m_maxMassOfObjectPicked(200.0f), m_maxDistOfObjectPicked(40.0f), m_impulseAppliedWhenObjectNotPicked(20.0f), m_throwVelocity(40.0f)
+    : m_maxNumObjectsPicked(10), m_maxMassOfObjectPicked(200.0f), m_maxDistOfObjectPicked(50.0f), m_impulseAppliedWhenObjectNotPicked(100.0f), m_throwVelocity(50.0f)
 {
     m_type = 3;
     m_name = "GravityGun";
     m_capturedObjectPosition.set(2.5f, 0.6f, 0.0f, 0.0f);
-    m_capturedObjectsOffset.set(0.0f, 1.5f, 0.0f, 0.0f);
+    m_capturedObjectsOffset.set(0.0f, 1.0f, 0.0f, 0.0f);
 }

@@ -37,5 +37,5 @@ struct S_00f6bfbc { int m_0; short m_4, m_6, m_8; V4 a[4]; float m_80, m_84, m_8
 extern "C" void fn_00f6bfbc(S_00f6bfbc* s) {
 s->m_0 = 0; s->m_4 = -1; s->m_6 = -1; s->m_8 = -1;
 s->a[0] = zz_00f6bfbc; s->a[1] = zz_00f6bfbc; s->a[2] = zz_00f6bfbc; s->a[3] = zz_00f6bfbc;
-s->m_80 = 0; s->m_84 = 0; s->m_88 = 0; s->m_92 = 0.1f; s->m_96 = 0.2f; s->m_100 = 0.3f; s->m_104 = 0.4f; s->m_108 = 0.5f; s->m_112 = 0.6f; s->m_116 = 0;
+s->m_80 = 0; s->m_84 = 0; s->m_88 = 0; s->m_92 = 0.7f; s->m_96 = -0.1f; s->m_100 = -1.0f; s->m_104 = 1.0f; s->m_108 = 0.5f; s->m_112 = 0.8f; s->m_116 = 0;
 }

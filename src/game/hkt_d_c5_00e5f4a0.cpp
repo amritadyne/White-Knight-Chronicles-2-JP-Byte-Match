@@ -38,8 +38,8 @@ struct A_00e5f4a0 : hkReferencedObject { int m_8; A_00e5f4a0() : m_8(0) {} virtu
 struct A2_00e5f4a0 : A_00e5f4a0 { A2_00e5f4a0() {} virtual ~A2_00e5f4a0(); };
 struct B_00e5f4a0 : A2_00e5f4a0 { u16 m_12; int m_x16, m_x20; hkArray<int> m_24; float m_36, m_40, m_44, m_48, m_52, m_56, m_60; B_00e5f4a0(); virtual ~B_00e5f4a0(); };
 B_00e5f4a0::B_00e5f4a0() : m_12(1) {
-    m_36 = 0.1f; m_40 = 0.2f; m_44 = gg_00e5f4a0.f[6] * 0.3f; m_48 = 0.2f;
-    m_52 = gg_00e5f4a0.f[6] * 0.3f;
-    m_56 = 0.2f;
-    m_60 = 0.3f;
+    m_36 = 0.6f; m_40 = 1.0f; m_44 = gg_00e5f4a0.f[6] * 0.1f; m_48 = 1.0f;
+    m_52 = gg_00e5f4a0.f[6] * 0.1f;
+    m_56 = 1.0f;
+    m_60 = 0.1f;
     ((SO*)&m_12)->init(this); }

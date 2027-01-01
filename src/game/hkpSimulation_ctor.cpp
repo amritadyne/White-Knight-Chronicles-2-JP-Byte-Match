@@ -30,8 +30,8 @@ hkpSimulation::hkpSimulation(hkpWorld* world)
     m_world = world;
     m_simulateUntilTime = 0.0f;
     m_frameMarkerPsiSnap = 0.0f;
-    m_currentTime = 1.0f;
-    m_currentPsiTime = 2.0f;
+    m_currentTime = -1.0f;
+    m_currentPsiTime = 0.0001f;
     m_lastProcessingStep = 1;
     m_physicsDeltaTime = 0;
     m_determinismCheckObject = 0;

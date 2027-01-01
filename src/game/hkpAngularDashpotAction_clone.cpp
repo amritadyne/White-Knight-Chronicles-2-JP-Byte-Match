@@ -19,7 +19,7 @@ struct hkpAction : hkReferencedObject {
   void* world; void* island; u32 user; const char* name; virtual void a0(); virtual hkpAction* clone(const hkArray<hkpEntity*>&, const hkArray<hkpEntity*>&) const; };
 struct hkpBinaryAction : hkpAction { hkpEntity* a; hkpEntity* b; hkpBinaryAction(hkpEntity* a, hkpEntity* b, u32 u); virtual void b0(); };
 extern const __vector float QI;
-struct hkpAngularDashpotAction : hkpBinaryAction { V rot; float strength, damping; hkpAngularDashpotAction(hkpEntity* a, hkpEntity* b, u32 u) : hkpBinaryAction(a, b, u) { rot.q = QI; damping = 0.1f; strength = 1000.0f; } virtual void s0(); };
+struct hkpAngularDashpotAction : hkpBinaryAction { V rot; float strength, damping; hkpAngularDashpotAction(hkpEntity* a, hkpEntity* b, u32 u) : hkpBinaryAction(a, b, u) { rot.q = QI; damping = 0.01f; strength = 0.1f; } virtual void s0(); };
 extern "C" hkpAction* fn_00f261c8(const hkpAngularDashpotAction* t, const hkArray<hkpEntity*>& e, const hkArray<hkpEntity*>& ph) {
   if (e.n != 2) return 0;
   if (ph.n != 0) return 0;

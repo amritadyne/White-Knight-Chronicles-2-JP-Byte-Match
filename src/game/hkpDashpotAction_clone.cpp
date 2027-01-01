@@ -18,7 +18,7 @@ struct hkpAction : hkReferencedObject {
   void operator delete(void* p) { fn_00c8f930(hkThreadMemory__s_threadMemory, p, ((hkReferencedObject*)p)->size, 42); }
   void* world; void* island; u32 user; const char* name; virtual void a0(); virtual hkpAction* clone(const hkArray<hkpEntity*>&, const hkArray<hkpEntity*>&) const; };
 struct hkpBinaryAction : hkpAction { hkpEntity* a; hkpEntity* b; hkpBinaryAction(hkpEntity* a, hkpEntity* b, u32 u); virtual void b0(); };
-struct hkpDashpotAction : hkpBinaryAction { V p[2]; float strength, damping; V imp; hkpDashpotAction(hkpEntity* a, hkpEntity* b, u32 u) : hkpBinaryAction(a, b, u) { __vector float z = {0, 0, 0, 0}; p[0].q = z; p[1].q = z; strength = 1000.0f; damping = 0.1f; } virtual void s0(); };
+struct hkpDashpotAction : hkpBinaryAction { V p[2]; float strength, damping; V imp; hkpDashpotAction(hkpEntity* a, hkpEntity* b, u32 u) : hkpBinaryAction(a, b, u) { __vector float z = {0, 0, 0, 0}; p[0].q = z; p[1].q = z; strength = 0.1f; damping = 0.01f; } virtual void s0(); };
 extern "C" hkpAction* fn_00f2694c(const hkpDashpotAction* t, const hkArray<hkpEntity*>& e, const hkArray<hkpEntity*>& ph) {
   if (e.n != 2) return 0;
   if (ph.n != 0) return 0;

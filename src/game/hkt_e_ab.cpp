@@ -33,9 +33,9 @@ extern "C" void fn_00cb8350(void* s); extern "C" void fn_00cb8e40(void* s);
 struct RO : hkReferencedObject { void addReference() const __asm__("fn_00c91ca4"); };
 typedef __vector float V4;
 struct V4f { union { V4 q; float f[4]; }; V4f() {} void setAll(float x) { V4f t; t.f[0] = x; q = vec_splat(t.q, 0); } V4f(float x) { V4f t; t.f[0] = x; q = vec_splat(t.q, 0); } };
-struct AB_00fd55e4 { V4f a, b; AB_00fd55e4() : a(1.0f), b(-1.0f) {} };
+struct AB_00fd55e4 { V4f a, b; AB_00fd55e4() : a(3.40282e+38f), b(-3.40282e+38f) {} };
 struct S_00fd55e4 { int m_0; char m_4, m_5; AB_00fd55e4 m_16; S_00fd55e4(); };
 S_00fd55e4::S_00fd55e4() : m_0(-1), m_4(2), m_5(1) {}
-struct AB_00fd5644 { V4f a, b; AB_00fd5644() : a(1.0f), b(-1.0f) {} };
+struct AB_00fd5644 { V4f a, b; AB_00fd5644() : a(3.40282e+38f), b(-3.40282e+38f) {} };
 struct S_00fd5644 { int m_0; char m_4, m_5; AB_00fd5644 m_16; S_00fd5644(); };
 S_00fd5644::S_00fd5644() : m_0(-1), m_4(2), m_5(1) {}

@@ -37,4 +37,4 @@ extern struct GG_00e612e8 { float f[8]; } gg_00e612e8;
 struct A_00e612e8 : hkReferencedObject { int m_8; A_00e612e8() : m_8(0) {} virtual ~A_00e612e8(); };
 struct A2_00e612e8 : A_00e612e8 { A2_00e612e8() {} virtual ~A2_00e612e8(); };
 struct B_00e612e8 : A2_00e612e8 { u16 m_12; int m_x16, m_x20; hkArray<int> m_24; float m_36, m_40, m_44; B_00e612e8(); virtual ~B_00e612e8(); };
-B_00e612e8::B_00e612e8() : m_12(1), m_36(0.1f), m_40(0.2f), m_44(gg_00e612e8.f[6] * 0.3f) {  ((SO*)&m_12)->init(this); }
+B_00e612e8::B_00e612e8() : m_12(1), m_36(0.6f), m_40(1.0f), m_44(gg_00e612e8.f[6] * 0.1f) {  ((SO*)&m_12)->init(this); }

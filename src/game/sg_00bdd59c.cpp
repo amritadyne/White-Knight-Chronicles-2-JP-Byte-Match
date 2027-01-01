@@ -7,6 +7,6 @@ struct Sink { virtual void d0(); virtual void d1(); virtual void d2(); virtual v
 extern Sink* g_01558b94;
 extern "C" void fn_00bdd59c(void*)
 {
-    char buf[512]; ErrStream os(buf, 512); os << "samplePartialPose not implemented";
-    if (g_01558b94->message(3, 0x54e32123, buf, "D", 27)) { __asm__ volatile("tw 31,1,1"); }
+    char buf[512]; ErrStream os(buf, 512); os << "samplePartialPose not implemented for this type of animation";
+    if (g_01558b94->message(3, 0x54e32123, buf, "D:/project/PS3/havok/hk660r1_SDK310/Source/Animation/Animation/Animation/hkaAnimation.inl", 27)) { __asm__ volatile("tw 31,1,1"); }
 }

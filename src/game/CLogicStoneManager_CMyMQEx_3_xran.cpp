@@ -1,6 +1,6 @@
 #include "wkc2.h"
 
-// Dinkumware _Xran (throw out_of_range) of ten template instantiations.
+// Dinkumware _Xlen (throw length_error) of ten template instantiations.
 
 namespace std {
 struct exception {
@@ -26,48 +26,48 @@ struct logic_error : exception {
     virtual ~logic_error() throw();
     virtual const char* what() const throw();
 };
-struct out_of_range : logic_error {
-    explicit out_of_range(const string& m) : logic_error(m) {}
-    virtual ~out_of_range() throw();
+struct length_error : logic_error {
+    explicit length_error(const string& m) : logic_error(m) {}
+    virtual ~length_error() throw();
 };
 }
 extern "C" void fn_00c3108c()
 {
-    throw std::out_of_range("invalid vector<T> subscript");
+    throw std::length_error("vector<T> too long");
 }
 extern "C" void fn_00c3118c()
 {
-    throw std::out_of_range("invalid vector<T> subscript");
+    throw std::length_error("vector<T> too long");
 }
 extern "C" void fn_00c3155c()
 {
-    throw std::out_of_range("invalid vector<T> subscript");
+    throw std::length_error("vector<T> too long");
 }
 extern "C" void fn_00c3165c()
 {
-    throw std::out_of_range("invalid vector<T> subscript");
+    throw std::length_error("vector<T> too long");
 }
 extern "C" void fn_00c325ec()
 {
-    throw std::out_of_range("invalid vector<T> subscript");
+    throw std::length_error("vector<T> too long");
 }
 extern "C" void fn_00c3288c()
 {
-    throw std::out_of_range("invalid vector<T> subscript");
+    throw std::length_error("vector<T> too long");
 }
 extern "C" void fn_00c3298c()
 {
-    throw std::out_of_range("invalid vector<T> subscript");
+    throw std::length_error("vector<T> too long");
 }
 extern "C" void fn_00c32a8c()
 {
-    throw std::out_of_range("invalid vector<T> subscript");
+    throw std::length_error("vector<T> too long");
 }
 extern "C" void fn_00c33108()
 {
-    throw std::out_of_range("invalid vector<T> subscript");
+    throw std::length_error("vector<T> too long");
 }
 extern "C" void fn_00c35800()
 {
-    throw std::out_of_range("invalid vector<T> subscript");
+    throw std::length_error("vector<T> too long");
 }
